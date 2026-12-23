@@ -77065,5 +77065,1366 @@
       "Khách khớp email nhưng điện thoại cũng trùng, chỉ bật trùng email đủ chưa?",
       "Lead trùng hai định danh thì hệ thống kiểm tra một hay cả hai cặp trường?"
     ]
+  },
+  {
+    "id": "vi-7601",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mở bảng công cá nhân của tháng trước nhưng không thấy nút Chấm vào hoặc Chấm ra, do đâu?",
+    "answerVi": "Nút chấm trên trang chi tiết chỉ hiện cho chính người dùng đang đăng nhập ở kỳ tháng, năm hiện tại, còn thao tác chấm chưa hoàn tất và đã chọn ca cụ thể. Muốn xem lại lịch sử, chọn kỳ cũ; nếu cần điều chỉnh giờ đã ghi, liên hệ người có quyền điều chỉnh công thay vì chấm bù bằng nút hiện tại.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao xem bảng công cũ không chấm vào được?",
+      "Bảng công người khác không có nút chấm vào ra có bình thường không?"
+    ]
+  },
+  {
+    "id": "vi-7602",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn Tất cả ca ở bảng công cá nhân có tải một file công gộp mọi ca bằng nút tải trên màn này được không?",
+    "answerVi": "Nút tải bảng công của trang chi tiết chỉ hiện khi đang chọn một ca cụ thể. Chọn đúng ca và kỳ để tải; nếu cần nhiều ca, tải từng ca trong luồng này và đối chiếu riêng. Không mặc định có file tổng hợp mọi ca tại đây.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng công chọn tất cả ca sao mất nút tải?",
+      "Muốn xuất công cá nhân có cần chọn một ca không?"
+    ]
+  },
+  {
+    "id": "vi-7603",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tính lại bảng chấm công ở trang chi tiết một người có tính lại toàn bộ ca và cả năm không?",
+    "answerVi": "Không. Nút Tính lại bảng chấm công lấy đúng người đang mở, ca và tháng/năm đang chọn. Luồng tính lại xử lý các nhật ký còn hiệu lực của ca đó có ngày trong tháng. Chọn đúng ca/kỳ trước rồi đối chiếu kết quả; không coi đây là tính lại công chuẩn theo hợp đồng hay tất cả nhân viên.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút làm mới tính lại công cá nhân có chạy cho mọi ca không?",
+      "Tính lại công của tháng 5 có ảnh hưởng dữ liệu các tháng khác trong luồng này không?"
+    ]
+  },
+  {
+    "id": "vi-7604",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm Tính lại bảng chấm công báo thành công nhưng không sinh giờ vào ra cho ngày bỏ trống, vì sao?",
+    "answerVi": "Luồng tính lại lấy các nhật ký chấm công đã tồn tại và tính lại số công từ chúng. Nếu không tìm thấy bản ghi phù hợp trong ca, tháng, hệ thống có thể trả thành công mà không tạo bản mới. Kiểm tra nhật ký thực tế; nếu thiếu giờ hoặc thiếu bản ghi, xử lý qua luồng điều chỉnh được phép.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại bảng công có tự chấm bù cho ngày không có dữ liệu không?",
+      "Chưa có nhật ký mà tính lại công báo thành công có nghĩa gì?"
+    ]
+  },
+  {
+    "id": "vi-7605",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong bảng công cá nhân, hai số ở Tổng số ngày công dạng 20/24 là những số nào?",
+    "answerVi": "Số trước dấu gạch là tổng công tính lương được trả về cho kỳ; số sau là công chuẩn của kỳ. Ví dụ 20/24 là 20 công tính lương trên công chuẩn 24, không phải 20 lần check-in trên 24 lượt. Đối chiếu ngày nghỉ, làm thêm và ca khi kiểm tra tử số.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ tổng công 22 trên 26 ở hồ sơ chấm công đọc ra sao?",
+      "Số sau dấu gạch trong Tổng ngày công có phải số giờ làm không?"
+    ]
+  },
+  {
+    "id": "vi-7606",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn kiểm tra tổng công tháng tách riêng chính thức và thử việc ở bảng công quản lý thì xem đâu?",
+    "answerVi": "Bấm biểu tượng thông tin cạnh Tổng công của đúng nhân sự. Cửa sổ Tổng công chia hai cột số công chính thức và thử việc, có các dòng công làm, công tác, nghỉ có liên quan, làm thêm ngày thường/ngày nghỉ/ngày lễ và vi phạm. Cuối cửa sổ có tổng công tính lương; dùng các dòng này để đối chiếu thay vì đọc một số tổng duy nhất.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem riêng công thử việc và công chính thức trong bảng công tháng bằng cách nào?",
+      "Tổng công ở bảng quản lý có xem chi tiết thành phần không?"
+    ]
+  },
+  {
+    "id": "vi-7607",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thấy một ngày trong bảng công cá nhân có nhiều dòng ca, cộng cột Tổng giờ và Công của từng dòng như thế nào?",
+    "answerVi": "Trên bảng chi tiết, ô Tổng giờ và Công được gộp theo ngày, còn ca và giờ vào ra hiển thị từng dòng nhật ký. Đọc số tổng ngày một lần, không nhân lên theo số dòng ca. Đối chiếu từng ca riêng khi cần tìm giờ chấm nào thiếu.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Một ngày có hai ca nhưng chỉ một ô tổng công có phải mất công ca sau?",
+      "Tổng giờ trên ô ghép nhiều ca tính theo ngày hay theo từng hàng?"
+    ]
+  },
+  {
+    "id": "vi-7608",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong cột Công của bảng công cá nhân hiện 1 và thêm dòng +0,5 màu xanh, số cộng thêm là gì?",
+    "answerVi": "Dòng màu xanh có dấu cộng là số công làm thêm của ngày, hiển thị riêng bên dưới số công của ngày. Không đọc nó như 0,5 giờ làm thêm; bảng chuyên cần có chỉ số giờ OT riêng. Đối chiếu đơn làm thêm và đúng ngày khi tính lương.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Số +0,5 màu xanh dưới ngày công là công hay giờ OT?",
+      "Bảng công hiển thị phần công tăng ca riêng ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7609",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn mở các lần đi muộn và về sớm của một người từ bảng công cá nhân thì bấm đâu?",
+    "answerVi": "Trong phần Chuyên cần, bấm con số Đi muộn/về sớm. Cửa sổ chi tiết tách hai bảng: ngày đi muộn và ngày về sớm theo đúng kỳ/ca, mỗi bảng có ngày, ca, giờ vào ra và ô xác nhận. Không cần lọc từng ngày bằng tay.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem lịch sử đi muộn về sớm trong bảng chấm công của tôi ở đâu?",
+      "Bấm vào số lần vi phạm công mở được các ngày cụ thể không?"
+    ]
+  },
+  {
+    "id": "vi-7610",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Trạng thái",
+    "questionVi": "Tích xác nhận nhiều lần đi muộn và về sớm rồi bấm Cập nhật có gửi lại toàn bộ lần đã xác nhận trước đó không?",
+    "answerVi": "Màn thống kê lấy danh sách đã xác nhận lúc mở rồi chỉ gửi phần xác nhận mới hoặc bỏ xác nhận so với ban đầu, tách riêng đi muộn và về sớm. Cần bấm Cập nhật để lưu, sau đó đối chiếu lại bảng. Ô đã tích trên màn chưa phải kết quả đã lưu.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật nhiều checkbox đi muộn có xử lý lại lần không thay đổi không?",
+      "Tích xác nhận trong thống kê rồi đóng ngay có ghi nhận chưa?"
+    ]
+  },
+  {
+    "id": "vi-7611",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên mở thống kê đi muộn thấy ô xác nhận đã tích bị khóa, có tự bỏ xác nhận được không?",
+    "answerVi": "Màn cá nhân khóa ô đã xác nhận đối với người không mở từ luồng quản lý nhân sự. Nếu cần sửa xác nhận cũ, dùng quy trình điều chỉnh với người có quyền phù hợp. Mở được thống kê không tự cấp quyền bỏ xác nhận.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao checkbox đã xác nhận về sớm không bỏ được trên bảng cá nhân?",
+      "Xác nhận muộn đã lưu muốn chỉnh lại cần làm gì?"
+    ]
+  },
+  {
+    "id": "vi-7612",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao có nút Tạo đơn trong thống kê đi muộn/về sớm nhưng bị mờ?",
+    "answerVi": "Nút Tạo đơn chỉ xuất hiện trong góc xem cá nhân của chính mình, và khả dụng khi dữ liệu của kỳ cho phép lập đơn đi muộn/về sớm. Nếu thấy mờ, kiểm tra đúng ca, tháng và điều kiện lập đơn hoặc hỏi người phụ trách nhân sự. Việc có lần vi phạm không mặc nhiên cho phép tạo đơn.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Thống kê đi muộn có nút tạo đơn nhưng không bấm được?",
+      "Có thể tạo đơn trực tiếp từ mọi màn chấm công của người khác không?"
+    ]
+  },
+  {
+    "id": "vi-7613",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm + Thêm đơn tại một dòng đi muộn trong bảng công cá nhân có tự lập đơn đã điền đủ ngày và ca không?",
+    "answerVi": "Nút mở màn thêm đơn mới; luồng này không tự chuyển ngày và ca của dòng vào biểu mẫu. Hãy chọn đúng quy trình, ngày, giờ và ca nếu được yêu cầu, nhập lý do rồi gửi duyệt. Mở cửa sổ chưa có nghĩa đơn được lập hoặc đã duyệt.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm đơn ngay ô vi phạm có tự lấy ngày vi phạm không?",
+      "Mở thêm đơn từ bảng công rồi cần kiểm tra các trường gì?"
+    ]
+  },
+  {
+    "id": "vi-7614",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn xem kết quả duyệt theo từng ngày công từ một nhãn đơn trên bảng công cá nhân thì làm thế nào?",
+    "answerVi": "Bấm nhãn đơn ở cột Đơn từ để mở chi tiết. Với đơn đã duyệt, bấm biểu tượng thông tin cạnh trạng thái Đã duyệt để xem bảng kết quả: ngày, số công, loại kết quả và ca. Đây là dữ liệu kết quả duyệt, không đồng nhất với khoảng ngày bắt đầu/kết thúc đơn. Nếu thiếu kết quả, mở Đơn từ kiểm tra tình trạng chính thức.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tra từng ngày được duyệt từ ô đơn từ trên bảng chấm công ở đâu?",
+      "Xem số công đúng ca của đơn đã duyệt thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7615",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã lọc phòng ban ở bảng công quản lý, mở danh sách nhân sự đi muộn/về sớm lại hiện rộng hơn, vì sao?",
+    "answerVi": "Ngăn chi tiết đi muộn/về sớm giữ kỳ tháng, năm và ca của màn chính nhưng có bộ lọc tên, phòng ban riêng, khởi tạo trống khi mở. Chọn lại phòng ban và tên cần đối chiếu trong ngăn đó; không mặc định nó đã kế thừa mọi bộ lọc trang ngoài.",
+    "tags": [
+      "chấm công",
+      "đối soát bảng công"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc danh sách đi muộn theo phòng ban ở cửa sổ chi tiết có cần chọn lại không?",
+      "Báo cáo chi tiết đi muộn hiện nhân viên ngoài phòng đã lọc trên bảng công?"
+    ]
+  },
+  {
+    "id": "vi-7616",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi xuất EasyInvoice, vì sao trên dữ liệu hóa đơn địa chỉ bên mua có thể giống phương thức thanh toán?",
+    "answerVi": "Ở phần chuẩn bị dữ liệu EasyInvoice đã đối chiếu, trường địa chỉ bên mua hiện lấy tên phương thức thanh toán của đơn, nếu tên trống thì lấy giá trị dự phòng Thành Phố Hà Nội. Đây là điểm sai lệch có thể xảy ra giữa dữ liệu đơn và yêu cầu hóa đơn, không phải quy tắc địa chỉ đúng. Nếu gặp, giữ chứng từ và nhờ hỗ trợ đối soát trước khi xử lý tiếp.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "EasyInvoice xuất hóa đơn địa chỉ khách thành tên cách thanh toán vì sao?",
+      "Địa chỉ trên hóa đơn EasyInvoice không khớp hồ sơ khách thì kiểm tra dữ liệu gì?"
+    ]
+  },
+  {
+    "id": "vi-7617",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "EasyInvoice có ô ký hiệu hóa đơn và Serial mặc định riêng hay chỉ một trường như M-Invoice?",
+    "answerVi": "Trong Cài đặt → Tích hợp → Tích hợp hóa đơn điện tử, EasyInvoice có cả Ký hiệu hóa đơn và Serial mặc định; M-Invoice có Serial mặc định. Đối chiếu cả hai mục của EasyInvoice với cấu hình doanh nghiệp tại nhà cung cấp thay vì thay đổi một ô theo suy đoán.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "EasyInvoice sao có hai ô ký hiệu và serial?",
+      "Thiết lập ký hiệu EasyInvoice và M-Invoice có giống nhau không?"
+    ]
+  },
+  {
+    "id": "vi-7618",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn có phương thức thanh toán riêng, dữ liệu gửi M-Invoice và WinInvoice có sử dụng tên đó giống EasyInvoice không?",
+    "answerVi": "Không giống nhau. M-Invoice gửi tên thanh toán cố định TM/CK; WinInvoice gửi Tiền mặt/Chuyển khoản. EasyInvoice gửi tên phương thức trên đơn, nếu trống dùng Tiền mặt/Chuyển khoản. Đây là dữ liệu do Getfly chuẩn bị, không phải xác nhận nội dung bản hóa đơn cuối cùng. Đối chiếu với bên phát hành nếu có khác biệt.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn chọn chuyển khoản mà M-Invoice nhận TM/CK là sao?",
+      "EasyInvoice và WinInvoice lấy phương thức thanh toán trên đơn khác nhau như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7619",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày phát sinh của EasyInvoice và ngày lập M-Invoice lấy ngày đơn bán hay ngày lập yêu cầu?",
+    "answerVi": "Luồng chuẩn bị dữ liệu EasyInvoice và M-Invoice dùng ngày hiện tại lúc tạo yêu cầu hóa đơn, không lấy ngày đơn bán. Với WinInvoice cũng dùng ngày hiện tại cho ngày hóa đơn, nhưng ngày tham chiếu lấy ngày đơn bán. Khi so chứng từ khác ngày đơn, kiểm tra hai loại ngày riêng.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn bán hôm qua hôm nay tạo M-Invoice thì ngày hóa đơn lấy lúc nào?",
+      "WinInvoice có ngày hóa đơn và ngày tham chiếu khác nhau không?"
+    ]
+  },
+  {
+    "id": "vi-7620",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng tiền chưa VAT gửi M-Invoice ở cấp hóa đơn có trừ luôn vận chuyển và lắp đặt không?",
+    "answerVi": "Giá trị tổng chưa VAT của M-Invoice được lấy bằng tổng thanh toán trừ tiền VAT toàn đơn. Một giá trị tiền hàng riêng được tính bằng tổng thanh toán trừ VAT, trừ vận chuyển, trừ lắp đặt rồi cộng lại chiết khấu toàn đơn. Hai số có thể khác nhau; đối chiếu đúng trường, không dùng thay nhau.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "M-Invoice gửi tổng trước VAT và tiền hàng có công thức giống nhau không?",
+      "Vận chuyển và lắp đặt ảnh hưởng hai khoản tổng của M-Invoice thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7621",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tiền chưa VAT từng dòng gửi M-Invoice và WinInvoice có trừ chiết khấu dòng giống nhau không?",
+    "answerVi": "Không. M-Invoice gửi tiền dòng chưa VAT bằng tiền gốc dòng trừ chiết khấu tiền của dòng; WinInvoice gửi tiền gốc dòng và gửi chiết khấu tiền riêng. Cả hai có trường thuế và giảm giá riêng. Đây là cách biểu diễn đầu vào, không kết luận nhà cung cấp tính sai hay đúng chỉ dựa trên khác biệt đó.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "M-Invoice so với WinInvoice nhận giá trước VAT dòng đã trừ giảm chưa?",
+      "Sao hai nhà cung cấp hóa đơn nhận tiền dòng khác khi có chiết khấu?"
+    ]
+  },
+  {
+    "id": "vi-7622",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tên hàng có biến thể màu sắc kích thước khi gửi M-Invoice, WinInvoice hoặc EasyInvoice được ghi thế nào?",
+    "answerVi": "Ba luồng đều ghép tên sản phẩm với các giá trị thuộc tính biến thể có tên thuộc tính, nếu có, thành phần mô tả ở dòng hàng. Giá trị biến thể được ghép danh sách dưới tên sản phẩm. Đây là dữ liệu tên gửi đi; kiểm tra mẫu xem hóa đơn của nhà cung cấp để xác nhận cách trình bày.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "M-Invoice có gửi tên màu size của biến thể ngoài tên hàng không?",
+      "EasyInvoice và WinInvoice nối thông tin biến thể vào tên sản phẩm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7623",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Phí vận chuyển và phí lắp đặt có được biểu diễn thành dòng riêng khi lập EasyInvoice và WinInvoice không?",
+    "answerVi": "Có. Nếu số tiền tương ứng lớn hơn 0, dữ liệu gửi EasyInvoice và WinInvoice thêm từng dòng phí với số lượng 1, đơn vị Lần và phần VAT của dòng bằng 0. Đây chỉ là cách Getfly chuẩn bị dữ liệu, không thay cho quy định thuế hay kiểm tra hóa đơn chính thức.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "EasyInvoice sao có hai dòng phí riêng ngoài danh sách hàng?",
+      "WinInvoice có gửi dòng phí vận chuyển khi giá trị phí bằng 0 không?"
+    ]
+  },
+  {
+    "id": "vi-7624",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chiết khấu toàn đơn và chiết khấu từng dòng khi chuyển EasyInvoice được thể hiện ra sao?",
+    "answerVi": "Chiết khấu từng dòng đi kèm tỷ lệ giảm và số tiền giảm của chính dòng hàng. Khi chiết khấu toàn đơn lớn hơn 0, Getfly thêm dòng riêng Chiết khấu toàn hóa đơn, không tính phí vận chuyển và phí lắp đặt, theo cấu trúc dữ liệu của EasyInvoice. Kiểm tra cả hai cấp khi đối soát, không mặc định dòng riêng là giảm thêm lần thứ hai.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "EasyInvoice sao có thêm dòng chiết khấu toàn hóa đơn ngoài chiết khấu hàng?",
+      "Có giảm giá từng sản phẩm và tổng đơn thì dữ liệu EasyInvoice tách hai cấp thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7625",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng tiền VAT gửi ở phần tổng WinInvoice có lấy tiền VAT toàn đơn giống EasyInvoice không?",
+    "answerVi": "Không giống. WinInvoice cộng tiền VAT của từng dòng hàng để ra giá trị VAT phần tổng, còn EasyInvoice dùng tiền VAT toàn đơn. WinInvoice cũng lập dòng riêng cho VAT toàn đơn nếu giá trị này dương. Khi các khoản khác nhau, cần đối soát từng thành phần hóa đơn, không chỉ nhìn một số tổng.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "WinInvoice VAT phần tổng lấy thuế sản phẩm hay thuế chung của đơn?",
+      "So tổng VAT WinInvoice với EasyInvoice thì có thể khác do lấy số gì?"
+    ]
+  },
+  {
+    "id": "vi-7626",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hồ sơ khách chưa có mã số thuế, để trống mã số thuế khi lập EasyInvoice hoặc M-Invoice từ đơn được không?",
+    "answerVi": "Ở luồng lập hóa đơn gốc đã đối chiếu, nếu hồ sơ khách không có mã số thuế, yêu cầu phải có mã số thuế được nhập. Nếu hồ sơ có mã, Getfly dùng mã nhập nếu có, nếu không dùng mã từ hồ sơ. Đây là điều kiện phần mềm của hai tích hợp, không phải kết luận nghiệp vụ thuế; dùng thông tin hợp lệ và nhờ hỗ trợ nếu trường hợp khách không có mã.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "EasyInvoice báo thiếu mã số thuế dù đã chọn khách là vì sao?",
+      "M-Invoice khách thiếu MST thì CRM có tự bỏ qua validation không?"
+    ]
+  },
+  {
+    "id": "vi-7627",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Trạng thái",
+    "questionVi": "Lập thay thế EasyInvoice, M-Invoice hoặc WinInvoice thành công thì Getfly tạo thêm bản ghi liên kết hay cập nhật bản ghi đã có?",
+    "answerVi": "Luồng ghi nhận thay thế thành công của ba nhà cung cấp cập nhật bản ghi hóa đơn liên kết đã có trên đơn, với nhãn Thay thế. Không nên dùng việc không tăng số bản ghi liên kết làm căn cứ kết luận thay thế thất bại. Tra hóa đơn đã liên kết và đối chiếu bản gốc, bản thay thế bên phát hành để xác nhận đầy đủ.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Thay thế M-Invoice xong vẫn chỉ thấy một liên kết hóa đơn trên đơn bán vì sao?",
+      "EasyInvoice WinInvoice thay thế thành công có tạo dòng liên kết thứ hai trong CRM không?"
+    ]
+  },
+  {
+    "id": "vi-7628",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thông tin tham chiếu chứng từ cũ gửi khi thay thế M-Invoice và WinInvoice có giống nhau không?",
+    "answerVi": "M-Invoice bổ sung tham chiếu hóa đơn gốc vào dữ liệu thay thế. WinInvoice truyền tham chiếu cùng các dữ liệu mã, ký hiệu và loại hóa đơn cũ. Cả hai phụ thuộc bản hóa đơn đã liên kết đúng đơn; đối chiếu đúng nhà cung cấp và chứng từ cũ trước khi thao tác thay thế.",
+    "tags": [
+      "hóa đơn điện tử",
+      "EasyInvoice",
+      "M-Invoice",
+      "WinInvoice"
+    ],
+    "alternativeQuestionsVi": [
+      "M-Invoice và WinInvoice dùng dữ liệu hóa đơn gốc nào khi thay thế?",
+      "Vì sao đổi hóa đơn WinInvoice cần đối chiếu lại thông tin ký hiệu chứng từ cũ?"
+    ]
+  },
+  {
+    "id": "vi-7629",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Mẫu cá nhân trong thư viện Mẫu quy trình công việc có hiện cả mẫu mình tạo nhưng đã chia sẻ cho mọi người không?",
+    "answerVi": "Mẫu cá nhân lọc mẫu do mình tạo và có phạm vi riêng tư. Mẫu đã chuyển sang phạm vi mọi người thuộc nhóm Mẫu chung. Nếu muốn xem các mẫu được phép dùng từ nhiều phạm vi, mở Tất cả.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi tạo mẫu rồi chia sẻ chung, sao không còn thấy ở tab Mẫu cá nhân?",
+      "Mẫu cá nhân là mọi mẫu mình tạo hay chỉ những mẫu để dùng riêng?"
+    ]
+  },
+  {
+    "id": "vi-7630",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Mẫu chia sẻ và Mẫu chung trong thư viện quy trình khác gì nhau?",
+    "answerVi": "Mẫu chia sẻ gồm mẫu có phạm vi chia sẻ cho một số người, do mình tạo hoặc mình thuộc danh sách được chọn. Mẫu chung theo phạm vi mọi người. Chọn đúng tab để tìm, không suy quyền chỉnh sửa từ việc mẫu xuất hiện.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu được chia sẻ riêng cho tôi khác thư viện chung ở đâu?",
+      "Muốn xem mẫu một đồng nghiệp chia sẻ cho một số người, tìm ở tab nào?"
+    ]
+  },
+  {
+    "id": "vi-7631",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gõ tên một mẫu quy trình vào ô Tìm kiếm mẫu quy trình nhưng không ra, nên kiểm tra gì?",
+    "answerVi": "Màn thư viện đã kiểm tra dùng ô này để tìm theo tên Nhóm quy trình, rồi hiển thị mẫu trong các nhóm tìm được. Tên mẫu không nhất thiết khớp tên nhóm. Hãy tìm theo tên nhóm, chọn đúng tab chia sẻ và trạng thái.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tìm đúng tên mẫu nhưng thư viện không hiện kết quả?",
+      "Ô tìm kiếm ở cột Nhóm quy trình đang tìm tên nhóm hay tên mỗi thẻ mẫu?"
+    ]
+  },
+  {
+    "id": "vi-7632",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn tạo Nhóm quy trình ở cấp gốc thì có bắt buộc chọn nhóm cha không?",
+    "answerVi": "Không. Trong Thêm nhóm quy trình, nhập tên nhóm; bỏ trống nhóm cha nếu muốn tạo cấp gốc. Nếu chọn cha, nhóm sẽ nằm ở nhánh đó. Kiểm tra cây sau khi lưu.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm quy trình bắt buộc đặt trong một thư mục cha không?",
+      "Bỏ mục nhóm cha khi tạo nhóm mẫu thì nhóm hiện ở cấp nào?"
+    ]
+  },
+  {
+    "id": "vi-7633",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang mở một nhóm quy trình rồi bấm Thêm quy trình thì nhóm của mẫu mới có được điền trước không?",
+    "answerVi": "Có. Khi đã chọn một nhóm, nút Thêm quy trình chuyển mẫu mới sang biểu mẫu với nhóm được chọn làm giá trị gợi ý. Kiểm tra lại nhóm trước lưu, nhất là khi cần đặt mẫu ở nhóm khác.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm thêm mẫu ngay trong nhóm Kho vận có tự chọn Kho vận làm nhóm ban đầu không?",
+      "Tạo mẫu từ nhóm đang xem khác mở biểu mẫu mới không chọn nhóm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7634",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Phân quyền",
+    "questionVi": "Người có quyền xem tất cả công việc có thể thấy nút sửa Nhóm quy trình của người khác không?",
+    "answerVi": "Có thể. Quy tắc hiển thị sửa Nhóm quy trình xét người tạo nhóm hoặc quyền xem tất cả công việc. Đây là nhóm chứa mẫu, không phải quyền sửa nội dung từng mẫu. Mở đúng nhóm đang dùng và kiểm tra quyền hiện có.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tôi sửa được tên nhóm mẫu của đồng nghiệp nhưng không sửa được các mẫu bên trong?",
+      "Quyền chỉnh tên thư mục mẫu có khác quyền sửa quy trình gốc không?"
+    ]
+  },
+  {
+    "id": "vi-7635",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Phân quyền",
+    "questionVi": "Có nút sửa Nhóm quy trình thì có mặc nhiên có nút xóa nhóm của người khác không?",
+    "answerVi": "Không. Hai nút được xét riêng; quy tắc hiển thị nút xóa nhóm dành cho người tạo nhóm. Quyền xem tất cả có thể giúp sửa nhóm nhưng không đồng nghĩa được xóa. Nhờ người có trách nhiệm xử lý thay vì suy từ nút sửa.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao nhóm mẫu hiện bút chỉnh sửa nhưng không có thùng rác?",
+      "Sửa nhóm của đồng nghiệp được có nghĩa được xóa nhóm đó không?"
+    ]
+  },
+  {
+    "id": "vi-7636",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa một Nhóm quy trình cha có làm các nhóm con biến mất khỏi danh sách Đang dùng không?",
+    "answerVi": "Có. Luồng xóa nhóm xử lý cả các nhóm con còn hiệu lực của nhánh. Rà cây và các nhóm con trước khi xác nhận; sau đó kiểm tra danh sách Đã xóa. Không suy từ xóa nhóm rằng những công việc thật đã tạo từ mẫu bị xóa theo.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa nhóm mẫu cấp trên thì các nhóm con có được đẩy lên gốc để giữ lại không?",
+      "Tại sao xóa một thư mục quy trình làm cả nhánh không còn hiện ở Đang dùng?"
+    ]
+  },
+  {
+    "id": "vi-7637",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi mở danh sách nhóm quy trình Đã xóa, tại sao nhóm trước đây nằm dưới cha nay hiện ở cấp trên?",
+    "answerVi": "Giao diện dựng lại danh sách đã xóa theo các nhóm đang có trong kết quả lọc. Nếu nhóm cha không có trong tập này, nhóm con được trình bày ở cấp gốc để vẫn nhìn thấy. Vị trí hiển thị tạm không chứng minh cấu trúc đã đổi trong dữ liệu.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm con trong danh sách Đã xóa bị mất thụt lề có phải đã tách khỏi cha không?",
+      "Vì sao cây nhóm đã xóa khác cấu trúc cây đang dùng?"
+    ]
+  },
+  {
+    "id": "vi-7638",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi áp dụng mẫu, vì sao đổi Dự án thì lựa chọn Công việc cha bị trống?",
+    "answerVi": "Màn áp dụng xóa Công việc cha đang chọn mỗi khi đổi dự án, vì cha phải thuộc dự án đích. Chọn lại cha trong dự án mới nếu muốn đặt quy trình dưới một đầu việc hiện có; không cần chọn cha nếu tạo các việc cấp gốc.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi dự án đích có giữ công việc cha đã chọn ở dự án cũ không?",
+      "Vì sao ô Chọn công việc bị khóa trước khi chọn dự án?"
+    ]
+  },
+  {
+    "id": "vi-7639",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sau khi áp người liên quan chung cho cây công việc từ mẫu, có sửa một dòng dùng danh sách khác được không?",
+    "answerVi": "Có. Màn vẫn cho chỉnh người liên quan riêng từng dòng sau thao tác áp chung. Lựa chọn chung là thao tác điền giá trị hàng loạt, không khóa mọi việc phải cùng danh sách. Rà phần đã chỉnh riêng trước khi tạo.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn danh sách liên quan chung có khóa ô liên quan trong từng dòng không?",
+      "Muốn một việc con có người liên quan khác mặc định chung thì chỉnh ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7640",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Danh sách mẫu có đủ tên đầu việc nhưng không có người thực hiện ở một dòng, hệ thống có dùng người tạo tự động khi bấm tạo không?",
+    "answerVi": "Màn áp dụng kiểm tra người thực hiện ở từng dòng và dừng nếu thiếu. Điền người phù hợp ở dòng đó hoặc áp chung rồi rà các ngoại lệ. Không trông chờ người tạo tự được gán thay trong bước này.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu người làm tại một công việc con có khiến không tạo được cả bản áp dụng không?",
+      "Tên việc đã đủ nhưng vẫn báo cần người thực hiện, kiểm tra ở bảng nào?"
+    ]
+  },
+  {
+    "id": "vi-7641",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm tạo công việc từ mẫu thành công thì màn chuyển về đâu để kiểm tra các việc vừa sinh?",
+    "answerVi": "Màn chuyển về danh sách Công việc của dự án đã chọn. Kiểm tra đúng dự án, các việc cấp gốc/cha và nhánh con; không mở danh sách mẫu để xác nhận việc mới đã được tạo vì đó là hai loại bản ghi riêng.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "nhóm quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Sau khi tạo từ mẫu cần tìm công việc thật ở thư viện hay dự án đích?",
+      "Thông báo thành công xong, Getfly đưa về màn nào?"
+    ]
+  },
+  {
+    "id": "vi-7642",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tệp nhập bảng giá dành riêng cho POS có hai sheet dữ liệu thì Getfly có đọc cả hai không?",
+    "answerVi": "Không. Mẫu nhập Bảng giá bán lẻ chỉ cho một sheet. Nếu workbook có thêm sheet phụ, chuyển dữ liệu vào một sheet theo đúng mẫu rồi chạy kiểm tra. Quy tắc này riêng cho bảng giá bán lẻ, không phải tệp chính sách giá đơn bán.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập Excel bảng giá bán lẻ hai trang tính có được không?",
+      "Tệp giá POS bị báo nhiều sheet phải xử lý thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7643",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "File nhập giá bán lẻ có 1.000 dòng sản phẩm cộng một dòng tiêu đề thì có vượt giới hạn không?",
+    "answerVi": "Có theo bản khảo sát: kiểm tra tối đa 1.000 hàng đọc từ sheet, gồm dòng tiêu đề. Một bảng có 1.000 hàng dữ liệu cộng tiêu đề vượt giới hạn. Giữ tối đa 999 hàng dữ liệu trên một tệp và xem lại số hàng được đọc.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập giá POS tối đa bao nhiêu dòng chưa kể tiêu đề?",
+      "Vì sao file 1000 món trong bảng giá bán lẻ bị báo vượt số dòng?"
+    ]
+  },
+  {
+    "id": "vi-7644",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Cài đặt",
+    "questionVi": "Sản phẩm bán lẻ không có biến thể thì có thể bỏ hẳn cột Thuộc tính trong mẫu nhập giá không?",
+    "answerVi": "Không. Tiêu đề Thuộc tính vẫn là một trong các cột bắt buộc cùng Mã sản phẩm, Tên sản phẩm, Giá và Chiết khấu. Dòng hàng không có biến thể có thể để ô thuộc tính trống, nhưng giữ tiêu đề đúng mẫu.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Không dùng màu cỡ có phải giữ cột thuộc tính khi tải bảng giá POS?",
+      "Cột bắt buộc trong file giá bán lẻ gồm các cột nào?"
+    ]
+  },
+  {
+    "id": "vi-7645",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sản phẩm đã quản lý theo màu và cỡ, nhập giá bán lẻ không điền thuộc tính có lấy được giá chung không?",
+    "answerVi": "Không theo bước kiểm tra tệp. Với mã đã có biến thể, ô thuộc tính trống bị báo lỗi. Điền tổ hợp màu/cỡ đúng dòng muốn định giá; không coi giá chung là một dòng thay thế cho các biến thể.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "File bảng giá POS báo mã đã có thuộc tính, cần bổ sung gì?",
+      "Có thể để trống thuộc tính của sản phẩm có variant khi import giá bán lẻ?"
+    ]
+  },
+  {
+    "id": "vi-7646",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hai dòng cùng mã áo trong Excel giá bán lẻ, một dòng có Màu và Cỡ, dòng kia chỉ có Màu, có hợp lệ không?",
+    "answerVi": "Các dòng cùng mã và có thuộc tính phải có cùng bộ nhóm thuộc tính. Có thể khác giá trị màu hoặc cỡ, nhưng không bỏ nhóm Cỡ ở một dòng nếu dòng kia dùng cả hai. Dùng các giá trị đã khai báo trong danh mục và định dạng đúng mẫu.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Các dòng giá POS cùng mã có thể dùng bộ thuộc tính khác nhau không?",
+      "Bảng giá bán lẻ báo thuộc tính sản phẩm cùng mã phải giống nhau là lỗi gì?"
+    ]
+  },
+  {
+    "id": "vi-7647",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mã sản phẩm có dấu cách trong danh mục lại báo sai định dạng khi tải bảng giá bán lẻ, vì sao?",
+    "answerVi": "Bước kiểm tra riêng của mẫu bảng giá bán lẻ yêu cầu mã gồm chữ cái không dấu, chữ số, gạch dưới hoặc gạch ngang. Mã có dấu cách có thể không qua kiểm tra dù đã có trong danh mục. Đối chiếu mã gốc và dùng chức năng danh mục phù hợp, không tự đổi mã trong file để tránh tạo nhầm mặt hàng.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng giá bán lẻ chấp nhận ký tự nào trong mã sản phẩm?",
+      "Mã hàng có khoảng trắng import giá POS bị lỗi phải làm gì?"
+    ]
+  },
+  {
+    "id": "vi-7648",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Cài đặt",
+    "questionVi": "Nhập bảng giá bán lẻ có mã chưa có trong danh mục thì có tự tạo sản phẩm không?",
+    "answerVi": "Có nhánh tạo sản phẩm mới theo mã, tên và thuộc tính trong tệp nếu người nhập đủ quyền tạo. Giá và giảm giá được ghi vào dòng bảng giá riêng. Nếu không có quyền hoặc tạo lỗi, mặt hàng có thể bị bỏ qua. Rà mã cẩn thận để không tạo thêm hàng do gõ nhầm.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Import giá POS có tạo luôn mã sản phẩm mới không?",
+      "File bảng giá bán lẻ có mã chưa tồn tại xử lý ra sao?"
+    ]
+  },
+  {
+    "id": "vi-7649",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sửa tên sản phẩm trong file nhập giá POS có chỉ đổi tên ở bảng giá không?",
+    "answerVi": "Không. Với mã đã tồn tại, quá trình nhập có nhánh cập nhật danh mục sản phẩm bằng mã, tên và thuộc tính, nếu người nhập được phép và sản phẩm mở khóa. Đây không phải chỉ sửa một giá riêng cho quầy. Giữ nguyên tên và tổ hợp đang dùng nếu chỉ định đổi giá.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập bảng giá bán lẻ có cập nhật tên ở danh mục sản phẩm luôn không?",
+      "Tại sao tên hàng trong danh mục đổi sau nhập giá bán lẻ?"
+    ]
+  },
+  {
+    "id": "vi-7650",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền nhập bảng giá bán lẻ nhưng không có quyền thêm sản phẩm thì mã mới trong tệp có được tạo không?",
+    "answerVi": "Không. Khi gặp mã chưa tồn tại, nghiệp vụ kiểm tra quyền tạo sản phẩm riêng. Nếu thiếu quyền thì không tạo mã đó và báo lỗi/bỏ qua mặt hàng. Việc kiểm tra tệp thành công không thay thế quyền tạo danh mục.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "phan-quyen"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền nhập giá POS có kiêm quyền tạo mặt hàng mới không?",
+      "Tải bảng giá bán lẻ thấy mã mới bị bỏ qua do quyền sản phẩm"
+    ]
+  },
+  {
+    "id": "vi-7651",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi bấm nhập Excel ở bảng giá bán lẻ, kiểm tra file xong có dừng ở bản xem trước để duyệt thêm không?",
+    "answerVi": "Không theo màn nhập khảo sát. Sau bước kiểm tra thành công, giao diện gọi tiếp thao tác nhập thực tế và tải lại danh sách. Kiểm tra file trước khi bấm, đừng coi nút nhập là bước thử không thay đổi dữ liệu.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "nhap-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải bảng giá POS có bước xem thử riêng trước khi lưu không?",
+      "Nhập giá bán lẻ kiểm tra hợp lệ rồi có tự áp lưu dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-7652",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đang tìm riêng mã hàng A trên chi tiết bảng giá bán lẻ, bấm Xuất Excel có chỉ lấy mã A không?",
+    "answerVi": "Không bảo đảm. Màn danh sách chi tiết dùng bộ lọc mã và tên sản phẩm, nhưng nút xuất gửi riêng bảng giá đang mở. Tệp có thể gồm các dòng khác của bảng giá. Kiểm tra lọc lại trong Excel trước khi đối soát hoặc gửi đi.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất bảng giá bán lẻ có giữ lọc mã/tên đang xem không?",
+      "Excel của giá POS chứa nhiều mã dù màn chỉ lọc một mã vì sao?"
+    ]
+  },
+  {
+    "id": "vi-7653",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mã hàng đổi tên hoặc nhóm trong danh mục, xuất Excel bảng giá bán lẻ lấy thông tin cũ hay hiện tại?",
+    "answerVi": "Bảng xuất lấy giá, giảm giá và tổ hợp thuộc tính từ các dòng bảng giá, nhưng mã, tên, nhóm và đơn vị từ danh mục sản phẩm được truy xuất khi xuất. Vì vậy đổi tên hoặc nhóm có thể đổi nhãn trong file kể cả giá không đổi. Không coi file là ảnh chụp lịch sử hoàn chỉnh của danh mục.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên nhóm và đơn vị trên file giá POS lấy theo dữ liệu khi lập hay lúc xuất?",
+      "Xuất bảng giá bán lẻ có dùng tên sản phẩm hiện tại không?"
+    ]
+  },
+  {
+    "id": "vi-7654",
+    "moduleNameVi": "Bảng giá bán lẻ",
+    "questionType": "Trạng thái",
+    "questionVi": "Sửa ngày kết thúc bảng giá bán lẻ bằng ngày bắt đầu có bị báo thời gian sai không?",
+    "answerVi": "Điều kiện ngày trên màn sửa chỉ báo lỗi khi ngày bắt đầu lớn hơn ngày kết thúc, nên cùng ngày không bị từ chối bởi riêng điều kiện này. Còn phải thỏa các điều kiện khác (kho, mặc định, trạng thái). Không suy ra công tắc áp dụng sẽ tự tắt theo ngày.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "thoi-han"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng giá POS có thể khai báo thời hạn đúng một ngày không?",
+      "Giá bán lẻ ngày đầu và ngày cuối trùng nhau có qua kiểm tra ngày?"
+    ]
+  },
+  {
+    "id": "vi-7655",
+    "moduleNameVi": "Sản phẩm",
+    "questionType": "Phân quyền",
+    "questionVi": "Vào chi tiết sản phẩm mà thiếu tab Hợp đồng bán hoặc Đơn mua, có phải mã chưa phát sinh chứng từ không?",
+    "answerVi": "Không nhất thiết. Các tab Đơn mua, Đơn bán, Hợp đồng mua, Hợp đồng bán hiện theo quyền truy cập tương ứng. Thiếu quyền có thể làm mất tab ngay cả khi mã đã có chứng từ. Xin quản trị viên kiểm tra quyền nghiệp vụ phù hợp trước khi kết luận.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "chi-tiet"
+    ],
+    "alternativeQuestionsVi": [
+      "Chi tiết sản phẩm không thấy tab chứng từ mua bán vì sao?",
+      "Tab đơn hàng và hợp đồng của sản phẩm phụ thuộc quyền gì?"
+    ]
+  },
+  {
+    "id": "vi-7656",
+    "moduleNameVi": "Sản phẩm",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong chi tiết sản phẩm, tab đơn hàng mặc định tháng này còn tab hợp đồng mặc định kỳ nào?",
+    "answerVi": "Tab Đơn mua/Đơn bán khởi tạo kỳ tháng này và lọc ngày đơn; tab Hợp đồng mua/bán khởi tạo Tất cả và lọc ngày hợp đồng nếu đổi kỳ, không phải ngày hiệu lực. Kiểm tra kỳ trước khi kết luận mã không có chứng từ.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "chi-tiet"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao đơn hàng trong tab sản phẩm ít nhưng hợp đồng lại nhiều hơn?",
+      "Kỳ lọc mặc định đơn hàng và hợp đồng tại chi tiết sản phẩm có giống nhau?"
+    ]
+  },
+  {
+    "id": "vi-7657",
+    "moduleNameVi": "Sản phẩm",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tab Tồn kho trong chi tiết sản phẩm có cho thấy tồn thực tế và tồn khả dụng riêng từng kho không?",
+    "answerVi": "Có. Tab này lấy dữ liệu của mã sản phẩm đang xem và hiển thị từng kho cùng hai cột thực tế, khả dụng. Không lấy một số chung duy nhất cho toàn bộ kho. Để đối chiếu từng biến thể hoặc chứng từ, mở thêm màn kho phù hợp.",
+    "tags": [
+      "san-pham",
+      "ban-le",
+      "chi-tiet"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem tồn thực tế và khả dụng theo kho của riêng một sản phẩm ở đâu?",
+      "Chi tiết hàng có bảng tồn theo kho hay chỉ tổng tồn?"
+    ]
+  },
+  {
+    "id": "vi-7658",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Tải mẫu Excel danh mục Ngành nghề của khách hàng từ đâu?",
+    "answerVi": "Vào Cài đặt hệ thống, phần CRM/Khách hàng, mở Cấu hình ngành nghề. Bấm nút nhập danh mục rồi chọn tải mẫu ngay trong khung nhập. Mẫu tạo sẵn hai cột tên ngành và mã ngành; không dùng mẫu nhập hồ sơ khách hàng thay thế.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn nhập nhiều ngành nghề cùng lúc thì tải mẫu trên màn nào?",
+      "File mẫu danh sách ngành nghề có tải ở Cấu hình ngành nghề không?"
+    ]
+  },
+  {
+    "id": "vi-7659",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao nhập Excel Ngành nghề chỉ có cột tên mà không có mã lại bị lỗi dù thêm tay không cần gõ mã?",
+    "answerVi": "Mẫu Excel yêu cầu cả tên ngành và mã ngành. Khi thêm tay, giao diện tự tạo mã theo tên và khóa ô mã; điều đó không có nghĩa bộ nhập Excel sẽ tự sinh mã nếu bỏ cột mã. Giữ đủ hai cột của mẫu.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm ngành nghề bằng tay tự có mã, nhập file có được bỏ mã không?",
+      "File danh mục ngành chỉ có tên không có mã xử lý thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7660",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có 1.000 ngành cần nhập và một dòng tiêu đề, vì sao hệ thống báo vượt số dòng?",
+    "answerVi": "Luồng nhập ngành nghề kiểm tra tối đa 1.000 dòng mà bộ đọc Excel nhận, trước khi tách tiêu đề. Vì vậy mẫu có 1.000 dòng ngành cộng một dòng tiêu đề có thể vượt ngưỡng; chia tệp, mỗi tệp để tối đa 999 dòng dữ liệu và một tiêu đề.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Giới hạn 1000 của nhập ngành nghề tính cả dòng tiêu đề à?",
+      "Có 1000 mã ngành thì nên chia bao nhiêu tệp Excel?"
+    ]
+  },
+  {
+    "id": "vi-7661",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "File danh mục Ngành nghề có hai sheet nhưng sheet thứ hai để trống, có vẫn nhập được không?",
+    "answerVi": "Không. Bộ kiểm tra xét số trang tính của file, tối đa một trang. Giữ đúng trang có mẫu và các ngành cần nhập, xóa trang tính dư trước khi thử lại.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel nhập ngành nghề cho phép bao nhiêu sheet?",
+      "Tại sao tệp ngành nghề có worksheet phụ rỗng bị từ chối?"
+    ]
+  },
+  {
+    "id": "vi-7662",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu nhập ngành nghề trùng mã đang dùng mà chưa chọn ghi đè, có phải CRM tự bỏ dòng trùng và vẫn nhập các dòng còn lại không?",
+    "answerVi": "Không mặc định. Tại bước kiểm tra, mã đang tồn tại khi chưa bật ghi đè là lỗi; nếu file còn dòng lỗi thì chưa chuyển sang nhập. Hãy loại dòng đã tồn tại khỏi tệp nếu chỉ muốn thêm mới, hoặc đối chiếu đúng mã trước khi chủ động chọn ghi đè.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên ngành khác nhưng mã đã tồn tại, bỏ chọn ghi đè thì có nhập thêm không?",
+      "File ngành nghề bị lỗi mã có sẵn, các mã mới đã được tạo chưa?"
+    ]
+  },
+  {
+    "id": "vi-7663",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn đổi tên ngành nghề bằng Excel mà giữ nguyên mã đang dùng thì xác định dòng như thế nào?",
+    "answerVi": "Tệp cập nhật tìm ngành đang có theo mã. Điền đúng mã đã lưu, tên mới và chọn ghi đè; người thực hiện cần quyền phù hợp. File đó cập nhật bản ghi cùng mã thay vì tạo thêm ngành chỉ vì tên thay đổi. So lại danh sách sau nhập.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Có đổi tên nhiều ngành nghề theo mã cũ trong một file được không?",
+      "Ghi đè ngành nghề bằng Excel ghép theo tên hay theo mã ngành?"
+    ]
+  },
+  {
+    "id": "vi-7664",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi tên ngành nghề bằng tay khác với cập nhật tên qua Excel về mã ngành thế nào?",
+    "answerVi": "Trên màn sửa tay, gõ tên mới sẽ cập nhật mã gợi ý theo tên và ô mã bị khóa. Với Excel, giữ mã đã lưu để ghép bản ghi rồi đổi tên bằng chế độ ghi đè. Kiểm tra mã cuối cùng sau mỗi cách làm trước khi dùng cho các tệp nhập sau.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa tên ngành trong giao diện có làm mã gợi ý đổi theo không?",
+      "Muốn giữ mã ngành khi đổi tên nên chú ý điểm khác giữa sửa tay và nhập Excel nào?"
+    ]
+  },
+  {
+    "id": "vi-7665",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Tự động hóa",
+    "questionVi": "Bấm Tiếp theo ở khung nhập Excel danh mục Ngành nghề xong có cần xác nhận lần hai để lưu không?",
+    "answerVi": "Nếu file vượt qua kiểm tra, màn hình tự chuyển sang bước kết quả và bắt đầu nhập. Không coi nút Tiếp theo chỉ mở bản xem trước. Chỉ tải file đã chuẩn bị xong rồi kiểm tra số tạo mới, cập nhật và bỏ qua.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Kiểm tra file ngành nghề hợp lệ thì hệ thống tự nhập luôn không?",
+      "Nút Tiếp theo của nhập danh mục ngành có ghi dữ liệu ngay khi file hợp lệ không?"
+    ]
+  },
+  {
+    "id": "vi-7666",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Mở danh mục ngành nghề được nhưng tải mẫu hoặc nhập Excel bị từ chối thì kiểm tra gì?",
+    "answerVi": "Quyền truy cập danh mục không đồng nghĩa quyền tạo ngành nghề. Luồng tải mẫu, kiểm tra và nhập danh mục yêu cầu quyền tạo ngành. Nhờ quản trị viên kiểm tra quyền nghiệp vụ phù hợp; không cần thay mẫu nếu lỗi do quyền.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải mẫu nhập ngành nghề có cần quyền thêm mới ngành không?",
+      "Vì sao xem ngành nghề được nhưng không nhập danh mục được?"
+    ]
+  },
+  {
+    "id": "vi-7667",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền thêm ngành nghề mới thì khi chọn ghi đè Excel có được sửa mọi ngành đang có không?",
+    "answerVi": "Không. Khi xử lý một mã đã có, CRM kiểm tra bản ghi trong phạm vi được xem và quyền sửa ngành đó riêng. Vì vậy quyền tạo để nhập file không bảo đảm tất cả dòng ghi đè thành công; kiểm tra quyền và kết quả từng nhóm mã.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền nhập danh mục ngành có thay cho quyền sửa ngành đã tồn tại không?",
+      "File ngành nghề ghi đè hợp lệ nhưng có dòng bỏ qua do quyền sửa vì sao?"
+    ]
+  },
+  {
+    "id": "vi-7668",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Trạng thái",
+    "questionVi": "Mã ngành đã nằm trong danh sách Đã xóa, nhập Excel ghi đè theo mã đó có tự khôi phục ngành cũ không?",
+    "answerVi": "Luồng nhập danh mục tìm mã trong các ngành đang có hiệu lực. Một mã chỉ có ở nhóm Đã xóa không được coi là bản ghi đang dùng để ghi đè; nếu nhập có thể tạo bản ghi mới. Muốn phục hồi đúng bản ghi cũ, dùng thao tác Khôi phục ở danh sách Đã xóa trước, rồi đối chiếu mã.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập lại mã ngành đã xóa có tự đưa ngành cũ trở lại không?",
+      "Ghi đè Excel có tìm trùng trong nhóm ngành nghề đã xóa không?"
+    ]
+  },
+  {
+    "id": "vi-7669",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã xóa ngành cũ, sau đó tạo một ngành mới cùng mã, vì sao không khôi phục được ngành cũ?",
+    "answerVi": "Khôi phục ngành có bước kiểm tra nếu một ngành đang dùng đã có mã đó thì từ chối, để tránh hai ngành đang hoạt động chung mã. Hãy đối chiếu hai bản ghi và chọn cách chuẩn hóa danh mục với quản trị viên; không bấm khôi phục lặp lại.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Khôi phục ngành nghề báo mã đã tồn tại dù ngành cũ đang ở Đã xóa là sao?",
+      "Mã ngành đã dùng lại cho ngành khác thì phục hồi bản ghi cũ có được không?"
+    ]
+  },
+  {
+    "id": "vi-7670",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn đổi thứ tự hiển thị ngành nghề khỏi thứ tự nhập ban đầu thì làm như thế nào?",
+    "answerVi": "Ở danh sách Cấu hình ngành nghề, kéo dòng cần di chuyển lên hoặc xuống vị trí mong muốn. Khi thao tác thành công, thứ tự được lưu cho danh mục và lần tải danh sách tiếp theo đọc theo thứ tự đó. Không cần sửa mã hay tên ngành để sắp xếp.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể kéo sắp thứ tự danh mục ngành thay vì đổi tên không?",
+      "Đổi vị trí ngành nghề trên danh sách có được lưu không?"
+    ]
+  },
+  {
+    "id": "vi-7671",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Muốn xem ai xóa một ngành và lúc nào thì có cần truy lại file Excel từng nhập không?",
+    "answerVi": "Không cần chỉ để xem thông tin xóa. Chuyển danh sách Cấu hình ngành nghề sang Đã xóa; bảng có cột người xóa và ngày xóa của bản ghi. Muốn xác định lần nhập ban đầu hoặc lịch sử chi tiết hơn cần chứng cứ riêng.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách ngành nghề đã xóa có hiển thị người xóa và ngày xóa không?",
+      "Tìm thông tin người xóa ngành nghề ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7672",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhập ngành nghề trả kết quả tạo 8, cập nhật 1 và bỏ qua 1 thì có nên tải lại nguyên 10 dòng không?",
+    "answerVi": "Không. Bộ nhập xử lý từng mã; các dòng tạo và cập nhật thành công có thể đã lưu. Hãy kiểm tra danh mục theo mã, xác định dòng bỏ qua và nguyên nhân rồi chỉ xử lý phần chưa đạt. Tải nguyên file có thể làm các mã đã tạo thành mã trùng hoặc cập nhật ngoài ý muốn.",
+    "tags": [
+      "nganh-nghe",
+      "nhap-excel",
+      "danh-muc-khach-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel ngành nghề tạo được một phần, có phải tất cả bị hủy khi còn dòng bỏ qua không?",
+      "File ngành nghề có cả số tạo, cập nhật, bỏ qua thì đọc kết quả thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7673",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo cáo Tồn kho có 10 hàng thực tế, phiếu nhập dự kiến 4 và phiếu xuất dự kiến 3 của cùng mã không phân loại, khả dụng là bao nhiêu?",
+    "answerVi": "Theo phép tính dự kiến đang xét, tồn khả dụng lấy tồn thực tế cộng nhập chưa hoàn tất và trừ xuất chưa hoàn tất thuộc phạm vi được tính. Nếu 4 và 3 đều là lượng đủ điều kiện, không có chuyển kho hay phát sinh khác, kết quả là 11. Không coi khả dụng là lượng đã thực nhập.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tồn khả dụng của mã thường có thể lớn hơn tồn thực tế khi còn hàng chờ nhập?",
+      "Tồn 10 chờ nhập 4 chờ xuất 3 thì dự kiến còn mấy món?"
+    ]
+  },
+  {
+    "id": "vi-7674",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong Tồn kho, nhập khoảng số lượng từ 10 đến 20 có phải lọc tổng gộp của tất cả các kho đã chọn không?",
+    "answerVi": "Không mặc định. Khoảng số lượng dùng để lọc theo bản ghi tồn của sản phẩm tại kho; không phải phép lọc tổng gộp nhiều kho hoặc tổng khả dụng. Khi đối soát một ngưỡng cụ thể, chọn một kho và kiểm tra các cột Thực tế, Khả dụng riêng.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc tồn 10–20 có dùng số cộng của các kho không?",
+      "Khoảng số lượng trên báo cáo tồn áp vào ô tổng hay dữ liệu tồn theo kho?"
+    ]
+  },
+  {
+    "id": "vi-7675",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lọc báo cáo Tồn kho từ 20 đến 10 và hệ thống báo khoảng số lượng không hợp lệ, cần sửa gì?",
+    "answerVi": "Khi đã nhập cả hai mốc dương, mốc dưới không được lớn hơn mốc trên. Đổi thành khoảng hợp lý, chẳng hạn từ 10 đến 20, chọn kho cần xem rồi tìm kiếm lại.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô Từ số lượng lớn hơn Đến số lượng trên Tồn kho bị chặn vì sao?",
+      "Nhập ngược khoảng tồn cần làm thế nào để xem báo cáo?"
+    ]
+  },
+  {
+    "id": "vi-7676",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Tìm mã chưa nhớ hết trong Báo cáo Tồn kho nên dùng ô Tìm theo tên/mã hay ô Mã sản phẩm riêng?",
+    "answerVi": "Ô Tìm theo tên/mã dò chuỗi có trong tên hoặc mã; ô Mã sản phẩm riêng gửi điều kiện khớp mã. Nếu chỉ nhớ một đoạn, dùng ô tìm chung; nếu biết đúng mã, dùng ô mã riêng để thu hẹp, kiểm tra luôn các bộ lọc khác đang áp dụng.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô Mã sản phẩm và ô tìm chung trong Tồn kho khác nhau thế nào?",
+      "Tại sao tìm theo một phần mã trong ô mã riêng không thấy sản phẩm?"
+    ]
+  },
+  {
+    "id": "vi-7677",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Một biến thể đỏ cỡ M có 4 hàng ở kho A và 7 ở kho B, cột Tổng thực tế của riêng dòng biến thể tính bao nhiêu?",
+    "answerVi": "Dòng biến thể gom số tồn theo cùng phân loại qua các kho đã chọn: 4 + 7 = 11. Cột Khả dụng được cộng riêng từ khả dụng của biến thể ở từng kho. Không lấy tổng của cả mã mẹ thay cho dòng đỏ cỡ M.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng một màu cỡ ở hai kho có cộng vào một dòng tổng biến thể không?",
+      "Tổng của dòng phân loại trong báo cáo tồn tính thế nào khi chọn hai kho?"
+    ]
+  },
+  {
+    "id": "vi-7678",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao báo cáo Tồn kho hiển thị nhiều dòng cùng mã sản phẩm nhưng chỉ số thứ tự xuất hiện ở dòng đầu?",
+    "answerVi": "Với sản phẩm có biến thể, màn tạo dòng riêng cho từng tổ hợp thuộc tính cùng mã sản phẩm. Số thứ tự chỉ hiện ở dòng biến thể đầu để nhận biết cùng một sản phẩm, không phải các dòng sau bị trùng hay mất mã. Đối chiếu theo mã + thuộc tính + kho.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Các dòng cùng mã nhưng khác màu cỡ trong báo cáo tồn có phải sản phẩm bị nhân đôi?",
+      "Vì sao STT không lặp trên từng dòng phân loại sản phẩm?"
+    ]
+  },
+  {
+    "id": "vi-7679",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tệp Excel Tồn kho của sản phẩm có biến thể ghi thuộc tính ở cột nào, có tạo thêm dòng sản phẩm mẹ không?",
+    "answerVi": "Excel đang xét viết một dòng cho từng biến thể, giữ mã mẹ và nối tên thuộc tính/giá trị trong tên sản phẩm. Không ghi thêm dòng tổng sản phẩm mẹ ở cùng nhóm khi đã có các dòng phân loại; hàng Tổng cuối bảng là phần tổng riêng. Không cộng thêm một dòng mẹ tự tạo khi đối chiếu.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất tồn phân loại tìm màu cỡ ở đâu trong tên hàng Excel?",
+      "File tồn có thêm dòng mẹ bên cạnh hết các biến thể không?"
+    ]
+  },
+  {
+    "id": "vi-7680",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trên giao diện Tồn kho một kho hiện 0, nhưng Excel cùng ô kho để trống, có nhất thiết là xuất sai số không?",
+    "answerVi": "Không nhất thiết. Giao diện dùng 0 khi không có dữ liệu tồn tương ứng của kho; Excel có thể để trống nếu không có bản ghi cho sản phẩm hoặc biến thể ở kho đó. Phân biệt ô thiếu dữ liệu với bản ghi thực có trị số 0; kiểm tra đúng kho và mã trước khi kết luận.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao một ô kho trên web hiện số 0 nhưng file Excel lại bỏ trắng?",
+      "Ô trống trong file tồn có phải luôn là thất lạc số lượng không?"
+    ]
+  },
+  {
+    "id": "vi-7681",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Dòng Tổng cuối file Excel Tồn kho lấy tổng các dòng biến thể đã in ra hay cộng bộ số tồn cấp sản phẩm?",
+    "answerVi": "Luồng xuất tính dòng Tổng riêng từ tồn cấp sản phẩm theo kho trong tập dữ liệu báo cáo. Các dòng biến thể riêng lại được tính từ tồn từng biến thể. Không mặc định Tổng là phép cộng cơ học tất cả các dòng chi tiết; nếu lệch, đối chiếu dữ liệu cấp sản phẩm với các phân loại trong cùng kho, tránh sửa số chỉ để khớp.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao hàng tổng trong Excel tồn phân loại cần so thêm số cấp sản phẩm?",
+      "Tổng cuối file tồn lấy từ dữ liệu tổng hợp nào khi các dòng đều là màu cỡ?"
+    ]
+  },
+  {
+    "id": "vi-7682",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm biểu tượng i trên ô khả dụng của một biến thể, bảng chi tiết có tự giới hạn đúng màu cỡ đang bấm không?",
+    "answerVi": "Không ở màn chi tiết được kiểm tra. Màn gọi danh sách chứng từ theo mã sản phẩm và kho; không truyền riêng phân loại đang bấm. Vì vậy cùng mã ở các biến thể khác nhau có thể thấy cùng phạm vi chứng từ. Mở chứng từ gốc để kiểm tra dòng màu cỡ trước khi kết luận chênh một biến thể.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách phiếu sau ô khả dụng của màu M có lọc riêng màu đó không?",
+      "Hai biến thể cùng mã mở biểu tượng i ra cùng phiếu, cần kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-7683",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Biểu tượng i của tồn khả dụng có phải lúc nào cũng hiện khi sản phẩm có tồn dương không?",
+    "answerVi": "Không. Màn hiển thị biểu tượng bên cạnh ô khả dụng khi số thực tế và khả dụng tại kho khác nhau, không căn riêng việc tồn dương. Khi hai số bằng nhau, không suy ra tuyệt đối không có phát sinh chờ; các chiều dự kiến có thể triệt tiêu nhau.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao mã còn tồn nhưng không có nút xem tồn dự kiến?",
+      "Nếu thực tế bằng khả dụng thì màn có hiện thông tin chênh lệch không?"
+    ]
+  },
+  {
+    "id": "vi-7684",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Mở danh sách chứng từ chênh tồn rồi đóng và mở lại, bảng có tải lại dữ liệu hay chỉ dùng kết quả cũ?",
+    "answerVi": "Trong màn đang xét, mỗi khi mở khung chi tiết, hệ thống tải lại danh sách theo mã sản phẩm và kho. Sau khi đồng nghiệp hoàn tất một phiếu, đóng/mở lại để kiểm tra danh sách; làm mới cả báo cáo tồn để so lại hai cột số lượng.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm lại biểu tượng i có lấy mới các phiếu chờ xử lý không?",
+      "Muốn kiểm tra thay đổi ở chi tiết tồn dự kiến có cần mở lại khung không?"
+    ]
+  },
+  {
+    "id": "vi-7685",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ở Thẻ kho, ngày tạo phiếu và ngày nhập/xuất trong bảng lịch sử có hiện cùng một mốc không?",
+    "answerVi": "Hai cột được lấy riêng: ngày tạo từ thời điểm lập bản ghi, ngày nhập/xuất từ ngày chứng từ. Ví dụ lập ngày 2 nhưng ghi chứng từ ngày 1, hai cột có thể khác. Khi đối soát thời gian phát sinh kho, không dùng ngày tạo thay cho ngày chứng từ.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Chi tiết Thẻ kho có tách thời điểm lập và ngày nghiệp vụ không?",
+      "Sao bảng lịch sử kho có hai ngày trên cùng phiếu?"
+    ]
+  },
+  {
+    "id": "vi-7686",
+    "moduleNameVi": "Báo cáo kho và thẻ kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong báo cáo Xuất nhập tồn, đổi tháng hoặc điều kiện sản phẩm mà chưa bấm Tìm kiếm rồi xuất Excel thì tệp theo kỳ nào?",
+    "answerVi": "Nút xuất lấy bộ lọc đang chọn lúc bấm, còn bảng trên màn chỉ cập nhật khi chạy tìm kiếm. Hãy bấm Tìm kiếm, đợi kết quả rồi tải Excel để hai bên cùng kỳ, cùng kho và điều kiện.",
+    "tags": [
+      "phase14-reports",
+      "tồn kho",
+      "thẻ kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất file Xuất nhập tồn có tự dùng kỳ đang chọn dù bảng còn kỳ trước không?",
+      "Sao bảng và Excel Xuất nhập tồn lệch sau khi mới đổi tháng?"
+    ]
   }
 ]
