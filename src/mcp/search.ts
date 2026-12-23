@@ -538,6 +538,54 @@ function salonOverviewHit(query: string): SearchHitVi | undefined {
     referenceId: doc.id, summaryVi: content.replace(/^# [^\n]+\n+/, '').trim(), score: 800 };
 }
 
+
+// Broad requests for a verified named feature should return the curated
+// setup/verification guide, not a single report formula or an unrelated vendor.
+// Narrow questions and existing exact editorial aliases still win.
+const NAMED_OVERVIEWS: ReadonlyArray<{pattern:RegExp;doc:string;section?:RegExp}> = [
+  {pattern:/\bmisa(?: amis(?: ke toan)?)?\b/,doc:'huong-dan-misa-safebooks-hilo',section:/\bmisa\b/},
+  {pattern:/\bsafebooks\b/,doc:'huong-dan-misa-safebooks-hilo',section:/\bsafebooks\b/},
+  {pattern:/\bhilo\b/,doc:'huong-dan-misa-safebooks-hilo',section:/\bhilo\b/},
+  {pattern:/\bsubiz\b/,doc:'huong-dan-subiz-insider-bluesea',section:/^subiz\b/},
+  {pattern:/\binsider\b/,doc:'huong-dan-subiz-insider-bluesea',section:/^insider\b/},
+  {pattern:/\bbluesea\b/,doc:'huong-dan-subiz-insider-bluesea',section:/^bluesea\b/},
+  {pattern:/\bvn\s?post(?: v2)?\b/,doc:'huong-dan-doi-soat-van-chuyen-theo-hang',section:/\bvnpost\b/},
+  {pattern:/\bems\b/,doc:'huong-dan-doi-soat-van-chuyen-theo-hang',section:/^ems\b/},
+  {pattern:/\bnhat tin\b/,doc:'huong-dan-doi-soat-van-chuyen-theo-hang',section:/^nhat tin\b/},
+  {pattern:/\baha\s?move\b/,doc:'huong-dan-doi-soat-van-chuyen-theo-hang',section:/^ahamove\b/},
+  {pattern:/\bspx(?: express)?\b/,doc:'huong-dan-doi-soat-van-chuyen-theo-hang',section:/^spx\b/},
+  {pattern:/\bladi\s?page\b/,doc:'huong-dan-cnv-hana-fchat-ladipage'},
+  {pattern:/\bcnv loyalty\b/,doc:'huong-dan-cnv-hana-fchat-ladipage'},
+  {pattern:/\bhana ai\b/,doc:'huong-dan-cnv-hana-fchat-ladipage'},
+  {pattern:/\bfchat\b/,doc:'huong-dan-cnv-hana-fchat-ladipage'},
+  {pattern:/\b(?:lich di tuyen|dms)\b/,doc:'huong-dan-thiet-lap-lich-di-tuyen'},
+  {pattern:/\b(?:email marketing|email tiep thi|mailgun|smtp|sendgrid|amazon ses)\b/,doc:'huong-dan-tich-hop-email-marketing'},
+  {pattern:/\b(?:sms marketing|sms tiep thi|sms|esms|vietguys|cmc(?: v3)?|fpt(?: v2)?|mobifone(?: v3)?)\b/,doc:'huong-dan-tich-hop-sms-marketing'},
+  {pattern:/\b(?:cloudfone|mitek|mipbx|stringee|oncall cx|omicall)\b/,doc:'huong-dan-tong-dai-theo-hang'},
+];
+const OVERVIEW_WORDS=new Set(['cach','tich','hop','ket','noi','cai','dat','huong','dan','tong','quan','bat','dau','su','dung','lam','the','nao','nhu','gi','la','vao','getfly','crm','dong','bo','khach','hang','tu','lay','du','lieu','ho','tro','chi','toi','minh','xin','cho','biet','thiet','lap','quy','trinh','cac','buoc','co','ban','muon','can','de','va','trien','khai','ve','phan','mem','tren','nhe','a','voi','ra','sao','hay','gioi','thieu','tao','moi','setup','config','cau','hinh','gui','don','van','chuyen','tong','dai','sms','email','v6','goi']);
+function namedGuideOverview(query:string):SearchHitVi|undefined {
+  const normalized=normalizeVi(query);
+  if(isKiotVietTopic(query)||isGoogleSheetTopic(query))return undefined;
+  const candidates=NAMED_OVERVIEWS.filter(row=>row.pattern.test(normalized));
+  if(candidates.length!==1)return undefined;
+  const selected=candidates[0]!;
+  const rest=normalized.replace(new RegExp(selected.pattern.source,'g'),' ').trim();
+  if(!rest.split(/\s+/).filter(Boolean).every(word=>OVERVIEW_WORDS.has(word)))return undefined;
+  const docId='cam-nang-'+selected.doc;
+  const full=getDocContent(docId);
+  if(!full)return undefined;
+  const section=selected.section;
+  const parts=getPlaybookSections().filter(row=>row.id.startsWith(selected.doc+'-'));
+  const focused=section?parts.filter(row=>section.test(normalizeVi(row.headingVi))):[];
+  const common=section?parts.filter(row=>/^(?:tong quan|chon dung noi cau hinh|truoc khi tao van don)$/.test(normalizeVi(row.headingVi))):[];
+  const summary=focused.length
+    ? [...common,...focused].map(row=>row.headingVi+'\n'+row.contentVi).join('\n\n')
+    : full.content.replace(/^# [^\n]+\n+/, '').trim();
+  return {type:'playbook',titleVi:full.entry.titleVi,categoryVi:'Cẩm nang nghiệp vụ',
+    referenceId:docId,summaryVi:summary+'\n\nXem cẩm nang đầy đủ bằng read_doc: '+docId,score:800};
+}
+
 function filterNamedIntegration(query: string, hits: SearchHitVi[]): SearchHitVi[] {
   const kiot = isKiotVietTopic(query), sheet = isGoogleSheetTopic(query);
   if (isKiotVietSalonTopic(query) && !sheet) return hits.filter(h => isKiotVietSalonTopic(h.titleVi + ' ' + h.categoryVi));
@@ -550,7 +598,7 @@ export function searchKnowledgeScopes(
   query: string, scopes: readonly KnowledgeScopeVi[], limit: number,
 ): SearchHitVi[] {
   const hits: SearchHitVi[] = [];
-  const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query)) : undefined;
+  const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query) ?? namedGuideOverview(query)) : undefined;
   if (overview && !getQaIndex().exact.has(qaField(query).normalized)) hits.push(overview);
   for (const scope of scopes) {
     if (scope === 'qa_bank') {

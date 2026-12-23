@@ -201,6 +201,12 @@ function assertKnowledgeCoverage() {
     const phase5Qa = qa.filter(row => Number(row.id.slice(3)) >= 5701 && Number(row.id.slice(3)) <= 5885);
     assert.equal(phase5Qa.length, 185);
     assert.ok(phase5Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
+    const prePhase6 = qa.filter(row => Number(row.id.slice(3)) <= 5885);
+    assert.equal(prePhase6.length, 3803);
+    assert.equal(createHash('sha256').update(JSON.stringify(prePhase6)).digest('hex'), 'bdbb20ae7cbd7bc2f79c8770122610df9c34781b51cf8a10070fcc2842d23125', 'Giữ nguyên nội dung đã nghiệm thu đến lượt 20h.');
+    const phase6Qa = qa.filter(row => Number(row.id.slice(3)) >= 5901 && Number(row.id.slice(3)) <= 6070);
+    assert.equal(phase6Qa.length, 170);
+    assert.ok(phase6Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
     const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
     assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
     assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3236,6 +3242,36 @@ function phase5Probes() {
     }
     return out;
 }
+const broadGuideCases = [
+    ['hướng dẫn tích hợp MISA AMIS', 'Getfly v6: đối soát MISA AMIS Kế toán, Safebooks và Hilo', [['Tích hợp phần mềm khác'], ['duyệt đơn']]],
+    ['cách tích hợp Safebooks', 'Getfly v6: đối soát MISA AMIS Kế toán, Safebooks và Hilo', [['khách hàng'], ['sản phẩm'], ['hóa đơn bán']]],
+    ['thiết lập Subiz', 'Đối soát tích hợp Subiz, Insider và BlueSea', [['Mối quan hệ'], ['Người phụ trách']]],
+    ['hướng dẫn tích hợp Insider', 'Đối soát tích hợp Subiz, Insider và BlueSea', [['chiều'], ['Tên sự kiện']]],
+    ['cách kết nối SPX', 'Tạo và kiểm tra vận đơn VNPost, EMS, Nhất Tín, AhaMove và SPX trong Getfly', [['SPX'], ['mã tham chiếu']]],
+    ['hướng dẫn dùng VnPost V2', 'Tạo và kiểm tra vận đơn VNPost, EMS, Nhất Tín, AhaMove và SPX trong Getfly', [['VnPost V2'], ['trọng lượng']]],
+    ['setup lịch đi tuyến', 'Thiết lập lịch đi tuyến và kiểm tra tiến độ chăm sóc', [['Người phụ trách'], ['Chu kỳ ngày']]],
+    ['cấu hình email marketing', 'Tích hợp Email marketing: SMTP, MailGun và kiểm tra gửi', [['SMTP'], ['MailGun'], ['quản trị']]],
+    ['cách tích hợp gửi SMS', 'Cẩm nang SMS Getfly: eSMS, CMC, VietGuys, FPT và MobiFone', [['Tích hợp SMS Marketing'], ['Lưu cấu hình']]],
+    ['cách tích hợp Ladipage', 'Đối soát tích hợp CNV Loyalty, Hana AI, Fchat và Ladipage', [['Tích hợp phần mềm khác'], ['Request hệ thống']]],
+    ['huong dan tich hop Stringee', 'Đối soát cuộc gọi theo nhà cung cấp tổng đài', [['Tích hợp tổng đài'], ['máy lẻ']]],
+];
+function phase6Probes() {
+    const ranges = [[5901, 5915], [5916, 5940], [5941, 5965], [5966, 5992], [5993, 6018], [6019, 6042], [6043, 6070]];
+    const qa = getQuestionAnswers();
+    const out = [];
+    for (const [firstId, lastId] of ranges) {
+        const rows = qa.filter(row => Number(row.id.slice(3)) >= firstId && Number(row.id.slice(3)) <= lastId);
+        for (const row of [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]]) {
+            out.push({ tool: 'search_qa', args: { query: row.alternativeQuestionsVi[0], limit: 1 }, firstTitleIncludes: row.questionVi, required: [[row.answerVi.slice(0, 85)]] });
+            out.push({ tool: 'search_logic', args: { query: normalizeVi(row.alternativeQuestionsVi[1]), limit: 1 }, firstTitleIncludes: row.questionVi, required: [[row.answerVi.slice(0, 85)]] });
+        }
+    }
+    for (const [query, title, required] of broadGuideCases)
+        for (const tool of ['search_qa', 'search_logic'])
+            out.push({ tool, args: { query, limit: 1 }, firstTitleIncludes: title, required: [...required, ['read_doc']] });
+    out.push({ tool: 'ask_business_rules', args: { topic: 'Công thức tỷ lệ Hoàn thành trên danh sách Lịch đi tuyến', limit: 2 }, required: [['Số lượt hoàn thành hôm nay'], ['Số dòng cần chăm sóc hôm nay']] }, { tool: 'search_screens', args: { query: 'Menu tài khoản Lịch đi tuyến Thêm lịch đi tuyến', limit: 2 }, required: [['Menu tài khoản'], ['Thêm lịch đi tuyến']] }, { tool: 'ask_creation_sources', args: { query: 'Tạo lịch đi tuyến từ danh sách khách hàng', limit: 1 }, required: [['Chọn ít nhất một hồ sơ khách hàng'], ['đang chăm sóc']] });
+    return out;
+}
 function aliasProbes() {
     const out = [];
     for (const rows of getNewQaGroups().values()) {
@@ -3316,7 +3352,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...aliasProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...aliasProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {

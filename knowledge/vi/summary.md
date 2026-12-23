@@ -4,9 +4,9 @@
 - Xử lý lỗi: 191 trường hợp.
 - Cài đặt: 54 lựa chọn.
 - Vòng đời: 21 đối tượng.
-- Nguồn tạo và liên kết: 17 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 9 quy tắc tính toán, 54 cẩm nang.
-- Hỏi đáp: 3803 câu.
+- Nguồn tạo và liên kết: 18 đối tượng.
+- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 11 quy tắc tính toán, 61 cẩm nang.
+- Hỏi đáp: 3973 câu.
 - Nhật ký đối chiếu: 2 mục.
 
 ## Danh mục phân hệ

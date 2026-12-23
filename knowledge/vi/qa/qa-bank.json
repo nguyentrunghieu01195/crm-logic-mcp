@@ -59255,5 +59255,2691 @@
       "Xem báo cáo chiến dịch Getfly theo nhân viên hoặc khách hàng ở đâu?",
       "Trong báo cáo chiến dịch chọn chiến dịch và khoảng ngày trước hay sau khi vào từng tab?"
     ]
+  },
+  {
+    "id": "vi-5901",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo lịch đi tuyến từ đầu trên giao diện web Getfly cần điền những gì?",
+    "answerVi": "Mở menu thông tin tài khoản trên cùng, chọn Lịch đi tuyến → Thêm. Nhập Tên lịch đi tuyến, chọn Người phụ trách, thêm ít nhất một khách hàng chăm sóc. Có thể điền mã và số lần chăm sóc; trong bảng khách, chọn chu kỳ ngày, chu kỳ tháng và số lần chăm sóc từng khách trước khi lưu. Cần phân hệ Lịch đi tuyến và quyền truy cập, thêm mới.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "menu",
+      "tạo mới"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn lập tuyến chăm sóc mới trên Getfly bằng các bước nào?",
+      "Khi lần đầu tạo tuyến đi khách, tôi cần trường bắt buộc nào?"
+    ]
+  },
+  {
+    "id": "vi-5902",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Để trống mã khi tạo mới lịch đi tuyến thì hệ thống có sinh mã không?",
+    "answerVi": "Có. Tên tuyến và Người phụ trách là trường bắt buộc, mã không bắt buộc trên màn thêm. Khi tạo thành công mà chưa có mã, hệ thống tự tạo mã tuyến. Mở danh sách sau khi lưu để xem mã vừa sinh.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "mã tuyến"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã lịch đi tuyến có phải tự nhập trước khi thêm không?",
+      "Không gõ mã tuyến chăm sóc rồi lưu có được cấp mã tự động không?"
+    ]
+  },
+  {
+    "id": "vi-5903",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn tên và người phụ trách rồi nhưng chưa thêm khách thì tại sao không lưu được lịch đi tuyến?",
+    "answerVi": "Màn thêm và sửa lịch đi tuyến kiểm tra danh sách khách hàng chăm sóc không được để trống. Bấm Thêm khách hàng, chọn hồ sơ cần chăm sóc và thiết lập chu kỳ cho khách. Nếu đang sửa, giữ ít nhất một khách hoặc xử lý dừng tuyến theo nghiệp vụ thay vì xóa hết danh sách.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "khách hàng",
+      "kiểm tra"
+    ],
+    "alternativeQuestionsVi": [
+      "Thông báo Danh sách khách hàng chăm sóc không được để trống xử lý thế nào?",
+      "Có thể lưu lịch đi tuyến chỉ có tên chưa chọn điểm bán không?"
+    ]
+  },
+  {
+    "id": "vi-5904",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Trạng thái",
+    "questionVi": "Vừa lập lịch đi tuyến mới thì trạng thái tuyến ban đầu là Đang chăm sóc hay đã dừng?",
+    "answerVi": "Tuyến mới được tạo ở trạng thái Đang chăm sóc. Điều này là trạng thái của tuyến, không đồng nghĩa từng lượt của khách đã check-in hay hoàn thành. Đọc các lượt theo ngày để biết việc nào chờ thực hiện.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch chăm sóc mới lưu có phải kích hoạt thêm một bước không?",
+      "Tạo tuyến thành công thì các khách đã được chăm sóc hết chưa?"
+    ]
+  },
+  {
+    "id": "vi-5905",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Tích ô thứ Hai trên hàng tiêu đề bảng tạo lịch đi tuyến ảnh hưởng một khách hay tất cả khách?",
+    "answerVi": "Ô chọn ở hàng tiêu đề áp dụng cột đó cho toàn bộ khách đang có trong bảng; bỏ chọn cũng bỏ cho toàn bộ. Ô ở từng dòng chỉ sửa chu kỳ của khách đó. Kiểm tra lại trước khi lưu nếu trong tuyến có khách cần ngày chăm sóc khác nhau.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chu kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo lịch đi tuyến cho nhiều khách cùng thứ Hai có phải tích từng khách không?",
+      "Bấm bỏ dấu W2 trên hàng đầu có bỏ tuần 2 của mọi khách trong bảng không?"
+    ]
+  },
+  {
+    "id": "vi-5906",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Sau khi thêm một khách mới vào bảng lịch đi tuyến, các thứ và tuần có tự chọn như các khách cũ không?",
+    "answerVi": "Dòng khách mới mặc định chưa chọn các thứ trong tuần và các tuần trong tháng, số lần chăm sóc của dòng là 0. Hãy thiết lập chu kỳ ngày và tháng riêng hoặc dùng ô ở tiêu đề để áp dụng cho các dòng; việc chọn khách chưa có nghĩa đã có ngày phải ghé.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chu kỳ",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách mới thêm vào tuyến có kế thừa lịch của khách trước không?",
+      "Thêm điểm bán vào bản sửa tuyến, vì sao chưa có dấu chọn thứ hay W1?"
+    ]
+  },
+  {
+    "id": "vi-5907",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở lại khung chọn khách khi sửa lịch đi tuyến có làm mất chu kỳ từng khách đã chọn không?",
+    "answerVi": "Khi khách đã có trong danh sách được giữ lại qua lần chọn, màn hình giữ thông tin chu kỳ và số lần chăm sóc đang có của khách đó. Khách mới được khởi tạo mặc định riêng. Sau khi thay đổi danh sách, kiểm tra lại từng dòng trước khi cập nhật.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chu kỳ",
+      "danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn thêm người vào tuyến có phải điền lại lịch của mọi khách cũ không?",
+      "Nếu một khách đang có W3 mà mở lại bộ chọn khách và vẫn chọn khách ấy thì W3 có còn không?"
+    ]
+  },
+  {
+    "id": "vi-5908",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xóa một dòng khách trên màn chỉnh sửa lịch đi tuyến có xóa hồ sơ khách trên CRM không?",
+    "answerVi": "Thao tác bỏ khách khỏi bảng chỉnh sửa loại dòng chăm sóc khỏi cấu hình tuyến khi cập nhật; đây không phải thao tác xóa hồ sơ khách hàng CRM. Kiểm tra danh sách tuyến và hồ sơ khách riêng. Chưa xác nhận toàn bộ lịch sử lượt chăm sóc cũ sẽ hiện ở mọi màn sau khi bỏ dòng.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "khách hàng",
+      "xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ một điểm bán khỏi tuyến có làm mất khách hàng trong danh mục không?",
+      "Biểu tượng thùng rác cạnh khách lúc sửa tuyến xóa đối tượng nào?"
+    ]
+  },
+  {
+    "id": "vi-5909",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao người phụ trách thấy nút Dừng chăm sóc nhưng đồng nghiệp thấy chữ Đang chăm sóc ở cùng tuyến?",
+    "answerVi": "Ở danh sách tuyến, nếu tài khoản là người phụ trách và tuyến đang hoạt động, nút có nhãn Dừng chăm sóc để thực hiện hành động. Khi tuyến đã dừng, người phụ trách thấy Chăm sóc lại. Người xem khác có thể thấy trạng thái hiện tại thay vì nhãn hành động. Không suy rằng tuyến đã dừng chỉ vì nút ghi Dừng chăm sóc.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "trạng thái",
+      "phân biệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Chữ Chăm sóc lại trên danh sách tuyến là trạng thái hay thao tác?",
+      "Cùng một lịch đi tuyến sao chỉ người phụ trách thấy nút Dừng chăm sóc?"
+    ]
+  },
+  {
+    "id": "vi-5910",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Phân quyền",
+    "questionVi": "Tuyến đã dừng chăm sóc thì vì sao người phụ trách không còn nút ghi nhận đến điểm ở lượt khách?",
+    "answerVi": "Khả năng check-in, check-out, hoàn thành và hủy lượt trên màn lượt đi tuyến phụ thuộc điều kiện người phụ trách điểm và tuyến đang chăm sóc, cùng trạng thái từng lượt. Khi tuyến đã dừng, các thao tác lượt không được hiển thị như tuyến đang hoạt động. Kiểm tra lại tuyến và đúng người phụ trách trước khi lên kế hoạch tiếp.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "phân quyền",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt chăm sóc cả tuyến có làm mất nút Check-in trên màn lượt khách không?",
+      "Vì sao không ghi nhận đến điểm khi tuyến ở trạng thái dừng?"
+    ]
+  },
+  {
+    "id": "vi-5911",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Tự động hóa",
+    "questionVi": "Sửa Người phụ trách ở lịch đi tuyến có cập nhật người quản lý các dòng khách trong tuyến không?",
+    "answerVi": "Khi cập nhật tuyến cùng danh sách điểm, các dòng cấu hình điểm giữ lại và dòng mới được gán người phụ trách tuyến vừa chọn. Điều này không phải lệnh chuyển người phụ trách hồ sơ CRM hay thay đổi người đã thực hiện các lượt lịch sử. Kiểm tra riêng điểm và hồ sơ nếu đang bàn giao khách.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chuyển giao"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi quản lý tuyến A sang B thì các điểm chăm sóc trong cấu hình theo ai?",
+      "Sửa phụ trách cả tuyến có phải sửa từng dòng cấu hình điểm nữa không?"
+    ]
+  },
+  {
+    "id": "vi-5912",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Hôm nay ở danh sách Lịch đi tuyến có đếm tất cả khách của tuyến không?",
+    "answerVi": "Không. Cột đếm dòng điểm còn hợp lệ của tuyến đang chăm sóc, không thuộc các trạng thái đã loại trong phép đếm và có cả thứ hiện tại lẫn tuần trong tháng được chọn. Tổng số khách đếm các hồ sơ khách khác nhau còn thuộc cấu hình tuyến. Hai số có thể khác ngay cả khi chưa check-in.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chỉ số",
+      "bộ lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách tuyến có 20 khách nhưng Hôm nay hiện 5 thì số 5 tính theo gì?",
+      "Tại sao cột Hôm nay ít hơn Tổng số khách của lịch chăm sóc?"
+    ]
+  },
+  {
+    "id": "vi-5913",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ Hoàn thành ở danh sách lịch đi tuyến tính theo toàn bộ khách hay số cần chăm sóc hôm nay?",
+    "answerVi": "Phép tính của cột này lấy số lượt đã hoàn thành trong ngày chia số dòng cần chăm sóc theo chu kỳ hôm nay, nhân 100. Ví dụ cần 5 dòng và ghi nhận 3 lượt hoàn thành thì tỷ lệ là 60%. Không lấy Tổng số khách của mọi ngày làm mẫu số. Đối chiếu danh sách lượt hôm nay nếu có chênh lệch.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "tỷ lệ",
+      "hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Tuyến có 20 khách, hôm nay hẹn 5, hoàn thành 3 thì cột Hoàn thành tính ra bao nhiêu?",
+      "Mẫu số phần trăm hoàn thành ở danh sách tuyến chăm sóc là gì?"
+    ]
+  },
+  {
+    "id": "vi-5914",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong bảng chi tiết số lần chăm sóc khách của một tuyến, số Cần chăm sóc có lấy trực tiếp ô Số lần chăm sóc đã nhập không?",
+    "answerVi": "Số cần chăm sóc của bảng chi tiết trong kỳ được đếm từ các ngày của khoảng chọn thỏa cả chu kỳ thứ và tuần trong tháng của điểm. Số hoàn thành đếm các lượt đã hoàn thành của điểm trong kỳ. Không lấy trực tiếp ô Số lần chăm sóc lúc lập tuyến để suy số lượt của bảng trong mọi khoảng ngày.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "chu kỳ",
+      "chỉ số"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn một tháng trong danh sách khách cần chăm sóc thì chỉ tiêu số lần dự kiến tính lại từ chu kỳ thế nào?",
+      "Cột đã chăm sóc và cần chăm sóc của một điểm bán dùng căn cứ nào?"
+    ]
+  },
+  {
+    "id": "vi-5915",
+    "moduleNameVi": "Lịch đi tuyến và chăm sóc điểm bán",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nút Thêm khách hàng trong màn tạo lịch đi tuyến tạo hồ sơ CRM mới hay chọn khách hàng có sẵn?",
+    "answerVi": "Nút mở khung chọn hồ sơ khách để đưa vào bảng điểm chăm sóc của tuyến, rồi thiết lập thứ, tuần và số lần chăm sóc cho từng dòng. Không phải nút lưu một hồ sơ khách mới độc lập. Nếu chưa có hồ sơ, tạo khách theo quy trình Khách hàng trước rồi quay lại chọn.",
+    "tags": [
+      "đi tuyến",
+      "chăm sóc",
+      "khách hàng",
+      "màn hình"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Thêm khách hàng trong tuyến có lập ngay mã khách mới không?",
+      "Muốn đưa điểm bán đã có hồ sơ vào lịch chăm sóc thì chọn ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5916",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Tìm bốn thẻ CNV Loyalty, Hana AI, Fchat và Ladipage ở đâu trong Getfly?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp phần mềm khác. Bốn thẻ nằm trong cùng danh sách đối tác, không nằm trong nhóm Tổng đài hoặc SMS Marketing.",
+    "tags": [
+      "tích hợp phần mềm khác",
+      "đối tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Các thẻ kết nối landing page và chatbot nằm ở tab nào?",
+      "Vào phần nào để mở cẩm nang kết nối CNV, Hana, Fchat, Ladipage?"
+    ]
+  },
+  {
+    "id": "vi-5917",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai thấy mục Tích hợp để mở các thẻ CNV Loyalty, Hana AI, Fchat và Ladipage?",
+    "answerVi": "Mục Tích hợp trong Cài đặt hiển thị cho người có Truy cập quản trị. Quyền này là quyền của Getfly, không tự cấp quyền quản lý trên hệ thống đối tác.",
+    "tags": [
+      "tích hợp phần mềm khác",
+      "đối tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên chăm sóc khách cần quyền gì để thấy nhóm Tích hợp phần mềm khác?",
+      "Có quyền quản trị Getfly thì có sẵn quyền cài kết nối bên đối tác không?"
+    ]
+  },
+  {
+    "id": "vi-5918",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Kết nối trên một trong bốn thẻ có đồng nghĩa đồng bộ đã chạy không?",
+    "answerVi": "Không. Nút này mở ngăn thông tin của đối tác. Bốn ngăn hiện có tiêu đề và liên kết hướng dẫn, không hiện kết quả kiểm tra kết nối. Đối soát phải dựa trên lịch sử gửi bên nguồn và bản ghi thực nhận trên Getfly.",
+    "tags": [
+      "tích hợp phần mềm khác",
+      "đối tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngăn thông tin mở được thì có thể báo kết nối đối tác đã thành công không?",
+      "Vì sao bấm Kết nối Hana, Fchat, CNV hoặc Ladipage mà không thấy trạng thái thành công?"
+    ]
+  },
+  {
+    "id": "vi-5919",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn bắt đầu kết nối CNV Loyalty với Getfly thì dùng hướng dẫn ở đâu?",
+    "answerVi": "Mở thẻ CNV Loyalty rồi chọn liên kết hỗ trợ. Thẻ dẫn tới mục Kết nối Getfly trong Cổng kết nối dữ liệu của CNV Loyalty; không có biểu mẫu cấu hình chương trình khách hàng thân thiết ngay trong Getfly.",
+    "tags": [
+      "CNV Loyalty",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Thẻ CNV dẫn tới mục hướng dẫn nào của đối tác?",
+      "Có thể cấu hình chương trình khách hàng thân thiết ngay trong ngăn CNV không?"
+    ]
+  },
+  {
+    "id": "vi-5920",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có thể dựa vào thẻ CNV Loyalty để xác nhận điểm hoặc hạng thành viên đã đồng bộ không?",
+    "answerVi": "Không. Thẻ không hiển thị điểm, hạng, lịch sử chuyển dữ liệu hoặc chiều đồng bộ. Muốn xác nhận một loại dữ liệu được hỗ trợ, đối chiếu tài liệu của CNV theo gói đang dùng và kiểm tra bản ghi tương ứng ở hệ thống đích.",
+    "tags": [
+      "CNV Loyalty",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy CNV Loyalty trên CRM thì có chắc điểm thưởng và hạng khách tự sang không?",
+      "Cần căn cứ nào trước khi báo cho khách đã đồng bộ điểm thành viên CNV?"
+    ]
+  },
+  {
+    "id": "vi-5921",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Thẻ Hana AI hướng dẫn quy trình nào và có xác nhận mọi gói đều dùng được không?",
+    "answerVi": "Thẻ dẫn tới bài hỗ trợ về tạo quy trình đưa thông tin khách hàng từ Hana.ai sang Getfly CRM dành cho gói Nâng cao. Đây là phạm vi bài được dẫn, không phải xác nhận mọi gói hiện tại hoặc chiều ngược lại.",
+    "tags": [
+      "Hana AI",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Hướng dẫn Getfly đính kèm nói luồng từ Hana đi đâu và dành cho gói nào?",
+      "Có thể dùng liên kết Hana AI trong Getfly để kết luận gói cơ bản cũng đồng bộ không?"
+    ]
+  },
+  {
+    "id": "vi-5922",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kiểm tra luồng thông tin khách từ Hana.ai sang Getfly như thế nào mà không nhầm với đồng bộ chat?",
+    "answerVi": "Đối chiếu một lượt đã xử lý theo quy trình Hana.ai với hồ sơ khách tương ứng trong Getfly. So tên và thông tin liên hệ đã cấu hình. Dữ liệu khách khớp chỉ xác nhận phần thông tin đó, không chứng minh nội dung hội thoại đã chuyển.",
+    "tags": [
+      "Hana AI",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Hana báo đã xử lý khách thì cần mở hồ sơ nào bên CRM để so?",
+      "Khớp thông tin khách Hana đã đủ chứng minh đồng bộ lịch sử tin nhắn chưa?"
+    ]
+  },
+  {
+    "id": "vi-5923",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở thẻ Fchat chỉ thấy liên kết hỗ trợ thì có thiếu nút Lưu trong Getfly không?",
+    "answerVi": "Đó là cách màn hiện tại được thiết kế. Thẻ Fchat dẫn tới hướng dẫn Fchat–Getfly của Fchat, không có bảng cấu hình hay nút Lưu riêng trong ngăn này.",
+    "tags": [
+      "Fchat",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm hướng dẫn Fchat–Getfly ở đâu khi màn kết nối không có ô cấu hình?",
+      "Tại sao ngăn Fchat chỉ có dòng liên hệ đối tác và một liên kết?"
+    ]
+  },
+  {
+    "id": "vi-5924",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có thể xác nhận Fchat đồng bộ tin nhắn, thẻ khách, đơn hàng chỉ vì đã mở thẻ không?",
+    "answerVi": "Không. Màn Getfly không xác nhận từng loại dữ liệu hay lịch sử xử lý của Fchat. Kiểm tra khả năng trong hướng dẫn đối tác theo cấu hình đang dùng và đối soát từng loại trên CRM, không suy từ tên kết nối.",
+    "tags": [
+      "Fchat",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở được thẻ Fchat có nghĩa dữ liệu chatbot và đơn đều qua Getfly không?",
+      "Muốn xác nhận một loại dữ liệu Fchat có qua CRM, chỉ nhìn tên tích hợp có đủ không?"
+    ]
+  },
+  {
+    "id": "vi-5925",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Getfly có trình thiết kế hoặc ánh xạ biểu mẫu ngay trong ngăn Ladipage không?",
+    "answerVi": "Không. Ngăn Ladipage dẫn đến hướng dẫn trên Wiki Getfly. Khi rà một kết nối, kiểm tra cấu hình biểu mẫu bên nguồn và các trường, nguồn khách, chiến dịch liên quan trong Getfly; đừng tìm trình thiết kế form trong ngăn tích hợp.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngăn Ladipage là chỗ thiết kế landing page hay mở hướng dẫn?",
+      "Cài đặt trường gửi từ Ladipage có làm trong thẻ Tích hợp của Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5926",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Quản trị viên kiểm tra một lượt đăng ký Ladipage đã vào Getfly ở đâu?",
+    "answerVi": "Mở Cài đặt → Công cụ → Request hệ thống. Chọn Loại yêu cầu là Ladipage và lọc Khoảng thời gian theo lúc gửi. Sau đó đối chiếu kết quả xử lý với hồ sơ khách hoặc cơ hội cần tìm; không chia sẻ nội dung chứa thông tin cá nhân.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem dấu vết lượt gửi Ladipage ở menu nào, chọn bộ lọc gì?",
+      "Lọc riêng yêu cầu Ladipage theo thời gian trong Getfly ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5927",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem khách hàng là đủ để tra Request hệ thống của Ladipage không?",
+    "answerVi": "Không. Mục Request hệ thống trong Công cụ và quyền xem danh sách yêu cầu đều cần Truy cập quản trị. Nhờ quản trị viên đối chiếu nếu vai trò của bạn chỉ được xem hồ sơ khách.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ai có quyền kiểm tra danh sách yêu cầu Ladipage trong Công cụ?",
+      "Tại sao nhân viên xem được khách nhưng không thấy Request hệ thống?"
+    ]
+  },
+  {
+    "id": "vi-5928",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Request Ladipage báo xử lý thành công thì đã đủ xác nhận mọi kết quả chưa?",
+    "answerVi": "Chưa. Trạng thái ở Request hệ thống phản ánh lượt xử lý, không xác nhận từng bản ghi đã phát sinh. Hãy mở riêng hồ sơ khách, mục liên hệ và chiến dịch để kiểm tra đúng kết quả cần có.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Một dòng Request Ladipage thành công có thay cho việc mở hồ sơ và cơ hội để đối soát không?",
+      "Vì sao phải kiểm tra khách và cơ hội riêng dù Ladipage có kết quả xử lý?"
+    ]
+  },
+  {
+    "id": "vi-5929",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nếu điện thoại và email từ Ladipage khớp hai hồ sơ khách khác nhau thì Getfly ưu tiên hồ sơ nào?",
+    "answerVi": "Getfly tìm theo điện thoại khách trước trong hồ sơ đang hoạt động. Chỉ khi không tìm được theo điện thoại mới dò email. Đây là thứ tự tìm, không phải quy tắc gộp hai hồ sơ.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ladipage gửi SĐT của khách A và email của khách B, Getfly dò theo bên nào trước?",
+      "Getfly ưu tiên điện thoại hay email để tìm khách đã có từ Ladipage?"
+    ]
+  },
+  {
+    "id": "vi-5930",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tên khách trùng nhưng số điện thoại và email đều không tìm thấy có đủ để nhận ra khách cũ không?",
+    "answerVi": "Không. Luồng Ladipage dò hồ sơ đang hoạt động bằng điện thoại rồi email, không dò theo tên. Khi không khớp, Getfly có thể tạo hồ sơ mới nếu thông tin hợp lệ; nên đối chiếu định danh trước khi quyết định xử lý trùng.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ladipage có ghép khách chỉ dựa trên tên giống nhau không?",
+      "Hồ sơ cũ chỉ trùng tên, còn điện thoại và email khác, hệ thống có tái sử dụng không?"
+    ]
+  },
+  {
+    "id": "vi-5931",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu không điền thông tin liên hệ riêng, Ladipage lấy tên và thông tin của liên hệ từ đâu?",
+    "answerVi": "Khi không có tên hoặc điện thoại liên hệ riêng, bước chuẩn bị liên hệ dùng tên và điện thoại của khách. Email liên hệ cũng có thể lấy email của khách khi trường email liên hệ không được gửi. Khi kiểm tra, phân biệt thông tin hồ sơ với mục Liên hệ.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ladipage không gửi liên hệ riêng thì mục Liên hệ lấy tên và SĐT nào?",
+      "Vì sao thông tin trên liên hệ Ladipage lại giống thông tin hồ sơ khách?"
+    ]
+  },
+  {
+    "id": "vi-5932",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Ladipage khớp khách cũ thì tên, địa chỉ và mô tả của hồ sơ có bị ghi đè theo form không?",
+    "answerVi": "Không có bước ghi đè toàn bộ hồ sơ khách cũ bằng dữ liệu mới của form. Nhánh này có thể thêm một liên hệ nếu chưa tìm thấy liên hệ phù hợp. Hãy kiểm tra mục Liên hệ thay vì kỳ vọng các trường tên, địa chỉ và mô tả trên hồ sơ được thay mới.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Điền form mới có cập nhật toàn bộ thông tin khách Ladipage đã tồn tại không?",
+      "Tại sao hồ sơ cũ vẫn giữ địa chỉ dù người dùng nhập địa chỉ mới ở Ladipage?"
+    ]
+  },
+  {
+    "id": "vi-5933",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Không chọn nguồn khách ở luồng gửi Ladipage thì hồ sơ mới nhận nguồn gì?",
+    "answerVi": "Nếu bên nguồn không gửi Nguồn khách hàng, Getfly mặc định dùng Ladipage. Getfly tìm nguồn cùng tên hoặc tạo nguồn nếu lưu được rồi gắn cho hồ sơ mới; không suy ra hồ sơ cũ bị thay nguồn sau mỗi lượt gửi.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên nguồn mặc định của khách mới từ Ladipage là gì?",
+      "Ladipage chưa có sẵn trong danh mục nguồn khách thì luồng tạo mới xử lý thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5934",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao trường Chọn hoặc Hộp kiểm từ Ladipage có dữ liệu nhưng không hiện một số lựa chọn trong Getfly?",
+    "answerVi": "Getfly đối chiếu giá trị được gửi với các lựa chọn đã khai báo của trường. Với trường nhiều lựa chọn, phần không khớp bị bỏ qua; không tự sinh lựa chọn mới. So lại từng giá trị và xác nhận đang xem đúng trường còn hiệu lực.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách chọn nhiều giá trị ở Ladipage mà CRM chỉ nhận vài mục thì kiểm tra gì?",
+      "Lựa chọn chưa tạo trong danh mục Getfly có tự xuất hiện từ ô chọn của Ladipage không?"
+    ]
+  },
+  {
+    "id": "vi-5935",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Trường tùy chỉnh ngày giờ từ Ladipage chỉ có ngày, CRM ghi giờ nào?",
+    "answerVi": "Với trường kiểu Ngày giờ, nếu giá trị nguồn chỉ có ngày, bước chuyển đổi dùng 00:00:00 làm giờ mặc định. So loại trường và thứ tự ngày, tháng, năm của dữ liệu nguồn trước khi báo lỗi thiếu giờ.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày giờ Ladipage không có phần giờ thì Getfly tự điền mấy giờ?",
+      "Tại sao trường Ngày giờ trên hồ sơ mới từ Ladipage hiện 00:00?"
+    ]
+  },
+  {
+    "id": "vi-5936",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Trường tùy chỉnh đã ngừng dùng trong Getfly có được tự khôi phục khi Ladipage gửi lại không?",
+    "answerVi": "Không. Luồng nhận chỉ xử lý trường tìm được và còn hiệu lực; trường không tìm thấy hoặc đã ngừng dùng bị bỏ qua. Kiểm tra tên, loại và trạng thái trường dự kiến trước khi rà giá trị gửi.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Ladipage gửi dữ liệu của trường cũ đã ẩn thì trường có tự hiện lại không?",
+      "Một trường tùy chỉnh biến mất khỏi hồ sơ mới từ Ladipage thì kiểm tra gì trước?"
+    ]
+  },
+  {
+    "id": "vi-5937",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cơ hội mới từ Ladipage lấy tên theo quy tắc nào?",
+    "answerVi": "Tên được ghép từ tên liên hệ và tên khách hàng, ngăn bằng dấu gạch ngang. Cơ hội liên kết cả hai bản ghi này; khi tìm thấy tên gần giống, mở chi tiết để xác nhận đúng khách và liên hệ.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên cơ hội Ladipage có lấy nguyên tiêu đề landing page không?",
+      "Cách xác định cơ hội mới từ Ladipage thuộc đúng hồ sơ và liên hệ là gì?"
+    ]
+  },
+  {
+    "id": "vi-5938",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Getfly xác định người nhận cơ hội Ladipage theo tên hiển thị của nhân viên hay tên đăng nhập?",
+    "answerVi": "Luồng nhận đối chiếu tên đăng nhập Getfly của người phụ trách. Khi tìm được người dùng, danh tính đó được dùng trong dữ liệu tạo cơ hội. Nếu không khớp, không nên coi cơ hội chắc chắn được giao cho người mang tên hiển thị tương tự.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Người nhận cơ hội từ Ladipage lấy theo họ tên hay tài khoản đăng nhập CRM?",
+      "Ladipage gửi tên nhân viên nhưng cơ hội không về đúng người, cần đối chiếu tên nào?"
+    ]
+  },
+  {
+    "id": "vi-5939",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Mỗi lượt gửi Ladipage có nhất thiết tạo một bản ghi UTM mới không?",
+    "answerVi": "Không. Bước tạo bản ghi UTM nằm trong nhánh xử lý tạo cơ hội mới. Nếu luồng không đi vào nhánh đó, không nên kỳ vọng có bản ghi UTM mới cho lượt gửi. Khi đối soát, kiểm tra cả khách, cơ hội và dữ liệu theo dõi.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể dùng số bản ghi UTM để đếm chính xác mọi lượt gửi Ladipage không?",
+      "Khách hiện trong CRM nhưng không thấy UTM mới từ Ladipage thì kiểm tra nhánh nào?"
+    ]
+  },
+  {
+    "id": "vi-5940",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu Ladipage gửi cả khách giới thiệu và nhân viên giới thiệu thì hồ sơ mới nhận bên nào?",
+    "answerVi": "Luồng chuẩn bị hồ sơ ưu tiên khách hàng giới thiệu. Thông tin nhân viên giới thiệu chỉ được dùng khi không có khách hàng giới thiệu. Đây là quy tắc thông tin giới thiệu của hồ sơ tạo mới, không phải quy tắc giao cơ hội.",
+    "tags": [
+      "Ladipage",
+      "tích hợp phần mềm khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng có hai loại người giới thiệu trên lượt Ladipage thì loại nào được ưu tiên?",
+      "Ladipage có khách giới thiệu rồi thì nhân viên giới thiệu có thay thế không?"
+    ]
+  },
+  {
+    "id": "vi-5941",
+    "moduleNameVi": "SMS nhiều nhà cung cấp",
+    "questionType": "Cài đặt",
+    "questionVi": "Bấm Kết nối ở ô eSMS hoặc CMC rồi, có cần chọn lại Nhà cung cấp ở trong khung không?",
+    "answerVi": "Có, hãy kiểm tra mục Nhà cung cấp dịch vụ trong khung rồi chọn đúng tên trước khi lưu. Các ô đối tác mở khung cấu hình chung, còn lựa chọn trong khung mới quyết định đang cấu hình nhà cung cấp nào.",
+    "tags": [
+      "SMS nhiều nhà cung cấp",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm vào logo hãng SMS có tự chuyển cấu hình sang hãng đó không?",
+      "Sau khi mở khung Kết nối, chỗ nào xác định hãng SMS được lưu?"
+    ]
+  },
+  {
+    "id": "vi-5942",
+    "moduleNameVi": "SMS nhiều nhà cung cấp",
+    "questionType": "Cài đặt",
+    "questionVi": "CMC, eSMS hiển thị Verified nhưng chưa điền cấu hình thì Getfly đã sẵn sàng gửi chưa?",
+    "answerVi": "Chưa thể kết luận. Verified là nhãn hiển thị cho một số đối tác, không phải xác nhận cấu hình SMS của doanh nghiệp. Kiểm tra đúng nhà cung cấp đang lưu, trạng thái của cấu hình và kết quả kiểm tra với một số được phép.",
+    "tags": [
+      "SMS nhiều nhà cung cấp",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Thẻ đối tác SMS có dấu Verified có chứng minh công ty đã kết nối không?",
+      "eSMS có nhãn Verified nhưng chưa cài thì có gửi được luôn không?"
+    ]
+  },
+  {
+    "id": "vi-5943",
+    "moduleNameVi": "SMS nhiều nhà cung cấp",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang lưu VietGuys, đổi tạm sang FPT để xem biểu mẫu rồi chọn lại VietGuys, có mất các thông tin đang lưu không?",
+    "answerVi": "Không vì thao tác chuyển lựa chọn chưa lưu không tự thay cấu hình đã lưu. Khi chọn lại đúng nhà cung cấp đang lưu, màn hình nạp lại dữ liệu đã lưu trước đó; các chỉnh sửa chưa lưu có thể mất. Đọc lại các trường trước khi bấm Lưu cấu hình.",
+    "tags": [
+      "SMS nhiều nhà cung cấp",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem thử form SMS của hãng khác có tự ghi đè cấu hình hiện tại không?",
+      "Đổi qua FPT rồi quay lại VietGuys trước khi lưu thì màn lấy dữ liệu nào?"
+    ]
+  },
+  {
+    "id": "vi-5944",
+    "moduleNameVi": "SMS nhiều nhà cung cấp",
+    "questionType": "Cài đặt",
+    "questionVi": "Có nhiều Brandname được nhà cung cấp SMS duyệt thì nhập các tên ở ô cấu hình chung ra sao?",
+    "answerVi": "Nếu biểu mẫu cho nhập danh sách tên gửi bằng một ô văn bản, phân cách các tên bằng dấu phẩy. Dùng đúng chính tả từng tên đã được hãng duyệt. Sau khi lưu, đối chiếu từng tên ở danh sách chọn Brandname trước khi gửi.",
+    "tags": [
+      "SMS nhiều nhà cung cấp",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập hai tên gửi SMS trong cùng ô thì dùng dấu gì để phân tách?",
+      "Một ô tên thương hiệu có lưu được nhiều Brandname hợp lệ không?"
+    ]
+  },
+  {
+    "id": "vi-5945",
+    "moduleNameVi": "SMS nhiều nhà cung cấp",
+    "questionType": "Cài đặt",
+    "questionVi": "Có nên điền số khách bất kỳ vào ô Kiểm tra cấu hình SMS chỉ để xem cấu hình hợp lệ không?",
+    "answerVi": "Không. Chức năng này thực hiện một lần gửi SMS thử đến số đã nhập chứ không chỉ kiểm tra hình thức. Dùng số nội bộ được phép nhận, chọn Brandname đã lưu phù hợp, rồi xác nhận cả thông báo của Getfly và việc nhận trên thiết bị.",
+    "tags": [
+      "SMS nhiều nhà cung cấp",
+      "SMS Marketing",
+      "quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Kiểm tra cấu hình SMS có thực sự gửi tin tới số được chọn không?",
+      "Thử cấu hình SMS nên dùng số của ai để tránh làm phiền khách?"
+    ]
+  },
+  {
+    "id": "vi-5946",
+    "moduleNameVi": "SMS eSMS",
+    "questionType": "Cài đặt",
+    "questionVi": "Tôi vừa soạn tin chúc mừng trong Marketing, bấm Kiểm tra cấu hình eSMS có gửi tin đang soạn đó không?",
+    "answerVi": "Không. Kiểm tra cấu hình eSMS gửi mẫu thử cố định của Getfly với số và Brandname đã chọn. Tin soạn trong Marketing là luồng riêng; một lần thử tốt không xác nhận nhà cung cấp sẽ chấp nhận mọi nội dung khác.",
+    "tags": [
+      "SMS eSMS",
+      "SMS Marketing",
+      "quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Tin thử eSMS có dùng bản nháp đang mở ở SMS Marketing không?",
+      "Muốn biết bấm thử eSMS sẽ gửi nội dung nào chứ không gửi bản đang soạn?"
+    ]
+  },
+  {
+    "id": "vi-5947",
+    "moduleNameVi": "SMS eSMS",
+    "questionType": "Trạng thái",
+    "questionVi": "Dòng SMS eSMS ghi ‘100 - Thành công’ có phải mã của từng tin để tra người nhận đã đọc chưa?",
+    "answerVi": "Không. Đây là kết quả chấp nhận của lần gửi mà Getfly ghi theo phản hồi eSMS, không phải mã theo dõi từng tin hay xác nhận đã đọc/đã nhận trên điện thoại. Khi cần xác nhận đến thiết bị, đối chiếu kết quả do nhà cung cấp cung cấp nếu có.",
+    "tags": [
+      "SMS eSMS",
+      "SMS Marketing",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã 100 thành công của eSMS có truy ra thuê bao đã mở tin không?",
+      "Getfly ghi 100 ở tin eSMS thì kết luận được điều gì về lần gửi?"
+    ]
+  },
+  {
+    "id": "vi-5948",
+    "moduleNameVi": "SMS eSMS",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "eSMS báo Brandname không tồn tại hoặc đã bị hủy, tôi nên kiểm tra tên gửi hay sửa nội dung mẫu?",
+    "answerVi": "Ưu tiên kiểm tra tên gửi trong bản ghi, so với tên còn hoạt động trên tài khoản eSMS đang dùng. Nếu tên không tồn tại hoặc đã ngừng hiệu lực, nhờ quản trị viên làm việc với nhà cung cấp; không gửi lại bằng chính tên đó khi chưa xử lý. Mở lý do gửi để đọc phản hồi cụ thể.",
+    "tags": [
+      "SMS eSMS",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên thương hiệu eSMS bị hủy thì sửa lời nhắn có khắc phục được không?",
+      "Tin eSMS lỗi nhãn gửi không tồn tại thì kiểm tra ở bên nào trước?"
+    ]
+  },
+  {
+    "id": "vi-5949",
+    "moduleNameVi": "SMS eSMS",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Dùng eSMS có nút Gửi Unicode nhưng không có Gửi tin nhắn quảng cáo, hai quyền này có đi cùng nhau không?",
+    "answerVi": "Không. Gửi Unicode và gửi theo chế độ quảng cáo là hai khả năng riêng trên màn soạn Getfly. Trong bản đã đối chiếu, eSMS bật lựa chọn Unicode nhưng không bật lựa chọn quảng cáo ở màn này. Không đổi mục đích của tin quảng cáo sang chăm sóc khách hàng để cố gửi.",
+    "tags": [
+      "SMS eSMS",
+      "SMS Marketing",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao eSMS có lựa chọn gửi có dấu nhưng không hiện ô gửi quảng cáo?",
+      "Có hỗ trợ tiếng Việt trên Getfly đồng nghĩa eSMS có nút gửi quảng cáo không?"
+    ]
+  },
+  {
+    "id": "vi-5950",
+    "moduleNameVi": "SMS CMC",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sao cấu hình CMC thường không thấy ô Gửi Unicode trong SMS Marketing nhưng CMC V3 lại có?",
+    "answerVi": "Getfly tách CMC và CMC V3 thành hai lựa chọn. Màn soạn lấy khả năng Unicode theo đúng loại cấu hình đang lưu; ở bản đã kiểm tra chỉ CMC V3 của hai lựa chọn này được bật ô gửi Unicode. Xác nhận phiên bản dịch vụ với quản trị viên trước khi đổi; không suy ra hợp đồng hỗ trợ chỉ dựa trên tên hãng.",
+    "tags": [
+      "SMS CMC",
+      "SMS Marketing",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "CMC bản thường và CMC V3 hiện tùy chọn gửi có dấu giống nhau không?",
+      "Tìm ô Gửi Unicode khi dùng CMC thì cần kiểm tra phiên bản nào?"
+    ]
+  },
+  {
+    "id": "vi-5951",
+    "moduleNameVi": "SMS CMC",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "CMC báo ‘Nội dung chưa đăng ký template’, chọn mẫu ngay trong Getfly đã đủ để gửi chưa?",
+    "answerVi": "Chưa. Mẫu trong Getfly là nội dung soạn sẵn, còn lỗi CMC cho biết nội dung chưa được nhà cung cấp công nhận là mẫu đã đăng ký. Đối chiếu đúng Brandname và nội dung thực tế với mẫu CMC đã duyệt, kể cả nội dung sau khi điền biến.",
+    "tags": [
+      "SMS CMC",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu SMS lưu được trên Getfly có tự đăng ký mẫu với CMC không?",
+      "CMC báo tin chưa đăng ký mẫu dù người dùng đã bấm chọn một mẫu, xử lý gì trước?"
+    ]
+  },
+  {
+    "id": "vi-5952",
+    "moduleNameVi": "SMS CMC",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "CMC báo ‘Số lượng tin nhắn vượt quá giới hạn trong tháng’, chia làm nhiều đợt nhỏ có xử lý được ngay không?",
+    "answerVi": "Không nên chia đợt hoặc gửi lại liên tục để xử lý lỗi hạn mức tháng. Nhờ quản trị viên kiểm tra hạn mức còn lại của dịch vụ CMC đang dùng và thời điểm có thể gửi lại. Đối chiếu danh sách những tin thực sự báo lỗi trước khi tạo đợt thay thế.",
+    "tags": [
+      "SMS CMC",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "CMC báo vừa chạm hạn mức theo tháng, tôi có cần sửa nội dung SMS không?",
+      "Số lượng SMS CMC quá giới hạn tháng thì nên nhờ ai đối chiếu?"
+    ]
+  },
+  {
+    "id": "vi-5953",
+    "moduleNameVi": "SMS CMC",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "CMC báo ‘Người gửi không hợp lệ’, vì sao đổi số điện thoại nhận vẫn lỗi?",
+    "answerVi": "Thông báo này nói về danh tính gửi, không phải số nhận. Kiểm tra Brandname đã chọn có khớp tên gửi còn được CMC chấp nhận ở cấu hình đang sử dụng. Lỗi số nhận là một lý do riêng, vì vậy nên sửa đúng trường mà nhà cung cấp báo.",
+    "tags": [
+      "SMS CMC",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "‘Người gửi không hợp lệ’ trên CMC là lỗi Brandname hay số của khách?",
+      "Lỗi CMC phía tên người gửi thì kiểm tra thông tin nào của cấu hình?"
+    ]
+  },
+  {
+    "id": "vi-5954",
+    "moduleNameVi": "SMS CMC",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "CMC V3 báo một thông báo khác với bảng lỗi CMC bản thường, dùng cùng bảng tra lỗi được không?",
+    "answerVi": "Không nên suy từ bảng lỗi của CMC thường sang V3. CMC V3 có thể hiển thị mô tả do hãng trả ở từng lần gửi. Giữ nguyên nội dung lỗi và ghi rõ loại cấu hình khi chuyển cho quản trị viên; nếu thông báo không rõ thì nhờ hãng đối chiếu thay vì tự kết luận lỗi do người nhận.",
+    "tags": [
+      "SMS CMC",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tin từ CMC V3 báo lý do lạ, có lấy bảng mã CMC cũ để kết luận không?",
+      "Khi nhờ kiểm tra lỗi CMC V3 cần giữ lại mô tả nào trên Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5955",
+    "moduleNameVi": "SMS VietGuys",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "VietGuys thông báo số điện thoại nằm trong danh sách từ chối nhận tin, có nên đưa khách vào đợt khác để gửi lại không?",
+    "answerVi": "Không. Tôn trọng việc từ chối nhận tin. Loại người đó khỏi đợt gửi lại và rà điều kiện đồng ý nhận phù hợp trước chiến dịch sau; không dùng tên gửi khác hay đổi cách gửi để vượt qua việc từ chối.",
+    "tags": [
+      "SMS VietGuys",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "VietGuys báo khách từ chối nhận SMS thì có nên bấm gửi lại không?",
+      "Khi VietGuys từ chối do lựa chọn của người nhận, cần xử lý danh sách gửi thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5956",
+    "moduleNameVi": "SMS VietGuys",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "VietGuys báo hết credits trên gói trả trước, người dùng sửa mẫu hoặc đổi số nhận có xử lý được không?",
+    "answerVi": "Không. Lý do này liên quan số dư tài khoản gửi trả trước. Nhờ người quản lý dịch vụ đối chiếu đúng tài khoản VietGuys và xác nhận số dư đã đủ trước khi thử lại. Không gửi lại cả đợt nếu chỉ một phần tin thất bại.",
+    "tags": [
+      "SMS VietGuys",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "VietGuys hết credits trong Getfly thì cần kiểm tra tài khoản nào?",
+      "Tin VietGuys thất bại vì hết số dư, đổi nội dung có ích không?"
+    ]
+  },
+  {
+    "id": "vi-5957",
+    "moduleNameVi": "SMS VietGuys",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "VietGuys ghi ‘Lỗi chuyển mạng hoặc brandname chưa được set Telco’, đã chọn đúng Brandname trong CRM là xử lý xong chưa?",
+    "answerVi": "Chưa. Thông báo nêu hai khả năng nên không thể kết luận chỉ từ việc chọn tên gửi trên CRM. Kiểm tra lại số nhận và Brandname thực tế, sau đó nhờ quản trị viên hoặc VietGuys xác nhận cấu hình nhà mạng cho tên gửi trước khi thử lại.",
+    "tags": [
+      "SMS VietGuys",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "VietGuys báo chuyển mạng hoặc chưa cài nhà mạng cho Brandname, cần đối chiếu gì?",
+      "Rà đúng tên gửi trên CRM rồi mà VietGuys vẫn báo lỗi nhà mạng thì thuộc phần nào?"
+    ]
+  },
+  {
+    "id": "vi-5958",
+    "moduleNameVi": "SMS VietGuys",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lỗi VietGuys ‘vượt quá số tin nhắn giới hạn trong một ngày do khách tự quy định’ có giống hết credits không?",
+    "answerVi": "Không. Một lý do liên quan giới hạn số lượng theo ngày của dịch vụ; lý do kia nói về số dư trả trước. Nhờ người quản lý VietGuys đối chiếu đúng giới hạn và lịch gửi, thay vì giả định nạp thêm tiền sẽ xử lý được giới hạn ngày.",
+    "tags": [
+      "SMS VietGuys",
+      "SMS Marketing",
+      "khắc phục lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "VietGuys vượt hạn mức ngày có phải tài khoản hết số dư không?",
+      "Cùng hiện gửi thất bại, phân biệt giới hạn ngày VietGuys và hết credits ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5959",
+    "moduleNameVi": "SMS FPT",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang chọn FPT thường, có tạo đợt quảng cáo theo luồng tích hợp FPT V2 trong Getfly được không?",
+    "answerVi": "Không phải cùng lựa chọn. Trong bản đã đối chiếu, luồng tạo đợt quảng cáo FPT dùng cấu hình FPT V2; FPT thường không mở khả năng đó. Nhờ quản trị viên kiểm tra đúng dịch vụ và tên gửi được phê duyệt trước khi chuyển cấu hình, không chỉ đổi tên Brandname trong bản nháp.",
+    "tags": [
+      "SMS FPT",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao FPT và FPT V2 đều gửi SMS nhưng chỉ một lựa chọn dùng được quảng cáo?",
+      "Chọn cấu hình FPT nào để có chế độ SMS quảng cáo đã tích hợp trong Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5960",
+    "moduleNameVi": "SMS FPT",
+    "questionType": "Tự động hóa",
+    "questionVi": "Bật Gửi tin nhắn quảng cáo ở FPT V2 rồi sao không chọn lại được mã Chiến dịch SMS cũ?",
+    "answerVi": "Khi bật chế độ quảng cáo, màn soạn bỏ mã nhóm đã chọn và tạm khóa ô chọn mã chiến dịch. Luồng FPT V2 tạo chiến dịch với nhà cung cấp và dùng mã hãng cấp cho lần đó. Nếu muốn tra đợt quảng cáo, đối chiếu mã mới đã lưu thay vì cố gắn lại chiến dịch cũ.",
+    "tags": [
+      "SMS FPT",
+      "SMS Marketing",
+      "dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật quảng cáo FPT V2 làm ô mã chiến dịch bị khóa có phải lỗi quyền không?",
+      "Có thể gắn đợt quảng cáo FPT V2 mới vào mã chiến dịch CRM cũ như gửi thường không?"
+    ]
+  },
+  {
+    "id": "vi-5961",
+    "moduleNameVi": "SMS FPT",
+    "questionType": "Công thức tính",
+    "questionVi": "FPT V2 dự trù 2 đoạn cho mỗi tin và có 10 người đủ điều kiện, sao hạn mức tạo chiến dịch không phải 10?",
+    "answerVi": "Getfly gửi hạn mức dự kiến theo số đoạn của tin nhân với số người đủ điều kiện theo đợt; trong ví dụ là 20. Đây là số dùng khi tạo chiến dịch FPT V2, không phải chứng từ cước hoặc xác nhận 20 tin đã tới thiết bị.",
+    "tags": [
+      "SMS FPT",
+      "SMS Marketing",
+      "tính toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Dự trù hạn mức chiến dịch FPT V2 nhân số đoạn với số nào?",
+      "10 người nhận và tin dài 2 đoạn tạo đợt FPT V2 dùng dự trù bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5962",
+    "moduleNameVi": "SMS FPT",
+    "questionType": "Trạng thái",
+    "questionVi": "FPT V2 đã cấp mã chiến dịch quảng cáo, nhưng giờ hẹn chưa đến, mã đó đã chứng minh tin được gửi chưa?",
+    "answerVi": "Chưa. Mã xác nhận chiến dịch đã được tạo ở phía hãng và được lưu về Getfly. Gửi theo đợt là bước khác; giờ gửi đã hẹn được dùng khi tạo chiến dịch. Xem trạng thái đợt và từng tin sau mốc đã chọn, không tạo lại đợt chỉ vì vừa có mã mà chưa có kết quả.",
+    "tags": [
+      "SMS FPT",
+      "SMS Marketing",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Có mã FPT V2 trước lịch gửi nghĩa là gì, khách đã nhận được chưa?",
+      "Mã nhà cung cấp xuất hiện ngay khi hẹn giờ có phải lệnh gửi quảng cáo đã xong không?"
+    ]
+  },
+  {
+    "id": "vi-5963",
+    "moduleNameVi": "SMS FPT",
+    "questionType": "Trạng thái",
+    "questionVi": "Đợt FPT V2 báo đã gửi, Getfly có xác nhận từng số đã nhận trên điện thoại không?",
+    "answerVi": "Không thể kết luận từ trạng thái đó. Ở luồng quảng cáo FPT V2 đã đối chiếu, Getfly có thể cập nhật kết quả theo đợt sau phản hồi gửi của hãng; trạng thái thành công trên CRM không xác nhận từng thuê bao đã nhận. Nếu cần đối soát, dùng mã chiến dịch và kết quả theo từng số mà hãng cung cấp nếu có.",
+    "tags": [
+      "SMS FPT",
+      "SMS Marketing",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "FPT V2 thành công cho cả đợt có phải có biên nhận của từng thuê bao không?",
+      "Từng dòng FPT V2 hiện đã gửi có chứng minh tin đã tới từng máy không?"
+    ]
+  },
+  {
+    "id": "vi-5964",
+    "moduleNameVi": "SMS MobiFone",
+    "questionType": "Cài đặt",
+    "questionVi": "Thấy tên Mobifone trong Getfly thì có thể chọn mặc định MobiFone V3 để triển khai không?",
+    "answerVi": "Không nên suy như vậy. Danh mục cấu hình người dùng trong bản đã rà hiển thị Mobifone; tài liệu này chưa xác nhận MobiFone V3 là lựa chọn tự thiết lập trên màn. Dùng đúng loại đang có trong danh sách Nhà cung cấp dịch vụ và kiểm tra phiên bản của gói đã đăng ký trước khi đổi.",
+    "tags": [
+      "SMS MobiFone",
+      "SMS Marketing",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "MobiFone và MobiFone V3 có chắc đều chọn được ở màn cấu hình Getfly không?",
+      "Muốn dùng cấu hình MobiFone thế hệ khác thì xem tên khả dụng ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5965",
+    "moduleNameVi": "SMS MobiFone",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cấu hình SMS MobiFone có dấu thì có mặc định được dùng luồng Gửi tin nhắn quảng cáo không?",
+    "answerVi": "Không. Với cấu hình MobiFone đang được liệt kê, Getfly cho lựa chọn gửi Unicode. Chế độ quảng cáo là khả năng riêng, không bật cho MobiFone ở màn soạn đã rà. Kiểm tra đúng loại tin và điều khoản dịch vụ đã đăng ký với hãng.",
+    "tags": [
+      "SMS MobiFone",
+      "SMS Marketing",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Mobifone bật Gửi Unicode thì có hiện thêm lựa chọn quảng cáo không?",
+      "Tin MobiFone có dấu và tin MobiFone quảng cáo có dùng chung quyền trên Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5966",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Kết nối dưới thẻ Amazon hoặc Sendgrid có tự chọn nhà cung cấp đó không?",
+    "answerVi": "Không. Các thẻ mở chung bảng Tích hợp Email marketing. Sau khi mở, xem Phương thức gửi email và, nếu chọn API, xem Nhà cung cấp thực sự được chọn. Không lấy logo trên thẻ làm bằng chứng đã cấu hình hãng đó.",
+    "tags": [
+      "amazon",
+      "sendgrid",
+      "kết nối",
+      "logo"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm logo Amazon rồi bảng vẫn hiện SMTP, Getfly có tự chuyển sang Amazon chưa?",
+      "Thẻ Sendgrid có tự gán Nhà cung cấp khi nhấn Kết nối không?"
+    ]
+  },
+  {
+    "id": "vi-5967",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhãn Verified trên thẻ Amazon hoặc Linex trong Getfly có nghĩa tenant đã kết nối thành công không?",
+    "answerVi": "Không. Nhãn Verified ở các thẻ này không hiển thị kết quả kết nối riêng của hệ thống bạn. Để xác nhận, xem phương thức đang lưu và kiểm tra bằng một hộp thư nội bộ đã được phép dùng cho việc kiểm thử.",
+    "tags": [
+      "verified",
+      "linex",
+      "amazon",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Amazon có dấu Verified nhưng tôi chưa lưu hoặc thử gửi, có phải đã sẵn sàng?",
+      "Dấu Verified trên thẻ Linex có chứng minh email của công ty đã hoạt động không?"
+    ]
+  },
+  {
+    "id": "vi-5968",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Amazon và Sendgrid có trong danh sách Nhà cung cấp API Email marketing của bản này không?",
+    "answerVi": "Danh sách API được đối chiếu gồm InfoBip, MailGun và Maraz.io; không có Amazon hoặc Sendgrid dù trang có thẻ hai hãng này. Nếu dịch vụ của bạn được bộ phận quản trị cung cấp như một cấu hình SMTP phù hợp, chọn SMTP; không coi đây là xác nhận hỗ trợ một hãng hoặc gói dịch vụ cụ thể.",
+    "tags": [
+      "amazon",
+      "sendgrid",
+      "smtp",
+      "danh sách nhà cung cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao có logo Amazon và Sendgrid nhưng dropdown không thấy hai hãng?",
+      "Có thể chọn Amazon SES hoặc Sendgrid trực tiếp ở ô Nhà cung cấp API không?"
+    ]
+  },
+  {
+    "id": "vi-5969",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn dùng máy chủ thư riêng để gửi Email marketing thì chọn SMTP hay API?",
+    "answerVi": "Mở Tích hợp Email marketing, bấm Kết nối, chọn SMTP trong Phương thức gửi email và nhờ quản trị viên thư điền các thông số của dịch vụ đã được phê duyệt. Kiểm tra riêng email/tên hiển thị, dùng hộp thư nội bộ nếu được phép kiểm thử, sau đó lưu khi đã xác nhận sẽ đổi phương thức gửi chung.",
+    "tags": [
+      "smtp riêng",
+      "thiết lập",
+      "thông tin gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiết lập SMTP riêng nằm ở lựa chọn nào trong tích hợp Email Marketing?",
+      "Đã có dịch vụ gửi thư của công ty, vào ô Nhà cung cấp API hay chọn SMTP?"
+    ]
+  },
+  {
+    "id": "vi-5970",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài MailGun để gửi Email marketing trong Getfly nên chọn dòng nào trên bảng cấu hình?",
+    "answerVi": "Trong Tích hợp Email marketing mở bảng Kết nối, chọn phương thức API và chọn MailGun ở ô Nhà cung cấp. Kiểm tra Tên hiển thị khi gửi và Email hiển thị khi gửi theo cấu hình đã được quản trị viên MailGun phê duyệt. Hoàn tất các ô trên màn cùng người quản trị, rồi kiểm tra thư nội bộ và lưu theo quy trình của công ty.",
+    "tags": [
+      "mailgun",
+      "cài đặt",
+      "api",
+      "nhà cung cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn kết nối Mailgun dùng menu API hay SMTP trong Getfly?",
+      "Chọn MailGun trong dropdown để cấu hình Email Marketing ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5971",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao InfoBip hoặc Maraz.io có trong ô Nhà cung cấp API nhưng chưa thể kết luận gửi Email marketing được?",
+    "answerVi": "Việc một lựa chọn hiện và có các ô cấu hình không chứng minh luồng kiểm tra và gửi chiến dịch đã hoạt động. Phiên bản đã rà xác nhận nhánh API MailGun và nhánh SMTP; chưa xác nhận InfoBip/Maraz.io cho luồng này. Nhờ hỗ trợ Getfly xác nhận phiên bản và phương thức được triển khai trước khi đổi cấu hình chung.",
+    "tags": [
+      "infobip",
+      "maraz",
+      "khả dụng",
+      "kiểm tra"
+    ],
+    "alternativeQuestionsVi": [
+      "InfoBip hiện trong danh sách có đồng nghĩa chiến dịch gửi được qua hãng không?",
+      "Maraz.io lưu được cấu hình nhưng gửi thử chưa thành công cần đối chiếu gì?"
+    ]
+  },
+  {
+    "id": "vi-5972",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền gửi chiến dịch Email Marketing nhưng sao không xem hoặc lưu được cấu hình SMTP/API?",
+    "answerVi": "Hai nhóm quyền khác nhau. Xem phương thức và cấu hình SMTP/API, hoặc lưu thay đổi ở Tích hợp Email marketing, cần quyền Truy cập quản trị. Quyền vào Email Marketing không tự cấp quyền sửa phương thức của công ty. Nhờ quản trị viên kiểm tra thay vì dùng tài khoản của người khác.",
+    "tags": [
+      "quyền",
+      "truy cập quản trị",
+      "phương thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên marketing gửi thư được nhưng không chỉnh được kênh gửi thì thiếu quyền nào?",
+      "Ai được đổi MailGun hoặc SMTP trong Cài đặt Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5973",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Getfly mới chưa cấu hình mà đã hiện phương thức SMTP có phải đã sẵn sàng gửi không?",
+    "answerVi": "Không. Khi chưa có phương thức đã lưu, hệ thống mặc định mở SMTP. Đây là lựa chọn mặc định, không phải xác nhận đã có thông số hợp lệ hoặc đã gửi được. Kiểm tra cấu hình với quản trị viên trước khi tạo chiến dịch.",
+    "tags": [
+      "mặc định",
+      "smtp",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Mới bật chức năng đã thấy SMTP tích sẵn, có cần thiết lập máy chủ gửi nữa không?",
+      "Chưa kết nối nhà cung cấp mà nút SMTP đã được chọn giải thích thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5974",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Lưu cấu hình MailGun API có đổi phương thức gửi Email marketing đang là SMTP không?",
+    "answerVi": "Có. Khi lưu cấu hình API thành công, phương thức gửi chung chuyển sang API. Lưu cấu hình SMTP thành công chuyển lại SMTP. Trước khi đổi, rà thư đang chờ của đơn vị và đối chiếu phương thức đang hoạt động sau khi mở lại bảng.",
+    "tags": [
+      "lưu",
+      "cấu hình chung",
+      "đổi phương thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Lưu cấu hình API có thay kênh gửi chung không?",
+      "Lưu phần SMTP thì MailGun có tiếp tục là phương thức gửi mặc định của công ty không?"
+    ]
+  },
+  {
+    "id": "vi-5975",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có thể cho hai chiến dịch chọn riêng một bên SMTP và một bên MailGun ngay trên màn soạn không?",
+    "answerVi": "Màn soạn cho chọn danh tính người gửi, không phải chọn phương thức vận chuyển thư cho riêng chiến dịch. Luồng gửi dùng phương thức chung SMTP hoặc API đang có hiệu lực. Chọn Email cá nhân hoặc Email hệ thống không tách thành hai nhà cung cấp.",
+    "tags": [
+      "cấu hình chung",
+      "chiến dịch",
+      "người gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Mỗi chiến dịch có một nút chọn riêng Sendgrid, MailGun hoặc SMTP không?",
+      "Muốn chiến dịch A dùng SMTP, B dùng MailGun cùng lúc có lựa chọn theo chiến dịch trên màn soạn không?"
+    ]
+  },
+  {
+    "id": "vi-5976",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tôi chọn API mới trong bảng rồi đóng mà chưa lưu, sao mở lại vẫn thấy SMTP?",
+    "answerVi": "Việc đổi lựa chọn trong bảng chỉ đổi phần đang xem. Mở lại, Getfly đọc phương thức đã lưu. Nếu muốn đổi kênh chung, phải lưu cấu hình tương ứng và xác nhận lại phương thức sau khi mở bảng; đừng đổi khi chưa rà chiến dịch đang chờ.",
+    "tags": [
+      "phương thức",
+      "không tự lưu",
+      "đóng mở"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi radio Phương thức gửi email có tự lưu không?",
+      "Sao thoát bảng rồi vào lại, cách gửi Email marketing quay về lựa chọn cũ?"
+    ]
+  },
+  {
+    "id": "vi-5977",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Đổi nhà cung cấp trước giờ gửi có thể ảnh hưởng thư marketing đã lên lịch nhưng chưa gửi không?",
+    "answerVi": "Có thể. Khi thực sự xử lý gửi, luồng đã rà đọc phương thức và cấu hình đang có hiệu lực lúc đó, không cố định kênh theo ngày đã soạn. Trước khi đổi, kiểm tra các thư còn chờ và thời điểm gửi. Thư đã gửi và thông tin người gửi đã chọn trên thư là việc khác, không tự sửa theo thao tác đổi kênh.",
+    "tags": [
+      "hẹn giờ",
+      "đổi kênh",
+      "thư đang chờ"
+    ],
+    "alternativeQuestionsVi": [
+      "Email hẹn giờ trước khi chuyển SMTP sang MailGun sẽ dùng kênh được chọn lúc nào?",
+      "Có cần rà các chiến dịch đang chờ trước khi đổi cấu hình email của Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5978",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tên hiển thị khi gửi, Email hiển thị khi gửi và tài khoản dùng để gửi email có phải một thông tin không?",
+    "answerVi": "Không. Tên hiển thị là tên người nhận có thể thấy; email hiển thị là địa chỉ người gửi của hình thức đã chọn; tài khoản dùng để gửi thuộc cấu hình dịch vụ thư. Đổi tên hiển thị không đổi địa chỉ email. Nhờ người quản trị thư xác nhận phần người gửi được dịch vụ cho phép.",
+    "tags": [
+      "tên gửi",
+      "email gửi",
+      "danh tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa tên thương hiệu trong email có đổi hộp thư gửi không?",
+      "Email hiển thị và tài khoản gửi trong phần SMTP có bắt buộc là một trường duy nhất không?"
+    ]
+  },
+  {
+    "id": "vi-5979",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trong màn soạn, Email hệ thống lấy tên và địa chỉ gửi từ đâu?",
+    "answerVi": "Khi chọn Email hệ thống, màn điền địa chỉ và tên gửi của phương thức doanh nghiệp đang cấu hình: nếu dùng API thì lấy thông tin hiển thị của API, nếu SMTP thì lấy thông tin hiển thị của SMTP. Hãy kiểm tra ô Email gửi trước khi xác nhận, nhất là sau khi đổi phương thức.",
+    "tags": [
+      "email hệ thống",
+      "tên gửi",
+      "nguồn"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Email hệ thống trong chiến dịch thì tên người gửi hiện theo cấu hình nào?",
+      "Sau khi đổi MailGun, vì sao Email hệ thống trên màn tạo thư có tên hoặc địa chỉ khác?"
+    ]
+  },
+  {
+    "id": "vi-5980",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chọn Email cá nhân trong màn soạn có làm thư gửi qua hộp thư cá nhân độc lập với SMTP/Getfly không?",
+    "answerVi": "Không. Màn điền email và tên hiển thị của người dùng đăng nhập làm người gửi trên thư, trong khi luồng vẫn dùng phương thức gửi đã lưu của tổ chức. Dịch vụ thư có thể từ chối một danh tính gửi không được phép; phối hợp quản trị viên thay vì dùng danh tính của người khác.",
+    "tags": [
+      "email cá nhân",
+      "danh tính",
+      "phương thức gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Email cá nhân trên New Email có phải kết nối Gmail cá nhân riêng không?",
+      "Dùng Email cá nhân thì chiến dịch có bỏ qua MailGun hoặc SMTP chung không?"
+    ]
+  },
+  {
+    "id": "vi-5981",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Sao ô Email gửi khi soạn marketing bị khóa, không gõ tùy ý được?",
+    "answerVi": "Màn soạn cho chọn Email cá nhân hoặc Email hệ thống rồi điền Email gửi theo lựa chọn, không nhập trực tiếp ở ô đó. Nếu địa chỉ không đúng, kiểm tra hồ sơ người dùng hoặc nhờ quản trị viên kiểm tra cấu hình email hệ thống trước khi gửi.",
+    "tags": [
+      "email gửi",
+      "ô khóa",
+      "người gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉnh địa chỉ người gửi ở ô Email gửi không được thì sửa ở đâu?",
+      "Có thể gõ một email From khác trong ô Email gửi của chiến dịch không?"
+    ]
+  },
+  {
+    "id": "vi-5982",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi SMTP sang API nhưng chữ ký email hệ thống khác, cần kiểm tra đâu?",
+    "answerVi": "Chữ ký trong bảng tích hợp được lưu riêng cho phương thức SMTP và API. Khi lấy chữ ký hệ thống, Getfly dùng phần của phương thức đang hoạt động. Muốn giữ một chữ ký thống nhất, kiểm tra trường Chữ ký ở phương thức mới trước khi gửi; không mặc định thư đã soạn sẽ tự thay chữ ký.",
+    "tags": [
+      "chữ ký",
+      "SMTP",
+      "API",
+      "đổi kênh"
+    ],
+    "alternativeQuestionsVi": [
+      "Chữ ký SMTP có tự dùng lại nguyên cho MailGun khi đổi kênh gửi không?",
+      "Phương thức API và SMTP lấy cùng một chữ ký email hay hai cấu hình?"
+    ]
+  },
+  {
+    "id": "vi-5983",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Ô Kiểm tra cấu hình email cần nhập địa chỉ của ai?",
+    "answerVi": "Nhập địa chỉ người nhận thử hợp lệ, tốt nhất là hộp thư nội bộ do bạn quản lý hoặc được phép dùng. Nút Kiểm tra cấu hình thực sự gửi một thư mẫu có tiêu đề Test config email đến địa chỉ này; không dùng danh sách khách hàng hoặc thông tin kết nối ở ô đó.",
+    "tags": [
+      "gửi thử",
+      "hộp thư",
+      "địa chỉ hợp lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Kiểm tra cấu hình hỏi nhập email, dùng email nhận thử hay địa chỉ gửi?",
+      "Bấm Kiểm tra cấu hình có gửi một thư thật hay chỉ kiểm tra ô nhập?"
+    ]
+  },
+  {
+    "id": "vi-5984",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gửi thử cấu hình thành công nhưng chiến dịch Email marketing vẫn lỗi, kiểm tra ở đâu trước?",
+    "answerVi": "Gửi thử chỉ kiểm một thư mẫu đến một hộp thư và theo thông tin đang mở. Trong Email Marketing → Chiến dịch email, mở danh sách Gửi thất bại và đối chiếu người gửi đã chọn, địa chỉ nhận, lựa chọn không nhận thư, hoặc tệp đính kèm của chiến dịch. Kiểm tra lại phương thức đã lưu trước khi cân nhắc Gửi lại.",
+    "tags": [
+      "gửi thử",
+      "gửi thất bại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "MailGun test được nhưng chạy chiến dịch gửi lỗi vì sao không thể chỉ kết luận nhà cung cấp hỏng?",
+      "SMTP gửi thử ok, khách nhận thư quảng cáo lại không được thì mở bảng nào?"
+    ]
+  },
+  {
+    "id": "vi-5985",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Chiến dịch báo Gửi thành công có chứng minh thư vào Hộp thư đến và khách đã đọc không?",
+    "answerVi": "Không. Gửi thành công phản ánh kết quả gửi được CRM ghi nhận, không chứng minh thư vào Hộp thư đến hay đã được đọc. Chiến dịch email có cột riêng Đã đọc/Chưa đọc. Khi kiểm thử nội bộ, cũng đối chiếu hộp thư nhận và các thư mục lọc thư tương ứng.",
+    "tags": [
+      "trạng thái gửi",
+      "inbox",
+      "đã đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly tính Gửi thành công thì có cam kết thư không vào spam không?",
+      "Vì sao thống kê gửi thành công rồi vẫn có số chưa đọc?"
+    ]
+  },
+  {
+    "id": "vi-5986",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Từ bảng Chiến dịch email mở danh sách cụ thể những thư lỗi của một chiến dịch thế nào?",
+    "answerVi": "Vào Email Marketing → Chiến dịch email, tìm chiến dịch theo mã hoặc tên, bấm biểu tượng thông tin cạnh số Gửi thất bại khi số đó lớn hơn 0. Bấm tiêu đề chiến dịch nếu muốn xem Danh sách Email của cả nhóm. Không mở chiến dịch mới chỉ để tìm lại thư lỗi.",
+    "tags": [
+      "chiến dịch email",
+      "thư lỗi",
+      "tra cứu"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem từng email thất bại của đúng chiến dịch ở đâu?",
+      "Bấm vào số lỗi hay tiêu đề để xem chi tiết thư của một chiến dịch Email Marketing?"
+    ]
+  },
+  {
+    "id": "vi-5987",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Chưa gửi và Gửi thất bại trong Chiến dịch email có phải cùng một ngăn không?",
+    "answerVi": "Không. Danh sách Chưa gửi là các thư còn chờ chưa có dấu vết thử gửi tính theo bộ lọc này. Danh sách Gửi thất bại là nhóm thư đã ghi nhận lỗi, bị chặn, hoặc còn ở trạng thái chờ sau một lần xử lý. Xem chi tiết và thời gian hẹn trước khi bấm gửi lại.",
+    "tags": [
+      "chưa gửi",
+      "thất bại",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Chiến dịch có thư Chưa gửi, có nên tính hết là lỗi SMTP không?",
+      "Bộ lọc Chưa gửi có đúng là mọi thư chưa tới người nhận không?"
+    ]
+  },
+  {
+    "id": "vi-5988",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Địa chỉ khách đã hủy nhận Email Marketing nhưng báo lỗi khi gửi, đổi SMTP có giúp gửi được không?",
+    "answerVi": "Không. Luồng gửi kiểm tra tình trạng hủy nhận trước khi chuyển thư đến nhà cung cấp. Không dùng cách đổi kênh hay gửi lại để vượt lựa chọn của người nhận. Đối chiếu người nhận và trạng thái đồng ý trước khi chỉnh danh sách chiến dịch.",
+    "tags": [
+      "không nhận thư",
+      "từ chối",
+      "đồng ý"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách đã từ chối email thì MailGun có gửi thay được không?",
+      "Chiến dịch hỏng riêng các dòng đã hủy đăng ký có phải lỗi nhà cung cấp không?"
+    ]
+  },
+  {
+    "id": "vi-5989",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tệp đính kèm của Email Marketing không còn hợp lệ nhưng gửi thử cấu hình vẫn được, có liên quan không?",
+    "answerVi": "Có thể. Thư kiểm tra cấu hình là thư mẫu không kiểm chứng tệp của chiến dịch. Luồng gửi marketing có thể dừng nếu tệp đính kèm không còn hợp lệ. Mở lại nội dung và tệp của chiến dịch, rồi mới quyết định cách xử lý các thư bị lỗi.",
+    "tags": [
+      "tệp đính kèm",
+      "gửi thử",
+      "gửi lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao chỉ thư chiến dịch có file bị thất bại dù cấu hình SMTP đã thử thành công?",
+      "Test MailGun có kiểm tra được file đính kèm trong chiến dịch thực tế không?"
+    ]
+  },
+  {
+    "id": "vi-5990",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Gửi lại ở Chiến dịch email có gửi lại cả người đã nhận thành công không?",
+    "answerVi": "Không. Thao tác chọn các thư hợp lệ thuộc cùng chiến dịch đang nằm trong nhóm Gửi thất bại để xử lý lại, không chọn thư đã Gửi thành công. Kiểm tra từng nguyên nhân trước khi dùng thao tác này, nhất là người đã hủy nhận hoặc thư có địa chỉ sai. Số thư chọn để thử lại chưa phải số đã gửi thành công.",
+    "tags": [
+      "gửi lại",
+      "thư lỗi",
+      "không gửi lại nhóm thành công"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Gửi lại của chiến dịch thử lại nhóm lỗi hay phát lại toàn bộ chiến dịch?",
+      "Gửi lại báo 12 email có nghĩa 12 người đã nhận thư mới chưa?"
+    ]
+  },
+  {
+    "id": "vi-5991",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tích hợp Email marketing của Getfly có tự chuyển sang SMTP khi MailGun gặp lỗi không?",
+    "answerVi": "Không thấy cơ chế tự chuyển giữa hai phương thức trong luồng marketing đã đối chiếu. Getfly dùng phương thức đang hoạt động và ghi lại kết quả. Khi kênh có sự cố, tra lỗi trước và chỉ đổi phương thức chung khi người quản trị quyết định, vì có thể ảnh hưởng thư còn chờ.",
+    "tags": [
+      "dự phòng",
+      "không tự chuyển",
+      "nhà cung cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "MailGun không gửi được thì Getfly tự dùng cấu hình SMTP dự phòng chưa?",
+      "Có cấu hình cả hai kênh, lỗi SMTP có tự chạy qua API không?"
+    ]
+  },
+  {
+    "id": "vi-5992",
+    "moduleNameVi": "Tích hợp Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Quản trị viên nên lưu lại thông tin nào khi xin hỗ trợ lỗi kênh gửi Email Marketing?",
+    "answerVi": "Ghi phiên bản hoặc tên hệ thống, thời điểm, phương thức SMTP/API và tên nhà cung cấp, kết quả thư thử, mã chiến dịch, trạng thái cụ thể và thông báo đã che dữ liệu riêng. Chỉ gửi các thông tin cần thiết qua kênh hỗ trợ được phép; không chụp hoặc gửi các ô kết nối bí mật hay danh sách người nhận.",
+    "tags": [
+      "đối soát",
+      "hỗ trợ",
+      "quyền riêng tư"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo lỗi MailGun hoặc SMTP cần đưa thông tin nào mà không gửi cấu hình nhạy cảm?",
+      "Đối soát lỗi chiến dịch nhà cung cấp cần gửi ảnh nào cho hỗ trợ Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5993",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Công ty dùng cả CloudFone và MIPBX thì bật một tổng đài có tự tắt tổng đài còn lại không?",
+    "answerVi": "Không trong màn tích hợp đã kiểm tra. Getfly cho phép duy trì nhiều nhà cung cấp; công tắc Kết nối chỉ thay đổi nhà cung cấp đang thao tác. Kiểm tra trạng thái cả hai ô sau khi lưu hoặc bật lại.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật CloudFone có làm MIPBX bị ngắt kết nối không?",
+      "Có thể vận hành song song nhiều hãng tổng đài trên Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5994",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn tiếp tục để một tổng đài ở trạng thái tắt sau khi sửa cấu hình thì kiểm tra gì?",
+    "answerVi": "Kiểm tra lại công tắc Kết nối sau khi bấm Lưu cấu hình. Nhánh lưu có thể đặt hãng đang sửa trở lại trạng thái bật; không mặc định trạng thái tắt cũ được giữ. Nếu cần để hãng tắt, quản trị viên có thể chỉnh lại bằng đúng công tắc của hãng đó.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu cấu hình của tổng đài đang ngắt có giữ nguyên trạng thái ngắt không?",
+      "Sửa thông tin một hãng khi chưa muốn dùng lại thì cần nhìn công tắc nào?"
+    ]
+  },
+  {
+    "id": "vi-5995",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên xem được Nhật ký tổng đài có được bật hoặc tắt CloudFone không?",
+    "answerVi": "Không mặc nhiên. Xem nhật ký, xem cấu hình tích hợp và sửa cấu hình là những quyền được kiểm tra riêng. Bật hoặc tắt kết nối cần quyền sửa cấu hình tổng đài.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền xem lịch sử CloudFone có bao gồm quyền ngắt kết nối hãng không?",
+      "Tại sao xem được cuộc gọi mà không thay đổi được trạng thái tích hợp tổng đài?"
+    ]
+  },
+  {
+    "id": "vi-5996",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Một nhân viên dùng CloudFone và Stringee có cấu hình hai số máy lẻ riêng được không?",
+    "answerVi": "Có. Trong phần sửa người dùng, các cấu hình được tách theo những tổng đài đang hoạt động. Điền máy lẻ đúng phần tên hãng; số đã gán cho CloudFone không tự trở thành số máy lẻ Stringee.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Gán máy lẻ theo từng tổng đài trên hồ sơ một người dùng ở đâu?",
+      "Tài khoản nhân viên dùng hai tổng đài có bắt buộc chia sẻ một số máy lẻ không?"
+    ]
+  },
+  {
+    "id": "vi-5997",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã bật tổng đài ở cấp công ty nhưng chưa thấy khu vực cấu hình máy lẻ trên hồ sơ người dùng: kiểm tra gì?",
+    "answerVi": "Kiểm tra công ty có phân hệ Tổng đài và hãng đã xuất hiện trong danh sách tổng đài đang dùng trên Getfly. Màn sửa người dùng chỉ hiện phần cấu hình theo hãng khi có phân hệ và danh sách đó có dữ liệu. Tải lại màn cài đặt rồi kiểm tra đúng hồ sơ nhân viên.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao màn sửa người dùng chưa hiện ô máy lẻ của Stringee hoặc MIPBX?",
+      "Máy lẻ theo hãng trên hồ sơ nhân viên hiển thị trong điều kiện nào?"
+    ]
+  },
+  {
+    "id": "vi-5998",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Được xem nhật ký nhưng muốn lấy bù cuộc gọi MITEK hoặc CloudFone thì có cần quyền khác không?",
+    "answerVi": "Có. Công cụ Reset log cuộc gọi kiểm tra quyền tạo bản ghi tổng đài, không chỉ quyền xem nhật ký. Cần chọn hãng có trong công cụ và hãng phải đang có cấu hình hoạt động.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ có quyền xem tổng đài có chạy lấy bù MIPBX trong Công cụ được không?",
+      "Lấy lại log CloudFone cần quyền xem hay quyền tạo bản ghi?"
+    ]
+  },
+  {
+    "id": "vi-5999",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lấy bù CloudFone hoặc MIPBX báo thành công nhưng không thấy tăng số dòng: cần kiểm tra gì?",
+    "answerVi": "Thông báo chỉ cho biết công cụ chạy xong, không phải xác nhận đã thêm dòng. Không bật tùy chọn Xóa logs cũ nếu chỉ bổ sung; kiểm tra kỳ, nhà cung cấp, cuộc gọi gốc và bộ lọc nhật ký. Dữ liệu không đủ hoặc cuộc gọi đã có có thể không thêm mới.",
+    "tags": [
+      "thiet-lap-tong-dai",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Công cụ Reset log báo xong có chắc đã tạo ít nhất một cuộc gọi không?",
+      "Thấy thông báo thành công nhưng nhật ký MIPBX không đổi thì kiểm tra bắt đầu từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-6000",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao đã thấy ô Tích hợp Stringee nhưng danh sách Reset log cuộc gọi không cho chọn Stringee?",
+    "answerVi": "Danh sách hãng trong công cụ lấy bù khác danh sách ô tích hợp. Trong giao diện đã kiểm tra, Stringee có ô riêng nhưng không xuất hiện trong danh sách công cụ. Nếu thiếu nhật ký Stringee, đối chiếu khoảng thời gian và bản ghi nguồn rồi liên hệ quản trị hoặc hỗ trợ, không chọn nhầm một hãng khác.",
+    "tags": [
+      "stringee",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Tích hợp Stringee hoạt động nhưng vì sao không có nó trong bộ chọn lấy bù?",
+      "Màn tích hợp có hãng nào thì công cụ Reset log phải có hãng đó không?"
+    ]
+  },
+  {
+    "id": "vi-6001",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhật ký Stringee có thể hiện Không nghe máy khi người dùng nói đã nghe không?",
+    "answerVi": "Có thể ở luồng lịch sử đã kiểm tra. Luồng này dùng thông tin có ghi âm từ Stringee để phân vào Nghe máy hoặc Không nghe máy. Nếu hai nơi lệch, kiểm tra cả cờ ghi âm và thời điểm nghe máy trên nhật ký hãng; không kết luận khách không bắt máy chỉ từ nhãn Getfly.",
+    "tags": [
+      "stringee",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Stringee dựa vào có ghi âm hay trạng thái nghe máy để gán nhãn trong nhánh lịch sử này?",
+      "Vì sao cuộc Stringee được trả lời nhưng thiếu dấu ghi âm lại có thể vào nhóm không nghe?"
+    ]
+  },
+  {
+    "id": "vi-6002",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "Cuộc Stringee quay số lúc 09:00:00, nghe lúc 09:00:15 và kết thúc 09:01:00: thời lượng đồng bộ là bao nhiêu?",
+    "answerVi": "45 giây nếu bản ghi nguồn được đánh dấu có ghi âm. Nhánh này lấy từ lúc nghe máy tới lúc kết thúc, không cộng 15 giây chờ. Nếu nguồn không đánh dấu có ghi âm, nhánh này ghi thời lượng bằng 0.",
+    "tags": [
+      "stringee",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Stringee tính thời lượng từ lúc nghe hay lúc bắt đầu đổ chuông?",
+      "Chờ 15 giây và nói chuyện 45 giây thì Stringee ghi 60 hay 45 giây?"
+    ]
+  },
+  {
+    "id": "vi-6003",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhật ký Stringee của cuộc khách gọi vào chọn máy lẻ và số khách từ hai đầu nào?",
+    "answerVi": "Với cuộc đến từ bên ngoài, số gọi là số ở đầu khách gọi tới và máy lẻ là đầu nội bộ nhận. Với cuộc gọi ra từ nội bộ, số khách ở đầu nhận và máy lẻ lấy từ tài khoản nội bộ phát cuộc gọi.",
+    "tags": [
+      "stringee",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách gọi vào Stringee thì lấy số máy lẻ bên gọi hay bên nhận?",
+      "Đối chiếu số khách và máy lẻ trong lịch sử Stringee cần nhìn hai đầu cuộc gọi thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6004",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vẫn thấy dòng cuộc gọi Stringee cũ nhưng không còn nghe được bản ghi sau khi ngắt kết nối, nên kiểm tra gì?",
+    "answerVi": "Kiểm tra trạng thái cấu hình Stringee và bản ghi có còn trên phía hãng. Nhật ký cuộc gọi và khả năng mở bản ghi là hai việc khác nhau; nhánh nghe lại cần cấu hình Stringee đang hoạt động. Không mặc định nhật ký còn đồng nghĩa tệp còn mở được.",
+    "tags": [
+      "stringee",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Sau khi ngắt Stringee, vì sao dòng lịch sử còn mà nghe lại không được?",
+      "Thấy biểu tượng ghi âm Stringee nhưng phát không được thì nên kiểm tra hai yếu tố nào?"
+    ]
+  },
+  {
+    "id": "vi-6005",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhật ký CloudFone tách số khách và số máy lẻ ở cuộc gọi đi như thế nào?",
+    "answerVi": "Với cuộc đi, đầu gọi là máy lẻ và đầu nhận là số của bên còn lại. Với cuộc đến, hai vai trò đổi lại. Số đường dây tổng đài là thông tin riêng, không dùng thay số khách hay máy lẻ.",
+    "tags": [
+      "cloudfone",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Cuộc CloudFone gọi đi lấy số khách ở đầu nguồn hay đầu đích?",
+      "Trong lịch sử CloudFone, sao số máy lẻ khác đầu số tổng đài?"
+    ]
+  },
+  {
+    "id": "vi-6006",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "CloudFone ghi Nghe máy có nhất thiết phải đi kèm tệp ghi âm không?",
+    "answerVi": "Không. Lịch sử CloudFone được gán Nghe máy theo kết quả trả lời từ tổng đài, còn bản ghi âm chỉ kèm khi nguồn có tệp. Vì thế cuộc đã nghe nhưng không có nút nghe lại vẫn là tình huống có thể xảy ra.",
+    "tags": [
+      "cloudfone",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "CloudFone không có file thì cuộc gọi có bị đổi sang không nghe máy không?",
+      "Vì sao lịch sử CloudFone báo đã nghe mà vẫn thiếu ghi âm?"
+    ]
+  },
+  {
+    "id": "vi-6007",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chỉ một số cuộc CloudFone không xuất hiện sau lấy bù, cần đối chiếu trường thông tin nghiệp vụ nào?",
+    "answerVi": "Kiểm tra phía CloudFone có xác định cuộc đó là gọi đến hay gọi đi. Nhánh lấy lịch sử bỏ qua dòng không có chiều cuộc gọi và vẫn có thể nhập các dòng khác. Đối chiếu thêm thời điểm và tránh kết luận cả lần đồng bộ lỗi.",
+    "tags": [
+      "cloudfone",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu phân loại gọi đến/gọi đi có ảnh hưởng việc lấy bù CloudFone không?",
+      "Tại sao chỉ một vài dòng CloudFone bị bỏ qua mà các cuộc khác vẫn có?"
+    ]
+  },
+  {
+    "id": "vi-6008",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thông báo cuộc gọi đến CloudFone đã hiện tên khách thì có chắc nhật ký cuộc gọi đã lưu không?",
+    "answerVi": "Không. Thông báo gọi đến nhận diện khách và người tiếp nhận lúc chuông đến; nhật ký có chiều, thời lượng và kết quả cuộc gọi lấy từ dữ liệu lịch sử. Kiểm tra hai việc riêng, nhất là khi đang nghe hoặc vừa kết thúc.",
+    "tags": [
+      "cloudfone",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "CloudFone vừa hiện thông báo cuộc đến đã có dòng lịch sử kết thúc chưa?",
+      "Tên khách hiện trên thông báo CloudFone có chứng minh đã ghi nhận kết quả không?"
+    ]
+  },
+  {
+    "id": "vi-6009",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong màn Tích hợp tổng đài nên chọn ô nào khi công ty đang dùng MITEK?",
+    "answerVi": "Trong giao diện chính đã kiểm tra, ô hiển thị là Tổng đài MIPBX. Đây là ô dùng cho cấu hình tích hợp MITEK; không chọn Stringee hoặc một ô thoại khác chỉ vì tên MITEK không được in trên thẻ.",
+    "tags": [
+      "mitek-mipbx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "MITEK trên menu cấu hình Getfly hiện dưới tên gì?",
+      "Tổng đài MIPBX có phải ô dùng cho kết nối MITEK không?"
+    ]
+  },
+  {
+    "id": "vi-6010",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "Lịch sử MITEK hiển thị 40 giây trong khi tổng thời gian bên tổng đài là 55 giây; đối chiếu cột nào?",
+    "answerVi": "Ở nhánh lấy lịch sử MITEK, Getfly dùng số giây đàm thoại do hãng trả, không dùng tổng thời gian của cuộc. Nếu có 15 giây chờ và 40 giây đàm thoại, đối chiếu cột 40 giây trước khi coi số liệu lệch.",
+    "tags": [
+      "mitek-mipbx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "MITEK lấy giây đàm thoại hay tổng thời gian cuộc gọi cho Nhật ký Getfly?",
+      "Số giây trong CRM có cần bằng thời gian chờ cộng thời gian nói chuyện từ MIPBX không?"
+    ]
+  },
+  {
+    "id": "vi-6011",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "MITEK hiện tên một khách lúc đổ chuông nhưng nhật ký sau đó gắn hồ sơ khác, nên kiểm tra chỗ lưu số nào?",
+    "answerVi": "So số điện thoại trên hồ sơ và các liên hệ liên quan. Ở các nhánh đã kiểm tra, thông báo đến tìm theo điện thoại nhà trước rồi đến điện thoại văn phòng; lịch sử lấy về tìm theo số liên hệ trước rồi mới tới điện thoại văn phòng. Hai kết quả không nhất thiết giống nếu cùng số lưu ở nhiều chỗ hoặc nhiều hồ sơ.",
+    "tags": [
+      "mitek-mipbx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Popup đến của MIPBX và nhật ký lấy về có tìm khách cùng thứ tự không?",
+      "MITEK một số trùng giữa hai khách thì vì sao tên báo đến khác tên trên nhật ký?"
+    ]
+  },
+  {
+    "id": "vi-6012",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Lấy bù MITEK bị gián đoạn thì các cuộc đã được lưu trước đó có còn trong Getfly không?",
+    "answerVi": "Có thể còn. Công cụ xử lý từng nhóm, lưu theo từng cuộc; lỗi giữa các nhóm không chứng minh dữ liệu trước đó bị thu hồi. Đối chiếu những dòng đã có rồi mới lấy tiếp phần còn thiếu, không bật Xóa logs cũ chỉ vì lượt trước bị gián đoạn.",
+    "tags": [
+      "mitek-mipbx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Một lượt lấy log MIPBX dừng giữa chừng có thể đã lưu được một phần không?",
+      "Chạy lấy bù MITEK bị ngắt thì kiểm tra nhật ký trước hay làm lại toàn kỳ ngay?"
+    ]
+  },
+  {
+    "id": "vi-6013",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "OnCall CX không có mốc nghe máy thì cuộc gọi được tính thời lượng và kết quả thế nào?",
+    "answerVi": "Nhánh đồng bộ đánh dấu Không nghe máy và để thời lượng 0 khi nguồn chưa có mốc trả lời. Thời gian đổ chuông trước khi kết thúc không được tính như thời gian nói chuyện.",
+    "tags": [
+      "oncall-cx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Cuộc OnCall CX chỉ đổ chuông có sinh giây đàm thoại trong Getfly không?",
+      "OnCall CX xác định nghe máy từ mốc nào khi ghi lịch sử?"
+    ]
+  },
+  {
+    "id": "vi-6014",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "OnCall CX nghe máy lúc 14:05:20 và kết thúc 14:06:05 thì ghi bao nhiêu giây?",
+    "answerVi": "45 giây ở nhánh đồng bộ cuộc đã nghe. Thời lượng là mốc kết thúc trừ mốc nghe máy; mốc bắt đầu cuộc gọi vẫn là thời điểm đọc ở cột giờ gọi.",
+    "tags": [
+      "oncall-cx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "OnCall CX tính giây đã nghe từ lúc trả lời đến lúc dừng thế nào?",
+      "Giờ gọi OnCall CX có dùng cùng mốc với phép tính thời lượng không?"
+    ]
+  },
+  {
+    "id": "vi-6015",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "OnCall CX gửi lại kết quả cho cùng một cuộc đã có thì Getfly có mặc định tạo một dòng mới không?",
+    "answerVi": "Không. Nhánh đồng bộ tìm cuộc đã có theo mã phiên của hãng trước; nếu tìm thấy thì cập nhật bản ghi đó, nếu chưa có mới tạo. Khi đối soát, mở dòng cũ để kiểm tra có thay đổi kết quả hoặc bản ghi âm không.",
+    "tags": [
+      "oncall-cx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ lại một phiên OnCall CX có cập nhật hay tạo thêm lịch sử?",
+      "Cùng một mã phiên cuộc gọi OnCall CX về lại thì nên tìm một hay hai dòng?"
+    ]
+  },
+  {
+    "id": "vi-6016",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Giờ trên Getfly chênh 7 tiếng so với báo cáo OnCall CX đang hiển thị UTC thì đọc thế nào?",
+    "answerVi": "Nhánh ghi kết quả OnCall CX đổi giờ bắt đầu từ UTC sang giờ Việt Nam. Ví dụ 06:00 UTC ứng với 13:00 ở Việt Nam. Đổi hai nguồn về cùng múi giờ trước khi đối chiếu, nhất là các cuộc gần nửa đêm.",
+    "tags": [
+      "oncall-cx",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly ghi giờ UTC hay giờ Việt Nam cho lịch sử OnCall CX?",
+      "So thời điểm cuộc OnCall CX giữa hai hệ thống phải lưu ý đổi múi giờ gì?"
+    ]
+  },
+  {
+    "id": "vi-6017",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "OmiCall báo đã nghe nhưng Getfly lưu Không nghe máy khi hãng chưa gửi thông tin ghi âm: có thể xảy ra không?",
+    "answerVi": "Có trong nhánh nhận kết quả OmiCall đã kiểm tra. Nhánh đó cần cả kết quả đã trả lời và thông tin ghi âm từ hãng để đánh dấu Nghe máy. Nếu lệch, đối chiếu nhật ký và bản ghi phía OmiCall trước khi kết luận cuộc không được trả lời.",
+    "tags": [
+      "omicall",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "OmiCall thiếu thông tin ghi âm có thể làm nhãn cuộc gọi khác phía OmiCall không?",
+      "Có cuộc OmiCall đã trả lời mà nhật ký Getfly xếp vào Không nghe máy không?"
+    ]
+  },
+  {
+    "id": "vi-6018",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhánh nhận kết quả OmiCall tra khách theo số văn phòng hay tự tìm mọi số liên hệ?",
+    "answerVi": "Nhánh đã kiểm tra tìm khách theo số điện thoại văn phòng trên hồ sơ. Nếu chỉ có số đó trong một liên hệ và nhật ký chưa gắn khách, hãy đối chiếu số trên hồ sơ trước; không mặc định mọi vị trí lưu số đều được dùng.",
+    "tags": [
+      "omicall",
+      "tong-dai"
+    ],
+    "alternativeQuestionsVi": [
+      "OmiCall tìm khách trên nhật ký theo trường điện thoại nào?",
+      "Số của khách mới chỉ có ở liên hệ thì OmiCall có chắc gắn được hồ sơ không?"
+    ]
+  },
+  {
+    "id": "vi-6019",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Cài đặt",
+    "questionVi": "Từ màn KPI v3, đi qua những bước nào để tạo phiếu giao KPI lần đầu?",
+    "answerVi": "Trong menu KPI, mở KPI v3 rồi bấm Thêm. Qua Chọn chỉ tiêu để đặt tên phiếu, chức danh, nhóm chỉ tiêu và trọng số; vào Cài đặt giá trị để chọn kỳ, nhập mục tiêu theo cấp và chọn người áp dụng. Dùng Kiểm thử để xem số mẫu, rồi qua Ban hành và bấm Hoàn tất thiết lập để lưu. Nếu cần giao chính thức, kiểm tra công tắc áp dụng của phiếu sau khi lưu.",
+    "tags": [
+      "kpi-v3",
+      "huong-dan",
+      "giao-kpi"
+    ],
+    "alternativeQuestionsVi": [
+      "Vào đâu và bấm theo thứ tự nào để lập một phiếu KPI phiên bản mới?",
+      "Luồng tạo KPI v3 từ nút Thêm đến màn Ban hành gồm các bước gì?"
+    ]
+  },
+  {
+    "id": "vi-6020",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Hoàn tất thiết lập ở bước Ban hành có làm phiếu KPI v3 lập tức Đang áp dụng không?",
+    "answerVi": "Không. Tạo mới thành công ở bước này lưu phiếu ở trạng thái Chưa áp dụng. Người có quyền duyệt KPI dùng công tắc trạng thái trên danh sách hoặc trong chi tiết phiếu để áp dụng. Thấy phiếu được lưu chưa có nghĩa là đã phát sinh kết quả của kỳ.",
+    "tags": [
+      "kpi-v3",
+      "ban-hanh",
+      "kich-hoat"
+    ],
+    "alternativeQuestionsVi": [
+      "Màn Ban hành KPI v3 có tự bật phiếu mới không?",
+      "Hoàn tất phiếu KPI rồi còn bước nào để phiếu có hiệu lực?"
+    ]
+  },
+  {
+    "id": "vi-6021",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vừa tạo phiếu KPI v3 rồi quay lại danh sách thì không thấy phiếu, nên đổi bộ lọc nào trước?",
+    "answerVi": "Màn danh sách mặc định chọn tháng, năm hiện tại và trạng thái Đang áp dụng. Phiếu mới mặc định Chưa áp dụng. Đổi Trạng thái sang Chưa áp dụng hoặc Tất cả, chọn Thời gian thiết lập đúng tháng/năm có trên phiếu và xóa các bộ lọc Chức danh, Phòng ban nếu đang lọc nhầm.",
+    "tags": [
+      "kpi-v3",
+      "bo-loc",
+      "danh-sach"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu KPI v3 mới lưu biến mất khi vào lại danh sách vì sao?",
+      "Tìm phiếu KPI mới chưa kích hoạt bằng bộ lọc nào?"
+    ]
+  },
+  {
+    "id": "vi-6022",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trên danh sách KPI v3, lọc Phòng ban theo phòng của người tạo phiếu hay của người được giao?",
+    "answerVi": "Bộ lọc xét có nhân viên được gắn với phiếu thuộc phòng đang chọn trên hồ sơ hiện tại; không lọc theo phòng của người tạo. Ví dụ quản lý phòng A lập phiếu cho một người phòng B, phiếu có thể khớp khi lọc B. Đây không phải danh sách thành viên theo phòng tại thời điểm chốt một tháng cũ.",
+    "tags": [
+      "kpi-v3",
+      "phong-ban",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc phiếu KPI v3 theo phòng ban sẽ xét phòng của ai?",
+      "Phiếu của phòng B do phòng A lập thì lọc danh sách ở phòng nào?"
+    ]
+  },
+  {
+    "id": "vi-6023",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Cài đặt",
+    "questionVi": "Cùng một chức danh, làm sao chỉ giao phiếu KPI v3 cho một số nhân viên chứ không giao toàn bộ?",
+    "answerVi": "Ở Cài đặt giá trị, bấm “Tại đây” cạnh Thiết lập nhân viên áp dụng. Trong bảng bên, kiểm tra nhân viên và cấp bậc, tắt các dòng không nhận phiếu rồi bấm Cập nhật. Rà lại các nhóm cấp trên màn thiết lập; khi lưu phiếu, chỉ các dòng bật được ghi làm người áp dụng.",
+    "tags": [
+      "kpi-v3",
+      "nhan-vien",
+      "ap-dung"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt bớt người nhận KPI cùng chức danh ở chỗ nào?",
+      "Giao phiếu cho nhóm nhỏ trong một chức danh bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-6024",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Màn tạo phiếu KPI v3 lần đầu chọn sẵn hay bỏ trống nhân viên thuộc chức danh vừa chọn?",
+    "answerVi": "Luồng chọn chức danh khi tạo mới tải nhân viên theo chức danh và bật sẵn các dòng trả về. Nếu không muốn giao tất cả, dùng Thiết lập nhân viên áp dụng để rà từng người trước khi hoàn tất. Đừng coi mặc định này là quy tắc tự thêm mọi nhân viên mới sau khi đã lưu.",
+    "tags": [
+      "kpi-v3",
+      "mac-dinh",
+      "nhan-vien"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn chức danh mới xong có phải tự đánh dấu từng người để giao KPI không?",
+      "Mặc định người nhận phiếu KPI khi mới chọn chức danh là ai?"
+    ]
+  },
+  {
+    "id": "vi-6025",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Các dòng trên màn Chọn chỉ tiêu cộng đủ 100%, vì sao KPI v3 vẫn không cho sang Cài đặt giá trị?",
+    "answerVi": "Hệ thống chỉ cộng trọng số của các dòng đang được đánh dấu chọn. Ví dụ các dòng mang 60% và 40% nhưng dòng 40% đã bỏ chọn thì tổng hợp lệ mới là 60%. Bật lại đúng dòng hoặc phân bổ lại 100% trên các dòng muốn sử dụng; đừng chỉ cộng các số nhìn thấy.",
+    "tags": [
+      "kpi-v3",
+      "trong-so",
+      "kiem-tra"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu đã bỏ dấu chọn có được tính vào tổng trọng số khi tạo KPI v3 không?",
+      "Tổng trọng số nhìn thấy 100 nhưng không tiếp tục tạo KPI được, kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-6026",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Cài đặt",
+    "questionVi": "Ô mục tiêu mới của một cấp trong KPI v3 khởi tạo bằng bao nhiêu?",
+    "answerVi": "Các ô mục tiêu mới khởi tạo bằng 0, cả mức dùng chung lẫn ô chi tiết theo tháng. Đây là giá trị cần rà lại, không có nghĩa hệ thống đã tính ra mức phù hợp từ lịch sử. Sau khi thêm chỉ tiêu, cấp hoặc tháng, kiểm tra từng ô liên quan trước khi lưu.",
+    "tags": [
+      "kpi-v3",
+      "muc-tieu",
+      "mac-dinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu vừa thêm vào bảng mục tiêu KPI lấy số cũ hay khởi tạo 0?",
+      "Số 0 ở ô mục tiêu KPI mới có tự lấy từ kết quả tháng trước không?"
+    ]
+  },
+  {
+    "id": "vi-6027",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao vừa sửa mục tiêu tháng 8 thì những ô tháng khác đang bằng 0 của cùng chỉ tiêu cũng đổi?",
+    "answerVi": "Trên màn Chỉ định giá trị cụ thể cho từng tháng, nhập một ô có thể điền cùng giá trị vào những tháng khác còn trống hoặc bằng 0 của đúng chỉ tiêu và cấp đang sửa. Các tháng khác đang có giá trị khác 0 không bị ghi đè bởi thao tác đó. Nếu có tháng chủ đích đặt 0, hãy rà lại cả cột sau mỗi lượt sửa.",
+    "tags": [
+      "kpi-v3",
+      "muc-tieu",
+      "chon-thang"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa một tháng làm các ô KPI bằng 0 ở tháng khác nhảy số là do đâu?",
+      "KPI chọn tháng có điền giá trị sang các tháng còn để trống không?"
+    ]
+  },
+  {
+    "id": "vi-6028",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Điều kiện trên trường tùy chỉnh làm bước Chọn chỉ tiêu KPI không qua được, cần sửa gì?",
+    "answerVi": "Kiểm tra đúng chỉ tiêu và trường thuộc phân hệ mà nó hỗ trợ, rồi chọn phép so sánh và nhập giá trị đúng loại dữ liệu của trường. Chẳng hạn điều kiện ngày phải có giá trị ngày hợp lệ, không điền văn bản tùy ý. Xem dòng báo lỗi ở bước Chọn chỉ tiêu rồi kiểm tra lại cả các điều kiện nằm trong biến của công thức nếu có.",
+    "tags": [
+      "kpi-v3",
+      "truong-tuy-chinh",
+      "dieu-kien"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc trường tùy chỉnh trên phiếu KPI v3 báo sai toán tử hoặc giá trị thì xử lý ra sao?",
+      "Vì sao tiêu chí KPI có trường tùy chỉnh không qua kiểm tra ở bước Tiếp theo?"
+    ]
+  },
+  {
+    "id": "vi-6029",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu KPI lặp hằng tháng lập vào tháng 7 có đương nhiên tính được cả tháng 1–6 cùng năm không?",
+    "answerVi": "Không. Kiểu lặp có thể hiện khi lọc một tháng cùng năm, nhưng logic tính lại còn kiểm tra tháng bắt đầu của phiếu. Với phiếu lặp mới lập tháng 7 của chính năm đó, các tháng 1–6 ở trước mốc bắt đầu nên không tính lại theo phiếu này. Đừng dùng việc nhìn thấy phiếu trong danh sách để xác nhận đã có dữ liệu kỳ cũ.",
+    "tags": [
+      "kpi-v3",
+      "ky-kpi",
+      "thang-bat-dau"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu lặp có hiện trong bộ lọc tháng trước ngày tạo mà vẫn không tính lại được vì sao?",
+      "KPI giao một mức cho cả năm có tự hồi tố các tháng trước khi lập phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-6030",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Tự động hóa",
+    "questionVi": "Bật áp dụng phiếu KPI v3 có tạo kết quả tạm cho tất cả các tháng đã cấu hình không?",
+    "answerVi": "Không. Bước áp dụng chỉ khởi tạo hoặc tính lại kết quả tạm cho tháng hiện tại khi phiếu còn hiệu lực và kỳ hiện tại nằm trong phạm vi tính. Ví dụ trong tháng 7 bật phiếu chỉ cấu hình tháng 8 thì trạng thái phiếu có thể đã bật, nhưng không sinh số tạm cho tháng 8 ngay lúc đó.",
+    "tags": [
+      "kpi-v3",
+      "ap-dung",
+      "ket-qua-tam"
+    ],
+    "alternativeQuestionsVi": [
+      "Kích hoạt phiếu KPI cho kỳ sau có sinh số thực hiện trước kỳ không?",
+      "Khi bật phiếu KPI v3, hệ thống tự dựng số liệu kỳ nào?"
+    ]
+  },
+  {
+    "id": "vi-6031",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Tắt áp dụng một phiếu KPI v3 đang dùng có giữ nguyên kết quả đã chốt của tháng hiện tại không?",
+    "answerVi": "Không nên coi tắt áp dụng là công tắc chỉ đổi trạng thái. Nếu tháng hiện tại thuộc kỳ của phiếu, luồng tắt xóa cả kết quả tạm và kết quả đã chốt của tháng đó, kèm thống kê và nhật ký chốt liên quan. Luồng này không xóa các tháng cũ. Nên xuất số cần lưu trước khi tắt.",
+    "tags": [
+      "kpi-v3",
+      "ngung-ap-dung",
+      "lich-su-chot"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngừng áp dụng KPI v3 giữa tháng có làm mất dữ liệu tạm lẫn số đã chốt không?",
+      "Tắt công tắc KPI v3 ảnh hưởng dữ liệu chốt của tháng nào?"
+    ]
+  },
+  {
+    "id": "vi-6032",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Sửa và lưu phiếu KPI v3 đang áp dụng có thể làm số đã chốt tháng hiện tại biến mất không?",
+    "answerVi": "Có. Khi phiếu còn đủ điều kiện tính cho tháng hiện tại, luồng lưu sửa xóa dữ liệu và nhật ký đã chốt của tháng đó rồi tính lại bản tạm từ cấu hình. Sau khi thay đổi, cần đối soát bản tạm và chốt lại nếu quy trình yêu cầu. Không suy ra rằng các tháng trước cũng bị xóa bởi lần sửa này.",
+    "tags": [
+      "kpi-v3",
+      "sua-phieu",
+      "chot-kpi"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI đã chốt trong tháng có còn nguyên khi tôi sửa cấu hình phiếu đang chạy không?",
+      "Sau khi lưu thay đổi phiếu KPI, vì sao tháng này quay về chưa có kết quả chốt?"
+    ]
+  },
+  {
+    "id": "vi-6033",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa hẳn phiếu KPI v3 khác gì tắt áp dụng về phạm vi dữ liệu kết quả bị mất?",
+    "answerVi": "Xóa phiếu làm phiếu không còn hiệu lực và xóa kết quả tạm, kết quả chốt, các thống kê và nhật ký liên quan trên mọi kỳ của phiếu. Tắt áp dụng giữ phiếu và chỉ tác động dữ liệu tháng hiện tại nếu tháng đó thuộc kỳ áp dụng. Nếu cần giữ lịch sử, hãy xuất dữ liệu trước khi thay đổi và không xóa chỉ để dừng giao.",
+    "tags": [
+      "kpi-v3",
+      "xoa-phieu",
+      "lich-su"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa phiếu KPI có xóa cả các lần chốt từ các tháng trước không?",
+      "Nên phân biệt Xóa và ngừng áp dụng KPI thế nào để giữ được lịch sử cũ?"
+    ]
+  },
+  {
+    "id": "vi-6034",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Tự động hóa",
+    "questionVi": "Số KPI v3 của nhân viên có tự cập nhật định kỳ khi đơn hàng hoặc công việc thay đổi không?",
+    "answerVi": "Có lịch tính lại định kỳ cho tháng hiện tại. Bản đối chiếu lên lịch mỗi 30 phút cho phiếu đã áp dụng, còn hiệu lực và đủ điều kiện tính của tháng; nó cập nhật kết quả tạm dựa trên cấu hình. Đây là lịch chạy, không phải cam kết mỗi thay đổi xuất hiện ngay hay tối đa đúng 30 phút.",
+    "tags": [
+      "kpi-v3",
+      "tu-dong",
+      "ket-qua-tam"
+    ],
+    "alternativeQuestionsVi": [
+      "Có cần bấm Tính lại KPI v3 sau từng lần cập nhật chứng từ nguồn không?",
+      "Lịch cập nhật KPI định kỳ làm mới bản tạm hay bản đã chốt?"
+    ]
+  },
+  {
+    "id": "vi-6035",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đến cuối tháng, cơ chế tự chốt KPI v3 có chốt lại những người đã chốt thủ công không?",
+    "answerVi": "Theo lịch trong phiên bản này, cuối ngày cuối cùng của tháng hệ thống xét phiếu còn hiệu lực, đang áp dụng, thuộc kỳ hiện tại; nó chốt từ dữ liệu tạm của những người chưa chốt, không chốt lại người đã chốt. Lịch này không thay cho việc kiểm tra dữ liệu tạm và xác nhận kết quả đã chốt thực tế sau đó.",
+    "tags": [
+      "kpi-v3",
+      "tu-chot",
+      "cuoi-thang"
+    ],
+    "alternativeQuestionsVi": [
+      "Tự chốt KPI cuối tháng có ghi đè bản tôi đã chốt sớm cho nhân viên không?",
+      "Lịch cuối tháng chỉ tự chốt các dòng Chưa chốt hay chốt toàn bộ phiếu?"
+    ]
+  },
+  {
+    "id": "vi-6036",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao tôi có thể sửa cấu hình KPI v3 nhưng không thấy Chốt tất cả?",
+    "answerVi": "Trên chi tiết phiếu, Chốt tất cả chỉ hiện khi có quyền duyệt KPI theo đánh giá của màn đó và đang xem dữ liệu tạm, không phải khi bật Xem dữ liệu chốt. Quyền sửa phiếu không thay cho quyền này. Kiểm tra công tắc dữ liệu chốt và quyền trước khi kết luận phiếu lỗi.",
+    "tags": [
+      "kpi-v3",
+      "phan-quyen",
+      "chot-kpi"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Chốt tất cả KPI v3 hiện ở bản tạm hay bản chốt?",
+      "Có quyền sửa KPI nhưng thiếu nút chốt toàn phiếu, cần kiểm tra những gì?"
+    ]
+  },
+  {
+    "id": "vi-6037",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đang xem tháng 7 năm ngoái trong khi tháng hiện tại cũng là tháng 7, vì sao nút Tính lại KPI không có menu chọn chế độ?",
+    "answerVi": "Ở màn chi tiết này, cách hiển thị menu Tính lại chỉ so số tháng với tháng hiện tại, không so năm. Vì vậy cùng số tháng có thể hiện nút tính mặc định thay vì menu chọn. Phép tính vẫn gửi cả tháng và năm, nên thao tác mặc định vẫn xử lý đúng kỳ quá khứ đang chọn; đừng đổi sang kỳ khác chỉ để làm hiện menu.",
+    "tags": [
+      "kpi-v3",
+      "ky-kpi",
+      "tinh-lai"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao Tính lại theo cấu hình không xuất hiện khi kỳ năm trước trùng số tháng hiện tại?",
+      "Nút Tính lại KPI chỉ có một lựa chọn dù đang xem cùng tháng của năm cũ, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6038",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI tốt theo chiều hướng giảm vượt ngưỡng giao thì bị 0 hay giảm theo tỷ lệ?",
+    "answerVi": "Với mục tiêu dương và xét đủ kỳ, nếu số thực hiện bằng 0 hoặc không vượt mục tiêu thì nhận mức trên. Nếu vượt mục tiêu, lấy mục tiêu chia số thực hiện rồi nhân 100 và làm tròn hai chữ số; sau đó áp sàn/trần nếu bật. Ví dụ mục tiêu 600 và thực hiện 750 cho 80% trước giới hạn.",
+    "tags": [
+      "kpi-v3",
+      "chieu-giam",
+      "ty-le"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu KPI chiều giảm thực hiện 750 khi giao tối đa 600 thì còn bao nhiêu phần trăm?",
+      "Chiều giảm có dùng mục tiêu chia số thực hiện khi vượt ngưỡng không?"
+    ]
+  },
+  {
+    "id": "vi-6039",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng thời gian hoàn thành công việc ở KPI v3 đo từ lúc tạo hay từ lúc người nhận bấm tiếp nhận?",
+    "answerVi": "Chỉ tiêu cộng chênh lệch thời gian từ lúc tạo đến lúc hoàn thành của các việc đủ điều kiện; chọn việc theo ngày hoàn thành trong kỳ, không đo từ lúc tiếp nhận hay theo số giờ làm trong ca. Ví dụ tạo 9 giờ, tiếp nhận 10 giờ và hoàn thành 12 giờ thì việc đó đóng góp 3 giờ thời gian trôi qua.",
+    "tags": [
+      "kpi-v3",
+      "cong-viec",
+      "thoi-gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc tạo sáng, tiếp nhận muộn hơn thì KPI tổng thời gian tính từ đâu?",
+      "KPI Tổng thời gian hoàn thành có dùng giờ tiếp nhận hoặc trừ giờ nghỉ không?"
+    ]
+  },
+  {
+    "id": "vi-6040",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Nguồn tạo",
+    "questionVi": "KPI Số ngày đi muộn lấy số ngày hay tổng số phút đi muộn?",
+    "answerVi": "Lấy số ngày check-in muộn từ thống kê chấm công trong khoảng đang tính, không cộng số phút muộn. Chỉ tiêu này không hỗ trợ mở danh sách chứng từ ngay từ giá trị, nên đối chiếu ở chấm công theo cùng nhân viên và kỳ. Nhớ phân biệt số thực hiện này với phần trăm KPI sau khi so mục tiêu.",
+    "tags": [
+      "kpi-v3",
+      "cham-cong",
+      "di-muon"
+    ],
+    "alternativeQuestionsVi": [
+      "Đi muộn 15 phút có ghi 15 vào KPI Số ngày đi muộn không?",
+      "Muốn đối chiếu số lần đi muộn trên KPI v3 thì lấy thống kê nào?"
+    ]
+  },
+  {
+    "id": "vi-6041",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Vắng mặt có phải chỉ đếm số đơn xin nghỉ đã duyệt không?",
+    "answerVi": "Không. Nhánh này lấy số ngày vắng từ thống kê chấm công: số ngày làm việc được xét theo lịch ca và ngày nghỉ, trừ số công được ghi nhận. Kết quả đơn từ phù hợp có thể làm thay đổi số công, nhưng số đơn không phải phép đếm của chỉ tiêu. Nên so cùng kỳ và cùng nhân viên trong chấm công.",
+    "tags": [
+      "kpi-v3",
+      "cham-cong",
+      "vang-mat"
+    ],
+    "alternativeQuestionsVi": [
+      "Số ngày vắng mặt trên KPI lấy bảng chấm công hay đếm đơn nghỉ?",
+      "KPI vắng mặt thay đổi khi số công được ghi nhận đổi thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6042",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Điểm đánh giá trung bình của ticket có phải cộng tất cả số sao rồi chia số ticket được đánh giá không?",
+    "answerVi": "Không nên kỳ vọng công thức đó ở bản đã đối chiếu. Mẫu số là mọi ticket thỏa bộ lọc; tử số lấy điểm của ticket cuối gặp khi đọc danh sách và thuộc trạng thái cuối cùng trong cấu hình, không cộng các điểm với nhau, và ticket đó có 0 điểm thì dùng 2. Vì vậy thứ tự các ticket khớp và số ticket chưa tới trạng thái cuối có thể tạo chênh lệch. Nếu cần chốt số, đối chiếu cùng bộ lọc và báo hỗ trợ khi phép tính không như kỳ vọng.",
+    "tags": [
+      "kpi-v3",
+      "ticket",
+      "diem-danh-gia"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao KPI Điểm đánh giá trung bình ticket khác trung bình số sao tôi tự cộng?",
+      "Ticket chưa ở trạng thái cuối có nằm trong mẫu số KPI đánh giá không?"
+    ]
+  },
+  {
+    "id": "vi-6043",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tab Thống kê công nợ có các ô chọn kỳ nhưng bấm Tìm kiếm vẫn trống; có thể kết luận tháng đó không có nợ không?",
+    "answerVi": "Không. Trong bản giao diện v6 đã đối chiếu, tab Thống kê công nợ hiển thị bộ lọc nhưng thao tác Tìm kiếm ở màn này chưa lấy số liệu. Bảng trống không chứng minh công nợ bằng 0. Để đối chiếu, mở Công nợ chi tiết theo khách và ngày chứng từ, hoặc dùng mốc Thời gian ở danh sách Công nợ để xem số tại một ngày.",
+    "tags": [
+      "công nợ",
+      "thống kê",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao Thống kê công nợ có bộ lọc mà không hiện số đầu kỳ và cuối kỳ sau khi tìm?",
+      "Thống kê công nợ không có dòng dữ liệu nghĩa là khách đã hết nợ chưa?"
+    ]
+  },
+  {
+    "id": "vi-6044",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong một hồ sơ công nợ, chọn lại Từ ngày và Đến ngày có đổi ba số công nợ ở đầu trang không?",
+    "answerVi": "Không. Ba số ở đầu trang lấy từ hồ sơ công nợ hiện tại. Bộ lọc ngày ở tab Chi tiết công nợ đổi danh sách chứng từ và các số đầu kỳ, phát sinh và cuối kỳ trong tab, chứ không đổi phần tóm tắt trên đầu trang. Khi đối chiếu kỳ cũ, lấy số trong tab cùng bộ lọc.",
+    "tags": [
+      "công nợ",
+      "đầu trang",
+      "số theo kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đổi kỳ Chi tiết công nợ nhưng phần thông tin khách phía trên vẫn hiện đúng ba số cũ?",
+      "Ba số Công nợ hiện tại, Phải thu, Phải trả trên đầu hồ sơ có theo kỳ đang lọc trong bảng không?"
+    ]
+  },
+  {
+    "id": "vi-6045",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đã lọc chứng từ tháng 6 trong hồ sơ công nợ, sang tab Lịch sử có chỉ thấy lần cập nhật tháng 6 không?",
+    "answerVi": "Không. Tab Lịch sử lấy các lần thay đổi theo hồ sơ công nợ và không nhận khoảng ngày đã chọn ở Chi tiết công nợ. Dùng tab Chi tiết để lọc Ngày chứng từ theo kỳ; dùng Lịch sử để xem thời điểm cập nhật, người thực hiện, diễn giải và số trước/sau.",
+    "tags": [
+      "công nợ",
+      "lịch sử",
+      "thời điểm cập nhật"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch sử công nợ có kế thừa Từ ngày và Đến ngày từ tab Chi tiết không?",
+      "Sao Lịch sử vẫn có dòng tháng 7 dù tôi chỉ lọc tháng 6 ở Chi tiết công nợ?"
+    ]
+  },
+  {
+    "id": "vi-6046",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Trạng thái",
+    "questionVi": "Một đơn bán đã thanh toán đủ còn có thể xuất hiện trong tab Đơn hàng của hồ sơ công nợ không?",
+    "answerVi": "Có. Tab Đơn hàng chọn các đơn có trạng thái đủ điều kiện, không yêu cầu số còn lại lớn hơn 0 đối với đơn Đã duyệt, đang chuyển hoặc Hoàn thành. Vì vậy đơn có Còn lại = 0 vẫn có thể xuất hiện. Khi rà khoản chưa thu, nhìn cột Còn lại thay vì đếm mọi đơn hiện trên tab.",
+    "tags": [
+      "công nợ",
+      "đơn hàng",
+      "đã thanh toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tab Đơn hàng công nợ có loại các đơn đã trả đủ không?",
+      "Một đơn hoàn thành có Còn lại bằng 0 vẫn nằm trong hồ sơ công nợ có đúng không?"
+    ]
+  },
+  {
+    "id": "vi-6047",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn bán đã hủy nhưng trước đó có ghi nhận tiền thu thì có thể còn hiện ở tab Đơn hàng của hồ sơ công nợ không?",
+    "answerVi": "Có. Ngoài các đơn đang ở trạng thái đủ điều kiện, bộ lọc của tab vẫn lấy đơn đã hủy nếu số đã thanh toán trên đơn còn dương. Việc xuất hiện không đồng nghĩa đơn còn hiệu lực hoặc tiền đã hoàn. Hãy đối chiếu trạng thái, số đã thanh toán và chứng từ hoàn tiền nếu có.",
+    "tags": [
+      "công nợ",
+      "đơn hủy",
+      "thanh toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đơn hủy còn tiền đã thu vẫn nằm trong tab Đơn hàng thuộc công nợ?",
+      "Màn công nợ có bỏ hết đơn hủy hay vẫn hiện đơn hủy có khoản thanh toán dương?"
+    ]
+  },
+  {
+    "id": "vi-6048",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xuất Excel ở danh sách Công nợ có sẵn cột Công nợ hiện tại giống trên màn hình không?",
+    "answerVi": "Tệp xuất danh sách công nợ có cột Phải thu, Phải trả và Ngày tuổi công nợ, nhưng không có cột Công nợ hiện tại như bảng trên màn hình. Nếu cần giải thích một số tiền theo kỳ, giữ cùng bộ lọc ngày và đối chiếu hai chiều Phải thu/Phải trả với hồ sơ khách; đừng nhầm với tệp mẫu nhập số chốt.",
+    "tags": [
+      "công nợ",
+      "xuất excel",
+      "cột dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao Excel công nợ chỉ có Phải thu và Phải trả mà không có Công nợ hiện tại?",
+      "Tệp xuất công nợ có giữ đủ các cột số như màn hình danh sách không?"
+    ]
+  },
+  {
+    "id": "vi-6049",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Công thức tính",
+    "questionVi": "Lùi bộ lọc Thời gian về tháng trước trên danh sách Công nợ có tính lại tuổi nợ theo ngày đã chọn không?",
+    "answerVi": "Không. Mốc Thời gian dùng để lấy các số công nợ tại ngày đã chọn. Cột Ngày tuổi công nợ dùng ngày hiện tại và ngày của đơn bán còn thiếu tiền sớm nhất đủ điều kiện ở thời điểm truy vấn, không lấy ngày đã chọn làm mốc tính tuổi. Vì vậy không dùng cột này như bảng tuổi nợ lịch sử.",
+    "tags": [
+      "công nợ",
+      "tuổi nợ",
+      "lịch sử"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem công nợ tại 30/6 thì Ngày tuổi công nợ là tính đến 30/6 hay đến hôm nay?",
+      "Tại sao thay ngày chốt trên danh sách Công nợ mà cột tuổi nợ không đổi tương ứng?"
+    ]
+  },
+  {
+    "id": "vi-6050",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khách chỉ có khoản phải trả từ đơn mua thì Ngày tuổi công nợ trên danh sách có lấy tuổi của đơn mua không?",
+    "answerVi": "Không. Cột Ngày tuổi công nợ ở danh sách chỉ tìm đơn bán còn thiếu tiền ở trạng thái Đã duyệt, đang chuyển hoặc Hoàn thành. Nếu khách có khoản phải trả nhưng không có đơn bán thỏa điều kiện, cột tuổi có thể bằng 0; số này không chứng minh khoản phải trả mới phát sinh hoặc đã được trả.",
+    "tags": [
+      "công nợ",
+      "tuổi nợ",
+      "phải trả"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao nhà cung cấp còn phải trả mà Ngày tuổi công nợ bằng 0?",
+      "Cột tuổi nợ danh sách có tính từ ngày của đơn mua chưa thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-6051",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Trạng thái",
+    "questionVi": "Chọn trạng thái công nợ Tất cả có hiện khách có cả Phải thu và Phải trả bằng 0 không?",
+    "answerVi": "Ở danh sách Công nợ, trạng thái Tất cả vẫn lấy các hồ sơ có ít nhất một trong hai chiều hiện lưu khác 0. Muốn tìm hồ sơ có cả hai chiều bằng 0, dùng lựa chọn dành riêng cho cả Phải thu và Phải trả bằng 0. Nếu xem một mốc cũ, nhớ nhóm trạng thái vẫn dựa theo số hiện lưu.",
+    "tags": [
+      "công nợ",
+      "bộ lọc",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao khách đã hết cả phải thu và phải trả không hiện dưới bộ lọc Tất cả?",
+      "Bộ lọc Tất cả có bao gồm nhóm hai chiều công nợ cùng bằng 0 không?"
+    ]
+  },
+  {
+    "id": "vi-6052",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Công thức tính",
+    "questionVi": "Đã nhập số chốt ngày 30/6, một khoản trả trong ngày 30/6 có được tính lại vào phần sau chốt không?",
+    "answerVi": "Không, với công nợ đã có mốc chốt do nhập lên. Khi tính lại, Getfly lấy mốc cuối ngày 30/6 rồi chỉ lấy khoản thanh toán hoặc phiếu gắn đơn có ngày sau mốc đó cho phần sau chốt. Khoản ghi ngay 30/6 thuộc phần trước hoặc tại ngày chốt. Đối chiếu ngày trên chứng từ, không dựa vào ngày thao tác lại.",
+    "tags": [
+      "công nợ",
+      "ngày chốt",
+      "tính lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Thanh toán đúng ngày chốt công nợ là trước hay sau mốc khi tính lại?",
+      "Chốt số ngày 30/6 rồi ghi phiếu ngày 30/6 có bị cộng lại vào phát sinh sau chốt không?"
+    ]
+  },
+  {
+    "id": "vi-6053",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tính lại công nợ từ trang chi tiết một khách có cùng phạm vi với nút Tính lại ở danh sách không?",
+    "answerVi": "Không. Nút trong hồ sơ chi tiết gửi yêu cầu tính lại cho đúng khách đang mở và cần quyền cập nhật công nợ. Đây là thao tác tính lại, không phải đổi bộ lọc xem số. Trước khi chạy, kiểm tra đúng khách và lưu lại số đang cần đối soát.",
+    "tags": [
+      "công nợ",
+      "tính lại",
+      "hồ sơ khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể tính lại công nợ riêng một khách thay vì chạy từ danh sách không?",
+      "Tính lại từ trang một hồ sơ công nợ lấy đúng khách đó hay lấy toàn bộ dữ liệu?"
+    ]
+  },
+  {
+    "id": "vi-6054",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong hồ sơ khách, cột Doanh thu của biểu đồ năm có bằng số tiền khách đã trả trong tháng không?",
+    "answerVi": "Không. Biểu đồ cộng giá trị thực trên các đơn bán đủ điều kiện và xếp theo ngày đơn. Ví dụ một đơn ghi tháng 6 trị giá 1 triệu, đã trả 400.000 đồng, vẫn đóng góp 1 triệu vào Doanh thu tháng 6. Phần đã thu phải đối chiếu ở lịch thanh toán hoặc phiếu thu.",
+    "tags": [
+      "doanh thu",
+      "hồ sơ khách",
+      "giá trị đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu đồ Doanh thu theo năm của một khách lấy tiền đã thu hay giá trị thực trên đơn?",
+      "Khách mới trả 400.000 cho đơn 1 triệu thì cột Doanh thu tháng hiện theo số nào?"
+    ]
+  },
+  {
+    "id": "vi-6055",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Phải thu tháng 6 trong biểu đồ hồ sơ khách có phải số dư công nợ đúng ngày 30/6 không?",
+    "answerVi": "Không. Biểu đồ nhóm đơn bán của khách theo tháng của Ngày đơn rồi cộng phần giá trị thực trừ số đã thanh toán trên các đơn trong nhóm. Ví dụ một đơn tháng 6 được trả thêm vào tháng 7 vẫn có thể làm phần còn lại của cột tháng 6 thay đổi khi xem lại. Muốn chốt số công nợ tại 30/6, dùng danh sách Công nợ theo mốc ngày thay vì biểu đồ này.",
+    "tags": [
+      "hồ sơ khách",
+      "phải thu",
+      "phần còn lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao khoản trả tháng 7 có thể làm đổi cột Phải thu tháng 6 trên biểu đồ của khách?",
+      "Cột Phải thu ở hồ sơ khách là công nợ chốt cuối tháng hay phần còn lại của các đơn ghi ngày trong tháng?"
+    ]
+  },
+  {
+    "id": "vi-6056",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Phải trả trên biểu đồ năm của khách lấy công nợ từ phiếu chi hay từ đơn mua?",
+    "answerVi": "Biểu đồ lấy các đơn mua đủ điều kiện của đối tác có ngày đơn trong tháng và cộng giá trị thực trừ số đã thanh toán. Không phải danh sách Phiếu Chi của tháng hoặc số dư phải trả cuối tháng. Ví dụ đơn mua 2 triệu đã trả 700.000 đồng đóng góp 1,3 triệu vào cột Phải trả của tháng ghi trên đơn.",
+    "tags": [
+      "hồ sơ khách",
+      "phải trả",
+      "đơn mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu đồ Phải trả của hồ sơ đối tác lấy tháng của đơn mua hay tháng trên phiếu chi?",
+      "Đơn mua 2 triệu đã trả 700.000 thì biểu đồ hồ sơ tính Phải trả theo phần nào?"
+    ]
+  },
+  {
+    "id": "vi-6057",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn bán đang Chờ duyệt có thể xuất hiện trong biểu đồ Doanh thu của hồ sơ khách không?",
+    "answerVi": "Có. Biểu đồ Doanh thu của một hồ sơ khách nhận đơn bán hợp lệ ở Chờ duyệt, Đã duyệt, đang chuyển hoặc Hoàn thành. Vì vậy thấy số trong biểu đồ không có nghĩa đơn đã được duyệt, đã ghi tăng sổ công nợ hay đã thu tiền.",
+    "tags": [
+      "doanh thu",
+      "hồ sơ khách",
+      "chờ duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu trong hồ sơ khách có cộng đơn bán đang chờ duyệt không?",
+      "Vì sao biểu đồ có doanh thu của khách dù đơn tháng đó vẫn Chờ duyệt?"
+    ]
+  },
+  {
+    "id": "vi-6058",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn một năm cũ trong Thống kê doanh thu của hồ sơ khách có lọc hai biểu đồ tròn sản phẩm theo năm đó không?",
+    "answerVi": "Không ở giao diện được đối chiếu. Năm đã chọn dùng cho biểu đồ cột Doanh thu, Phải thu và Phải trả. Hai biểu đồ tròn Sản phẩm mua nhiều và Sản phẩm cung cấp lấy dữ liệu theo khách mà không nhận bộ lọc năm ấy. Vì vậy không dùng hai biểu đồ tròn làm danh mục mua bán riêng của năm đã chọn.",
+    "tags": [
+      "hồ sơ khách",
+      "biểu đồ",
+      "năm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi năm ở hồ sơ khách mà sản phẩm mua nhiều không đổi có đúng không?",
+      "Năm ở tab Thống kê có áp dụng cả hai biểu đồ tròn sản phẩm dưới biểu đồ doanh thu không?"
+    ]
+  },
+  {
+    "id": "vi-6059",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Biểu đồ Sản phẩm mua nhiều trong hồ sơ khách chọn 5 sản phẩm theo số lượng hay theo doanh thu?",
+    "answerVi": "Biểu đồ chọn năm sản phẩm đầu theo số lượng bán, nhưng kích thước lát cắt lấy theo thành tiền bán của từng sản phẩm. Các sản phẩm còn lại được cộng vào Sản phẩm khác. Vì vậy mặt hàng số lượng cao nhất không nhất thiết có lát cắt lớn nhất. Biểu đồ Sản phẩm cung cấp áp dụng cách tương tự cho đơn mua.",
+    "tags": [
+      "hồ sơ khách",
+      "biểu đồ sản phẩm",
+      "thành tiền"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao một sản phẩm được mua nhiều nhất không có lát cắt lớn nhất trên biểu đồ của khách?",
+      "Sản phẩm khác trong biểu đồ hồ sơ khách gộp phần ngoài nhóm được chọn theo số lượng như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6060",
+    "moduleNameVi": "Doanh thu trong hồ sơ khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Danh sách chọn năm ở Thống kê doanh thu hồ sơ khách cho chọn bao nhiêu năm?",
+    "answerVi": "Giao diện mặc định năm hiện tại và liệt kê 10 năm: năm hiện tại cùng 9 năm liền trước. Biểu đồ cột hiển thị 12 tháng của năm đã chọn, kể cả tháng không phát sinh. Không tìm thấy một năm quá cũ trong bộ chọn này không chứng minh hồ sơ không có dữ liệu năm đó.",
+    "tags": [
+      "hồ sơ khách",
+      "giới hạn chọn năm",
+      "biểu đồ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tab Thống kê doanh thu hồ sơ khách chọn năm hiện tại mặc định hay năm mua đầu tiên?",
+      "Vì sao bộ chọn năm không có hồ sơ từ hơn 9 năm trước dù khách đã mua lâu?"
+    ]
+  },
+  {
+    "id": "vi-6061",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong báo cáo Thời gian mua hàng, lọc một sản phẩm thì Doanh thu lấy cả đơn hay chỉ các dòng khớp?",
+    "answerVi": "Nếu không lọc sản phẩm hoặc danh mục, báo cáo lấy giá trị thực của đơn bán đủ điều kiện. Nếu lọc sản phẩm hoặc danh mục, Doanh thu chỉ cộng thành tiền các dòng phù hợp. Ví dụ đơn 1 triệu có sản phẩm A 300.000 đồng, chọn riêng A thì phần doanh thu của đơn trong báo cáo là 300.000 đồng.",
+    "tags": [
+      "báo cáo khách hàng",
+      "doanh thu",
+      "lọc sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn có cả A và B, chọn A trong Thời gian mua hàng thì báo cáo cộng doanh thu A hay tiền toàn đơn?",
+      "Vì sao cùng khách và cùng kỳ mà thêm lọc danh mục làm doanh thu giảm?"
+    ]
+  },
+  {
+    "id": "vi-6062",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khách đã mua tháng trước nhưng không mua trong kỳ đang lọc có thể xuất hiện ở nhóm Chưa mua không?",
+    "answerVi": "Có. Trạng thái mua hàng của báo cáo Thời gian mua hàng xét có hay không có đơn bán đủ điều kiện khớp khoảng Ngày đơn và các điều kiện sản phẩm đã chọn. Chưa mua trong bộ lọc này không đồng nghĩa khách chưa từng mua ở bất kỳ thời điểm nào.",
+    "tags": [
+      "báo cáo khách hàng",
+      "chưa mua",
+      "bộ lọc kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm Chưa mua có loại vĩnh viễn khách từng mua trước kỳ đang xem không?",
+      "Vì sao khách có đơn cũ vẫn nằm trong báo cáo Chưa mua của tháng này?"
+    ]
+  },
+  {
+    "id": "vi-6063",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Khách chỉ nhận sản phẩm A dưới dạng hàng tặng thì lọc Đã mua sản phẩm A có tính không?",
+    "answerVi": "Không nếu A chỉ xuất hiện là hàng tặng và không có dòng bán A hợp lệ khác khớp bộ lọc. Báo cáo Thời gian mua hàng xét dòng bán không phải hàng tặng. Ví dụ đơn mua B và tặng A có thể khớp báo cáo khi lọc B, nhưng không làm khách được tính Đã mua A chỉ nhờ quà tặng.",
+    "tags": [
+      "báo cáo khách hàng",
+      "sản phẩm",
+      "hàng tặng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc Đã mua sản phẩm A có tính khách chỉ được tặng A không?",
+      "Hàng tặng có giúp khách lọt vào danh sách khi lọc riêng mã hàng theo Thời gian mua hàng không?"
+    ]
+  },
+  {
+    "id": "vi-6064",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc đồng thời danh mục và sản phẩm trong Thời gian mua hàng thì hai điều kiện có thể nằm trên hai dòng khác nhau không?",
+    "answerVi": "Không. Khi cùng chọn danh mục và sản phẩm, báo cáo xét dòng hàng hợp lệ phải thỏa cả hai điều kiện. Đơn có một dòng khớp sản phẩm và một dòng khác khớp danh mục không tự đủ điều kiện. Nếu đổi danh mục, chọn lại sản phẩm vì màn lọc bỏ các lựa chọn sản phẩm cũ.",
+    "tags": [
+      "báo cáo khách hàng",
+      "danh mục",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Sản phẩm A và Danh mục B có tìm đơn khi A và B nằm ở hai dòng riêng không?",
+      "Tại sao đổi danh mục làm bộ lọc sản phẩm cũ biến mất trong Thời gian mua hàng?"
+    ]
+  },
+  {
+    "id": "vi-6065",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Thời gian mua hàng, một đơn có nhiều dòng phù hợp thì Tổng đơn hàng là số dòng hay số đơn?",
+    "answerVi": "Tổng đơn hàng là số đơn bán khớp bộ lọc, không phải số dòng hàng hay số lượng sản phẩm. Một đơn có hai dòng phù hợp vẫn tính một đơn; cột Doanh thu thì có thể cộng thành tiền của cả hai dòng nếu chúng cùng đủ điều kiện.",
+    "tags": [
+      "báo cáo khách hàng",
+      "tổng đơn",
+      "số dòng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một khách mua hai mặt hàng khớp trong cùng đơn thì Tổng đơn hàng tăng một hay hai?",
+      "Cột Tổng đơn hàng có đếm số lượng sản phẩm phù hợp trong kỳ không?"
+    ]
+  },
+  {
+    "id": "vi-6066",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai dòng Tổng và Tổng cộng trong Thời gian mua hàng khác nhau thế nào khi chuyển trang?",
+    "answerVi": "Dòng “Tổng” cộng các khách đang hiển thị trên trang hiện tại. Dòng “Tổng cộng” lấy số tổng riêng cho bộ lọc của báo cáo, không truy vấn lại nếu chỉ chuyển trang. Do đó hai số có thể khác nhau; dùng đúng dòng khi đối chiếu một trang hoặc theo toàn bộ bộ lọc.",
+    "tags": [
+      "báo cáo khách hàng",
+      "tổng cộng",
+      "phân trang"
+    ],
+    "alternativeQuestionsVi": [
+      "Sang trang 2 Thời gian mua hàng thì dòng nào đổi theo khách trên trang?",
+      "Vì sao cộng doanh thu những khách đang hiện khớp Tổng mà không khớp Tổng cộng?"
+    ]
+  },
+  {
+    "id": "vi-6067",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi xuất báo cáo Thời gian mua hàng, file có giữ trang 2 và thứ tự Doanh thu tôi đang xem không?",
+    "answerVi": "Nút xuất gửi bộ lọc hiện tại nhưng không gửi số trang, giới hạn trang hay thứ tự Doanh thu đã chọn trên bảng. Tệp lấy tập kết quả phù hợp theo bộ lọc và có thể không cùng thứ tự hiển thị. Nếu cần cùng thứ tự, sắp xếp theo cột Doanh thu trong file sau khi xuất.",
+    "tags": [
+      "báo cáo khách hàng",
+      "xuất excel",
+      "sắp xếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel Thời gian mua hàng có chỉ tải trang đang xem sau khi bấm sắp xếp Doanh thu không?",
+      "Xuất danh sách khách mua hàng giữ điều kiện lọc hay giữ cả phân trang và thứ tự trên màn?"
+    ]
+  },
+  {
+    "id": "vi-6068",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Bấm Khôi phục mặc định trong Thời gian mua hàng có giữ khoảng ngày đang xem không?",
+    "answerVi": "Không. Khôi phục mặc định xóa hai mốc ngày và các lựa chọn người phụ trách, nguồn, nhóm khách, danh mục, sản phẩm; trạng thái mua hàng về Đã mua. Báo cáo chạy lại từ trang đầu với bộ lọc mặc định. Nếu vẫn cần kỳ cũ, ghi lại khoảng ngày trước khi đặt lại.",
+    "tags": [
+      "báo cáo khách hàng",
+      "bộ lọc",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt lại bộ lọc Thời gian mua hàng có xóa ngày bắt đầu và kết thúc không?",
+      "Sau khi khôi phục mặc định, báo cáo về Đã mua hay vẫn giữ Chưa mua và các ô lọc cũ?"
+    ]
+  },
+  {
+    "id": "vi-6069",
+    "moduleNameVi": "Báo cáo Thời gian mua hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Mở được Tổng quan khách hàng nhưng không thấy Thời gian mua hàng, cần kiểm tra quyền nào?",
+    "answerVi": "Trong nhóm Báo cáo khách hàng, tab Tổng quan yêu cầu quyền truy cập báo cáo. Tab Thời gian mua hàng chỉ hiện khi có quyền xem tất cả Báo cáo khách hàng. Khi cần sử dụng tab này, nhờ quản trị viên kiểm tra quyền đang được cấp thay vì thay bộ lọc doanh thu.",
+    "tags": [
+      "báo cáo khách hàng",
+      "phân quyền",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền vào Báo cáo khách hàng mà không thấy tab Thời gian mua hàng có phải thiếu quyền xem tất cả không?",
+      "Tổng quan khách hàng và Thời gian mua hàng dùng cùng điều kiện hiện tab không?"
+    ]
+  },
+  {
+    "id": "vi-6070",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Vì sao có dòng thanh toán trực tiếp trong Chi tiết công nợ nhưng cột Mã chứng từ để trống?",
+    "answerVi": "Khoản thanh toán ghi trực tiếp trên đơn không nhất thiết có mã phiếu quỹ. Khi tính lại công nợ, Getfly tạo dòng riêng cho khoản trực tiếp không gắn phiếu; dùng ngày trả tiền và số tiền của khoản đó, nhưng để trống mã chứng từ. Đối chiếu diễn giải và thông tin thanh toán trên đơn trước khi kết luận thiếu phiếu quỹ.",
+    "tags": [
+      "công nợ",
+      "thanh toán trực tiếp",
+      "mã chứng từ"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng công nợ có tiền và ngày thanh toán nhưng không có mã phiếu thì kiểm tra nguồn nào?",
+      "Tính lại công nợ có tạo mã phiếu cho khoản thanh toán nhập trực tiếp trên đơn không?"
+    ]
   }
 ]

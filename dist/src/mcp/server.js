@@ -275,6 +275,8 @@ export function createCrmLogicMcpServer() {
             lines.push(`   - Nhóm: ${h.categoryVi}`);
             if (h.summaryVi)
                 lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
+            if (h.type === 'playbook' && h.referenceId.startsWith('cam-nang-'))
+                lines.push('   - Xem đầy đủ bằng read_doc: ' + h.referenceId);
         }
         return textResult(lines.join('\n'));
     });
@@ -647,6 +649,8 @@ export function createCrmLogicMcpServer() {
             }
             for (const hit of hits) {
                 lines.push('## ' + hit.titleVi, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
+                if (hit.type === 'playbook' && hit.referenceId.startsWith('cam-nang-'))
+                    lines.push('Xem đầy đủ bằng read_doc: ' + hit.referenceId, '');
             }
             return textResult(lines.join('\n'));
         });

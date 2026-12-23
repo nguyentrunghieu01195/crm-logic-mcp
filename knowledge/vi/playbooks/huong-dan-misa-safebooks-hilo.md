@@ -5,7 +5,7 @@ Ba luồng này không thay cho nhau: **MISA AMIS Kế toán** nhận dữ liệ
 ## MISA AMIS Kế toán
 
 1. Vào **Cài đặt → Tích hợp → Tích hợp phần mềm khác → MISA** bằng tài khoản có quyền quản trị. Chỉ nhập thông tin do doanh nghiệp hoặc MISA cấp trong màn cài đặt; không gửi thông tin xác thực qua hội thoại. Khi đã kết nối, biểu mẫu khóa; nếu cần đổi cấu hình, lên thời điểm ngắt rồi kết nối lại.
-2. Kiểm tra mã đơn, ngày đơn bán, hồ sơ khách liên kết, mã sản phẩm và các dòng chiết khấu, thuế trước khi duyệt. Luồng gửi chạy sau duyệt thành công. Đơn không có mã không được gửi; kết nối bị ngắt cũng dừng luồng gửi.
+2. Kiểm tra mã đơn, ngày đơn bán, hồ sơ khách liên kết, mã sản phẩm và các dòng chiết khấu, thuế trước khi duyệt. Luồng gửi chạy sau khi duyệt đơn thành công. Đơn không có mã không được gửi; kết nối bị ngắt cũng dừng luồng gửi.
 3. Tìm chứng từ ở MISA bằng mã đơn Getfly. Đối chiếu **ngày chứng từ** và **ngày đến hạn** với ngày đơn Getfly, không lấy ngày duyệt hoặc kỳ thu tiền làm mốc thay thế. Địa chỉ lấy từ phần địa chỉ thanh toán của hồ sơ khách liên kết, không lấy địa chỉ giao hàng. So tổng giá trị, giảm giá và thuế theo số đã lưu trên đơn.
 4. Nếu Getfly báo **Đã duyệt** nhưng MISA chưa có chứng từ, hãy xác minh kết nối, mã đơn và kết quả bên nhận trước. Lỗi gửi không đưa đơn về Chờ duyệt. Không mặc định rằng sửa hoặc duyệt lại đơn sẽ gửi bù. Luồng này cũng không phải là bằng chứng hóa đơn điện tử đã phát hành.
 
