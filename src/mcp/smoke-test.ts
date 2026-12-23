@@ -280,6 +280,12 @@ function assertKnowledgeCoverage(): void {
   const phase11Qa=qa.filter(row=>Number(row.id.slice(3))>=6901&&Number(row.id.slice(3))<=7021);
   assert.equal(phase11Qa.length,121);
   assert.ok(phase11Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
+  const prePhase12=qa.filter(row=>Number(row.id.slice(3))<=7021);
+  assert.equal(prePhase12.length,4721);
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase12)).digest('hex'),'46a91bfc71fc4a60def7ad610e9ce0ed2624aa32e36dc44d2d0fdba760e5759d','Giữ nguyên dữ liệu đến lượt 02h.');
+  const phase12Qa=qa.filter(row=>Number(row.id.slice(3))>=7101&&Number(row.id.slice(3))<=7203);
+  assert.equal(phase12Qa.length,103);
+  assert.ok(phase12Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
   assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
   assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3500,6 +3506,25 @@ function phase11Probes():QuestionProbe[] {
   return out;
 }
 
+function phase12Probes():QuestionProbe[] {
+  const ranges = [[7101, 7120], [7121, 7136], [7137, 7156], [7157, 7172], [7173, 7186], [7187, 7203]];
+  const qa=getQuestionAnswers();const out:QuestionProbe[]=[];
+  for(const [firstId,lastId] of ranges){
+    const rows=qa.filter(row=>Number(row.id.slice(3))>=firstId!&&Number(row.id.slice(3))<=lastId!);
+    for(const row of [rows[0]!,rows[Math.floor(rows.length/2)]!,rows[rows.length-1]!]){
+      out.push({tool:'search_qa',args:{query:row.alternativeQuestionsVi![0]!,limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,85)]]});
+      out.push({tool:'search_logic',args:{query:normalizeVi(row.alternativeQuestionsVi![1]!),limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,85)]]});
+    }
+  }
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn tiếp thị liên kết",limit:1},firstTitleIncludes:"Theo dõi tiếp thị liên kết, kiểm tra giới thiệu và đối soát số báo cáo",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn mẫu thư",limit:1},firstTitleIncludes:"Soạn, dùng mẫu và đối soát chiến dịch Email/SMS",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn liên hệ khách hàng",limit:1},firstTitleIncludes:"Hồ sơ khách: liên hệ, tài liệu và giới thiệu",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn lọc kho theo trường bổ sung",limit:1},firstTitleIncludes:"Danh mục sản phẩm và lọc kho theo trường bổ sung",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn bộ lọc hỗ trợ",limit:1},firstTitleIncludes:"Support Ticket: danh mục, Kanban, bộ lọc và mẫu phản hồi nhanh",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn sổ nhật ký chung",limit:1},firstTitleIncludes:"Kiểm tra chứng từ trong Nhật ký chung Getfly",required:[["read_doc"]]});
+  return out;
+}
+
 function aliasProbes(): QuestionProbe[] {
   const out: QuestionProbe[] = [];
   for (const rows of getNewQaGroups().values()) {
@@ -3594,7 +3619,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

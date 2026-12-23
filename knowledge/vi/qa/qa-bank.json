@@ -73693,5 +73693,1603 @@
       "Mở hợp đồng từ thẻ nhân viên có mặc nhiên được xóa hợp đồng không?",
       "Có quyền xem hồ sơ nhưng không xóa được hợp đồng lao động thì kiểm tra quyền nào?"
     ]
+  },
+  {
+    "id": "vi-7101",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong cấu hình Tiếp thị liên kết, muốn sửa hướng dẫn sử dụng mà không đổi tên miền thì vào đâu?",
+    "answerVi": "Trong Cài đặt Affiliate, mở tab Hướng dẫn sử dụng để sửa nội dung hướng dẫn rồi bấm Cập nhật. Phần tên miền ở tab riêng, không cần thay tên miền để sửa nội dung hướng dẫn.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi nội dung hướng dẫn Affiliate có phải sửa trong tab tên miền không?",
+      "Muốn cập nhật hướng dẫn tiếp thị liên kết thì chọn tab nào?"
+    ]
+  },
+  {
+    "id": "vi-7102",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Cài đặt",
+    "questionVi": "Nội dung mô tả cho người giới thiệu có dùng chung ô với hướng dẫn sử dụng Affiliate không?",
+    "answerVi": "Không. Tab Mô tả cho người giới thiệu có trình soạn và nút Cập nhật riêng. Nếu cần sửa cả hướng dẫn và mô tả, vào từng tab rồi lưu nội dung tương ứng. Không coi cập nhật một tab là cập nhật cả hai.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Mô tả cho người giới thiệu có sửa riêng được không?",
+      "Đổi hướng dẫn Affiliate có tự đổi phần mô tả người giới thiệu không?"
+    ]
+  },
+  {
+    "id": "vi-7103",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thêm tên miền Affiliate chỉ nhập tên gọi chiến dịch có lưu được không?",
+    "answerVi": "Trường tên miền là thông tin bắt buộc và được kiểm tra theo định dạng địa chỉ web. Tên gọi chiến dịch không thay thế địa chỉ. Dùng địa chỉ website đầy đủ mà doanh nghiệp có quyền quản lý, rồi lưu và kiểm tra lại danh sách.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên miền cấu hình tiếp thị liên kết có bắt buộc là địa chỉ web không?",
+      "Cấu hình domain Affiliate báo không hợp lệ thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-7104",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Báo cáo tiếp thị liên kết lần đầu mặc định xem kỳ nào?",
+    "answerVi": "Màn hình mặc định Tháng này, với khoảng đầu/cuối tháng lấy theo bộ chọn thời gian. Nếu đối chiếu tháng trước hoặc một quý, đổi kỳ trước rồi mới đọc các bảng và chỉ số.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo Affiliate mặc định lấy số từ đầu tháng hay tất cả thời gian?",
+      "Muốn xem số tiếp thị liên kết tháng trước thì phải đổi kỳ không?"
+    ]
+  },
+  {
+    "id": "vi-7105",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao lọc một nhóm khách trong Affiliate mà nhóm của các khách ở bảng khác không giống nhau?",
+    "answerVi": "Bộ lọc nhóm được áp dụng với đối tượng khác nhau. Tổng quan lọc nhóm của khách được giới thiệu, còn bảng Khách hàng giới thiệu khách hàng lọc nhóm của chính người giới thiệu. Khi đối chiếu, xác định bảng đang xem và kiểm tra cả hai hồ sơ.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm khách trên Tổng quan Affiliate lọc bên giới thiệu hay bên được giới thiệu?",
+      "Sao lọc nhóm Affiliate cho ra tập khác giữa hai bảng?"
+    ]
+  },
+  {
+    "id": "vi-7106",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn người phụ trách A trên Báo cáo Affiliate thực ra đang lọc ai trong từng bảng?",
+    "answerVi": "Trong Tổng quan, bộ lọc A là người phụ trách khách được giới thiệu. Trong bảng Khách giới thiệu khách, A là người phụ trách hồ sơ người giới thiệu. Trong bảng Nhân viên giới thiệu khách, A được dùng làm chính nhân viên giới thiệu. Không so trực tiếp ba kết quả như thể cùng phạm vi.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc Phụ trách Affiliate có phải người giới thiệu ở tất cả các bảng không?",
+      "Vì sao chọn A mà Tổng quan và bảng Nhân viên giới thiệu ra số khác?"
+    ]
+  },
+  {
+    "id": "vi-7107",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn một khách cụ thể ở bộ lọc Affiliate có phải chỉ xem chính đơn mua của khách đó không?",
+    "answerVi": "Không. Ô khách trong báo cáo được dùng để xác định khách đứng vai trò giới thiệu. Các chỉ số đọc khách được giới thiệu có liên quan, không phải doanh thu mua hàng riêng của chính khách vừa chọn. Bảng nhân viên có phạm vi riêng.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô chọn khách của Affiliate là khách giới thiệu hay khách mua?",
+      "Muốn xem doanh thu do khách A giới thiệu thì dùng ô chọn khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7108",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Trước kỳ có 100 khách giới thiệu, tuần đầu thêm 5 và tuần sau thêm 3 thì biểu đồ tăng trưởng đọc thế nào?",
+    "answerVi": "Đường tăng trưởng của báo cáo là số lũy kế, gồm lượng đủ điều kiện trước kỳ và số phát sinh sau đó. Với ví dụ, các mốc lần lượt 105 và 108, không phải 5 và 3. Muốn tìm số tăng giữa hai mốc, lấy hiệu.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu đồ số khách được giới thiệu có tính lũy kế từ trước kỳ không?",
+      "Vì sao cột tăng trưởng Affiliate lớn hơn số khách mới trong tháng?"
+    ]
+  },
+  {
+    "id": "vi-7109",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Affiliate có 9 khách mới ở mẫu số và 4 khách được giới thiệu thì tỷ lệ giới thiệu hiển thị làm tròn thế nào?",
+    "answerVi": "Tỷ lệ lấy 4 chia 9 nhân 100, làm tròn phần trăm nguyên, nên khoảng 44%. Đây là tỷ lệ so với mẫu số khách mới của chính báo cáo và bộ lọc; nếu mẫu số bằng 0, màn hình dùng 0 thay vì chia cho 0.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Affiliate làm tròn tỷ lệ được giới thiệu bao nhiêu chữ số?",
+      "Nếu 4 trong 9 khách mới do giới thiệu thì thanh tỷ lệ ra bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-7110",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong 30 khách được giới thiệu có 7 khách từng mua thì tỷ lệ khách mua Affiliate là bao nhiêu?",
+    "answerVi": "Lấy số khách được giới thiệu có đơn mua phù hợp chia số khách được giới thiệu: 7/30, làm tròn thành 23%. Không chia cho số lượt mua hoặc số của toàn bộ hồ sơ mới.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ khách đã mua trong Affiliate chia cho toàn bộ khách mới hay khách được giới thiệu?",
+      "Bảy khách mua trong 30 khách giới thiệu ra bao nhiêu phần trăm?"
+    ]
+  },
+  {
+    "id": "vi-7111",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một khách qua giới thiệu mua ba lần, ô tổng số khách đã mua và cột tổng số lần mua tăng như nhau không?",
+    "answerVi": "Không. Ô khách đã mua ở Tổng quan xét khách có ít nhất một đơn đủ điều kiện nên khách này góp một; cột số lần mua ở bảng theo người giới thiệu đếm đơn bán nên có thể góp ba lượt. Không coi số lượt mua là số khách phân biệt.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Một người được giới thiệu đặt ba đơn thì báo cáo đếm ba khách hay ba đơn?",
+      "Vì sao số lần mua Affiliate lớn hơn số khách đã mua?"
+    ]
+  },
+  {
+    "id": "vi-7112",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Khách được giới thiệu mới có đơn bán Chờ duyệt đã được tính là khách mua trong Tổng quan Affiliate chưa?",
+    "answerVi": "Có thể được tính. Tổng quan chấp nhận đơn bán còn hiệu lực ở các trạng thái Chờ duyệt, Đã duyệt, Đang giao và Hoàn thành. Vì thế đây không phải tiêu chí chỉ đếm khách đã trả đủ tiền hoặc đã hoàn tất mọi đơn.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn chưa duyệt đã làm tăng số khách mua Affiliate không?",
+      "Tổng quan tiếp thị liên kết có chỉ lấy đơn hoàn thành không?"
+    ]
+  },
+  {
+    "id": "vi-7113",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ô Doanh thu Affiliate có phải số thưởng hoặc hoa hồng cần chi cho cộng tác viên không?",
+    "answerVi": "Không. Ô Doanh thu tổng hợp tổng giá trị đơn bán đủ điều kiện của khách được giới thiệu, không phải số thực trả, số đã thu tiền hay số hoa hồng. Chưa xác nhận từ màn hình này công thức trả thưởng hay việc tự động phát sinh chứng từ chi hoa hồng. Đối chiếu chính sách và chứng từ riêng trước khi chi.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu tiếp thị liên kết có đồng nghĩa hoa hồng cộng tác viên không?",
+      "Có lấy nguyên số Doanh thu Affiliate làm thưởng phải trả không?"
+    ]
+  },
+  {
+    "id": "vi-7114",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "A giới thiệu B, B giới thiệu C, C giới thiệu D; bảng của A phân cấp thế nào?",
+    "answerVi": "B là cấp 1 trực tiếp của A; C là cấp 2; D nằm sâu hơn cấp 2. Cột Cấp 1 và 2 cộng hai tầng đầu; cột Tất cả bao gồm các tầng sâu hơn đủ điều kiện. Ví dụ nếu từng mối đều thỏa phạm vi báo cáo, A có 1 cấp 1, 1 cấp 2, tổng hai cấp 2 và tất cả 3.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Affiliate Cấp 1 và 2 khác Tất cả thế nào trong chuỗi A B C D?",
+      "Người được giới thiệu ở tầng thứ ba có được tính ở cột Cấp 1 và 2 không?"
+    ]
+  },
+  {
+    "id": "vi-7115",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm vào số tổng giá trị ở cột Affiliate Cấp 1 và 2 có mở danh sách phiếu chi thưởng không?",
+    "answerVi": "Không. Các số cộng hai cấp và các số Tất cả trên bảng người giới thiệu mở sơ đồ quan hệ giới thiệu. Dùng sơ đồ để kiểm tra người giới thiệu và nhánh khách, không dùng làm danh sách chứng từ chi thưởng hoặc bảng chi tiết giao dịch ngân hàng.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm số tiền trên bảng Affiliate lại hiện cây giới thiệu là sao?",
+      "Muốn xem sơ đồ khách do một người giới thiệu thì bấm vào đâu?"
+    ]
+  },
+  {
+    "id": "vi-7116",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân quyền",
+    "questionVi": "Cùng kỳ Affiliate nhưng hai người có quyền mở báo cáo lại thấy số khác nhau thì kiểm tra gì?",
+    "answerVi": "Quyền mở báo cáo không đồng nghĩa quyền xem toàn bộ tiếp thị liên kết. Nếu không có quyền xem tất cả, các số liên quan hồ sơ khách có thể còn giới hạn theo phạm vi khách được phép xem, còn bảng nhân viên cũng có phạm vi theo vai trò. Kiểm tra quyền và bộ lọc trước khi báo số sai.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền truy cập Affiliate nhưng vẫn không thấy hết khách được giới thiệu vì sao?",
+      "Hai tài khoản đọc Affiliate cùng kỳ có nhất thiết ra cùng kết quả không?"
+    ]
+  },
+  {
+    "id": "vi-7117",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Xuất Báo cáo Affiliate có phải một file duy nhất chứa cả nhân viên giới thiệu lẫn khách giới thiệu không?",
+    "answerVi": "Hai bảng có chức năng tải riêng. Chọn tải ở bảng khách giới thiệu hoặc bảng nhân viên giới thiệu tùy mục đích, giữ cùng kỳ và chú ý phạm vi của mỗi bảng. Không mặc định file của một bảng đã chứa bảng kia.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn tải thống kê giới thiệu của nhân viên và khách hàng phải bấm tải mấy chỗ?",
+      "Báo cáo Affiliate có hai nút tải vì sao?"
+    ]
+  },
+  {
+    "id": "vi-7118",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi thêm nhân viên mới vào CRM, mã dùng để nhận diện người giới thiệu có phải tự nhập thủ công không?",
+    "answerVi": "Luồng tạo nhân viên chuẩn gán mã giới thiệu của nhân viên sau khi tạo thành công. Không nhất thiết nhập mã bằng tay ở bước tạo nhân viên. Việc có mã không chứng minh người đó đã giới thiệu khách hay được thưởng; đối chiếu báo cáo theo người giới thiệu.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo user mới có tự có mã Affiliate không?",
+      "Nhân viên có mã giới thiệu nhưng chưa giới thiệu ai thì đã có hoa hồng chưa?"
+    ]
+  },
+  {
+    "id": "vi-7119",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đã có hồ sơ khách và bổ sung người giới thiệu khác, quan hệ trong mạng Affiliate có tự cập nhật không?",
+    "answerVi": "Khi sửa hồ sơ hợp lệ và lưu thay đổi người giới thiệu, luồng cập nhật quan hệ giới thiệu sẽ tạo hoặc chuyển liên kết của khách sang người giới thiệu được ghi nhận. Kiểm tra hồ sơ và sơ đồ sau khi lưu. Không suy ra việc chi thưởng cũ tự được thu hồi hoặc tính lại.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa người giới thiệu của khách có cập nhật nhánh tiếp thị liên kết không?",
+      "Khách cũ được thêm người giới thiệu thì phải tạo lại hồ sơ không?"
+    ]
+  },
+  {
+    "id": "vi-7120",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Xóa trống người giới thiệu trên hồ sơ khách có phải xóa luôn khách khỏi CRM không?",
+    "answerVi": "Không. Khi bỏ người giới thiệu theo thao tác sửa hợp lệ, hệ thống cập nhật quan hệ về mạng chung nếu có và bỏ liên kết người giới thiệu trên hồ sơ; không dùng thao tác này để xóa hồ sơ khách. Kiểm tra báo cáo và không coi là tự hủy chứng từ thưởng đã chi.",
+    "tags": [
+      "affiliate",
+      "tiep-thi-lien-ket",
+      "gioi-thieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ người giới thiệu có làm mất hồ sơ khách hàng không?",
+      "Xóa liên kết giới thiệu trên khách có khác xóa khách không?"
+    ]
+  },
+  {
+    "id": "vi-7121",
+    "moduleNameVi": "Soạn Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở email mới thấy mặc định chọn Liên hệ chính mà chưa chọn gửi tới Email khách hàng, có bình thường không?",
+    "answerVi": "Có. Màn mới gợi ý gửi đến liên hệ chính, chưa bật gửi khách hàng trực tiếp hoặc tất cả liên hệ. Đây chỉ là mặc định của biểu mẫu, không bảo đảm người nhận hợp lệ; rà đúng mục đích và danh sách trước khi lưu.",
+    "tags": [
+      "Soạn Email Marketing",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở email mới mặc định gửi cho nhóm liên hệ nào?",
+      "Có phải bật thêm lựa chọn nếu muốn gửi tới địa chỉ khách hàng thay vì chỉ liên hệ chính?"
+    ]
+  },
+  {
+    "id": "vi-7122",
+    "moduleNameVi": "Soạn Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã nhập tiêu đề riêng rồi bấm Dùng một mẫu email, vì sao tiêu đề đổi theo tên mẫu?",
+    "answerVi": "Thao tác Dùng mẫu trong màn soạn thay cả nội dung và tiêu đề bằng dữ liệu mẫu; tên mẫu trở thành tiêu đề gợi ý. Rà lại tiêu đề và bản nội dung sau khi chọn, trước khi gửi.",
+    "tags": [
+      "Soạn Email Marketing",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn mẫu email trong bản soạn có giữ tiêu đề đã gõ không?",
+      "Vì sao dùng mẫu làm mất tiêu đề cũ của email đang soạn?"
+    ]
+  },
+  {
+    "id": "vi-7123",
+    "moduleNameVi": "Soạn Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Lưu mẫu khi đang soạn chiến dịch có lưu cả người nhận, lịch gửi và tệp đính kèm vào mẫu không?",
+    "answerVi": "Không theo màn này. Lưu mẫu lấy tên mẫu và phần nội dung đang soạn. Danh sách người nhận, lịch gửi và tệp đính kèm của một đợt là dữ liệu riêng, cần kiểm tra lại khi dùng mẫu cho đợt khác.",
+    "tags": [
+      "Soạn Email Marketing",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu lưu từ bản nháp có mang theo lịch hẹn và danh sách nhận không?",
+      "Lưu mẫu đang soạn có lưu toàn bộ cấu hình của chiến dịch không?"
+    ]
+  },
+  {
+    "id": "vi-7124",
+    "moduleNameVi": "Soạn Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Mở sửa email đang hẹn gửi, lúc lưu hệ thống chuyển sang màn soạn mới, có nên gửi luôn bản mới không?",
+    "answerVi": "Không vội gửi lại. Email gốc chỉ được sửa khi còn ở trạng thái chờ và còn hiệu lực. Khi hệ thống nhận thấy thư không còn chờ, màn có thể đưa sang soạn mới. Kiểm tra lại email gốc, trạng thái từng thư và lịch hẹn trước khi quyết định.",
+    "tags": [
+      "Soạn Email Marketing",
+      "tiếp thị",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa thư đã đổi trạng thái giữa lúc soạn và lúc lưu có còn cập nhật bản cũ không?",
+      "Vì sao lưu sửa Email gốc lại trở về màn tạo email mới?"
+    ]
+  },
+  {
+    "id": "vi-7125",
+    "moduleNameVi": "Soạn Email Marketing",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sao chép một email gốc có tự lấy lại tệp đính kèm của bản cũ cùng nội dung không?",
+    "answerVi": "Màn sao chép tải lại thông tin gốc và yêu cầu chuẩn bị lại các tệp đính kèm để dùng ở bản mới. Nếu tệp cũ không còn dùng được thì kiểm tra danh sách đính kèm sau khi sao chép; không giả định mọi tệp đã có sẵn hoặc bản mới đã gửi.",
+    "tags": [
+      "Soạn Email Marketing",
+      "tiếp thị",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao chép email có cố lấy lại file đính kèm cũ không?",
+      "Bản email sao chép có cần mở lại phần tài liệu kèm để đối chiếu không?"
+    ]
+  },
+  {
+    "id": "vi-7126",
+    "moduleNameVi": "Mẫu Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Có một mẫu thư HTML hoặc TXT tự thiết kế, nhập vào thư viện mẫu Getfly từ đâu?",
+    "answerVi": "Trong Mẫu email, mở Thêm mẫu mới rồi chọn Upload từ HTML. Màn chọn hỗ trợ HTML, HTM và TXT. Đặt tên mẫu và lưu; xem lại bản mẫu trước khi dùng cho một đợt gửi thật.",
+    "tags": [
+      "Mẫu Email Marketing",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo mẫu email từ tệp đã chuẩn bị có cần dán mã trực tiếp vào nội dung không?",
+      "Thư viện mẫu có nhận tệp HTM hoặc TXT làm nội dung mẫu không?"
+    ]
+  },
+  {
+    "id": "vi-7127",
+    "moduleNameVi": "Mẫu Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Tìm tên mẫu trong thư viện nhưng không thấy mẫu của Getfly, cần chọn lại mục nào?",
+    "answerVi": "Thư viện có lựa chọn Mẫu của Getfly và Mẫu của bạn. Chọn đúng nguồn, sau đó nhập tên và nhấn Enter để nạp kết quả từ đầu; một mẫu không nằm trong nguồn đang chọn có thể không xuất hiện.",
+    "tags": [
+      "Mẫu Email Marketing",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tìm mẫu có tên đúng nhưng ở tab Mẫu của bạn không ra mẫu Getfly?",
+      "Lọc thư viện email theo tên và nguồn mẫu cần thao tác thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7128",
+    "moduleNameVi": "Mẫu SMS Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Dùng mẫu SMS có đổi luôn Brandname và lịch gửi như nội dung không?",
+    "answerVi": "Không. Nút Dùng trong thư viện SMS điền phần nội dung tin; tên gửi, thời điểm và người nhận vẫn là lựa chọn của bản đang soạn. Kiểm tra cả nội dung mới và thông tin người nhận trước khi xác nhận.",
+    "tags": [
+      "Mẫu SMS Marketing",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu SMS chỉ thay nội dung hay thay cả ngày hẹn và tên gửi?",
+      "Đổi mẫu SMS có cần kiểm tra lại Brandname đang lựa chọn không?"
+    ]
+  },
+  {
+    "id": "vi-7129",
+    "moduleNameVi": "Chiến dịch Email và SMS",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Nhóm khách hàng ở danh sách email đã đọc của một chiến dịch có đổi trạng thái đọc hay gửi lại thư không?",
+    "answerVi": "Không. Đây là thao tác gán nhóm cho hồ sơ khách nằm trong danh sách vừa mở theo kết quả email, khác đổi trạng thái thư hoặc gửi lại. Kiểm tra tiêu đề danh sách và khách trước khi thực hiện.",
+    "tags": [
+      "Chiến dịch Email và SMS",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo nhóm từ các email đã đọc tác động vào hồ sơ khách hay nhật ký gửi?",
+      "Nhóm khách hàng bên trong chiến dịch email có thực hiện một lượt gửi mới không?"
+    ]
+  },
+  {
+    "id": "vi-7130",
+    "moduleNameVi": "Chiến dịch Email và SMS",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi nhóm khách theo kết quả chiến dịch, lựa chọn giữ nhóm cũ và xóa nhóm cũ khác gì?",
+    "answerVi": "Giữ nhóm cũ là thêm nhóm được chọn; xóa nhóm cũ là thay bằng nhóm mới. Thao tác ảnh hưởng hồ sơ khách vừa được lấy từ danh sách kết quả, không chỉ một nhãn báo cáo. Chọn giữ nhóm cũ nếu muốn bổ sung nhóm mà không mất phân loại hiện có; luôn rà phạm vi trước khi lưu.",
+    "tags": [
+      "Chiến dịch Email và SMS",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn đánh dấu thêm khách đọc email mà không mất nhóm đang có thì chọn gì?",
+      "Đổi nhóm khách theo kết quả SMS có phải lúc nào cũng xóa nhóm trước đó không?"
+    ]
+  },
+  {
+    "id": "vi-7131",
+    "moduleNameVi": "Chiến dịch Email và SMS",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong khung Nhóm khách hàng của kết quả SMS có chọn nhiều nhóm một lúc được như email không?",
+    "answerVi": "Màn SMS đã rà cho chọn nhiều nhóm; khung tương ứng của Email dùng một nhóm cho lần cập nhật. Hai khung đều có lựa chọn giữ hoặc thay nhóm cũ. Không suy phạm vi từ một màn sang màn khác.",
+    "tags": [
+      "Chiến dịch Email và SMS",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm khách theo kết quả SMS có thể chọn nhiều nhóm trong cùng lượt không?",
+      "Vì sao hộp nhóm khách của Email và SMS có cách chọn khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-7132",
+    "moduleNameVi": "Chiến dịch Email và SMS",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chiến dịch SMS có cột Tổng SMS và Tổng khách hàng, có thể dùng hai cột thay nhau để đếm người nhận không?",
+    "answerVi": "Không. Tổng SMS dùng số đoạn tin ghi nhận, khác tiêu chí đếm khách. Một khách có thể có tin nhiều đoạn. Đối chiếu danh sách tin và hồ sơ khách thực sự thay vì lấy tổng đoạn để suy số người.",
+    "tags": [
+      "Chiến dịch Email và SMS",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Một tin chia hai đoạn có làm cột Tổng SMS cao hơn số khách không?",
+      "Tổng số SMS của chiến dịch khác cột số khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7133",
+    "moduleNameVi": "Nhật ký Email Marketing",
+    "questionType": "Cài đặt",
+    "questionVi": "Danh sách Email đang lọc một chiến dịch, tìm thêm theo địa chỉ người gửi hoặc tiêu đề được không?",
+    "answerVi": "Có các ô lọc địa chỉ gửi, địa chỉ nhận, tiêu đề, mã nhóm thư và người tạo ngoài trạng thái và ngày gửi. Kiểm tra đang ở đúng chiến dịch rồi kết hợp bộ lọc cần thiết; địa chỉ gửi và người tạo là hai trường riêng.",
+    "tags": [
+      "Nhật ký Email Marketing",
+      "tiếp thị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn đối chiếu thư tạo bởi một nhân viên nhưng gửi từ địa chỉ nhóm thì dùng bộ lọc nào?",
+      "Có thể lọc tiêu đề và người tạo cùng lúc trong danh sách email không?"
+    ]
+  },
+  {
+    "id": "vi-7134",
+    "moduleNameVi": "Nhật ký Email Marketing",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tích chọn ở đầu bảng Danh sách Email có chọn tất cả thư của chiến dịch trên mọi trang không?",
+    "answerVi": "Không. Thao tác đánh dấu ở đầu bảng lấy danh sách email đang hiển thị. Kiểm tra con số đã chọn và từng thư trước khi dùng thao tác hàng loạt; không hiểu là chọn toàn bộ chiến dịch.",
+    "tags": [
+      "Nhật ký Email Marketing",
+      "tiếp thị",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút chọn tất cả trong bảng email chỉ chọn trang đang xem hay toàn bộ kết quả?",
+      "Tích đầu bảng có chắc đã chọn mọi thư cần xử lý ở các trang sau không?"
+    ]
+  },
+  {
+    "id": "vi-7135",
+    "moduleNameVi": "Nhật ký Email Marketing",
+    "questionType": "Trạng thái",
+    "questionVi": "Email gốc đã gửi thành công hết rồi, vì sao không có nút Gửi lại ở dòng đó?",
+    "answerVi": "Gửi lại email gốc cần còn email thất bại thuộc đợt và quyền phù hợp. Nếu tất cả đã gửi thành công, không dùng thao tác gửi lại chỉ để kiểm tra. Đối chiếu thống kê từng thư và chỉ xử lý các trường hợp thực sự cần.",
+    "tags": [
+      "Nhật ký Email Marketing",
+      "tiếp thị",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Không còn thư lỗi thì email gốc còn được Gửi lại không?",
+      "Tại sao có đợt hiện nút resend nhưng đợt khác đã thành công hết không hiện?"
+    ]
+  },
+  {
+    "id": "vi-7136",
+    "moduleNameVi": "Mẫu Email Marketing",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sửa mẫu trong thư viện có phải sửa luôn nội dung email gốc đã lập từ mẫu đó không?",
+    "answerVi": "Không nên xem đó là thao tác sửa email gốc. Khi dùng mẫu, nội dung và tiêu đề được chép vào biểu mẫu thư; sửa mẫu tác động bản trong thư viện. Để thay nội dung một email gốc còn chờ, mở đúng bản ghi và kiểm tra trạng thái cho phép sửa.",
+    "tags": [
+      "Mẫu Email Marketing",
+      "tiếp thị",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉnh mẫu gốc sau khi đã dùng trong email hẹn gửi có đồng nghĩa sửa bản hẹn không?",
+      "Sửa thư đang chờ nên vào Mẫu email hay đúng Email gốc?"
+    ]
+  },
+  {
+    "id": "vi-7137",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn thêm một người liên hệ vào khách đã có, mở phần nào của hồ sơ?",
+    "answerVi": "Mở Sửa khách hàng rồi tìm cột Thông tin người liên hệ, bấm Thêm người liên hệ. Điền thông tin cần thiết, kiểm tra lựa chọn liên hệ chính và lưu hồ sơ. Không cần lập một khách hàng mới chỉ để bổ sung người liên hệ.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm nút Thêm người liên hệ ở đâu khi đã có hồ sơ của công ty?",
+      "Bổ sung một nhân viên liên hệ mới của khách qua màn nào?"
+    ]
+  },
+  {
+    "id": "vi-7138",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm dấu tích trên thẻ liên hệ trong màn sửa khách đã lưu riêng người liên hệ chưa?",
+    "answerVi": "Chưa. Dấu tích chỉ đóng chế độ chỉnh sửa thẻ và giữ thay đổi trên biểu mẫu. Cần bấm lưu/cập nhật hồ sơ khách; sau thông báo thành công, mở lại khách để kiểm tra liên hệ đã lưu.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi bấm dấu tick trong ô liên hệ rồi đóng màn sửa, đã ghi CRM chưa?",
+      "Phân biệt dấu tích thẻ người liên hệ với nút lưu cả hồ sơ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7139",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Bấm Thêm người liên hệ có tự đổi người vừa thêm thành liên hệ chính không?",
+    "answerVi": "Không. Thẻ mới được đưa lên đầu màn chỉnh sửa ở trạng thái liên hệ phụ và cho nhập ngay. Nếu muốn người mới là liên hệ chính, chọn rõ radio Liên hệ chính rồi lưu hồ sơ.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao liên hệ mới hiện trên cùng nhưng người chính vẫn là người cũ?",
+      "Thêm liên hệ khác có mặc nhiên thay đại diện chính của khách không?"
+    ]
+  },
+  {
+    "id": "vi-7140",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Người liên hệ được thêm mới có mặc định đánh dấu Nhận email không?",
+    "answerVi": "Có. Thẻ mới mặc định bật Nhận email; kiểm tra tùy chọn theo nguyện vọng và sự đồng ý của người liên hệ trước khi lưu. Đây là thiết lập trên liên hệ, không phải xác nhận email đã được gửi.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô Nhận email của một liên hệ vừa thêm có mặc định được chọn không?",
+      "Mặc định nhận email có liên quan tới việc gửi thư ngay lúc lưu liên hệ không?"
+    ]
+  },
+  {
+    "id": "vi-7141",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa liên hệ chính trong màn sửa mà còn liên hệ phụ thì ai trở thành chính?",
+    "answerVi": "Giao diện chọn liên hệ còn lại đầu tiên làm chính nếu sau khi bỏ dòng cũ không còn ai được đánh dấu chính. Kiểm tra lựa chọn trước khi lưu; có thể chọn một người còn lại khác phù hợp hơn.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ liên hệ chính có làm khách không còn ai là liên hệ chính không?",
+      "Sau khi xóa người đại diện chính, cần kiểm tra radio của người nào trước khi lưu?"
+    ]
+  },
+  {
+    "id": "vi-7142",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không thấy biểu tượng xóa khi hồ sơ chỉ còn một người liên hệ?",
+    "answerVi": "Màn sửa hiện chỉ hiện biểu tượng xóa khi danh sách có hơn một liên hệ. Hồ sơ được duy trì có liên hệ chính; nếu cần thay thông tin người duy nhất, sửa thông tin phù hợp hoặc thêm người mới rồi chọn người chính trước khi rà việc bỏ người cũ.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Màn sửa không cho xóa liên hệ duy nhất có phải do lỗi nút không?",
+      "Tại sao thẻ còn lại mất biểu tượng thùng rác khi đã bỏ các người khác?"
+    ]
+  },
+  {
+    "id": "vi-7143",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi lưu khách báo lỗi một trường của người liên hệ nhưng tôi đã đóng thẻ chỉnh sửa, tìm lỗi thế nào?",
+    "answerVi": "Màn lưu thất bại tự mở lại thẻ liên hệ có trường báo lỗi. Xem thông tin cần sửa ở thẻ đó, chẳng hạn điện thoại hoặc giá trị bắt buộc, rồi lưu lại toàn hồ sơ. Chưa thành công thì đừng tạo hồ sơ thứ hai để thay thế.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu khách báo lỗi nhưng không biết liên hệ nào sai, màn có tự mở người sai không?",
+      "Tôi đã tick đóng thẻ liên hệ, lỗi kiểm tra khi lưu xuất hiện ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7144",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Màn báo trùng thông tin một người liên hệ cho xem những dữ liệu đối chiếu nào?",
+    "answerVi": "Khi trường được bật kiểm tra trùng và có kết quả, bảng thông báo liệt kê khách trùng cùng mã, tên khách và người phụ trách. Dùng để xác định đúng hồ sơ và tránh lập trùng, không coi bảng đó là kết quả gộp khách.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hộp thông báo trùng liên hệ có chỉ ra hồ sơ và người phụ trách để đối chiếu không?",
+      "Khi điện thoại liên hệ bị cảnh báo trùng, nên kiểm tra thông tin nào trên bảng?"
+    ]
+  },
+  {
+    "id": "vi-7145",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Đóng hộp cảnh báo trùng của thẻ liên hệ mà không xác nhận giá trị thì ô đang nhập có được giữ nguyên không?",
+    "answerVi": "Trên màn sửa hiện tại, đóng ngăn cảnh báo bằng thao tác đóng thông thường sẽ xóa giá trị đang bị cảnh báo khỏi ô tương ứng. Kiểm tra lại ô trước khi lưu, sửa theo thông tin chính xác hoặc dùng lựa chọn cho phép trùng nếu quy định trường và doanh nghiệp cho phép.",
+    "tags": [
+      "khách hàng",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao sau khi đóng thông báo khách trùng, ô liên hệ đang nhập bỗng trống?",
+      "Đóng cảnh báo trùng có tự ghi nhận tôi chấp nhận dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-7146",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Phân quyền",
+    "questionVi": "Chỉ có quyền truy cập Khách hàng thì có tự động có nút Thêm tài liệu trong hồ sơ không?",
+    "answerVi": "Không. Xem danh sách tài liệu cần quyền truy cập khách và phạm vi hồ sơ. Thêm tài liệu cần thêm quyền Thêm tệp; nếu không thấy nút, kiểm tra quyền này trước.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem được tab Tài liệu khách nhưng không tải tài liệu lên được vì sao?",
+      "Có quyền mở hồ sơ đã đủ để thêm tệp đính kèm không?"
+    ]
+  },
+  {
+    "id": "vi-7147",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Cài đặt",
+    "questionVi": "Có phải mỗi lần Thêm tài liệu chỉ được chọn một tập tin không?",
+    "answerVi": "Không. Tab Tài liệu hỗ trợ chọn nhiều tệp trong một lần; danh sách định dạng bao gồm tài liệu văn phòng, PDF, ảnh và một số định dạng đa phương tiện. Đối chiếu từng tên tệp sau khi tải, không suy mọi tệp đã gắn chỉ từ thông báo chung.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể chọn cùng một lượt PDF và ảnh để gắn vào khách không?",
+      "Màn Thêm tài liệu có hỗ trợ chọn nhiều tập tin cùng lúc không?"
+    ]
+  },
+  {
+    "id": "vi-7148",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Chia sẻ ở dòng tài liệu khách có tự gửi tệp cho khách qua email không?",
+    "answerVi": "Không. Nút Chia sẻ sao chép liên kết vào bộ nhớ tạm để người dùng quyết định cách sử dụng. Không phải lệnh gửi email hay cấp thêm quyền truy cập. Chỉ chia sẻ với đúng người được phép và kiểm tra quyền của nơi nhận.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Thông báo Đã sao chép khi chia sẻ tài liệu có nghĩa khách đã nhận tệp không?",
+      "Nút Chia sẻ trong hồ sơ khác chức năng gửi tài liệu cho khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7149",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang ở trang sau trong Tài liệu rồi đổi Hoạt động sang Đã xóa thì màn mở trang nào?",
+    "answerVi": "Đổi trạng thái lọc đặt lại danh sách về trang đầu và đóng menu đang mở. Sau đó nút chuyển trang tiếp tục dùng chính trạng thái đã chọn. Khi đối chiếu tài liệu, kiểm tra cả bộ lọc lẫn trang.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển từ Hoạt động sang tài liệu đã xóa có giữ nguyên số trang cũ không?",
+      "Bấm trang tiếp sau khi lọc giấy tờ Đã xóa có trở về Hoạt động không?"
+    ]
+  },
+  {
+    "id": "vi-7150",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tải thêm tài liệu thành công nhưng đang xem Đã xóa, tại sao chưa thấy tệp mới?",
+    "answerVi": "Sau tải lên, màn tải lại danh sách theo bộ lọc đang áp dụng. Nếu đang xem Đã xóa, tài liệu mới đang hoạt động có thể không hiện. Chuyển Hoạt động và kiểm tra theo tên, trước khi tải lại tệp.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đang lọc giấy tờ đã xóa, có cần chuyển lại Hoạt động để tìm file mới tải không?",
+      "Tệp mới không thấy tại trang Đã xóa có đủ kết luận tải lên thất bại không?"
+    ]
+  },
+  {
+    "id": "vi-7151",
+    "moduleNameVi": "Tài liệu hồ sơ khách",
+    "questionType": "Phân quyền",
+    "questionVi": "Cùng xem được tài liệu của khách nhưng nhân viên khác có nút xóa còn tôi không, kiểm tra gì?",
+    "answerVi": "Với hồ sơ đã có người phụ trách, quyền xóa tài liệu được xét theo người phụ trách hoặc cấp trên của họ, cùng trạng thái tài liệu; khôi phục dùng cùng phép xét vai trò. Xem được tài liệu khác với được xóa hay phục hồi; nhờ người có trách nhiệm xử lý đúng hồ sơ.",
+    "tags": [
+      "khách hàng",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có phải người xem tài liệu cũng mặc nhiên được xóa giấy tờ khách không?",
+      "Sau khi chuyển người phụ trách, cần kiểm tra vai trò nào khi muốn khôi phục tài liệu cũ?"
+    ]
+  },
+  {
+    "id": "vi-7152",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Dòng Được giới thiệu bởi dưới tên khách và tab Giới thiệu có cùng ý nghĩa không?",
+    "answerVi": "Không. Dòng dưới tên cho biết người đã giới thiệu hồ sơ đang mở, có thể là nhân viên hoặc khách hàng. Tab Giới thiệu dùng để xem những khách được giới thiệu qua hồ sơ đang mở. Kiểm tra đúng chiều liên kết.",
+    "tags": [
+      "khách hàng",
+      "giới thiệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm ai giới thiệu hồ sơ này có phải xem danh sách khách mà hồ sơ này giới thiệu không?",
+      "Dòng Giới thiệu trên đầu hồ sơ khác tab Giới thiệu bên phải thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7153",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi sửa khách mà chọn chính khách đó làm người giới thiệu có lưu được không?",
+    "answerVi": "Không. Với người giới thiệu là khách hàng, luồng sửa không cho chọn chính hồ sơ đang sửa. Kiểm tra lại mã khách để chọn đúng người giới thiệu thực tế.",
+    "tags": [
+      "khách hàng",
+      "giới thiệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Một khách tự đứng tên giới thiệu cho chính mình có hợp lệ trong CRM không?",
+      "Vì sao chọn lại chính khách ở mục Người giới thiệu bị từ chối?"
+    ]
+  },
+  {
+    "id": "vi-7154",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao không thể đổi người giới thiệu thành một khách đang nằm trong nhánh được chính hồ sơ này giới thiệu?",
+    "answerVi": "Getfly kiểm tra không cho chọn khách ở nhánh con của hồ sơ làm người giới thiệu ngược lại. Điều đó tránh tạo vòng trong quan hệ giới thiệu. Đối chiếu sơ đồ để chọn mối quan hệ đúng.",
+    "tags": [
+      "khách hàng",
+      "giới thiệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể đổi A thành người được B giới thiệu trong khi B đã nằm dưới A không?",
+      "Lỗi chọn người giới thiệu là khách cấp dưới nên xử lý sao?"
+    ]
+  },
+  {
+    "id": "vi-7155",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sơ đồ giới thiệu và bảng danh sách giới thiệu trong hồ sơ có phải luôn chứa cùng một số khách không?",
+    "answerVi": "Không nhất thiết. Sơ đồ lấy quan hệ trong cây giới thiệu dưới hồ sơ đang mở; bảng bên dưới tìm khách theo người giới thiệu trực tiếp và phân trang. Nếu cây có nhiều cấp, không dùng số nút cây thay cho số khách trực tiếp trong bảng.",
+    "tags": [
+      "khách hàng",
+      "giới thiệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cây giới thiệu có khách ở tầng dưới nhưng bảng trực tiếp không thấy?",
+      "Muốn đối chiếu khách do A giới thiệu trực tiếp thì đọc sơ đồ hay bảng danh sách?"
+    ]
+  },
+  {
+    "id": "vi-7156",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngày Mua gần nhất trong bảng khách được giới thiệu lấy từ ngày nào?",
+    "answerVi": "Lấy từ đơn bán gần nhất của chính hồ sơ khách được giới thiệu, không lấy ngày tạo quan hệ giới thiệu. Bảng cũng hiển thị doanh thu riêng của mỗi khách. Để kiểm tra, mở hồ sơ khách đó rồi đối chiếu danh sách đơn bán.",
+    "tags": [
+      "khách hàng",
+      "giới thiệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày Mua gần nhất trong bảng người giới thiệu dùng ngày tạo quan hệ hay ngày của đơn bán?",
+      "Bảng giới thiệu hiện ngày mua của người giới thiệu hay của từng khách được giới thiệu?"
+    ]
+  },
+  {
+    "id": "vi-7157",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Cài đặt sản phẩm nhưng đang thấy thuộc tính biến thể, muốn khai báo hãng và xuất xứ ở đâu?",
+    "answerVi": "Trong Cài đặt → Cấu hình hệ thống → Sản phẩm, màn mặc định mở Thuộc tính sản phẩm. Chuyển thẻ Hãng sản xuất, Xuất xứ hoặc Đơn vị tính theo danh mục cần khai báo; đây là các danh mục riêng, không thêm qua danh sách giá trị biến thể.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài danh mục nhà sản xuất ở tab nào?",
+      "Khai nguồn gốc và đơn vị hàng hóa tại đâu?"
+    ]
+  },
+  {
+    "id": "vi-7158",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Khai mới hãng sản xuất hoặc xuất xứ có bắt buộc nhập Mô tả và tự đặt mã không?",
+    "answerVi": "Tên là trường được đánh dấu bắt buộc. Mô tả có ô riêng không được đánh dấu bắt buộc; mã hiển thị tự tính theo tên và ô mã không cho gõ trực tiếp. Nhập tên chuẩn rồi kiểm tra mã sinh ra trước khi bấm Thêm.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo hãng mới cần điền thông tin gì?",
+      "Xuất xứ mới có phải tự nhập mã và mô tả không?"
+    ]
+  },
+  {
+    "id": "vi-7159",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao đổi dấu hoặc khoảng cách trong tên hãng sản xuất mà mã sinh ra vẫn giống hãng cũ?",
+    "answerVi": "Cách sinh mã tự bỏ dấu tiếng Việt, bỏ một số dấu câu, gom khoảng trắng thừa và thay khoảng trắng còn lại bằng dấu gạch dưới. Do đó tên khác về dấu hoặc cách viết có thể cho cùng mã. Hãy tra mục còn hiệu lực và cân nhắc dùng đúng hãng đã có thay vì tạo trùng.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên hãng có dấu và không dấu sao ra cùng mã?",
+      "Mã danh mục hãng được tạo tự động theo quy tắc gì?"
+    ]
+  },
+  {
+    "id": "vi-7160",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang ở trang sau của danh sách hãng sản xuất, gõ tên tìm kiếm mà dữ liệu chưa đổi thì làm gì?",
+    "answerVi": "Nhập từ khóa vào ô tìm hãng rồi nhấn Enter. Lượt tìm mới đưa danh sách về trang đầu. Danh sách mặc định 20 dòng/trang; chuyển trang để kiểm tra thêm kết quả nếu có. Xuất xứ và đơn vị tính cũng có ô tìm theo cách này.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm hãng mới trên trang cài đặt phải nhấn phím gì?",
+      "Tìm tên xuất xứ trong danh mục có quay lại trang đầu không?"
+    ]
+  },
+  {
+    "id": "vi-7161",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Trạng thái",
+    "questionVi": "Muốn biết ai đã xóa một hãng sản xuất hoặc đơn vị tính thì xem đâu?",
+    "answerVi": "Trong cài đặt đúng danh mục, chuyển từ Đang sử dụng sang Đã xóa. Cột Người tạo / Ngày tạo đổi thành Người xóa / Ngày xóa và hiển thị thông tin xóa của từng dòng. Dùng thông tin đó để xác minh trước khi khôi phục.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem người và thời điểm xóa xuất xứ ở đâu?",
+      "Danh mục Đã xóa còn hiện lịch sử người xóa không?"
+    ]
+  },
+  {
+    "id": "vi-7162",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Trạng thái",
+    "questionVi": "Hãng sản xuất hoặc xuất xứ đã xóa có thể sửa tên trực tiếp trong danh sách Đã xóa không?",
+    "answerVi": "Không theo điều kiện nghiệp vụ của thao tác cập nhật: mục đã xóa không còn hiệu lực để chỉnh sửa. Nếu thực sự cần dùng lại, khôi phục mục đó khi đủ điều kiện rồi sửa tên trên danh sách đang sử dụng. Không coi quyền quản trị là thay thế trạng thái hợp lệ.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Có phải khôi phục nguồn gốc trước khi sửa tên?",
+      "Vì sao hãng đã xóa không còn nút chỉnh sửa?"
+    ]
+  },
+  {
+    "id": "vi-7163",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Phân quyền",
+    "questionVi": "Có thể xem danh sách hãng sản xuất nhưng một dòng không có nút xóa hoặc khôi phục, cần kiểm tra gì?",
+    "answerVi": "Mỗi dòng chỉ hiện nút sửa, xóa, khôi phục khi thao tác tương ứng được phép. Đối chiếu trạng thái Đang sử dụng hoặc Đã xóa trước, rồi nhờ quản trị xác nhận quyền thao tác. Việc truy cập danh sách không đồng nghĩa mọi nút đều khả dụng.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Mất biểu tượng thao tác của danh mục hãng do đâu?",
+      "Xem được xuất xứ nhưng không thể khôi phục?"
+    ]
+  },
+  {
+    "id": "vi-7164",
+    "moduleNameVi": "Cài đặt sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Cho phép tạo mã vạch từ mã sản phẩm có phải bấm Lưu thêm một lần không?",
+    "answerVi": "Trong Cài đặt mã vạch ở phần Cấu hình hệ thống → Sản phẩm, thao tác công tắc trực tiếp gửi cập nhật. Đợi báo thành công rồi kiểm tra trạng thái công tắc; nếu lưu lỗi, trạng thái đang hiển thị không được đổi sang giá trị mới. Không suy rằng bật công tắc đã tạo lại mọi tem cũ.",
+    "tags": [
+      "cấu hình sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Công tắc mã vạch lưu tự động hay phải bấm cập nhật?",
+      "Bật tự sinh barcode ở đâu và xác minh đã lưu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7165",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm trường bổ sung cho sản phẩm rồi muốn lọc tồn kho theo trường đó thì sử dụng mục nào?",
+    "answerVi": "Trong bộ lọc Tồn kho, chọn Thêm điều kiện lọc sản phẩm, chọn trường bổ sung và đặt giá trị cần lọc, sau đó áp dụng. Mục này cũng có ở Thẻ kho, Nhập xuất tồn và danh sách phiếu nhập/xuất. Không nhầm với trường bổ sung ở đầu đơn hàng.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc báo cáo kho theo trường tự tạo của hàng hóa ở đâu?",
+      "Thẻ kho có hỗ trợ thêm điều kiện trường sản phẩm không?"
+    ]
+  },
+  {
+    "id": "vi-7166",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao trường tự tạo của khách hàng hoặc đơn hàng không xuất hiện trong Thêm điều kiện lọc sản phẩm ở kho?",
+    "answerVi": "Danh sách điều kiện này lấy các trường bổ sung thuộc đối tượng Sản phẩm, không lấy trường của khách hàng hoặc đơn hàng. Các trường chuẩn của sản phẩm như mã, tên, hãng có bộ lọc riêng tùy màn. Kiểm tra đối tượng đã khai báo khi tìm trường tùy chỉnh.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc kho không thấy trường tự tạo ở đơn bán là vì sao?",
+      "Thêm điều kiện lọc sản phẩm có lấy mọi Định nghĩa dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-7167",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong bộ lọc trường bổ sung của kho có thể chọn nhiều trường cùng lúc không?",
+    "answerVi": "Có. Ô Thêm điều kiện lọc sản phẩm cho chọn nhiều trường; mỗi trường xuất hiện một dòng đặt điều kiện riêng. Chọn các trường cần dùng, đặt giá trị rồi tìm kiếm; bỏ một lựa chọn để loại điều kiện tương ứng.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc tồn kho cùng lúc theo hai thuộc tính tự tạo được không?",
+      "Thêm nhiều điều kiện lọc tùy chỉnh trên phiếu xuất thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7168",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao chọn trường bổ sung kiểu đánh dấu Có/Không ở bộ lọc kho nhưng chưa tích mà đã lọc Không?",
+    "answerVi": "Khi mới chọn một trường kiểu đánh dấu một giá trị, bộ lọc mặc định khởi tạo điều kiện bằng Không. Nếu muốn lọc Có, tích ô đó; nếu không muốn lọc trường này, bỏ hẳn trường khỏi danh sách điều kiện. Không coi ô chưa tích là bỏ lọc.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Checkbox tùy chỉnh trong báo cáo kho mặc định là gì?",
+      "Muốn bỏ lọc ô Có Không trên tồn kho phải làm sao?"
+    ]
+  },
+  {
+    "id": "vi-7169",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao trường bổ sung ngày và trường dạng danh sách trong bộ lọc kho có ô nhập khác nhau?",
+    "answerVi": "Màn dựng điều kiện tùy kiểu trường: Ngày và Ngày giờ có bộ nhập tương ứng; danh sách chọn và checkbox nhiều lựa chọn dùng bộ chọn; checkbox một giá trị dùng ô đánh dấu; các kiểu còn lại dùng ô nhập. Vì vậy cần điền đúng dạng của trường, không tự nhập tên tùy ý vào ô chọn danh mục.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc kho hiển thị ô ngày hay danh sách theo tiêu chí nào?",
+      "Trường nhiều lựa chọn trong báo cáo kho có phải ô tích Có Không?"
+    ]
+  },
+  {
+    "id": "vi-7170",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Cài đặt",
+    "questionVi": "Xuất Excel Tồn kho hoặc Thẻ kho có giữ điều kiện trường bổ sung của sản phẩm đang chọn không?",
+    "answerVi": "Có ở luồng xuất của Tồn kho, Thẻ kho và Nhập xuất tồn: màn truyền cùng các điều kiện trường bổ sung sang thao tác tải, danh sách phiếu nhập/xuất cũng chuyển điều kiện đang chọn. Kiểm tra các điều kiện trước khi xuất và đối chiếu tệp; việc truyền bộ lọc không đảm bảo tệp có tất cả cột tùy chỉnh.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải báo cáo kho có áp dụng lọc theo trường sản phẩm tự tạo không?",
+      "Xuất danh sách phiếu nhập đang lọc trường bổ sung lấy phạm vi nào?"
+    ]
+  },
+  {
+    "id": "vi-7171",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục mặc định Tồn kho có bỏ các điều kiện trường bổ sung và cả kho mặc định không?",
+    "answerVi": "Thao tác xóa danh sách điều kiện trường bổ sung và trả bộ lọc cơ bản về giá trị khởi tạo, trong đó giữ kho mặc định nếu có. Vì vậy không mặc nhiên trở về tất cả kho. Kiểm tra lại ô kho trước khi áp dụng hoặc tải báo cáo.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Reset lọc tồn kho có chọn tất cả kho không?",
+      "Khôi phục mặc định bỏ trường bổ sung nhưng giữ kho nào?"
+    ]
+  },
+  {
+    "id": "vi-7172",
+    "moduleNameVi": "Kho và trường tùy chỉnh sản phẩm",
+    "questionType": "Trạng thái",
+    "questionVi": "Chuyển từ danh sách phiếu nhập sang phiếu xuất có giữ các điều kiện trường sản phẩm đang lọc không?",
+    "answerVi": "Trong luồng chuyển loại phiếu, màn khởi tạo lại bộ lọc, danh sách điều kiện trường bổ sung và lựa chọn các phiếu đã đánh dấu. Muốn lọc phiếu xuất theo tiêu chí như phiếu nhập, chọn lại điều kiện ở màn mới trước khi thao tác.",
+    "tags": [
+      "kho",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển nhập kho sang xuất kho sao mất bộ lọc trường tự tạo?",
+      "Đổi loại chứng từ kho có giữ những phiếu đã tích không?"
+    ]
+  },
+  {
+    "id": "vi-7173",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đánh dấu sao quan trọng cho một ticket có làm nó quan trọng với tất cả đồng nghiệp không?",
+    "answerVi": "Không. Dấu quan trọng trên danh sách hỗ trợ được lưu riêng theo nhân viên và phiếu. Đồng nghiệp có thể đánh dấu khác. Đây không phải mức ưu tiên xử lý chung dùng để xác định hạn SLA.",
+    "tags": [
+      "support-ticket",
+      "danh-sach"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi gắn sao ticket, người khác có thấy sao của tôi không?",
+      "Đánh dấu quan trọng trong Support Ticket là riêng hay chung?"
+    ]
+  },
+  {
+    "id": "vi-7174",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bộ lọc phản hồi cuối chưa đọc trong ticket có giống mọi trao đổi chưa đọc không?",
+    "answerVi": "Không nhất thiết. Bộ lọc xét thông báo chưa đọc của người đang xem gắn với trao đổi cuối của phiếu. Một trao đổi cũ chưa đọc không bảo đảm phiếu xuất hiện nếu trao đổi cuối không thỏa điều kiện.",
+    "tags": [
+      "support-ticket",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket đã có nhiều phản hồi, chọn chưa đọc xét những phản hồi nào?",
+      "Lọc phản hồi cuối chưa đọc có bao gồm mọi tin nhắn cũ?"
+    ]
+  },
+  {
+    "id": "vi-7175",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc ticket trễ hạn và lọc ticket quá thời gian phản hồi có cùng tiêu chí không?",
+    "answerVi": "Không. Trễ hạn so giờ hoàn thành (nếu có), hoặc giờ hiện tại (nếu chưa hoàn thành), với hạn dự kiến. Quá thời gian phản hồi xét trao đổi mới nhất có ghi nhận thiếu phản hồi hoặc thiếu trả lời. Kiểm tra đúng loại cảnh báo khi đối soát.",
+    "tags": [
+      "support-ticket",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Quá hạn hoàn thành khác quá hạn trả lời Support Ticket thế nào?",
+      "Hai bộ lọc chậm xử lý và thiếu phản hồi có giống nhau?"
+    ]
+  },
+  {
+    "id": "vi-7176",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ticket hoàn thành đúng giờ hạn dự kiến có nằm trong bộ lọc Trễ và Không trễ không?",
+    "answerVi": "Bộ lọc hiện tại so trễ bằng lớn hơn hạn và không trễ bằng nhỏ hơn hạn. Một phiếu có giờ hoàn thành đúng bằng hạn không khớp cả hai điều kiện này. Có thể bỏ lọc trễ/không trễ để đối soát phiếu ở đúng ranh giới.",
+    "tags": [
+      "support-ticket",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Hoàn thành ticket đúng hạn có bị bỏ khi lọc trễ hoặc không trễ?",
+      "Giờ kết thúc bằng chính hạn SLA thì bộ lọc trễ xử lý ra sao?"
+    ]
+  },
+  {
+    "id": "vi-7177",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Ticket từng quá thời gian trả lời nhưng sau đó có trao đổi mới có còn nằm trong lọc cảnh báo không?",
+    "answerVi": "Bộ lọc cảnh báo xét trao đổi mới nhất theo thời điểm tạo, không lấy toàn bộ lịch sử cảnh báo. Nếu trao đổi sau không phải ghi nhận thiếu trả lời/phản hồi thì cảnh báo cũ không đủ để phiếu còn khớp bộ lọc. Lịch sử cũ không vì thế bị xóa.",
+    "tags": [
+      "support-ticket",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã phản hồi ticket sau cảnh báo thì còn được lọc quá thời gian trả lời không?",
+      "Lọc timeout ticket dựa cả lịch sử hay trao đổi cuối?"
+    ]
+  },
+  {
+    "id": "vi-7178",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao số trên đầu cột Kanban ticket lớn hơn số thẻ đang thấy?",
+    "answerVi": "Kanban tải danh sách theo từng trạng thái, ban đầu 5 thẻ một lượt, còn số đầu cột lấy thống kê riêng theo bộ lọc. Tải thêm để xem phần còn lại; không kết luận mất phiếu chỉ vì số thẻ đang thấy ít hơn.",
+    "tags": [
+      "support-ticket",
+      "kanban"
+    ],
+    "alternativeQuestionsVi": [
+      "Kanban ticket mỗi lượt tải bao nhiêu thẻ và tổng cột lấy ở đâu?",
+      "Đầu cột 20 nhưng bảng chỉ hiện 5 ticket là lỗi sao?"
+    ]
+  },
+  {
+    "id": "vi-7179",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Kéo thẻ ticket lên trên trong cùng một cột Kanban có lưu thứ tự mới không?",
+    "answerVi": "Không theo thao tác kéo thẻ hiện tại: nếu cột nguồn và đích là cùng một trạng thái, màn hình dừng thao tác. Kéo sang trạng thái khác mới gọi cập nhật trạng thái, không phải thay mức ưu tiên.",
+    "tags": [
+      "support-ticket",
+      "kanban"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể sắp xếp ticket thủ công trong một cột Kanban bằng kéo thả không?",
+      "Kéo một thẻ ticket trong cùng trạng thái có đổi thứ tự lâu dài?"
+    ]
+  },
+  {
+    "id": "vi-7180",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao kéo ticket sang cột khác rồi thẻ tự quay về cột cũ?",
+    "answerVi": "Giao diện chuyển thẻ trước khi xác nhận cập nhật. Nếu cập nhật không thành công, thẻ quay về dữ liệu cũ và tổng cột chỉ đổi khi thành công. Kiểm tra thông báo, quyền thao tác và trạng thái hiện tại rồi mở lại chi tiết để xác nhận.",
+    "tags": [
+      "support-ticket",
+      "kanban"
+    ],
+    "alternativeQuestionsVi": [
+      "Thẻ Support Ticket vừa kéo sang cột khác lại trở về, cần kiểm tra gì?",
+      "Kéo Kanban ticket chưa chắc đã lưu trạng thái đúng không?"
+    ]
+  },
+  {
+    "id": "vi-7181",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Xuất Excel từ một cột Kanban ticket có giữ bộ lọc Không người xử lý đang chọn không?",
+    "answerVi": "Không bảo đảm. Nút xuất riêng cột dùng trạng thái cột nhưng chỉ chuyển bộ lọc nhân viên khi có giá trị khác 0; lựa chọn chưa có người xử lý ở màn hình dùng 0. Kiểm tra danh sách trong file, không mặc định bằng số thẻ lọc trên màn.",
+    "tags": [
+      "support-ticket",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Kanban ticket lọc Chưa phân công nhưng Excel có người xử lý, vì sao?",
+      "File xuất riêng trạng thái có giữ lọc ticket chưa giao không?"
+    ]
+  },
+  {
+    "id": "vi-7182",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi thêm danh mục hỗ trợ mới, tên và nhân viên liên quan có bắt buộc không?",
+    "answerVi": "Có. Danh mục yêu cầu tên và danh sách nhân viên liên quan hợp lệ. Danh mục cha, mô tả, nội dung phản hồi tự động mở/đóng là các trường cấu hình khác. Kiểm tra đầy đủ nhân viên được chọn trước khi lưu.",
+    "tags": [
+      "support-ticket",
+      "danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm phân loại Support Ticket không chọn nhân viên được không?",
+      "Các trường phải điền khi tạo danh mục hỗ trợ?"
+    ]
+  },
+  {
+    "id": "vi-7183",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo trạng thái Support Ticket mới cần nhập những thông tin gì?",
+    "answerVi": "Tên trạng thái, thứ tự nguyên và màu là các trường bắt buộc ở nghiệp vụ tạo. Màn tạo khởi tạo thứ tự 0 và màu xanh mặc định. Xem lại thứ tự và tên trước khi lưu, không nhầm với cấu hình trạng thái bảo hành.",
+    "tags": [
+      "support-ticket",
+      "trang-thai"
+    ],
+    "alternativeQuestionsVi": [
+      "Trạng thái ticket có trường màu và thứ tự mặc định không?",
+      "Thêm trạng thái hỗ trợ cần tên, thứ tự hay màu?"
+    ]
+  },
+  {
+    "id": "vi-7184",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mẫu phản hồi nhanh ticket tìm theo từ khóa nhưng chưa thấy kết quả thay đổi, cần làm gì?",
+    "answerVi": "Ô tìm mẫu cho phép nhập từ khóa và nhấn Enter để tải kết quả. Sau đó chọn mẫu phù hợp. Việc chỉ nhập chữ chưa đồng nghĩa đã thực hiện tìm kiếm mới.",
+    "tags": [
+      "support-ticket",
+      "mau-tra-loi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm mẫu trả lời nhanh trong phiếu hỗ trợ bằng cách nào?",
+      "Gõ từ khóa mẫu ticket có phải nhấn Enter không?"
+    ]
+  },
+  {
+    "id": "vi-7185",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi tên mẫu trả lời nhanh ticket và để trống nội dung có lưu được không?",
+    "answerVi": "Không. Thao tác sửa một mẫu riêng yêu cầu cả tên và nội dung dạng chữ, không để trống. Thêm mới qua màn mẫu cũng yêu cầu nội dung. Điền lời phản hồi rồi lưu lại.",
+    "tags": [
+      "support-ticket",
+      "mau-tra-loi"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa mẫu phản hồi ticket bỏ trống tên hoặc nội dung có hợp lệ?",
+      "Mẫu trả lời nhanh lưu lỗi vì chưa nhập nội dung phải làm sao?"
+    ]
+  },
+  {
+    "id": "vi-7186",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đang lọc ticket quá thời gian phản hồi, bấm nhóm Chưa phân công có gộp cả hai bộ lọc không?",
+    "answerVi": "Không. Các nhóm nhanh Tôi, Tất cả, Chưa phân công và cảnh báo thời gian được dùng để chuyển chế độ. Khi chọn Chưa phân công, màn bỏ điều kiện cảnh báo thời gian trước đó và lọc người xử lý chưa có; khi chọn cảnh báo thời gian, bỏ điều kiện người xử lý.",
+    "tags": [
+      "support-ticket",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm nhanh Chưa xử lý có cộng dồn với nhóm quá thời gian ticket không?",
+      "Chọn tab cảnh báo thời gian có giữ lọc Tôi xử lý không?"
+    ]
+  },
+  {
+    "id": "vi-7187",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở lại cửa sổ Thêm hạch toán trong Nhật ký chung sau khi vừa đóng tab Nguồn khác, hệ thống mở loại nào?",
+    "answerVi": "Mặc định cửa sổ quay về Kết chuyển khi đóng rồi mở lại. Chọn lại loại nguồn cần lập; không coi bản nhập trước đó là nháp đã lưu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Đóng khung lập bút toán rồi mở lại có giữ tab nguồn vừa chọn không?",
+      "Sao lần thêm hạch toán mới lại trở về Kết chuyển?"
+    ]
+  },
+  {
+    "id": "vi-7188",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhập số tiền tài khoản chính ở cửa sổ Kết chuyển, tại sao số tiền đối ứng đổi cùng?",
+    "answerVi": "Giao diện tự sao chép số tiền tài khoản chính sang số tiền đối ứng khi nhập. Vì kết chuyển yêu cầu hai bên bằng nhau, kiểm tra đúng hai mã tài khoản và hướng ghi Nợ/Có trước khi lưu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Gõ số tiền kết chuyển có phải gõ lại tiền đối ứng không?",
+      "Tiền đối ứng trên form kết chuyển nhảy theo tiền chính là đúng không?"
+    ]
+  },
+  {
+    "id": "vi-7189",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn ngày hạch toán tháng trước khi lập Kết chuyển nhưng bảng dư Nợ/Có bên dưới vẫn hiện số của hôm nay, vì sao?",
+    "answerVi": "Bảng số dư tham khảo trên cửa sổ Kết chuyển được tải theo ngày hiện tại khi mở, không tải lại theo ngày hạch toán vừa đổi. Muốn đối chiếu số dư của kỳ cũ, mở Bảng cân đối tài khoản với khoảng ngày đúng kỳ đó, không dùng bảng tham khảo làm số dư lịch sử.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Dư tài khoản tham khảo trong form kết chuyển có thay theo ngày hạch toán không?",
+      "Lập kết chuyển cuối tháng cũ nên đối chiếu số dư tại màn nào?"
+    ]
+  },
+  {
+    "id": "vi-7190",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Trạng thái",
+    "questionVi": "Bút toán kết chuyển mới lưu thành công có phải vào trạng thái chờ người duyệt như chứng từ gom nhiều phiếu không?",
+    "answerVi": "Không. Luồng tạo Kết chuyển thông thường mặc định kích hoạt ngay khi lưu hợp lệ. Chứng từ gom nhiều phiếu có vòng duyệt riêng; kiểm tra trạng thái trong Nhật ký chung để phân biệt, không duyệt lại Kết chuyển như chứng từ gom.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết chuyển lưu xong có kích hoạt ngay hay chờ duyệt tiếp?",
+      "Kết chuyển đã tạo có phải qua bước phê duyệt gom chứng từ không?"
+    ]
+  },
+  {
+    "id": "vi-7191",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi chọn lập hạch toán Nguồn khác, có cần chọn một phiếu thu chi hoặc đơn hàng gốc không?",
+    "answerVi": "Không. Nguồn khác dùng ngày hạch toán tự chọn và các dòng tài khoản do người lập nhập, không yêu cầu chọn mã phiếu nguồn. Đây là kiểu chứng từ riêng, không dùng để thay chứng từ gắn nguồn khi cần đối chiếu thu chi hoặc đơn.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Hạch toán nguồn khác lấy mã phiếu nào để lập?",
+      "Không có chứng từ nguồn liên kết thì màn Nguồn khác yêu cầu khai gì?"
+    ]
+  },
+  {
+    "id": "vi-7192",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Công thức tính",
+    "questionVi": "Thêm ba dòng hạch toán Nguồn khác, tổng tiền cả ba có phải bằng giá trị một chứng từ gốc không?",
+    "answerVi": "Không có số tiền chứng từ gốc để đối chiếu tổng như nguồn phiếu. Nguồn khác vẫn kiểm tra cân đối hai bên và thuế trên từng dòng. Không áp phép kiểm tổng bằng tiền phiếu cho chứng từ không liên kết phiếu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn khác có kiểm tổng tiền bằng phiếu tham chiếu không?",
+      "Hạch toán nhiều dòng nguồn khác kiểm tổng hay kiểm cân từng dòng?"
+    ]
+  },
+  {
+    "id": "vi-7193",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Cài đặt",
+    "questionVi": "Mỗi dòng trong lần lập hạch toán Nguồn khác có thể chọn một Ngày hạch toán khác nhau không?",
+    "answerVi": "Không trên biểu mẫu này. Ngày hạch toán được chọn chung cho cả lần nhập, còn các dòng tài khoản, số tiền, mô tả, tệp được khai riêng. Nếu có nghiệp vụ thực sự thuộc ngày khác, lập đợt riêng với đúng ngày.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Các bút toán nhập chung tại tab nguồn khác lấy ngày ở từng dòng hay đầu biểu mẫu?",
+      "Muốn ghi nguồn khác cho hai ngày chứng từ khác nhau có cần tách lần lập?"
+    ]
+  },
+  {
+    "id": "vi-7194",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có 100.000 đồng ở ô tiền thuế của bút toán nguồn phiếu nhưng bỏ trống Tài khoản thuế thì kiểm tra gì?",
+    "answerVi": "Khi ghi số tiền thuế khác 0, hệ thống yêu cầu chọn tài khoản thuế. Bổ sung mã phù hợp đã có trong danh mục tài khoản và kiểm tra lại cân đối số tiền dòng; không xóa khoản tiền chỉ để qua kiểm tra.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Khai tiền thuế mà chưa có tài khoản thuế thì có lưu được không?",
+      "Lưu hạch toán báo thiếu mã tài khoản thuế dù số tiền đã đúng, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-7195",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đổi từ một phiếu thu gắn đơn bán sang phiếu thu tự lập trên cửa sổ thêm hạch toán, hai ô Ngày chứng từ và Mã chứng từ có giữ đơn trước không?",
+    "answerVi": "Không. Khi chọn phiếu, giao diện lấy thông tin đơn nếu phiếu có nguồn đơn bán hoặc đơn mua; nếu không thì xóa thông tin đơn và hai ô hiển thị trống. Rà lại phiếu đang chọn cùng các dòng tiền đã nhập trước khi lưu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển phiếu nguồn trên màn hạch toán rồi thấy mã đơn cũ biến mất vì sao?",
+      "Phiếu tự lập không có mã chứng từ đơn trên form kế toán có bình thường không?"
+    ]
+  },
+  {
+    "id": "vi-7196",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tại sao ô số tiền phiếu nguồn trong cửa sổ hạch toán từ Phiếu chi không cho sửa trực tiếp?",
+    "answerVi": "Ô này hiển thị số tiền của phiếu đã chọn và bị khóa. Nếu số tiền nguồn sai, kiểm tra lại chứng từ gốc theo trạng thái và quy trình cho phép; nếu chỉ thiếu phân bổ thì chỉnh các dòng hạch toán, không sửa số tiền nguồn ngay trong cửa sổ này.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Hạch toán từ phiếu quỹ có chỉnh số tiền phiếu gốc ở đầu biểu mẫu được không?",
+      "Số tiền phiếu chi khóa trên form hạch toán lấy từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-7197",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm hai dòng hạch toán vào cùng một phiếu, tệp đính kèm ở dòng đầu có tự gắn cho dòng thứ hai không?",
+    "answerVi": "Không. Mỗi dòng giữ danh sách tệp đính kèm riêng. Nếu tài liệu cần đi cùng từng dòng, kiểm tra đúng tệp trên từng dòng trước khi lưu. Khi xem lại Nhật ký chung, mở tệp của chính dòng hạch toán cần đối chiếu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Đính kèm tài liệu ở một dòng phân bổ có áp dụng cho cả phiếu không?",
+      "Một chứng từ có nhiều dòng kế toán, tài liệu lưu theo từng dòng hay chung?"
+    ]
+  },
+  {
+    "id": "vi-7198",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa dòng phân bổ thứ hai đang soạn trong khung thêm hạch toán có giữ các tệp của dòng đầu không?",
+    "answerVi": "Có. Thao tác bỏ dòng đang soạn xóa dòng đó cùng danh sách tệp của nó; những dòng còn lại và danh sách tệp tương ứng được giữ. Đây là thao tác trên bản nhập trước khi lưu, không phải hủy một bút toán đã ghi.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ dòng mới trong form hạch toán làm mất toàn bộ file đang đính kèm không?",
+      "Xóa một dòng đang soạn thì chứng từ của các dòng khác còn không?"
+    ]
+  },
+  {
+    "id": "vi-7199",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bộ lọc Đã lập hạch toán và cột Kích hoạt trong Nhật ký chung có cùng ý nghĩa không?",
+    "answerVi": "Không. Đã lập/Đã hủy chọn hiệu lực của bản ghi, còn Kích hoạt là tình trạng hạch toán được ghi nhận để tính số liệu. Bút toán gom nhiều phiếu có thể còn hiệu lực nhưng chưa kích hoạt. Khi đối chiếu, kiểm tra cả hai dấu hiệu.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã lập hạch toán có chắc bút toán đã kích hoạt không?",
+      "Tại sao danh sách đã lập vẫn có dòng chưa kích hoạt?"
+    ]
+  },
+  {
+    "id": "vi-7200",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thấy hạch toán đã lập trên một chứng từ nhưng tìm Nhật ký chung không thấy dù đúng kỳ, có cần kiểm tra kích hoạt không?",
+    "answerVi": "Có. Nhật ký chung lấy bút toán gom nhiều phiếu hoặc bút toán đã kích hoạt. Dòng gắn một phiếu nhưng chưa kích hoạt có thể chưa hiện ở đây. Mở chứng từ gốc và kiểm tra danh sách hạch toán cùng trạng thái, không tạo lại chỉ vì chưa thấy trên nhật ký.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Bút toán của một phiếu đang chờ xử lý có thể đã tồn tại mà Nhật ký chung chưa hiện không?",
+      "Không thấy bút toán phiếu nguồn trong nhật ký dù đã lập, cần kiểm tra trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-7201",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn lọc bút toán có tài khoản chính A đồng thời có tài khoản đối ứng B thì chọn cả hai ô hay hệ thống tìm một trong hai?",
+    "answerVi": "Chọn cả hai ô. Nhật ký chung áp dụng các điều kiện đồng thời trong đúng vai trò tài khoản chính và đối ứng, mỗi điều kiện xét cả mã con của nhánh được chọn. Nếu chỉ cần tìm dòng bất kỳ có A hoặc B, lọc từng trường và so kết quả; không coi chọn hai ô là phép hoặc.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn hai mã ở hai bộ lọc tài khoản Nhật ký chung là AND hay OR?",
+      "Lọc cặp tài khoản chính và đối ứng trong danh sách kế toán thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7202",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã bấm Hủy một bút toán hợp lệ, muốn kiểm tra bản ghi đã hủy thì vào bộ lọc nào?",
+    "answerVi": "Trong Nhật ký chung chọn Đã hủy thay cho Đã lập hạch toán, giữ kỳ và loại nguồn đúng để tìm bản ghi. Hủy làm bản ghi mất hiệu lực, không tự đồng nghĩa xóa đơn hoặc phiếu gốc. Cần kiểm tra chứng từ nguồn riêng nếu có nhu cầu thay đổi nghiệp vụ.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Bút toán vừa hủy mất khỏi danh sách mặc định, tìm dấu vết ở đâu?",
+      "Muốn xem lại hạch toán bị hủy thì chuyển trạng thái lọc nào?"
+    ]
+  },
+  {
+    "id": "vi-7203",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Phân quyền",
+    "questionVi": "Muốn kiểm tra tệp đính kèm của một dòng đã thấy trong Nhật ký chung có phải mở chế độ Sửa không?",
+    "answerVi": "Không phải mở chế độ Sửa. Trên dòng đã xem được, dùng biểu tượng thư mục để mở danh sách tệp đính kèm của chính dòng đó. Nút Sửa là thao tác riêng, chỉ hiện khi có khả năng sửa. Việc xem tệp không đồng nghĩa được thay đổi chứng từ.",
+    "tags": [
+      "phase12-ledger",
+      "hạch toán",
+      "nhật ký chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Có cách mở tài liệu hạch toán để đối chiếu mà không vào sửa bút toán không?",
+      "Chỉ cần xem file kế toán của dòng đang hiện thì dùng nút nào?"
+    ]
   }
 ]
