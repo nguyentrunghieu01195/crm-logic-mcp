@@ -1,0 +1,210 @@
+/**
+ * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
+ * @description Cached loader reading exclusively from knowledge/vi/ (100% pure Vietnamese logic, ZERO code).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { sanitizeSlug } from './helpers.js';
+let cachedViRoot = null;
+export function resolveViKnowledgeRoot() {
+    if (cachedViRoot)
+        return cachedViRoot;
+    const currentDir = path.dirname(fileURLToPath(import.meta.url));
+    const candidates = [
+        path.resolve(process.cwd(), 'knowledge/vi'),
+        path.resolve(currentDir, '../../knowledge/vi'),
+        path.resolve(currentDir, '../../../knowledge/vi'),
+    ];
+    for (const candidate of candidates) {
+        if (fs.existsSync(path.join(candidate, 'manifest.json'))) {
+            cachedViRoot = candidate;
+            return candidate;
+        }
+    }
+    return candidates[0] ?? path.resolve(process.cwd(), 'knowledge/vi');
+}
+const jsonCache = new Map();
+const textCache = new Map();
+let lastManifestMtimeMs = 0;
+let lastFreshnessCheckMs = 0;
+export function clearKnowledgeCache() {
+    jsonCache.clear();
+    textCache.clear();
+    lastManifestMtimeMs = 0;
+    lastFreshnessCheckMs = 0;
+}
+function ensureFreshCache() {
+    const now = Date.now();
+    if (now - lastFreshnessCheckMs < 3000) {
+        return;
+    }
+    lastFreshnessCheckMs = now;
+    const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
+    try {
+        const stat = fs.statSync(manifestPath);
+        if (lastManifestMtimeMs > 0 && stat.mtimeMs !== lastManifestMtimeMs) {
+            jsonCache.clear();
+            textCache.clear();
+        }
+        lastManifestMtimeMs = stat.mtimeMs;
+    }
+    catch {
+        // Ignore when manifest is absent
+    }
+}
+function readJsonCached(relativePath, fallback) {
+    ensureFreshCache();
+    const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+    if (jsonCache.has(fullPath)) {
+        return jsonCache.get(fullPath);
+    }
+    if (!fs.existsSync(fullPath)) {
+        return fallback;
+    }
+    const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+    jsonCache.set(fullPath, parsed);
+    return parsed;
+}
+function readTextCached(relativePath) {
+    ensureFreshCache();
+    const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+    if (textCache.has(fullPath)) {
+        return textCache.get(fullPath) ?? null;
+    }
+    if (!fs.existsSync(fullPath)) {
+        return null;
+    }
+    const content = fs.readFileSync(fullPath, 'utf-8');
+    textCache.set(fullPath, content);
+    return content;
+}
+export function getManifest() {
+    return readJsonCached('manifest.json', null);
+}
+export function getSummaryMarkdown() {
+    return readTextCached('summary.md') ?? 'Kho kiến thức nghiệp vụ chưa sẵn sàng. Hãy liên hệ quản trị viên để kiểm tra.';
+}
+export function getModulesDirectory() {
+    return readJsonCached('modules.json', []);
+}
+export function getPermissionRulesIndex() {
+    return readJsonCached('permissions/index.json', []);
+}
+export function getPermissionRulesByModule(moduleId) {
+    return readJsonCached(`permissions/${sanitizeSlug(moduleId)}.json`, []);
+}
+export function getBusinessRulesIndex() {
+    return readJsonCached('rules/index.json', []);
+}
+export function getBusinessRulesByModule(moduleId) {
+    return readJsonCached(`rules/${sanitizeSlug(moduleId)}.json`, []);
+}
+export function getScreens() {
+    return readJsonCached('features/screens.json', []);
+}
+export function getDataFieldGroups() {
+    return readJsonCached('features/data-fields.json', []);
+}
+export function getAutomations() {
+    return readJsonCached('features/automations.json', []);
+}
+export function getStatuses() {
+    return readJsonCached('definitions/statuses.json', []);
+}
+export function getDocsIndex() {
+    return readJsonCached('docs/index.json', []);
+}
+export function getDocContent(docIdOrTitle) {
+    const docs = getDocsIndex();
+    const q = docIdOrTitle.trim().toLowerCase();
+    const entry = docs.find((d) => d.id.toLowerCase() === q) ??
+        docs.find((d) => d.titleVi.toLowerCase().includes(q));
+    if (!entry)
+        return null;
+    const content = readTextCached(entry.contentFile);
+    if (content === null)
+        return null;
+    return { entry, content };
+}
+export function getChangelogsIndex() {
+    return readJsonCached('changelogs/index.json', []);
+}
+export function getChangelogContent(markdownFile) {
+    return readTextCached(markdownFile);
+}
+export function getTroubleshooting() {
+    return readJsonCached('troubleshooting/errors.json', []);
+}
+export function getSystemSettings() {
+    return readJsonCached('settings/options.json', []);
+}
+export function getLifecycles() {
+    return readJsonCached('lifecycles/index.json', []);
+}
+export function getCreationFlows() {
+    return readJsonCached('flows/creation-flows.json', []);
+}
+let checkedQuestions;
+export function getQuestionAnswers() {
+    if (checkedQuestions)
+        return checkedQuestions;
+    const rows = readJsonCached('qa/qa-bank.json', []);
+    for (const row of rows) {
+        const aliases = row.alternativeQuestionsVi;
+        if (aliases !== undefined && (!Array.isArray(aliases) || aliases.length < 2 || aliases.length > 3 ||
+            aliases.some((alias) => typeof alias !== 'string' || !alias.trim()))) {
+            throw new Error('Mỗi mục có cách hỏi tương đương phải có hai hoặc ba câu có nội dung.');
+        }
+    }
+    checkedQuestions = rows;
+    return rows;
+}
+let playbookSections;
+export function getPlaybookSections() {
+    if (playbookSections)
+        return playbookSections;
+    const root = path.join(resolveViKnowledgeRoot(), 'playbooks');
+    if (!fs.existsSync(root))
+        return [];
+    const result = [];
+    for (const entry of fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        if (!entry.isFile() || !/^[a-z0-9-]+\.md$/.test(entry.name))
+            continue;
+        const markdown = readTextCached('playbooks/' + entry.name);
+        if (!markdown)
+            continue;
+        const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim();
+        if (!title)
+            continue;
+        let heading = 'Tổng quan';
+        let body = [];
+        let index = 0;
+        const flush = () => {
+            const content = body.join('\n').trim();
+            if (content) {
+                index += 1;
+                result.push({
+                    id: entry.name.slice(0, -3) + '-' + index,
+                    playbookTitleVi: title,
+                    headingVi: heading,
+                    contentVi: content,
+                });
+            }
+            body = [];
+        };
+        for (const line of markdown.split(/\r?\n/)) {
+            const section = /^##\s+(.+)$/.exec(line);
+            if (section?.[1]) {
+                flush();
+                heading = section[1].trim();
+            }
+            else if (!/^#\s+/.test(line)) {
+                body.push(line);
+            }
+        }
+        flush();
+    }
+    playbookSections = result;
+    return result;
+}

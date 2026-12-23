@@ -1,0 +1,632 @@
+/**
+ * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
+ * @description 100% Pure Vietnamese Business Logic MCP Server for Getfly CRM v6.
+ *              Contains ZERO source code, ZERO file paths, ZERO dev jargon.
+ */
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDocsIndex, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, } from './loader.js';
+import { normalizeVi, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
+const CUSTOMER_ONLY_INSTRUCTIONS = [
+    'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
+    'QUY TẮC TRẢ LỜI:',
+    '1. Trả lời 100% bằng tiếng Việt tự nhiên, rõ ràng, thân thiện và dễ hiểu cho người sử dụng phần mềm.',
+    '2. Không sử dụng thuật ngữ lập trình hay nhắc tới mã nguồn.',
+    '3. Khi giải thích phân quyền, luôn tách rõ: (1) Quyền bắt buộc trong phân quyền hệ thống, (2) Các đối tượng được phép thực hiện, (3) Điều kiện trạng thái kèm theo & trường hợp bị chặn, (4) Các quyền thao tác từng phần / ngoại lệ nếu có.',
+    '4. Khi giải thích công thức hoặc quy tắc dữ liệu, trình bày từng bước rõ ràng, dễ áp dụng thực tế.',
+    '5. Chỉ trả lời dựa trên dữ liệu nghiệp vụ thực tế tra cứu được từ MCP, không tự suy đoán.',
+    '6. Khi kho chưa ghi nhận điều kiện hoặc kết quả, nói rõ chưa có thông tin thay vì hiểu đó là được phép hoặc không xảy ra.',
+].join('\n');
+function textResult(text) {
+    return {
+        content: [{ type: 'text', text }],
+    };
+}
+function formatPermissionRule(rule) {
+    const lines = [`### ${rule.titleVi} — _${rule.moduleNameVi}_`];
+    if (rule.descriptionVi) {
+        lines.push(`- **Mô tả**: ${rule.descriptionVi}`);
+    }
+    if (rule.requiredSystemPermissionsVi.length > 0) {
+        lines.push(`- **Quyền hệ thống liên quan**: ${rule.requiredSystemPermissionsVi.join('; ')}`);
+    }
+    if (rule.mustSatisfyAllVi.length > 0) {
+        lines.push('- **Điều kiện bắt buộc phải có (VÀ)**:');
+        for (const item of rule.mustSatisfyAllVi) {
+            lines.push(`  - ${item}`);
+        }
+    }
+    if (rule.satisfyAnyOfVi.length > 0) {
+        lines.push('- **Thuộc một trong các đối tượng / điều kiện sau (HOẶC)**:');
+        for (const item of rule.satisfyAnyOfVi) {
+            lines.push(`  - ${item}`);
+        }
+    }
+    if (rule.stateConditionsVi.length > 0) {
+        lines.push('- **Điều kiện trạng thái kèm theo**:');
+        for (const item of rule.stateConditionsVi) {
+            lines.push(`  - ${item}`);
+        }
+    }
+    if (rule.blockedWhenVi.length > 0) {
+        lines.push('- **Trường hợp bị hệ thống chặn / không áp dụng**:');
+        for (const item of rule.blockedWhenVi) {
+            lines.push(`  - ${item}`);
+        }
+    }
+    if (rule.notesVi.length > 0) {
+        lines.push('- **Lưu ý nghiệp vụ**:');
+        for (const item of rule.notesVi) {
+            lines.push(`  - ${item}`);
+        }
+    }
+    return lines;
+}
+function formatBusinessRule(rule) {
+    const lines = [`### ${rule.titleVi} — _${rule.moduleNameVi}_`];
+    if (rule.descriptionVi) {
+        lines.push(`- **Mô tả**: ${rule.descriptionVi}`);
+    }
+    if (rule.formulaVi.length > 0) {
+        lines.push('- **Công thức tính**:');
+        for (const f of rule.formulaVi) {
+            lines.push(`  - ${f}`);
+        }
+    }
+    if (rule.rulesVi.length > 0) {
+        lines.push('- **Quy tắc nghiệp vụ chi tiết**:');
+        for (const r of rule.rulesVi) {
+            lines.push(`  - ${r}`);
+        }
+    }
+    if (rule.blockedWhenVi.length > 0) {
+        lines.push('- **Trường hợp bị hệ thống chặn**:');
+        for (const b of rule.blockedWhenVi) {
+            lines.push(`  - ${b}`);
+        }
+    }
+    if (rule.notesVi.length > 0) {
+        lines.push('- **Ghi chú thêm**:');
+        for (const n of rule.notesVi) {
+            lines.push(`  - ${n}`);
+        }
+    }
+    return lines;
+}
+export function createCrmLogicMcpServer() {
+    const server = new McpServer({
+        name: 'getfly-crm-logic-mcp',
+        version: '2.0.0',
+    }, {
+        instructions: CUSTOMER_ONLY_INSTRUCTIONS,
+        capabilities: {
+            tools: {},
+            resources: {},
+        },
+    });
+    // =========================================================================
+    // Resources
+    // =========================================================================
+    server.registerResource('system-summary', 'crm://summary', {
+        title: 'Tổng quan kho kiến thức nghiệp vụ Getfly CRM v6',
+        description: 'Danh mục các phân hệ nghiệp vụ và thời điểm cập nhật gần nhất.',
+        mimeType: 'text/markdown',
+    }, async () => ({
+        contents: [
+            {
+                uri: 'crm://summary',
+                mimeType: 'text/markdown',
+                text: getSummaryMarkdown(),
+            },
+        ],
+    }));
+    server.registerResource('sync-manifest', 'crm://manifest', {
+        title: 'Trạng thái cập nhật kho kiến thức',
+        description: 'Thông tin thời gian đồng bộ và số lượng quy tắc nghiệp vụ.',
+        mimeType: 'application/json',
+    }, async () => ({
+        contents: [
+            {
+                uri: 'crm://manifest',
+                mimeType: 'application/json',
+                text: JSON.stringify(getManifest(), null, 2),
+            },
+        ],
+    }));
+    // =========================================================================
+    // Tool 1: ask_business_permission
+    // =========================================================================
+    server.registerTool('ask_business_permission', {
+        title: 'Tra cứu quyền thao tác & điều kiện thực hiện',
+        description: 'Dùng để trả lời câu hỏi "Ai có quyền tạo/sửa/xóa/duyệt/hủy/xem X?", "Điều kiện để thực hiện X là gì?", "Tại sao không thao tác được X?". Trả về 100% logic nghiệp vụ tiếng Việt.',
+        inputSchema: {
+            question: z
+                .string()
+                .min(2)
+                .describe('Câu hỏi tiếng Việt (VD: "ai có quyền sửa công việc", "ai được tạo đơn hàng", "ai có quyền xóa quỹ")'),
+            limit: z.number().int().min(1).max(12).optional(),
+        },
+    }, async ({ question, limit }) => {
+        const index = getPermissionRulesIndex();
+        const tokens = tokenizeVi(question);
+        const ranked = index
+            .map((item) => {
+            let score = scorePermissionMatch(question, tokens, item.titleVi, item.actionVi, item.entityVi, item.summaryVi);
+            if (score > 0 && item.actionVi.length <= 30) {
+                score += 12;
+            }
+            return { item, score };
+        })
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score);
+        const direct = (ranked[0]?.score ?? 0) >= PERMISSION_DIRECT_MATCH_FLOOR;
+        const scored = ranked.filter((row) => !direct || row.score >= PERMISSION_DIRECT_MATCH_FLOOR)
+            .slice(0, limit ?? 6);
+        if (scored.length === 0) {
+            return textResult(`Chưa tìm thấy quy tắc phân quyền trực tiếp cho "${question}". Hãy thử từ khóa ngắn hơn như tên đối tượng + hành động (VD: "sửa công việc", "tạo đơn hàng", "xóa quỹ").`);
+        }
+        const modCache = new Map();
+        const getModPerms = (modId) => {
+            const c = modCache.get(modId);
+            if (c)
+                return c;
+            const loaded = getPermissionRulesByModule(modId);
+            modCache.set(modId, loaded);
+            return loaded;
+        };
+        const lines = [`# Quy tắc phân quyền & điều kiện thực hiện cho: "${question}"`, ''];
+        const entities = new Set();
+        const modules = new Set();
+        for (const { item } of scored) {
+            const list = getModPerms(item.moduleId);
+            const full = list.find((p) => p.id === item.id);
+            if (!full)
+                continue;
+            entities.add(full.entityVi);
+            modules.add(full.moduleId);
+            lines.push(...formatPermissionRule(full), '');
+        }
+        // Surface related partial-edit permissions on the same entity when asking about edit/update
+        const shownIds = new Set(scored.map((s) => s.item.id));
+        if (/\b(?:sua|cap nhat|thay doi)\b/.test(normalizeVi(question))) {
+            const extras = [];
+            for (const modId of modules) {
+                for (const p of getModPerms(modId)) {
+                    if (!shownIds.has(p.id) &&
+                        entities.has(p.entityVi) &&
+                        /cập nhật|thay đổi|chỉnh sửa/i.test(p.actionVi)) {
+                        extras.push(p);
+                    }
+                }
+            }
+            if (extras.length > 0) {
+                lines.push('## Các quyền chỉnh sửa từng phần / ngoại lệ liên quan', '');
+                for (const ex of extras.slice(0, 5)) {
+                    lines.push(...formatPermissionRule(ex), '');
+                }
+            }
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 2: ask_business_rules
+    // =========================================================================
+    server.registerTool('ask_business_rules', {
+        title: 'Tra cứu quy tắc tính toán, công thức & kiểm tra dữ liệu',
+        description: 'Dùng để hỏi về cách tính toán (số dư đầu kỳ quỹ, tồn quỹ, công nợ, doanh thu, KPI...), điều kiện hợp lệ của dữ liệu và các trường hợp hệ thống chặn.',
+        inputSchema: {
+            topic: z
+                .string()
+                .min(2)
+                .describe('Chủ đề cần hỏi (VD: "số dư đầu kỳ của quỹ", "tạo đơn hàng bán", "điều kiện xóa quỹ")'),
+            limit: z.number().int().min(1).max(12).optional(),
+        },
+    }, async ({ topic, limit }) => {
+        const index = getBusinessRulesIndex();
+        const tokens = tokenizeVi(topic);
+        const scored = index
+            .map((item) => {
+            let score = scoreViMatch(topic, tokens, item.searchKeywordsVi, item.summaryVi);
+            if (score > 0 && item.category === 'calculation') {
+                score += 10;
+            }
+            return { item, score };
+        })
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit ?? 6);
+        if (scored.length === 0) {
+            return textResult(`Chưa tìm thấy quy tắc tính toán hoặc kiểm tra dữ liệu cho "${topic}".`);
+        }
+        const lines = [`# Quy tắc nghiệp vụ liên quan đến: "${topic}"`, ''];
+        for (const { item } of scored) {
+            const list = getBusinessRulesByModule(item.moduleId);
+            const full = list.find((r) => r.id === item.id);
+            if (!full)
+                continue;
+            lines.push(...formatBusinessRule(full), '');
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 3: search_logic
+    // =========================================================================
+    server.registerTool('search_logic', {
+        title: 'Tìm kiếm tổng hợp logic nghiệp vụ tiếng Việt',
+        description: 'Tìm theo câu hỏi gốc hoặc cách hỏi tương đương, có dấu hoặc không dấu. Tra cứu phân quyền, quy tắc tính toán, xử lý lỗi, cài đặt, vòng đời, nguồn tạo, hỏi đáp, cẩm nang và các tài liệu nghiệp vụ tiếng Việt.',
+        inputSchema: {
+            query: z.string().trim().min(1).max(600).describe('Từ khóa hoặc câu hỏi tiếng Việt'),
+            scope: z
+                .enum(SEARCH_SCOPES_VI)
+                .optional(),
+            limit: z.number().int().min(1).max(30).optional(),
+        },
+    }, async ({ query, scope, limit }) => {
+        const hits = searchVietnameseLogic(query, scope ?? 'all', limit ?? 12);
+        if (hits.length === 0) {
+            return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}".`);
+        }
+        const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
+        for (let i = 0; i < hits.length; i += 1) {
+            const h = hits[i];
+            if (!h)
+                continue;
+            lines.push(`${i + 1}. **${h.titleVi}**`);
+            lines.push(`   - Nhóm: ${h.categoryVi}`);
+            if (h.summaryVi)
+                lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 4: get_system_overview
+    // =========================================================================
+    server.registerTool('get_system_overview', {
+        title: 'Tổng quan kho kiến thức nghiệp vụ',
+        description: 'Xem thời điểm đồng bộ mới nhất và tổng quan các phân hệ nghiệp vụ trong Getfly CRM v6.',
+    }, async () => textResult(getSummaryMarkdown()));
+    // =========================================================================
+    // Tool 5: list_modules
+    // =========================================================================
+    server.registerTool('list_modules', {
+        title: 'Danh sách phân hệ nghiệp vụ Getfly CRM',
+        description: 'Liệt kê các phân hệ nghiệp vụ bằng tiếng Việt (CRM, Công việc, Tài chính, Nhân sự, KPI...).',
+        inputSchema: {
+            groupKeyword: z.string().optional().describe('Lọc theo nhóm (VD: "Tài chính", "Nhân sự", "Bán hàng", "Công việc")'),
+        },
+    }, async ({ groupKeyword }) => {
+        const filter = groupKeyword ? normalizeVi(groupKeyword) : '';
+        const mods = getModulesDirectory().filter((m) => !filter || normalizeVi(`${m.groupVi} ${m.nameVi} ${m.subFeaturesVi.join(' ')}`).includes(filter));
+        if (mods.length === 0) {
+            return textResult(`Không tìm thấy phân hệ nào khớp "${groupKeyword ?? ''}".`);
+        }
+        const lines = [`# Danh sách phân hệ nghiệp vụ (${mods.length})`, ''];
+        for (const m of mods) {
+            lines.push(`- **${m.nameVi}** _(${m.groupVi})_ — ${m.permissionRulesCount} quy tắc phân quyền, ${m.businessRulesCount} quy tắc dữ liệu/tính toán`);
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 6: get_module_guide
+    // =========================================================================
+    server.registerTool('get_module_guide', {
+        title: 'Xem toàn bộ quy tắc nghiệp vụ của 1 phân hệ',
+        description: 'Xem tổng hợp phân quyền, điều kiện trạng thái, công thức tính toán và kiểm tra dữ liệu của một phân hệ cụ thể (VD: "Quản lý Quỹ tiền", "Quản lý Công việc", "Đơn hàng").',
+        inputSchema: {
+            moduleName: z.string().min(1).describe('Tên phân hệ tiếng Việt (VD: "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương")'),
+            keyword: z.string().optional().describe('Từ khóa lọc chi tiết trong phân hệ'),
+        },
+    }, async ({ moduleName, keyword }) => {
+        const qNorm = normalizeVi(moduleName);
+        const mods = getModulesDirectory();
+        const matched = mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
+            mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
+        if (!matched) {
+            return textResult(`Không tìm thấy phân hệ "${moduleName}". Gọi công cụ list_modules để xem danh sách phân hệ hiện có.`);
+        }
+        const kwNorm = keyword ? normalizeVi(keyword) : '';
+        const perms = getPermissionRulesByModule(matched.id).filter((p) => !kwNorm || normalizeVi(`${p.titleVi} ${p.descriptionVi} ${p.mustSatisfyAllVi.join(' ')} ${p.satisfyAnyOfVi.join(' ')}`).includes(kwNorm));
+        const rules = getBusinessRulesByModule(matched.id).filter((r) => !kwNorm || normalizeVi(`${r.titleVi} ${r.descriptionVi} ${r.rulesVi.join(' ')} ${r.formulaVi.join(' ')}`).includes(kwNorm));
+        const lines = [
+            `# Cẩm nang nghiệp vụ: ${matched.nameVi} (${matched.groupVi})`,
+            `- Nhóm chức năng con: ${matched.subFeaturesVi.join(', ') || 'Chung'}`,
+            '',
+        ];
+        if (perms.length > 0) {
+            lines.push(`## Quy tắc phân quyền (${perms.length})`, '');
+            for (const p of perms.slice(0, 12)) {
+                lines.push(...formatPermissionRule(p), '');
+            }
+        }
+        if (rules.length > 0) {
+            lines.push(`## Quy tắc tính toán & kiểm tra dữ liệu (${rules.length})`, '');
+            for (const r of rules.slice(0, 12)) {
+                lines.push(...formatBusinessRule(r), '');
+            }
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 7: search_statuses
+    // =========================================================================
+    server.registerTool('search_statuses', {
+        title: 'Tra cứu trạng thái, loại phiếu & phân loại nghiệp vụ',
+        description: 'Tra cứu các loại chứng từ, nguồn hạch toán, loại phiếu thu/chi/kho, loại đơn hàng và mã trạng thái bằng tiếng Việt.',
+        inputSchema: {
+            query: z.string().min(1).describe('Từ khóa (VD: "hạch toán", "loại đơn hàng", "phiếu kho", "phiếu thu")'),
+            limit: z.number().int().min(1).max(40).optional(),
+        },
+    }, async ({ query, limit }) => {
+        const tokens = tokenizeVi(query);
+        const matches = getStatuses()
+            .map((st) => ({
+            st,
+            score: scoreViMatch(query, tokens, `${st.groupVi} ${st.labelVi}`, st.value),
+        }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit ?? 25);
+        if (matches.length === 0) {
+            return textResult(`Không tìm thấy định nghĩa phân loại/trạng thái nào cho "${query}".`);
+        }
+        const lines = [`# Phân loại & trạng thái liên quan đến "${query}" (${matches.length})`, ''];
+        for (const { st } of matches) {
+            lines.push(`- **${st.labelVi}** _(Nhóm: ${st.groupVi} | Mã giá trị: ${st.value})_`);
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 8: search_data_fields
+    // =========================================================================
+    server.registerTool('search_data_fields', {
+        title: 'Tra cứu ý nghĩa các trường thông tin trên màn hình / chứng từ',
+        description: 'Giải thích ý nghĩa từng trường dữ liệu trên đơn hàng, khách hàng, công việc, báo giá, hợp đồng, phiếu quỹ...',
+        inputSchema: {
+            query: z.string().min(1).describe('Tên chứng từ hoặc tên trường cần hiểu (VD: "đơn hàng bán", "chiết khấu", "địa chỉ giao hàng")'),
+            limit: z.number().int().min(1).max(10).optional(),
+        },
+    }, async ({ query, limit }) => {
+        const tokens = tokenizeVi(query);
+        const matches = getDataFieldGroups()
+            .map((grp) => ({
+            grp,
+            score: scoreViMatch(query, tokens, `${grp.titleVi} ${grp.moduleNameVi}`, `${grp.descriptionVi} ${grp.fieldsVi.join(' ')}`),
+        }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit ?? 5);
+        if (matches.length === 0) {
+            return textResult(`Không tìm thấy mô tả trường dữ liệu phù hợp cho "${query}".`);
+        }
+        const lines = [`# Ý nghĩa trường dữ liệu cho "${query}"`, ''];
+        for (const { grp } of matches) {
+            lines.push(`## ${grp.titleVi} (${grp.moduleNameVi})`);
+            if (grp.descriptionVi)
+                lines.push(`- ${grp.descriptionVi}`);
+            for (const f of grp.fieldsVi.slice(0, 25)) {
+                lines.push(`- ${f}`);
+            }
+            lines.push('');
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 9: search_automations
+    // =========================================================================
+    server.registerTool('search_automations', {
+        title: 'Tra cứu tác động tự động khi thao tác nghiệp vụ',
+        description: 'Xem khi người dùng thực hiện một thao tác (VD: duyệt đơn hàng, cập nhật quỹ, tạo công việc) thì hệ thống tự động cập nhật thêm những gì.',
+        inputSchema: {
+            query: z.string().min(1).describe('Thao tác hoặc phân hệ (VD: "duyệt đơn hàng bán", "cập nhật quỹ", "công nợ")'),
+            limit: z.number().int().min(1).max(15).optional(),
+        },
+    }, async ({ query, limit }) => {
+        const tokens = tokenizeVi(query);
+        const matches = getAutomations()
+            .map((auto) => ({
+            auto,
+            score: scoreViMatch(query, tokens, `${auto.triggerEventVi} ${auto.moduleNameVi}`, `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`),
+        }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit ?? 10);
+        if (matches.length === 0) {
+            return textResult(`Không tìm thấy tác vụ xử lý tự động nào khớp "${query}".`);
+        }
+        const lines = [`# Tác động tự động của hệ thống liên quan đến "${query}"`, ''];
+        for (const { auto } of matches) {
+            lines.push(`## Khi ${auto.triggerEventVi} _(${auto.moduleNameVi})_`);
+            if (auto.descriptionVi)
+                lines.push(`- ${auto.descriptionVi}`);
+            for (const act of auto.automaticActionsVi) {
+                lines.push(`- Hệ thống tự động: ${act}`);
+            }
+            lines.push('');
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 10: search_screens
+    // =========================================================================
+    server.registerTool('search_screens', {
+        title: 'Tra cứu màn hình & quyền truy cập cần thiết',
+        description: 'Kiểm tra để vào một màn hình trên giao diện Getfly CRM thì cần quyền gì và doanh nghiệp cần kích hoạt phân hệ nào.',
+        inputSchema: {
+            query: z.string().min(1).describe('Tên màn hình hoặc tính năng (VD: "bán lẻ", "đơn hàng", "quỹ", "công việc", "hạch toán")'),
+            limit: z.number().int().min(1).max(20).optional(),
+        },
+    }, async ({ query, limit }) => {
+        const tokens = tokenizeVi(query);
+        const matches = getScreens()
+            .map((sc) => ({
+            sc,
+            score: scoreViMatch(query, tokens, `${sc.screenNameVi} ${sc.featureGroupVi}`, `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`),
+        }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit ?? 15);
+        if (matches.length === 0) {
+            return textResult(`Không tìm thấy màn hình nào khớp "${query}".`);
+        }
+        const lines = [`# Các màn hình liên quan đến "${query}"`, ''];
+        for (const { sc } of matches) {
+            lines.push(`- **${sc.screenNameVi}**`);
+            if (sc.requiredPermissionsVi.length > 0) {
+                lines.push(`  - Quyền cần có: ${sc.requiredPermissionsVi.join(', ')}`);
+            }
+            if (sc.requiredModulesVi.length > 0) {
+                lines.push(`  - Phân hệ cần kích hoạt: ${sc.requiredModulesVi.join(', ')}`);
+            }
+        }
+        return textResult(lines.join('\n'));
+    });
+    // =========================================================================
+    // Tool 11 & 12: search_docs & read_doc
+    // =========================================================================
+    server.registerTool('search_docs', {
+        title: 'Tìm tài liệu nghiệp vụ sản phẩm',
+        description: 'Tìm kiếm các tài liệu hướng dẫn và mô tả tính năng nghiệp vụ (đã lược bỏ mã kỹ thuật).',
+        inputSchema: {
+            query: z.string().optional(),
+        },
+    }, async ({ query }) => {
+        const docs = getDocsIndex();
+        if (!query || query.trim().length === 0) {
+            const lines = [`# Danh sách tài liệu nghiệp vụ (${docs.length})`, ''];
+            for (const d of docs) {
+                lines.push(`- \`${d.id}\` — **${d.titleVi}** _(${d.categoryVi})_`);
+            }
+            return textResult(lines.join('\n'));
+        }
+        const tokens = tokenizeVi(query);
+        const matches = docs
+            .map((d) => ({
+            d,
+            score: scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`),
+        }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 15);
+        if (matches.length === 0) {
+            return textResult(`Không tìm thấy tài liệu nghiệp vụ phù hợp cho "${query}".`);
+        }
+        const lines = [`# Tài liệu nghiệp vụ liên quan đến "${query}"`, ''];
+        for (const { d } of matches) {
+            lines.push(`- \`${d.id}\` — **${d.titleVi}**`);
+            if (d.summaryVi)
+                lines.push(`  - ${d.summaryVi}`);
+        }
+        return textResult(lines.join('\n'));
+    });
+    server.registerTool('read_doc', {
+        title: 'Đọc nội dung tài liệu nghiệp vụ',
+        description: 'Đọc chi tiết tài liệu nghiệp vụ tiếng Việt theo mã từ search_docs.',
+        inputSchema: {
+            docId: z.string().min(1),
+            offset: z.number().int().min(0).optional(),
+            maxChars: z.number().int().min(500).max(25000).optional(),
+        },
+    }, async ({ docId, offset, maxChars }) => {
+        const result = getDocContent(docId);
+        if (!result) {
+            return textResult(`Không tìm thấy tài liệu "${docId}".`);
+        }
+        const start = offset ?? 0;
+        const len = maxChars ?? 12000;
+        const slice = result.content.slice(start, start + len);
+        const remaining = Math.max(0, result.content.length - (start + len));
+        const footer = remaining > 0 ? `\n\n---\n_[Còn ${remaining} ký tự. Gọi lại read_doc với offset=${start + len}]_` : '';
+        return textResult(`# ${result.entry.titleVi}\n\n${slice}${footer}`);
+    });
+    // =========================================================================
+    // Tool 13: get_recent_changes
+    // =========================================================================
+    server.registerTool('get_recent_changes', {
+        title: 'Xem các cập nhật nghiệp vụ gần đây',
+        description: 'Xem lịch sử các thay đổi nghiệp vụ được cập nhật gần đây bằng tiếng Việt.',
+        inputSchema: {
+            days: z.number().int().min(1).max(30).optional(),
+            includeFullMarkdown: z.boolean().optional(),
+        },
+    }, async ({ days, includeFullMarkdown }) => {
+        const index = getChangelogsIndex();
+        if (index.length === 0) {
+            return textResult('Chưa có lịch sử cập nhật nào.');
+        }
+        const slice = index.slice(0, days ?? 5);
+        const lines = [`# Các đợt cập nhật nghiệp vụ gần đây (${slice.length})`, ''];
+        for (const item of slice) {
+            lines.push(`- **Ngày ${item.date}**: ${item.beUpdatesCount} cập nhật nghiệp vụ, ${item.feUpdatesCount} cập nhật giao diện` +
+                (item.affectedModulesVi.length > 0 ? ` | Phân hệ: ${item.affectedModulesVi.join(', ')}` : ''));
+        }
+        if (includeFullMarkdown !== false && slice[0]) {
+            const content = getChangelogContent(slice[0].markdownFile);
+            if (content) {
+                lines.push('', '---', '', content.slice(0, 12000));
+            }
+        }
+        return textResult(lines.join('\n'));
+    });
+    const knowledgeTools = [
+        {
+            name: 'ask_troubleshooting',
+            title: 'Tra cứu nguyên nhân và cách xử lý lỗi',
+            description: 'Tìm nguyên nhân nghiệp vụ và cách xử lý khi thao tác bị chặn. Có thể dán câu báo lỗi nhìn thấy trên màn hình.',
+            hint: 'Hãy gửi câu báo lỗi trên màn hình hoặc tên thao tác và chứng từ.',
+            scopes: ['troubleshooting'],
+        },
+        {
+            name: 'ask_system_setting',
+            title: 'Tra cứu ảnh hưởng của cài đặt',
+            description: 'Tra nơi cài đặt, tác dụng khi bật/tắt và tính năng bị ảnh hưởng.',
+            hint: 'Hãy cung cấp tên cài đặt hoặc phân hệ hiển thị trên màn hình.',
+            scopes: ['setting'],
+        },
+        {
+            name: 'ask_lifecycle',
+            title: 'Tra cứu vòng đời và trạng thái',
+            description: 'Tra các trạng thái, điều kiện chuyển trạng thái và thao tác được ghi nhận của một đối tượng.',
+            hint: 'Hãy nêu tên đối tượng hoặc tên trạng thái muốn tra.',
+            scopes: ['lifecycle'],
+        },
+        {
+            name: 'ask_creation_sources',
+            title: 'Tra cứu nguồn tạo và đối tượng liên kết',
+            description: 'Tra đối tượng có thể tạo từ đâu và có thể tạo hoặc liên kết tới đối tượng nào.',
+            hint: 'Hãy nêu rõ tên đối tượng nguồn hoặc đối tượng cần tạo.',
+            scopes: ['creation_flow'],
+        },
+        {
+            name: 'search_qa',
+            title: 'Tìm câu hỏi đáp và cẩm nang nghiệp vụ',
+            description: 'Tìm trong câu hỏi, cách hỏi tương đương, chủ đề, câu trả lời đã kiểm chứng và các mục cẩm nang nghiệp vụ. Hỗ trợ tiếng Việt không dấu.',
+            hint: 'Hãy thử lại với tên phân hệ, đối tượng và hành động cần hỏi.',
+            scopes: ['qa_bank', 'playbook'],
+        },
+    ];
+    for (const tool of knowledgeTools) {
+        server.registerTool(tool.name, {
+            title: tool.title,
+            description: tool.description,
+            inputSchema: {
+                query: z.string().trim().min(2).max(600).describe('Câu hỏi tiếng Việt hoặc tên đối tượng cần tra cứu'),
+                limit: z.number().int().min(1).max(10).optional(),
+            },
+        }, async ({ query, limit }) => {
+            const hits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
+            if (hits.length === 0) {
+                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + tool.hint);
+            }
+            const lines = ['# ' + tool.title, ''];
+            if (tool.name === 'ask_troubleshooting' && hits.length > 1 &&
+                new Set(hits.map((hit) => normalizeVi(hit.titleVi))).size < hits.length) {
+                lines.push('Thông báo giống nhau có thể xuất hiện ở nhiều thao tác. Hãy đối chiếu phần áp dụng đúng phân hệ trên màn hình.', '');
+            }
+            for (const hit of hits) {
+                lines.push('## ' + hit.titleVi, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
+            }
+            return textResult(lines.join('\n'));
+        });
+    }
+    return server;
+}
