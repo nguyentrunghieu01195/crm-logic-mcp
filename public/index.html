@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getfly CRM v6 — Logic MCP Server</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 780px;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        line-height: 1.6;
+        color: #111827;
+        background: #f9fafb;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1.5rem 2rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+      code, pre {
+        background: #f3f4f6;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      code { padding: 0.15rem 0.35rem; font-size: 0.9em; }
+      pre { padding: 1rem; overflow-x: auto; font-size: 0.85em; }
+      h1 { margin-top: 0; font-size: 1.5rem; }
+      h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+      .badge {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1d4ed8;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="badge">MCP Streamable HTTP</span>
+      <h1>Getfly CRM v6 — Business Logic MCP Server</h1>
+      <p>
+        Knowledge base đồng bộ tự động hàng ngày từ nhánh <code>master</code> của
+        <code>crm-backend-master</code> và <code>crm-frontend</code>.
+      </p>
+      <h2>Endpoints</h2>
+      <ul>
+        <li><code>POST /mcp</code> (hoặc <code>/api/mcp</code>) — MCP Streamable HTTP endpoint (yêu cầu Bearer Token)</li>
+        <li><code>GET /health</code> (hoặc <code>/api/health</code>) — Trạng thái đồng bộ &amp; thống kê</li>
+      </ul>
+      <h2>Kết nối AI Client (Cursor / Antigravity / Claude / VS Code)</h2>
+      <pre>{
+  "mcpServers": {
+    "getfly-crm-logic": {
+      "url": "https://&lt;your-vercel-domain&gt;/mcp",
+      "headers": {
+        "Authorization": "Bearer &lt;MCP_API_KEY&gt;"
+      }
+    }
+  }
+}</pre>
+    </div>
+  </body>
+</html>

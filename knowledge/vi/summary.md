@@ -1,0 +1,61 @@
+# Kho kiến thức nghiệp vụ Getfly CRM v6
+
+- Phân quyền: 850 quy tắc.
+- Xử lý lỗi: 83 trường hợp.
+- Cài đặt: 11 lựa chọn.
+- Vòng đời: 18 đối tượng.
+- Nguồn tạo và liên kết: 13 đối tượng.
+- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 5 quy tắc tính toán, 10 cẩm nang.
+- Hỏi đáp: 120 câu.
+- Nhật ký đối chiếu: 2 mục.
+
+## Danh mục phân hệ
+
+- Khách hàng & Liên hệ (CRM - Khách hàng)
+- Chăm sóc khách hàng, hỗ trợ và bảo hành (CRM - Khách hàng)
+- Tổng đài điện thoại (CRM - Khách hàng)
+- Cài đặt CRM (CRM - Cài đặt)
+- Tiếp thị qua thư điện tử (CRM - Tiếp thị)
+- Kho hàng & Xuất nhập tồn (CRM - Bán hàng & Kho)
+- Chiến dịch, cơ hội, tự động hóa và trang đích (CRM - Tiếp thị)
+- Đơn hàng, Báo giá & Hợp đồng (CRM - Bán hàng & Kho)
+- Sản phẩm & Chính sách giá/quà/điểm (CRM - Bán hàng & Kho)
+- Tiếp thị qua tin nhắn (CRM - Tiếp thị)
+- Chăm sóc khách hàng qua Zalo, Facebook và WhatsApp (CRM - Đa kênh)
+- Zalo ZNS (CRM - Đa kênh)
+- Khảo sát / Bình chọn nội bộ (Tiện ích nội bộ)
+- Cài đặt chung & Tích hợp (Tiện ích nội bộ)
+- Phòng ban & Sơ đồ tổ chức (Tiện ích nội bộ)
+- Thảo luận & Bình luận (Tiện ích nội bộ)
+- Phân quyền & Xác thực tài khoản (Tiện ích nội bộ)
+- Người dùng / Nhân viên (Tiện ích nội bộ)
+- Hạch toán & Báo cáo tài chính (Tài chính - Kế toán)
+- Ngân sách (Tài chính - Kế toán)
+- Yêu cầu chi phí (Tài chính - Kế toán)
+- Quản lý Quỹ tiền (Tài chính - Kế toán)
+- Trao đổi trên Quỹ (Tài chính - Kế toán)
+- Phiếu thu, Phiếu chi & Chuyển quỹ (Tài chính - Kế toán)
+- Công nợ phải thu / phải trả (Tài chính - Kế toán)
+- Hồ sơ nhân sự (Nhân sự (HRM))
+- Hợp đồng lao động (Nhân sự (HRM))
+- Sự cố nhân sự (Nhân sự (HRM))
+- Bảo hiểm nhân sự (Nhân sự (HRM))
+- Đơn từ & Phê duyệt nhân sự (Nhân sự (HRM))
+- Bảng lương & Tính lương (Nhân sự (HRM))
+- Tạm ứng lương (Nhân sự (HRM))
+- Nhật ký truy cập dữ liệu nhạy cảm HRM (Nhân sự (HRM))
+- Cài đặt nhân sự (Nhân sự (HRM))
+- Thuế thu nhập cá nhân (Nhân sự (HRM))
+- Phúc lợi & Khen thưởng (Nhân sự (HRM))
+- Chấm công (Nhân sự (HRM))
+- Cài đặt tiêu chí KPI (KPI)
+- Nhóm chỉ tiêu KPI (KPI)
+- nhóm chỉ tiêu danh mục (KPI)
+- Phiếu giao KPI (KPI)
+- Tính toán chỉ số KPI (KPI phiên bản mới)
+- Cấu hình KPI (KPI phiên bản mới)
+- Cài đặt KPI (KPI phiên bản mới)
+- Lịch đi tuyến & Check-in điểm bán (Đi tuyến (DMS))
+- Quyền truy cập & thao tác theo phân hệ (Phân quyền hệ thống)
+- Quản lý Dự án (Công việc & Dự án)
+- Quản lý Công việc (Công việc & Dự án)

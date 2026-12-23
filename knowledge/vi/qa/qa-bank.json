@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "vi-001",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai có quyền sửa công việc của người khác?",
+    "answerVi": "Cần có quyền sửa công việc và thuộc một trong các trường hợp: là cấp trên của người tạo hoặc người nhận, hoặc có quyền xem tất cả công việc. Chính người tạo cũng cần quyền sửa. Việc và dự án phải còn hiệu lực, dự án chưa khóa.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-002",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao tôi nhận việc nhưng không sửa được toàn bộ nội dung?",
+    "answerVi": "Người nhận không tự động có quyền sửa toàn bộ. Hãy kiểm tra quyền sửa và phạm vi của bạn; chỉnh ngày dự kiến hay gắn nhãn là những thao tác có điều kiện riêng.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-003",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được thay ngày dự kiến hoàn thành công việc?",
+    "answerVi": "Người đủ quyền sửa toàn bộ hoặc người được giao nhận việc. Công việc chưa hủy, còn hiệu lực và dự án còn cho phép sửa.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-004",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân quyền",
+    "questionVi": "Người liên quan có thể đổi nhãn công việc không?",
+    "answerVi": "Có nếu còn nằm trong danh sách liên quan và việc còn hiệu lực, chưa hủy. Người tạo, người nhận và người có quyền xem tất cả công việc cũng thuộc nhóm được đổi nhãn.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-005",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Đồng nghiệp có nhận thay tôi việc mới đã giao đích danh không?",
+    "answerVi": "Không theo thao tác nhận việc thông thường. Nếu đã chỉ định người nhận thì chính người ấy nhận; nếu chưa chỉ định thì người liên quan còn hiệu lực có thể nhận.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-006",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Yêu cầu hoàn thành có giống xác nhận hoàn thành công việc không?",
+    "answerVi": "Không. Người nhận khác người tạo có thể gửi yêu cầu khi việc không còn mới và chưa kết thúc hoặc hủy. Xác nhận hoàn thành xét riêng vai trò người tạo, cấp trên hoặc quyền xem tất cả.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-007",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao dự án bị khóa làm tôi không nhận được việc mới?",
+    "answerVi": "Nhận việc cần cả dự án còn hiệu lực, chưa khóa và công việc ở trạng thái mới. Có tên trong ô người nhận chỉ đáp ứng điều kiện về người thao tác.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-008",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Công thức tính",
+    "questionVi": "Tiến độ việc cha được tính thế nào khi hai việc con đạt 20% và 80%?",
+    "answerVi": "Hệ thống lấy trung bình cộng các việc con trực tiếp còn hiệu lực. Với đúng hai việc trên, kết quả là 50%.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-009",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Tự động hóa",
+    "questionVi": "Kéo việc con sang việc cha khác thì tiến độ nào được tính lại?",
+    "answerVi": "Hệ thống tính lại tiến độ các cấp cha ở nhánh cũ và nhánh mới. Không cần nhập lại tiến độ hai việc cha bằng tay.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-010",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tôi có thể nhập trực tiếp tiến độ cho việc cha không?",
+    "answerVi": "Không khi có việc con còn hiệu lực. Hãy cập nhật các việc con; việc không có con chỉ cho chỉnh tiến độ khi đang thực hiện hoặc chờ xác nhận và người sửa là người tạo hoặc người nhận.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-011",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Việc đã hoàn thành có hủy hoặc xóa ngay được không?",
+    "answerVi": "Không thể hủy việc đã hoàn thành bằng thao tác hủy thông thường. Hệ thống cũng chặn xóa việc hoàn thành và hoàn thành muộn.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-012",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Tôi có thể khôi phục việc đang thực hiện không?",
+    "answerVi": "Không. Khôi phục dùng cho việc đã hoàn thành hoặc đã hủy; người thao tác phải đủ quyền, việc và dự án còn hiệu lực và dự án chưa khóa.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "tiến độ",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-013",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tôi có thể tạo đơn hàng bán từ đâu?",
+    "answerVi": "Ngoài tạo trực tiếp, màn hình lập đơn bán có thể nhận thông tin từ báo giá, hợp đồng hoặc cơ hội. Hãy mở đúng chứng từ nguồn để giữ liên kết.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-014",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn bán, đơn mua và bán tại điểm bán khác nhau ở đâu?",
+    "answerVi": "Đơn bán ghi nhận việc bán cho khách; đơn mua ghi nhận việc mua hàng. Bán lẻ tại điểm bán là luồng bán hàng, không phải chứng từ mua vào.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-015",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Doanh số, doanh thu và tiền đã thanh toán trên đơn có phải một số không?",
+    "answerVi": "Không. Doanh số cộng số lượng nhân đơn giá từng dòng. Doanh thu cộng thành tiền các dòng với phí vận chuyển, phí lắp đặt và thuế toàn đơn rồi trừ chiết khấu toàn đơn, có làm tròn. Tiền đã thanh toán là số đã ghi nhận riêng, có thể chỉ bằng một phần doanh thu.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-016",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiết khấu trước thuế giá trị gia tăng khác sau thuế thế nào?",
+    "answerVi": "Trước thuế: trừ tiền chiết khấu rồi tính thuế trên phần còn lại. Sau thuế: tính thuế trước; nếu chiết khấu theo tỷ lệ, tỷ lệ áp dụng trên cơ sở đã cộng thuế.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-017",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Có 1 triệu đồng tiền hàng, chiết khấu trước thuế 10% và thuế 10%, tổng là bao nhiêu?",
+    "answerVi": "Nếu không có phí hoặc thuế, giảm giá nào khác, giảm 100.000 đồng, tính 90.000 đồng thuế trên 900.000 đồng. Tổng là 990.000 đồng.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-018",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Tôi cộng phí vận chuyển và lắp đặt vào hóa đơn bán như thế nào?",
+    "answerVi": "Đối chiếu tổng tiền dòng hàng cộng thuế, trừ chiết khấu rồi cộng vận chuyển và lắp đặt. Tùy chọn phí trước hay sau thuế thay đổi cơ sở tính thuế chứ không phải cộng phí hai lần.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-019",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao phí lắp đặt theo phần trăm thay đổi sau khi giảm giá?",
+    "answerVi": "Nếu chọn tính phí lắp đặt sau giảm giá, tỷ lệ nhân với phần còn lại sau chiết khấu. Nếu không chọn, dùng cơ sở trước giảm giá.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-020",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao đơn tạo từ hợp đồng báo vượt số lượng mặc dù dòng tôi nhập khá nhỏ?",
+    "answerVi": "Khi kiểm tra giới hạn hợp đồng, hệ thống cộng cả số lượng đã dùng ở các đơn được duyệt và các dòng cùng sản phẩm, phân loại. Đối chiếu phần còn lại rồi sửa dòng đang nhập.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-021",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Duyệt đơn hàng bán tự động tác động đến đâu?",
+    "answerVi": "Khi duyệt đơn có khách hàng, hệ thống cập nhật công nợ liên quan. Sự kiện duyệt cũng có thể kích hoạt quy trình tự động đã cấu hình. Không vì thế mà coi đơn đã thu đủ tiền.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-022",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã duyệt đơn có giống đã xuất hết hay đã giao xong không?",
+    "answerVi": "Không. Đã duyệt, đang giao, đã hoàn thành và đã xuất hết được ghi nhận riêng; cần kiểm tra trạng thái và chứng từ kho thực tế.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-023",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao không xóa được kỳ thanh toán đã trả tiền?",
+    "answerVi": "Kỳ đã ghi nhận thanh toán không cho xóa trực tiếp. Kiểm tra lịch sử thanh toán của đúng kỳ trước khi đề nghị người phụ trách xử lý chứng từ.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-024",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Không nhập mã đơn hoặc không chọn khách hàng khi lập đơn bán thì sao?",
+    "answerVi": "Mã đơn để trống sẽ được sinh tự động. Với thao tác lập đơn bán thông thường, không chọn khách hàng được hiểu là đơn của khách lẻ.",
+    "tags": [
+      "đơn hàng",
+      "báo giá",
+      "hợp đồng",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-025",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền sửa khách hàng thì có sửa mọi khách trong công ty được không?",
+    "answerVi": "Không. Ngoài quyền sửa, hệ thống xét quyền xem tất cả hoặc phạm vi nhánh phụ trách; khi khách chưa có người phụ trách, quan hệ liên quan đến hồ sơ cũng được kiểm tra.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-026",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai sửa được khách hàng chưa giao người phụ trách?",
+    "answerVi": "Người có quyền sửa và quyền xem tất cả có thể sửa. Nếu không có quyền xem tất cả, hệ thống xét người dùng có liên quan đến khách chưa giao hay không.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-027",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem tất cả khách hàng nhưng không có quyền sửa thì sao?",
+    "answerVi": "Quyền xem tất cả không thay thế quyền sửa hồ sơ. Kiểm tra quyền sửa riêng trước khi kết luận lỗi ở sơ đồ phòng ban.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-028",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Đổi nguồn khách hàng có cần quyền khác hẳn sửa hồ sơ không?",
+    "answerVi": "Việc đổi nguồn, đổi mối quan hệ và đổi người phụ trách đều kiểm tra quyền sửa của người dùng đối với chính khách hàng đó.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-029",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được gộp hai hồ sơ khách hàng?",
+    "answerVi": "Cần quyền gộp khách hàng, không chỉ quyền xem hay sửa. Hãy đối chiếu thông tin nhận diện của hai hồ sơ trước khi gộp.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-030",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Có được tạo khách mới khi trùng số điện thoại hoặc thư điện tử không?",
+    "answerVi": "Hệ thống cảnh báo trùng; có cho phép tiếp tục hay không phụ thuộc cấu hình chống trùng của từng trường trong Định nghĩa dữ liệu khách hàng.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-031",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao mã khách hàng tôi tự nhập bị từ chối?",
+    "answerVi": "Mã đã tồn tại không được dùng lại. Kiểm tra hồ sơ đang có rồi chọn mã khác, hoặc để trống để cấp mã tự động.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-032",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Tự động hóa",
+    "questionVi": "Ai là liên hệ chính khi thêm nhiều người liên hệ cho khách hàng?",
+    "answerVi": "Liên hệ đầu tiên mặc định được chọn làm chính. Bạn có thể chọn lại người liên hệ thường xuyên để thông tin của họ hiển thị ưu tiên.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-033",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Liên hệ chính khác liên hệ phụ như thế nào khi chăm sóc?",
+    "answerVi": "Liên hệ chính hiển thị ưu tiên trên hồ sơ; danh sách phụ lưu các đầu mối còn lại. Khi gửi thư hoặc tin nhắn từ luồng khách hàng, kiểm tra đang chọn liên hệ chính hay tất cả.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-034",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn hàng có thể gắn với cơ hội không?",
+    "answerVi": "Có. Khi khởi tạo đơn bán từ cơ hội, thông tin cơ hội được chuyển vào đơn; lập từ báo giá hay hợp đồng là những nguồn khác. Đối chiếu liên kết trên đơn để truy nguyên.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-035",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có một khách hàng trong chiến dịch nghĩa là đã bán được hàng chưa?",
+    "answerVi": "Chưa. Cơ hội trong chiến dịch có trạng thái theo dõi kết quả riêng; muốn xác nhận giao dịch, kiểm tra đơn bán liên quan thay vì chỉ nhìn tên khách.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-036",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao có quyền xem tất cả mà vẫn không thấy hồ sơ khách hàng riêng tư?",
+    "answerVi": "Khi bật chế độ khách hàng riêng tư, hồ sơ riêng chỉ hiện cho người phụ trách hoặc người liên quan. Quyền xem tất cả ở danh sách thông thường không thay thế điều kiện này.",
+    "tags": [
+      "khách hàng",
+      "cơ hội",
+      "chiến dịch",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-037",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu nhập kho tạo được từ đơn mua hay đơn bán?",
+    "answerVi": "Cả hai nhưng khác mục đích: nhập hàng mua thường căn cứ đơn mua; nhập lại hàng khách trả căn cứ đơn bán.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-038",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Xuất kho trả hàng cho nhà cung cấp phải chọn nguồn nào?",
+    "answerVi": "Chọn luồng xuất trả hàng theo đơn mua. Đừng chọn xuất bán thông thường, vốn căn cứ đơn bán.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-039",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Kiểm kho thừa hàng thì ghi tăng bằng gì?",
+    "answerVi": "Phiếu kiểm kho là một nguồn tạo phiếu nhập để ghi tăng; khi kiểm thiếu, phiếu kiểm kho có thể làm nguồn phiếu xuất để ghi giảm.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-040",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không duyệt được phiếu xuất theo đơn dù kho vẫn còn nhiều hàng?",
+    "answerVi": "Tồn kho và phần còn được xuất trên đơn là hai giới hạn khác nhau. Đối chiếu số lượng còn được xuất của từng sản phẩm, kể cả phân loại; phiếu vượt mức của dòng sẽ bị chặn.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-041",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đủ tổng số lượng sản phẩm nhưng sai màu hoặc kích cỡ thì có xuất được theo đơn không?",
+    "answerVi": "Không thể dùng số dư của phân loại khác để đáp ứng kiểm tra của dòng đang xuất. Đối chiếu lượng còn được xuất của đúng phân loại trong đơn bán.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-042",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Chuyển kho đã duyệt xuất có nghĩa kho nhận đã hoàn tất không?",
+    "answerVi": "Không. Sau bước xuất, phiếu có thể ở trạng thái chờ nhập tại kho đến. Hoàn thành là khi đã qua bước cuối trong quy trình nhập.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-043",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao khi chuyển kho báo số lượng lớn hơn tồn?",
+    "answerVi": "Ở bước có kiểm tra tồn, hệ thống so lượng chuyển với tồn tại kho xuất của sản phẩm hoặc phân loại tương ứng. Đối chiếu đúng kho đi thay vì dùng tổng tồn toàn hệ thống.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-044",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu xuất đang báo hủy có thể bấm duyệt như phiếu chờ duyệt không?",
+    "answerVi": "Không. Luồng duyệt thông thường chặn phiếu đang báo hủy, đã hủy hoặc hoàn thành. Đề nghị hủy phải được xử lý qua thao tác dành riêng.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-045",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi nào dùng thao tác chấp nhận hoặc từ chối yêu cầu hủy phiếu xuất?",
+    "answerVi": "Chỉ khi phiếu đang ở trạng thái yêu cầu hủy. Nếu chưa có yêu cầu, hệ thống không nhận thao tác xử lý đề nghị hủy.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-046",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Phiếu kiểm kho khác phiếu chuyển kho ở điểm nào?",
+    "answerVi": "Kiểm kho dùng để đối chiếu lượng thực tế và có thể tạo bút toán hàng hóa tăng hoặc giảm bằng phiếu kho. Chuyển kho điều chuyển hàng giữa kho đi và kho đến.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-047",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Tồn đầu 10, đã nhập 4 và xuất 3 thì đối chiếu tồn cuối thế nào?",
+    "answerVi": "Nếu cùng kho, cùng sản phẩm, cùng kỳ và không có phát sinh khác, tồn cuối là 10 cộng 4 trừ 3, tức 11. Kiểm tra phiếu đã được ghi nhận trước khi đối chiếu.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-048",
+    "moduleNameVi": "Kho hàng, xuất nhập và tồn kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi số trên thẻ kho và báo cáo không khớp nên kiểm gì trước?",
+    "answerVi": "So cùng kho, sản phẩm hoặc phân loại và khoảng ngày. Sau đó đối chiếu từng phiếu nhập, xuất, chuyển đã được ghi nhận; đừng so số một kho với tổng nhiều kho.",
+    "tags": [
+      "kho hàng",
+      "phiếu kho",
+      "tồn kho",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-049",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao không xóa được quỹ còn tiền?",
+    "answerVi": "Hệ thống chặn xóa khi tổng số dư của quỹ và các quỹ con còn hiệu lực lớn hơn không. Kiểm tra số tổng, phiếu thực tế và các quỹ con, không chỉ số riêng của quỹ mẹ.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-050",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được quyền xóa quỹ dù quỹ không còn tiền?",
+    "answerVi": "Phải có quyền xóa quỹ và là người tạo hoặc người quản lý quỹ. Quỹ còn hiệu lực và không bị chặn do số dư là các điều kiện riêng.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-051",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Số tồn quỹ hiện tại được tính thế nào?",
+    "answerVi": "Số dư đầu kỳ nếu có ngày chốt, cộng thu hoàn thành, trừ chi hoàn thành, cộng chuyển đến đã duyệt hợp lệ, trừ chuyển đi đã duyệt hợp lệ. Khi đã chốt chỉ tính phát sinh sau ngày chốt.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-052",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Chưa thiết lập ngày chốt số dư đầu kỳ thì báo cáo chia số thế nào?",
+    "answerVi": "Số trước kỳ lấy từ phát sinh trước ngày bắt đầu; phần trong kỳ lấy phát sinh từ ngày bắt đầu đến ngày kết thúc.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-053",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày chốt sớm hơn ngày đầu kỳ thì lấy số trước kỳ nào?",
+    "answerVi": "Lấy số dư đã chốt cộng phát sinh từ ngày kế tiếp ngày chốt đến ngay trước ngày đầu kỳ. Phần trong kỳ vẫn lấy các phát sinh của cả kỳ.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-054",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày chốt trùng ngày đầu kỳ thì có cộng các phiếu của ngày đó không?",
+    "answerVi": "Không cộng chúng lần nữa. Phần trước kỳ bằng không; phần trong kỳ là số dư đã chốt cộng phát sinh từ ngày sau chốt đến cuối kỳ.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-055",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày chốt rơi giữa kỳ thì xử lý các phiếu đầu kỳ ra sao?",
+    "answerVi": "Không cộng lại phiếu trước hoặc đúng ngày chốt. Số trước kỳ bằng không; trong kỳ lấy số đã chốt cộng phát sinh sau chốt.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-056",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Chốt đúng ngày cuối kỳ thì báo cáo thể hiện số nào?",
+    "answerVi": "Phần trước kỳ bằng không; phần trong kỳ chỉ bằng số dư đã chốt. Không còn ngày phát sinh nào sau chốt trong kỳ đó.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-057",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao báo cáo trước ngày chốt có thể hiển thị bằng không?",
+    "answerVi": "Nếu ngày chốt nằm sau ngày cuối của khoảng đang xem, cả phần trước kỳ và phần trong kỳ bằng không theo cách lập báo cáo này.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-058",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một phiếu thu có thể thu cho nhiều đơn bán không?",
+    "answerVi": "Có luồng thu tiền theo một khách hàng cho nhiều đơn bán của chính khách đó. Đối chiếu khách và danh sách đơn trước khi hoàn tất phiếu.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-059",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhà cung cấp hoàn tiền cho đơn mua thì luồng có ghi phiếu thu không?",
+    "answerVi": "Có. Tiền hoàn lại từ đơn mua là trường hợp lập phiếu thu từ đơn hàng; khác với tiền trả nhà cung cấp bằng phiếu chi.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-060",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu thu đã duyệt có phải luôn là đã nhập quỹ không?",
+    "answerVi": "Không. Phiếu thu phân biệt chờ duyệt, đã duyệt, đã thu, báo hủy và đã hủy. Khi đối chiếu số hiện tại, kiểm tra phiếu đã hoàn thành thu.",
+    "tags": [
+      "số dư đầu kỳ",
+      "tồn quỹ",
+      "phiếu thu chi",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-061",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Có những nguồn tạo hạch toán nào?",
+    "answerVi": "Có bốn nhóm để tra cứu: phiếu quỹ; đơn hàng bán hoặc mua; phiếu nhập, xuất hoặc chuyển kho; và bút toán kết chuyển hoặc nguồn khác. Một số nguồn cho phép tập hợp nhiều phiếu cùng loại.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-062",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chứng từ hạch toán có thể gắn nhiều phiếu thu hoặc nhiều phiếu xuất kho không?",
+    "answerVi": "Có nguồn dành cho nhiều phiếu thu, nhiều phiếu chi, nhiều phiếu nhập kho hoặc nhiều phiếu xuất kho. Không nên giả định mọi chứng từ đều chỉ liên kết đúng một phiếu.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-063",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt khóa kỳ hạch toán hoạt động ra sao?",
+    "answerVi": "Khi bật, hệ thống lấy ngày cuối tháng, quý hoặc năm của ngày hạch toán rồi cộng số ngày cho phép. Đến ngày đó trở đi, sửa, xóa và duyệt chứng từ trong kỳ bị khóa.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-064",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khóa theo tháng, cộng 3 ngày và tháng kết thúc 30/6: chặn từ ngày nào?",
+    "answerVi": "Từ ngày 3/7, kể cả chính ngày này. Ngày 2/7 vẫn chưa tới mốc khóa, nhưng quyền thao tác và trạng thái chứng từ vẫn được kiểm tra.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-065",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khóa kỳ xét ngày chứng từ hay ngày hạch toán?",
+    "answerVi": "Xét ngày hạch toán để xác định tháng, quý hoặc năm. Ngày chứng từ mô tả chứng từ gốc, không thay thế ngày hạch toán khi tính mốc khóa.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-066",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tôi có quyền sửa nhưng không thể sửa bút toán cũ, cần kiểm gì?",
+    "answerVi": "Kiểm tra ngày hạch toán, kỳ khóa và số ngày cho phép. Quyền sửa không vượt qua kỳ đã khóa; không sửa ngày chứng từ chỉ để tránh giới hạn.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-067",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt khóa kỳ có nghĩa ai cũng được duyệt chứng từ không?",
+    "answerVi": "Không. Tắt khóa chỉ bỏ điều kiện về thời gian. Quyền thao tác, hiệu lực, loại chứng từ và việc đã được duyệt vẫn được xét.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-068",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Mỗi dòng cấu hình hạch toán tự động cần những gì?",
+    "answerVi": "Phải xác định nghiệp vụ hạch toán, tài khoản ghi nợ và tài khoản ghi có. Chọn đúng hai phía trước khi lưu cấu hình.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-069",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Bút toán đã duyệt có thể bấm duyệt lần nữa không?",
+    "answerVi": "Không. Luồng duyệt kiểm tra chứng từ còn hiệu lực, thuộc loại nguồn cho phép duyệt nhiều chứng từ nguồn, và chưa được kích hoạt.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-070",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Công nợ phải thu khác công nợ phải trả như thế nào?",
+    "answerVi": "Phải thu là khoản cần thu về; phải trả là khoản cần chi trả. Đối chiếu riêng mỗi chiều với đơn bán, đơn mua và các phiếu thanh toán, thay vì cộng hai cột làm một.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-071",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tại sao duyệt đơn bán của khách lại làm thay đổi lịch sử công nợ?",
+    "answerVi": "Khi đơn có khách được duyệt, hệ thống cập nhật công nợ theo đơn. Duyệt làm phát sinh bước đối chiếu nợ, không chứng minh khách đã trả tiền.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-072",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi đối chiếu lịch sử nợ khách, ngoài đơn hàng cần xem thêm gì?",
+    "answerVi": "Xem phiếu thu ghi khách thanh toán, phiếu chi ghi trả tiền cho khách và khoản thanh toán trực tiếp trên đơn nếu có. Đối chiếu theo chứng từ thay vì chỉ tìm theo tổng tiền.",
+    "tags": [
+      "hạch toán",
+      "công nợ",
+      "khóa kỳ",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-073",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Cài đặt",
+    "questionVi": "Tháng đầu làm việc được cộng phép năm khi nào?",
+    "answerVi": "Sau khi tháng kết thúc và ngày công cùng ngày nghỉ hưởng lương đủ điều kiện đạt ngưỡng cài đặt. Không căn cứ riêng vào ngày vào làm hoặc số ngày dương lịch.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-074",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngưỡng phần trăm để cộng phép tháng đầu lấy mẫu số nào?",
+    "answerVi": "Lấy số ngày công chuẩn của cả tháng. Tử số dựa trên số công được tính và phần nghỉ hưởng lương đủ điều kiện; không dùng tổng số ngày dương lịch trong tháng.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-075",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu đặt ngưỡng phép tháng đầu bằng số ngày công thì sao?",
+    "answerVi": "So số ngày công đủ điều kiện với ngưỡng ngày đã cấu hình. Ví dụ ngưỡng 12 ngày: đủ 12 ngày mới đạt, không phải 12% tháng.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-076",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã hết tháng đầu nhưng vẫn không có phép, cần kiểm tra gì?",
+    "answerVi": "Kiểm tra ca làm việc đang hoạt động và số công chuẩn. Nếu công chuẩn không dương, tháng đầu không được cộng; nếu có công chuẩn thì kiểm tiếp ngưỡng công thực tế.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-077",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nghỉ hưởng lương đã nằm trong công thì có cộng thêm lần nữa để xét phép không?",
+    "answerVi": "Không. Một số loại nghỉ hưởng lương đã được phản ánh trong công; chỉ cộng thêm phần nghỉ lễ đủ điều kiện chưa nằm trong số đó.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-078",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Cài đặt",
+    "questionVi": "Phụ cấp cơm trưa miễn thuế của bảng lương lấy theo ngày nào?",
+    "answerVi": "Khi tính bảng lương chưa chốt, hệ thống lựa mức còn hiệu lực ở ngày cuối tháng lương, không nhất thiết là mức mới nhất hôm nay.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-079",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Phụ cấp cơm trưa 2 triệu đồng và mức miễn 1,2 triệu thì phần chịu thuế là bao nhiêu?",
+    "answerVi": "Theo ví dụ cấu hình phần mềm, phần vượt là 800.000 đồng. Đây là phần phụ cấp đưa vào thu nhập chịu thuế, không phải 800.000 đồng tiền thuế phải nộp.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-080",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Cài đặt",
+    "questionVi": "Chưa có mức cơm trưa miễn thuế hiệu lực trong tháng thì sao?",
+    "answerVi": "Khi không tìm được cấu hình thích hợp, phần mềm theo cách xử lý hiện tại miễn toàn bộ phụ cấp cơm trưa. Kiểm tra ngày hiệu lực trước khi kết luận sai bảng lương.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-081",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Trạng thái",
+    "questionVi": "Đổi mức phụ cấp miễn thuế hôm nay có sửa bảng lương đã chốt không?",
+    "answerVi": "Không. Bảng đã chốt giữ mức từng lưu; sửa hoặc xóa cấu hình không tự tính lại bảng lương đã có.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-082",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Tự động hóa",
+    "questionVi": "Bảng lương chưa chốt có tự đổi số thuế ngay sau khi lưu cài đặt mới không?",
+    "answerVi": "Không nên chờ số tự đổi chỉ vì vừa lưu cấu hình. Khi tính hoặc tính lại bảng lương chưa chốt, hệ thống mới chọn mức phù hợp tháng đó.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-083",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Phần bảo hiểm của doanh nghiệp có phải phần bảo hiểm bị trừ của nhân viên không?",
+    "answerVi": "Không. Hệ thống tính riêng hai phần theo tỷ lệ tương ứng. Hãy đối chiếu phần người lao động và phần doanh nghiệp trên cùng hồ sơ, tháng lương.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-084",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khoản hoàn tạm ứng tháng sau có được hoàn thành trong lần lập bảng lương tháng này không?",
+    "answerVi": "Không theo luồng đối chiếu này. Khoản phải thuộc nhân viên trong bảng lương, có người đã duyệt, đang ở trạng thái đã duyệt và có tháng hoàn ứng trùng tháng lương.",
+    "tags": [
+      "nhân sự",
+      "phép năm",
+      "bảng lương",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-085",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong bảng KPI, mục tiêu và trọng số khác gì nhau?",
+    "answerVi": "Mục tiêu là mốc được giao để so với thực hiện. Trọng số quy định phần đóng góp của chỉ tiêu vào kết quả chung.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-086",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Điểm KPI đóng góp sau trọng số tính như thế nào?",
+    "answerVi": "Lấy tỷ lệ hoàn thành nhân với trọng số rồi chia 100, làm tròn đến hai chữ số thập phân. Ví dụ hoàn thành 80%, trọng số 25% thì đóng góp 20 điểm phần trăm.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-087",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu tăng có mục tiêu 50, thực hiện 40, tính cả kỳ được bao nhiêu?",
+    "answerVi": "Nếu là chỉ tiêu tăng thông thường, chưa áp dụng sàn hoặc trần và tính cả kỳ thì 40 chia 50 nhân 100 bằng 80%.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-088",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu giảm đặt mục tiêu 600 nhưng thực hiện 700 thì có về 0 điểm không?",
+    "answerVi": "Không mặc nhiên về 0. Với cả kỳ và trước khi áp dụng giới hạn, lấy 600 chia 700 nhân 100, xấp xỉ 85,71%.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-089",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu giảm có mục tiêu dương và thực hiện bằng không thì sao?",
+    "answerVi": "Nếu hệ số thời gian khác không, thực hiện bằng không không dẫn đến phép chia cho không. Hệ thống lấy mức trên của tỷ lệ hoàn thành cho chỉ tiêu giảm.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-090",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Cài đặt",
+    "questionVi": "Giới hạn sàn và trần của KPI dùng để làm gì?",
+    "answerVi": "Khi bật giới hạn, tỷ lệ tính được thấp hơn sàn sẽ lấy sàn, cao hơn trần sẽ lấy trần. Sau đó trọng số mới quyết định phần đóng góp.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-091",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao xem KPI giữa tháng khác lúc tính theo cả tháng?",
+    "answerVi": "Phép tính theo tiến độ có thể điều chỉnh mục tiêu bằng hệ số thời gian. Cần so cùng chế độ và cùng kỳ trước khi kết luận số thực hiện bị sai.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-092",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Giao chỉ tiêu theo chức danh nhưng hệ thống yêu cầu danh sách chỉ tiêu, vì sao?",
+    "answerVi": "Cấu hình chức danh và các dòng chỉ tiêu phải đi cùng nhau. Bổ sung các dòng có mục tiêu tương ứng và kiểm tra mỗi dòng chức danh tham chiếu đúng chỉ tiêu.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-093",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao bảng KPI báo lặp chỉ tiêu trong cấu hình chức danh?",
+    "answerVi": "Một dòng mục tiêu bị khai báo lặp trong phần chức danh. Đối chiếu danh sách chỉ tiêu với các dòng của chức danh rồi sửa phần trùng.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-094",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã chốt và chưa chốt trên KPI có cùng nghĩa không?",
+    "answerVi": "Không. Bảng KPI phiên bản trước lưu riêng kết quả được chốt theo kỳ với kết quả đang theo dõi. Trong KPI v3, đối chiếu thêm kỳ và nhật ký chốt của đúng nhân viên; không so số đang theo dõi của kỳ này với kỳ khác.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-095",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Nguồn tạo",
+    "questionVi": "KPI chăm sóc khách hàng có thể lấy số liệu từ đâu?",
+    "answerVi": "Có chỉ tiêu đếm yêu cầu hỗ trợ và chỉ tiêu lấy điểm đánh giá trung bình của yêu cầu. Chọn đúng loại: số yêu cầu không phải điểm hài lòng.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-096",
+    "moduleNameVi": "Chỉ tiêu và kết quả KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KPI số lượng báo giá có đồng nghĩa số hợp đồng không?",
+    "answerVi": "Không. Số báo giá và số hợp đồng là hai chỉ tiêu tách biệt; việc đếm báo giá không tự chứng minh đã ký hợp đồng.",
+    "tags": [
+      "KPI",
+      "chỉ tiêu",
+      "trọng số",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-097",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai có thể sửa hoặc xóa yêu cầu hỗ trợ?",
+    "answerVi": "Sửa cần quyền sửa yêu cầu, xóa cần quyền xóa yêu cầu; yêu cầu phải còn hiệu lực. Chỉ có quyền truy cập hỗ trợ không đồng nghĩa có cả hai quyền.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-098",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao tôi không nhận được yêu cầu hỗ trợ đã có người nhận?",
+    "answerVi": "Nhận yêu cầu chặn trường hợp đã tiếp nhận trước đó. Hãy kiểm tra người thực hiện; nếu cần bàn giao thì dùng thao tác thay người thay vì nhận lần hai.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-099",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền đổi trạng thái yêu cầu có phải luôn kèm quyền xóa?",
+    "answerVi": "Không. Đổi trạng thái xét quyền truy cập hỗ trợ và hiệu lực của phiếu; xóa xét quyền xóa riêng.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-100",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Có thể tạo việc tiếp theo từ yêu cầu hỗ trợ không?",
+    "answerVi": "Có, trên yêu cầu còn hiệu lực và khi người dùng có quyền thêm công việc. Quyền sửa phiếu hỗ trợ không thay thế quyền tạo công việc.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-101",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có quyền sửa phiếu nhưng vì sao chưa sửa được trường bổ sung?",
+    "answerVi": "Quyền sửa phiếu chỉ là một điều kiện. Phần trường bổ sung còn kiểm tra người thực hiện; khi chưa có người thực hiện thì chưa đủ điều kiện.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-102",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Yêu cầu hỗ trợ có thể do khách tạo từ đâu?",
+    "answerVi": "Khách có thể tạo từ C3S bằng người liên hệ đang đăng nhập. Phiếu của khách và phiếu do nhân viên tạo được phân biệt theo nguồn người tạo.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-103",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Trên C3S tôi có thấy toàn bộ yêu cầu của mọi liên hệ trong công ty không?",
+    "answerVi": "Danh sách theo cả hồ sơ khách hàng và người liên hệ đang đăng nhập. Hai người cùng công ty không vì thế mà có cùng toàn bộ danh sách.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-104",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Công thức tính",
+    "questionVi": "Khách được chấm yêu cầu hỗ trợ bao nhiêu điểm?",
+    "answerVi": "Mức đánh giá hợp lệ là số nguyên từ 1 đến 5. Không nhập 0, 6 hay điểm lẻ.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "công thức tính"
+    ]
+  },
+  {
+    "id": "vi-105",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mức ưu tiên của yêu cầu có đồng nghĩa điểm hài lòng không?",
+    "answerVi": "Không. Mức ưu tiên thể hiện mức độ cần xử lý, còn điểm đánh giá là phản hồi riêng trên thang 1 đến 5.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-106",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu bảo hành đã xử lý có nghĩa đã trả hàng không?",
+    "answerVi": "Không. Đã xử lý và đã trả hàng là hai trạng thái riêng. Kiểm tra trạng thái trả hàng của đúng phiếu trước khi thông báo cho khách.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-107",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Bảo hành đang kiểm tra khác đang xử lý thế nào?",
+    "answerVi": "Đây là hai trạng thái riêng của phiếu tiếp nhận: kiểm tra tình trạng sản phẩm và thực hiện xử lý. Cả hai đều khác hoàn thành hoặc đã trả hàng.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-108",
+    "moduleNameVi": "Yêu cầu hỗ trợ, chăm sóc khách hàng và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đóng yêu cầu hỗ trợ có chứng minh phiếu bảo hành đã hoàn thành không?",
+    "answerVi": "Không thể kết luận chỉ từ yêu cầu hỗ trợ. Phiếu bảo hành có trạng thái xử lý, trả hàng, hoàn thành và hủy riêng; cần đối chiếu đúng phiếu.",
+    "tags": [
+      "hỗ trợ",
+      "bảo hành",
+      "C3S",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-109",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không gửi lại thư điện tử đã gửi thành công?",
+    "answerVi": "Luồng gửi lại không cho gửi lại thư đã thành công. Với đợt gửi, kiểm tra các địa chỉ chưa thành công trước khi quyết định gửi lại.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-110",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm gửi lại tin nhắn điện thoại nhưng hệ thống báo các tin đã gửi đi hết thì sao?",
+    "answerVi": "Đợt gửi không có tin ở trạng thái phù hợp để gửi lại. Kiểm tra kết quả từng tin; không hiểu thao tác này là gửi lại cho tất cả người đã nhận.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-111",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Có thể lấy người nhận tin thông báo Zalo từ đâu?",
+    "answerVi": "Có thể chọn hồ sơ khách hàng, bộ lọc khách, nhóm khách hoặc chiến dịch. Kiểm tra thêm gửi đến thông tin khách, liên hệ chính hay tất cả liên hệ theo lựa chọn.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "nguồn tạo"
+    ]
+  },
+  {
+    "id": "vi-112",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Cài đặt",
+    "questionVi": "Tin thông báo Zalo có phải gửi ngay sau khi lập không?",
+    "answerVi": "Không nhất thiết. Có lựa chọn gửi ngay hoặc đặt thời gian gửi; khi tra soát hãy xem cả thời gian lẫn trạng thái của đợt gửi.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-113",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Cài đặt",
+    "questionVi": "Biểu mẫu đăng ký cho nhập bao nhiêu điều khoản xác nhận?",
+    "answerVi": "Ở màn cài đặt hiện tại được khai báo tối đa một điều khoản; phần nội dung văn bản tối đa 500 ký tự. Nếu bật yêu cầu thì phải nhập nội dung.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-114",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách đã mở biểu mẫu từ trước nhưng gửi lại bị yêu cầu xác nhận điều khoản thì làm gì?",
+    "answerVi": "Nếu điều khoản đã thay đổi, tải lại biểu mẫu, đọc nội dung hiện tại và xác nhận lại. Không thay khách đánh dấu đồng ý.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-115",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Biểu mẫu điền đủ trường nhưng vẫn không nhận đăng ký, phải kiểm tra gì?",
+    "answerVi": "Kiểm tra biểu mẫu còn hoạt động, còn thời hạn và phần xác nhận điều khoản nếu đang bật. Điền đủ thông tin cá nhân không thay thế những điều kiện này.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "xử lý lỗi"
+    ]
+  },
+  {
+    "id": "vi-116",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trang đích và biểu mẫu đăng ký có phải cùng một thứ không?",
+    "answerVi": "Trang đích trình bày nội dung; biểu mẫu thu thập đăng ký, kiểm tra dữ liệu và điều khoản. Muốn kiểm tra cơ hội phát sinh, hãy xem cả thiết lập của biểu mẫu.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "phân biệt khái niệm"
+    ]
+  },
+  {
+    "id": "vi-117",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tại sao nhận được tin Zalo nhưng chưa có cơ hội mới?",
+    "answerVi": "Nhận tin không mặc định tạo cơ hội. Tài khoản Zalo chính thức cần có kết nối và cấu hình tạo cơ hội phù hợp; kiểm tra cả lựa chọn bật và thông tin thiết lập.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-118",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tác vụ Autofly mới bắt đầu có nghĩa quy trình đã đi tiếp không?",
+    "answerVi": "Không. Với bước đợi kết quả, hệ thống xử lý phản hồi thành công rồi mới tiếp tục luồng. Đối chiếu trạng thái lần chạy thay vì chỉ nhìn thấy đã bắt đầu.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-119",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Cuộc gọi tổng đài chưa gắn khách có tự cập nhật hoạt động trên hồ sơ đó không?",
+    "answerVi": "Không theo luồng cập nhật hoạt động khách hàng này. Luồng cần cuộc gọi có khách hàng liên kết và tìm được hồ sơ còn hiệu lực.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "tự động hóa"
+    ]
+  },
+  {
+    "id": "vi-120",
+    "moduleNameVi": "Tiếp thị, tự động hóa và các kênh chăm sóc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Gửi tới liên hệ chính và gửi tới tất cả liên hệ khác gì nhau?",
+    "answerVi": "Liên hệ chính chỉ nhắm đầu mối được chọn làm chính; tất cả liên hệ có phạm vi rộng hơn. Kiểm tra lựa chọn người nhận trước khi gửi nhiều khách.",
+    "tags": [
+      "tiếp thị",
+      "tự động hóa",
+      "biểu mẫu",
+      "phân biệt khái niệm"
+    ]
+  }
+]
