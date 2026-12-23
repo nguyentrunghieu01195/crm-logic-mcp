@@ -25493,5 +25493,2283 @@
       "viec co co hoi lien quan thi vi sao khong them khach rieng",
       "Không thể thêm khách vào việc có cơ hội, lỗi nằm ở liên kết nào?"
     ]
+  },
+  {
+    "id": "vi-2121",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tem quét ở quầy bán lẻ có đúng mã mà hàng không vào giỏ khi con trỏ còn trong ô tìm sản phẩm, vì sao?",
+    "answerVi": "Màn hình Bán lẻ chỉ tự thêm hàng từ lượt quét khi con trỏ không còn trong ô tìm sản phẩm. Hãy rời ô tìm kiếm rồi quét lại. Hệ thống tìm mã vạch khớp trong danh sách hàng đang dùng của quầy; nếu vẫn không thấy, kiểm tra kho và bảng giá đang áp dụng.",
+    "tags": [
+      "mã vạch",
+      "bán lẻ",
+      "ô tìm sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Ở quầy, phải nhấp ra ngoài ô tìm hàng rồi máy quét mới tự thêm món phải không?",
+      "Để con trỏ trong ô tìm mặt hàng bán lẻ có chặn tự đưa mã vừa quét vào giỏ không?"
+    ]
+  },
+  {
+    "id": "vi-2122",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã bật tạo mã vạch theo mã sản phẩm, vì sao quét camera trong đơn bán không tìm ra hàng nếu tem dùng mã sản phẩm mà hàng có mã vạch riêng?",
+    "answerVi": "Khi dò từ camera trong đơn bán, Getfly ưu tiên mã vạch riêng nếu sản phẩm có mã này. Chỉ khi không có mã vạch riêng và đã bật tùy chọn, hệ thống mới đối chiếu với mã sản phẩm. Hãy quét tem của mã riêng, hoặc chọn hàng bằng mã sản phẩm qua ô tìm hàng.",
+    "tags": [
+      "mã vạch",
+      "đơn bán",
+      "quét camera"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi cài đặt dùng mã hàng làm mã vạch rồi, sao camera vẫn không nhận mã hàng của món có tem riêng?",
+      "Camera của đơn bán nhận cả mã ngắn của hàng và mã vạch riêng cùng lúc không?"
+    ]
+  },
+  {
+    "id": "vi-2123",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một tem tạo từ mã sản phẩm quét được bằng camera trên đơn bán nhưng máy quét ở quầy không thêm hàng, hai chỗ tra giống nhau không?",
+    "answerVi": "Không. Camera trong đơn bán có thể dò theo mã sản phẩm khi không có mã vạch riêng và đã bật tùy chọn. Màn hình Bán lẻ đối chiếu mã vạch riêng được tải theo danh sách hàng của quầy. Có ảnh tem tạo theo mã sản phẩm không có nghĩa trường mã vạch riêng đã được điền hoặc quầy sẽ dò giống camera.",
+    "tags": [
+      "mã vạch",
+      "bán lẻ",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã quét tem mặc định thành công trên đơn CRM nhưng ở quầy không nhận, cần đối chiếu mã vạch riêng hay ảnh tem?",
+      "Vì sao cùng tem dùng mã hàng mà quét trên chứng từ được, trên màn bán lẻ lại không vào giỏ?"
+    ]
+  },
+  {
+    "id": "vi-2124",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mã vạch riêng có 16 ký tự hoặc có chữ tiếng Việt và khoảng trắng, sao lưu sản phẩm lại báo lỗi?",
+    "answerVi": "Khi tạo hoặc sửa sản phẩm, mã vạch riêng tối đa 15 ký tự. Mã được phép gồm chữ không dấu, số và các ký tự gạch dưới, gạch nối, dấu chấm, gạch chéo, dấu phẩy. Đừng bỏ ký tự đầu hoặc tự sửa tem đang dùng trên thực tế; đối chiếu mã chuẩn của mặt hàng trước khi lưu.",
+    "tags": [
+      "mã vạch",
+      "sản phẩm",
+      "định dạng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể nhập mã vạch riêng dài hơn 15 ký tự hoặc chứa dấu cách không?",
+      "Sao phần mã vạch không nhận mã có chữ có dấu dù tên sản phẩm lưu bình thường?"
+    ]
+  },
+  {
+    "id": "vi-2125",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Tôi đổi mã sản phẩm nhưng giữ nguyên mã vạch riêng đã có; tem có tự đổi sang mã sản phẩm mới không?",
+    "answerVi": "Không. Khi vẫn có mã vạch riêng và giá trị đó không đổi, thao tác sửa không tạo tem mới từ mã sản phẩm. Tùy chọn tạo theo mã sản phẩm chỉ dùng khi không có mã vạch riêng. Kiểm tra mã trên tem vật lý trước khi in lại.",
+    "tags": [
+      "mã vạch",
+      "sửa sản phẩm",
+      "tạo ảnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi mã hàng có làm chuyển tem đang dùng mã vạch riêng sang mã hàng mới không?",
+      "Sửa mã nội bộ sau khi đã nhập mã vạch riêng thì nội dung quét của tem có tự thay không?"
+    ]
+  },
+  {
+    "id": "vi-2126",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Tự động hóa",
+    "questionVi": "Xóa nội dung mã vạch riêng rồi lưu sản phẩm, ảnh tem cũ được xử lý thế nào khi tắt hoặc bật tạo theo mã sản phẩm?",
+    "answerVi": "Nếu tắt tạo theo mã sản phẩm, lưu với mã vạch trống sẽ gỡ ảnh mã vạch đang ghi trên sản phẩm. Nếu bật, hệ thống thử tạo ảnh theo mã sản phẩm nếu mã có định dạng phù hợp; nó không tự ghi mã sản phẩm vào ô mã vạch riêng.",
+    "tags": [
+      "mã vạch",
+      "ảnh tem",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ mã vạch nhập tay thì hình tem biến mất hay chuyển sang mã hàng?",
+      "Để trống ô BAR code rồi cập nhật, cài đặt nào quyết định còn ảnh mã vạch hay không?"
+    ]
+  },
+  {
+    "id": "vi-2127",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mã hàng có khoảng trắng, sao sản phẩm vẫn lưu nhưng bật tạo tem tự động lại không có ảnh mã vạch?",
+    "answerVi": "Việc lưu mã sản phẩm và việc tạo ảnh mã vạch từ mã đó là hai kiểm tra riêng. Khi mã vạch riêng để trống, công cụ tạo ảnh theo mã sản phẩm bỏ qua mã có ký tự không phù hợp như khoảng trắng. Rà mã đã lưu và cân nhắc dùng mã vạch riêng hợp lệ nếu cần giữ nguyên mã nội bộ.",
+    "tags": [
+      "mã vạch",
+      "sản phẩm",
+      "tạo ảnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao lưu được mã hàng có dấu cách nhưng không sinh tem từ mã đó?",
+      "Sản phẩm có mã nội bộ mà ảnh mã vạch tự động vẫn không xuất hiện, cần kiểm tra định dạng nào?"
+    ]
+  },
+  {
+    "id": "vi-2128",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Chọn hai sản phẩm để in tem, nhập món A số lượng 3 và món B số lượng 0, có in một tem cho B vì đã chọn không?",
+    "answerVi": "Không. Màn hình mặc định mỗi sản phẩm được chọn có số lượng 1, nhưng lần in lấy số lượng bạn đã nhập cho từng món. Với số lượng hợp lệ trong ví dụ, A có ba lượt tem và B không được lặp tem. Đây không phải số lượng tồn kho hay số dòng biến thể.",
+    "tags": [
+      "in mã vạch",
+      "số tem",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn hàng trong danh sách nhưng sửa số bản in về 0 còn xuất tem cho hàng đó không?",
+      "In mã vạch theo lô, số tem mặc định một cái có bị thay bởi số do tôi nhập không?"
+    ]
+  },
+  {
+    "id": "vi-2129",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Màu đỏ và màu xanh ở cùng một mặt hàng đều lên quầy, một mã vạch chung có giúp máy quét tự chọn đúng màu không?",
+    "answerVi": "Không. Các biến thể của cùng mặt hàng có thể được tải thành nhiều dòng với màu, cỡ và tồn riêng, nhưng trong luồng này cùng lấy mã vạch của sản phẩm. Máy quét chọn dòng khớp đầu tiên trong danh sách quầy đang có; hãy kiểm tra màu, cỡ rồi chọn đúng dòng nếu các biến thể dùng chung mã.",
+    "tags": [
+      "mã vạch",
+      "bán lẻ",
+      "biến thể"
+    ],
+    "alternativeQuestionsVi": [
+      "Chung mã vạch cho nhiều màu, quét ở quầy có nhận ra màu trên món đang cầm không?",
+      "Một mã tem của hàng có hai biến thể, tại sao quét vào giỏ chưa chắc là đúng cỡ?"
+    ]
+  },
+  {
+    "id": "vi-2130",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hàng có trong danh mục và biến thể còn ở kho quầy, vì sao chỉ một màu xuất hiện khi quầy áp dụng bảng giá bán lẻ?",
+    "answerVi": "Khi có bảng giá bán lẻ áp dụng, quầy chỉ đưa biến thể kho vào danh sách nếu khớp toàn bộ tập thuộc tính giá trị của dòng trong bảng giá. Ví dụ bảng giá có Đỏ cỡ M không thay cho Đỏ cỡ L. Kiểm tra bảng giá của kho hoặc bảng giá mặc định đang được dùng và bổ sung đúng tổ hợp cần bán.",
+    "tags": [
+      "bán lẻ",
+      "bảng giá",
+      "biến thể"
+    ],
+    "alternativeQuestionsVi": [
+      "Có hàng xanh và đỏ ở kho nhưng bảng giá quầy chỉ có đỏ, tại sao xanh không hiện để bán?",
+      "Có giá cho áo cùng màu khác kích cỡ thì quầy có tự dùng giá đó cho cỡ đang thiếu không?"
+    ]
+  },
+  {
+    "id": "vi-2131",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Gõ một phần mã vạch vào ô tìm sản phẩm bán lẻ có tìm như khi gõ một phần mã sản phẩm không?",
+    "answerVi": "Không trong bộ lọc của ô tìm quầy. Ô này so phần gõ với tên hoặc mã sản phẩm. Mã vạch riêng dùng cho thao tác quét và đối chiếu đúng mã trong danh sách đang tải. Nếu tra bằng bàn phím, hãy dùng tên hoặc mã sản phẩm.",
+    "tags": [
+      "bán lẻ",
+      "tìm hàng",
+      "mã vạch"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập vài số cuối của tem vào ô tìm ở quầy có ra hàng giống nhập mã hàng không?",
+      "Ở quầy nên dùng tên, mã sản phẩm hay một đoạn mã vạch khi tìm bằng bàn phím?"
+    ]
+  },
+  {
+    "id": "vi-2132",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Tự động hóa",
+    "questionVi": "Lập sản phẩm trên màn hình, nhập tên nhưng để mã sản phẩm trống hoặc toàn dấu cách, Getfly có cấp mã không?",
+    "answerVi": "Có khi các điều kiện tạo mới khác đạt. Luồng tạo bỏ mã trống hoặc chỉ có dấu cách và sinh mã theo cấu hình mã sản phẩm; nếu không có mẫu, dùng mã mặc định bắt đầu bằng SP. Điều này không thay yêu cầu cột mã trong mẫu nhập tệp.",
+    "tags": [
+      "danh mục sản phẩm",
+      "mã sản phẩm",
+      "tạo mới"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm hàng bằng tay mà chưa biết đặt mã, có thể để phần mềm tự cấp không?",
+      "Nhập toàn khoảng trắng ở ô mã hàng khi tạo mới có được lưu với mã trắng không?"
+    ]
+  },
+  {
+    "id": "vi-2133",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong danh sách Đã xóa, mã sản phẩm có thêm phần lạ ở đầu; khôi phục có chắc trả về mã ban đầu không?",
+    "answerVi": "Không. Luồng xóa đổi mã của bản đã xóa để tách khỏi mã đang hoạt động. Luồng khôi phục kiểm tra mã đang lưu của chính bản đó và khôi phục hiệu lực; nó không tự bỏ phần thêm vào để trả lại mã gốc. Nếu cần dùng lại mã cũ, đối chiếu với hàng đang có mã này trước khi sửa.",
+    "tags": [
+      "sản phẩm",
+      "xóa",
+      "khôi phục",
+      "mã sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Hàng đã xóa hiện mã khác, khi phục hồi sẽ tự đổi về mã tôi đặt lúc đầu không?",
+      "Xóa rồi khôi phục mặt hàng có giữ hay làm thay đổi mã sản phẩm gốc?"
+    ]
+  },
+  {
+    "id": "vi-2134",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân quyền",
+    "questionVi": "Tôi chỉ có quyền thêm sản phẩm mà không có quyền sửa, vì sao vẫn được khóa hoặc mở khóa một mặt hàng?",
+    "answerVi": "Quyền khóa và mở khóa được xét riêng: có ít nhất một trong các quyền thêm, sửa hoặc xóa sản phẩm có thể đủ cho thao tác này trên mặt hàng còn hiệu lực và đúng trạng thái. Có quyền mở khóa không tự cấp quyền sửa nội dung sản phẩm.",
+    "tags": [
+      "sản phẩm",
+      "quyền khóa",
+      "quyền sửa"
+    ],
+    "alternativeQuestionsVi": [
+      "Không có nút Sửa nhưng vẫn thấy nút Khóa sản phẩm là do quyền nào?",
+      "Quyền thêm hàng có thể khóa hay mở khóa dù không được chỉnh thông tin danh mục không?"
+    ]
+  },
+  {
+    "id": "vi-2135",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đang mở màn chỉnh sửa sản phẩm thì đồng nghiệp khóa mặt hàng, vì sao lần lưu của tôi thất bại dù trước đó mở sửa được?",
+    "answerVi": "Khi lưu, Getfly kiểm tra lại sản phẩm còn hiệu lực và chưa bị khóa. Mở được màn hình trước đó không giữ quyền lưu trên trạng thái cũ. Xem lại trạng thái ở chi tiết; chỉ tiếp tục sau khi sản phẩm được mở khóa theo quy trình và bạn còn quyền sửa.",
+    "tags": [
+      "sản phẩm",
+      "khóa",
+      "lưu chỉnh sửa"
+    ],
+    "alternativeQuestionsVi": [
+      "Đang sửa giá mà người khác vừa khóa hàng, biểu mẫu đã mở từ trước còn lưu được không?",
+      "Nút sửa ban đầu có, nhưng thấy báo khóa khi bấm lưu thì phải kiểm tra trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-2136",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân quyền",
+    "questionVi": "Tích một sản phẩm đã khóa cùng hai sản phẩm đang mở để đổi Nhóm hàng loạt, có chuyển cả ba không?",
+    "answerVi": "Không. Màn danh sách chỉ gửi sản phẩm chưa khóa mà người thao tác có quyền sửa. Khi thực hiện, hệ thống vẫn kiểm tra quyền và khả năng sửa từng mặt hàng. Rà lại kết quả theo từng sản phẩm thay vì coi mọi dòng đã tích đều được chuyển.",
+    "tags": [
+      "sản phẩm",
+      "đổi nhóm hàng loạt",
+      "khóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi nhóm cùng lúc, món đã khóa có được thay nhóm cùng món đang mở không?",
+      "Một dòng được tích chọn nhưng không có quyền sửa, nút đổi nhóm hàng loạt có gửi dòng đó không?"
+    ]
+  },
+  {
+    "id": "vi-2137",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Có quyền xóa sản phẩm nhưng mặt hàng đang Khóa, tôi chuyển nó sang Đã xóa ngay được không?",
+    "answerVi": "Không. Kiểm tra xóa yêu cầu sản phẩm còn hiệu lực và không bị khóa. Khóa vẫn giữ sản phẩm trong danh mục; xóa là thao tác khác. Nếu có lý do nghiệp vụ cần xóa, hãy để người có quyền xem xét mở khóa và xác minh đúng mặt hàng trước khi xóa.",
+    "tags": [
+      "sản phẩm",
+      "khóa",
+      "thùng rác"
+    ],
+    "alternativeQuestionsVi": [
+      "Khóa sản phẩm có thay cho đưa hàng sang danh sách Đã xóa không?",
+      "Sản phẩm khóa có nút xóa trực tiếp cho người được cấp quyền xóa không?"
+    ]
+  },
+  {
+    "id": "vi-2138",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân quyền",
+    "questionVi": "Đã chạm giới hạn số sản phẩm, có được khôi phục mặt hàng trong Đã xóa vì không phải tạo mới không?",
+    "answerVi": "Không. Luồng khôi phục sản phẩm cũng kiểm tra giới hạn sản phẩm trước khi đưa mặt hàng trở lại sử dụng. Có quyền khôi phục không bỏ qua giới hạn. Rà số lượng và điều kiện gói thực tế nếu cần mang mặt hàng đó trở lại.",
+    "tags": [
+      "sản phẩm",
+      "khôi phục",
+      "giới hạn gói"
+    ],
+    "alternativeQuestionsVi": [
+      "Đầy danh mục mà chỉ lấy lại hàng trong thùng rác có bị giới hạn số sản phẩm không?",
+      "Vì sao mục Khôi phục mặt hàng báo hết hạn mức như lúc bấm thêm?"
+    ]
+  },
+  {
+    "id": "vi-2139",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa nhóm sản phẩm trung gian đang có nhóm con và nhóm cháu, các nhóm dưới có tự chuyển lên cấp trên không?",
+    "answerVi": "Không. Luồng xóa nhóm sản phẩm xử lý xóa các nhóm nằm dưới nhánh đó, gồm cả cấp con và cấp cháu; không tự gắn chúng lên cấp trên. Hãy rà cây nhóm trước khi xóa và đừng coi đây là cách sắp lại danh mục.",
+    "tags": [
+      "nhóm sản phẩm",
+      "cây phân nhóm",
+      "xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa nhóm cha có làm các nhóm cháu nhảy lên thành nhóm cấp cao hơn không?",
+      "Muốn bỏ một nhóm ở giữa cây thì Getfly có giữ nguyên các nhóm con bằng cách chuyển vị trí không?"
+    ]
+  },
+  {
+    "id": "vi-2140",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục riêng một nhóm con trong khi nhóm cha vẫn ở mục Đã xóa, nhóm con nằm ở đâu?",
+    "answerVi": "Khi khôi phục nhóm, Getfly kiểm tra cha cũ còn hiệu lực không. Nếu cha không còn, hệ thống gắn nhóm được khôi phục vào nhóm gốc nếu nhóm gốc tồn tại. Việc khôi phục nhóm con không tự khôi phục nhóm cha.",
+    "tags": [
+      "nhóm sản phẩm",
+      "cây phân nhóm",
+      "khôi phục"
+    ],
+    "alternativeQuestionsVi": [
+      "Phục hồi nhóm cháu trước lúc phục hồi nhóm cha thì tìm nó ở nhánh nào?",
+      "Nhóm cha vẫn bị xóa, khôi phục nhóm con có cần phục hồi cả hai cùng lúc không?"
+    ]
+  },
+  {
+    "id": "vi-2141",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhóm A đang chứa B, vì sao đặt B làm nhóm cha mới của A không lưu được?",
+    "answerVi": "Getfly không cho đặt chính nhóm đang sửa hoặc một nhóm nằm dưới nó làm cha mới. Nếu A đang chứa B, thao tác đó sẽ tạo vòng trong cây. Chọn một nhóm cha ở ngoài nhánh hoặc đưa nhóm cần chỉnh về cấp phù hợp.",
+    "tags": [
+      "nhóm sản phẩm",
+      "cây phân nhóm",
+      "đổi nhóm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi vị trí cha con của hai nhóm sản phẩm có bị chặn nếu nhóm được chọn đang nằm trong nhánh cũ không?",
+      "Bấm chọn chính nhóm đang sửa hoặc một nhánh con làm cha mới thì ràng buộc nào chặn?"
+    ]
+  },
+  {
+    "id": "vi-2142",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã có nhóm mặc định A, đặt nhóm B làm mặc định có giữ cả A và B cùng mặc định không?",
+    "answerVi": "Không. Khi đặt B làm mặc định, hệ thống bỏ đánh dấu mặc định ở các nhóm khác rồi đánh dấu B. Đây là thay đổi cấu hình nhóm mặc định, không phải lệnh chuyển các sản phẩm đã gán từ A sang B.",
+    "tags": [
+      "nhóm sản phẩm",
+      "mặc định",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể chọn đồng thời hai nhóm sản phẩm làm mặc định không?",
+      "Chuyển dấu Mặc định sang nhóm mới có giữ dấu cũ hoặc tự dời hàng từ nhóm trước không?"
+    ]
+  },
+  {
+    "id": "vi-2143",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sản phẩm được gán riêng nhóm con B, chọn đúng nhóm cha A trong bộ lọc danh mục sản phẩm có thấy nó không?",
+    "answerVi": "Trong bộ lọc Nhóm sản phẩm của danh mục, Getfly lấy các nhóm đã chọn. Chọn A không tự thêm B cho sản phẩm chỉ gán vào B. Hãy chọn thêm nhóm con khi cần thấy cả nhánh. Không suy quy tắc này cho bộ lọc của báo cáo hay danh sách đơn hàng.",
+    "tags": [
+      "nhóm sản phẩm",
+      "bộ lọc",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi lọc danh mục theo nhóm cha nhưng hàng của mục con không hiện, có thiếu nhóm trong bộ lọc không?",
+      "Ở bảng sản phẩm, chọn nhóm cấp cao có bao gồm các mã chỉ thuộc nhóm con như lọc đơn hàng không?"
+    ]
+  },
+  {
+    "id": "vi-2144",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo đơn vị tính tên khác nhưng dùng mã đơn vị của một đơn vị còn hiệu lực, sao vẫn báo trùng?",
+    "answerVi": "Getfly kiểm tra mã đơn vị còn hiệu lực, không bỏ qua trùng chỉ vì tên hiển thị khác. Nếu đây thực sự là đơn vị khác, đặt một mã khác. Khi sửa mà giữ mã của chính bản ghi đó, hệ thống không coi nó trùng với chính nó.",
+    "tags": [
+      "đơn vị tính",
+      "mã đơn vị",
+      "trùng mã"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi nhãn Cái sang Chiếc trên đơn vị mới nhưng để cùng mã có tạo được hai đơn vị không?",
+      "Hai đơn vị có tên khác nhau nhưng mã giống nhau có lưu được nếu đơn vị cũ vẫn dùng?"
+    ]
+  },
+  {
+    "id": "vi-2145",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn vị cũ đã xóa, nay có đơn vị khác đang dùng lại mã đó; khôi phục bản cũ được không?",
+    "answerVi": "Không nếu có một đơn vị còn hiệu lực đang dùng mã đó. Khôi phục kiểm tra mã lưu trên bản đã xóa và chặn khi mã đã có người dùng lại. Không nên xóa đơn vị đang hoạt động chỉ để phục hồi bản cũ; trước hết rà các sản phẩm đang gắn với từng đơn vị.",
+    "tags": [
+      "đơn vị tính",
+      "khôi phục",
+      "mã đơn vị"
+    ],
+    "alternativeQuestionsVi": [
+      "Dùng lại mã đơn vị sau khi xóa rồi muốn lấy bản cũ về, hai bản có cùng hoạt động được không?",
+      "Khôi phục đơn vị trong thùng rác sao báo mã đã tồn tại dù đơn vị cũ đang ẩn?"
+    ]
+  },
+  {
+    "id": "vi-2146",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tạo hai đơn vị Thùng và Cái trong cài đặt danh mục, có tự định nghĩa một thùng bằng 12 cái cho mặt hàng không?",
+    "answerVi": "Không. Màn danh mục đơn vị dùng để khai báo và chọn mã, tên đơn vị. Chỉ tạo hai tên không lập quan hệ quy đổi 1 thùng thành 12 cái và không tự quy đổi lượng khi chọn hàng. Nếu nghiệp vụ cần quản lý nhiều quy cách, xác nhận cách khai báo đang dùng trước khi nhập hoặc giao dịch.",
+    "tags": [
+      "đơn vị tính",
+      "đóng gói",
+      "quy cách"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm đơn vị Thùng và Chiếc có khiến hệ thống hiểu tỷ lệ đóng gói không?",
+      "Tên đơn vị có tự nhân số lượng theo quy cách hộp hoặc thùng trên đơn hàng không?"
+    ]
+  },
+  {
+    "id": "vi-2147",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sản phẩm chưa bán lần nào, mới có trong một báo giá, vì sao thêm nhóm thuộc tính Kích cỡ vẫn bị chặn?",
+    "answerVi": "Getfly kiểm tra sản phẩm đã được sử dụng khi tập nhóm thuộc tính thay đổi. Sản phẩm có trên một dòng báo giá đã có thể đạt điều kiện Đã sử dụng, không cần chờ xuất kho hay hoàn tất đơn bán. Với thay đổi cấu trúc, hãy kiểm tra các chứng từ đã gắn mặt hàng trước khi quyết định cách quản lý biến thể mới.",
+    "tags": [
+      "biến thể",
+      "thuộc tính",
+      "báo giá"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa xuất kho nhưng mặt hàng từng vào báo giá có bị khóa thay đổi cấu trúc biến thể không?",
+      "Tại sao thêm một nhóm thuộc tính mới bị từ chối ngay cả khi chưa bán sản phẩm?"
+    ]
+  },
+  {
+    "id": "vi-2148",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Sản phẩm đã phát sinh chứng từ, thêm màu xanh vào nhóm Màu hiện có có bị kiểm tra như thêm hẳn nhóm Kích cỡ không?",
+    "answerVi": "Hai việc không giống nhau. Chốt chặn Đã sử dụng của luồng sửa so tập nhóm thuộc tính trước và sau. Nếu vẫn chỉ thuộc nhóm Màu, thêm một giá trị Màu hoặc đổi phụ giá không tự kích hoạt chốt chặn thay đổi nhóm. Các điều kiện lưu khác vẫn áp dụng; chỉnh danh mục không đồng nghĩa chứng từ cũ được viết lại.",
+    "tags": [
+      "biến thể",
+      "giá trị thuộc tính",
+      "sản phẩm đã dùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hàng đã dùng trên đơn, thêm giá trị vào thuộc tính đã có có bị chặn giống thêm thuộc tính mới không?",
+      "Sản phẩm có sẵn nhóm Màu, thêm một màu và thêm một nhóm Cỡ khác nhau ở điều kiện nào?"
+    ]
+  },
+  {
+    "id": "vi-2149",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bật dùng biến thể rồi chọn nhóm Màu nhưng chưa chọn màu nào, vì sao bấm Lưu không đi tiếp?",
+    "answerVi": "Màn chỉnh sản phẩm yêu cầu khi dùng biến thể phải chọn ít nhất một thuộc tính và mỗi thuộc tính được chọn phải có giá trị. Chọn màu cụ thể cho nhóm Màu hoặc bỏ nhóm chưa dùng. Chỉ khai báo tên nhóm chưa đủ để cấu hình mặt hàng có biến thể.",
+    "tags": [
+      "biến thể",
+      "thuộc tính",
+      "tạo sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi đã chọn thuộc tính Màu, cần chọn Xanh hay Đỏ nữa mới lưu được không?",
+      "Vì sao bật biến thể và chỉ chọn tên nhóm thuộc tính vẫn bị nhắc chọn giá trị?"
+    ]
+  },
+  {
+    "id": "vi-2150",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Hai sản phẩm cùng dùng giá trị Màu đỏ, sửa phụ giá cho áo A có làm áo B đổi phụ giá không?",
+    "answerVi": "Không. Phụ giá được lưu theo giá trị thuộc tính gắn với từng sản phẩm. Ô tên giá trị ở dòng này chỉ hiển thị giá trị đã chọn; sửa phụ giá trên A không đổi phụ giá đã cài trên B. Nếu muốn đổi tên Màu đỏ dùng chung, đó là thao tác khác trong cài đặt thuộc tính.",
+    "tags": [
+      "biến thể",
+      "phụ giá",
+      "phạm vi sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng chọn giá trị Đỏ ở nhiều mặt hàng, phụ giá là chung hay đặt được riêng từng mã hàng?",
+      "Tăng phụ giá màu Đỏ cho riêng mẫu áo này có tăng luôn cho mẫu áo khác đang dùng màu Đỏ không?"
+    ]
+  },
+  {
+    "id": "vi-2151",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Áo giá niêm yết 200.000 đồng, màu đen cộng 20.000 và cỡ XL cộng 30.000; chưa áp chính sách giá thì giá gợi ý của áo đen XL là bao nhiêu?",
+    "answerVi": "250.000 đồng mỗi chiếc trong luồng chọn biến thể của đơn bán thường, khi chưa có chính sách giá. Getfly cộng các phụ giá của giá trị được chọn vào giá niêm yết: 200.000 cộng 20.000 cộng 30.000. Đây là đơn giá gợi ý, chưa nhân số lượng hay áp dụng giảm giá và thuế.",
+    "tags": [
+      "biến thể",
+      "phụ giá",
+      "giá bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn hai thuộc tính đều có tiền cộng thêm, Getfly lấy phụ giá cao nhất hay cộng cả hai?",
+      "Màu và cỡ cùng tính phí, đơn giá biến thể trên đơn bán được cộng như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-2152",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mã giá trị đã dùng trong thuộc tính Cỡ, có thể dùng lại mã y hệt cho một giá trị của thuộc tính Chất liệu không?",
+    "answerVi": "Không trong màn quản lý giá trị thuộc tính nếu mã đó đang thuộc một giá trị còn hiệu lực. Khi tạo hoặc đổi mã, Getfly so với các giá trị khác, không chỉ ở thuộc tính đang sửa. Dùng mã riêng cho giá trị khác, ngay cả khi thuộc tính khác nhau.",
+    "tags": [
+      "biến thể",
+      "mã giá trị",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao tạo giá trị mới thuộc nhóm khác lại báo mã trùng với một giá trị ở nhóm cũ?",
+      "Mã giá trị của biến thể được dùng lại giữa hai loại thuộc tính đang hoạt động không?"
+    ]
+  },
+  {
+    "id": "vi-2153",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Kho bán lẻ chưa có bảng giá riêng đang bật, quầy kiểm tra bảng nào tiếp theo trước khi dùng giá danh mục?",
+    "answerVi": "Getfly tìm bảng giá còn hiệu lực và đang bật của đúng kho trước. Nếu không có, nó thử bảng giá bán lẻ mặc định đang bật. Nếu cả hai đều không có, danh sách quầy dùng luồng không áp bảng giá và có thể lấy giá niêm yết của mặt hàng. Không lấy bảng của một kho khác chỉ vì bảng đó đang bật.",
+    "tags": [
+      "bán lẻ",
+      "bảng giá",
+      "kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt bảng giá riêng của kho, quầy có thử bảng Mặc định trước khi về giá niêm yết không?",
+      "Không đặt bảng giá cho kho bán lẻ hiện tại thì giá quầy được lấy theo thứ tự nào?"
+    ]
+  },
+  {
+    "id": "vi-2154",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Tạo mặt hàng có chữ “dịch vụ” trong tên nhưng chưa chọn loại Dịch vụ, Getfly có tự phân loại không?",
+    "answerVi": "Không. Luồng tạo mặc định sản phẩm là hàng hóa nếu chưa khai báo loại Dịch vụ; nó không phân loại theo tên. Nếu mặt hàng là dịch vụ, chọn đúng loại trong hồ sơ sản phẩm trước khi dùng. Để lọc danh mục, chọn theo loại đã lưu thay vì đoán từ tên.",
+    "tags": [
+      "sản phẩm",
+      "dịch vụ",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt tên “Dịch vụ lắp đặt” có đủ để sản phẩm được xếp vào nhóm dịch vụ không?",
+      "Mặt hàng không nhập loại khi tạo sẽ mặc định dịch vụ hay hàng hóa?"
+    ]
+  },
+  {
+    "id": "vi-2161",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao sửa tên trang đích xong địa chỉ hiển thị cũng thay đổi?",
+    "answerVi": "Trình sửa trang có thể tạo lại tên dùng trong đường dẫn khi bạn đổi tên trang. Lúc lưu, nếu tên đường dẫn hoặc tên miền đã thay đổi, Getfly tính lại địa chỉ của trang. Hãy đối chiếu địa chỉ mới trước khi gửi khách hoặc cập nhật quảng cáo đang dùng liên kết cũ.",
+    "tags": [
+      "trang đích",
+      "tiêu đề",
+      "đường dẫn"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ sửa ô Tên trang mà thấy đường dẫn khác đi là vì sao?",
+      "Muốn đổi tên trang đích thì cần kiểm tra gì để không gửi nhầm liên kết cho khách?"
+    ]
+  },
+  {
+    "id": "vi-2162",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn hai trang đích khác nhau nhận đăng ký vào cùng một biểu mẫu thì làm thế nào?",
+    "answerVi": "Trong trình chỉnh sửa từng trang, thêm thành phần Biểu mẫu đăng ký và chọn cùng biểu mẫu Getfly đã tạo làm nguồn. Khách trên hai trang sẽ gửi vào cùng cấu hình biểu mẫu; chỉ tạo biểu mẫu khác nếu muốn tách các thiết lập nhận đăng ký.",
+    "tags": [
+      "trang đích",
+      "biểu mẫu đăng ký",
+      "chèn biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Một biểu mẫu có gắn được lên hai trang giới thiệu sản phẩm không?",
+      "Có phải làm hai mẫu giống nhau mới dùng được cho hai trang đích?"
+    ]
+  },
+  {
+    "id": "vi-2163",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Ẩn một mục trên biểu mẫu có giữ dấu Bắt buộc của mục đó không?",
+    "answerVi": "Không khi bạn tắt Hiển thị cho riêng trường đó trong phần cấu hình nội dung Getfly. Biểu mẫu bỏ luôn dấu Bắt buộc của trường bị ẩn. Nếu mở lại trường sau đó, kiểm tra và chọn lại Bắt buộc nếu cần.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "trường bắt buộc",
+      "hiển thị"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt một ô không cho khách điền nữa thì nó còn bắt nhập không?",
+      "Bật lại ô từng ẩn có tự khôi phục thiết lập Bắt buộc không?"
+    ]
+  },
+  {
+    "id": "vi-2164",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi chữ gợi ý trong ô nhập có làm thay đổi trường nhận dữ liệu trong CRM không?",
+    "answerVi": "Không. Chữ gợi ý chỉ hướng dẫn khách cách điền. Hệ thống vẫn lưu theo trường dữ liệu đã chọn đưa vào biểu mẫu; muốn đổi nơi lưu thì chọn trường khác, không chỉ sửa chữ gợi ý.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "ánh xạ dữ liệu",
+      "nhãn trường"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi sửa ví dụ trong ô trống, dữ liệu có tự chạy sang mục khác trên hồ sơ không?",
+      "Chữ nhạt trong ô biểu mẫu có quyết định CRM ghi dữ liệu ở đâu không?"
+    ]
+  },
+  {
+    "id": "vi-2165",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Biểu mẫu chỉ có tên người liên hệ, không có ô tên khách hàng; tên hồ sơ mới lấy từ đâu?",
+    "answerVi": "Nếu tên khách hàng không có, luồng tiếp nhận dùng tên người liên hệ để điền tên khách hàng. Chiều ngược lại, nếu chỉ có tên khách hàng thì tên đó cũng được dùng làm tên liên hệ ban đầu. Hai tên được giữ riêng khi đều có giá trị.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "tên khách hàng",
+      "người liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách nhập tên cá nhân mà không nhập tên công ty thì phần tên khách có để trống không?",
+      "Chỉ hỏi tên khách trên biểu mẫu thì hồ sơ ban đầu lấy tên liên hệ như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-2166",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một ô email và một ô điện thoại trên biểu mẫu được đưa vào hồ sơ mới hay vào liên hệ mới?",
+    "answerVi": "Trong luồng tạo hồ sơ từ biểu mẫu Getfly, email và số điện thoại được điền cho hồ sơ khách hàng và được dùng làm email, số điện thoại ban đầu của người liên hệ. Đây là cách điền ban đầu, không có nghĩa sẽ ghi đè mọi liên hệ của khách cũ.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "email",
+      "người liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập số liên lạc trên mẫu thì số đó có hiện trong thông tin người liên hệ mới không?",
+      "Tôi chỉ tạo một ô email, CRM điền cho khách hay cả liên hệ kèm theo?"
+    ]
+  },
+  {
+    "id": "vi-2167",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Số điện thoại trên biểu mẫu Getfly có bắt buộc đúng 10 số cho mọi doanh nghiệp không?",
+    "answerVi": "Không có một mốc 10 số chung cho bước này. Biểu mẫu đối chiếu độ dài tối đa của trường Số điện thoại khách hàng theo cấu hình doanh nghiệp, nếu trường có thiết lập giới hạn. Khi bị báo quá dài, hãy kiểm tra lại số đã nhập hoặc nhờ doanh nghiệp xác nhận cấu hình.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "số điện thoại",
+      "kiểm tra dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách nhập số dài hơn bình thường thì vì sao biểu mẫu không cho gửi?",
+      "Giới hạn độ dài số điện thoại trên mẫu đăng ký do Getfly hay do cấu hình trường quyết định?"
+    ]
+  },
+  {
+    "id": "vi-2168",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách chỉ gõ dấu cách ở ô văn bản bắt buộc, vì sao vẫn bị báo chưa điền?",
+    "answerVi": "Hệ thống bỏ khoảng trắng đầu và cuối khi kiểm tra các ô văn bản bắt buộc. Một ô chỉ có khoảng trắng vẫn được tính là rỗng; khách cần nhập nội dung thật rồi gửi lại.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "trường bắt buộc",
+      "kiểm tra dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô bắt buộc có dấu cách mà vẫn hiện lỗi trống là sao?",
+      "Gõ mấy khoảng trắng vào ô họ tên có được tính là đã điền không?"
+    ]
+  },
+  {
+    "id": "vi-2169",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trường Có hoặc Không bắt buộc trên biểu mẫu có ép khách chọn Có không?",
+    "answerVi": "Không. Câu trả lời Có hoặc Không là thông tin nghiệp vụ; chọn Không không đồng nghĩa bỏ trống hay không đồng ý điều khoản. Nếu cần ghi nhận khách đã đọc và đồng ý điều khoản, hãy dùng phần yêu cầu xác nhận điều khoản riêng.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "trường có không",
+      "điều khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Nếu người đăng ký trả lời “Không” ở ô có hoặc không thì có bị từ chối như bỏ trống không?",
+      "Có thể dùng câu hỏi Có hay Không cho thông tin riêng mà không biến nó thành ô đồng ý điều khoản không?"
+    ]
+  },
+  {
+    "id": "vi-2170",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khách xác nhận điều khoản, nhân viên có thể đối chiếu lại ở đâu trong CRM?",
+    "answerVi": "Khi đăng ký hợp lệ và có hồ sơ khách hàng, hệ thống ghi nhận trong trao đổi của hồ sơ tên biểu mẫu, thời điểm đồng ý và nội dung điều khoản. Nếu có cơ hội liên quan, ghi nhận cũng ghi kèm cơ hội liên quan. Đây không phải trường khách hàng do người quản trị ánh xạ.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "điều khoản",
+      "trao đổi khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn kiểm tra khách đã đồng ý điều khoản nào thì vào phần nào của hồ sơ?",
+      "Ô xác nhận điều khoản có xuất thành trường dữ liệu hay có ghi nhận riêng trong trao đổi?"
+    ]
+  },
+  {
+    "id": "vi-2171",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể mở nút tải tệp và đặt lời nhắc “Đính kèm hồ sơ” thay vì tên mặc định không?",
+    "answerVi": "Có. Trong phần nội dung của biểu mẫu Getfly, bật mục tài liệu đính kèm và sửa tên hiển thị của mục đó. Chỉ đổi tên thì không làm nút tải hiện ra nếu phần đính kèm đang tắt.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "tài liệu đính kèm",
+      "nhãn tải tệp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi muốn đổi tên ô tài liệu thành “Tải hồ sơ của bạn” trên mẫu đăng ký thì làm ở đâu?",
+      "Đã đặt tên cho ô hồ sơ mà khách chưa thấy nút chọn tệp, còn phải bật mục nào?"
+    ]
+  },
+  {
+    "id": "vi-2172",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Sau khi gửi biểu mẫu, có thể chọn hiện lời cảm ơn tại chỗ hoặc chuyển khách sang trang khác không?",
+    "answerVi": "Có. Phần Sau khi đăng ký cho chọn một trong hai: hiện thông báo hoặc chuyển tới một địa chỉ. Chọn thông báo nếu muốn khách ở lại; chọn chuyển trang và nhập đúng địa chỉ nếu có trang cảm ơn riêng.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "thông báo cảm ơn",
+      "chuyển trang"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn gửi xong mở trang cảm ơn thay vì bật hộp thoại thì chỉnh ở đâu?",
+      "Biểu mẫu Getfly có giữ khách ở trang hiện tại để hiện lời cảm ơn được không?"
+    ]
+  },
+  {
+    "id": "vi-2173",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Chọn cách hiện thông báo nhưng không nhập lời cảm ơn, khách sẽ thấy gì khi gửi thành công?",
+    "answerVi": "Nếu không có địa chỉ chuyển trang hoặc nội dung thông báo riêng, biểu mẫu hiện “Đăng ký thành công” rồi làm mới phần nhập. Đó là phản hồi trên màn hình khách đang mở, không phải thư xác nhận được gửi tới email.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "thông báo thành công",
+      "lời cảm ơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi để trống lời nhắn sau đăng ký thì bấm gửi xong có hiện gì không?",
+      "Mẫu chưa soạn lời cảm ơn dùng thông báo nào khi gửi thành công?"
+    ]
+  },
+  {
+    "id": "vi-2174",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thấy trang cảm ơn có đủ để nhân viên khẳng định đã có cơ hội trong CRM không?",
+    "answerVi": "Không. Phản hồi của biểu mẫu và việc tạo cơ hội là hai kết quả khác nhau. Hãy kiểm tra hồ sơ khách và chiến dịch được chọn; ngay cả khi có chiến dịch, việc thiếu liên hệ phù hợp hoặc không tạo được cơ hội vẫn cần kiểm tra riêng.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "trang cảm ơn",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách gửi ảnh màn hình cảm ơn, sao đội kinh doanh chưa thấy cơ hội tương ứng?",
+      "Nút gửi báo thành công có chắc chắn tạo ra cơ hội để bán hàng không?"
+    ]
+  },
+  {
+    "id": "vi-2175",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khách đã có cơ hội và gửi lại biểu mẫu thì nhân viên nhìn thấy dấu hiệu gì ngoài việc không có cơ hội mới?",
+    "answerVi": "Nếu chiến dịch không cho trùng và nhận diện được cơ hội hợp lệ có sẵn, hệ thống ghi nhận đăng ký lại trên phần trao đổi của khách; thông báo theo chiến dịch cũng phân biệt đây là đăng ký lại. Nhân viên có thể đối chiếu cơ hội gốc thay vì tìm một bản mới.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "đăng ký lại",
+      "thông báo cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi không thấy cơ hội thứ hai sau khi khách nộp lại, có xem được dấu vết ở đâu không?",
+      "Khách điền lại đơn đăng ký thì phần trao đổi có ghi lại lượt mới không?"
+    ]
+  },
+  {
+    "id": "vi-2176",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Ai nhận thông báo cơ hội từ biểu mẫu khi chiến dịch có chia cơ hội tự động?",
+    "answerVi": "Khi chiến dịch bật chia tự động, thông báo theo chiến dịch gửi tới người phụ trách chiến dịch và người tiếp nhận cơ hội. Nếu không bật chia tự động, thông báo này gửi cho những người liên quan đến chiến dịch. Người tạo cơ hội còn được ghi nhận trong một thông báo riêng.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "chia cơ hội",
+      "thông báo"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật chia tự động thì cả danh sách người liên quan có cùng nhận tin đăng ký mới không?",
+      "Vì sao trước đây nhiều người nhận thông báo khi khách gửi mẫu, còn giờ chỉ người quản lý và người nhận cơ hội thấy?"
+    ]
+  },
+  {
+    "id": "vi-2177",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi cơ hội đến từ biểu mẫu cho khách đã có nhiều liên hệ, hệ thống ưu tiên liên hệ nào?",
+    "answerVi": "Luồng ưu tiên liên hệ vừa thêm trong lượt gửi, sau đó tìm liên hệ hợp lệ khớp thông tin đã điền trong chính hồ sơ đó. Nếu không có thì xét liên hệ gần nhất rồi liên hệ chính. Vì vậy cơ hội từ biểu mẫu không mặc định luôn dùng liên hệ chính.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "người liên hệ",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng công ty có nhiều liên hệ, ai được gắn vào cơ hội từ mẫu khách vừa điền?",
+      "Cơ hội mới từ mẫu có ưu tiên người vừa để lại email và số điện thoại không?"
+    ]
+  },
+  {
+    "id": "vi-2178",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo yêu cầu hỗ trợ trên C3S cần điền những mục nào để nút gửi chấp nhận?",
+    "answerVi": "Hãy điền tên yêu cầu, chọn danh mục hỗ trợ và nhập email. Cổng khách hàng kiểm tra ba mục này khi tạo phiếu. Đây là thông tin của yêu cầu hỗ trợ, không phải biểu mẫu để đặt hàng.",
+    "tags": [
+      "C3S",
+      "yêu cầu hỗ trợ",
+      "trường bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi yêu cầu trên cổng khách mà thiếu email có được không?",
+      "C3S báo chưa điền tên phiếu hoặc chưa chọn danh mục, tôi cần điền gì?"
+    ]
+  },
+  {
+    "id": "vi-2179",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tài liệu khách đính kèm trên biểu mẫu Getfly sẽ được tìm ở đâu?",
+    "answerVi": "Khi lượt gửi xác định được hồ sơ khách hàng và tệp được lưu thành công, tài liệu đi vào phần tệp đính kèm của hồ sơ đó. Việc lưu tệp gắn với hồ sơ khách, không đòi phải có cơ hội mới trong chiến dịch.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "tệp đính kèm",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách gửi tài liệu bằng biểu mẫu nhưng không có cơ hội, tôi tìm tệp ở đâu?",
+      "Tệp khách tải cùng biểu mẫu có thuộc hồ sơ khách hay chỉ đi kèm cơ hội?"
+    ]
+  },
+  {
+    "id": "vi-2180",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi đuôi tên tệp sang PDF có sửa được lỗi tải tài liệu trên biểu mẫu không?",
+    "answerVi": "Không. Tệp phải thực sự đúng định dạng được biểu mẫu chấp nhận; chỉ đổi phần đuôi trong tên không chuyển đổi tài liệu. Hãy xuất lại thành PDF hoặc chọn tệp đúng định dạng mà bộ chọn tệp cho phép.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "tệp đính kèm",
+      "định dạng tệp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã sửa tên tệp thành PDF mà biểu mẫu vẫn báo tệp không đúng là sao?",
+      "Muốn nộp tài liệu mà tệp hiện tại bị từ chối, đổi tên hay cần xuất lại?"
+    ]
+  },
+  {
+    "id": "vi-2181",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã mở trang chứa biểu mẫu trước hạn nhưng để quá giờ rồi mới gửi thì có được nhận không?",
+    "answerVi": "Không. Thời hạn được kiểm tra lại lúc gửi, không chỉ lúc mở trang. Nếu đã hết thời gian nhận đăng ký, bản biểu mẫu đang mở không kéo dài hạn; hãy hỏi đơn vị tổ chức về đợt nhận mới.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "thời hạn",
+      "gửi đăng ký"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi mở mẫu từ sáng, đến khi gửi thì báo hết hạn, vì sao?",
+      "Điền dở trước giờ đóng đơn có giữ chỗ cho lần gửi sau giờ không?"
+    ]
+  },
+  {
+    "id": "vi-2182",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở lại đúng bản xem trước của biểu mẫu sau khi đã tải có luôn hiện cấu hình vừa chỉnh không?",
+    "answerVi": "Không. Bản xem trước trong trình chỉnh sửa dùng một lần mở của cấu hình đang xem; mở lại liên kết xem trước cũ có thể không còn bản đó. Hãy bấm Xem trước lại từ màn chỉnh sửa. Liên kết biểu mẫu đã lưu dùng để chia sẻ cho người đăng ký là phần riêng.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "xem trước",
+      "cấu hình"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao trình chỉnh sửa hiện bản xem trước lần đầu nhưng tải lại link lại trống?",
+      "Để xem cách mẫu vừa đổi hiển thị, nên mở link xem trước cũ hay tạo bản xem trước mới?"
+    ]
+  },
+  {
+    "id": "vi-2183",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu khách chọn tỉnh hoặc quận trên biểu mẫu, hệ thống có tự điền quốc gia không?",
+    "answerVi": "Có nếu hệ thống đã cấu hình quốc gia mặc định. Khi có tỉnh, quận hoặc phường trên lượt gửi, luồng lấy quốc gia mặc định để điền vào dữ liệu khách hàng; không suy địa chỉ quốc gia từ ô địa chỉ dạng chữ.",
+    "tags": [
+      "biểu mẫu đăng ký",
+      "địa chỉ",
+      "quốc gia"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu mẫu không hỏi quốc gia nhưng khách mới có sẵn quốc gia trong hồ sơ là vì sao?",
+      "Nhập phường hoặc tỉnh trên mẫu thì trường Quốc gia lấy theo cấu hình nào?"
+    ]
+  },
+  {
+    "id": "vi-2184",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhập tên đầy đủ không tìm được món trên cửa hàng, có tìm theo mã sản phẩm được không?",
+    "answerVi": "Có. Ô tìm sản phẩm của cửa hàng dùng tên hoặc mã sản phẩm. Nếu còn lọc theo một danh mục, kết quả cũng phải thuộc danh mục đó; chọn Tất cả để kiểm tra ngoài danh mục đang lọc.",
+    "tags": [
+      "cửa hàng",
+      "tìm sản phẩm",
+      "danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm đồ trong cửa hàng theo mã hàng được không hay bắt buộc nhớ tên?",
+      "Gõ đúng mã mà không thấy món, có cần bỏ lọc danh mục không?"
+    ]
+  },
+  {
+    "id": "vi-2185",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Cửa hàng có hiện toàn bộ danh mục sản phẩm thành nút lọc không?",
+    "answerVi": "Không. Hàng nút lọc lấy tối đa 10 danh mục đang dùng và có danh mục cha. Thiếu một nút danh mục ở hàng lọc không tự chứng minh sản phẩm đã bị ẩn; có thể chọn Tất cả và tìm theo tên hoặc mã.",
+    "tags": [
+      "cửa hàng",
+      "danh mục sản phẩm",
+      "bộ lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao bên Sản phẩm có nhiều danh mục hơn hàng nút lọc ngoài cửa hàng?",
+      "Danh mục cấp gốc không hiện trên thanh chọn của cửa hàng có phải bị xóa không?"
+    ]
+  },
+  {
+    "id": "vi-2186",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số sản phẩm ở đầu danh sách cửa hàng là số món trên trang hiện tại hay toàn bộ kết quả lọc?",
+    "answerVi": "Đó là tổng số sản phẩm khớp tìm kiếm và danh mục đang chọn. Mỗi trang chỉ hiển thị tối đa 12 sản phẩm, nên số tổng ở đầu danh sách có thể lớn hơn số món nhìn thấy trên trang hiện tại.",
+    "tags": [
+      "cửa hàng",
+      "phân trang",
+      "tổng sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Cửa hàng báo có 27 sản phẩm mà tôi chỉ đếm được 12 trên trang đầu là sao?",
+      "Con số trên danh mục đếm riêng trang đang mở hay cả các trang phía sau?"
+    ]
+  },
+  {
+    "id": "vi-2187",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Giỏ hàng đã thêm trên điện thoại có tự xuất hiện khi mở cửa hàng trên máy tính khác không?",
+    "answerVi": "Không tự chuyển. Giỏ cửa hàng được lưu trong trình duyệt đang dùng. Tải lại cùng trình duyệt thường vẫn còn giỏ, nhưng mở trên một trình duyệt hoặc thiết bị khác không mang theo giỏ đó.",
+    "tags": [
+      "cửa hàng",
+      "giỏ hàng",
+      "trình duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ đồ vào giỏ trên Chrome, mở bên trình duyệt khác có giỏ cũ không?",
+      "Chuyển sang máy tính mà giỏ hàng trên điện thoại trống ở đó có phải lỗi đặt đơn không?"
+    ]
+  },
+  {
+    "id": "vi-2188",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Thêm lại cùng một sản phẩm từ trang chi tiết và từ danh sách thì giỏ có tạo hai dòng không?",
+    "answerVi": "Không với cùng mặt hàng. Giỏ gộp theo sản phẩm và cộng số lượng vào dòng đang có. Nếu muốn bỏ cả dòng, dùng nút xóa mặt hàng; nút giảm số lượng không hạ xuống dưới 1.",
+    "tags": [
+      "cửa hàng",
+      "giỏ hàng",
+      "số lượng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm thêm cùng món hai lần, vì sao giỏ tăng số lượng chứ không hiện hai dòng?",
+      "Thêm lại mặt hàng đã có rồi sẽ cộng số lượng hay thay bằng số mới?"
+    ]
+  },
+  {
+    "id": "vi-2189",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi nào giỏ hàng biến mất: sau khi cửa hàng ghi nhận đơn hay sau khi chuyển khoản xong?",
+    "answerVi": "Giỏ được làm trống khi màn hình nhận kết quả đặt hàng thành công và hiện mã đơn, không chờ chuyển khoản. Nếu chọn chuyển khoản thì vẫn có thể đang Chờ thanh toán. Hãy giữ mã đơn để tra lại thay vì đặt thêm chỉ vì giỏ đã trống.",
+    "tags": [
+      "cửa hàng",
+      "giỏ hàng",
+      "xác nhận đặt hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa trả tiền mà giỏ đã trống, đơn có thể đã được tạo rồi không?",
+      "Việc xóa giỏ có chờ hệ thống báo đã nhận tiền không?"
+    ]
+  },
+  {
+    "id": "vi-2190",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đổi tỉnh hoặc huyện khi điền địa chỉ ở cửa hàng có giữ lựa chọn xã cũ không?",
+    "answerVi": "Không. Biểu mẫu địa chỉ chọn tỉnh trước rồi mới lấy danh sách quận hoặc huyện, sau đó mới lấy phường hoặc xã. Đổi mục cấp trên thì chọn lại các mục cấp dưới theo địa chỉ mới. Phần địa chỉ chi tiết vẫn cần điền riêng.",
+    "tags": [
+      "cửa hàng",
+      "địa chỉ giao hàng",
+      "tỉnh huyện xã"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đổi tỉnh xong lại mất quận huyện và phường xã đã chọn?",
+      "Chưa chọn tỉnh có chọn được ngay quận hoặc phường khi đặt hàng không?"
+    ]
+  },
+  {
+    "id": "vi-2191",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đặt qua giỏ bằng số điện thoại đã có nhưng nhập email mới, cửa hàng xét theo số hay email để tìm hồ sơ?",
+    "answerVi": "Ở bước xác nhận giỏ, hệ thống dùng số điện thoại đặt hàng để tìm hồ sơ; email cũng bắt buộc nhưng không được dùng thay số ở bước này. Vì vậy thông tin trên đơn có thể tiếp tục lấy từ hồ sơ đã tìm được thay vì email vừa nhập.",
+    "tags": [
+      "cửa hàng",
+      "hồ sơ khách hàng",
+      "số điện thoại"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn cửa hàng sao lưu địa chỉ thư cũ dù tôi đã gõ email mới với cùng số điện thoại?",
+      "Điền email khác nhưng số đặt hàng vẫn cũ có tạo một hồ sơ khách mới ngay không?"
+    ]
+  },
+  {
+    "id": "vi-2192",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Giá trong giỏ đã lưu có được giữ nguyên nếu cửa hàng đổi giá trước lúc tôi xác nhận không?",
+    "answerVi": "Không nên coi giá hiển thị trong giỏ là giá được giữ. Khi xác nhận, hệ thống lấy giá bán trực tuyến hiện tại của sản phẩm để lập đơn, không dùng giá đã lưu trong giỏ. Hãy kiểm tra tổng tiền trên đơn mới xác nhận.",
+    "tags": [
+      "cửa hàng",
+      "giỏ hàng",
+      "giá bán trực tuyến"
+    ],
+    "alternativeQuestionsVi": [
+      "Để đồ trong giỏ hôm qua, hôm nay hết giảm giá thì hệ thống lấy giá nào?",
+      "Vì sao tổng lúc xem giỏ cũ khác số tiền trên đơn được xác nhận hôm nay?"
+    ]
+  },
+  {
+    "id": "vi-2193",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Rời trang thanh toán chuyển khoản khi chưa trả, có thể làm tiếp mà không đặt đơn mới không?",
+    "answerVi": "Có. Vào Tra cứu đơn hàng, nhập mã đơn và số điện thoại đã dùng khi đặt. Với đơn chuyển khoản còn chờ mà thông tin thanh toán vẫn khả dụng, trang tra cứu hiển thị lại phần thanh toán để tiếp tục. Không cần tạo lại giỏ chỉ vì đã đóng trang.",
+    "tags": [
+      "cửa hàng",
+      "tra cứu đơn",
+      "chuyển khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỡ tắt trang hiện mã QR trước khi trả tiền thì có phải mua lại từ đầu không?",
+      "Có mở lại phần chuyển khoản từ chính đơn cửa hàng đã tạo không?"
+    ]
+  },
+  {
+    "id": "vi-2194",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Kiểm tra thanh toán trên trang của cửa hàng có tự ghi nhận khoản vừa chuyển không?",
+    "answerVi": "Không. Nút này đọc tình trạng đã được hệ thống xác nhận, không tự tạo thêm giao dịch hay đánh dấu đã nhận tiền. Nếu đã chuyển đúng nội dung mà còn chờ, hãy đợi một lúc và kiểm tra lại hoặc liên hệ đơn vị bán, không chuyển thêm chỉ vì lần kiểm tra đầu chưa tìm thấy.",
+    "tags": [
+      "cửa hàng",
+      "trạng thái thanh toán",
+      "chuyển khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chuyển khoản rồi, bấm kiểm tra có ép hệ thống xác nhận ngay được không?",
+      "Nút kiểm tra tiền có thu thêm hoặc tự đổi đơn thành đã thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-2195",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trang Tra cứu đơn hàng của cửa hàng có xem được từng mặt hàng hay chỉ hiện một trạng thái?",
+    "answerVi": "Sau khi tra cứu thành công, trang hiện trạng thái đơn, tình trạng và phương thức thanh toán, địa chỉ, ghi chú, tổng tiền và các dòng sản phẩm. Mỗi dòng có tên, số lượng, đơn giá và thành tiền; không chỉ có một nhãn trạng thái.",
+    "tags": [
+      "cửa hàng",
+      "tra cứu đơn",
+      "dòng sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi cần đối chiếu mình đã đặt bao nhiêu món thì có xem được trong Tra cứu đơn không?",
+      "Ngoài đang giao hay đã duyệt, trang tra đơn có hiện giá của từng dòng hàng không?"
+    ]
+  },
+  {
+    "id": "vi-2196",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đặt đơn từ tài khoản C3S thì đơn được ghi cho ai trong hệ thống?",
+    "answerVi": "Đơn gắn với hồ sơ khách hàng và người liên hệ của tài khoản C3S đang đặt. Hệ thống ghi nguồn là C3S và lấy ngày đặt tại thời điểm gửi. Luồng này khác với giỏ cửa hàng công khai, nơi hệ thống tìm hồ sơ từ thông tin đặt hàng.",
+    "tags": [
+      "C3S",
+      "nguồn đơn hàng",
+      "người liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn đặt trong C3S có ghi nhận theo người liên hệ đang dùng cổng không?",
+      "Đội bán hàng phân biệt đơn do khách đặt trong C3S với đơn cửa hàng bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-2197",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn khách tự đặt trên C3S có tự áp chính sách giá, quà tặng và điểm như đơn lập ở CRM không?",
+    "answerVi": "Không theo luồng khách tự tạo đơn trên C3S. Ba nhóm chính sách giá, quà tặng và điểm được tắt ở bước tạo đơn này. Điều đó khác với giá bán trực tuyến của sản phẩm hoặc thao tác xử lý đơn về sau trong CRM.",
+    "tags": [
+      "C3S",
+      "chính sách giá",
+      "quà tặng",
+      "điểm"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách đặt qua C3S sao không thấy quà tặng hay điểm tự áp như lúc nhân viên lập đơn?",
+      "Chính sách bán hàng của CRM có chạy luôn khi khách tự bấm đặt đơn trên cổng C3S không?"
+    ]
+  },
+  {
+    "id": "vi-2198",
+    "moduleNameVi": "Biểu mẫu đăng ký và cổng khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao mặt hàng vẫn dùng trong CRM nhưng không thấy trong danh sách sản phẩm C3S?",
+    "answerVi": "Danh sách sản phẩm C3S chỉ lấy mặt hàng chưa khóa có giá trực tuyến lớn hơn 0. Hãy nhờ đơn vị bán kiểm tra cả trạng thái sản phẩm và giá trực tuyến, thay vì chỉ kiểm tra có còn mặt hàng trong CRM không.",
+    "tags": [
+      "C3S",
+      "sản phẩm",
+      "giá trực tuyến"
+    ],
+    "alternativeQuestionsVi": [
+      "Có sản phẩm trong CRM nhưng chưa nhập giá bán trực tuyến, ngoài C3S có hiện không?",
+      "Món đang còn hiệu lực mà không lên danh mục của cổng khách, nên kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-2201",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chấm vào trước nửa đêm rồi chấm ra sau 0 giờ, Getfly có tự ghép hai lần chấm vào cùng ca không?",
+    "answerVi": "Không trong luồng Chấm công theo ca thông thường trên web. Khi chấm ra, hệ thống tìm lượt chấm vào của đúng người, đúng ca trong ngày hiện tại; lượt chấm vào hôm trước không được tự ghép. Nếu bảng công thiếu giờ ra, báo nhân sự đối soát đúng ngày và ca thay vì chấm vào một ca mới để bù.",
+    "alternativeQuestionsVi": [
+      "chấm ra sau nửa đêm có ghép với giờ vào hôm trước không?",
+      "tại sao ca qua ngày báo phải chấm vào trước khi chấm ra?"
+    ],
+    "tags": [
+      "ca đêm",
+      "chấm ra",
+      "qua ngày"
+    ]
+  },
+  {
+    "id": "vi-2202",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã chấm ra rồi, bấm Chấm ra lần nữa có thay thế giờ ra cũ không?",
+    "answerVi": "Không. Với cùng người, ca và ngày, nếu một lượt hợp lệ đã có giờ ra thì thao tác thông thường báo đã chấm ra, không ghi đè giờ cũ. Nếu giờ ra cần đính chính, nhờ nhân sự đối soát và chỉnh đúng bản ghi.",
+    "alternativeQuestionsVi": [
+      "bấm checkout hai lần thì lấy giờ đầu hay giờ sau?",
+      "chấm ra lại để sửa giờ ra trên Getfly được không?"
+    ],
+    "tags": [
+      "chấm ra",
+      "giờ chấm cũ",
+      "chấm lặp"
+    ]
+  },
+  {
+    "id": "vi-2203",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Phòng ban dùng chấm công theo vị trí còn công ty dùng theo mạng văn phòng, Getfly áp dụng cái nào?",
+    "answerVi": "Cấu hình chấm công đang bật của phòng ban được ưu tiên. Chỉ khi không có cấu hình phòng ban đang bật thì Getfly mới dùng cấu hình chung của công ty. Nếu thấy yêu cầu chấm công khác đồng nghiệp, kiểm tra phòng ban trong hồ sơ và cấu hình chấm công đang áp dụng.",
+    "alternativeQuestionsVi": [
+      "chấm công lấy thiết lập phòng ban hay thiết lập toàn công ty?",
+      "vì sao cùng công ty người cần bật vị trí chấm công còn người không cần?"
+    ],
+    "tags": [
+      "cài đặt chấm công",
+      "vị trí",
+      "mạng văn phòng",
+      "phòng ban"
+    ]
+  },
+  {
+    "id": "vi-2204",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có giờ vào nhưng quên chấm ra thì hệ thống tính quên chấm hay về sớm?",
+    "answerVi": "Ở thống kê công, ngày làm đủ mốc ca, không phải ngày lễ, đã có giờ vào nhưng không có giờ ra và không có kết quả nghỉ hợp lệ được ghi vào chỉ tiêu quên chấm không xin phép. Không có giờ ra nên phép đếm về sớm không tăng vì riêng lỗi này.",
+    "alternativeQuestionsVi": [
+      "đã check in nhưng thiếu check out bị ghi nhận vi phạm gì?",
+      "không có giờ ra có bị tính là về sớm trong báo cáo công không?"
+    ],
+    "tags": [
+      "quên chấm ra",
+      "thống kê",
+      "về sớm"
+    ]
+  },
+  {
+    "id": "vi-2205",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Ca 08:00 cho đi muộn 5 phút, ngưỡng xác nhận 10 phút và vào 08:12 thì có xác nhận trực tiếp được không?",
+    "answerVi": "Không khi ca bật giới hạn xác nhận đi muộn. Phép xét lấy số phút từ giờ bắt đầu ca, không trừ 5 phút được phép: 08:12 là 12 phút, vượt ngưỡng xác nhận 10 phút. Trường hợp này thực hiện theo luồng phiếu đi muộn thay vì xác nhận trực tiếp.",
+    "alternativeQuestionsVi": [
+      "ngưỡng xác nhận đi muộn có trừ thời gian được phép đi trễ không?",
+      "cho trễ 5 phút vào trễ 12 phút ngưỡng 10 phút có xác nhận được không?"
+    ],
+    "tags": [
+      "xác nhận đi muộn",
+      "ngưỡng",
+      "phiếu đi muộn"
+    ]
+  },
+  {
+    "id": "vi-2206",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đã được duyệt nghỉ buổi chiều, sao bảng công vẫn tô màu lần đi muộn buổi sáng?",
+    "answerVi": "Phép xét đi muộn và về sớm trên bảng quản lý kiểm tra từng thời điểm chấm. Phiếu nghỉ chiều không bao phủ giờ vào muộn buổi sáng nên lần đi muộn sáng vẫn có thể hiển thị; giờ ra nằm trong khoảng nghỉ đã ghi nhận thì không bị tính về sớm ở phép xét này.",
+    "alternativeQuestionsVi": [
+      "nghỉ chiều đã duyệt có xóa lỗi check in muộn sáng không?",
+      "một phiếu nghỉ nửa ngày có bỏ cả hai cảnh báo chấm công không?"
+    ],
+    "tags": [
+      "phiếu nghỉ",
+      "đi muộn",
+      "về sớm",
+      "bảng công"
+    ]
+  },
+  {
+    "id": "vi-2207",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao ô ngày mai trong bảng chấm công có sẵn nhưng bấm vào không mở cửa sổ sửa?",
+    "answerVi": "Bảng quản lý vẫn hiển thị các ngày trong tháng. Khi bấm vào ô công, cửa sổ sửa chỉ mở nếu mốc ngày đó không nằm trong tương lai. Nếu đang chuẩn bị lịch, chỉnh cấu hình ca thay vì nhập trước giờ chấm thực tế của ngày mai.",
+    "alternativeQuestionsVi": [
+      "bảng công thấy ngày tương lai nhưng sao không bấm sửa được?",
+      "có nhập trước giờ chấm ngày mai từ ô công không?"
+    ],
+    "tags": [
+      "bảng chấm công",
+      "ngày tương lai",
+      "sửa công"
+    ]
+  },
+  {
+    "id": "vi-2208",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm Chốt công tất cả và thấy báo thành công, vì sao một vài nhân viên vẫn chưa chuyển trạng thái?",
+    "answerVi": "Lượt chốt hàng loạt xử lý riêng từng người. Người không qua bước kiểm tra có thể bị bỏ qua mà cả lượt vẫn báo hoàn tất. Mở lại đúng ca và tháng, xem trạng thái từng dòng và chỉ xử lý những trường hợp còn chưa chốt; đừng dùng thông báo chung làm bằng chứng rằng toàn bộ bảng đã hoàn tất.",
+    "alternativeQuestionsVi": [
+      "chốt công cả ca báo thành công mà còn người chưa chốt?",
+      "làm sao kiểm tra chốt hàng loạt đã chốt hết nhân viên chưa?"
+    ],
+    "tags": [
+      "chốt công hàng loạt",
+      "trạng thái",
+      "đối soát"
+    ]
+  },
+  {
+    "id": "vi-2209",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai chỉ số Số nhân sự đã chốt công và Số nhân sự đã hoàn tất chốt công có cộng được với nhau không?",
+    "answerVi": "Không. Bộ đếm Đã chốt công đã bao gồm cả người ở trạng thái Chốt hoàn tất, còn bộ đếm Hoàn tất chỉ đếm nhóm sau. Ví dụ 3 người chỉ mới chốt và 2 người đã hoàn tất thì hai số hiển thị lần lượt là 5 và 2, không phải tổng 7.",
+    "alternativeQuestionsVi": [
+      "vì sao số người đã chốt lớn hơn số hoàn tất?",
+      "hoàn tất chốt công có được tính trong số nhân sự đã chốt không?"
+    ],
+    "tags": [
+      "đã chốt",
+      "chốt hoàn tất",
+      "bộ đếm"
+    ]
+  },
+  {
+    "id": "vi-2210",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Một nhân viên vừa đi muộn vừa về sớm, dòng Số nhân sự đi muộn/về sớm tính một hay hai?",
+    "answerVi": "Chỉ tính một người trong chỉ số tổng theo ca và tháng, miễn là người đó thuộc danh sách đang hiển thị. Phần chi tiết lại cộng số lần đi muộn và số lần về sớm, nên cùng người đó có thể có hai lần hoặc nhiều hơn.",
+    "alternativeQuestionsVi": [
+      "tại sao số lần đi muộn về sớm lớn hơn số người vi phạm?",
+      "một người vi phạm nhiều lần trên bảng công tổng đếm thế nào?"
+    ],
+    "tags": [
+      "đi muộn",
+      "về sớm",
+      "số nhân sự",
+      "số lần"
+    ]
+  },
+  {
+    "id": "vi-2211",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đầu tháng 1, xem bảng công tháng 12 năm trước nhưng không thấy nút Chốt công tất cả, có phải kỳ đó chưa qua không?",
+    "answerVi": "Không. Tháng 12 năm trước đã qua. Ở màn hình tổng hợp chấm công của phiên bản này, nút chốt và nhắc hàng loạt còn bị lọc theo số tháng, nên tháng 12 có thể không hiện nút khi đang là tháng 1. Đây không phải dấu hiệu kỳ còn mở; kiểm tra trạng thái và các nút có sẵn ở từng dòng nhân viên.",
+    "alternativeQuestionsVi": [
+      "tháng 1 bị ẩn nút chốt công tháng 12 năm ngoái?",
+      "qua năm mới không thấy nút nhắc chốt công cả ca dù tháng cũ đã qua?"
+    ],
+    "tags": [
+      "chốt công hàng loạt",
+      "tháng 12",
+      "đổi năm"
+    ]
+  },
+  {
+    "id": "vi-2212",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Ẩn một nhân viên khỏi bảng công tháng thì thao tác Chốt công theo phòng ban có chốt người đó không?",
+    "answerVi": "Không nếu nhân viên có thiết lập ẩn cho đúng tháng và ca đang chốt. Khi chốt theo phòng ban, Getfly lấy người được gán ca trong phòng ban rồi loại người đã ẩn khỏi lượt chốt đó. Đừng mặc định quy tắc này giống Chốt công tất cả theo ca: thao tác theo ca đi theo danh sách được gán ca.",
+    "alternativeQuestionsVi": [
+      "đã tắt hiển thị chấm công của một người thì chốt theo phòng có bỏ người đó không?",
+      "chốt bảng công theo phòng ban và cả ca có cùng bỏ người đang ẩn không?"
+    ],
+    "tags": [
+      "chốt công theo phòng ban",
+      "cài đặt hiển thị",
+      "người được gán ca"
+    ]
+  },
+  {
+    "id": "vi-2213",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sang tháng mới chưa soạn lời nhắc chốt công, tại sao đã thấy nội dung của tháng trước?",
+    "answerVi": "Khi chưa có lời nhắc riêng cho kỳ đang xem, màn hình quản lý lấy lời nhắc gần nhất của cùng ca và lưu làm nội dung của kỳ này. Hãy mở mục Lời nhắc để rà lại ngày hoặc yêu cầu riêng trước khi gửi.",
+    "alternativeQuestionsVi": [
+      "lời nhắc chốt công tự hiện từ tháng cũ lấy ở đâu?",
+      "chưa nhập nội dung nhắc bảng công tháng này thì Getfly dùng lời nhắc nào?"
+    ],
+    "tags": [
+      "lời nhắc chốt công",
+      "kỳ chấm công",
+      "ca làm"
+    ]
+  },
+  {
+    "id": "vi-2214",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Có xem được bảng công của một người đã được ai chốt và chốt lúc nào không?",
+    "answerVi": "Có. Mở bảng công chi tiết của nhân viên từ màn hình quản lý và xem Lịch sử chốt công. Lịch sử được lọc theo nhân viên, ca và kỳ tháng đang mở, có thông tin người thực hiện, thời điểm và loại thao tác. Đổi sang đúng ca nếu nhìn thấy trạng thái chốt nhưng không thấy lượt thao tác cần tìm.",
+    "alternativeQuestionsVi": [
+      "xem lịch sử ai đã chốt công cho nhân viên ở đâu?",
+      "muốn kiểm tra giờ chốt công và người thực hiện của một ca?"
+    ],
+    "tags": [
+      "lịch sử chốt công",
+      "người thực hiện",
+      "kỳ tháng"
+    ]
+  },
+  {
+    "id": "vi-2215",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn về sớm đã duyệt, vì sao bảng công quản lý có thể hiện giờ ra khác lúc tôi thực sự chấm?",
+    "answerVi": "Màn hình quản lý có thể hiển thị giờ ra theo kết quả của phiếu đã duyệt. Ví dụ với ca không có giờ nghỉ trưa, màn hình dùng giờ kết thúc trên phiếu về sớm. Đó là mốc để đối soát công theo đơn, không có nghĩa bạn đã bấm Chấm ra đúng giờ đang hiển thị.",
+    "alternativeQuestionsVi": [
+      "bảng công hiển thị giờ ra theo đơn thay vì giờ checkout?",
+      "đơn xin về sớm đã duyệt lấy giờ nào hiện trên bảng công?"
+    ],
+    "tags": [
+      "đơn về sớm",
+      "giờ ra thực tế",
+      "đối soát công"
+    ]
+  },
+  {
+    "id": "vi-2216",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không tạo được một đợt nghỉ từ 31/12 đến 2/1 năm sau trong Cài đặt ngày nghỉ?",
+    "answerVi": "Ngày bắt đầu và ngày kết thúc của một bản ghi ngày nghỉ phải cùng năm, đồng thời ngày kết thúc không được trước ngày bắt đầu. Hãy tách thành hai bản ghi, một cho phần tháng 12 và một cho phần tháng 1. Bật Áp dụng hàng năm không bỏ qua điều kiện cùng năm khi lưu.",
+    "tags": [
+      "cài đặt ngày nghỉ",
+      "cùng năm",
+      "nghỉ qua năm"
+    ],
+    "alternativeQuestionsVi": [
+      "Khai nghỉ từ cuối năm sang đầu năm bị báo không cùng năm, sửa thế nào?",
+      "Tích Áp dụng hàng năm có cho lưu một kỳ nghỉ vắt qua ngày 1/1 không?"
+    ]
+  },
+  {
+    "id": "vi-2217",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Áp dụng hàng năm cho ngày nghỉ thì Getfly lấy ngày nào vào năm sau?",
+    "answerVi": "Khi thống kê công theo tháng, ngày nghỉ lặp được áp lại theo ngày và tháng đã chọn, lấy năm của kỳ đang xem. Ví dụ, đặt ngày 15/6 lặp hàng năm thì kỳ tháng 6 năm sau đối chiếu ngày 15/6, không tìm cùng thứ trong tuần. Nếu không bật lặp, bản ghi chỉ xét khoảng ngày gốc.",
+    "tags": [
+      "cài đặt ngày nghỉ",
+      "áp dụng hàng năm",
+      "thống kê công"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày nghỉ lặp hàng năm bám ngày tháng hay cùng thứ như năm trước?",
+      "Đã tạo ngày nghỉ 15/6, tháng 6 năm sau có nhận tự động không?"
+    ]
+  },
+  {
+    "id": "vi-2218",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo ngày nghỉ cho một phòng ban khác nhưng báo “Tên ngày nghỉ đã tồn tại” là vì sao?",
+    "answerVi": "Khi tạo mới, Getfly kiểm tra tên trùng với bản ghi ngày nghỉ còn hiệu lực, không giới hạn kiểm tra theo phòng ban. Chọn một phòng khác hoặc đổi năm không làm tên đó thành tên mới. Nếu dùng chung một lịch, mở bản ghi hiện có để kiểm tra phạm vi áp dụng; nếu cần bản riêng, đặt tên khác.",
+    "tags": [
+      "cài đặt ngày nghỉ",
+      "trùng tên",
+      "phòng ban"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai phòng ban có thể đặt hai kỳ nghỉ cùng tên trong cài đặt không?",
+      "Đổi ngày sang năm sau mà vẫn báo trùng tên ngày nghỉ, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-2219",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo ngày nghỉ tên khác và phòng khác, vì sao vẫn báo trùng thời gian?",
+    "answerVi": "Khi tạo, Getfly kiểm tra khoảng ngày với các lịch nghỉ còn hiệu lực theo quy tắc cùng ngày hoặc lặp hàng năm. Phép kiểm tra này không dùng phòng ban để tách các đợt trùng. Hai đợt một lần từ ngày 9 đến 10 và từ ngày 10 đến 11 trong cùng tháng, cùng năm, có chung ngày 10. Nếu hai phòng thực sự dùng chung khoảng nghỉ, cân nhắc thêm chúng vào một bản ghi áp dụng.",
+    "tags": [
+      "cài đặt ngày nghỉ",
+      "trùng thời gian",
+      "ngày bắt đầu và kết thúc"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tên kỳ nghỉ nhưng ngày bắt đầu vẫn trùng ngày cuối của kỳ cũ, có bị báo trùng không?",
+      "Hai phòng không giống nhau mà sao không tạo được lịch nghỉ chồng ngày?"
+    ]
+  },
+  {
+    "id": "vi-2220",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn phòng ban cha trong Phòng ban áp dụng của ngày nghỉ có tự tính cho phòng ban con không?",
+    "answerVi": "Không trong phép đối chiếu ngày nghỉ khi lập thống kê công. Nếu không bật Áp dụng cho tất cả phòng ban, hệ thống đối chiếu phòng ban của nhân viên với đúng danh sách phòng đã chọn. Hãy chọn thêm từng phòng con cần áp dụng hoặc dùng tùy chọn tất cả nếu cả công ty áp dụng.",
+    "tags": [
+      "cài đặt ngày nghỉ",
+      "phòng ban áp dụng",
+      "phòng ban con"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên phòng con không thấy ngày nghỉ đã thiết lập cho phòng cha, kiểm tra gì?",
+      "Chỉ tick phòng mẹ ở cấu hình ngày nghỉ là có hiệu lực cả phòng trực thuộc chưa?"
+    ]
+  },
+  {
+    "id": "vi-2221",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể đặt hai khung giờ cho cùng thứ Hai trong một ca làm không?",
+    "answerVi": "Trong một ca, mỗi thứ chỉ được chọn vào một dòng khung giờ. Khi thứ Hai đã thuộc dòng đầu, ô thứ Hai của dòng khác bị khóa. Muốn chuyển thứ Hai sang khung khác, bỏ chọn ở dòng cũ rồi chọn ở dòng mới. Mỗi dòng giữ lại phải có ít nhất một ngày trong tuần.",
+    "tags": [
+      "cài đặt ca làm",
+      "lịch theo thứ",
+      "khung giờ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chọn thứ Hai ở dòng ca cũ, sao ô thứ Hai trên dòng mới bị mờ?",
+      "Chuyển một thứ trong tuần sang khung giờ khác của cùng ca thao tác thế nào?"
+    ]
+  },
+  {
+    "id": "vi-2222",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một nhân viên có ca 8:00–12:00, gán thêm ca 12:00–16:00 cùng thứ có bị báo trùng giờ không?",
+    "answerVi": "Không chỉ vì hai ca chạm mốc 12:00. Khi kiểm tra trùng ca đã gán cho cùng người và cùng thứ, hai khoảng phải có thời gian giao nhau. Ca mới bắt đầu đúng lúc ca cũ kết thúc không giao nhau; nếu bắt đầu lúc 11:30 thì có giao và có thể bị báo trùng, dù tên ca khác.",
+    "tags": [
+      "cài đặt ca làm",
+      "trùng lịch",
+      "gán nhân viên"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai ca cùng người nối tiếp đúng một mốc giờ có bị xem là trùng không?",
+      "Chồng nhau 30 phút vào cùng thứ nhưng tên ca khác, sao không gán được cho nhân viên?"
+    ]
+  },
+  {
+    "id": "vi-2224",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Công chuẩn theo thiết lập khác gì công chuẩn theo ca trên cấu hình ca làm?",
+    "answerVi": "Trong bước tính công chuẩn từ cấu hình ca, Công chuẩn theo thiết lập dùng số công đã nhập và yêu cầu số đó lớn hơn 0. Công chuẩn theo ca đếm các ngày làm theo lịch tuần trong khoảng đang tính rồi cộng số công của từng ngày được tính. Đây là công chuẩn của ca, không phải số công thực tế nhân viên đã làm.",
+    "tags": [
+      "cài đặt ca làm",
+      "công chuẩn",
+      "lịch tuần"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn công chuẩn cố định thì số ngày làm của các tháng khác nhau có tự đổi giá trị đã nhập không?",
+      "Đặt Công chuẩn theo ca và Công chuẩn theo thiết lập, Getfly lấy con số ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2225",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn đổi người áp dụng của một ca từ nhân viên A sang B thì có cần xóa ca cũ không?",
+    "answerVi": "Không cần. Mở sửa đúng ca, bỏ A và chọn B trong Đối tượng áp dụng, rồi lưu. Thay đổi này chỉ sửa danh sách nhân viên của ca đang mở, không chuyển các ca khác của A sang B. Đây là sửa cấu hình nhóm người áp dụng, không phải phiếu đổi ca cho một ngày riêng lẻ.",
+    "tags": [
+      "cài đặt ca làm",
+      "đối tượng áp dụng",
+      "đổi người được gán"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi người dùng của ca đang có thì chỉnh Đối tượng áp dụng hay phải tạo ca khác?",
+      "Bỏ A thêm B vào một ca có chuyển tất cả lịch của A qua B không?"
+    ]
+  },
+  {
+    "id": "vi-2226",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Tắt công tắc Bật/Tắt của ca làm có đưa ca vào bộ lọc Đã xóa không?",
+    "answerVi": "Không. Công tắc đổi trạng thái sử dụng nhưng không xóa bản ghi ca. Bộ lọc Đã xóa chỉ hiện các ca đã dùng thao tác xóa; ca tắt nhưng chưa bị xóa vẫn có thể ở danh sách Hoạt động với công tắc tắt. Nếu muốn dùng lại ca chưa xóa, bật công tắc thay vì tìm nút Khôi phục.",
+    "tags": [
+      "cài đặt ca làm",
+      "bật tắt",
+      "ca đã xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Ca đã tắt sao vẫn nằm trong danh sách Hoạt động?",
+      "Tạm ngưng một ca làm rồi bật lại thì có phải vào mục Đã xóa để khôi phục không?"
+    ]
+  },
+  {
+    "id": "vi-2227",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục ca làm đã xóa có tự gán lại những nhân viên từng thuộc ca không?",
+    "answerVi": "Không. Khi xóa thành công, hệ thống bỏ các lượt gán nhân viên của ca đó. Khôi phục đưa bản ghi ca trở lại nhưng không tự gán lại những người trước đó. Mở ca vừa khôi phục, kiểm tra Đối tượng áp dụng và công tắc Bật/Tắt trước khi dùng lại.",
+    "tags": [
+      "cài đặt ca làm",
+      "khôi phục",
+      "gán lại nhân viên"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã khôi phục ca sao danh sách nhân viên của ca bị trống?",
+      "Lấy lại ca làm đã xóa thì có cần chọn lại người từng được phân vào ca không?"
+    ]
+  },
+  {
+    "id": "vi-2229",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể để trống mã nhân sự khi thêm hồ sơ mới không?",
+    "answerVi": "Có. Nếu để trống, Getfly sinh mã theo mẫu mã hồ sơ nhân sự đã cấu hình. Nếu chưa có mẫu riêng, hệ thống dùng mã mặc định gồm tiền tố, năm hiện tại và số thứ tự. Nếu nhập mã trên biểu mẫu, riêng bước sinh mã không thay mã đó.",
+    "tags": [
+      "hồ sơ nhân sự",
+      "mã nhân sự",
+      "tạo hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo nhân viên mới mà công ty chưa cấp mã thì Getfly có tự đánh mã không?",
+      "Nếu đã điền mã nhân sự thì hệ thống có ghi đè bằng mã tự sinh không?"
+    ]
+  },
+  {
+    "id": "vi-2230",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thêm hồ sơ mới chưa cấp tài khoản, vì sao vẫn báo chức vụ quản lý trong phòng đã có người?",
+    "answerVi": "Khi tạo hồ sơ ở một vị trí quản lý, Getfly kiểm tra cả tài khoản còn hiệu lực đang giữ vị trí đó và hồ sơ nhân sự đã gắn cùng phòng, cùng chức vụ. Vì vậy đừng chỉ tìm trong Quản lý người dùng; kiểm tra cả danh sách Hồ sơ nhân sự để xác định ai đang được gán.",
+    "tags": [
+      "hồ sơ nhân sự",
+      "chức vụ quản lý",
+      "phòng ban"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa tạo tài khoản đăng nhập mà vẫn không chọn được vai trò quản lý đã có người là sao?",
+      "Hồ sơ quản lý đã có nhưng không tìm ra người dùng tương ứng, cần xem ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2231",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đính kèm bằng cấp khi tạo hoặc sửa hồ sơ mà không lưu được, cần điền mục nào?",
+    "answerVi": "Trong biểu mẫu hồ sơ nhân sự, nếu gửi kèm tệp bằng cấp, chọn Trình độ học vấn trước khi lưu. Nếu chưa có thông tin để chọn, lưu hồ sơ chưa kèm tệp rồi cập nhật cả hai mục khi đã xác minh.",
+    "tags": [
+      "hồ sơ nhân sự",
+      "bằng cấp",
+      "trình độ học vấn"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải chứng chỉ lên hồ sơ mới rồi sao Getfly hỏi thêm trình độ học vấn?",
+      "Chỉ gửi tệp bằng cấp mà bỏ trống trình độ được không?"
+    ]
+  },
+  {
+    "id": "vi-2232",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn có tham gia bảo hiểm trên hồ sơ nhân sự nhưng chưa có số, vì sao không lưu được?",
+    "answerVi": "Khi bạn đánh dấu đã có bảo hiểm xã hội, Getfly yêu cầu nhập thông tin bảo hiểm, trong đó có số bảo hiểm xã hội. Hãy bổ sung số đúng trên hồ sơ hoặc sửa lại lựa chọn tham gia nếu nhập nhầm; không dùng số tạm chỉ để lưu.",
+    "tags": [
+      "hồ sơ nhân sự",
+      "bảo hiểm xã hội",
+      "kiểm tra dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đánh dấu có bảo hiểm xã hội mà chưa nhập mã số có lưu hồ sơ được không?",
+      "Hồ sơ nhân sự báo thiếu số bảo hiểm dù đã chọn có tham gia thì sửa mục nào?"
+    ]
+  },
+  {
+    "id": "vi-2233",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Sửa hồ sơ sang Nghỉ chế độ một ngày, ngày bắt đầu và ngày kết thúc có thể giống nhau không?",
+    "answerVi": "Ở màn sửa hồ sơ, Nghỉ chế độ yêu cầu cả ngày bắt đầu và ngày kết thúc. Hai mốc có thể cùng ngày; Getfly chặn khi ngày bắt đầu sau ngày kết thúc. Không dùng ô Nghỉ việc từ ngày để thay một trong hai mốc này.",
+    "tags": [
+      "hồ sơ nhân sự",
+      "nghỉ chế độ",
+      "mốc ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ chế độ chỉ một ngày phải nhập đủ hai mốc à?",
+      "Lưu Nghỉ chế độ báo ngày không hợp lệ thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-2234",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thêm chức vụ và ngày vào mục Thông tin công việc có đổi luôn vị trí hiện tại không?",
+    "answerVi": "Mục Thông tin công việc lưu một dòng về phòng, vị trí và khoảng thời gian của hồ sơ. Thêm hoặc sửa dòng ở đây không phải thao tác điều chuyển phòng hay đổi chức vụ hiện tại của tài khoản. Nếu cần cập nhật vị trí đang dùng, thực hiện điều chuyển ở Quản lý người dùng.",
+    "tags": [
+      "quá trình công tác",
+      "chức vụ",
+      "điều chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập một lần bổ nhiệm vào Thông tin công việc có tự chuyển phòng tài khoản không?",
+      "Muốn lưu quá trình công tác cũ mà không đổi phòng đang làm thì nhập ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2235",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hai bảng lương cùng tháng chỉ trùng một phòng ban thì có thể lưu cả hai không?",
+    "answerVi": "Không. Khi tạo bảng lương, Getfly kiểm tra từng phòng trong tháng và năm đã chọn. Chỉ một phòng đã thuộc bảng lương còn hiệu lực cùng kỳ cũng làm lần tạo bị chặn, dù tên hai bảng khác nhau. Hãy bỏ phòng trùng khỏi bảng mới hoặc mở bảng hiện có cho phòng đó.",
+    "tags": [
+      "bảng lương",
+      "phòng ban",
+      "trùng kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt tên khác mà thêm bảng lương vẫn báo trùng phòng ban, vì sao?",
+      "Bảng mới chọn hai phòng, một phòng đã có bảng lương cùng kỳ thì sửa ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2236",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chỉ có hồ sơ nhân sự nhưng chưa gắn người dùng thì có vào bảng lương khi tạo không?",
+    "answerVi": "Khi tạo bảng lương, Getfly lấy người dùng còn hiệu lực trong các phòng đã chọn và có liên kết hồ sơ nhân sự. Hồ sơ đứng riêng chưa đủ để sinh dòng. Với người đã có dòng, trạng thái Đang làm việc và Thử việc được đặt hiển thị mặc định; các trạng thái khác không được bật hiển thị mặc định trong lần tạo này.",
+    "tags": [
+      "bảng lương",
+      "nhân sự mới",
+      "danh sách lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Có tên trong Hồ sơ nhân sự mà sao lập bảng lương không thấy người mới?",
+      "Getfly lập danh sách bảng lương từ hồ sơ hay tài khoản gắn hồ sơ?"
+    ]
+  },
+  {
+    "id": "vi-2237",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhân viên đã xóa tài khoản nhưng cần tính lương tháng cuối, mở ở đâu?",
+    "answerVi": "Trong Cài đặt hiển thị bảng lương của đúng phòng, chọn Đã xóa, bật Hiển thị cho người cần xử lý rồi lưu. Nếu đủ quyền sửa, Getfly có thể tạo dòng lương cho tài khoản đã xóa thuộc phòng của bảng mà không khôi phục đăng nhập. Chỉ đổi trạng thái hồ sơ sang Đã nghỉ việc không đồng nghĩa tài khoản nằm trong tab Đã xóa.",
+    "tags": [
+      "bảng lương",
+      "nhân viên đã xóa",
+      "tháng cuối"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy người vừa bị xóa tài khoản trong danh sách Đang sử dụng của bảng lương thì làm sao?",
+      "Muốn thêm lại dòng lương cho người đã xóa mà không mở lại tài khoản có được không?"
+    ]
+  },
+  {
+    "id": "vi-2238",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Tắt Hiển thị của một người trong bảng lương có xóa số liệu lương đã tính không?",
+    "answerVi": "Không. Cài đặt hiển thị chỉ đổi việc dòng xuất hiện trong đúng phòng và kỳ lương đang sửa. Nó không xóa dữ liệu của dòng hay thay đổi kỳ khác. Có thể bật lại tại Cài đặt hiển thị bảng lương nếu quyền và trạng thái bảng còn cho phép.",
+    "tags": [
+      "bảng lương",
+      "ẩn hiện dòng",
+      "kỳ lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỡ ẩn một dòng lương thì có thể bật lại ở đúng kỳ không?",
+      "Ẩn người khỏi bảng lương tháng này có làm mất dòng lương tháng trước không?"
+    ]
+  },
+  {
+    "id": "vi-2239",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chỉ đổi tên bảng lương rồi bấm Cập nhật có tự lấy thêm nhân viên mới vào phòng cũ không?",
+    "answerVi": "Không theo thao tác sửa thông tin bảng lương. Luồng sửa này chỉ chuẩn bị lại danh sách người khi danh sách phòng ban thay đổi; đổi tên hoặc ghi chú không kích hoạt bước đó. Trước khi xử lý người mới, kiểm tra liên kết hồ sơ, phòng trên tài khoản và kỳ lương đang xem.",
+    "tags": [
+      "bảng lương",
+      "nhân sự mới",
+      "cập nhật danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu lại bảng lương nhưng giữ nguyên danh sách phòng, vì sao người mới chưa được thêm?",
+      "Cập nhật mô tả bảng lương có chạy lại danh sách người được tính không?"
+    ]
+  },
+  {
+    "id": "vi-2240",
+    "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu kỳ lương có hợp đồng cũ và mới ghi đè ngày hiệu lực nhau, Getfly chia mốc tính thế nào?",
+    "answerVi": "Trong phép tính lương, Getfly xếp các hợp đồng giao với kỳ theo ngày hiệu lực. Khi gặp hợp đồng sau, phần tính theo hợp đồng trước dừng ở ngày liền trước ngày hiệu lực mới. Ví dụ hợp đồng mới có hiệu lực ngày 16 thì mốc tính của hợp đồng trước là ngày 15; bước này không sửa ngày hết hạn trên hồ sơ hợp đồng.",
+    "tags": [
+      "bảng lương",
+      "hợp đồng nhân sự",
+      "ngày hiệu lực"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng mới có hiệu lực ngày 16, hợp đồng cũ vẫn ghi đến ngày 25 thì phần tính lương cũ đến ngày nào?",
+      "Hai hợp đồng đang cùng hiệu lực trong một đoạn của tháng có tính cả hai cho cùng ngày không?"
+    ]
+  },
+  {
+    "id": "vi-2241",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao số lượt Không chăm sóc trong chi tiết lịch đi tuyến thấp hơn số lượt còn chờ?",
+    "answerVi": "Mục Không chăm sóc ở chi tiết lịch đi tuyến đếm các lượt đã lưu ở trạng thái Đã hủy của điểm khách trên tuyến đó. Lượt Chờ thực hiện vẫn là lịch dự kiến và không được cộng vào ô này. Muốn xem các lượt chưa đến, lọc Chờ thực hiện trong danh sách lượt đi tuyến.",
+    "tags": [
+      "đi tuyến",
+      "trạng thái lượt",
+      "không chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô Không chăm sóc ở chi tiết tuyến có tính lượt chờ không?",
+      "Vì sao số lượt Chưa chăm sóc trong chi tiết lịch đi tuyến thấp hơn số lượt còn chờ?"
+    ]
+  },
+  {
+    "id": "vi-2242",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong lượt đi tuyến, vì sao tab Email hoặc SMS có mẫu mà không có lịch sử gửi của khách?",
+    "answerVi": "Các tab Email và SMS ở chi tiết lượt tuyến hiển thị phần chọn mẫu, không hiện bảng lịch sử theo từng tin. Muốn kiểm tra thư hoặc SMS đã gửi, mở hồ sơ khách và vào tab Email hoặc SMS tương ứng. Mở được mẫu không có nghĩa khách đã nhận tin.",
+    "tags": [
+      "đi tuyến",
+      "mẫu email",
+      "lịch sử SMS"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem tin đã gửi ở tab SMS của lượt DMS hay trên hồ sơ khách?",
+      "Tab Email trong điểm ghé chỉ có mẫu, xem thư đã gửi ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2243",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Doanh số của một lượt đi tuyến và Tổng doanh thu trong chi tiết lấy cùng phạm vi không?",
+    "answerVi": "Không. Doanh số của một lượt lấy tiền thực của đơn bán gắn với lượt đó. Ô Tổng doanh thu trong phần thông tin khách trên tuyến cộng tiền thực của các đơn bán gắn với các lượt của cùng điểm khách trên tuyến. Đơn không gắn lượt hoặc lượt thuộc tuyến khác không phải số của điểm này.",
+    "tags": [
+      "đi tuyến",
+      "tổng doanh thu",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở một lượt DMS sao tổng doanh số ở khung khách cao hơn doanh số dòng lượt?",
+      "Doanh số của lượt đang xem khác doanh số của cả điểm khách trên tuyến thế nào?"
+    ]
+  },
+  {
+    "id": "vi-2244",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách có đơn và báo giá trong CRM, vì sao tab liên quan của lượt đi tuyến vẫn trống?",
+    "answerVi": "Tab Đơn hàng liên quan và Báo giá liên quan chỉ lấy chứng từ gắn với chính lượt đi tuyến đang mở. Việc chứng từ thuộc cùng khách không đủ để nó xuất hiện ở đây. Kiểm tra đúng lượt đã ghi nhận hoặc mở các tab chứng từ của hồ sơ để xem toàn bộ chứng từ mình có quyền truy cập.",
+    "tags": [
+      "đi tuyến",
+      "đơn hàng liên quan",
+      "báo giá liên quan"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao đơn bán của đúng khách không nằm trong lượt ghé DMS?",
+      "Tab Báo giá liên quan trên lượt tuyến có lấy hết báo giá của khách không?"
+    ]
+  },
+  {
+    "id": "vi-2245",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Chuyển cả tuyến sang Đã dừng chăm sóc có đổi các lượt đã hoàn thành thành Đã hủy không?",
+    "answerVi": "Không. Trạng thái Đã dừng chăm sóc thuộc tuyến, không ghi đè các lượt đã lưu thành Đã hủy. Khi tuyến dừng, các thao tác đến, rời, hoàn thành và đánh dấu không chăm sóc trên lượt không hiện theo điều kiện của tuyến đang chăm sóc. Muốn tra kết quả cũ, vẫn đối chiếu trạng thái từng lượt.",
+    "tags": [
+      "đi tuyến",
+      "dừng chăm sóc",
+      "trạng thái tuyến"
+    ],
+    "alternativeQuestionsVi": [
+      "Dừng tuyến DMS có xóa kết quả các lượt đã hoàn thành không?",
+      "Nút trạng thái của cả tuyến có hủy luôn các lần ghé đã ghi nhận không?"
+    ]
+  },
+  {
+    "id": "vi-2246",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao không thấy ô Tạo lịch chăm sóc khách hàng tiềm năng khi sửa hồ sơ đã có?",
+    "answerVi": "Ô Tạo lịch chăm sóc khách hàng tiềm năng nằm ở màn tạo mới khách và chỉ hiện khi có quyền thêm lịch chăm sóc. Ở màn sửa khách đã có, ô đó không hiển thị; lưu sửa hồ sơ không phải thao tác kích hoạt kịch bản tạo khách mới.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách tiềm năng",
+      "thêm khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa hồ sơ khách cũ có hiện tùy chọn lập lịch lúc tạo khách không?",
+      "Ai thấy ô Tạo lịch chăm sóc khách hàng tiềm năng khi nhập khách mới?"
+    ]
+  },
+  {
+    "id": "vi-2247",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thể lùi Hoạt động cuối của khách xuống trước mốc hiện có để ghi lại một cuộc trao đổi cũ không?",
+    "answerVi": "Không. Khi ghi nhận Hoạt động cuối thủ công, mốc mới không được sớm hơn mốc hiện có và không được nằm trong tương lai. Ghi nội dung trao đổi cũ riêng trong phần trao đổi nếu cần lưu lịch sử, thay vì thay hoạt động gần nhất bằng mốc cũ.",
+    "tags": [
+      "hoạt động cuối",
+      "ngày tương tác",
+      "hồ sơ khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao sửa ngày tương tác gần nhất xuống hôm qua thì bị từ chối?",
+      "Ngày của Hoạt động cuối có được cũ hơn mốc trên hồ sơ hoặc sau hôm nay không?"
+    ]
+  },
+  {
+    "id": "vi-2248",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Điền nội dung trong Hoạt động cuối của hồ sơ có tạo thêm một bản ghi cuộc gọi không?",
+    "answerVi": "Không. Lưu Hoạt động cuối thủ công cập nhật ngày và nội dung trên hồ sơ, đồng thời ghi nhật ký trên hồ sơ khi có nội dung. Thao tác này không tạo dòng trong Nhật ký tổng đài và cũng không gửi email hay SMS cho khách.",
+    "tags": [
+      "hoạt động cuối",
+      "ghi chú",
+      "nhật ký tổng đài"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật hoạt động gần nhất bằng tay có tự sinh cuộc gọi hay tin nhắn không?",
+      "Tôi ghi chú đã gọi cho khách trong Hoạt động cuối, bản ghi nằm ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2249",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Báo cáo Khách hàng tương tác trong kỳ mới mở, vì sao chưa thấy Email, SMS hay Thảo luận?",
+    "answerVi": "Màn này mặc định chọn Công việc và Cuộc gọi. Mở bộ chọn loại tương tác để thêm Email, SMS hoặc Thảo luận rồi xem lại kỳ và nhân viên đã chọn. ZNS không phải một lựa chọn trong bộ lọc này.",
+    "tags": [
+      "hiệu suất công việc",
+      "khách hàng tương tác trong kỳ",
+      "bộ lọc tương tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo tương tác nhân viên mặc định chọn những kênh nào?",
+      "Muốn xem SMS và email trong Khách hàng tương tác trong kỳ thì bật ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-2250",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Email gửi thứ Hai nhưng chỉ đến thứ Năm mới được ghi nhận đã đọc, báo cáo Khách hàng tương tác trong kỳ lấy ngày nào?",
+    "answerVi": "Dòng Email đủ điều kiện khi thư đã gửi thành công, đã được ghi nhận đọc, gắn khách và do nhân viên được chọn tạo. Màn Khách hàng tương tác trong kỳ xét và hiển thị theo ngày gửi, tức thứ Hai trong ví dụ, không theo ngày đọc như biểu đồ đọc thư.",
+    "tags": [
+      "hiệu suất công việc",
+      "khách hàng tương tác trong kỳ",
+      "email đã đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong báo cáo tương tác nhân viên, thư gửi tuần trước đọc tuần sau thuộc tuần nào?",
+      "Ngày tương tác Email tính theo lúc đọc hay lúc gửi trong hiệu suất công việc?"
+    ]
+  },
+  {
+    "id": "vi-2251",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tổng đài có cuộc gọi đến đã nghe máy, vì sao báo cáo Khách hàng tương tác trong kỳ không liệt kê?",
+    "answerVi": "Mục Cuộc gọi của báo cáo này lấy cuộc gọi đi được nghe máy, gắn khách hàng, của nhân viên và thời gian đã chọn. Cuộc gọi đến hoặc cuộc gọi lỡ vẫn có thể xuất hiện ở Nhật ký tổng đài nhưng không thuộc các tương tác Cuộc gọi của báo cáo này.",
+    "tags": [
+      "hiệu suất công việc",
+      "khách hàng tương tác trong kỳ",
+      "cuộc gọi đến"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cuộc gọi đến có trên hồ sơ nhưng không tính vào tương tác của nhân viên?",
+      "Báo cáo tương tác trong kỳ có đưa cuộc gọi lỡ vào phần Cuộc gọi không?"
+    ]
+  },
+  {
+    "id": "vi-2252",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Việc bắt đầu trước kỳ và kết thúc trong kỳ, vì sao xuất hiện trong báo cáo tương tác với ngày ngoài bộ lọc?",
+    "answerVi": "Phần Công việc lọc theo ngày bắt đầu hoặc ngày kết thúc rơi trong kỳ, còn ngày hiển thị trên dòng là ngày bắt đầu. Vì vậy việc bắt đầu tuần trước, kết thúc tuần này vẫn có thể xuất hiện với ngày của tuần trước nếu chưa hủy, có gắn khách và giao cho nhân viên đang xem.",
+    "tags": [
+      "hiệu suất công việc",
+      "ngày công việc",
+      "khách hàng tương tác trong kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách hàng tương tác trong kỳ sao có dòng Công việc mang ngày trước kỳ?",
+      "Báo cáo tương tác lọc việc theo ngày kết thúc nhưng hiển thị ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-2253",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "A tạo công việc gắn khách rồi giao B xử lý, mục Công việc của báo cáo tương tác ghi cho ai?",
+    "answerVi": "Dòng Công việc thuộc nhân viên nhận việc là B, không mặc định thuộc A là người tạo. Việc phải còn hiệu lực, chưa hủy, có gắn hồ sơ khách và có ngày bắt đầu hoặc kết thúc trong khoảng lọc.",
+    "tags": [
+      "hiệu suất công việc",
+      "giao việc",
+      "khách hàng tương tác trong kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hiệu suất tương tác ghi việc cho người giao hay người thực hiện?",
+      "Tạo việc chăm sóc cho đồng nghiệp thì báo cáo công việc tương tác của ai có dòng đó?"
+    ]
+  },
+  {
+    "id": "vi-2254",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhật ký hệ thống trên hồ sơ khách có được đưa vào mục Thảo luận của báo cáo tương tác không?",
+    "answerVi": "Không. Mục Thảo luận lấy bình luận của nhân viên đang được xem trên hồ sơ khách trong kỳ. Nhật ký tự động như dòng hệ thống ghi thay đổi dữ liệu không phải bình luận do người dùng gửi và không được tính theo mục này.",
+    "tags": [
+      "hiệu suất công việc",
+      "thảo luận",
+      "nhật ký hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo tương tác có lấy ghi chú hệ thống hay chỉ bình luận thật của nhân viên?",
+      "Đã có dòng nhật ký tự động trên hồ sơ mà báo cáo Thảo luận không thấy, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-2255",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Một khách có ba hoạt động thuộc các kênh đang lọc, bảng Khách hàng tương tác trong kỳ hiển thị thế nào?",
+    "answerVi": "Bảng nhóm theo hồ sơ khách: tên khách xuất hiện một lần, bên cạnh có các dòng hoạt động đủ điều kiện. Ba hoạt động có thể nằm dưới cùng một khách; không đọc ba dòng đó thành ba khách khác nhau.",
+    "tags": [
+      "hiệu suất công việc",
+      "khách hàng tương tác trong kỳ",
+      "nhóm hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo tương tác có gộp các email và cuộc gọi dưới một khách không?",
+      "Một hồ sơ có nhiều dòng tương tác trong báo cáo nhân viên có nghĩa bị trùng khách không?"
+    ]
+  },
+  {
+    "id": "vi-2256",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi soạn Email Marketing vừa chọn khách vừa thêm liên hệ cụ thể, số xác nhận cộng thế nào?",
+    "answerVi": "Màn soạn lấy số hồ sơ khách từ các nguồn đã chọn, sau đó cộng số liên hệ được thêm riêng có ô email không rỗng. Ví dụ bước đếm trả 8 hồ sơ và có 2 liên hệ được thêm riêng có email thì hộp xác nhận hiện 10. Đây là số dự kiến, không phải số thư gửi thành công hay số địa chỉ duy nhất đã nhận.",
+    "tags": [
+      "Email Marketing",
+      "liên hệ",
+      "số người nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Số trên hộp xác nhận gửi email có cộng các liên hệ được chọn riêng không?",
+      "Chọn 8 khách và 2 liên hệ có email rồi soạn thư, vì sao màn xác nhận báo 10?"
+    ]
+  },
+  {
+    "id": "vi-2257",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiến dịch email gửi thành công 100 thư, có 12 thư được nhấp link, trong đó có người nhấp nhiều lần: tỷ lệ nhấp là bao nhiêu?",
+    "answerVi": "Lần tính lại của Chiến dịch Email đếm số thư có ít nhất một lượt nhấp và chia cho số thư gửi thành công. Trường hợp này là 12%, không cộng các lần nhấp lặp trên cùng thư và không lấy số thư đã đọc làm mẫu số. Nếu chưa có thư gửi thành công, tỷ lệ hiển thị 0%.",
+    "tags": [
+      "chiến dịch Email",
+      "nhấp liên kết",
+      "tỷ lệ nhấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm cùng link nhiều lần có làm tăng tỷ lệ nhấp của chiến dịch Email không?",
+      "Tỷ lệ nhấp email lấy số thư gửi thành công hay số thư được mở làm mẫu số?"
+    ]
+  },
+  {
+    "id": "vi-2258",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Tính lại thống kê của chiến dịch Email có phát thư mới tới khách không?",
+    "answerVi": "Không. Tính lại thống kê đọc các thư của chiến dịch và cập nhật số tổng, gửi thành công, lỗi, đọc, nhấp và hủy đăng ký đã ghi nhận. Việc này không gửi thư mới, khác nút Gửi lại. Dùng Tính lại khi cần đối chiếu số liệu mà không muốn liên hệ lại khách.",
+    "tags": [
+      "chiến dịch Email",
+      "tính lại thống kê",
+      "gửi lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại chiến dịch Email có giống gửi lại chiến dịch không?",
+      "Muốn làm mới chỉ số chiến dịch thư mà không gửi lại thì làm sao?"
+    ]
+  },
+  {
+    "id": "vi-2259",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Danh sách Hủy đăng ký nhận email hiện tên khách, có nghĩa mọi liên hệ của khách đó đã hủy không?",
+    "answerVi": "Không. Màn Hủy đăng ký nhận email trong Email Marketing hiển thị theo hồ sơ khách có liên hệ đã hủy. Một liên hệ hủy đủ để hồ sơ đó vào danh sách; không suy ra tất cả liên hệ của cùng hồ sơ đều đã hủy. Khi cần xác nhận, đối chiếu trạng thái của từng người liên hệ.",
+    "tags": [
+      "Email Marketing",
+      "hủy đăng ký nhận email",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Một người liên hệ từ chối email, danh sách hủy đăng ký có đại diện cả công ty không?",
+      "Vì sao hiện cả tên hồ sơ khách trong danh sách hủy nhận khi chỉ một liên hệ hủy?"
+    ]
+  },
+  {
+    "id": "vi-2260",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Trong danh sách Email Marketing, bộ lọc Chưa đọc có chứa cả thư Chưa gửi không?",
+    "answerVi": "Không. Bộ lọc Chưa đọc chỉ lấy thư đã gửi thành công mà CRM chưa ghi nhận người nhận đọc. Thư đang chờ gửi không vào Chưa đọc; dùng bộ lọc Chưa gửi để kiểm tra nhóm đó.",
+    "tags": [
+      "Email Marketing",
+      "chưa đọc",
+      "chưa gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Email chưa tới giờ hẹn có nằm trong tab Chưa đọc không?",
+      "Tìm thư đã gửi nhưng chưa được mở thì chọn Chưa đọc hay Chưa gửi?"
+    ]
+  },
+  {
+    "id": "vi-2261",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao ngày lọc Email Marketing không khớp ngày tôi soạn thư?",
+    "answerVi": "Danh sách Email Marketing lọc theo Thời gian gửi, không theo ngày tạo bản soạn hay ngày người nhận mở. Với thư hẹn, thử chọn khoảng chứa giờ hẹn; kiểm tra cột trạng thái riêng để biết thư đã gửi hay chỉ đang chờ.",
+    "tags": [
+      "Email Marketing",
+      "thời gian gửi",
+      "bộ lọc ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm email marketing theo ngày soạn hay theo giờ gửi trên bộ lọc?",
+      "Thư tạo hôm qua hẹn ngày mai thì danh sách Email Marketing lọc ở mốc nào?"
+    ]
+  },
+  {
+    "id": "vi-2262",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Bộ đếm trong ô soạn SMS Unicode báo bao nhiêu đoạn cho nội dung 80 ký tự?",
+    "answerVi": "Trong màn soạn này, chế độ Unicode cho 70 ký tự nếu chỉ có một đoạn. Khi cần ghép đoạn, hai đoạn chứa tổng 134 ký tự theo bộ đếm trên màn hình, nên 80 ký tự hiện 2 đoạn và còn 54 ký tự trong hai đoạn. Đây là dự tính khi soạn, không phải số tin đã gửi hoặc hóa đơn của nhà mạng.",
+    "tags": [
+      "SMS",
+      "Unicode",
+      "số đoạn"
+    ],
+    "alternativeQuestionsVi": [
+      "SMS có dấu dài 80 ký tự, màn soạn báo một hay hai đoạn?",
+      "Bộ đếm SMS Unicode tính giới hạn ghép đoạn như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-2263",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Soạn SMS có dấu rồi bỏ chọn gửi Unicode thì nội dung đã nhập có đổi không?",
+    "answerVi": "Có. Nếu cấu hình cho phép chọn Unicode, lúc bỏ chọn, màn soạn chuyển nội dung hiện có sang dạng không dấu. Bật lại Unicode giữ nội dung đang có, không khôi phục dấu bị bỏ; hãy rà nội dung hoặc dán lại bản có dấu nếu cần.",
+    "tags": [
+      "SMS",
+      "Unicode",
+      "tiếng Việt có dấu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt rồi bật lại Unicode khi soạn SMS có giữ nguyên dấu tiếng Việt không?",
+      "Đổi SMS sang không Unicode có sửa ngay phần nội dung đã gõ không?"
+    ]
+  },
+  {
+    "id": "vi-2264",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi sang Brandname khác trong SMS, vì sao mất lựa chọn Gửi tin nhắn quảng cáo?",
+    "answerVi": "Màn soạn chỉ hiện Gửi tin nhắn quảng cáo với Brandname được cấu hình hỗ trợ. Khi chuyển sang tên gửi không hỗ trợ, màn hình bỏ lựa chọn quảng cáo đang có. Kiểm tra Brandname đã chọn trước khi xác nhận hoặc nhờ quản trị viên kiểm tra cấu hình gửi được phép.",
+    "tags": [
+      "SMS quảng cáo",
+      "Brandname",
+      "cấu hình gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Brandname nào mới hiện ô gửi quảng cáo trong SMS?",
+      "Chọn tên gửi SMS khác thì thiết lập quảng cáo có giữ nguyên không?"
+    ]
+  },
+  {
+    "id": "vi-2265",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số xác nhận khi soạn đợt SMS có phải số đoạn SMS sẽ bị tính cước không?",
+    "answerVi": "Không. Khi xác nhận đợt, màn hình hỏi số đối tượng từ hồ sơ khách, bộ lọc, nhóm hoặc chiến dịch đã chọn. Bộ đếm số đoạn đặt cạnh nội dung là phép ước tính khác và tính theo độ dài. Muốn đối soát, xem từng dòng gửi và số đoạn của nó, không dùng số xác nhận làm hóa đơn.",
+    "tags": [
+      "đợt SMS",
+      "số xác nhận",
+      "số đoạn"
+    ],
+    "alternativeQuestionsVi": [
+      "Hộp xác nhận báo 25 SMS nhưng bộ đếm nội dung là 2 đoạn, hai số này khác gì?",
+      "Số chọn người gửi trong đợt SMS có phải số đoạn tính tiền không?"
+    ]
+  },
+  {
+    "id": "vi-2266",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "SMS báo gửi không thành công, xem nguyên nhân mà không cần bấm Gửi lại ở đâu?",
+    "answerVi": "Mở Danh sách SMS, tìm theo số nhận hoặc chiến dịch, rồi chọn Thất bại để xem cột lý do. Dòng có thể hiển thị lý do nhà cung cấp hoặc thông báo tin không đủ điều kiện gửi. Đọc lý do và kiểm tra lại số nhận, nội dung hay cấu hình đã dùng trước khi quyết định gửi lại.",
+    "tags": [
+      "Danh sách SMS",
+      "lý do thất bại",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem lỗi của một SMS cụ thể mà không phát lại tin thì vào đâu?",
+      "Tab SMS Đã gửi không hiện nguyên nhân, cần chuyển sang bộ lọc nào?"
+    ]
+  },
+  {
+    "id": "vi-2267",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Gửi lại một dòng ZNS, thấy báo thành công thì khách đã nhận tin lần nữa chưa?",
+    "answerVi": "Chưa thể kết luận. Gửi lại đưa dòng về Chờ gửi và xóa kết quả cũ để hệ thống xử lý lại. Mở lại Danh sách ZNS và xem kết quả mới của đúng số nhận; thông báo thao tác thành công không phải xác nhận khách đã nhận hoặc đọc.",
+    "tags": [
+      "Danh sách ZNS",
+      "gửi lại",
+      "chờ gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi lại ZNS báo lưu thành công, trạng thái thật xem ở đâu?",
+      "Sau khi gửi lại ZNS, tại sao tin trở về Chờ gửi thay vì Đã gửi?"
+    ]
+  },
+  {
+    "id": "vi-2268",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Đợt ZNS hiện Gửi xong nhưng một số khách trong đợt vẫn có tin Chờ gửi, có mâu thuẫn không?",
+    "answerVi": "Không. Ở danh sách đợt ZNS, Gửi xong cho biết hệ thống đã tạo xong các tin riêng của đợt. Từng tin vẫn có trạng thái riêng, có thể còn Chờ gửi, Đang gửi hoặc lỗi. Muốn xác nhận kết quả của khách, tra đúng số nhận trong Danh sách ZNS.",
+    "tags": [
+      "đợt ZNS",
+      "gửi xong",
+      "trạng thái tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi xong ở cấp đợt ZNS có bảo đảm mọi tin cá nhân đã gửi không?",
+      "Sao đợt ZNS đã hoàn thành mà một số tin riêng vẫn đang chờ xử lý?"
+    ]
+  },
+  {
+    "id": "vi-2269",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao một đợt ZNS thực tế có tổng số tin lớn hơn tổng số khách trong danh sách đợt?",
+    "answerVi": "Tổng khách đếm hồ sơ khách riêng biệt, còn tổng số tin đếm các dòng tin sinh ra từ đợt. Một hồ sơ có thể có nhiều dòng nếu chọn gửi tới nhiều người liên hệ hoặc thêm số trên hồ sơ. Ví dụ một khách có hai liên hệ có số phù hợp có thể hiện một khách và hai tin. Đây là số liệu của đợt đã tạo, không phải số dự kiến trước xác nhận.",
+    "tags": [
+      "đợt ZNS",
+      "tổng số khách",
+      "tổng số tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Đợt ZNS hiện 1 khách nhưng 2 tin thì có nhất thiết là trùng hồ sơ không?",
+      "Hai liên hệ thuộc cùng công ty được đếm một khách hay hai tin trong đợt ZNS đã tạo?"
+    ]
+  },
+  {
+    "id": "vi-2270",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao số Thất bại ở đầu Danh sách ZNS có thể lớn hơn số dòng khi lọc tin lỗi?",
+    "answerVi": "Khi xem Tất cả, thẻ Thất bại của danh sách đếm các tin chưa mang trạng thái gửi thành công, có thể gồm cả Chờ gửi hoặc Đang gửi. Bộ lọc trạng thái Thất bại chỉ hiện các dòng lỗi tương ứng. Nếu đang đối soát tin thật sự lỗi, dùng bộ lọc đó rồi xem lý do từng dòng.",
+    "tags": [
+      "Danh sách ZNS",
+      "thất bại",
+      "thống kê gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS còn chờ xử lý có làm tăng số Thất bại tổng hợp không?",
+      "Tại sao bộ lọc lỗi ZNS hiện ít tin hơn con số Thất bại đầu trang?"
+    ]
+  },
+  {
+    "id": "vi-2271",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tích Gửi đến khách hàng trong ZNS khác Gửi đến liên hệ chính ở số điện thoại nào?",
+    "answerVi": "Gửi đến khách hàng lấy số điện thoại trên hồ sơ khách. Gửi đến liên hệ chính lấy số ghi trên người liên hệ chính; chọn gửi tới mọi liên hệ sẽ lấy các liên hệ hợp lệ có số. Khi chọn đồng thời số hồ sơ và liên hệ, có thể sinh nhiều dòng tin; đối chiếu số ở Danh sách ZNS.",
+    "tags": [
+      "ZNS",
+      "liên hệ chính",
+      "số nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS gửi vào số công ty hay số cá nhân của liên hệ chính?",
+      "Chọn Gửi đến khách hàng và Gửi đến liên hệ khác nhau thế nào khi soạn ZNS?"
+    ]
+  },
+  {
+    "id": "vi-2272",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tệp xuất Danh sách ZNS có cột lý do thất bại và nguồn Automation không?",
+    "answerVi": "Có. Tệp Danh sách ZNS có số nhận, nội dung, mã và tên khách, trạng thái, lý do thất bại, chiến dịch, thời gian gửi, Zalo OA gửi và tên Automation nếu có. Dùng ngày và chiến dịch trước khi xuất để dễ đối chiếu; đây là danh sách từng tin, không phải tổng kết đợt.",
+    "tags": [
+      "Danh sách ZNS",
+      "xuất dữ liệu",
+      "lý do thất bại",
+      "Zalo OA"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn đối soát ZNS lỗi theo Zalo OA và Automation, tệp xuất có các cột không?",
+      "Trong Excel xuất từ Danh sách ZNS có thấy lý do gửi lỗi và tên quy trình không?"
+    ]
   }
 ]

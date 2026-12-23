@@ -179,7 +179,7 @@ function assertKnowledgeCoverage(): void {
   assert.equal(createHash('sha256').update(JSON.stringify(stableReleaseQa)).digest('hex'),
     '4793a094dfc539868d3da71a4c45451403190cba77c3d4402a93e2add309afeb',
     'Nội dung đã nghiệm thu trước sáu ngách phải được giữ nguyên.');
-  const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701);
+  const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701 && Number(row.id.slice(3)) <= 2092);
   assert.ok(finalNicheQa.length >= 250, 'Cần ít nhất 250 tình huống mới.');
   assert.equal(new Set(finalNicheQa.map((row) => row.moduleNameVi)).size, 6,
     'Cần đủ sáu ngách phân tích.');
@@ -193,6 +193,15 @@ function assertKnowledgeCoverage(): void {
     assert.ok(fs.existsSync(path.join(resolveViKnowledgeRoot(), 'playbooks', name)),
       'Thiếu cẩm nang nghiệm thu: ' + name);
   }
+  const preOperational = qa.filter((row) => Number(row.id.slice(3)) <= 2092);
+  assert.equal(preOperational.length, 1618, 'Cần giữ đủ hồ sơ hỏi đáp đã nghiệm thu.');
+  assert.equal(createHash('sha256').update(JSON.stringify(preOperational)).digest('hex'),
+    '91ca11ab833a9bee2d8528c32c0ca9b73819999a4c911937e94586ca4302a3a9',
+    'Nội dung 1.618 câu đã duyệt phải nguyên vẹn.');
+  const operational = qa.filter((row) => Number(row.id.slice(3)) >= 2121 && Number(row.id.slice(3)) <= 2280);
+  assert.ok(operational.length >= 120, 'Cần ít nhất 120 câu hỏi thao tác mới.');
+  assert.equal(new Set(operational.map((row) => row.moduleNameVi)).size, 4,
+    'Chưa đủ bốn nhóm tình huống thao tác mới.');
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -788,6 +797,82 @@ const finalNicheProbes: QuestionProbe[] = [
   }
 ];
 
+
+const operationalProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tem quét ở quầy bán lẻ có đúng mã mà hàng không vào giỏ khi con trỏ còn trong ô tìm sản phẩm, vì sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "rời ô tìm kiếm"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Vì sao số lượt Chưa chăm sóc trong chi tiết lịch đi tuyến thấp hơn số lượt còn chờ?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đã hủy"
+      ],
+      [
+        "chờ thực hiện"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Chấm vào trước nửa đêm rồi chấm ra sau 0 giờ, Getfly có tự ghép hai lần chấm vào cùng ca không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "trong ngày hiện tại"
+      ],
+      [
+        "hôm trước không được tự ghép"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Khi nào giỏ hàng biến mất: sau khi cửa hàng ghi nhận đơn hay sau khi chuyển khoản xong?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đặt hàng thành công"
+      ],
+      [
+        "không chờ chuyển khoản"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đợt ZNS hiện Gửi xong nhưng một số khách trong đợt vẫn có tin Chờ gửi, có mâu thuẫn không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đã tạo xong các tin riêng"
+      ],
+      [
+        "tra đúng số nhận"
+      ]
+    ]
+  }
+];
+
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
@@ -865,7 +950,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
