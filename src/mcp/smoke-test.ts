@@ -153,6 +153,18 @@ function assertKnowledgeCoverage(): void {
   // Only a deliberate editorial rebaseline should change previously accepted answers.
   assert.equal(createHash('sha256').update(JSON.stringify(canonical)).digest('hex'),
     'ee928a99a7596baf970d33244fa7a6ab0a2de23a149d2abd00f4727a71a6b7c1', 'Nội dung đã duyệt bị thay đổi.');
+  const matrixBaseline = qa.filter((row) => Number(row.id.slice(3)) <= 958)
+    .map((row) => [row.id, row.moduleNameVi, row.questionType, row.questionVi, row.answerVi, row.tags]);
+  assert.equal(matrixBaseline.length, 843, 'Phải giữ đủ 843 câu trước đợt ma trận.');
+  assert.equal(createHash('sha256').update(JSON.stringify(matrixBaseline)).digest('hex'),
+    'a766807399c7b2f852d31607978e69810af9d2d809761378059cf33375718b54',
+    'Các nội dung hỏi đáp đã duyệt phải giữ nguyên; chỉ bổ sung cách hỏi tương đương.');
+  const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961);
+  assert.ok(matrixQa.length >= 300, 'Phải có ít nhất 300 câu ma trận mới.');
+  assert.equal(new Set(matrixQa.map((row) => row.moduleNameVi)).size, 9,
+    'Kho phải có đủ chín ma trận nghiệp vụ; cách hỏi tương đương được kiểm tra theo từng câu.');
+  assert.ok(fs.existsSync(path.join(resolveViKnowledgeRoot(), 'playbooks/ma-tran-automation-hanh-dong-he-qua.md')),
+    'Thiếu cẩm nang ma trận Automation.');
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -284,6 +296,231 @@ const expansionProbes: QuestionProbe[] = [
     required: [['về 0%'], ['đủ 100%']] },
 ];
 
+
+// Cross-object matrix cases: each assertion distinguishes verified product behavior.
+const matrixProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "automation hành động thêm mới đơn hàng có thể gắn với những hệ quả nào",
+      "limit": 1
+    },
+    "required": [
+      [
+        "gửi thư điện tử"
+      ],
+      [
+        "gửi thông báo"
+      ],
+      [
+        "tạo công việc"
+      ],
+      [
+        "gửi tin nhắn"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Một dòng đơn bán có thể cùng áp giá ưu đãi, tặng quà và tích điểm không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "điểm lấy thành tiền và phần giảm của dòng sau khi tính giá"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "bien dia chi giao hang va dia chi khach tren mau in don ban khac gi",
+      "limit": 1
+    },
+    "required": [
+      [
+        "địa chỉ lưu trên đơn"
+      ],
+      [
+        "địa chỉ trên hồ sơ khách liên kết"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Mẫu ZNS có thể dùng dữ liệu CRM và chữ gõ tay cho các trường khác nhau không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "biến CRM"
+      ],
+      [
+        "nội dung tự nhập"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Duyệt đồng thời hai bước đơn từ, người ở bước thứ hai có phải chờ người bước đầu không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tìm bước chưa xử lý phù hợp người đang thực hiện"
+      ],
+      [
+        "không buộc bước đầu hoàn tất trước"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đã có quyền thêm và xem đơn bán, vì sao menu Bán lẻ POS vẫn không hiện?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bật cài đặt POS"
+      ],
+      [
+        "Bán hàng và Kho"
+      ],
+      [
+        "quyền truy cập Đơn hàng bán"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Một tệp có 1.000 dòng sản phẩm và một dòng tiêu đề, sao nhập sản phẩm báo vượt dù nhập khách vẫn được?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tối đa 999 dòng sản phẩm"
+      ],
+      [
+        "2.000 dòng khách"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "muon google sheet v2 doc lai dong 20 thi dat dong da doc la bao nhieu",
+      "limit": 1
+    },
+    "required": [
+      [
+        "nhập 19"
+      ],
+      [
+        "bắt đầu từ dòng 20"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tạo đơn bán từ báo giá thì hệ thống kế thừa thông tin nào và chọn người phụ trách nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "khách",
+        "khách hàng"
+      ],
+      [
+        "người liên hệ"
+      ],
+      [
+        "người đang thao tác"
+      ],
+      [
+        "kỳ thanh toán mới"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Có 2 chính sách giá thì lấy cái nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chính sách theo từng sản phẩm cụ thể"
+      ],
+      [
+        "dòng chi tiết chính sách tạo mới hơn"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Trong báo cáo thu chi, chuyển 3 triệu nội bộ giữa hai quỹ đang cùng được tính có tăng tổng thu lẫn tổng chi không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "phía gửi góp 3 triệu vào tổng chi"
+      ],
+      [
+        "phía nhận góp 3 triệu vào tổng thu"
+      ],
+      [
+        "triệt tiêu nhau"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tạo mới yêu cầu hỗ trợ có thể nối trực tiếp với những hệ quả nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "gửi thư điện tử"
+      ],
+      [
+        "gửi thông báo"
+      ],
+      [
+        "tạo công việc"
+      ],
+      [
+        "bị chặn ở nút này"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tin SMS soạn cuối tháng nhưng hẹn gửi tháng sau, KPI SMS thành công vào kỳ nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "giờ gửi đã hẹn"
+      ],
+      [
+        "thời điểm tạo"
+      ],
+      [
+        "gửi thành công"
+      ]
+    ]
+  }
+];
+
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
@@ -361,7 +598,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
