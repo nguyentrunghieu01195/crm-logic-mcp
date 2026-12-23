@@ -592,6 +592,12 @@ const NAMED_OVERVIEWS: ReadonlyArray<{pattern:RegExp;doc:string;section?:RegExp}
   {pattern:/\b(?:excel kho|nhap excel phieu nhap|nhap excel kiem kho|nhap excel chuyen kho)\b/,doc:'huong-dan-nhap-excel-va-doi-soat-kho'},
   {pattern:/\b(?:ngan sach|hang muc ngan sach)\b/,doc:'huong-dan-ngan-sach-theo-mau'},
 
+  {pattern:/\bnhap excel khach hang\b/,doc:'huong-dan-nhap-va-doi-soat-khach-hang'},
+  {pattern:/\bmau quy trinh cong viec\b/,doc:'huong-dan-du-an-cong-viec-chi-tiet'},
+  {pattern:/\bkiem ke quy\b/,doc:'huong-dan-thu-chi-quy-va-doi-soat'},
+  {pattern:/\bquy trinh automation\b/,doc:'huong-dan-automation-dieu-kien-hanh-dong'},
+  {pattern:/\bbao cao telesales\b/,doc:'huong-dan-co-hoi-va-bao-cao-ban-hang'},
+  {pattern:/\bthiet lap thong bao\b/,doc:'huong-dan-thong-bao-va-nguoi-dung'},
 
 ];
 const OVERVIEW_WORDS=new Set(['cach','tich','hop','ket','noi','cai','dat','huong','dan','tong','quan','bat','dau','su','dung','lam','the','nao','nhu','gi','la','vao','getfly','crm','dong','bo','khach','hang','tu','lay','du','lieu','ho','tro','chi','toi','minh','xin','cho','biet','thiet','lap','quy','trinh','cac','buoc','co','ban','muon','can','de','va','trien','khai','ve','phan','mem','tren','nhe','a','voi','ra','sao','hay','gioi','thieu','tao','moi','setup','config','cau','hinh','gui','don','van','chuyen','tong','dai','sms','email','v6','goi']);
