@@ -170,10 +170,29 @@ function assertKnowledgeCoverage(): void {
   assert.equal(createHash('sha256').update(JSON.stringify(preNiche)).digest('hex'),
     '98a610ab13f4ec36fc4f8fcb052101679981706ef3f5e7843165e5be0c51b0ae',
     'Không thay đổi câu hỏi, đáp án hoặc biến thể đã nghiệm thu.');
-  const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501);
+  const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501 && Number(row.id.slice(3)) <= 1652);
   assert.ok(nicheQa.length >= 120, 'Cần tối thiểu 120 câu hỏi cho các ngách mới.');
   assert.equal(new Set(nicheQa.map((row) => row.moduleNameVi)).size, 4,
     'Cần đủ bốn ngách hỗ trợ khách hàng.');
+  const stableReleaseQa = qa.filter((row) => Number(row.id.slice(3)) <= 1652);
+  assert.equal(stableReleaseQa.length, 1344, 'Phải giữ đủ 1.344 câu đã nghiệm thu.');
+  assert.equal(createHash('sha256').update(JSON.stringify(stableReleaseQa)).digest('hex'),
+    '4793a094dfc539868d3da71a4c45451403190cba77c3d4402a93e2add309afeb',
+    'Nội dung đã nghiệm thu trước sáu ngách phải được giữ nguyên.');
+  const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701);
+  assert.ok(finalNicheQa.length >= 250, 'Cần ít nhất 250 tình huống mới.');
+  assert.equal(new Set(finalNicheQa.map((row) => row.moduleNameVi)).size, 6,
+    'Cần đủ sáu ngách phân tích.');
+  assert.ok(getTroubleshooting().length >= 150, 'Kho lỗi phải có ít nhất 150 mục.');
+  assert.ok(getSystemSettings().length >= 40, 'Kho cấu hình phải có ít nhất 40 mục.');
+  for (const name of ['bao-cao-thong-ke-va-doi-soat-so-lieu.md',
+    'to-chuc-phong-ban-phan-quyen-va-chuyen-giao.md',
+    'truong-tuy-chinh-va-cai-dat-he-thong.md',
+    'thong-bao-trao-doi-nhat-ky-va-gioi-han-goi.md',
+    'tinh-huong-da-buoc-va-xu-ly-ngoai-le.md']) {
+    assert.ok(fs.existsSync(path.join(resolveViKnowledgeRoot(), 'playbooks', name)),
+      'Thiếu cẩm nang nghiệm thu: ' + name);
+  }
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -603,6 +622,172 @@ const nicheProbes: QuestionProbe[] = [
   }
 ];
 
+
+const finalNicheProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Báo cáo Khách hàng tháng này sao biểu đồ Cộng dồn lớn hơn số khách mới tạo?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "hồ sơ tạo trước kỳ"
+      ],
+      [
+        "ngày tạo"
+      ],
+      [
+        "số liệu thực tế"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Chỉ chỉnh HRM sang nghỉ việc thì khách của người đó có tự chuyển không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "thu hồi các phiên đăng nhập"
+      ],
+      [
+        "không xóa tài khoản"
+      ],
+      [
+        "hay chuyển người phụ trách khách hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "custom field bắt buộc có ẩn khỏi form được không",
+      "limit": 1
+    },
+    "required": [
+      [
+        "hai thiết lập loại trừ nhau"
+      ],
+      [
+        "bỏ bắt buộc trước"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Nhắc tên người chưa thuộc chủ đề trao đổi nội bộ có tự thêm họ vào chủ đề không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không tự thêm"
+      ],
+      [
+        "tham gia chủ đề"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đã đạt số lượng quỹ tối đa, chọn tạo quỹ con có lưu được không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "cũng là tạo quỹ mới"
+      ],
+      [
+        "cùng hạn mức số lượng quỹ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tắt rồi bật lại quy trình trong lúc đơn đang ở bước Chờ có khôi phục lượt đã hẹn trước không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không khôi phục lượt chờ cũ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Đơn bán đã xuất một phần, đã thu tiền và có hạch toán, khách muốn hủy thì kiểm tra theo thứ tự nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đối chiếu hàng đã xuất và nhận trả thực tế"
+      ],
+      [
+        "hoàn khoản đã thu khi đơn còn hiệu lực"
+      ],
+      [
+        "đối chiếu bút toán và kỳ khóa"
+      ],
+      [
+        "chỉ hủy khi trạng thái và quyền cho phép"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_troubleshooting",
+    "args": {
+      "query": "Đã đạt đến số lượng Quỹ tối đa",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tạo quỹ con cũng là tạo quỹ mới"
+      ],
+      [
+        "nhờ quản trị viên kiểm tra giới hạn"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_troubleshooting",
+    "args": {
+      "query": "Chưa cấu hình khoảng thời gian kéo đơn thủ công Haravan",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Haravan"
+      ],
+      [
+        "ngày bắt đầu"
+      ],
+      [
+        "ngày kết thúc"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "bao cao bao hiem thang 13 loi co can tao ho so lai khong",
+      "limit": 1
+    },
+    "required": [
+      [
+        "phạm vi 1 đến 12"
+      ],
+      [
+        "không phải lý do để tạo lại hồ sơ"
+      ]
+    ]
+  }
+];
+
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
@@ -680,7 +865,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

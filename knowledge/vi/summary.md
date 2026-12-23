@@ -1,12 +1,12 @@
 # Kho kiến thức nghiệp vụ Getfly CRM v6
 
 - Phân quyền: 850 quy tắc.
-- Xử lý lỗi: 83 trường hợp.
-- Cài đặt: 11 lựa chọn.
+- Xử lý lỗi: 186 trường hợp.
+- Cài đặt: 50 lựa chọn.
 - Vòng đời: 18 đối tượng.
 - Nguồn tạo và liên kết: 13 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 5 quy tắc tính toán, 25 cẩm nang.
-- Hỏi đáp: 1344 câu.
+- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 5 quy tắc tính toán, 30 cẩm nang.
+- Hỏi đáp: 1618 câu.
 - Nhật ký đối chiếu: 2 mục.
 
 ## Danh mục phân hệ
