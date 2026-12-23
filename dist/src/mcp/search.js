@@ -273,6 +273,12 @@ function searchQaIndex(query) {
     if ((severalPrices && asksChoice) || bareWrongPrice) {
         q = qaField('thứ tự ưu tiên chính sách giá');
     }
+    // Lead assignment percentages are not revenue-share statistics. Require
+    // both an explicit refusal to receive new leads and a percentage context.
+    const refusesLead = /\b(?:tat|bo|khong) (?:nhan|tiep nhan) (?:co hoi|lead)\b/.test(q.normalized);
+    const percentage = /\b(?:ty le|phan tram|phan bo|chia)\b/.test(q.normalized);
+    if (refusesLead && percentage)
+        q = qaField('Tắt nhận cơ hội của một nhân viên nhưng để tỷ lệ chia 10% được không?');
     if (!q.words.size)
         return [];
     const candidates = new Set();
@@ -426,17 +432,44 @@ function googleSheetOverviewHit(query) {
     return { type: 'playbook', titleVi: doc.titleVi, categoryVi: 'Cẩm nang • Tích hợp Google Sheets',
         referenceId: doc.id, summaryVi: summary + '\n\nXem cẩm nang đầy đủ bằng read_doc: ' + doc.id, score: 800 };
 }
+export function isKiotVietSalonTopic(input) {
+    const normalized = normalizeVi(input);
+    return /\bkiotvietsalon\b/.test(normalized) || (isKiotVietTopic(input) && /\bsalon\b/.test(normalized));
+}
+export function matchesKiotVietScope(query, label) {
+    if (isKiotVietSalonTopic(query))
+        return isKiotVietSalonTopic(label);
+    if (isKiotVietTopic(query))
+        return isKiotVietTopic(label) && !isKiotVietSalonTopic(label);
+    return true;
+}
+function salonOverviewHit(query) {
+    if (!isKiotVietSalonTopic(query) || isGoogleSheetTopic(query))
+        return undefined;
+    const remaining = normalizeVi(query).replace(/\bkiotvietsalon\b|\bkiotviet\b|\bsalon\b/g, ' ');
+    const words = new Set(['cach', 'tich', 'hop', 'ket', 'noi', 'cai', 'dat', 'huong', 'dan', 'tong', 'quan', 'bat', 'dau', 'su', 'dung', 'lam', 'the', 'nao', 'nhu', 'gi', 'la', 'vao', 'getfly', 'crm', 'dong', 'bo', 'khach', 'hang', 'tu', 'lay', 'du', 'lieu', 'chi', 'toi', 'minh', 'xin', 'cho', 'biet', 'thiet', 'lap', 'quy', 'trinh', 'cac', 'buoc', 'co', 'ban', 'muon', 'can', 'de', 'va', 'tren', 'voi', 'ra', 'sao', 'gioi', 'thieu', 'don']);
+    if (!remaining.trim().split(/\s+/).filter(Boolean).every(word => words.has(word)))
+        return undefined;
+    const doc = getDiscoverableDocs().find(d => d.id === 'cam-nang-huong-dan-kiotviet-salon');
+    const content = doc && getDocContent(doc.id)?.content;
+    if (!doc || !content)
+        return undefined;
+    return { type: 'playbook', titleVi: doc.titleVi, categoryVi: 'Cẩm nang • KiotViet Salon',
+        referenceId: doc.id, summaryVi: content.replace(/^# [^\n]+\n+/, '').trim(), score: 800 };
+}
 function filterNamedIntegration(query, hits) {
     const kiot = isKiotVietTopic(query), sheet = isGoogleSheetTopic(query);
+    if (isKiotVietSalonTopic(query) && !sheet)
+        return hits.filter(h => isKiotVietSalonTopic(h.titleVi + ' ' + h.categoryVi));
     if (kiot && !sheet)
-        return hits.filter(matchesKiotVietHit);
+        return hits.filter(h => matchesKiotVietHit(h) && !isKiotVietSalonTopic(h.titleVi + ' ' + h.categoryVi));
     if (sheet && !kiot)
         return hits.filter(h => isGoogleSheetTopic(h.titleVi + ' ' + h.categoryVi));
     return hits;
 }
 export function searchKnowledgeScopes(query, scopes, limit) {
     const hits = [];
-    const overview = scopes.includes('playbook') ? googleSheetOverviewHit(query) : undefined;
+    const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query)) : undefined;
     if (overview && !getQaIndex().exact.has(qaField(query).normalized))
         hits.push(overview);
     for (const scope of scopes) {

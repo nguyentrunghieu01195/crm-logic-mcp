@@ -1,12 +1,12 @@
 # Kho kiến thức nghiệp vụ Getfly CRM v6
 
-- Phân quyền: 853 quy tắc.
-- Xử lý lỗi: 190 trường hợp.
+- Phân quyền: 854 quy tắc.
+- Xử lý lỗi: 191 trường hợp.
 - Cài đặt: 54 lựa chọn.
-- Vòng đời: 20 đối tượng.
-- Nguồn tạo và liên kết: 16 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 7 quy tắc tính toán, 47 cẩm nang.
-- Hỏi đáp: 3618 câu.
+- Vòng đời: 21 đối tượng.
+- Nguồn tạo và liên kết: 17 đối tượng.
+- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 9 quy tắc tính toán, 54 cẩm nang.
+- Hỏi đáp: 3803 câu.
 - Nhật ký đối chiếu: 2 mục.
 
 ## Danh mục phân hệ
@@ -27,6 +27,7 @@
 - Cài đặt chung & Tích hợp (Tiện ích nội bộ)
 - Google Sheets (Cài đặt tích hợp)
 - Tiện ích chung (Tiện ích chung)
+- KiotViet Salon (Cài đặt tích hợp)
 - Phòng ban & Sơ đồ tổ chức (Tiện ích nội bộ)
 - Thảo luận & Bình luận (Tiện ích nội bộ)
 - Phân quyền & Xác thực tài khoản (Tiện ích nội bộ)

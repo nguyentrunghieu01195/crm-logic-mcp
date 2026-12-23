@@ -6,7 +6,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, } from './loader.js';
-import { normalizeVi, isKiotVietTopic, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
+import { normalizeVi, isKiotVietTopic, isKiotVietSalonTopic, matchesKiotVietScope, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
     'QUY TẮC TRẢ LỜI:',
@@ -147,7 +147,7 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(12).optional(),
         },
     }, async ({ question, limit }) => {
-        const index = getPermissionRulesIndex().filter(item => !isGoogleSheetTopic(question) || isGoogleSheetTopic(item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi));
+        const index = getPermissionRulesIndex().filter(item => (!isGoogleSheetTopic(question) || isGoogleSheetTopic(item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)) && (!isKiotVietSalonTopic(question) || matchesKiotVietScope(question, item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)));
         const tokens = tokenizeVi(question);
         const ranked = index
             .map((item) => {
@@ -222,7 +222,7 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(12).optional(),
         },
     }, async ({ topic, limit }) => {
-        const index = getBusinessRulesIndex().filter((r) => (!isKiotVietTopic(topic) || isKiotVietTopic(r.entityVi + ' ' + r.titleVi)) && (!isGoogleSheetTopic(topic) || isGoogleSheetTopic(r.entityVi + ' ' + r.titleVi + ' ' + r.moduleNameVi)));
+        const index = getBusinessRulesIndex().filter((r) => matchesKiotVietScope(topic, r.entityVi + ' ' + r.titleVi + ' ' + r.moduleNameVi) && (!isGoogleSheetTopic(topic) || isGoogleSheetTopic(r.entityVi + ' ' + r.titleVi + ' ' + r.moduleNameVi)));
         const tokens = tokenizeVi(topic);
         const scored = index
             .map((item) => {
@@ -318,17 +318,23 @@ export function createCrmLogicMcpServer() {
         },
     }, async ({ moduleName, keyword }) => {
         const qNorm = normalizeVi(moduleName);
+        if (isKiotVietSalonTopic(moduleName + ' ' + (keyword ?? ''))) {
+            const doc = getDocContent('cam-nang-huong-dan-kiotviet-salon');
+            if (doc)
+                return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, 4000) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
+        }
         if (isGoogleSheetTopic(moduleName + ' ' + (keyword ?? ''))) {
             const doc = getDocContent('cam-nang-huong-dan-tich-hop-google-sheets');
             if (doc)
                 return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, 4000) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
         }
-        const mods = getModulesDirectory();
+        const mods = getModulesDirectory().filter(m => !isKiotVietTopic(moduleName) || matchesKiotVietScope(moduleName, m.nameVi));
         const matched = mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
             mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
         if (!matched || isKiotVietTopic(keyword ?? '')) {
             const term = keyword ? normalizeVi(keyword) : '';
-            const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) => (normalizeVi(d.titleVi).includes(qNorm) || (isKiotVietTopic(keyword ?? '') && isKiotVietTopic(d.titleVi))) &&
+            const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) => matchesKiotVietScope(moduleName + ' ' + (keyword ?? ''), d.titleVi) &&
+                (normalizeVi(d.titleVi).includes(qNorm) || (isKiotVietTopic(keyword ?? '') && isKiotVietTopic(d.titleVi))) &&
                 (!term || normalizeVi([d.titleVi, ...d.headingsVi, d.summaryVi].join(' ')).includes(term))) : [];
             if (guides.length > 0) {
                 return textResult([`# Cẩm nang nghiệp vụ: ${moduleName}`, '',
@@ -401,7 +407,7 @@ export function createCrmLogicMcpServer() {
     }, async ({ query, limit }) => {
         const tokens = tokenizeVi(query);
         const matches = getDataFieldGroups()
-            .filter(grp => !isGoogleSheetTopic(query) || isGoogleSheetTopic(grp.moduleNameVi + ' ' + grp.titleVi))
+            .filter(grp => (!isGoogleSheetTopic(query) || isGoogleSheetTopic(grp.moduleNameVi + ' ' + grp.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, grp.moduleNameVi + ' ' + grp.titleVi)))
             .map((grp) => ({
             grp,
             score: scoreViMatch(query, tokens, `${grp.titleVi} ${grp.moduleNameVi}`, `${grp.descriptionVi} ${grp.fieldsVi.join(' ')}`),
@@ -438,7 +444,7 @@ export function createCrmLogicMcpServer() {
         const tokens = tokenizeVi(query);
         const matches = getAutomations()
             .filter(auto => !isGoogleSheetTopic(query) || isGoogleSheetTopic(auto.moduleNameVi + ' ' + auto.triggerEventVi))
-            .filter((a) => !isKiotVietTopic(query) || isKiotVietTopic(a.moduleNameVi + ' ' + a.triggerEventVi))
+            .filter((a) => matchesKiotVietScope(query, a.moduleNameVi + ' ' + a.triggerEventVi))
             .map((auto) => ({
             auto,
             score: scoreViMatch(query, tokens, `${auto.triggerEventVi} ${auto.moduleNameVi}`, `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`),
@@ -474,7 +480,7 @@ export function createCrmLogicMcpServer() {
     }, async ({ query, limit }) => {
         const tokens = tokenizeVi(query);
         const matches = getScreens()
-            .filter(sc => !isGoogleSheetTopic(query) || isGoogleSheetTopic(sc.screenNameVi))
+            .filter(sc => (!isGoogleSheetTopic(query) || isGoogleSheetTopic(sc.screenNameVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, sc.screenNameVi)))
             .map((sc) => ({
             sc,
             score: scoreViMatch(query, tokens, `${sc.screenNameVi} ${sc.featureGroupVi}`, `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`),
@@ -521,7 +527,7 @@ export function createCrmLogicMcpServer() {
             d,
             score: isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi) ? 500 : scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`),
         }))
-            .filter((x) => x.score > 0 && (!isGoogleSheetTopic(query) || isGoogleSheetTopic(x.d.titleVi)))
+            .filter((x) => x.score > 0 && (!isGoogleSheetTopic(query) || isGoogleSheetTopic(x.d.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, x.d.titleVi)))
             .sort((a, b) => b.score - a.score)
             .slice(0, 15);
         if (matches.length === 0) {

@@ -237,6 +237,12 @@ function assertKnowledgeCoverage(): void {
   const phase4Qa = qa.filter(row => Number(row.id.slice(3)) >= 5501 && Number(row.id.slice(3)) <= 5687);
   assert.equal(phase4Qa.length, 186); // vi-5611 được hợp nhất vào vi-5449 để không trùng ý định.
   assert.ok(phase4Qa.every(row => row.alternativeQuestionsVi?.length === 2));
+  const prePhase5 = qa.filter(row => Number(row.id.slice(3)) <= 5687);
+  assert.equal(prePhase5.length, 3618);
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase5)).digest('hex'), 'e12e2c11d5b6baf4ee23b85d90d88b81a60416088f4ea578fcfd1fcc255390f6', 'Không thay đổi nội dung đã nghiệm thu đến đợt 4.');
+  const phase5Qa = qa.filter(row => Number(row.id.slice(3)) >= 5701 && Number(row.id.slice(3)) <= 5885);
+  assert.equal(phase5Qa.length, 185);
+  assert.ok(phase5Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
   const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
   assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
   assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3278,6 +3284,35 @@ const catalogProbes: QuestionProbe[] = [
   }
 ];
 
+
+const salonProbes:QuestionProbe[] = [
+  {tool:'search_qa',args:{query:'Nhân viên không nhận lead thì phần trăm phân bổ là bao nhiêu?',limit:1},firstTitleIncludes:'Tắt nhận cơ hội của một nhân viên',required:[['0%'],['100%']]},
+  {tool:'search_logic',args:{query:'Bỏ nhận cơ hội thì đặt tỷ lệ chia thế nào?',limit:1},firstTitleIncludes:'Tắt nhận cơ hội của một nhân viên',required:[['0%'],['100%']]},
+
+  {tool:'search_qa',args:{query:'huong dan tich hop kiot viet salon',limit:1},firstTitleIncludes:'Hướng dẫn kết nối và đối soát KiotViet Salon',required:[['Tên cửa hàng'],['23:59'],['50 yêu cầu']]},
+  {tool:'search_logic',args:{query:'cách kết nối KiotViet Salon vào Getfly',limit:1},firstTitleIncludes:'Hướng dẫn kết nối và đối soát KiotViet Salon',required:[['Mã bảo mật'],['KiotViet Salon']]},
+  {tool:'get_module_guide',args:{moduleName:'KiotViet Salon'},required:[['Tên cửa hàng'],['đối soát']]},
+  {tool:'ask_business_permission',args:{question:'Ai có quyền kết nối KiotViet Salon?',limit:1},required:[['KiotViet Salon'],['Truy cập quản trị']]},
+  {tool:'ask_business_rules',args:{topic:'Công thức chiết khấu dòng KiotViet Salon',limit:1},required:[['Mức giảm mỗi đơn vị'],['Số lượng']],forbiddenPhrases:['Giảm tiền âm']},
+  {tool:'search_screens',args:{query:'KiotViet Salon',limit:1},required:[['Tích hợp phần mềm khác'],['KiotViet Salon']]},
+  {tool:'search_automations',args:{query:'Lịch lấy hóa đơn KiotViet Salon',limit:1},required:[['23:59'],['50 yêu cầu']]},
+  {tool:'search_data_fields',args:{query:'Thông tin khách hàng sản phẩm KiotViet Salon',limit:1},required:[['Loại khách'],['Đơn giá']]},
+  {tool:'ask_creation_sources',args:{query:'Đơn Getfly từ hóa đơn KiotViet Salon',limit:1},required:[['Hóa đơn KiotViet Salon'],['Sản phẩm']]},
+  {tool:'search_qa',args:{query:'kiotviet đồng bộ hóa đơn',limit:4},required:[['KiotViet']],forbiddenPhrases:['KiotViet Salon']},
+];
+function phase5Probes():QuestionProbe[] {
+  const ranges = [[5701, 5717], [5718, 5743], [5744, 5771], [5772, 5801], [5802, 5829], [5830, 5858], [5859, 5885]];
+  const qa=getQuestionAnswers();const out:QuestionProbe[]=[];
+  for (const [firstId,lastId] of ranges) {
+    const rows=qa.filter(row=>Number(row.id.slice(3)) >= firstId! && Number(row.id.slice(3)) <= lastId!);
+    for (const row of [rows[0]!,rows[Math.floor(rows.length/2)]!,rows[rows.length-1]!]) {
+      out.push({tool:'search_qa',args:{query:row.alternativeQuestionsVi![0]!,limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,90)]]});
+      out.push({tool:'search_logic',args:{query:normalizeVi(row.alternativeQuestionsVi![1]!),limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,90)]]});
+    }
+  }
+  return out;
+}
+
 function aliasProbes(): QuestionProbe[] {
   const out: QuestionProbe[] = [];
   for (const rows of getNewQaGroups().values()) {
@@ -3372,7 +3407,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
