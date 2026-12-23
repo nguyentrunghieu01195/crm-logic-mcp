@@ -2,52 +2,58 @@
 
 > Author: Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
 
-MCP Server (Streamable HTTP) triển khai trên **Vercel**, phục vụ các trợ lý AI (Cursor, Claude, Antigravity, ChatGPT, chatbot CSKH...) tra cứu **logic nghiệp vụ Getfly CRM v6 hoàn toàn bằng tiếng Việt** cho khách hàng, CSKH và BA.
+MCP Server (Streamable HTTP) phục vụ các trợ lý AI (Cursor, Claude, Antigravity, VS Code, chatbot CSKH...) tra cứu **logic nghiệp vụ Getfly CRM v6 hoàn toàn bằng tiếng Việt** cho khách hàng, CSKH và BA.
 
 - **Bảo mật tuyệt đối**: Repository này **chỉ chứa MCP Server và dữ liệu mô tả nghiệp vụ tiếng Việt (`knowledge/vi/`)** — không chứa mã nguồn sản phẩm, không chứa cấu trúc code hay bộ parser.
+- **Triển khai linh hoạt**: Hỗ trợ chạy trực tiếp trên **Node.js VPS / Pterodactyl Panel** lẫn **Vercel**.
 
 ---
 
-## 1. Các công cụ MCP (Tools)
+## 1. Triển khai lên Node.js VPS / Pterodactyl Panel
 
-| Tool | Mục đích |
-| --- | --- |
-| `ask_business_permission` | Trả lời "Ai có quyền tạo/sửa/xóa/duyệt/xem X?", điều kiện bắt buộc & ngoại lệ |
-| `ask_business_rules` | Trả lời công thức tính toán (số dư đầu kỳ quỹ, tồn quỹ, công nợ...), điều kiện hợp lệ & quy tắc chặn |
-| `search_logic` | Tìm kiếm tổng hợp toàn bộ kho logic nghiệp vụ tiếng Việt |
-| `get_system_overview` | Tổng quan phạm vi kiến thức & ngày cập nhật gần nhất |
-| `list_modules` | Danh sách các phân hệ nghiệp vụ |
-| `get_module_guide` | Cẩm nang phân quyền & quy tắc của 1 phân hệ |
-| `search_statuses` | Tra cứu các loại phiếu, nguồn hạch toán, phân loại trạng thái |
-| `search_data_fields` | Giải thích ý nghĩa các trường thông tin trên màn hình / chứng từ |
-| `search_automations` | Xem tác động tự động khi phát sinh thao tác nghiệp vụ |
-| `search_screens` | Tra cứu quyền truy cập & phân hệ cần bật cho từng màn hình |
-| `search_docs` / `read_doc` | Tìm và đọc tài liệu nghiệp vụ sản phẩm |
-| `get_recent_changes` | Xem tóm tắt các thay đổi nghiệp vụ gần đây |
+### Bước 1: Đẩy repo lên Git (Private Repo)
+```bash
+git remote add origin <YOUR_GIT_REPO_URL>
+git push -u origin main
+```
 
----
-
-## 2. Deploy lên Vercel
-
-1. Đẩy repository này lên Git (Private Repo):
-   ```bash
-   git remote add origin <YOUR_GIT_REPO_URL>
-   git push -u origin main
+### Bước 2: Cấu hình trên Panel Pterodactyl (Node.js)
+1. Trong tab **Cài đặt / Startup**:
+   - **Git Repo Address**: `<YOUR_GIT_REPO_URL>`
+   - **Branch**: `main`
+   - **Auto Update / Git Pull**: Bật (nếu có) + điền Git Username & Access Token.
+   - **Startup Command** (hoặc `MAIN FILE`):
+     - Cách chuẩn (nhẹ RAM nhất): `npm install && npm run build && npm start`
+     - Hoặc nếu Panel mặc định chạy `node index.js`: chỉ cần chạy `npm install && npm run build` trước (hoặc đổi Startup thành `npm run build && node index.js`).
+2. Tạo file `.env` trên máy chủ (hoặc nhập vào mục Biến môi trường của Panel):
+   ```env
+   NODE_ENV=production
+   HOST=0.0.0.0
+   PORT=25700
+   MCP_API_KEY=<chuỗi secret ngẫu nhiên mạnh>
+   AUTO_GIT_PULL_MINUTES=60
+   GIT_BRANCH=main
    ```
-2. Import vào **Vercel Dashboard** (Framework Preset: **Other**).
-3. Thêm biến môi trường:
-   - `MCP_API_KEY`: `<chuỗi secret ngẫu nhiên mạnh>`
-4. Bấm **Deploy** và kiểm tra `GET https://<your-domain>.vercel.app/health`.
+   *(Server tự ưu tiên đọc `SERVER_PORT` do Pterodactyl cấp, fallback sang `PORT` hoặc `25700`.)*
+
+### Bước 3: Kiểm tra hoạt động
+- Health check: `GET http://185.181.63.86:25700/health`
+- MCP Endpoint: `http://185.181.63.86:25700/mcp`
+- Tự cập nhật ngay lập tức không cần restart (zero-downtime):
+  ```bash
+  curl -X POST http://185.181.63.86:25700/admin/sync \
+    -H "Authorization: Bearer <MCP_API_KEY>"
+  ```
 
 ---
 
-## 3. Kết nối AI Client
+## 2. Kết nối AI Client (Cursor / Antigravity / Claude / VS Code)
 
 ```json
 {
   "mcpServers": {
     "getfly-crm-logic": {
-      "url": "https://<your-domain>.vercel.app/mcp",
+      "url": "http://185.181.63.86:25700/mcp",
       "headers": {
         "Authorization": "Bearer <MCP_API_KEY>"
       }
@@ -56,13 +62,16 @@ MCP Server (Streamable HTTP) triển khai trên **Vercel**, phục vụ các tr�
 }
 ```
 
+*(Nếu AI client dạng Web yêu cầu HTTPS, trỏ một tên miền qua Cloudflare Tunnel / Reverse Proxy HTTPS về `http://185.181.63.86:25700`.)*
+
 ---
 
-## 4. Kiểm thử local
+## 3. Kiểm thử local
 
 ```bash
 npm install
 npm run typecheck
+npm run build
 npm run test:mcp
-npm run dev:mcp
+npm start
 ```

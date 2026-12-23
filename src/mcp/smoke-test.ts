@@ -16,7 +16,7 @@ import {
   getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers,
   getSystemSettings, getTroubleshooting, resolveViKnowledgeRoot,
 } from './loader.js';
-import { normalizeVi } from './search.js';
+import { normalizeVi, searchKnowledgeScopes, searchVietnameseLogic } from './search.js';
 import { createCrmLogicMcpServer } from './server.js';
 
 interface JsonRpcResponse {
@@ -202,6 +202,15 @@ function assertKnowledgeCoverage(): void {
   assert.ok(operational.length >= 120, 'Cần ít nhất 120 câu hỏi thao tác mới.');
   assert.equal(new Set(operational.map((row) => row.moduleNameVi)).size, 4,
     'Chưa đủ bốn nhóm tình huống thao tác mới.');
+  const beforeBulk = qa.filter((row) => Number(row.id.slice(3)) <= 2272);
+  assert.equal(beforeBulk.length, 1760, 'Cần giữ đủ câu hỏi trước đợt mở rộng theo lô.');
+  assert.equal(createHash('sha256').update(JSON.stringify(beforeBulk)).digest('hex'),
+    'ce63bb545c74a6e8c559247f8e3410cf17836d501f915c9e89de93065718aa0d',
+    'Nội dung 1.760 câu đã nghiệm thu phải giữ nguyên.');
+  const bulkQa = qa.filter((row) => Number(row.id.slice(3)) >= 2301 && Number(row.id.slice(3)) <= 3299);
+  assert.ok(bulkQa.length >= 150, 'Lô mở rộng thiếu câu hỏi đã xác minh.');
+  assert.equal(new Set(bulkQa.map((row) => row.moduleNameVi)).size, 5,
+    'Lô mở rộng thiếu nhóm nghiệp vụ.');
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -873,6 +882,83 @@ const operationalProbes: QuestionProbe[] = [
   }
 ];
 
+
+const bulkProbes: QuestionProbe[] = [
+  {"tool":"search_qa","args":{"query":"Muốn một khách có ba người liên hệ trong cùng tệp thì có điền lại mã khách ba lần không?","limit":1},"required":[["dòng khách gần nhất phía trên"]]},
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Chỉ đổi người duyệt ở một bước kho hiện có, không thêm hay đổi thứ tự bước, các phiếu chờ cũ có tự chạy lại quy trình không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không tự đặt lại quy trình"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Bảng cân đối tài khoản có cộng số ghi trực tiếp ở tài khoản cha vào số của các tài khoản con không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "cộng số của các tài khoản con"
+      ],
+      [
+        "không cộng thêm số ghi trực tiếp trên tài khoản cha"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Trong báo cáo chiến dịch, vì sao Đơn hàng trong kỳ có thể hiện ngày đơn ngoài khoảng lọc?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "ngày tạo đơn"
+      ],
+      [
+        "ngày ghi trên đơn"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Trong thẻ Tin nhắn riêng trên web, vì sao đã đính kèm tệp mà vẫn thấy yêu cầu nhập nội dung?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "kiểm tra có nội dung chữ trước khi gửi"
+      ],
+      [
+        "không suy rằng mọi màn hình nhắn tin"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tệp nằm ở thùng rác Drive sao không hiện khi tìm đúng tên trên Getfly?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "loại tệp trong thùng rác"
+      ],
+      [
+        "danh sách thư mục thông thường"
+      ]
+    ]
+  }
+];
+
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
@@ -894,9 +980,29 @@ function aliasProbes(): QuestionProbe[] {
   return out;
 }
 
+function assertExactQaRetrieval(): void {
+  const owned = new Map<string, string>();
+  let checked = 0;
+  for (const row of getQuestionAnswers()) {
+    for (const phrase of [row.questionVi, ...(row.alternativeQuestionsVi ?? [])]) {
+      const key = normalizeVi(phrase);
+      assert.ok(!owned.has(key), 'Câu hỏi trùng sau chuẩn hóa: ' + row.id + ' và ' + owned.get(key));
+      owned.set(key, row.id);
+      const unaccented = phrase.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replaceAll('Đ', 'D');
+      assert.equal(searchKnowledgeScopes(unaccented, ['qa_bank'], 1)[0]?.referenceId, row.id,
+        'Câu không dấu phải đứng đầu trong kho hỏi đáp.');
+      assert.equal(searchVietnameseLogic(unaccented, 'all', 1)[0]?.referenceId, row.id,
+        'Câu không dấu phải đứng đầu trong tìm kiếm tổng hợp.');
+      checked++;
+    }
+  }
+  console.log('[PASS] ' + checked + ' câu và cách hỏi không dấu ở cả hai chế độ tìm kiếm trực tiếp');
+}
+
 async function run(): Promise<void> {
   assertTypesAndPackaging();
   assertKnowledgeCoverage();
+  assertExactQaRetrieval();
   process.env.MCP_API_KEY = 'smoke-test-secret-token';
 
   const srv = http.createServer(async (req, res) => {
@@ -950,7 +1056,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

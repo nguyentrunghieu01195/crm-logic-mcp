@@ -1,13 +1,17 @@
 {
   "name": "crm-logic-mcp",
-  "version": "2.0.0",
-  "description": "Pure Vietnamese Business Logic MCP Server for Getfly CRM v6, deployed on Vercel.",
+  "version": "3.0.0",
+  "description": "Pure Vietnamese Business Logic MCP Server for Getfly CRM v6 (VPS / Pterodactyl / Vercel ready).",
   "author": "Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>",
   "private": true,
   "type": "module",
+  "main": "index.js",
   "scripts": {
+    "build": "tsc",
+    "start": "node index.js",
+    "start:tsx": "tsx src/mcp/http-server.ts",
     "typecheck": "tsc --noEmit",
-    "dev:mcp": "tsx src/mcp/local-server.ts",
+    "dev:mcp": "tsx src/mcp/http-server.ts",
     "test:mcp": "tsx src/mcp/smoke-test.ts"
   },
   "engines": {

@@ -51,8 +51,37 @@ export function resolveViKnowledgeRoot(): string {
 
 const jsonCache = new Map<string, unknown>();
 const textCache = new Map<string, string>();
+let lastManifestMtimeMs = 0;
+let lastFreshnessCheckMs = 0;
+
+export function clearKnowledgeCache(): void {
+  jsonCache.clear();
+  textCache.clear();
+  lastManifestMtimeMs = 0;
+  lastFreshnessCheckMs = 0;
+}
+
+function ensureFreshCache(): void {
+  const now = Date.now();
+  if (now - lastFreshnessCheckMs < 3000) {
+    return;
+  }
+  lastFreshnessCheckMs = now;
+  const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
+  try {
+    const stat = fs.statSync(manifestPath);
+    if (lastManifestMtimeMs > 0 && stat.mtimeMs !== lastManifestMtimeMs) {
+      jsonCache.clear();
+      textCache.clear();
+    }
+    lastManifestMtimeMs = stat.mtimeMs;
+  } catch {
+    // Ignore when manifest is absent
+  }
+}
 
 function readJsonCached<T>(relativePath: string, fallback: T): T {
+  ensureFreshCache();
   const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
   if (jsonCache.has(fullPath)) {
     return jsonCache.get(fullPath) as T;
@@ -66,6 +95,7 @@ function readJsonCached<T>(relativePath: string, fallback: T): T {
 }
 
 function readTextCached(relativePath: string): string | null {
+  ensureFreshCache();
   const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
   if (textCache.has(fullPath)) {
     return textCache.get(fullPath) ?? null;
