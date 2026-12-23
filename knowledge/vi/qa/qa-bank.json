@@ -17220,7 +17220,7 @@
     "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
     "questionType": "Nguồn tạo",
     "questionVi": "Khách gửi form Ladipage mà không có chiến dịch hợp lệ thì Getfly nhận được gì?",
-    "answerVi": "Khi nhận lượt gửi từ Ladipage, Getfly vẫn tìm hoặc tạo hồ sơ khách hàng. Cơ hội chỉ được tạo nếu lượt gửi được gắn với một chiến dịch hợp lệ và đáp ứng quy định của chiến dịch. Nếu thấy khách mà không thấy cơ hội, kiểm tra chiến dịch được gửi kèm trước.",
+    "answerVi": "Ladipage vẫn xử lý hồ sơ khách khi không có chiến dịch hợp lệ: nếu tìm được khách trùng thì dùng lại, nếu không tìm thấy thì có thể tạo mới khi dữ liệu hợp lệ. Không phát sinh cơ hội từ lượt gửi không có chiến dịch hợp lệ. Kiểm tra riêng hồ sơ và chiến dịch đã gửi kèm.",
     "tags": [
       "ladipage",
       "khách hàng",
@@ -22379,7 +22379,7 @@
     "moduleNameVi": "Cơ cấu tổ chức, nhân sự và chuyển giao",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Đánh dấu Đã nghỉ việc trong hồ sơ nhân sự có xóa tài khoản và bàn giao khách hàng luôn không?",
-    "answerVi": "Không. Khi hồ sơ liên kết chuyển sang Đã nghỉ việc, hệ thống thu hồi các phiên đăng nhập và chặn đăng nhập theo trạng thái nhân sự, nhưng không xóa tài khoản khỏi Quản lý người dùng hay chuyển người phụ trách khách hàng. Nếu cần bàn giao, thực hiện riêng qua chức năng có quyền.",
+    "answerVi": "Không. Khi hồ sơ liên kết chuyển sang Đã nghỉ việc, hệ thống thu hồi các phiên đăng nhập và chặn đăng nhập; quyền truy cập CRM qua MCP của nhân sự đó cũng không còn được chấp nhận. Hệ thống không xóa tài khoản khỏi Quản lý người dùng hay chuyển người phụ trách khách hàng. Nếu cần bàn giao, thực hiện riêng qua chức năng có quyền.",
     "alternativeQuestionsVi": [
       "Chỉ chỉnh HRM sang nghỉ việc thì khách của người đó có tự chuyển không?",
       "Đã nghỉ việc bên nhân sự khác gì với xóa hẳn người dùng trong CRM?"
@@ -59707,7 +59707,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Tự động hóa",
     "questionVi": "Nếu điện thoại và email từ Ladipage khớp hai hồ sơ khách khác nhau thì Getfly ưu tiên hồ sơ nào?",
-    "answerVi": "Getfly tìm theo điện thoại khách trước trong hồ sơ đang hoạt động. Chỉ khi không tìm được theo điện thoại mới dò email. Đây là thứ tự tìm, không phải quy tắc gộp hai hồ sơ.",
+    "answerVi": "Theo logic cập nhật, Getfly dò email trước: email của khách, rồi email người liên hệ thuộc khách đang hoạt động; tiếp đến số điện thoại của khách và người liên hệ. Nếu email và điện thoại khớp hai hồ sơ khác nhau, kết quả nhận diện ưu tiên hồ sơ theo email. Cả hai trường trùng vẫn được xét khi quyết định tạo khách mới. Không tự gộp hồ sơ.",
     "tags": [
       "Ladipage",
       "tích hợp phần mềm khác"
@@ -59722,7 +59722,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Tự động hóa",
     "questionVi": "Tên khách trùng nhưng số điện thoại và email đều không tìm thấy có đủ để nhận ra khách cũ không?",
-    "answerVi": "Không. Luồng Ladipage dò hồ sơ đang hoạt động bằng điện thoại rồi email, không dò theo tên. Khi không khớp, Getfly có thể tạo hồ sơ mới nếu thông tin hợp lệ; nên đối chiếu định danh trước khi quyết định xử lý trùng.",
+    "answerVi": "Không. Luồng Ladipage dò email và số điện thoại ở hồ sơ khách hoặc người liên hệ của khách đang hoạt động, ưu tiên kết quả email, không dò theo tên. Nếu không khớp định danh, Getfly có thể tạo hồ sơ mới nếu dữ liệu hợp lệ.",
     "tags": [
       "Ladipage",
       "tích hợp phần mềm khác"
@@ -59752,7 +59752,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Tự động hóa",
     "questionVi": "Ladipage khớp khách cũ thì tên, địa chỉ và mô tả của hồ sơ có bị ghi đè theo form không?",
-    "answerVi": "Không có bước ghi đè toàn bộ hồ sơ khách cũ bằng dữ liệu mới của form. Nhánh này có thể thêm một liên hệ nếu chưa tìm thấy liên hệ phù hợp. Hãy kiểm tra mục Liên hệ thay vì kỳ vọng các trường tên, địa chỉ và mô tả trên hồ sơ được thay mới.",
+    "answerVi": "Khi luồng chọn dùng lại hồ sơ khách cũ, không có bước ghi đè toàn bộ tên, địa chỉ, mô tả của hồ sơ bằng form. Hệ thống kiểm tra liên hệ còn hiệu lực thuộc đúng khách đã chọn theo các thông tin điện thoại và email có gửi; nếu chưa có liên hệ phù hợp, có thể thêm liên hệ. Nếu chiến dịch và định nghĩa dữ liệu cho phép tạo khách trùng, lượt gửi có thể đi vào nhánh tạo hồ sơ mới thay vì dùng lại hồ sơ cũ.",
     "tags": [
       "Ladipage",
       "tích hợp phần mềm khác"
@@ -76966,6 +76966,104 @@
     "alternativeQuestionsVi": [
       "Bản sao báo giá hiển thị file cũ trước lúc lưu nhưng mở bản mới lại không thấy, kiểm tra gì?",
       "Nhìn thấy chứng từ ở form nhân bản báo giá đã bảo đảm bản mới có file đó chưa?"
+    ]
+  },
+  {
+    "id": "vi-7501",
+    "moduleNameVi": "Quản lý người dùng và phân quyền",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi đổi mật khẩu tài khoản Getfly, tại sao kết nối trợ lý MCP của tôi yêu cầu thiết lập lại?",
+    "answerVi": "Khi đổi mật khẩu thành công, hệ thống thu hồi các kết nối truy cập MCP đã cấp cho tài khoản đó. Người dùng còn quyền sử dụng cần đăng nhập lại theo quy trình chính thức và thiết lập kết nối mới nếu cần. Không gửi mật khẩu hoặc thông tin xác thực cho bộ phận hỗ trợ.",
+    "tags": [
+      "mcp",
+      "đổi mật khẩu",
+      "kết nối",
+      "người dùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi mật khẩu CRM có ảnh hưởng kết nối MCP đang dùng không?",
+      "Tại sao trợ lý MCP không còn kết nối sau khi đổi mật khẩu?"
+    ]
+  },
+  {
+    "id": "vi-7502",
+    "moduleNameVi": "Quản lý người dùng và phân quyền",
+    "questionType": "Trạng thái",
+    "questionVi": "Quản trị viên thực hiện Đăng xuất tất cả, kết nối trợ lý MCP đã cấp trước đó còn hoạt động không?",
+    "answerVi": "Không. Các kết nối MCP đã cấp trước lần Đăng xuất tất cả không còn được chấp nhận. Nếu vẫn cần dùng trợ lý, người dùng còn quyền cần đăng nhập lại qua Getfly và thiết lập kết nối được phép. Đối chiếu trạng thái tài khoản và quyền sử dụng MCP nếu không kết nối được.",
+    "tags": [
+      "mcp",
+      "đăng xuất tất cả",
+      "kết nối",
+      "quản trị"
+    ],
+    "alternativeQuestionsVi": [
+      "Đăng xuất toàn bộ làm trợ lý MCP yêu cầu kết nối lại phải không?",
+      "Kết nối MCP cũ còn dùng được sau Đăng xuất tất cả không?"
+    ]
+  },
+  {
+    "id": "vi-7503",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Ladipage và Facebook Lead Form đã khớp khách cũ, chiến dịch cho phép trùng cơ hội thì có chắc chắn tạo khách mới không?",
+    "answerVi": "Không. Nếu nhận diện được khách cũ, để đi vào nhánh tạo khách mới phải vừa có chiến dịch cho phép trùng cơ hội, vừa cho phép trùng dữ liệu ở cả trường khách hàng và người liên hệ chính tương ứng với từng định danh đã trùng. Nếu thiếu cài đặt hoặc có trường không cho trùng thì dùng lại khách cũ. Kiểm tra Marketing → Chiến dịch và Cài đặt → Định nghĩa dữ liệu; không nên đổi quy tắc chỉ để xử lý một lượt gửi.",
+    "tags": [
+      "Ladipage",
+      "Facebook Lead Form",
+      "trùng khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Cho trùng cơ hội rồi sao lead Ladipage vẫn vào khách cũ?",
+      "FB Lead trùng số thì mở cho trùng cơ hội có đủ tạo hồ sơ mới không?"
+    ]
+  },
+  {
+    "id": "vi-7504",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Tự động hóa",
+    "questionVi": "Facebook Lead Form mới dò được khách cũ nếu email hoặc điện thoại chỉ nằm ở liên hệ của khách không?",
+    "answerVi": "Có thể. Logic nhận diện dùng email khách, email liên hệ, số điện thoại khách, số điện thoại liên hệ; chỉ dùng hồ sơ khách đang hoạt động. Nếu email và số điện thoại dẫn đến hai khách khác nhau, ưu tiên kết quả email. Đây là bước tìm khách cũ, không phải gộp khách tự động; việc tạo mới còn phụ thuộc chiến dịch và định nghĩa dữ liệu.",
+    "tags": [
+      "Ladipage",
+      "Facebook Lead Form",
+      "trùng khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Lead Facebook trùng email người liên hệ chứ không trùng email hồ sơ có nhận diện được khách không?",
+      "Facebook lead nhận khách theo email hay điện thoại, có dò mục Liên hệ không?"
+    ]
+  },
+  {
+    "id": "vi-7505",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Tự động hóa",
+    "questionVi": "Facebook Lead Form khớp hồ sơ cũ, khi nào hệ thống có thể bổ sung liên hệ mới?",
+    "answerVi": "Nếu form gắn chiến dịch và có email hoặc điện thoại liên hệ, hệ thống dò liên hệ còn hiệu lực trong chính hồ sơ được chọn bằng những định danh có dữ liệu. Nếu chưa có liên hệ phù hợp, có thể thêm liên hệ không đặt làm chính. Nếu không gắn chiến dịch thì không chạy bước bổ sung liên hệ này. Hồ sơ cũ vẫn có thể được bổ sung trường còn trống, không phải ghi đè toàn bộ dữ liệu.",
+    "tags": [
+      "Ladipage",
+      "Facebook Lead Form",
+      "trùng khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách Facebook lead đã có sẵn có tự thêm người liên hệ khi gắn chiến dịch không?",
+      "Form FB không gắn chiến dịch có tự thêm contact vào hồ sơ đã có không?"
+    ]
+  },
+  {
+    "id": "vi-7506",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Lead Ladipage hoặc Facebook trùng cả email và số điện thoại, chỉ cho phép trùng email có đủ tạo hồ sơ mới không?",
+    "answerVi": "Không. Nếu cả hai định danh được nhận diện là trùng, mọi trường tương ứng đã trùng đều phải cho phép trùng ở cả hồ sơ khách và người liên hệ chính, đồng thời chiến dịch phải cho phép trùng cơ hội. Một trường không cho trùng đủ để không chọn nhánh tạo mới. Khi đối soát hãy kiểm tra từng trường, không chỉ trường được ưu tiên nhận diện khách.",
+    "tags": [
+      "Ladipage",
+      "Facebook Lead Form",
+      "trùng khách"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách khớp email nhưng điện thoại cũng trùng, chỉ bật trùng email đủ chưa?",
+      "Lead trùng hai định danh thì hệ thống kiểm tra một hay cả hai cặp trường?"
     ]
   }
 ]

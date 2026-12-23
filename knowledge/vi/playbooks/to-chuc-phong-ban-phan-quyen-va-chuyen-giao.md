@@ -19,7 +19,7 @@
 ## Phân biệt ba việc trước khi xử lý nhân sự nghỉ việc
 
 1. **Khóa đăng nhập tạm thời:** dùng thao tác Mở khóa khi phù hợp. Đây không phải Xóa hoặc Khôi phục người dùng.
-2. **Đã nghỉ việc bên Nhân sự:** ghi nhận trạng thái và ngày nghỉ của hồ sơ. Khi chuyển hồ sơ liên kết sang trạng thái này, hệ thống thu hồi phiên đăng nhập và chặn đăng nhập; không tự xóa người dùng hay chuyển khách. Đơn nghỉ việc duyệt trước ngày nghỉ không làm hồ sơ đổi trạng thái ngay; hệ thống xử lý khi tới ngày nghỉ. Nếu duyệt cuối khi ngày nghỉ đã tới, hệ thống kích hoạt cập nhật ngay.
+2. **Đã nghỉ việc bên Nhân sự:** ghi nhận trạng thái và ngày nghỉ của hồ sơ. Khi chuyển hồ sơ liên kết sang trạng thái này, hệ thống thu hồi phiên đăng nhập và chặn đăng nhập; không tự xóa người dùng hay chuyển khách. Quyền truy cập CRM qua MCP của nhân sự đã nghỉ việc cũng không còn được chấp nhận. Đơn nghỉ việc duyệt trước ngày nghỉ không làm hồ sơ đổi trạng thái ngay; hệ thống xử lý khi tới ngày nghỉ. Nếu duyệt cuối khi ngày nghỉ đã tới, hệ thống kích hoạt cập nhật ngay.
 3. **Xóa người dùng:** đưa tài khoản vào danh sách Đã xóa trong Quản lý người dùng. Hồ sơ nhân sự liên kết được giữ lại và chuyển sang Đã nghỉ việc. Ngày nghỉ đã lưu được giữ; nếu chưa có, dùng ngày xóa người dùng. Xóa hồ sơ nhân sự là thao tác khác, không dùng được cho hồ sơ còn liên kết với tài khoản.
 
 ## Bàn giao trước khi xóa hoặc chuyển phòng

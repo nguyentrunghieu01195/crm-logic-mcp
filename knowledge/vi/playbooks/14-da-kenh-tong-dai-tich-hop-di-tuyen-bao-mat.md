@@ -25,3 +25,4 @@
 
 - Bảo mật hai lớp cấp hệ thống thuộc quyền quản trị. Chế độ bắt buộc có thời điểm áp dụng và có thể buộc người dùng đăng nhập lại khi chọn áp dụng ngay. Nếu chính sách đang bắt buộc và người dùng đã bật hai lớp, công tắc tắt cá nhân bị khóa.
 - Nếu tài khoản tạm khóa do nhập sai, ngừng thử và dùng Quên mật khẩu với email đã đăng ký hoặc liên hệ quản trị để xác minh. Nếu phương thức sinh trắc chưa đăng ký, dùng một phương thức hợp lệ đã thiết lập để lấy lại quyền truy cập rồi đăng ký theo cài đặt hỗ trợ.
+- Khi đổi mật khẩu hoặc quản trị viên thực hiện Đăng xuất tất cả, kết nối MCP đã cấp trước đó không còn được chấp nhận. Nếu còn quyền sử dụng, đăng nhập qua Getfly và thiết lập lại kết nối được phép; không gửi thông tin xác thực cho bộ phận hỗ trợ.
