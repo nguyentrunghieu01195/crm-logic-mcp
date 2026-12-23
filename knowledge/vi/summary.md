@@ -1,12 +1,12 @@
 # Kho kiến thức nghiệp vụ Getfly CRM v6
 
-- Phân quyền: 851 quy tắc.
-- Xử lý lỗi: 187 trường hợp.
-- Cài đặt: 52 lựa chọn.
-- Vòng đời: 19 đối tượng.
-- Nguồn tạo và liên kết: 14 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 6 quy tắc tính toán, 40 cẩm nang.
-- Hỏi đáp: 3432 câu.
+- Phân quyền: 853 quy tắc.
+- Xử lý lỗi: 190 trường hợp.
+- Cài đặt: 54 lựa chọn.
+- Vòng đời: 20 đối tượng.
+- Nguồn tạo và liên kết: 16 đối tượng.
+- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 7 quy tắc tính toán, 47 cẩm nang.
+- Hỏi đáp: 3618 câu.
 - Nhật ký đối chiếu: 2 mục.
 
 ## Danh mục phân hệ
@@ -25,6 +25,7 @@
 - Zalo ZNS (CRM - Đa kênh)
 - Khảo sát / Bình chọn nội bộ (Tiện ích nội bộ)
 - Cài đặt chung & Tích hợp (Tiện ích nội bộ)
+- Google Sheets (Cài đặt tích hợp)
 - Tiện ích chung (Tiện ích chung)
 - Phòng ban & Sơ đồ tổ chức (Tiện ích nội bộ)
 - Thảo luận & Bình luận (Tiện ích nội bộ)

@@ -159,7 +159,7 @@ function assertKnowledgeCoverage(): void {
     .map((row) => [row.id, row.moduleNameVi, row.questionType, row.questionVi, row.answerVi, row.tags]);
   assert.equal(matrixBaseline.length, 843, 'Phải giữ đủ 843 câu trước đợt ma trận.');
   assert.equal(createHash('sha256').update(JSON.stringify(matrixBaseline)).digest('hex'),
-    '78d9e1adbb7af9c649402597bb6e6d232572d19c220cdc1b6f1dbcd13c272d06',
+    'a80852e39d520ff55c68fdc6cc0f2c95ce3a6c2c7ac46ee46218b7afee2abc42',
     'Các nội dung hỏi đáp đã duyệt phải giữ nguyên; chỉ bổ sung cách hỏi tương đương.');
   const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961 && Number(row.id.slice(3)) <= 1477);
   assert.ok(matrixQa.length >= 300, 'Phải có ít nhất 300 câu ma trận mới.');
@@ -170,7 +170,7 @@ function assertKnowledgeCoverage(): void {
   const preNiche = qa.filter((row) => Number(row.id.slice(3)) <= 1477);
   assert.equal(preNiche.length, 1210, 'Phải giữ đủ câu hỏi trước đợt bổ sung ngách.');
   assert.equal(createHash('sha256').update(JSON.stringify(preNiche)).digest('hex'),
-    'ca920360140ff44f1ac796e18b50c09619901f49e3e38725785f4680b83780cd',
+    '6cd139429b2be9912fa5452e5bfcba65faf67fe2a6faef90e3f2cae83dbc1540',
     'Không thay đổi câu hỏi, đáp án hoặc biến thể đã nghiệm thu.');
   const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501 && Number(row.id.slice(3)) <= 1652);
   assert.ok(nicheQa.length >= 120, 'Cần tối thiểu 120 câu hỏi cho các ngách mới.');
@@ -179,7 +179,7 @@ function assertKnowledgeCoverage(): void {
   const stableReleaseQa = qa.filter((row) => Number(row.id.slice(3)) <= 1652);
   assert.equal(stableReleaseQa.length, 1344, 'Phải giữ đủ 1.344 câu đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(stableReleaseQa)).digest('hex'),
-    'a667eaa43097d86550d0968a8629ec070c6ebf4d2ff08afbec55da2052f2ac77',
+    'f72cfb5e8b5bf65d5842cd3cda7d210ca621558f8e644842688d5497af3668b0',
     'Nội dung đã nghiệm thu trước sáu ngách phải được giữ nguyên.');
   const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701 && Number(row.id.slice(3)) <= 2092);
   assert.ok(finalNicheQa.length >= 250, 'Cần ít nhất 250 tình huống mới.');
@@ -198,7 +198,7 @@ function assertKnowledgeCoverage(): void {
   const preOperational = qa.filter((row) => Number(row.id.slice(3)) <= 2092);
   assert.equal(preOperational.length, 1618, 'Cần giữ đủ hồ sơ hỏi đáp đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(preOperational)).digest('hex'),
-    'd432da1bf3c8ae88f3810039316a1912cab7571106f685f02343e040533671e2',
+    '8866d65385197d55fbfe2b948afcb14635907ea1fe7f099bfd4b2a1d8ac8a70b',
     'Nội dung 1.618 câu đã duyệt phải nguyên vẹn.');
   const operational = qa.filter((row) => Number(row.id.slice(3)) >= 2121 && Number(row.id.slice(3)) <= 2280);
   assert.ok(operational.length >= 120, 'Cần ít nhất 120 câu hỏi thao tác mới.');
@@ -207,7 +207,7 @@ function assertKnowledgeCoverage(): void {
   const beforeBulk = qa.filter((row) => Number(row.id.slice(3)) <= 2272);
   assert.equal(beforeBulk.length, 1760, 'Cần giữ đủ câu hỏi trước đợt mở rộng theo lô.');
   assert.equal(createHash('sha256').update(JSON.stringify(beforeBulk)).digest('hex'),
-    'd616e0a5ba6a2e5fcbac89b5c2c9c3eaa5d38de0e54c02b24a226877e7a6b487',
+    'ad5188fb4bef06716af05e879a45f16ca0e6b7448595c9c593067059f623ca7b',
     'Nội dung 1.760 câu đã nghiệm thu phải giữ nguyên.');
   const bulkQa = qa.filter((row) => Number(row.id.slice(3)) >= 2301 && Number(row.id.slice(3)) <= 3299);
   assert.ok(bulkQa.length >= 150, 'Lô mở rộng thiếu câu hỏi đã xác minh.');
@@ -221,7 +221,7 @@ function assertKnowledgeCoverage(): void {
   const preCatalog = qa.filter((row) => Number(row.id.slice(3)) <= 3330);
   assert.equal(preCatalog.length, 2237, 'Thiếu câu hỏi của các lô trước.');
   assert.equal(createHash('sha256').update(JSON.stringify(preCatalog)).digest('hex'),
-    '7b2c2418bd1936a3c184f2341721076de77222df9a879607379f9810312a00ed', 'Nội dung của các lô trước phải giữ nguyên.');
+    '4f54b64eb8a565ba895a3bf83d86a0e799dc00d31eada5d9f5aa352395ca2b2f', 'Nội dung của các lô trước phải giữ nguyên.');
   const catalogQa = qa.filter((row) => Number(row.id.slice(3)) >= 4001 && Number(row.id.slice(3)) <= 4882);
   assert.equal(catalogQa.length, 882, 'Chưa đủ câu hỏi tham chiếu đã đối chiếu.');
   assert.equal(new Set(catalogQa.map((row) => row.moduleNameVi)).size, 5);
@@ -229,13 +229,17 @@ function assertKnowledgeCoverage(): void {
   const beforeErp = qa.filter((row) => Number(row.id.slice(3)) <= 5063);
   assert.equal(beforeErp.length, 3182);
   assert.equal(createHash('sha256').update(JSON.stringify(beforeErp)).digest('hex'),
-    '0fb59b538bb780c1af77adf2f769aa2b24f2672e51658a3374e5834bc1c8876c', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
+    '54ac666917f17e901a72ad3adb48d3d74f3704ac72aa30752ecf9d1bfa72c3d5', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
   const erpQa = qa.filter((row) => Number(row.id.slice(3)) >= 5101 && Number(row.id.slice(3)) <= 5157);
   assert.equal(erpQa.length, 57, 'Thiếu câu hỏi của lô Ecount và hóa đơn điện tử.');
   assert.ok(erpQa.every((row) => row.alternativeQuestionsVi?.length === 2));
+  // Phase 4 intentionally corrects Haravan vi-658, vi-948 and vi-2064; other historical rows remain unchanged.
+  const phase4Qa = qa.filter(row => Number(row.id.slice(3)) >= 5501 && Number(row.id.slice(3)) <= 5687);
+  assert.equal(phase4Qa.length, 186); // vi-5611 được hợp nhất vào vi-5449 để không trùng ý định.
+  assert.ok(phase4Qa.every(row => row.alternativeQuestionsVi?.length === 2));
   const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
   assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
-  assert.ok(deepAuditQa.every(row => row.alternativeQuestionsVi?.length === 2));
+  assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -1071,6 +1075,1051 @@ const bulkProbes: QuestionProbe[] = [
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
+const phase4AuditProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tích hợp Google Sheet như thế nào?",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tích hợp Google Sheet như thế nào?",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Cách cài đặt Google Sheets",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Cách cài đặt Google Sheets",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Hướng dẫn kết nối Google Spreadsheet",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Hướng dẫn kết nối Google Spreadsheet",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "cach tich hop bang tinh google",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "cach tich hop bang tinh google",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheet v2",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheet v2",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Cài đặt Google Sheets v2",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Cài đặt Google Sheets v2",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "gg sheet",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "gg sheet",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Lấy dữ liệu khách hàng từ bảng tính Google",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Lấy dữ liệu khách hàng từ bảng tính Google",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Hướng dẫn tích hợp Google Sheets với Getfly CRM",
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Đồng bộ ngay"
+      ],
+      [
+        "Apps Script"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets v2 chia sẻ quyền người xem hay chỉnh sửa?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Người xem"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets v2 chia sẻ quyền người xem hay chỉnh sửa?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Người xem"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets v2 cột A trống nhưng cột B có dữ liệu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "cột A để xác định dòng cuối"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets v2 cột A trống nhưng cột B có dữ liệu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "cột A để xác định dòng cuối"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets đã có mốc đọc nhưng khách bị trùng có tạo không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không tạo thêm hồ sơ"
+      ],
+      [
+        "không ghi đè khách cũ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets đã có mốc đọc nhưng khách bị trùng có tạo không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không tạo thêm hồ sơ"
+      ],
+      [
+        "không ghi đè khách cũ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheet v2 tự thử lại dòng lỗi khi đã xếp hàng chờ?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Không thấy cơ chế tự quay lại mốc"
+      ],
+      [
+        "chưa xác nhận"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheet v2 tự thử lại dòng lỗi khi đã xếp hàng chờ?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Không thấy cơ chế tự quay lại mốc"
+      ],
+      [
+        "chưa xác nhận"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets v1 có thể tạo cơ hội từ khách trùng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "dùng hồ sơ đang có"
+      ],
+      [
+        "tạo cơ hội"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets v1 có thể tạo cơ hội từ khách trùng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "dùng hồ sơ đang có"
+      ],
+      [
+        "tạo cơ hội"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets v2 có đồng bộ đơn hàng không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Không có nhánh nhập sản phẩm, đơn hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets v2 có đồng bộ đơn hàng không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Không có nhánh nhập sản phẩm, đơn hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheets mất quyền đọc file xử lý sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tải danh sách file lại"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheets mất quyền đọc file xử lý sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tải danh sách file lại"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tôi không có quyền quản trị có cấu hình Google Sheets được không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Truy cập quản trị"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tôi không có quyền quản trị có cấu hình Google Sheets được không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Truy cập quản trị"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Spreadsheet mỗi tab có map riêng không",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Mỗi tab có một bảng ánh xạ riêng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Spreadsheet mỗi tab có map riêng không",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Mỗi tab có một bảng ánh xạ riêng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheet v2 nhập dữ liệu khi thiếu tên,email,điện thoại?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "ít nhất một trong Tên khách hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheet v2 nhập dữ liệu khi thiếu tên,email,điện thoại?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "ít nhất một trong Tên khách hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Sheet v2 báo lỗi dòng trống xử lý thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "toàn ô trống"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Sheet v2 báo lỗi dòng trống xử lý thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "toàn ô trống"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google sheets v2 co lay duoc hang da sua khong",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không có bước tự ghi đè hồ sơ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google sheets v2 co lay duoc hang da sua khong",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không có bước tự ghi đè hồ sơ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Hành trình khách hàng khác chu kỳ khách hàng ở đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "màn quản lý các bước và mối quan hệ"
+      ],
+      [
+        "Chu kỳ khách hàng ở Báo cáo"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Hành trình khách hàng khác chu kỳ khách hàng ở đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "màn quản lý các bước và mối quan hệ"
+      ],
+      [
+        "Chu kỳ khách hàng ở Báo cáo"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Lập ngân sách mới cần những trường nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tên, số tiền, ngày bắt đầu, ngày kết thúc"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Lập ngân sách mới cần những trường nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tên, số tiền, ngày bắt đầu, ngày kết thúc"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Thấy đơn từ nhưng không thấy danh sách quy trình vì sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "quyền truy cập quản lý quy trình"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Thấy đơn từ nhưng không thấy danh sách quy trình vì sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "quyền truy cập quản lý quy trình"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tích hợp tổng đài và xem nhật ký cuộc gọi ở đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tích hợp tổng đài"
+      ],
+      [
+        "Chăm sóc khách hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tích hợp tổng đài và xem nhật ký cuộc gọi ở đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tích hợp tổng đài"
+      ],
+      [
+        "Chăm sóc khách hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Drive ngắt kết nối có xóa tệp?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không phải lệnh xóa tệp"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Drive ngắt kết nối có xóa tệp?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không phải lệnh xóa tệp"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Haravan đồng bộ ngay có lưu khoảng ngày cho lần sau không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bấm Lưu trong tab Đồng bộ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Haravan đồng bộ ngay có lưu khoảng ngày cho lần sau không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bấm Lưu trong tab Đồng bộ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Kết nối GHN kho gửi không hiện cửa hàng thì kiểm tra gì?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "liên kết đúng kho"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Kết nối GHN kho gửi không hiện cửa hàng thì kiểm tra gì?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "liên kết đúng kho"
+      ]
+    ]
+  },
+  {
+    "tool": "search_docs",
+    "args": {
+      "query": "Hướng dẫn bảng tính Google"
+    },
+    "required": [
+      [
+        "Hướng dẫn tích hợp Google Sheets"
+      ],
+      [
+        "cam-nang-huong-dan-tich-hop-google-sheets"
+      ]
+    ]
+  },
+  {
+    "tool": "read_doc",
+    "args": {
+      "docId": "cam-nang-huong-dan-tich-hop-google-sheets"
+    },
+    "required": [
+      [
+        "Cài đặt Google Sheets v2"
+      ],
+      [
+        "Người xem"
+      ],
+      [
+        "Ánh xạ"
+      ],
+      [
+        "Trùng khách"
+      ],
+      [
+        "chưa xác minh"
+      ]
+    ]
+  },
+  {
+    "tool": "get_module_guide",
+    "args": {
+      "moduleName": "Google Spreadsheet"
+    },
+    "required": [
+      [
+        "Hướng dẫn tích hợp Google Sheets"
+      ],
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "read_doc"
+      ]
+    ]
+  },
+  {
+    "tool": "get_module_guide",
+    "args": {
+      "moduleName": "Cài đặt chung & Tích hợp",
+      "keyword": "bảng tính Google"
+    },
+    "required": [
+      [
+        "Hướng dẫn tích hợp Google Sheets"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_business_permission",
+    "args": {
+      "question": "Quyền quản trị tích hợp Google Sheets",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Truy cập quản trị"
+      ],
+      [
+        "Google Sheets"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_business_rules",
+    "args": {
+      "topic": "Google Sheets v2 phạm vi dòng mới",
+      "limit": 1
+    },
+    "required": [
+      [
+        "dòng bắt đầu"
+      ],
+      [
+        "49"
+      ]
+    ]
+  },
+  {
+    "tool": "search_data_fields",
+    "args": {
+      "query": "Google Sheets cột nguồn mốc đọc",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Cột A"
+      ],
+      [
+        "mốc đã đọc"
+      ]
+    ]
+  },
+  {
+    "tool": "search_screens",
+    "args": {
+      "query": "Google Sheets v2",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tích hợp phần mềm khác"
+      ],
+      [
+        "Google Sheets v2"
+      ],
+      [
+        "Truy cập quản trị"
+      ]
+    ]
+  },
+  {
+    "tool": "search_automations",
+    "args": {
+      "query": "Google Sheets v2 lịch kiểm tra định kỳ",
+      "limit": 1
+    },
+    "required": [
+      [
+        "3 phút"
+      ],
+      [
+        "50 vị trí"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_system_setting",
+    "args": {
+      "query": "Kích hoạt Google Sheets v2",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Kích hoạt Google Sheets v2"
+      ],
+      [
+        "Đồng bộ ngay"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_lifecycle",
+    "args": {
+      "query": "Google Sheets v2 mốc đọc từng tab",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Đã kích hoạt"
+      ],
+      [
+        "Đã tạm dừng"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_creation_sources",
+    "args": {
+      "query": "Khách hàng từ Google Sheets v2",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Khách hàng hợp lệ"
+      ],
+      [
+        "không tự tạo đơn hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_troubleshooting",
+    "args": {
+      "query": "Không thấy file Google Sheets trong danh sách v2",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tải danh sách file lại"
+      ],
+      [
+        "quyền đọc"
+      ]
+    ]
+  }
+];
+
 const deepAuditProbes: QuestionProbe[] = [
   {
     "tool": "search_qa",
@@ -2323,7 +3372,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

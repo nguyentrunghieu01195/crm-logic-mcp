@@ -8815,7 +8815,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Xử lý lỗi",
     "questionVi": "Vì sao bấm đồng bộ đơn Haravan thủ công mà báo chưa cấu hình thời gian?",
-    "answerVi": "Cần kết nối Haravan và lưu khoảng ngày hợp lệ trước khi đồng bộ thủ công. Ngày bắt đầu không được sau ngày kết thúc. Nếu thiếu mốc hoặc nhập ngược, sửa và lưu khoảng ngày rồi đồng bộ lại.",
+    "answerVi": "Đồng bộ Haravan cần một khoảng ngày hợp lệ. Nếu đã chọn đủ hai mốc trên màn hình, bạn có thể bấm Đồng bộ ngay mà không phải lưu trước. Nếu chỉ chọn một mốc hoặc chưa chọn, lần chạy có thể dùng khoảng ngày đã lưu; nếu chưa có cặp hợp lệ, hãy chọn đủ hai ngày rồi thử lại.",
     "tags": [
       "Haravan",
       "đồng bộ thủ công",
@@ -12882,7 +12882,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Đồng bộ Haravan thủ công báo lấy 12 đơn nhưng chỉ thành công 8, có nghĩa 4 đơn đều lỗi không?",
-    "answerVi": "Không nhất thiết. Tổng số là số đơn lấy về. Kết quả tách riêng đơn tạo thành công, đơn bỏ qua và đơn lỗi; xem hai nhóm sau để biết vì sao chỉ 8 đơn được ghi nhận thành công.",
+    "answerVi": "Tổng số là lượng đơn được đọc trong lượt đồng bộ. Thành công là số đơn xử lý thành công, gồm cả đơn tạo mới và đơn đã có được cập nhật. Xem thêm số lượng bỏ qua, lỗi và chi tiết lỗi để đối soát; không dùng số thành công làm số đơn mới.",
     "tags": [
       "Haravan",
       "kết quả đồng bộ",
@@ -25038,7 +25038,7 @@
     "moduleNameVi": "Gỡ lỗi theo thông báo và điều kiện thao tác",
     "questionType": "Xử lý lỗi",
     "questionVi": "Haravan báo “Chưa cấu hình khoảng thời gian kéo đơn thủ công” nhưng tôi đã nhập một đầu ngày, lỗi ở đâu?",
-    "answerVi": "Lượt lấy thủ công cần cả mốc bắt đầu và mốc kết thúc hợp lệ. Nhập đủ hai đầu hoặc kiểm tra mốc còn thiếu trong cấu hình tích hợp. Chỉ đặt một ngày không đủ để xác định khoảng lấy đơn.",
+    "answerVi": "Bạn cần chọn đủ hai mốc nếu muốn dùng một khoảng ngày mới. Khi màn hình mới có một mốc, Đồng bộ ngay không gửi mốc lẻ; hệ thống có thể dùng nguyên cặp ngày đã lưu. Nếu không có cặp đã lưu hợp lệ, hãy chọn đủ hai mốc rồi thử lại.",
     "tags": [
       "Haravan",
       "khoảng ngày",
@@ -53322,7 +53322,7 @@
     "moduleNameVi": "Công việc và Dự án",
     "questionType": "Xử lý lỗi",
     "questionVi": "Kéo lịch công việc sang hôm khác trên Getfly rồi thẻ nhảy về giờ cũ, có thể kiểm tra gì?",
-    "answerVi": "Kéo thẻ gửi thay đổi cả giờ bắt đầu và kết thúc vào công việc, không chỉ đổi chỗ hiển thị. Nếu lưu bị từ chối, màn lịch tải lại các công việc, nên có thể hiện lại giờ đã lưu trước đó. Kiểm tra quyền sửa, dự án có khóa hay không và các mốc thời gian hợp lệ.",
+    "answerVi": "Kéo thẻ gửi thay đổi cả giờ bắt đầu và kết thúc vào công việc, không chỉ đổi chỗ hiển thị. Nếu lưu bị từ chối, màn lịch tải lại các công việc, nên có thể hiện lại giờ đã lưu trước đó. Kiểm tra quyền sửa, dự án có khóa hay không và các mốc thời gian hợp lệ. Giao diện xác định khả năng kéo theo quyền sửa từng công việc; mở chi tiết để kiểm tra mốc đã lưu và thông báo lỗi.",
     "tags": [
       "lịch công việc",
       "kéo thẻ",
@@ -53330,7 +53330,8 @@
     ],
     "alternativeQuestionsVi": [
       "Tôi kéo thẻ lịch rồi nó trở về chỗ cũ, thao tác đó có thật sự lưu ngày giờ công việc không?",
-      "Kéo công việc ở tab Lịch mà đổi giờ thất bại thì vì sao lịch lại quay về dữ liệu cũ?"
+      "Kéo công việc ở tab Lịch mà đổi giờ thất bại thì vì sao lịch lại quay về dữ liệu cũ?",
+      "Thấy thẻ lịch di chuyển nhưng không lưu giờ mới thì xác nhận thế nào?"
     ]
   },
   {
@@ -53459,6 +53460,2899 @@
     "alternativeQuestionsVi": [
       "Bình luận đã xóa thì những mục được nhắc tên trên chính bình luận đó còn phải xác nhận không?",
       "Xóa một lời trao đổi trong công việc có dọn thông báo của riêng lời đó hay xóa mọi thông báo công việc?"
+    ]
+  },
+  {
+    "id": "vi-5501",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hành trình khách hàng dưới menu Khách hàng khác báo cáo Chu kỳ khách hàng ở đâu?",
+    "answerVi": "Hành trình khách hàng ở menu Khách hàng là màn quản lý các bước và mối quan hệ. Chu kỳ khách hàng ở Báo cáo → Khách hàng dùng để đo mất bao lâu từ một mốc bắt đầu đến thay đổi đã chọn, theo nhóm thời gian. Hai màn này không dùng thay cho nhau.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn đo từ Mới đến Tiềm năng thì vào Hành trình hay Chu kỳ khách hàng?",
+      "Màn cấu hình bước hành trình có phải là bảng thời gian chuyển đổi khách không?"
+    ]
+  },
+  {
+    "id": "vi-5502",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn thêm một bước cột vào Hành trình khách hàng, cần mở màn nào và kiểm tra quyền gì?",
+    "answerVi": "Mở Khách hàng → Hành trình khách hàng. Nút tạo bước trên màn này được dành cho tài khoản có quyền truy cập Cài đặt CRM. Nếu chỉ xem được danh sách khách nhưng không thấy nút thêm bước, kiểm tra nhóm quyền thay vì vào báo cáo Chu kỳ khách hàng.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Không hiện nút thêm cột hành trình khi có quyền xem khách, vì sao?",
+      "Quản trị đặt thêm cột trong hành trình khách hàng ở menu nào?"
+    ]
+  },
+  {
+    "id": "vi-5503",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Kéo một thẻ mối quan hệ từ cột này sang cột khác trên Hành trình khách hàng có đổi mối quan hệ của từng hồ sơ khách không?",
+    "answerVi": "Không phải thao tác chuyển trạng thái cho từng khách. Trên màn Hành trình, đối tượng được kéo là cấu hình mối quan hệ: thay cột hành trình và vị trí của mối quan hệ đó. Muốn đổi một khách từ Mới sang Tiềm năng, thao tác trên hồ sơ hoặc danh sách khách theo quyền thích hợp.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo thẻ Mới sang cột khác có chuyển hàng loạt khách Mới thành khách thuộc mối quan hệ khác không?",
+      "Sắp thẻ mối quan hệ trên hành trình là đổi bố cục hay đổi từng khách?"
+    ]
+  },
+  {
+    "id": "vi-5504",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Từ một mối quan hệ trên Hành trình, mở danh sách khách tương ứng để đối soát bằng cách nào?",
+    "answerVi": "Mở menu trên chính thẻ mối quan hệ và chọn Danh sách khách hàng. Màn đích được mở với mối quan hệ đó đã lọc. Kiểm tra lại tên mối quan hệ và phạm vi dữ liệu của tài khoản trước khi so tổng số.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem từng khách thuộc một thẻ hành trình thay vì chỉ xem số, bấm ở đâu?",
+      "Có thể mở danh sách đã lọc ngay từ mục Tiềm năng trong Hành trình khách hàng không?"
+    ]
+  },
+  {
+    "id": "vi-5505",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Từ thẻ mối quan hệ trong Hành trình khách hàng, có mở trực tiếp Tỷ lệ chuyển đổi của đúng mối quan hệ đó không?",
+    "answerVi": "Có. Mở menu của thẻ mối quan hệ rồi chọn Tỷ lệ chuyển đổi. Màn báo cáo nhận sẵn mối quan hệ đó làm bộ lọc. Kiểm tra lại khoảng thời gian trên màn, vì mặc định khi vào là Tháng này.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm xem tỷ lệ của khách Tiềm năng trên hành trình có phải chọn lại Tiềm năng trong bộ lọc không?",
+      "Từ một trạng thái trên Hành trình, mở báo cáo chuyển đổi đã lọc sẵn bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-5506",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Trạng thái",
+    "questionVi": "Bật KH của tôi trong Tỷ lệ chuyển đổi thì còn chọn người phụ trách khác được không?",
+    "answerVi": "Không trong lúc đang bật KH của tôi. Màn vô hiệu ô Chọn người phụ trách, xóa người phụ trách đã chọn và bỏ danh sách phòng ban trên bộ lọc. Tắt công tắc để chọn lại người khác trong phạm vi được xem.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao ô chọn người phụ trách bị khóa khi xem tỷ lệ chuyển đổi?",
+      "Khách của tôi có dùng chung với bộ lọc chỉ định một đồng nghiệp không?"
+    ]
+  },
+  {
+    "id": "vi-5507",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Cài đặt",
+    "questionVi": "Có quyền vào Khách hàng nhưng không thấy tab Chu kỳ khách hàng trong Báo cáo thì kiểm tra gì?",
+    "answerVi": "Quyền vào phân hệ Khách hàng và quyền xem báo cáo là hai điều kiện khác nhau. Trong Báo cáo → Khách hàng, tab Chu kỳ khách hàng và Thống kê hành trình khách hàng được hiển thị cho tài khoản có quyền xem tất cả báo cáo khách hàng. Nhờ quản trị đối chiếu nhóm quyền báo cáo.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ có quyền xem khách thì có thấy Thống kê hành trình trong Báo cáo không?",
+      "Không có tab Chu kỳ dù mở được danh sách khách, cần kiểm tra quyền báo cáo nào?"
+    ]
+  },
+  {
+    "id": "vi-5508",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Cài đặt",
+    "questionVi": "Báo cáo Chu kỳ khách hàng có bắt buộc bắt đầu đếm từ lúc tạo khách không?",
+    "answerVi": "Không. Ở báo cáo khách hàng hoặc phòng ban có thể chọn bắt đầu từ lúc khách mới tạo, được chỉ định người phụ trách, hoặc ở trạng thái hành trình ban đầu. Sau đó chọn kết quả đích, ngày bắt đầu và số ngày hoặc tuần theo dõi rồi bấm Tìm kiếm.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể đo thời gian từ phân công người phụ trách đến kết quả thay vì từ ngày tạo khách không?",
+      "Muốn xem khách đổi từ một trạng thái ban đầu sang trạng thái cụ thể thì đặt mốc nào?"
+    ]
+  },
+  {
+    "id": "vi-5509",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi chu kỳ theo dõi từ ngày sang tuần làm ngày bắt đầu thay đổi, có cần nhập lại không?",
+    "answerVi": "Màn Chu kỳ khách hàng tính lại Ngày bắt đầu khi bạn đổi số kỳ hoặc kiểu ngày, tuần. Nếu đang đối soát một mốc cố định, hãy đổi kỳ trước, chọn lại ngày bắt đầu mong muốn rồi bấm Tìm kiếm.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn chế độ tuần sao ô bắt đầu không còn giữ ngày tôi vừa chọn?",
+      "Muốn giữ mốc cố định khi đổi từ theo dõi ngày sang tuần trong Chu kỳ khách hàng, thao tác theo thứ tự nào?"
+    ]
+  },
+  {
+    "id": "vi-5510",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Công thức tính",
+    "questionVi": "Một hàng Chu kỳ khách hàng có 20 khách ban đầu, 5 khách đạt đích ở kỳ thứ hai, ô phần trăm lấy mẫu số nào?",
+    "answerVi": "Ô của hàng đó lấy số khách đạt điều kiện ở kỳ tương ứng chia số khách ban đầu của chính hàng, rồi nhân 100. Với 5 trên 20, ô là 25%. Không chia cho tổng khách của toàn bảng; hàng có 0 khách ban đầu hiển thị 0%.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một ô tỷ lệ Chu kỳ khách hàng tính theo nhóm khởi đầu hay tất cả khách trong báo cáo?",
+      "Chu kỳ ghi 5 khách của nhóm 20 chuyển ở kỳ hai, tỷ lệ ô này là bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5511",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Công thức tính",
+    "questionVi": "Hàng tổng dưới bảng Chu kỳ khách hàng có lấy trung bình đơn giản phần trăm các nhóm không?",
+    "answerVi": "Không. Với mỗi kỳ quan sát, hệ thống cộng số khách đạt kết quả của các nhóm còn đủ kỳ để quan sát rồi chia tổng số khách ban đầu của chính các nhóm đó. Nhóm bắt đầu muộn chưa đủ thời gian không vào mẫu số của kỳ xa hơn.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ tổng trong Chu kỳ khách hàng có phải cộng các ô phần trăm rồi chia số hàng không?",
+      "Vì sao mẫu số hàng tổng ở tuần thứ tư nhỏ hơn tuần thứ nhất?"
+    ]
+  },
+  {
+    "id": "vi-5512",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Muốn thống kê khách tăng giảm theo mối quan hệ hoặc phòng ban, dùng Chu kỳ hay Thống kê hành trình?",
+    "answerVi": "Dùng Báo cáo → Khách hàng → Thống kê hành trình khách hàng. Màn này cho chọn thống kê theo Mối quan hệ hoặc Phòng ban và hiển thị nhóm khách tăng, giảm để xem chi tiết. Chu kỳ khách hàng trả lời câu hỏi một thay đổi mất bao lâu.",
+    "tags": [
+      "khách hàng",
+      "hành trình khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem khách tăng giảm theo từng nhánh trong báo cáo nào?",
+      "Muốn dò danh sách khách giảm của một nhóm nên dùng tab nào thay vì Chu kỳ khách hàng?"
+    ]
+  },
+  {
+    "id": "vi-5513",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân quyền",
+    "questionVi": "Nút tải lên danh sách khách và tải xuống danh sách khách có dùng cùng một quyền không?",
+    "answerVi": "Không. Tải lên danh sách xuất hiện cùng quyền Thêm khách hàng, còn nút tải xuống cần quyền Tải xuống danh sách khách hàng riêng. Việc nhìn thấy một nút không có nghĩa tài khoản đã được cấp nút còn lại.",
+    "tags": [
+      "khách hàng",
+      "tải danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập khách bằng tệp được mà không thấy xuất Excel, cần kiểm tra quyền nào?",
+      "Có quyền tải danh sách khách xuống thì có được nhập thêm khách bằng tệp không?"
+    ]
+  },
+  {
+    "id": "vi-5514",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn Tải tất cả các trường tạo thêm có lấy cả khách ngoài bộ lọc đang áp dụng không?",
+    "answerVi": "Không. Hai chế độ tải đều gửi điều kiện lọc, từ khóa và thứ tự sắp xếp đang áp dụng. Khác biệt của bản tải này là ở cột dữ liệu: lấy các trường bổ sung còn hiệu lực thay vì dựa riêng vào cột tùy chỉnh hiển thị.",
+    "tags": [
+      "khách hàng",
+      "tải danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải toàn bộ trường tạo thêm có tự bỏ bộ lọc danh sách khách không?",
+      "Xuất danh sách khách đang lọc theo người phụ trách mà chọn đủ trường bổ sung có thêm khách ngoài phạm vi lọc không?"
+    ]
+  },
+  {
+    "id": "vi-5515",
+    "moduleNameVi": "Khách hàng, địa chỉ và hành trình",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chưa từng chọn cột hiển thị khách hàng, bản tải tất cả trường tạo thêm có bị thiếu hết cột chuẩn không?",
+    "answerVi": "Không. Khi chưa có danh sách cột chuẩn do người dùng lựa chọn, bản tải dùng bộ cột chuẩn mặc định, đồng thời tìm các trường tạo thêm còn hiệu lực. Chế độ này không đồng nghĩa có đủ mọi trường chuẩn của hồ sơ.",
+    "tags": [
+      "khách hàng",
+      "tải danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Bản tải mọi trường bổ sung có cột chuẩn khi tôi chưa chỉnh hiển thị không?",
+      "Chưa lưu cấu hình cột cho cá nhân thì bản Excel đầy đủ trường lấy cột chuẩn từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-5516",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn xem phiếu bảo hành của riêng một khách, phải ra màn Quản lý bảo hành để lọc lại không?",
+    "answerVi": "Không bắt buộc. Mở hồ sơ khách → Giao dịch → Tiếp nhận bảo hành nếu tính năng đã bật. Danh sách ở đây lọc sẵn theo khách đang xem. Muốn rà nhiều khách, quay lại Chăm sóc khách hàng → Quản lý bảo hành nếu tài khoản có quyền vào phân hệ.",
+    "tags": [
+      "chăm sóc khách hàng",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hồ sơ khách có chỗ xem danh sách phiếu tiếp nhận bảo hành riêng không?",
+      "Xem các lần bảo hành của khách hiện tại ở thẻ nào trong chi tiết khách?"
+    ]
+  },
+  {
+    "id": "vi-5517",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn xem mọi yêu cầu hỗ trợ hay chỉ các yêu cầu của một khách thì mở màn nào?",
+    "answerVi": "Để xem danh sách chung, mở Chăm sóc khách hàng → Support Ticket khi tính năng và quyền truy cập cho phép. Để xem hồ sơ đã gắn riêng cho một khách, mở tab Ticket trên chi tiết khách; danh sách tab đó lọc sẵn theo khách đang xem.",
+    "tags": [
+      "chăm sóc khách hàng",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tab Ticket trên hồ sơ khách và Support Ticket ngoài menu khác phạm vi dữ liệu thế nào?",
+      "Cần rà phiếu hỗ trợ của riêng khách A thì thay vì mở danh sách chung còn cách vào nào?"
+    ]
+  },
+  {
+    "id": "vi-5518",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Chăm sóc khách hàng vẫn hiện nhưng thiếu Quản lý bảo hành hoặc Support Ticket, cần kiểm tra gì?",
+    "answerVi": "Menu cha có thể hiện vì tài khoản được dùng một mục chăm sóc khác. Hai mục Quản lý bảo hành và Support Ticket có điều kiện riêng: tính năng tương ứng phải bật và tài khoản phải có quyền truy cập tương ứng. Quyền xem menu cha không thay cho các quyền đó.",
+    "tags": [
+      "chăm sóc khách hàng",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao vào Chăm sóc khách hàng được nhưng không có mục Support Ticket?",
+      "Có Tổng đài trong Chăm sóc khách hàng nhưng không thấy Bảo hành, có phải mất toàn bộ quyền không?"
+    ]
+  },
+  {
+    "id": "vi-5519",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Không thấy Lịch đi tuyến dưới menu Chăm sóc khách hàng, có cách nào xem các tuyến của một khách không?",
+    "answerVi": "Trên giao diện rà soát, không thấy Lịch đi tuyến là mục đang bật trong menu Chăm sóc khách hàng. Nếu tính năng Lịch đi tuyến đã bật, mở tab Lịch đi tuyến ngay từ hồ sơ khách. Có thể lọc danh sách ở đó theo tuyến hoặc mốc ngày; quyền và phạm vi hiển thị vẫn cần kiểm tra.",
+    "tags": [
+      "chăm sóc khách hàng",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong chi tiết khách hàng xem tuyến phụ trách ở đâu nếu sidebar không có Lịch đi tuyến?",
+      "Getfly có thẻ lịch đi tuyến ở hồ sơ khách dù menu Chăm sóc khách hàng không hiện không?"
+    ]
+  },
+  {
+    "id": "vi-5520",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Mời khách hàng trong tab Circle của hồ sơ có gửi thư ngay không?",
+    "answerVi": "Không. Nút này mở màn soạn thư mới với hồ sơ khách, tiêu đề và nội dung thư mời được chuẩn bị sẵn. Kiểm tra người nhận và nội dung trước khi thực hiện thao tác gửi trong màn soạn thư.",
+    "tags": [
+      "chăm sóc khách hàng",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm biểu tượng thư mời trong Circle xong có phải email đã đi không?",
+      "Thư mời chương trình khách hàng thân thiết trong Circle chỉ mở bản soạn hay gửi luôn?"
+    ]
+  },
+  {
+    "id": "vi-5521",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Phân quyền",
+    "questionVi": "Xem được danh sách Optin form nhưng không có nút Thêm thì cần phân quyền gì?",
+    "answerVi": "Mục Marketing → Optin form dùng quyền truy cập danh sách. Nút Thêm còn cần quyền Thêm biểu mẫu. Nếu có thể xem và báo cáo biểu mẫu mà không tạo được, nhờ quản trị kiểm tra quyền Thêm thay vì chỉ cấp lại quyền truy cập.",
+    "tags": [
+      "marketing",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền xem Optin form thì có mặc định tạo được biểu mẫu mới không?",
+      "Mở được danh sách form trong Marketing nhưng thiếu nút Thêm, kiểm tra nhóm quyền nào?"
+    ]
+  },
+  {
+    "id": "vi-5522",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trong danh sách Optin form, Xem trước và Sao chép liên kết có xuất hiện cho mọi nguồn biểu mẫu không?",
+    "answerVi": "Không. Danh sách đã rà chỉ hiện Xem trước và Sao chép liên kết trực tiếp cho biểu mẫu Getfly. Biểu mẫu từ nhà cung cấp khác có màn cấu hình riêng; không dùng dấu hiệu thiếu nút xem trước để kết luận biểu mẫu bị xóa.",
+    "tags": [
+      "marketing",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao biểu mẫu quảng cáo bên ngoài không có nút sao chép đường dẫn giống form Getfly?",
+      "Chỉ form Getfly mới hiện xem trước trực tiếp ở danh sách Optin form phải không?"
+    ]
+  },
+  {
+    "id": "vi-5523",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Trạng thái",
+    "questionVi": "Mất nút bật/tắt trên một dòng Optin form thì có thể do đâu?",
+    "answerVi": "Nút bật/tắt trên danh sách chỉ hiện với biểu mẫu còn hiệu lực và khi người dùng có quyền sửa biểu mẫu đó. Kiểm tra thẻ Đã xóa và quyền sửa; việc mở được danh sách không tự cấp công tắc cho từng dòng.",
+    "tags": [
+      "marketing",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã truy cập Optin form nhưng không thấy công tắc kích hoạt ở một biểu mẫu, vì sao?",
+      "Muốn bật lại form đã xóa có dùng trực tiếp nút công tắc trong danh sách được không?"
+    ]
+  },
+  {
+    "id": "vi-5524",
+    "moduleNameVi": "Cài đặt và tổ chức CRM",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền Cấu hình hệ thống nhưng không thấy Phân quyền hoặc Định nghĩa dữ liệu, vì sao?",
+    "answerVi": "Cấu hình hệ thống có thể hiện nhờ quyền truy cập cài đặt CRM, Tài chính hoặc Nhân sự. Hai mục Phân quyền và Định nghĩa dữ liệu trên giao diện yêu cầu quyền truy cập quản trị riêng. Nhờ quản trị rà nhóm quyền cần thiết cho đúng thao tác.",
+    "tags": [
+      "cài đặt",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao mở được cài đặt CRM nhưng không vào được màn Định nghĩa dữ liệu?",
+      "Quyền xem Cấu hình hệ thống có bao gồm trang Phân quyền không?"
+    ]
+  },
+  {
+    "id": "vi-5525",
+    "moduleNameVi": "Cài đặt và tổ chức CRM",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đổi phòng ban quản lý, đổi nhóm quyền và sửa tài khoản người dùng nằm chung một mục Cài đặt không?",
+    "answerVi": "Không. Vào Cài đặt → Quản lý phòng ban để quản lý cơ cấu; Phân quyền để quản lý nhóm và quyền; Quản lý người dùng để mở và sửa tài khoản. Ba mục có yêu cầu truy cập riêng, nên một người có thể chỉ thấy một phần.",
+    "tags": [
+      "cài đặt",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn sửa nhóm quyền thay vì điều chuyển phòng thì vào mục nào?",
+      "Quản lý người dùng khác Phân quyền và Quản lý phòng ban ở thao tác nào?"
+    ]
+  },
+  {
+    "id": "vi-5526",
+    "moduleNameVi": "Trao đổi và thăm dò",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn hỏi nhiều đồng nghiệp bằng các phương án ngay trong bài trao đổi thì tạo ở đâu?",
+    "answerVi": "Trong khung soạn bài trao đổi, chọn biểu tượng Cuộc thăm dò để thêm các phương án. Đây là bình chọn trong bài trao đổi, khác với Optin form thu dữ liệu đăng ký và khác thư mời Circle trên hồ sơ khách.",
+    "tags": [
+      "trao đổi",
+      "thăm dò"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo phiếu bình chọn nội bộ từ bài đăng ở đâu, có cần vào Marketing không?",
+      "Cuộc thăm dò trong bài trao đổi khác Optin form ở chỗ nào?"
+    ]
+  },
+  {
+    "id": "vi-5527",
+    "moduleNameVi": "Trao đổi và thăm dò",
+    "questionType": "Cài đặt",
+    "questionVi": "Lúc soạn bài thăm dò, vì sao không xóa phương án xuống còn một hoặc thêm phương án thứ 21 được?",
+    "answerVi": "Màn soạn đã rà giữ ít nhất hai dòng phương án và chỉ hiện nút thêm khi chưa đủ 20 dòng. Đây là giới hạn của màn soạn bài này. Điền nội dung cho các phương án cần công bố rồi kiểm tra lại bài trước khi đăng.",
+    "tags": [
+      "trao đổi",
+      "thăm dò"
+    ],
+    "alternativeQuestionsVi": [
+      "Cuộc thăm dò bài trao đổi có thể để một phương án không?",
+      "Màn soạn khảo sát nội bộ cho thêm tối đa bao nhiêu lựa chọn?"
+    ]
+  },
+  {
+    "id": "vi-5528",
+    "moduleNameVi": "Trao đổi và thăm dò",
+    "questionType": "Trạng thái",
+    "questionVi": "Đăng bài thăm dò rồi có thể sửa từ một lựa chọn sang cho chọn nhiều không?",
+    "answerVi": "Cần chọn chế độ Cho phép mọi người chọn nhiều câu trả lời khi soạn bài ban đầu. Trong màn sửa bài đã lưu, công tắc này bị khóa. Đừng nhầm với quyền nhìn được các phương án hoặc quyền sửa nội dung bài.",
+    "tags": [
+      "trao đổi",
+      "thăm dò"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao công tắc chọn nhiều câu trả lời bị mờ khi chỉnh bài bình chọn đã đăng?",
+      "Có thể đổi sang bình chọn nhiều phương án sau khi đã gửi bài trao đổi không?"
+    ]
+  },
+  {
+    "id": "vi-5529",
+    "moduleNameVi": "Tổng quan tài chính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trang chủ Tài chính có phải là nơi nhập chứng từ và ghi sổ không?",
+    "answerVi": "Không. Tài chính → Trang chủ dùng để xem dòng tiền, cân đối thu chi, doanh thu sản phẩm, hoạt động gần đây, tồn quỹ và công nợ. Để xử lý chứng từ, vào Quỹ; để tra bút toán, vào Sổ cái; để xem số theo tài khoản hoặc mẫu báo cáo, vào Báo cáo tài chính.",
+    "tags": [
+      "tài chính",
+      "tổng quan",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Mới mở Tài chính, tôi nên dùng Trang chủ để làm gì trước?",
+      "Trang chủ Tài chính là màn nhập phiếu hay màn tổng quan theo dõi số liệu?"
+    ]
+  },
+  {
+    "id": "vi-5530",
+    "moduleNameVi": "Tổng quan tài chính",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao mở được Quỹ hoặc Sổ cái nhưng không thấy Trang chủ trong nhóm Tài chính?",
+    "answerVi": "Trang chủ Tài chính không dùng chung quyền với Quỹ hay Sổ cái. Giao diện chỉ hiển thị mục này khi người dùng có cả quyền truy cập Tài chính và quyền truy cập Thống kê. Nếu một trong hai thiếu, hãy nhờ quản trị viên kiểm tra nhóm quyền đang áp dụng; không cần chỉnh quyền lập phiếu chỉ để xem trang tổng quan.",
+    "tags": [
+      "tài chính",
+      "tổng quan",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã vào được Sổ cái nhưng mất mục Trang chủ Tài chính thì kiểm tra nhóm quyền nào?",
+      "Quyền Quản lý quỹ có tự cho xem Trang chủ Tài chính không?"
+    ]
+  },
+  {
+    "id": "vi-5531",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tôi tìm chứng từ Phiếu chuyển quỹ ở đâu nếu mới dùng Getfly?",
+    "answerVi": "Trong Tài chính, mở Quỹ rồi chọn tab Phiếu chuyển quỹ. Phiếu Thu và Phiếu Chi nằm ở hai tab riêng trong cùng nhóm. Nếu chưa thấy tab Phiếu chuyển quỹ, kiểm tra quyền vào danh sách chuyển quỹ trước khi tìm nút lập hoặc duyệt phiếu.",
+    "tags": [
+      "quỹ",
+      "chuyển quỹ",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu chuyển tiền giữa hai quỹ nằm trong tab nào của Getfly?",
+      "Từ menu Tài chính làm sao mở danh sách Phiếu chuyển quỹ?"
+    ]
+  },
+  {
+    "id": "vi-5532",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hướng dẫn gọi Báo cáo thu chi, nhưng tôi chỉ thấy tab Kiểm kê quỹ; có vào đúng chỗ không?",
+    "answerVi": "Có. Trong giao diện v6 đang xét, vào Tài chính → Quỹ → Kiểm kê quỹ để thống kê chứng từ thu, chi và chuyển tiền theo kỳ. Nhận biết đúng màn bằng bộ lọc khoảng ngày, loại phiếu và quỹ, cùng các ô Tồn đầu, Số dư cuối kỳ và Số tiền hiện tại trong quỹ.",
+    "tags": [
+      "quỹ",
+      "kiểm kê quỹ",
+      "báo cáo thu chi"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn mở Báo cáo thu chi thì tìm Kiểm kê quỹ hay Quản lý quỹ?",
+      "Tên tab nào trên giao diện Quỹ cho phép xem tổng thu và tổng chi theo kỳ?"
+    ]
+  },
+  {
+    "id": "vi-5533",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tạo quỹ mới, tôi khai báo số tiền tại thời điểm chuyển sang Getfly ở đâu?",
+    "answerVi": "Mở Tài chính → Quỹ → Quản lý quỹ và mở biểu mẫu tạo quỹ. Hai trường cần đối chiếu là Số dư đầu kỳ và Ngày chốt số dư đầu kỳ trong biểu mẫu quỹ. Dùng số tiền đã đối soát đúng ngày chốt; đây không phải thao tác lập Phiếu Thu để ghi một khoản tiền mới.",
+    "tags": [
+      "quỹ",
+      "số dư đầu kỳ",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô nào trên form tạo quỹ dùng cho số dư đã có trước khi dùng Getfly?",
+      "Khai báo tiền đang có đầu kỳ và ngày chốt quỹ ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5534",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Kiểm kê quỹ, làm sao mở chứng từ gốc để đối chiếu một dòng bất thường?",
+    "answerVi": "Chọn khoảng ngày, quỹ và loại phiếu rồi bấm Thống kê. Trong bảng kết quả, bấm nội dung của dòng cần kiểm tra: dòng chuyển tiền mở chi tiết Phiếu chuyển quỹ, còn dòng thu hoặc chi mở chi tiết phiếu tương ứng. Kiểm tra ngày, trạng thái và số tiền ngay trên chứng từ đó.",
+    "tags": [
+      "quỹ",
+      "đối soát",
+      "chứng từ gốc"
+    ],
+    "alternativeQuestionsVi": [
+      "Đang xem Kiểm kê quỹ, nhấn vào cột nào để mở chi tiết phiếu thu hoặc chi?",
+      "Có mở thẳng chứng từ chuyển tiền từ bảng kết quả Kiểm kê quỹ được không?"
+    ]
+  },
+  {
+    "id": "vi-5535",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Cài đặt",
+    "questionVi": "Tìm Nhật ký chung từ menu Tài chính như thế nào khi không thấy mục mang tên Nhật ký chung?",
+    "answerVi": "Chọn Tài chính → Sổ cái. Mục Sổ cái mở danh sách bút toán Nhật ký chung, nơi có bộ lọc mã chứng từ, ngày hạch toán và tài khoản. Đừng tìm Nhật ký chung trong tab Bảng cân đối tài khoản vì đó là màn báo cáo, không phải danh sách bút toán.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhật ký chung nằm dưới Sổ cái hay Báo cáo tài chính?",
+      "Xem bút toán Nhật ký chung từ menu nào của Tài chính?"
+    ]
+  },
+  {
+    "id": "vi-5536",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trên Getfly, Bảng cân đối tài khoản và Bảng cân đối kế toán B01-DN có cùng một tab không?",
+    "answerVi": "Không. Tài chính → Báo cáo tài chính có tab Bảng cân đối tài khoản để theo dõi số dư và phát sinh Nợ/Có theo tài khoản, và tab Bảng cân đối kế toán (B01-DN) riêng. Khi nhờ hỗ trợ đối soát, ghi rõ tên tab hoặc mã biểu mẫu để tránh so hai loại báo cáo khác nhau.",
+    "tags": [
+      "báo cáo tài chính",
+      "b01-dn",
+      "bảng cân đối"
+    ],
+    "alternativeQuestionsVi": [
+      "B01-DN có phải tên khác của bảng phát sinh Nợ Có từng tài khoản không?",
+      "Tìm Bảng cân đối kế toán B01-DN thì nên chọn tab nào thay vì Bảng cân đối tài khoản?"
+    ]
+  },
+  {
+    "id": "vi-5537",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn kiểm tra những bút toán làm nên số phát sinh Có của một tài khoản thì mở từ đâu?",
+    "answerVi": "Vào Tài chính → Báo cáo tài chính → Bảng cân đối tài khoản, chọn khoảng ngày và tài khoản cần kiểm tra. Tại dòng đó, bấm biểu tượng Chi tiết ở cột phát sinh Có; cột phát sinh Nợ có nút Chi tiết riêng. Hãy chọn đúng vế đang lệch và giữ cùng khoảng ngày khi đối chiếu với Sổ cái.",
+    "tags": [
+      "bảng cân đối",
+      "phát sinh có",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng cân đối tài khoản có nút xem chi tiết riêng cho phát sinh Nợ và Có không?",
+      "Từ số phát sinh Có trên Bảng cân đối, làm sao mở danh sách liên quan để kiểm tra?"
+    ]
+  },
+  {
+    "id": "vi-5538",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Báo cáo tình hình tài chính B01A và B01B được chọn ở mục nào của Getfly?",
+    "answerVi": "Vào Tài chính → Báo cáo tài chính. Giao diện có hai tab riêng Báo cáo tình hình tài chính (B01A) và (B01B), bên cạnh Bảng cân đối kế toán (B01-DN). Chọn đúng mã được yêu cầu; tên gần giống nhau không có nghĩa ba tab thay thế cho nhau.",
+    "tags": [
+      "báo cáo tài chính",
+      "b01a",
+      "b01b"
+    ],
+    "alternativeQuestionsVi": [
+      "B01A và B01B có phải một báo cáo đổi bằng bộ lọc không?",
+      "Mở biểu mẫu B01B ở đâu mà không nhầm với B01-DN?"
+    ]
+  },
+  {
+    "id": "vi-5539",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Công nợ của một khách cần xem chứng từ phát sinh thì chọn Dự đoán công nợ hay Công nợ chi tiết?",
+    "answerVi": "Để tìm chứng từ đã phát sinh, vào Tài chính → Công nợ → Công nợ chi tiết, rồi lọc khách và ngày chứng từ. Dự đoán công nợ là màn riêng để xem ước tính, không dùng thay danh sách chứng từ đã ghi nhận.",
+    "tags": [
+      "công nợ",
+      "chứng từ",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem phát sinh công nợ thực tế thì nên mở tab nào?",
+      "Dự đoán công nợ có thay tab Công nợ chi tiết để so từng chứng từ không?"
+    ]
+  },
+  {
+    "id": "vi-5540",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền mở Công nợ tổng hợp thì hai tab Công nợ phải thu và Công nợ phải trả luôn hiện không?",
+    "answerVi": "Không. Tab Công nợ tổng hợp dùng quyền truy cập Công nợ, trong khi hai tab Công nợ phải thu và Công nợ phải trả kiểm tra quyền truy cập riêng. Khi thiếu đúng một tab, nhờ quản trị viên kiểm tra quyền của tab đó thay vì giả định không có dữ liệu phải thu hoặc phải trả.",
+    "tags": [
+      "công nợ",
+      "phải thu phải trả",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Có Công nợ phải thu mà không thấy Công nợ phải trả, xem lại quyền gì?",
+      "Mở được danh sách Công nợ chung có bảo đảm mở được cả hai tab phải thu và phải trả không?"
+    ]
+  },
+  {
+    "id": "vi-5541",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo một ngân sách mới từ đầu cần chuẩn bị những thông tin nào trên biểu mẫu?",
+    "answerVi": "Vào Tài chính → Ngân sách → Thêm. Biểu mẫu đánh dấu bắt buộc cho tên, số tiền, ngày bắt đầu, ngày kết thúc và người quản lý ngân sách. Người liên quan có thể chọn thêm. Nếu muốn lấy bộ hạng mục có sẵn ngay khi lập mới, kiểm tra tùy chọn tạo danh sách hạng mục theo mẫu.",
+    "tags": [
+      "ngân sách",
+      "tạo mới",
+      "trường bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Màn Thêm ngân sách cần các thông tin nào trước khi lưu?",
+      "Người quản lý và người liên quan có cùng là trường bắt buộc khi lập ngân sách không?"
+    ]
+  },
+  {
+    "id": "vi-5542",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn đặt hai ngân sách cạnh nhau để so sánh thì vào đâu, có cần mở từng ngân sách không?",
+    "answerVi": "Không cần mở từng ngân sách. Từ Tài chính → Ngân sách, dùng nút Thống kê để mở Thống kê ngân sách; chọn nhiều ngân sách rồi bấm Thống kê. Bảng kết quả chia cột theo ngân sách đã chọn và có nút xuất bảng. Đây là màn so nhiều ngân sách, khác thống kê phát sinh theo kỳ trong chi tiết một ngân sách.",
+    "tags": [
+      "ngân sách",
+      "thống kê",
+      "so sánh"
+    ],
+    "alternativeQuestionsVi": [
+      "So sánh hai ngân sách ở màn nào của Getfly?",
+      "Làm sao xem nhiều ngân sách trên một bảng thống kê thay vì mở từng chi tiết?"
+    ]
+  },
+  {
+    "id": "vi-5543",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nút Lưu thống kê trong Thống kê ngân sách lưu bộ chọn ngân sách hay đóng băng số liệu trên bảng?",
+    "answerVi": "Nút này lưu cách chọn ngân sách dưới một tên để chọn lại sau; không phải bản chốt số liệu. Nếu cần giữ bản đối chiếu tại thời điểm xem, sau khi chạy Thống kê hãy dùng nút xuất bảng và ghi rõ thời điểm lấy số.",
+    "tags": [
+      "ngân sách",
+      "bộ lọc",
+      "xuất bảng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu thống kê ngân sách có lưu nguyên các số liệu như lúc bấm không?",
+      "Cần tái dùng cùng một nhóm ngân sách, nên dùng Lưu thống kê hay xuất Excel?"
+    ]
+  },
+  {
+    "id": "vi-5544",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ở màn tạo Yêu cầu chi phí, có những loại đề nghị nào cần phân biệt từ đầu?",
+    "answerVi": "Trong Tài chính → Yêu cầu chi phí → Thêm, chọn một trong ba loại: Thanh toán, Tạm ứng hoặc Hoàn ứng. Chọn loại trước khi nhập thông tin vì biểu mẫu mở các phần khác nhau; Hoàn ứng có phần đối chiếu số đã tạm ứng, số đã chi và chênh lệch.",
+    "tags": [
+      "yêu cầu chi phí",
+      "thanh toán",
+      "tạm ứng hoàn ứng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lập yêu cầu xin tiền trước và quyết toán tiền đã ứng có chọn cùng một loại không?",
+      "Yêu cầu chi phí mới của Getfly có các loại Thanh toán, Tạm ứng và Hoàn ứng ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5545",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Hoàn ứng, nếu đã ứng 5 triệu và chi 3 triệu thì đọc dòng chênh lệch nào?",
+    "answerVi": "Xem dòng Tạm ứng chi không hết, lấy tổng tạm ứng (I) trừ tổng đã chi (II), tức 2 triệu trong ví dụ. Nếu đã chi lớn hơn đã ứng, xem chiều Chi quá tạm ứng, tính II trừ I. Đây là số trên yêu cầu hoàn ứng; cần xem chứng từ đã lập để xác nhận việc thu hoặc chi thực tế.",
+    "tags": [
+      "yêu cầu chi phí",
+      "hoàn ứng",
+      "chênh lệch"
+    ],
+    "alternativeQuestionsVi": [
+      "Hoàn ứng còn thừa 2 triệu thì xem I trừ II hay II trừ I?",
+      "Mục Chênh lệch trên Hoàn ứng tách số tạm ứng còn dư và phần chi vượt ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5546",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn lọc các Yêu cầu chi phí đang chờ một người xác nhận, cần lọc Người yêu cầu hay Người xác nhận?",
+    "answerVi": "Ở Tài chính → Yêu cầu chi phí, chọn Người xác nhận và thêm trạng thái chờ phù hợp. Người yêu cầu là bộ lọc khác, dùng khi cần tìm các phiếu do một người đề nghị. Kiểm tra cả hai cột trong bảng để không đánh đồng người đề nghị với người cần xử lý.",
+    "tags": [
+      "yêu cầu chi phí",
+      "người xác nhận",
+      "bộ lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm phiếu chi phí đang giao người A xử lý thì dùng cột Người yêu cầu hay bộ lọc Người xác nhận?",
+      "Có bộ lọc riêng để tìm Yêu cầu chi phí theo người xác nhận không?"
+    ]
+  },
+  {
+    "id": "vi-5547",
+    "moduleNameVi": "Hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Tìm màn cấu hình nhà cung cấp hóa đơn điện tử ở đâu mà không nhầm với Cài đặt VietQR?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp hóa đơn điện tử, rồi chọn nhà cung cấp theo tài khoản của doanh nghiệp. VietQR và SePay nằm ở Tích hợp phần mềm khác, không phải nơi chọn nhà cung cấp hóa đơn. Chỉ cấu hình tích hợp không có nghĩa đã phát hành hóa đơn cho một đơn bán.",
+    "tags": [
+      "hóa đơn điện tử",
+      "cài đặt",
+      "menu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tích hợp VNPT Invoice hoặc S-Invoice nằm trong mục Cài đặt nào?",
+      "Cài nhà cung cấp hóa đơn dùng tab Tích hợp hóa đơn điện tử hay Tích hợp phần mềm khác?"
+    ]
+  },
+  {
+    "id": "vi-5548",
+    "moduleNameVi": "Hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "VNPT Invoice và VNPT EContract có phải cùng một tích hợp trên Getfly không?",
+    "answerVi": "Không. VNPT Invoice nằm trong Tích hợp hóa đơn điện tử; VNPT EContract nằm trong mục Hợp đồng điện tử. Chọn VNPT Invoice nếu đang thiết lập hóa đơn cho đơn bán; không dùng trạng thái kết nối hợp đồng để kết luận hóa đơn đã kết nối.",
+    "tags": [
+      "hóa đơn điện tử",
+      "vnpt",
+      "hợp đồng điện tử"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã thấy VNPT ở Hợp đồng điện tử, có dùng mục đó để lập hóa đơn không?",
+      "Để cấu hình xuất hóa đơn VNPT, tôi mở VNPT EContract hay VNPT Invoice?"
+    ]
+  },
+  {
+    "id": "vi-5549",
+    "moduleNameVi": "Hóa đơn điện tử",
+    "questionType": "Phân quyền",
+    "questionVi": "Người đang xử lý đơn bán nhưng không vào được cấu hình hóa đơn điện tử thì cần kiểm tra quyền nào?",
+    "answerVi": "Quyền xem hoặc xử lý đơn bán không thay cho quyền vào Cài đặt. Màn Tích hợp hóa đơn điện tử yêu cầu quyền truy cập quản trị trên giao diện. Nhờ quản trị viên cấu hình đúng nhà cung cấp, rồi kiểm tra riêng quyền và trạng thái đơn lúc thao tác trên đơn bán.",
+    "tags": [
+      "hóa đơn điện tử",
+      "phân quyền",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền đơn bán thì có được mở màn kết nối nhà cung cấp hóa đơn luôn không?",
+      "Vì sao nhân viên bán hàng mở được đơn mà mục Cài đặt tích hợp hóa đơn báo không có quyền?"
+    ]
+  },
+  {
+    "id": "vi-5550",
+    "moduleNameVi": "Thanh toán VietQR và SePay",
+    "questionType": "Trạng thái",
+    "questionVi": "Bật công tắc Sử dụng trong cấu hình SePay đã đủ để lưu thay đổi chưa?",
+    "answerVi": "Chưa. Công tắc Sử dụng chỉ đổi giá trị đang chỉnh trên biểu mẫu. Sau khi kiểm tra ngân hàng, số tài khoản, tên chủ tài khoản và tiền tố, bấm Cập nhật để lưu rồi mở lại cấu hình để đối chiếu.",
+    "tags": [
+      "sepay",
+      "cài đặt",
+      "lưu cấu hình"
+    ],
+    "alternativeQuestionsVi": [
+      "Gạt Sử dụng ở SePay rồi đóng ngăn có được coi là đã cập nhật cấu hình không?",
+      "Muốn bật SePay chính thức, ngoài công tắc Sử dụng còn phải bấm nút nào?"
+    ]
+  },
+  {
+    "id": "vi-5551",
+    "moduleNameVi": "Thanh toán VietQR và SePay",
+    "questionType": "Cài đặt",
+    "questionVi": "Tiền tố mặc định hiện trong thiết lập SePay khi chưa có giá trị lưu là gì?",
+    "answerVi": "Biểu mẫu SePay hiển thị DH khi chưa có tiền tố lưu. Nếu đã có tiền tố do doanh nghiệp thiết lập, biểu mẫu lấy giá trị đó. Khi kiểm tra nội dung chuyển khoản hoặc mã kỳ, hãy đối chiếu tiền tố ở cấu hình đang dùng thay vì giả định hệ thống luôn dùng DH.",
+    "tags": [
+      "sepay",
+      "tiền tố",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô tiền tố SePay chưa có dữ liệu sẽ gợi sẵn gì?",
+      "Tiền tố DH trong thiết lập SePay là mặc định hay bắt buộc không đổi?"
+    ]
+  },
+  {
+    "id": "vi-5552",
+    "moduleNameVi": "Thanh toán VietQR và SePay",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cài tài khoản nhận tiền SePay có bắt buộc phải vào trang VietQR để nhập trước không?",
+    "answerVi": "Hai tích hợp có biểu mẫu cấu hình riêng. Vào Cài đặt → Tích hợp → Tích hợp phần mềm khác, chọn SePay để nhập ngân hàng, số tài khoản, tên chủ tài khoản và tiền tố cho SePay. VietQR quản lý tài khoản nhận riêng; thay đổi bên này không thay cho cập nhật bên kia.",
+    "tags": [
+      "sepay",
+      "vietqr",
+      "cấu hình riêng"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiết lập ngân hàng nhận SePay lấy tự động từ cấu hình VietQR không?",
+      "Số tài khoản cho SePay được nhập ở thẻ SePay hay thẻ VietQR?"
+    ]
+  },
+  {
+    "id": "vi-5553",
+    "moduleNameVi": "Tích hợp Ecount",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi kết nối Ecount lần đầu, phải ghép tất cả trường tùy chỉnh rồi mới được lưu không?",
+    "answerVi": "Không. Thông tin kết nối bắt buộc gồm mã công ty, tài khoản, khóa chứng thực do Ecount cấp, ngôn ngữ và vùng. Các bảng ghép trường khách hàng, sản phẩm, đơn và dòng đơn là cấu hình bổ sung; nếu thêm một dòng ghép thì phải điền đủ hai phía theo biểu mẫu. Lưu được cấu hình không có nghĩa mọi trường nghiệp vụ đã ghép đúng.",
+    "tags": [
+      "ecount",
+      "cài đặt",
+      "trường bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiết lập Ecount cần chuẩn bị dữ liệu kết nối nào, và có phải map tất cả từ đầu không?",
+      "Chưa ghép trường tùy chỉnh khách và sản phẩm có thể lưu thông tin kết nối Ecount trước không?"
+    ]
+  },
+  {
+    "id": "vi-5554",
+    "moduleNameVi": "Tích hợp Ecount",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu cấu hình Ecount báo lỗi ở một dòng ghép trường sản phẩm, nên kiểm tra gì trước khi thử lưu lại?",
+    "answerVi": "Mở riêng bảng ghép trường Sản phẩm trong cấu hình Ecount. Dòng đã thêm cần chọn trường tùy chỉnh ở Getfly và điền trường tương ứng bên Ecount. Điền đủ hai phía cho dòng muốn dùng; nếu không dùng dòng mới thêm thì bỏ dòng đó, sau đó bấm Cập nhật. Kiểm tra lại đúng bảng Sản phẩm, không nhầm với bảng Khách hàng hay Đơn.",
+    "tags": [
+      "ecount",
+      "sản phẩm",
+      "ghép trường"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình Ecount báo trường Sản phẩm không được trống dù đã nhập mã công ty, sửa chỗ nào?",
+      "Dòng map sản phẩm Ecount chỉ điền một đầu thì phải sửa hay sang mục ghép của đơn hàng?"
+    ]
+  },
+  {
+    "id": "vi-5555",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Tự động hóa",
+    "questionVi": "Cấu hình một cặp tài khoản Nợ/Có thì hạch toán nhanh trên Phiếu Thu và Phiếu Chi có gợi ý cùng chiều không?",
+    "answerVi": "Không. Khi hạch toán nhanh Phiếu Thu, Getfly lấy tài khoản chính đã chọn làm vế Nợ để gợi ý tài khoản Có. Với Phiếu Chi, Getfly dùng tài khoản chính làm vế Có để gợi ý tài khoản Nợ. Cặp gợi ý vì vậy phụ thuộc chiều khai báo, và danh sách không lặp lại cùng một mã đối ứng. Đây là gợi ý khi nhập, không tự xác nhận phiếu hoặc tự ghi thêm bút toán.",
+    "tags": [
+      "hạch toán",
+      "tài khoản đối ứng",
+      "phiếu thu chi"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cùng một mã tài khoản quỹ nhưng gợi ý đối ứng khác nhau giữa thu và chi?",
+      "Khai báo tài khoản A ở vế Nợ và B ở vế Có, lúc hạch toán nhanh Getfly dùng chiều Nợ hay Có để gợi ý?"
+    ]
+  },
+  {
+    "id": "vi-5556",
+    "moduleNameVi": "Hạch toán và báo cáo tài chính",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Lập bút toán kết chuyển không gắn một phiếu thu hay phiếu chi thì bắt đầu ở đâu?",
+    "answerVi": "Vào Tài chính → Sổ cái → Thêm. Trong cửa sổ Tạo bút toán, dùng tab Kết chuyển để lập bút toán kết chuyển. Các tab lấy từ Phiếu Thu hoặc Phiếu Chi là luồng riêng khi muốn lập bút toán từ chứng từ đã có; không cần tạo thêm phiếu thu hoặc chi chỉ để vào tab Kết chuyển.",
+    "tags": [
+      "hạch toán",
+      "kết chuyển",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo bút toán kết chuyển trực tiếp trong Sổ cái hay phải mở một phiếu quỹ trước?",
+      "Nút Thêm ở Nhật ký chung cho phép chọn luồng Kết chuyển ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5557",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Google Sheets và Google Sheets v2 trong Getfly khác nhau thế nào?",
+    "answerVi": "Google Sheets bản cũ dùng Google Apps Script trên bảng tính để gửi dòng mới về CRM; có thể tạo cơ hội nếu chọn chiến dịch phù hợp. Google Sheets v2 dùng tài khoản dịch vụ để đọc bảng tính đã được chia sẻ, có đọc định kỳ và Đồng bộ ngay, chỉ tạo khách hàng, không tạo cơ hội trực tiếp.",
+    "tags": [
+      "phiên bản",
+      "Apps Script",
+      "tài khoản dịch vụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly có hai ô Google Sheets thì bản thường và bản v2 dùng khác nhau ở đâu?",
+      "Sự khác nhau giữa tích hợp Google Sheet V1 và Google Sheet V2 là gì?"
+    ]
+  },
+  {
+    "id": "vi-5558",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được xem và thay đổi cấu hình Google Sheets trong Getfly?",
+    "answerVi": "Hai phiên bản kiểm tra quyền Truy cập quản trị khi xem và lưu cấu hình. V2 cũng dùng quyền này cho tải danh sách file, Đồng bộ ngay hoặc Đặt lại dòng đọc; quyền xem hay tạo khách hàng thông thường không thay thế quyền cấu hình tích hợp.",
+    "tags": [
+      "Truy cập quản trị",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên chỉ được thêm khách có chỉnh ánh xạ Google Sheet được không?",
+      "Cần quyền nào để mở cài đặt và đặt lại dòng đọc Google Sheets v2?"
+    ]
+  },
+  {
+    "id": "vi-5559",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Thiết lập Google Sheets v2 cần chia sẻ bảng tính cho ai và quyền gì?",
+    "answerVi": "Chia sẻ bảng tính cho đúng email của Google Cloud Service Account đang dùng trong Getfly, với quyền Người xem. Hướng dẫn hiển thị yêu cầu bật khả năng đọc Google Sheets và Google Drive ở dự án Google Cloud. Chỉ tải tệp cấu hình trong màn hình quản trị được phép; không chia sẻ công khai bảng tính hoặc gửi tệp đó cho CSKH.",
+    "tags": [
+      "tài khoản dịch vụ",
+      "quyền đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "V2 dùng tài khoản Google cá nhân hay chia sẻ file cho email tài khoản dịch vụ?",
+      "Tôi phải cấp quyền Chỉnh sửa hay Người xem cho kết nối Google Sheet v2?"
+    ]
+  },
+  {
+    "id": "vi-5560",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao file Google Sheets không hiện trong danh sách của tích hợp v2?",
+    "answerVi": "Kiểm tra đây là bảng tính Google chứ không phải tệp Excel thô, chưa ở trong thùng rác và đã chia sẻ quyền Người xem cho đúng email tài khoản dịch vụ hiển thị trên Getfly. Sau đó bấm Tải danh sách file lại. Danh sách lấy theo lượt và có giới hạn hiển thị, nên chưa thấy file không tự chứng minh file đã mất.",
+    "tags": [
+      "danh sách file",
+      "quyền đọc",
+      "thùng rác"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Sheet đã chia sẻ mà ô File Google Sheet vẫn không có tên file thì kiểm tra gì?",
+      "Tại sao tài khoản cá nhân mở được bảng tính nhưng Getfly v2 không tìm thấy file?"
+    ]
+  },
+  {
+    "id": "vi-5561",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Google Sheets v2 có thể chọn nhiều file cùng lúc hay chỉ nhiều tab?",
+    "answerVi": "Trên màn hình hiện tại, File Google Sheet chọn một file; mục Các tab (sheet) đồng bộ chọn được nhiều tab trong file đó. Mỗi tab có bảng ánh xạ và trạng thái đọc của riêng mình. Không mặc định nhiều file trong cùng màn hình chỉ vì chọn được nhiều tab.",
+    "tags": [
+      "file",
+      "tab",
+      "ánh xạ"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong v2 tôi chọn được hai tab, có chọn luôn hai bảng tính Google riêng không?",
+      "Một cấu hình Google Sheet v2 trên giao diện chọn được bao nhiêu file và tab?"
+    ]
+  },
+  {
+    "id": "vi-5562",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Các tab Google Sheets v2 có bắt buộc dùng cùng tên cột và chung ánh xạ không?",
+    "answerVi": "Không trên giao diện đã đối chiếu. Mỗi tab có một bảng ánh xạ riêng và nạp tiêu đề của chính tab đó. Khi thêm tab mới, hệ thống không tự sao chép ánh xạ của tab cũ. Nếu header chưa nạp được, màn hình có thể hiện ô gõ tên cột, nhưng vẫn cần tên đúng với dòng tiêu đề thực tế.",
+    "tags": [
+      "ánh xạ từng tab",
+      "dòng tiêu đề"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai tab có chữ Tên khách và Họ tên khác nhau, có ánh xạ riêng được không?",
+      "Tab mới trong Google Sheet v2 có tự kế thừa cách ghép cột của tab trước không?"
+    ]
+  },
+  {
+    "id": "vi-5563",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Google Sheets v2 có lấy dòng thứ hai làm tiêu đề nếu dòng đầu là tên báo cáo không?",
+    "answerVi": "Không. Dòng 1 là nguồn tiêu đề; các dòng dữ liệu bắt đầu sau dòng đó. Hãy giữ mỗi tiêu đề một tên rõ, không bỏ trống hay trùng, rồi chọn lại ánh xạ. Nếu đặt tiêu đề thật ở dòng 2, dữ liệu có thể thiếu trường khi nhập và mốc đọc vẫn có thể tiến.",
+    "tags": [
+      "header",
+      "dòng 1",
+      "ánh xạ"
+    ],
+    "alternativeQuestionsVi": [
+      "File có dòng tiêu đề trang trí rồi dòng tên cột thì Getfly v2 đọc header ở đâu?",
+      "Dời tiêu đề của tab xuống hàng 2 có làm Google Sheets v2 lấy sai trường không?"
+    ]
+  },
+  {
+    "id": "vi-5564",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Cột B và C trong Google Sheets v2 có dữ liệu nhưng các dòng cuối cột A bỏ trống, sao Getfly không thấy?",
+    "answerVi": "V2 dùng dữ liệu ở cột A để xác định dòng cuối cần đọc. Nếu những dòng cuối chỉ có dữ liệu ở các cột bên phải, chúng có thể nằm ngoài vùng hệ thống xét là dòng mới. Điền một cột A ổn định cho các dòng cần nhập; sau đó kiểm tra lại mốc đọc trước khi cho đọc lại.",
+    "tags": [
+      "cột A",
+      "dòng cuối",
+      "chưa thấy dòng"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao dữ liệu Google Sheets ở cột sau bị bỏ sót nếu cuối cột đầu tiên trống?",
+      "Getfly v2 dựa vào cột nào để nhận biết trang tính còn dòng mới?"
+    ]
+  },
+  {
+    "id": "vi-5565",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hai cột Google Sheets v2 có cùng tên thì Getfly có giữ cả hai giá trị khi ánh xạ không?",
+    "answerVi": "Không nên dùng tiêu đề trùng. Mỗi dòng được ghép theo tên cột, nên cột đứng sau cùng tên có thể ghi đè giá trị của cột trước. Tên cột còn được chuẩn hóa khi đối chiếu; nên dùng tiêu đề riêng rõ ràng, tránh hai tên chỉ khác kiểu viết hoặc dấu.",
+    "tags": [
+      "header trùng",
+      "ánh xạ"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể cùng đặt hai cột tên Điện thoại rồi ghép riêng từng cột sang Getfly không?",
+      "Tại sao một cột bị mất giá trị khi hai header Google Sheets cùng tên?"
+    ]
+  },
+  {
+    "id": "vi-5566",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Google Sheets v2 có nhập đơn hàng, sản phẩm hay tự tạo cơ hội bán hàng không?",
+    "answerVi": "Luồng v2 đã đối chiếu dùng các trường khách hàng và xử lý từng dòng để tạo hồ sơ khách hàng. Không có nhánh nhập sản phẩm, đơn hàng hoặc trực tiếp tạo cơ hội từ cấu hình v2. Bản Google Sheets cũ có chức năng chọn chiến dịch để có thể tạo cơ hội; đó không phải tùy chọn của v2.",
+    "tags": [
+      "phạm vi",
+      "khách hàng",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Sheet v2 nhập được những đối tượng nào ngoài khách hàng?",
+      "Map dữ liệu thành đơn hàng hay cơ hội từ Google Sheets V2 được không?"
+    ]
+  },
+  {
+    "id": "vi-5567",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi lưu ánh xạ Google Sheets, một dòng ghép cột để trống một phía có được không?",
+    "answerVi": "Nếu đã thêm một dòng ánh xạ, cần chọn trường khách hàng trên Getfly và ghi hoặc chọn tên cột tương ứng bên Google Sheets. Nếu chưa định dùng, xóa dòng cấu hình rỗng. Việc lưu cấu hình không tự xác nhận tên cột đúng hay mỗi dòng nguồn đủ nhận diện khách.",
+    "tags": [
+      "ánh xạ",
+      "trường bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao hết chọn trường Getfly mà để trống cột Google thì bấm Cập nhật báo lỗi?",
+      "Dòng ánh xạ thêm thừa trên v2 chưa chọn cột có để rỗng được không?"
+    ]
+  },
+  {
+    "id": "vi-5568",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Dòng Google Sheets có ghi chú nhưng thiếu tên, điện thoại và email khách hàng thì có tạo hồ sơ không?",
+    "answerVi": "Không. Sau khi ghép và kiểm tra dữ liệu, luồng yêu cầu ít nhất một trong Tên khách hàng, Điện thoại khách hàng hoặc Email khách hàng có giá trị. Chỉ có ghi chú hay thông tin liên hệ khác không đáp ứng điều kiện nhận diện này. Ở v2, dòng có thể đã được chuyển xử lý và số dòng đọc vẫn tiến.",
+    "tags": [
+      "nhận diện",
+      "trường bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã ghi nhiều thông tin khác nhưng Google Sheets không lên khách nếu trống Tên, SĐT và Email?",
+      "Dòng Sheet chỉ điền phần ghi chú hoặc số của người liên hệ có đủ để tạo khách Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5569",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Google Sheets không có tên khách nhưng có số điện thoại và email hợp lệ thì Getfly đặt tên gì?",
+    "answerVi": "Nếu dòng đủ điều kiện tạo và tên khách còn trống, luồng tạo hồ sơ chung lấy Điện thoại khách hàng làm tên trước; không có điện thoại thì lấy Email khách hàng. Hãy điền tên thật ở bảng tính nếu không muốn lưu hồ sơ theo số hoặc thư điện tử.",
+    "tags": [
+      "tên mặc định",
+      "điện thoại",
+      "email"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng chỉ nhập email hoặc điện thoại từ Google Sheet thì tên khách hiện ra thế nào?",
+      "Không map Tên khách, Getfly lấy số điện thoại hay email để đặt tên hồ sơ mới?"
+    ]
+  },
+  {
+    "id": "vi-5570",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Số điện thoại hoặc email không hợp lệ trên Google Sheets có bị đưa nguyên vào hồ sơ Getfly không?",
+    "answerVi": "Không. Luồng chuẩn hóa loại email không hợp lệ; số điện thoại không hợp lệ hoặc vượt độ dài của trường cũng không được giữ. Nếu sau đó vẫn có tên hoặc thông tin nhận diện hợp lệ khác, dòng có thể tiếp tục. Nếu không còn cả ba giá trị nhận diện, dòng bị bỏ qua.",
+    "tags": [
+      "email",
+      "điện thoại",
+      "kiểm tra dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi nhập sai định dạng email trên Google Sheet thì CRM bỏ cột đó hay luôn bỏ cả hàng?",
+      "Dòng Google Sheets có số điện thoại quá dài, tên khách hợp lệ thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-5571",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Google Sheets v2 chọn người phụ trách bằng tên hiển thị, email hay tên đăng nhập Getfly?",
+    "answerVi": "Khi đã ánh xạ trường Người phụ trách, luồng tra tên đăng nhập của người dùng Getfly còn hiệu lực. Không tìm được theo tên đăng nhập thì không gán người đó; hồ sơ đi theo mặc định của luồng tạo khách. Người tạo hồ sơ là trường riêng, không tự đồng nhất với người bấm Đồng bộ ngay.",
+    "tags": [
+      "người phụ trách",
+      "tên đăng nhập",
+      "chủ sở hữu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt Nguyễn Văn A trong cột phụ trách Google Sheets nhưng Getfly không tự nhận người, vì sao?",
+      "Trường phụ trách khi import Google Sheet muốn nhận tài khoản nào thì điền email hay username?"
+    ]
+  },
+  {
+    "id": "vi-5572",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Đồng bộ ngay Google Sheets v2 có tự làm tôi thành người tạo và người phụ trách mọi khách mới không?",
+    "answerVi": "Không. Nếu map Người tạo hoặc Người phụ trách, hệ thống tra riêng từng trường theo tên đăng nhập Getfly. Không có người phụ trách hợp lệ thì khách thông thường không tự gán cho người bấm đồng bộ; hồ sơ riêng dùng quy tắc người tạo và người phụ trách riêng của Getfly.",
+    "tags": [
+      "người tạo",
+      "người phụ trách",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Quản trị bấm chạy lô Google Sheets thì chủ sở hữu khách có tự là quản trị đó không?",
+      "Người thao tác đồng bộ Sheet và người phụ trách hồ sơ khách mới có luôn là cùng một người không?"
+    ]
+  },
+  {
+    "id": "vi-5573",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nguồn khách hàng từ Google Sheets v1 và v2 được ghi như thế nào?",
+    "answerVi": "Màn hình v2 không cho chọn ánh xạ Nguồn khách hàng và hướng dẫn dùng nguồn Google Sheet. Luồng tạo dùng nguồn Google Sheet khi chưa nhận được nguồn đã ghép hợp lệ; bản cũ có thể sử dụng nguồn ghép từ cột nếu tìm được trong Getfly. Không thấy luồng này tự tạo mọi tên nguồn tùy ý có trong bảng tính.",
+    "tags": [
+      "nguồn khách",
+      "Google Sheet",
+      "phiên bản"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao khách nhập v2 vào nguồn Google Sheet trong khi cột nguồn có giá trị khác?",
+      "Các bản Google Sheets ghi nguồn khách giống nhau hay bản Apps Script còn dùng nguồn trong cột?"
+    ]
+  },
+  {
+    "id": "vi-5574",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trùng một email hoặc số điện thoại trên Google Sheets v2 có được tạo khách mới không?",
+    "answerVi": "Hệ thống tra email và điện thoại khách hàng đã chuẩn hóa trên hồ sơ còn hiệu lực. Nếu trùng một trường đang không cho phép trùng trong Getfly, dòng v2 không tạo thêm hồ sơ và không ghi đè khách cũ. Nếu cả các trường đang trùng đều cho phép trùng, dòng vẫn có thể qua bước này nhưng còn các kiểm tra tạo khách khác.",
+    "tags": [
+      "trùng khách",
+      "duy nhất",
+      "không ghi đè"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Sheets v2 có bỏ qua dòng trùng số điện thoại hay tự gộp dữ liệu vào khách cũ?",
+      "Sheet gửi email trùng mà số điện thoại khác thì Getfly kiểm tra theo cài đặt nào?"
+    ]
+  },
+  {
+    "id": "vi-5575",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Google Sheets bản cũ gặp khách trùng có thể tạo cơ hội trên khách đã có không?",
+    "answerVi": "Có thể nếu đã chọn chiến dịch phù hợp. Khi quy tắc không cho tạo trùng khách, luồng dùng hồ sơ đang có, ưu tiên kết quả email rồi điện thoại nếu cả hai trỏ các hồ sơ khác nhau, để thử tạo cơ hội. Nó không dùng dòng này để cập nhật toàn bộ hồ sơ khách. Nếu chiến dịch bị khóa, không còn hiệu lực hoặc chặn trùng cơ hội đã có thì không tạo nữa.",
+    "tags": [
+      "phiên bản cũ",
+      "khách trùng",
+      "chiến dịch"
+    ],
+    "alternativeQuestionsVi": [
+      "Nếu có chiến dịch thì Apps Script có chuyển dòng trùng Google Sheets thành cơ hội trên khách cũ không?",
+      "V1 gặp email và số điện thoại trùng hai khách khác nhau thì tạo cơ hội gắn với hồ sơ nào?"
+    ]
+  },
+  {
+    "id": "vi-5576",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Google Sheets bản cũ báo thành công nhưng không thấy cơ hội trong chiến dịch, cần đối soát gì?",
+    "answerVi": "Đối chiếu đúng khách và chiến dịch đã chọn. Luồng bản cũ có thể báo thành công khi nhận diện khách cũ dù bước tạo cơ hội không tạo bản ghi mới, ví dụ chiến dịch đã khóa, không còn hiệu lực, cấm trùng hoặc dữ liệu cơ hội không đạt. Với v2, không có bước tạo cơ hội trực tiếp.",
+    "tags": [
+      "chiến dịch",
+      "cơ hội",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Apps Script đã gửi dòng Google Sheets nhưng không thấy cơ hội mới, có phải lúc nào cũng lỗi nhập khách?",
+      "Bản v1 báo cập nhật cơ hội thành công nhưng chiến dịch không có cơ hội mới thì kiểm tra ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5577",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Google Sheets bản cũ thêm nhiều dòng cùng lúc có gửi về Getfly tất cả không?",
+    "answerVi": "Không nên dựa vào cách dán nhiều dòng một lượt với mẫu Apps Script có sẵn. Mẫu xét khi số dòng tăng và chỉ gửi dòng cuối ở lượt thay đổi đó, không duyệt hết khoảng vừa tăng. Đây là điểm khác với v2 đọc theo từng khoảng trên tab. Kiểm tra thực tế các khách đã nhận trước khi nhập lại.",
+    "tags": [
+      "phiên bản cũ",
+      "nhiều dòng",
+      "dòng cuối"
+    ],
+    "alternativeQuestionsVi": [
+      "Dán một khối mười dòng vào bản Sheets v1 sao chỉ thấy khách dòng cuối?",
+      "Google Apps Script do Getfly cấp cho bản cũ có kéo hết các dòng mới của một lần dán không?"
+    ]
+  },
+  {
+    "id": "vi-5578",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Trạng thái",
+    "questionVi": "Google Sheets v2 báo đã đưa dòng vào hàng chờ có phải đã tạo đủ khách rồi không?",
+    "answerVi": "Không. Số xếp chờ là số dòng đã được chuyển sang xử lý; phản hồi của lượt đọc chưa báo số khách tạo thành công. Dòng trùng, thiếu dữ liệu nhận diện, lỗi kiểm tra hoặc bị tắt tích hợp trước lúc xử lý vẫn có thể không thành hồ sơ. Đối chiếu trong Khách hàng bằng tên, số điện thoại hoặc email.",
+    "tags": [
+      "hàng chờ",
+      "kiểm tra kết quả"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ ngay báo queued rồi, đó có phải tổng số khách được thêm không?",
+      "Có thông báo đưa dòng Google Sheet v2 vào xử lý mà chưa thấy hồ sơ, bao giờ mới xác nhận đã tạo?"
+    ]
+  },
+  {
+    "id": "vi-5579",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Trạng thái",
+    "questionVi": "Số dòng bỏ qua trên màn Đồng bộ ngay có tính hết khách trùng sau khi xử lý không?",
+    "answerVi": "Không. Ở bước đọc tab, số bỏ qua chỉ đếm dòng trả về có toàn ô trống. Trùng khách và thiếu thông tin nhận diện được kiểm tra sau, khi xử lý dòng đã chuyển vào hàng chờ. Vì vậy không dùng riêng hai bộ đếm trên màn hình để suy số khách đã tạo.",
+    "tags": [
+      "skipped",
+      "dòng trống",
+      "khách trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Sheet v2 hiện skipped bằng 0 có nghĩa là không có khách trùng không?",
+      "Số bỏ qua của lượt Đồng bộ ngay có bao gồm cả lỗi kiểm tra khách ở bước sau không?"
+    ]
+  },
+  {
+    "id": "vi-5580",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Trạng thái",
+    "questionVi": "Trạng thái đồng bộ Google Sheets v2 vừa đổi thời gian nhưng không có dòng mới, đó có phải vừa thêm khách không?",
+    "answerVi": "Không. Khi tab không còn dòng sau mốc, hệ thống vẫn ghi lại thời điểm kiểm tra nhưng không đưa dòng mới vào hàng chờ. Thời điểm cạnh từng tab là dấu vết của lượt kiểm tra, không phải ngày tạo khách mới.",
+    "tags": [
+      "thời điểm kiểm tra",
+      "không có dòng mới"
+    ],
+    "alternativeQuestionsVi": [
+      "Giờ đồng bộ vừa cập nhật mà số dòng đọc không nhích, có phải bị mất khách không?",
+      "Google Sheet v2 hiện thời gian mới nhưng nói không có dòng mới thì hiểu trạng thái đó thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5581",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một tab Google Sheets v2 bị lỗi đọc, các tab đã chạy trước đó và tab sau có xử lý tiếp không?",
+    "answerVi": "Không có bảo đảm cả lượt là một giao dịch chung. Khi việc lấy dữ liệu của một tab phát sinh lỗi, lượt đọc có thể ngừng tại tab đó; các tab trước đã xếp chờ hoặc ghi mốc không tự bị hoàn tác, còn các tab sau có thể chưa đọc. Kiểm tra mốc riêng từng tab và quyền đọc rồi mới chạy lại.",
+    "tags": [
+      "lỗi từng tab",
+      "kết quả một phần"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy nhiều tab Google Sheets v2, một tab mất quyền thì có mất công của các tab đã đọc không?",
+      "Đồng bộ lô nhiều tab bị dừng giữa chừng thì kiểm tra tab nào đã xếp chờ và tab nào chưa chạy?"
+    ]
+  },
+  {
+    "id": "vi-5582",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạm dừng Google Sheets v2 như thế nào và bật lại có đọc từ đầu không?",
+    "answerVi": "Tắt Kích hoạt rồi bấm Cập nhật để lưu. Khi chưa kích hoạt, lượt lấy dữ liệu dừng và các dòng còn chờ có thể bị bỏ qua khi đến bước xử lý. Nếu bật lại mà vẫn giữ đúng file và tab, cập nhật thông thường giữ mốc đã đọc; không tự chạy lại các dòng cũ. Kiểm tra kết quả trước khi đặt lại mốc.",
+    "tags": [
+      "tạm dừng",
+      "kích hoạt",
+      "mốc đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt Kích hoạt Google Sheets v2 có tạm dừng nhập không, sau khi bật lại mốc đọc còn giữ không?",
+      "Tôi muốn dừng Sheet v2 một thời gian rồi mở lại, những dòng đã xếp chờ có tự bù không?"
+    ]
+  },
+  {
+    "id": "vi-5583",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi sang file hoặc đổi tên tab Google Sheets v2 có giữ mốc đã đọc của tab cũ không?",
+    "answerVi": "Mốc đọc được đối chiếu theo cặp file và tên tab. Giữ đúng cặp thì lưu lại ánh xạ vẫn giữ mốc; cặp mới thường bắt đầu ở vị trí đã đọc dòng 1, tức dữ liệu từ dòng 2. Giao diện cũng xóa lựa chọn tab hiện tại khi đổi file, nên cần chọn lại tab và ánh xạ trước khi chạy.",
+    "tags": [
+      "đổi file",
+      "đổi tab",
+      "mốc đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Thay bảng tính đích trong v2 có mang số dòng đã đọc và ánh xạ tab cũ sang không?",
+      "Tại sao đổi tên trang tính rồi Getfly v2 có thể đọc như tab mới?"
+    ]
+  },
+  {
+    "id": "vi-5584",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sửa thông tin trên dòng đã từng đồng bộ Google Sheets có sửa hồ sơ Getfly ngay không?",
+    "answerVi": "Không theo luồng đồng bộ này. Bản cũ hướng đến dòng mới; v2 đọc những dòng sau mốc rồi cố tạo khách, không có bước tự ghi đè hồ sơ đã có. Nếu sửa dữ liệu nguồn để cứu một dòng chưa tạo được, cân nhắc đọc lại phạm vi hẹp; nếu hồ sơ đã có, cập nhật trên Getfly theo quyền phù hợp.",
+    "tags": [
+      "dòng cũ",
+      "cập nhật",
+      "xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã sửa điện thoại trong Sheet của khách cũ mà CRM không đổi, do đâu?",
+      "Đổi hoặc xóa dòng Google Sheets đã nhập có cập nhật hay xóa khách Getfly theo không?"
+    ]
+  },
+  {
+    "id": "vi-5585",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Google Sheets v2 có tự thử lại đúng dòng khách bị lỗi sau khi đã đẩy vào hàng chờ không?",
+    "answerVi": "Không thấy cơ chế tự quay lại mốc của tab theo kết quả tạo khách. Mốc đã được cập nhật ở bước xếp dòng, còn việc xử lý có thể thất bại riêng. Chính sách thử lại của hệ thống xử lý nền chưa xác nhận. Sau khi sửa nguyên nhân, đối chiếu khách đã có rồi dùng Đặt lại dòng đọc cho phạm vi hẹp nếu thật sự cần.",
+    "tags": [
+      "thử lại",
+      "mốc đọc",
+      "kết quả một phần"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng Google Sheets v2 đọc rồi nhưng tạo khách lỗi có được kéo lại trong lượt ba phút sau không?",
+      "Nếu khâu tạo khách từ Sheet bị lỗi, Getfly có tự lùi số dòng đã đọc không?"
+    ]
+  },
+  {
+    "id": "vi-5586",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Cài đặt",
+    "questionVi": "Đặt lại dòng đọc Google Sheets v2 có tạo khách ngay hoặc xóa khách đã nhập không?",
+    "answerVi": "Không. Nút này chỉ đổi mốc của tab đã chọn. Để lấy lại dữ liệu, cần lượt định kỳ tiếp theo hoặc bấm Đồng bộ ngay sau khi sửa dữ liệu. Không ảnh hưởng trực tiếp tới hồ sơ đã tạo; đọc lại quá rộng có thể tạo thêm hồ sơ nếu cấu hình Getfly cho phép trùng.",
+    "tags": [
+      "đặt lại dòng đọc",
+      "theo tab",
+      "rủi ro trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm đặt lại mốc của một tab có lập khách ngay hoặc dọn khách cũ không?",
+      "Đã chọn Đặt lại dòng đọc mà không có khách mới tức là thao tác chưa chạy đồng bộ?"
+    ]
+  },
+  {
+    "id": "vi-5587",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm Đồng bộ ngay Google Sheets v2 báo đang chạy thì xử lý thế nào?",
+    "answerVi": "Chờ lượt đang chạy kết thúc rồi xem lại trạng thái theo tab trước khi bấm lại. Luồng đọc không mở thêm lượt nếu đã có lượt đọc đang giữ chỗ. Tình trạng đang đọc và các dòng đang chờ tạo khách là hai giai đoạn khác nhau, nên đừng hiểu thông báo này là đã thêm đủ khách.",
+    "tags": [
+      "đồng bộ ngay",
+      "đang chạy",
+      "hàng chờ"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly hiện Sync đang chạy sau khi bấm lấy Google Sheets, có nên bấm liên tục không?",
+      "Tại sao lần đồng bộ tay báo bận dù tôi chưa bấm trước đó?"
+    ]
+  },
+  {
+    "id": "vi-5588",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi đổi ánh xạ Google Sheets v2, các dòng đã xếp chờ có dùng cách ghép mới không?",
+    "answerVi": "Không nên dựa vào điều đó. Khi dòng được chuyển xử lý, nhánh v2 mang theo bản ghép của tab tại thời điểm đọc. Sửa bảng ánh xạ sau đó chủ yếu tác động những lượt đọc tiếp theo; đối chiếu dữ liệu đã tạo trước khi cân nhắc đọc lại.",
+    "tags": [
+      "ánh xạ",
+      "hàng chờ",
+      "cấu hình"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa map tên khách ngay sau nút Đồng bộ thì các dòng đang chờ lấy cấu hình cũ hay mới?",
+      "Google Sheet V2 đã báo xếp chờ, đổi ánh xạ có cập nhật luôn các dòng của lượt trước không?"
+    ]
+  },
+  {
+    "id": "vi-5589",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Google Sheets v2 gõ ngày sinh kiểu Việt Nam có được không, nhập sai ngày thì hệ thống làm gì?",
+    "answerVi": "Nhánh nhập ngày sinh và trường ngày hỗ trợ dạng như 25/12/2026, 25-12-2026 hoặc 2026-12-25. Dữ liệu không đọc được không bị đổi thành một ngày mặc định vô nghĩa; luồng coi giá trị ngày đó là trống. Không áp cùng kết luận cho trường Ngày tạo vì trường này dùng cách xử lý riêng.",
+    "tags": [
+      "ngày sinh",
+      "định dạng ngày",
+      "dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày sinh 31/02 trên Sheet thì Getfly có ghi thành ngày khác hay bỏ giá trị?",
+      "Nên nhập ngày sinh và trường ngày trên Google Sheets theo định dạng nào?"
+    ]
+  },
+  {
+    "id": "vi-5590",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao thấy menu Nhân sự nhưng không thấy mục Chấm công theo ca?",
+    "answerVi": "Menu Nhân sự và mục Chấm công theo ca không dùng cùng một điều kiện. Nhân sự phải được bật và tài khoản có quyền truy cập Nhân sự; để hiện Chấm công theo ca còn cần quyền truy cập chấm công tương ứng. Mở được Dashboard hay Hồ sơ không thay cho quyền đó.",
+    "tags": [
+      "nhân sự",
+      "quyền truy cập"
+    ],
+    "alternativeQuestionsVi": [
+      "Vào được Nhân sự mà mất tab Chấm công theo ca thì cần kiểm tra quyền nào?",
+      "Quyền mở phân hệ Nhân sự có đủ để hiện bảng công theo ca không?"
+    ]
+  },
+  {
+    "id": "vi-5591",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Vào được menu Nhân sự nhưng không thấy cả Dashboard và Hồ sơ, cần xem quyền nào?",
+    "answerVi": "Hai mục Dashboard nhân sự và Hồ sơ nhân sự cùng kiểm tra quyền truy cập hồ sơ nhân sự ở thanh menu. Có quyền truy cập Nhân sự chung không thay thế quyền đó. Kiểm tra quyền này trước khi kết luận dữ liệu nhân viên bị mất.",
+    "tags": [
+      "nhân sự",
+      "quyền truy cập"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tài khoản mở Nhân sự nhưng không có cả trang tổng quan lẫn danh sách nhân viên?",
+      "Muốn hiện Dashboard và Hồ sơ trong Nhân sự thì ngoài quyền vào phân hệ cần gì?"
+    ]
+  },
+  {
+    "id": "vi-5592",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi bật so sánh trên Dashboard nhân sự, bấm thẻ tổng số nhân viên mở bảng của kỳ chính hay kỳ so sánh?",
+    "answerVi": "Thao tác nhấp thẻ gửi kỳ chính đang chọn của Dashboard để mở danh sách, kể cả khi đồ thị có thêm kỳ đối chiếu. Để xem danh sách kỳ so sánh, đổi kỳ đó thành kỳ chính rồi mở lại thẻ.",
+    "tags": [
+      "dashboard nhân sự",
+      "kỳ đối chiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm chỉ số nhân sự khi đang so sánh hai kỳ, danh sách lấy khoảng nào?",
+      "Có thể đọc danh sách tháng đối chiếu trực tiếp bằng cách bấm vào thẻ số liệu Dashboard Nhân sự không?"
+    ]
+  },
+  {
+    "id": "vi-5593",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Dashboard Nhân sự lần đầu, kỳ chính và kỳ so sánh mặc định là gì?",
+    "answerVi": "Kỳ chính mặc định là tháng này. Chế độ so sánh chưa bật khi mở; nếu bật rồi chưa chọn lại kỳ đối chiếu, biểu mẫu có sẵn khoảng tháng trước. Kiểm tra bộ lọc khi cần đối chiếu một tháng khác.",
+    "tags": [
+      "dashboard nhân sự",
+      "kỳ đối chiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Dashboard nhân sự có tự mở cả số tháng trước khi vừa vào không?",
+      "Bộ lọc so sánh ở Tổng quan Nhân sự ban đầu lấy thời gian nào?"
+    ]
+  },
+  {
+    "id": "vi-5594",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao trong Báo cáo Nhân sự chỉ có tab Chi phí lương mà không có Bảo hiểm xã hội?",
+    "answerVi": "Hai tab được hiển thị theo quyền riêng. Tab Chi phí lương xét quyền truy cập lương, còn tab Bảo hiểm xã hội xét quyền truy cập bảo hiểm. Nhìn thấy một tab không chứng minh tài khoản có quyền đối với tab kia.",
+    "tags": [
+      "báo cáo nhân sự",
+      "bảo hiểm và lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Ở báo cáo nhân sự, quyền xem lương có làm hiện báo cáo bảo hiểm không?",
+      "Tài khoản chỉ thấy Chi phí lương trong báo cáo Nhân sự thì cần kiểm tra mục nào để hiện Bảo hiểm xã hội?"
+    ]
+  },
+  {
+    "id": "vi-5595",
+    "moduleNameVi": "Hồ sơ và báo cáo nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vào Nhân sự xem số liệu bảo hiểm tổng hợp hay sửa chứng từ bảo hiểm ở cùng một trang không?",
+    "answerVi": "Không. Mục Bảo hiểm trong menu Nhân sự mở phần báo cáo/chứng từ bảo hiểm; mục Báo cáo của Nhân sự có một tab Bảo hiểm xã hội để xem số liệu tổng hợp. Chọn đúng mục theo việc cần làm, rồi kiểm tra quyền và kỳ báo cáo.",
+    "tags": [
+      "báo cáo nhân sự",
+      "bảo hiểm và lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem biểu đồ tổng hợp bảo hiểm thay vì mở một phiếu thì vào đâu?",
+      "Báo cáo Bảo hiểm xã hội ở mục Báo cáo Nhân sự khác danh sách chứng từ bảo hiểm như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5596",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn kiểm tra cấu hình bảo hiểm doanh nghiệp, bảo hiểm người lao động hay thuế vãng lai thì vào nhóm nào của Cài đặt Nhân sự?",
+    "answerVi": "Vào Cài đặt hệ thống → Nhân sự → Thuế & Bảo hiểm. Mỗi nội dung có mục riêng: phần doanh nghiệp, phần người lao động, thuế, giảm trừ, khấu trừ vãng lai, giới hạn phụ cấp ăn trưa và cơ quan thuế. Đây là đường dẫn thiết lập phần mềm, không phải hướng dẫn áp dụng tỷ lệ pháp luật.",
+    "tags": [
+      "cài đặt nhân sự",
+      "thuế bảo hiểm và công"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình bảo hiểm hai bên và thuế vãng lai nằm ở đâu trong Cài đặt Nhân sự?",
+      "Tỷ lệ cho doanh nghiệp và nhân viên có sửa chung trong một mục thiết lập HRM không?"
+    ]
+  },
+  {
+    "id": "vi-5597",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài ngày nghỉ lễ, danh sách phép nhân viên và nhắc chốt công có nằm chung với Thiết lập chấm công không?",
+    "answerVi": "Các mục này cùng nằm trong Cài đặt hệ thống → Nhân sự → Chấm công - tiền lương, nhưng tách các thẻ. Chọn thiết lập chấm công cho hình thức ghi công, ngày nghỉ cho lịch nghỉ, ngày nghỉ nhân viên cho số phép từng người và cài đặt thông báo khi cần chỉnh nhắc.",
+    "tags": [
+      "cài đặt nhân sự",
+      "thuế bảo hiểm và công"
+    ],
+    "alternativeQuestionsVi": [
+      "Điều chỉnh lịch nghỉ lễ và số phép nhân viên trong Cài đặt Nhân sự bắt đầu ở thẻ cấp một nào?",
+      "Tôi đang ở Thiết lập chấm công, sao không thấy lịch nghỉ lễ và danh sách phép trong cùng biểu mẫu?"
+    ]
+  },
+  {
+    "id": "vi-5598",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Chưa từng lưu cấu hình chấm công, tắt “Sử dụng giải pháp chấm công Getfly” có sinh một bản cấu hình tắt không?",
+    "answerVi": "Không qua thao tác này trên màn hình. Khi chưa có cấu hình và người dùng tắt sử dụng, giao diện dừng mà không tạo bản mới. Nếu đã có bản cấu hình, thao tác tắt lưu lại bản đó ở trạng thái không hoạt động.",
+    "tags": [
+      "thiết lập chấm công",
+      "phạm vi cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt chấm công Getfly lần đầu chưa từng thiết lập gì thì có thêm dòng cấu hình không?",
+      "Tắt sử dụng khi đã lưu cấu hình khác khi chưa từng lưu như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5599",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Có nhiều địa chỉ mạng văn phòng thì nhập mỗi địa chỉ một dòng hay dồn chung trong Thiết lập chấm công?",
+    "answerVi": "Màn thiết lập quy đổi nội dung theo từng dòng trước khi lưu và trình bày các địa chỉ đã lưu lại theo dòng. Nhập mỗi địa chỉ được quản trị cho phép trên một dòng, sau đó thực hiện thao tác lưu.",
+    "tags": [
+      "thiết lập chấm công",
+      "phạm vi cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách địa chỉ mạng chấm công điền xuống dòng ở đâu và có cần dồn cùng một ô không?",
+      "Nhập nhiều IP văn phòng vào thiết lập chấm công nên phân cách thế nào trên giao diện?"
+    ]
+  },
+  {
+    "id": "vi-5600",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Mục Nghỉ phép chuyên biệt có những thẻ nào để tìm sai cấu hình thay vì sửa số công?",
+    "answerVi": "Màn Nghỉ phép tách Cài đặt chung, Ngày nghỉ nhân viên, Loại nghỉ và mục giới hạn đi muộn/về sớm. Nếu sai điều kiện cộng phép thì bắt đầu ở Cài đặt chung; nếu cần xem số phép theo từng người thì vào Ngày nghỉ nhân viên. Không sửa công thực tế chỉ để chỉnh một thiết lập phép.",
+    "tags": [
+      "nghỉ phép",
+      "cài đặt nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem phép của nhân viên khác với đổi điều kiện cộng phép thì chọn hai thẻ nào?",
+      "Loại nghỉ và số phép từng người có cài ở cùng một thẻ trên màn Nghỉ phép không?"
+    ]
+  },
+  {
+    "id": "vi-5601",
+    "moduleNameVi": "Thiết lập HRM và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tải bảng công ở tiêu đề phòng ban khác nút tải ở đầu màn thế nào?",
+    "answerVi": "Cả hai lấy ca, tháng và năm đang chọn. Nút ở tiêu đề một phòng ban gửi thêm phạm vi phòng đó; nút ở đầu màn không thêm điều kiện phòng ban từ nút này. Để lấy một phòng, dùng nút cạnh đúng phòng thay vì chỉ tìm tên nhân viên trên bảng.",
+    "tags": [
+      "bảng công",
+      "xuất theo phòng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Tải bảng công phòng ban có lấy cả các phòng khác của ca đang chọn không?",
+      "Muốn tải công riêng một phòng thì bấm nút tải trên đầu hay nút ở tiêu đề của phòng?"
+    ]
+  },
+  {
+    "id": "vi-5602",
+    "moduleNameVi": "Tiền lương và tạm ứng",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền Phúc lợi mà không có quyền Lương thì menu Lương thưởng có xuất hiện không?",
+    "answerVi": "Có thể xuất hiện nếu phân hệ Nhân sự được bật và tài khoản có quyền Phúc lợi. Trong trường hợp này, lối vào trên menu trỏ tới Phúc lợi; các thẻ Thang Bảng Lương, Bảng lương và Bậc lương vị trí vẫn phụ thuộc quyền truy cập Lương.",
+    "tags": [
+      "lương thưởng",
+      "phúc lợi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tài khoản chỉ có quyền phúc lợi vẫn nhìn thấy mục Lương thưởng?",
+      "Vào được Lương thưởng nhưng chỉ có Phúc lợi có phải là chưa cấu hình bảng lương không?"
+    ]
+  },
+  {
+    "id": "vi-5603",
+    "moduleNameVi": "Tiền lương và tạm ứng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bậc lương vị trí và Bảng lương tháng nằm ở hai mục nào?",
+    "answerVi": "Trong Nhân sự → Lương thưởng, Bậc lương vị trí và Bảng lương là hai thẻ khác nhau, cùng với Thang Bảng Lương và Phúc lợi. Dùng tab Bảng lương để mở kỳ và kiểm tra số đã tính; dùng tab Bậc lương vị trí khi cần kiểm tra thiết lập bậc.",
+    "tags": [
+      "lương thưởng",
+      "phúc lợi"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem bảng tính lương theo tháng thì có phải mở Bậc lương vị trí không?",
+      "Tìm cấu hình bậc lương và xem kết quả kỳ lương có ở cùng tab không?"
+    ]
+  },
+  {
+    "id": "vi-5604",
+    "moduleNameVi": "Tiền lương và tạm ứng",
+    "questionType": "Phân quyền",
+    "questionVi": "Vào Nhân sự → Tạm ứng lương mà chỉ thấy Quy trình tạm ứng, vì sao không thấy Phiếu tạm ứng?",
+    "answerVi": "Hai thẻ có quyền riêng. Phiếu tạm ứng cần quyền truy cập phiếu; Quy trình tạm ứng cần quyền truy cập quy trình. Quyền nhìn thấy menu Tạm ứng lương không tự cấp quyền xem cả hai thẻ.",
+    "tags": [
+      "tạm ứng lương",
+      "phiếu và quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền cấu hình quy trình thì tự xem được danh sách phiếu tạm ứng không?",
+      "Tại sao mục Tạm ứng lương cấp một có nhưng thẻ Phiếu tạm ứng bị ẩn?"
+    ]
+  },
+  {
+    "id": "vi-5605",
+    "moduleNameVi": "Tiền lương và tạm ứng",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Phiếu tạm ứng, lọc Ngày tạm ứng có thay cho lọc Tháng hoàn ứng được không?",
+    "answerVi": "Không. Màn hình gửi hai điều kiện riêng: ngày tạm ứng và tháng hoàn ứng; cũng có bộ lọc năm, quy trình và trạng thái. Một phiếu ứng cuối tháng này nhưng hoàn ứng tháng sau cần đối chiếu đúng trường và bỏ bộ lọc dư nếu không thấy.",
+    "tags": [
+      "tạm ứng lương",
+      "phiếu và quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn tìm phiếu trừ vào tháng hoàn ứng thì dùng ngày phát sinh hay cột tháng hoàn ứng?",
+      "Phiếu ứng cuối tháng này, trả vào tháng sau thì lọc theo Ngày tạm ứng hay Tháng hoàn ứng?"
+    ]
+  },
+  {
+    "id": "vi-5606",
+    "moduleNameVi": "Đơn từ và quy trình nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Thấy Đơn từ nhưng không thấy Danh sách quy trình, có phải quy trình đã bị xóa không?",
+    "answerVi": "Không thể kết luận dữ liệu bị xóa. Đơn từ dùng quyền truy cập ứng dụng đơn từ, còn Danh sách quy trình dùng quyền truy cập quản lý quy trình; cả hai cần phân hệ Quy trình hoạt động. Kiểm tra quyền của mục bị thiếu trước.",
+    "tags": [
+      "đơn từ",
+      "quyền truy cập"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tôi có thể lập đơn nhưng mục quản lý Danh sách quy trình không xuất hiện?",
+      "Quyền vào đơn từ có cho dùng trang danh sách quy trình không?"
+    ]
+  },
+  {
+    "id": "vi-5607",
+    "moduleNameVi": "Đơn từ và quy trình nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Chỉ có quyền Danh sách quy trình thì mục Đơn từ ở thanh menu mặc định dẫn đi đâu?",
+    "answerVi": "Khi có quyền quản lý quy trình nhưng không có quyền ứng dụng đơn từ, mục cấp một dẫn vào Danh sách quy trình. Nếu có quyền ứng dụng đơn từ thì lối vào ưu tiên màn quản lý đơn. Việc dẫn vào trang không tự cấp quyền tạo hoặc duyệt phiếu.",
+    "tags": [
+      "đơn từ",
+      "quyền truy cập"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở mục Đơn từ lại thấy các quy trình thay vì phiếu của tôi là do đâu?",
+      "Tài khoản có cả quyền quy trình và đơn từ thì menu cấp một mở màn nào trước?"
+    ]
+  },
+  {
+    "id": "vi-5608",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Cài đặt hệ thống → Công việc có cấu hình Loại công việc và mẫu trả lời nhanh ở cùng mục không?",
+    "answerVi": "Có. Phân hệ Cài đặt công việc có hai thẻ Loại công việc và mẫu trả lời nhanh. Lối vào cấu hình này cần phân hệ Công việc, quyền truy cập Công việc và quyền truy cập quản trị; mở được Timeline không thay cho quyền cấu hình.",
+    "tags": [
+      "cài đặt công việc",
+      "mẫu trả lời nhanh"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu trả lời nhanh cho Công việc ở Cài đặt hệ thống mục nào?",
+      "Cài loại công việc có phải mở mẫu công việc trong màn Timeline không?"
+    ]
+  },
+  {
+    "id": "vi-5609",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mở một dự án trên Công việc, chuyển từ Danh sách công việc sang Kanban hay Lịch có đổi dự án đang xem không?",
+    "answerVi": "Không. Thẻ Thông tin dự án, Danh sách công việc, Kanban và Lịch đều giữ dự án đã mở. Chuyển thẻ chỉ đổi cách xem; vẫn nên kiểm tra bộ lọc riêng của thẻ trước khi so số dòng.",
+    "tags": [
+      "dự án",
+      "lịch và kanban"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem lịch trong một dự án khác gì xem lịch toàn bộ phân hệ Công việc?",
+      "Từ danh sách công việc chuyển Kanban có tự bỏ phạm vi dự án không?"
+    ]
+  },
+  {
+    "id": "vi-5610",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Phân quyền",
+    "questionVi": "Sao tôi vẫn xem được lịch dự án nhưng chọn ô ngày không hiện mẫu thêm nhanh công việc?",
+    "answerVi": "Màn Lịch chỉ mở phần thêm nhanh khi có quyền thêm công việc và dự án không khóa. Quyền xem lịch không thay cho quyền thêm. Kiểm tra tình trạng khóa và quyền tạo trên dự án trước.",
+    "tags": [
+      "lịch công việc",
+      "quyền thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Click vào ô trống trong lịch dự án không hiện form thêm công việc thì kiểm tra gì?",
+      "Dự án đã khóa nhưng vẫn mở được Lịch, có tạo lịch việc mới bằng ô ngày được không?"
+    ]
+  },
+  {
+    "id": "vi-5612",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một công việc thường có ngày giờ đầy đủ sao không hiện ở lịch nhỏ của Dashboard Công việc?",
+    "answerVi": "Lịch nhỏ trên Dashboard lấy các việc loại cuộc họp, theo người đang xem và khoảng tháng đang mở. Công việc thuộc loại khác có thể vẫn xuất hiện ở Lịch của phân hệ Công việc nhưng không hiện trong lịch nhỏ này.",
+    "tags": [
+      "dashboard công việc",
+      "phạm vi thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch mini Dashboard có hiện hết mọi loại công việc có ngày bắt đầu không?",
+      "Tại sao công việc có giờ trên Lịch nhưng lịch nhỏ của Dashboard chỉ thấy cuộc họp?"
+    ]
+  },
+  {
+    "id": "vi-5613",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Công thức tính",
+    "questionVi": "Tại sao việc bắt đầu hôm qua nhưng chưa xong hôm nay lại có trong nhóm Hôm nay của Dashboard Công việc?",
+    "answerVi": "Nhóm Hôm nay lấy khoảng làm việc giao với ngày hiện tại, tức bắt đầu không sau cuối ngày và kết thúc không trước đầu ngày. Một việc kéo dài từ hôm qua sang hôm nay vẫn được xét nếu dự án hợp lệ và việc không thuộc trạng thái đã hủy hoặc đã hoàn thành.",
+    "tags": [
+      "dashboard công việc",
+      "phạm vi thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Dashboard Hôm nay đếm việc bắt đầu đúng hôm nay hay cả việc kéo dài từ hôm trước?",
+      "Việc đang làm qua nhiều ngày có được đưa vào số Hôm nay không?"
+    ]
+  },
+  {
+    "id": "vi-5614",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Công thức tính",
+    "questionVi": "Nhóm Hoàn thành trên Dashboard Công việc đếm mọi việc từng hoàn thành hay chỉ tháng này?",
+    "answerVi": "Dashboard dùng khoảng của tháng hiện tại để lọc theo ngày hoàn thành cho nhóm Hoàn thành. Việc đã xong ở tháng trước không vào nhóm này chỉ vì từng nằm trong danh sách của tôi. Muốn tra lịch sử kỳ khác hãy dùng màn tra cứu và bộ lọc phù hợp.",
+    "tags": [
+      "dashboard công việc",
+      "phạm vi thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Vừa qua đầu tháng, vì sao số việc Hoàn thành trên Dashboard giảm dù không xóa công việc?",
+      "Thẻ Hoàn thành của Công việc nhìn theo ngày hoàn thành hay toàn bộ lịch sử?"
+    ]
+  },
+  {
+    "id": "vi-5615",
+    "moduleNameVi": "Công việc, dự án và lịch",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn xác nhận đang kết nối Google Calendar bằng tài khoản nào thì xem ở đâu trong Getfly?",
+    "answerVi": "Vào Công việc → Lịch và mở khung Google Calendar. Khi đã kết nối, khung hiển thị tên, email tài khoản và trạng thái đồng bộ. Đối chiếu email với lịch Google đang mở để loại trừ nhầm tài khoản trước khi kiểm tra các công việc riêng lẻ.",
+    "tags": [
+      "Google Calendar",
+      "lịch công việc"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem email Google đang liên kết với Lịch Getfly ở vị trí nào?",
+      "Làm sao biết Google Calendar đang nối là tài khoản công ty hay tài khoản khác mà không thử ngắt?"
+    ]
+  },
+  {
+    "id": "vi-5616",
+    "moduleNameVi": "KPI và kiểm tra kết quả",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao menu KPI của hai môi trường Getfly có chỗ hiện Danh sách/Sơ đồ, chỗ chỉ hiện KPI phiên bản G?",
+    "answerVi": "Thanh menu chọn cách hiển thị dựa vào khả năng sử dụng KPI phiên bản G của môi trường và quyền truy cập KPI. Khi có phiên bản G, menu đưa tới phiên bản đó; nếu không có, menu đưa Danh sách/Sơ đồ của phiên bản trước. Không suy ra dữ liệu của hai môi trường được tự chuyển giữa các phiên bản.",
+    "tags": [
+      "KPI",
+      "phiên bản G"
+    ],
+    "alternativeQuestionsVi": [
+      "Không tìm thấy dạng Sơ đồ sau khi mở menu KPI, có phải màn đang dùng KPI G không?",
+      "Cùng quyền KPI mà hai môi trường mở các menu khác nhau thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-5617",
+    "moduleNameVi": "KPI và kiểm tra kết quả",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao vào Cài đặt KPI chỉ thấy cài màu chỉ tiêu mà không có Cấu hình chức danh?",
+    "answerVi": "Tab Cấu hình chức danh trên màn này chỉ xuất hiện khi tài khoản có quyền truy cập quản trị và môi trường hỗ trợ KPI phiên bản G. Quyền vào Cài đặt KPI không tự làm hiện tab đó. Kiểm tra quyền và phiên bản trước.",
+    "tags": [
+      "KPI",
+      "phiên bản G"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong cài đặt KPI G, trường hợp nào không nhìn thấy tab Cấu hình chức danh?",
+      "Có quyền KPI nhưng chỉ thấy cài màu, muốn thấy cấu hình chức danh cần điều kiện gì?"
+    ]
+  },
+  {
+    "id": "vi-5618",
+    "moduleNameVi": "Đơn từ và quy trình nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Tôi thấy mục quản lý Đơn từ nhưng không thấy Thống kê đơn, hai màn có chung quyền không?",
+    "answerVi": "Không. Menu Thống kê đơn thuộc quyền truy cập quản lý quy trình, khác quyền truy cập ứng dụng đơn từ dùng cho màn quản lý phiếu. Nếu mục Thống kê không hiện, kiểm tra phân hệ Quy trình và quyền quản lý quy trình.",
+    "tags": [
+      "đơn từ",
+      "quyền truy cập"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền vào danh sách phiếu đơn từ có xem được trang Thống kê không?",
+      "Màn Thống kê trong Đơn từ biến mất dù vẫn mở được đơn, cần xem quyền nào?"
+    ]
+  },
+  {
+    "id": "vi-5619",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Mới dùng Facebook tư vấn khách trong Getfly thì vào mục nào và bắt đầu từ đâu?",
+    "answerVi": "Vào Social CRM → Facebook. Sau khi kết nối tài khoản Facebook bằng luồng chính thức, mở Kích hoạt Fanpage, chọn đúng trang cần xử lý rồi chuyển sang Tương tác để kiểm tra hội thoại của trang. Nếu không thấy menu, kiểm tra cả phân hệ Facebook và quyền truy cập.",
+    "tags": [
+      "Social CRM",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bắt đầu dùng hộp thư Fanpage trong Getfly thì vào đâu trước?",
+      "Facebook của Social CRM cần kết nối và bật trang ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5620",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Muốn nhận khách điền quảng cáo Facebook Lead Form thì có cài ở Tương tác Fanpage không?",
+    "answerVi": "Không phải cùng màn. Tương tác ở Social CRM → Facebook dành cho hội thoại của trang. Để nhận người điền quảng cáo, vào Marketing → Optin form, chọn Facebook Lead Form và cấu hình biểu mẫu, nguồn nhận cùng thông tin chuyển vào CRM. Kiểm tra danh sách form đã lưu và hồ sơ hoặc cơ hội đã nhận, không nhìn riêng hộp thư.",
+    "tags": [
+      "Social CRM",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo form nhận lead Facebook và kết nối Facebook để trả lời tin nằm cùng tính năng không?",
+      "Marketing → Optin form có phải nơi cấu hình Facebook Lead Form không?"
+    ]
+  },
+  {
+    "id": "vi-5621",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tạo mẫu trả lời nhanh Facebook ở đâu để dùng khi tư vấn thay vì cấu hình trả lời tự động?",
+    "answerVi": "Trong Social CRM → Facebook có thẻ Mẫu trả lời nhanh riêng với Cấu hình tự động. Chọn Mẫu trả lời nhanh để quản lý nội dung mẫu cho thao tác tư vấn; chọn Cấu hình tự động khi muốn thiết lập quy tắc xử lý. Sự xuất hiện của mẫu không có nghĩa một quy tắc đã được bật.",
+    "tags": [
+      "Social CRM",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn soạn sẵn một câu nhân viên tự chọn khi chat Facebook thì mở thẻ nào?",
+      "Mẫu trả lời nhanh Facebook ở mục nào, có nằm trong Cấu hình tự động không?"
+    ]
+  },
+  {
+    "id": "vi-5622",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Mới dùng Zalo OA để chăm sóc khách trong Getfly thì kết nối và kiểm tra ở đâu?",
+    "answerVi": "Mở Social CRM → Zalo. Dùng thao tác kết nối Zalo chính thức, sau đó chọn tài khoản OA muốn làm việc. Dùng Tương tác để kiểm tra và xử lý hội thoại, dùng Cấu hình tự động để xem quy tắc của kênh. Nếu không thấy Zalo trên menu, kiểm tra đã bật phân hệ và có quyền truy cập OA trong CRM.",
+    "tags": [
+      "Social CRM",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết nối Zalo để trả lời hội thoại trong Getfly bắt đầu ở đâu?",
+      "Ở màn nào tôi chọn đúng tài khoản OA để tư vấn khách mới?"
+    ]
+  },
+  {
+    "id": "vi-5623",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Trạng thái",
+    "questionVi": "Mục Tất cả ở đầu màn Zalo OA có nghĩa Getfly thêm một tài khoản OA mới không?",
+    "answerVi": "Không. Khi được trả về nhiều hơn một OA, màn Tương tác thêm lựa chọn Tất cả để xem gộp các OA. Đây là cách lọc trong giao diện, không phải tài khoản mới. Để đối chiếu cấu hình hoặc hội thoại, chọn riêng OA cần kiểm tra.",
+    "tags": [
+      "Social CRM",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao kết nối OA thứ hai lại thấy thêm một dòng Tất cả?",
+      "Danh sách Zalo hiện Tất cả có phải xuất hiện một OA dùng chung không?"
+    ]
+  },
+  {
+    "id": "vi-5624",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Zalo OA, ZNS và Zalo Form nằm ở những đâu trong Getfly và dùng cho việc gì?",
+    "answerVi": "Social CRM → Zalo dùng để xử lý hội thoại OA. Marketing → ZNS dùng để soạn và theo dõi tin thông báo theo mẫu; nơi kết nối nhà cung cấp là Cài đặt → Tích hợp → Tích hợp ZNS. Marketing → Optin form → Zalo Form nhận dữ liệu biểu mẫu quảng cáo. Có quyền ở một mục không mặc định có quyền sử dụng hai mục còn lại.",
+    "tags": [
+      "Social CRM",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Zalo hội thoại, thông báo theo mẫu và form quảng cáo có dùng đúng cùng một màn hình không?",
+      "Tìm nhắn Zalo OA, gửi ZNS và nhận lead quảng cáo Zalo ở ba vị trí nào?"
+    ]
+  },
+  {
+    "id": "vi-5625",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Thiết lập WhatsApp lần đầu nên kiểm tra mục Nhắn tin hay Danh sách số điện thoại trước?",
+    "answerVi": "Mở Social CRM → WhatsApp. Kiểm tra Danh sách số điện thoại và bảo đảm số cần dùng đã được đồng bộ, kích hoạt trong CRM. Khi có số hoạt động, màn mặc định chuyển tới Nhắn tin và chọn số phù hợp hoặc số hoạt động đầu tiên. Không có số hoạt động thì xử lý bước chọn và bật số trước.",
+    "tags": [
+      "Social CRM",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "WhatsApp kết nối rồi nhưng chưa mở được màn Nhắn tin, ưu tiên kiểm tra danh sách nào?",
+      "Mới vào WhatsApp Getfly, cần làm gì ở Danh sách số điện thoại trước khi tư vấn?"
+    ]
+  },
+  {
+    "id": "vi-5626",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "WhatsApp có cả Mẫu trả lời nhanh và Mẫu tin nhắn, vào mục nào để quản lý từng loại?",
+    "answerVi": "Trong Social CRM → WhatsApp, hai loại nằm ở hai thẻ riêng. Dùng Mẫu trả lời nhanh để quản lý câu trả lời sẵn; dùng Mẫu tin nhắn để quản lý các mẫu gửi theo cơ chế mẫu WhatsApp. Không lấy việc tạo một câu trả lời nhanh để kết luận mẫu WhatsApp đã có thể chọn gửi.",
+    "tags": [
+      "Social CRM",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi tìm mẫu gửi theo WhatsApp nhưng đang ở Mẫu trả lời nhanh, chuyển thẻ nào?",
+      "Câu soạn sẵn và mẫu gửi WhatsApp nằm cùng một danh sách không?"
+    ]
+  },
+  {
+    "id": "vi-5627",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Trên Getfly vào mục nào để kết nối và kiểm tra Shop Shopee đầu tiên?",
+    "answerVi": "Vào Social CRM → Shopee, thực hiện kết nối chính thức và mở Danh sách cửa hàng. Khi có cửa hàng đang hoạt động, màn có thể chọn cửa hàng và mở Chi tiết; nếu chưa có, màn ở lại Danh sách cửa hàng để kiểm tra kích hoạt. Chỉ thấy mục Shopee không đủ để kết luận mọi dữ liệu đã đồng bộ.",
+    "tags": [
+      "Social CRM",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền Shopee rồi nhưng mở vẫn dừng ở Danh sách cửa hàng, cần kiểm tra gì?",
+      "Kết nối Shopee trong Getfly vào menu nào, đã có cửa hàng thì xem ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5628",
+    "moduleNameVi": "Biểu mẫu quảng cáo",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Marketing nên lọc gì để tìm biểu mẫu Getfly, TikTok, Facebook Lead hoặc Zalo đã tạo?",
+    "answerVi": "Vào Marketing → Optin form. Bộ lọc loại form ở màn được đối chiếu có Getfly Form, Tiktok Form, Facebook Lead Form và Zalo Form. Danh sách còn lọc theo tên và tình trạng còn hiệu lực; nếu thiếu form, kiểm tra các bộ lọc này và quyền truy cập biểu mẫu trước.",
+    "tags": [
+      "Biểu mẫu quảng cáo",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Marketing có danh sách chung để tìm bốn loại form đang dùng không?",
+      "Sao tìm không thấy Facebook Lead Form khi danh sách đang lọc Tiktok Form?"
+    ]
+  },
+  {
+    "id": "vi-5629",
+    "moduleNameVi": "Biểu mẫu quảng cáo",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài TikTok Form để đẩy dữ liệu vào đúng trường CRM cần chọn những gì sau khi kết nối?",
+    "answerVi": "Trong Marketing → Optin form, mở cấu hình Tiktok Form, chọn tài khoản kết nối, tài khoản quảng cáo và đúng biểu mẫu. Ghép từng trường TikTok cần lấy với trường CRM đích. Nếu muốn tạo và phân phối cơ hội, kiểm tra thêm chiến dịch, trạng thái và người nhận theo lựa chọn được cung cấp, rồi kiểm tra cấu hình đã lưu.",
+    "tags": [
+      "Biểu mẫu quảng cáo",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi nối TikTok rồi, bước ghép cột lead vào hồ sơ CRM thực hiện thế nào?",
+      "Các thông tin cần chọn trước khi lưu cấu hình nhận lead TikTok là gì?"
+    ]
+  },
+  {
+    "id": "vi-5630",
+    "moduleNameVi": "Biểu mẫu quảng cáo",
+    "questionType": "Cài đặt",
+    "questionVi": "Zalo Form lấy khách từ quảng cáo khác việc chọn Zalo OA trong màn Tương tác ra sao?",
+    "answerVi": "Để tiếp nhận lượt gửi quảng cáo vào hồ sơ khách, chọn Zalo Form trong Marketing → Optin form và cấu hình đúng OA cùng biểu mẫu quảng cáo nguồn. Chọn một OA ở Social CRM chỉ thay phạm vi hội thoại đang xem; không gắn biểu mẫu quảng cáo với hồ sơ hoặc chiến dịch.",
+    "tags": [
+      "Biểu mẫu quảng cáo",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn lấy danh sách khách điền quảng cáo Zalo, có cần vào màn cấu hình form thay vì chọn hộp thoại OA không?",
+      "Ở đâu cấu hình đúng biểu mẫu Zalo Ads để Getfly xử lý lượt đăng ký?"
+    ]
+  },
+  {
+    "id": "vi-5631",
+    "moduleNameVi": "Biểu mẫu đăng ký",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi tạo Getfly Form để nhúng vào website, lấy phần nhúng trước hay sau khi lưu?",
+    "answerVi": "Trong Marketing → Optin form, tạo Getfly Form, chọn các trường và thiết lập xử lý rồi lưu. Khi lưu thành công, màn mở phần Mã nhúng; bản mới đọc lại thông tin nhúng từ chính form vừa tạo. Dùng phần đó để đặt form lên website thuộc quyền quản lý, rồi xác nhận biểu mẫu còn bật và trong thời hạn nhận.",
+    "tags": [
+      "Biểu mẫu đăng ký",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Mới tạo Optin form thì mã gắn website xuất hiện ở bước nào?",
+      "Tạo xong Getfly Form, lấy đoạn nhúng chính thức ở đâu mà không phải tự viết?"
+    ]
+  },
+  {
+    "id": "vi-5632",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Cài đặt",
+    "questionVi": "Cấu hình kênh gửi Email Marketing và soạn chiến dịch thư có nằm cùng một menu không?",
+    "answerVi": "Không. Quản trị mở Cài đặt → Tích hợp → Tích hợp Email marketing để chọn cách gửi SMTP hoặc API và lưu cấu hình phù hợp. Người vận hành vào Marketing → Email Marketing để làm việc với danh sách, chiến dịch và mẫu. Nếu chỉ thấy màn cấu hình, kiểm tra phân hệ và quyền truy cập Email Marketing.",
+    "tags": [
+      "Email tiếp thị",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài SMTP gửi email khác đường vào soạn Email Marketing ở đâu?",
+      "Muốn đặt kênh gửi cho thư tiếp thị, vào Cài đặt hay thẳng màn Chiến dịch email?"
+    ]
+  },
+  {
+    "id": "vi-5633",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm kiểm tra cấu hình Email Marketing gửi thử thành công thì có thay thao tác lưu cấu hình không?",
+    "answerVi": "Không. Kiểm tra dùng dữ liệu đang nhập, phương thức đang chọn và địa chỉ thử để thực hiện một lượt riêng. Cập nhật lưu cấu hình là thao tác khác. Thử thành công không xác nhận cấu hình hiện tại đã được lưu hoặc đợt gửi thật đã chạy.",
+    "tags": [
+      "Email tiếp thị",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi email thử xong có phải bấm cập nhật cấu hình gửi thư không?",
+      "Thử SMTP hoặc API thành công rồi, đường gửi của đợt chính đã đổi chưa?"
+    ]
+  },
+  {
+    "id": "vi-5634",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn đổi nội dung dùng lại nhiều lần trong Email Marketing thì nên tìm Mẫu email hay Danh sách Email?",
+    "answerVi": "Dùng Marketing → Email Marketing → Mẫu email để quản lý nội dung mẫu. Danh sách Email dành cho các thư riêng; Chiến dịch email và Thống kê phục vụ theo dõi theo nhóm hoặc kết quả. Các mục này là đường điều hướng khác nhau, sửa mẫu không phải thao tác sửa một thư đã được liệt kê.",
+    "tags": [
+      "Email tiếp thị",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu email và các thư của đợt đã gửi xem ở hai thẻ nào?",
+      "Tôi muốn chuẩn bị nội dung dùng lại cho Email Marketing, không phải xem từng thư, vào đâu?"
+    ]
+  },
+  {
+    "id": "vi-5635",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Trạng thái",
+    "questionVi": "Muốn tìm người hủy đăng ký nhận Email Marketing thì có mục riêng ngoài báo cáo thư thất bại không?",
+    "answerVi": "Có. Marketing → Email Marketing có mục Hủy đăng ký nhận email riêng với Danh sách và Thống kê. Tra ở đó để đối chiếu dấu hủy nhận; đừng dùng riêng nhóm thư gửi lỗi để kết luận khách đã hủy nhận.",
+    "tags": [
+      "Email tiếp thị",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Email Marketing có thẻ nào xem việc hủy nhận thư thay vì số thư lỗi?",
+      "Khách báo không muốn nhận email nữa, tôi kiểm tra trạng thái hủy ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5636",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Cài đặt",
+    "questionVi": "Bắt đầu tích hợp SMS Marketing trong Getfly, chọn nhà cung cấp và kiểm tra ở đâu?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp SMS marketing. Chọn nhà cung cấp, hoàn thiện các trường được yêu cầu cho nhà cung cấp đó và lưu; nếu cần kiểm tra, dùng chức năng thử cấu hình với số và tên gửi được phép. Để lập hoặc xem đợt SMS, chuyển sang Marketing → SMS Marketing.",
+    "tags": [
+      "Tiếp thị qua tin nhắn",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Màn cấu hình nhà mạng gửi SMS có phải màn Danh sách SMS không?",
+      "Cài nhà cung cấp SMS xong, vào đâu để quản lý đợt SMS Marketing?"
+    ]
+  },
+  {
+    "id": "vi-5637",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tên gửi để kiểm tra SMS lấy theo tên nhân viên đang đăng nhập hay danh sách Brandname đã cấu hình?",
+    "answerVi": "Màn thử cấu hình cho chọn Brandname từ danh sách được tải ở cấu hình SMS, không lấy tên nhân viên đăng nhập. Nếu danh sách trống hoặc thiếu tên, kiểm tra cấu hình của nhà cung cấp đang dùng trước khi thử gửi.",
+    "tags": [
+      "Tiếp thị qua tin nhắn",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy Brandname khi kiểm tra SMS, danh sách này lấy ở đâu?",
+      "Có đổi người dùng CRM để đổi tên người gửi SMS dùng khi thử không?"
+    ]
+  },
+  {
+    "id": "vi-5638",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "SMS gốc, Chiến dịch SMS và Danh sách SMS dùng để xem cái gì khác nhau?",
+    "answerVi": "Trong Marketing → SMS Marketing, SMS gốc là nơi mở các nội dung hoặc đợt nguồn; Chiến dịch SMS là nhóm theo dõi đợt; Danh sách SMS dùng để kiểm tra các tin riêng. Muốn xác minh một số nhận thì vào Danh sách SMS, không chỉ nhìn thông tin tổng ở chiến dịch.",
+    "tags": [
+      "Tiếp thị qua tin nhắn",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Kiểm tra một thuê bao đã gửi SMS chưa, mở SMS gốc hay Danh sách SMS?",
+      "Ba thẻ của SMS Marketing nằm ở đâu và dùng thẻ nào để tra từng tin?"
+    ]
+  },
+  {
+    "id": "vi-5639",
+    "moduleNameVi": "ZNS",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn bắt đầu gửi ZNS theo mẫu thì cấu hình nhà cung cấp và soạn tin ở đâu?",
+    "answerVi": "Quản trị vào Cài đặt → Tích hợp → Tích hợp ZNS để cấu hình nhà cung cấp và xem OA. Khi vận hành, vào Marketing → ZNS, chọn mẫu và đối tượng nhận, ghép các dữ liệu bắt buộc rồi chọn gửi ngay hoặc hẹn giờ. Dùng Danh sách ZNS để kiểm tra từng kết quả, không chỉ nhìn trạng thái cài đặt.",
+    "tags": [
+      "ZNS",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiết lập ZNS lần đầu cần qua màn Tích hợp nào rồi mới sang màn Marketing?",
+      "Ở đâu kết nối kênh ZNS, còn ở đâu soạn mẫu và xem tin đã gửi?"
+    ]
+  },
+  {
+    "id": "vi-5640",
+    "moduleNameVi": "ZNS",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cần xem Chiến dịch ZNS, ZNS gốc và từng số nhận ở các mục nào?",
+    "answerVi": "Trong Marketing → ZNS có Chiến dịch ZNS, ZNS gốc và Danh sách ZNS riêng. Dùng chiến dịch hoặc ZNS gốc để tra nhóm và đợt nguồn, rồi mở Danh sách ZNS để đối chiếu từng số nhận và kết quả tin cụ thể.",
+    "tags": [
+      "ZNS",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn rà một khách đã vào đợt ZNS hay chưa, dùng tab nào để thấy dòng riêng?",
+      "ZNS gốc và Danh sách ZNS có phải hai màn cùng cấp trong Marketing không?"
+    ]
+  },
+  {
+    "id": "vi-5641",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Cài đặt",
+    "questionVi": "Tích hợp tổng đài và xem nhật ký cuộc gọi phải vào cùng một màn hình không?",
+    "answerVi": "Không. Quản trị vào Cài đặt → Tích hợp → Tích hợp tổng đài để chọn và cấu hình nhà cung cấp. Người dùng vào Chăm sóc khách hàng → Tổng đài để tra cuộc gọi, nếu phân hệ đã bật và tài khoản được cấp quyền. Nếu bên tích hợp đã bật mà menu làm việc chưa hiện, kiểm tra quyền của người dùng trước.",
+    "tags": [
+      "Tổng đài",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài tổng đài xong thì nhân viên vào đâu kiểm tra cuộc gọi đã ghi nhận?",
+      "Nhật ký tổng đài xem ở Chăm sóc khách hàng hay Cài đặt → Tích hợp?"
+    ]
+  },
+  {
+    "id": "vi-5642",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Cài đặt",
+    "questionVi": "Chuyển sang nhà cung cấp tổng đài khác có dùng lại toàn bộ thông số của hãng cũ không?",
+    "answerVi": "Không nên giả định vậy. Màn Tích hợp tổng đài lấy bộ trường cấu hình theo nhà cung cấp được chọn và cập nhật theo nhà cung cấp đó. Khi chuyển hãng, kiểm tra các trường trên màn mới với thông tin được cấp cho chính hãng này; sau khi lưu, kiểm tra trạng thái tích hợp riêng.",
+    "tags": [
+      "Tổng đài",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài một nhà cung cấp tổng đài khác thì các ô bắt buộc có thể đổi không?",
+      "Sao đổi nhà cung cấp tại màn Tích hợp tổng đài lại thấy bộ thông số khác?"
+    ]
+  },
+  {
+    "id": "vi-5643",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mở nhật ký tổng đài có thể đối chiếu riêng đầu số gọi và số gọi đến không?",
+    "answerVi": "Có dữ liệu về số gọi, số phía còn lại và hotline trong nhật ký, cùng chiều cuộc gọi, thời gian, trạng thái và thời lượng. Khi đối soát cuộc gọi chưa gắn hồ sơ khách, tra số và thời gian theo đúng chiều gọi trước, không dựa riêng vào tên khách.",
+    "tags": [
+      "Tổng đài",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhật ký tổng đài có những dữ liệu nào để dò cuộc gọi chưa biết tên khách?",
+      "Đối chiếu một cuộc gọi có cần xem chiều gọi, hotline và thời gian hay chỉ nhìn tên khách?"
+    ]
+  },
+  {
+    "id": "vi-5644",
+    "moduleNameVi": "Trang đích và website",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo trang đích mới trong Getfly bắt đầu ở đâu và phải điền thông tin nào để lưu cơ bản?",
+    "answerVi": "Vào Marketing → Landing Pages khi tính năng đã bật và có quyền. Trong trình soạn, nhập tiêu đề, chỉnh nội dung và lưu; màn có phần riêng cho mô tả, từ khóa, ảnh đại diện và lựa chọn lập chỉ mục. Nếu mục đích là nhận khách đăng ký, cần có biểu mẫu được cấu hình riêng; tạo trang không tự tạo hồ sơ khách.",
+    "tags": [
+      "Trang đích và website",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo Landing Page trước tiên vào menu nào, tiêu đề hay mô tả là mục bắt buộc khi lưu?",
+      "Thiết lập một trang đích Getfly cơ bản xem phần nội dung và thông tin giới thiệu ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5645",
+    "moduleNameVi": "Tích hợp website và hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn Getfly gửi thông báo sự kiện cho hệ thống khác thì vào đâu, có cần bật cả từng sự kiện không?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp Webhook nếu mục được mở trên hệ thống. Thiết lập nơi nhận hợp lệ, bật tích hợp và quản lý đăng ký cho các sự kiện cần dùng; đây là thao tác riêng với công tắc chung. Tài khoản cần quyền chỉnh cấu hình hoặc trạng thái tương ứng. Kiểm tra Lịch sử để đối soát việc gửi.",
+    "tags": [
+      "Tích hợp website và hệ thống",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật Webhook tổng rồi có phải chọn riêng sự kiện Khách hàng hoặc Đơn hàng không?",
+      "Cấu hình gửi sự kiện Getfly cho phần mềm khác nằm ở đâu và xem đã gửi thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5646",
+    "moduleNameVi": "Tích hợp website và hệ thống",
+    "questionType": "Trạng thái",
+    "questionVi": "Không thấy thông báo ở hệ thống nhận, Lịch sử Webhook Getfly cho lọc theo gì?",
+    "answerVi": "Mở Lịch sử trong Tích hợp Webhook. Màn hỗ trợ lọc theo sự kiện, trạng thái và khoảng thời gian tạo lượt gửi. Đối chiếu đúng loại sự kiện và thời điểm trước khi kết luận không phát sinh hoặc trước khi lặp lại thao tác gây sự kiện.",
+    "tags": [
+      "Tích hợp website và hệ thống",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc lỗi gửi Webhook theo sự kiện và khoảng ngày ở đâu?",
+      "Lịch sử Webhook có thể tách nhóm chờ, thành công và thất bại khi tìm lượt gửi không?"
+    ]
+  },
+  {
+    "id": "vi-5647",
+    "moduleNameVi": "Tích hợp website và hệ thống",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhúng Getfly Form lên website và bật Webhook tích hợp khác nhau ở vai trò nào?",
+    "answerVi": "Nhúng Getfly Form cung cấp giao diện để khách điền và gửi thông tin vào CRM. Webhook tích hợp gửi thông báo sự kiện nghiệp vụ từ Getfly tới hệ thống nhận đã cấu hình. Chọn đúng cách theo chiều dữ liệu; mã nhúng không thay đăng ký sự kiện, cũng không phải quyền gọi API công khai.",
+    "tags": [
+      "Tích hợp website và hệ thống",
+      "hướng dẫn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Website muốn hiện form nhận khách có cần lấy Webhook thay phần Mã nhúng không?",
+      "Đưa lead từ mẫu web vào CRM khác với nhận sự kiện CRM qua Webhook ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5648",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn dùng Autofly trong một quy trình Marketing Automation, vào menu nào và cần thêm bước gì?",
+    "answerVi": "Mở Marketing → Marketing Automation nếu đã bật tính năng và có quyền truy cập. Mở quy trình cần dùng, chọn bước Autofly trong phần thiết kế và cấu hình đầu vào trong bước đó; kiểm tra điều kiện kích hoạt của quy trình trước khi dùng. Việc có bước Autofly và việc một lần chạy đã hoàn thành là hai việc khác nhau.",
+    "tags": [
+      "Autofly và Marketing Automation",
+      "thiết lập ban đầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bắt đầu thêm nút Autofly vào luồng tự động hóa ở màn nào?",
+      "Dùng Autofly trong sơ đồ Marketing Automation phải mở quy trình rồi chọn bước ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5649",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn kết nối Google Drive với Getfly từ đầu thì vào màn hình nào?",
+    "answerVi": "Người có quyền Truy cập quản trị mở Cài đặt → Tích hợp → Tích hợp phần mềm khác → Google Drive. Chọn Kết nối Google Drive, đăng nhập tài khoản Google được doanh nghiệp cho phép và đồng ý cấp quyền tại màn Google. Khi quay lại Getfly, kiểm tra nút chuyển sang Ngắt kết nối; sau đó mở Tài liệu → Google Drive để kiểm tra danh sách khi phân hệ Tài liệu và quyền truy cập đã bật.",
+    "tags": [
+      "Google Drive",
+      "tích hợp phần mềm khác",
+      "kết nối",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết nối Drive ở mục Cài đặt hay ở tab Tài liệu?",
+      "Đăng nhập Google Drive trên Getfly lần đầu phải làm ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5650",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Phân quyền",
+    "questionVi": "Tại sao thấy Google Drive đã kết nối trong Cài đặt nhưng nhân viên không có tab Google Drive ở Tài liệu?",
+    "answerVi": "Kết nối ứng dụng là bước quản trị, còn tab Google Drive trong Tài liệu chỉ được liệt kê khi phân hệ Tài liệu được bật và người sử dụng có quyền truy cập Tài liệu. Quản trị viên cần kiểm tra cả hai điều kiện; có kết nối không tự cấp quyền sử dụng.",
+    "tags": [
+      "Google Drive",
+      "tài liệu",
+      "phân quyền",
+      "kết nối"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết nối Google Drive xong nhưng người khác không thấy mục Drive?",
+      "Có phải kích hoạt Tài liệu và cấp quyền riêng sau khi liên kết Drive không?"
+    ]
+  },
+  {
+    "id": "vi-5651",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngắt kết nối Google Drive trong Getfly có tự xóa tệp trên Google Drive không?",
+    "answerVi": "Không theo thao tác ngắt kết nối đã đối chiếu. Bước này bỏ liên kết Drive khỏi cấu hình Getfly, không phải lệnh xóa tệp hoặc thư mục. Kiểm tra tệp đã tồn tại ở phía Drive bằng quyền của mình; việc kết nối lại và quyền truy cập sau đó phụ thuộc tài khoản Google được cấp phép.",
+    "tags": [
+      "Google Drive",
+      "ngắt kết nối",
+      "tệp",
+      "tài liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngắt liên kết Drive có làm mất các tài liệu Google đã lưu không?",
+      "Ngắt Google Drive trong Tích hợp khác gì xóa tài liệu trên Drive?"
+    ]
+  },
+  {
+    "id": "vi-5652",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trong Tài liệu thấy thông báo Vui lòng đăng nhập để sử dụng Google Drive thì thao tác đăng nhập ở đâu?",
+    "answerVi": "Tab Tài liệu hiển thị trạng thái chưa có kết nối; màn này nhắc chuyển tới Cài đặt → Tích hợp để kết nối Google Drive. Nếu bạn không có quyền Truy cập quản trị, nhờ quản trị viên thực hiện; không chia sẻ thông tin đăng nhập qua trao đổi nội bộ.",
+    "tags": [
+      "Google Drive",
+      "tài liệu",
+      "đăng nhập",
+      "lỗi kết nối"
+    ],
+    "alternativeQuestionsVi": [
+      "Tab Drive báo cần đăng nhập nhưng không có nút kết nối ở đó?",
+      "Tài liệu Google Drive chưa kết nối thì kiểm tra màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5653",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Dropbox trong Getfly được cấu hình và mở sử dụng ở đâu?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp phần mềm khác → Dropbox, bấm Kết nối Dropbox và đăng nhập/cấp quyền bằng tài khoản Dropbox được phép. Khi quay lại, nếu thành công nút Ngắt kết nối sẽ hiển thị. Người có quyền sử dụng Tài liệu mở tab Dropbox trong phân hệ Tài liệu để xem dữ liệu đã kết nối.",
+    "tags": [
+      "Dropbox",
+      "tích hợp",
+      "tài liệu",
+      "kết nối"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm mục kết nối Dropbox và danh sách tệp Dropbox ở đâu?",
+      "Thiết lập lưu trữ Dropbox cho Getfly qua những màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5654",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã mở tab Dropbox nhưng danh sách tài liệu vẫn chưa hiển thị, cần phân biệt trạng thái nào?",
+    "answerVi": "Nếu màn báo không có quyền, kiểm tra phân hệ Tài liệu và quyền truy cập. Nếu báo cần đăng nhập Dropbox, quản trị viên kiểm tra kết nối ở Cài đặt → Tích hợp. Nếu đã kết nối và mở được danh sách, kiểm tra thư mục đang mở và điều kiện tìm kiếm. Ba tình huống này không chứng minh tệp đã bị xóa.",
+    "tags": [
+      "Dropbox",
+      "tài liệu",
+      "lỗi",
+      "quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Dropbox hiện yêu cầu đăng nhập thì có phải thư mục bị mất không?",
+      "Tại sao mở Dropbox chưa thấy tệp dù có tab Tài liệu?"
+    ]
+  },
+  {
+    "id": "vi-5655",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Trạng thái",
+    "questionVi": "Ngắt Dropbox khỏi Getfly có thu hồi kết nối và xóa cả thư mục Dropbox không?",
+    "answerVi": "Thao tác ngắt kết nối Dropbox đã đối chiếu yêu cầu phía Dropbox thu hồi liên kết và bỏ cấu hình liên kết trong Getfly nếu thành công. Không phải thao tác xóa thư mục hay tệp. Nếu hãng trả lỗi thì kiểm tra trạng thái kết nối thay vì khẳng định ngắt thành công.",
+    "tags": [
+      "Dropbox",
+      "ngắt kết nối",
+      "tài liệu",
+      "thư mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Ngắt kết nối Dropbox có giống xóa tài liệu không?",
+      "Tài liệu Dropbox có bị xóa khi hủy liên kết Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5656",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Danh sách Dropbox trong Getfly chỉ thấy 20 mục đầu, có phải thư mục chỉ có 20 tệp không?",
+    "answerVi": "Không nhất thiết. Màn danh sách yêu cầu từng lượt tối đa 20 mục. Khi phía dịch vụ cho biết còn trang sau, lần tải tiếp nối kết quả vào danh sách hiện có. Kiểm tra thư mục, từ khóa và tải thêm trước khi kết luận thiếu tệp.",
+    "tags": [
+      "Dropbox",
+      "tài liệu",
+      "phân trang",
+      "thư mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Dropbox có 30 tệp mà Getfly chỉ hiện 20 lúc đầu là sao?",
+      "Danh sách Dropbox tải thêm có giữ các mục đã mở không?"
+    ]
+  },
+  {
+    "id": "vi-5657",
+    "moduleNameVi": "Google Drive và Dropbox",
+    "questionType": "Trạng thái",
+    "questionVi": "Tải lên Dropbox trong Getfly một tệp cùng tên với tệp đã có có mặc định ghi đè không?",
+    "answerVi": "Màn tải lên đã đối chiếu gửi theo chế độ thêm mới và yêu cầu tự đổi tên khi trùng, không mặc định ghi đè tệp cùng tên. Sau khi báo thành công, hệ thống tải lại danh sách thư mục; xem tên tệp thực tế để không nhầm bản mới với bản cũ.",
+    "tags": [
+      "Dropbox",
+      "tải lên",
+      "trùng tên",
+      "tệp"
+    ],
+    "alternativeQuestionsVi": [
+      "Upload Dropbox trùng tên có xóa nội dung tệp cũ không?",
+      "Tệp tải lại vào Dropbox cùng tên thì lưu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5658",
+    "moduleNameVi": "TopCV",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tích hợp TopCV muốn bật tiếp nhận ứng viên và chọn kiểm tra trùng thì thiết lập ở đâu?",
+    "answerVi": "Mở Cài đặt → Tích hợp → Tích hợp phần mềm khác → TopCV. Phần Thông tin kết nối TopCV có công tắc Sử dụng và nút Cập nhật. Phần Kiểm tra trùng lặp ứng viên có ba lựa chọn: Không kiểm tra trùng, Kiểm tra theo Số điện thoại hoặc Kiểm tra theo Email, và một nút Cập nhật riêng. Hoàn thành kết nối phía TopCV theo hướng dẫn chính thức; không gửi thông tin kết nối qua chat.",
+    "tags": [
+      "TopCV",
+      "ứng viên",
+      "cài đặt",
+      "kiểm tra trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình dữ liệu ứng viên gửi từ TopCV trong menu nào?",
+      "Bật TopCV và chọn kiểm tra email hay số điện thoại ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-5659",
+    "moduleNameVi": "TopCV",
+    "questionType": "Cài đặt",
+    "questionVi": "Bấm Cập nhật phần Thông tin kết nối TopCV có tự lưu luôn lựa chọn kiểm tra ứng viên trùng không?",
+    "answerVi": "Không. Màn chia phần kết nối và phần Kiểm tra trùng lặp ứng viên thành hai thao tác Cập nhật riêng. Sau khi đổi cách kiểm tra trùng, bấm Cập nhật ngay ở phần kiểm tra trùng rồi mở lại để xác nhận. Thao tác bật kết nối không tự thay lựa chọn đó.",
+    "tags": [
+      "TopCV",
+      "cập nhật",
+      "kiểm tra trùng",
+      "cấu hình"
+    ],
+    "alternativeQuestionsVi": [
+      "TopCV đổi từ kiểm tra theo điện thoại sang email phải lưu ở nút nào?",
+      "Cập nhật TopCV công tắc Sử dụng và kiểm tra trùng có chung nút lưu không?"
+    ]
+  },
+  {
+    "id": "vi-5660",
+    "moduleNameVi": "TopCV",
+    "questionType": "Cài đặt",
+    "questionVi": "TopCV chưa từng chọn cách kiểm tra trùng thì mặc định có kiểm tra theo số điện thoại không?",
+    "answerVi": "Không mặc định theo số điện thoại ở cấu hình lưu phía Getfly. Khi chưa có lựa chọn, kết quả đọc cấu hình là Không kiểm tra trùng. Hãy chọn rõ phương thức mong muốn và Cập nhật trước khi tiếp nhận dữ liệu; không giả định đã kiểm tra trùng chỉ vì tích hợp đang bật.",
+    "tags": [
+      "TopCV",
+      "mặc định",
+      "ứng viên trùng",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "TopCV chưa cấu hình kiểm trùng ứng viên thì Getfly dùng tùy chọn nào?",
+      "Mới mở cấu hình TopCV có tự kiểm ứng viên theo điện thoại không?"
+    ]
+  },
+  {
+    "id": "vi-5661",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Nút Đồng bộ ngay có lưu khoảng ngày cho lần đồng bộ Haravan sau không?",
+    "answerVi": "Không. Khi bạn chọn đủ hai ngày, Đồng bộ ngay lấy khoảng ngày đó cho lần chạy hiện tại. Để dùng lại cho lần sau, bấm Lưu trong tab Đồng bộ.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "cai-dat"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy Haravan có tự lưu hai ngày vừa chọn không?",
+      "Muốn dùng lại kỳ đồng bộ Haravan thì bấm nút nào?"
+    ]
+  },
+  {
+    "id": "vi-5662",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn Haravan tạo tuần trước nhưng mới sửa hôm nay có xuất hiện khi chỉ đồng bộ ngày hôm nay không?",
+    "answerVi": "Không, bộ lọc đồng bộ thủ công dựa vào ngày tạo đơn trên Haravan, không dựa vào lần sửa gần nhất. Chọn khoảng ngày chứa ngày tạo nếu muốn lấy lại đơn đó.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ Haravan theo ngày sửa có được không?",
+      "Đơn Haravan cũ vừa thay đổi cần chọn khoảng ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-5663",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Haravan lấy tối đa 50 đơn cho cả một lượt đồng bộ thủ công phải không?",
+    "answerVi": "Không. Một trang lấy tối đa 50 đơn; khi trang vẫn đủ 50, hệ thống đọc tiếp trang sau. Không nên dùng 50 làm giới hạn tổng cho một lượt.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn kỳ có trên 50 đơn Haravan thì có lấy trang kế tiếp không?",
+      "Con số 50 của đồng bộ Haravan là theo lượt hay theo trang?"
+    ]
+  },
+  {
+    "id": "vi-5664",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nếu chỉ chưa bật nhận tự động từ Haravan thì vẫn lấy đơn thủ công được không?",
+    "answerVi": "Được nếu kết nối còn hoạt động, tài khoản có quyền và khoảng ngày hợp lệ. Lần đồng bộ thủ công không yêu cầu đăng ký nhận sự kiện tự động.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Haravan chưa đăng ký nhận sự kiện thì bấm Đồng bộ ngay được chứ?",
+      "Tắt nhận tự động Haravan có làm mất khả năng lấy đơn theo kỳ không?"
+    ]
+  },
+  {
+    "id": "vi-5665",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lấy được trang đầu nhưng lỗi khi tải trang kế tiếp từ Haravan thì có cần đối soát các đơn đã thấy trong CRM không?",
+    "answerVi": "Có. Đơn ở các trang trước đã được xử lý theo từng đơn và có thể đã lưu. Lỗi tải trang khác với lỗi riêng của một đơn; không nên coi cả kỳ đã hoàn tất hay mặc định không có đơn nào được lưu. Đối chiếu danh sách đơn theo mã trước khi chạy lại.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ Haravan lỗi giữa các trang có thể đã có đơn trong CRM rồi không?",
+      "Haravan dừng khi gọi trang tiếp theo thì kiểm tra lại đơn nào?"
+    ]
+  },
+  {
+    "id": "vi-5666",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Địa chỉ giao hàng của đơn Haravan đến từ thông tin nào khi đơn có địa chỉ riêng?",
+    "answerVi": "Lần nhập lấy địa chỉ giao trên đơn Haravan, ghép các thành phần địa chỉ có dữ liệu. Khi đối soát việc giao hàng, mở địa chỉ giao của đơn chứ không chỉ xem địa chỉ trên hồ sơ khách.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Thông tin đường và phường trên đơn Haravan lấy từ đâu?",
+      "Đối soát địa chỉ giao Haravan nên xem đơn hay chỉ xem hồ sơ khách?"
+    ]
+  },
+  {
+    "id": "vi-5667",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Làm sao để gắn nhân viên Haravan với người dùng Getfly khi đối soát người bán?",
+    "answerVi": "Trong Tích hợp phần mềm khác → Haravan → Tích hợp, chọn người dùng Getfly và khai báo mã nhân viên tương ứng bên Haravan, rồi lưu. Đối chiếu người bán trên đơn mới sau khi cấu hình.",
+    "tags": [
+      "haravan",
+      "dong-bo",
+      "cai-dat"
+    ],
+    "alternativeQuestionsVi": [
+      "Haravan đồng bộ người bán thì cấu hình liên kết người dùng ở đâu?",
+      "Khai báo ghép nhân viên giữa Getfly và Haravan thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5668",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trường nhận trạng thái và danh sách trạng thái cho phép tạo đơn trên POS Nhanh có cùng tác dụng không?",
+    "answerVi": "Không. Trường nhận trạng thái lưu nhãn trạng thái của Nhanh trên đơn, khi chọn đúng trường văn bản. Danh sách trạng thái cho phép dùng để lọc đơn nguồn. Nhãn nguồn không phải trạng thái duyệt nội bộ của Getfly.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "POS Nhanh có tách trường hiển thị trạng thái khỏi bộ lọc trạng thái không?",
+      "Chọn trường lưu nhãn POS Nhanh có thay thế cấu hình lọc đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5669",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Bỏ trống danh sách trạng thái cho phép tạo đơn ở POS Nhanh bản cũ có chặn toàn bộ đơn không?",
+    "answerVi": "Không. Luồng này chỉ áp dụng bộ lọc trạng thái khi danh sách được cấu hình. Để chỉ lấy một nhóm trạng thái, cần chọn rõ các trạng thái muốn lấy; các điều kiện xử lý khác vẫn áp dụng.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "cai-dat"
+    ],
+    "alternativeQuestionsVi": [
+      "POS Nhanh chưa chọn trạng thái nào thì lọc hay bỏ qua bộ lọc?",
+      "Danh sách trạng thái rỗng ở POS Nhanh có nghĩa là không nhận đơn nào không?"
+    ]
+  },
+  {
+    "id": "vi-5670",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn POS Nhanh bản cũ đã có trên Getfly và đã duyệt thì lần đồng bộ sau có ghi đè không?",
+    "answerVi": "Không ở luồng cập nhật này. Đơn Getfly đã tồn tại chỉ được cập nhật từ POS Nhanh khi đang Chờ duyệt. Nếu cần kiểm tra một đơn không đổi, xem trạng thái nội bộ của đơn trước.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ POS Nhanh cũ cập nhật lại đơn Getfly ở trạng thái nào?",
+      "Đơn đã qua Chờ duyệt có bị sửa lại bởi POS Nhanh cũ không?"
+    ]
+  },
+  {
+    "id": "vi-5671",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiết khấu toàn đơn từ POS Nhanh bản cũ tính phần quy đổi điểm thế nào?",
+    "answerVi": "Giá trị chiết khấu toàn đơn gồm tiền chiết khấu cộng tiền được giảm từ điểm. Ví dụ 20.000 đồng chiết khấu và 10.000 đồng quy đổi điểm được đưa vào chiết khấu đơn là 30.000 đồng. Đây không phải công thức chiết khấu từng dòng của Nhanh.vn v3.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "tinh-tien"
+    ],
+    "alternativeQuestionsVi": [
+      "POS Nhanh cũ có cộng tiền giảm từ điểm vào chiết khấu tổng không?",
+      "Đơn Nhanh cũ giảm 20.000 tiền và 10.000 từ điểm thì chiết khấu tổng nhập bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5672",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "POS Nhanh bản cũ tìm người phụ trách Getfly theo nhân viên bán hay người tạo hóa đơn?",
+    "answerVi": "Luồng đồng bộ ưu tiên nhân viên bán; nếu thiếu mới lấy người tạo. Sau đó đối chiếu người dùng hợp lệ trên Getfly theo tên đăng nhập trước, rồi đến email.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Nếu POS Nhanh thiếu nhân viên bán thì có lấy người tạo để đối chiếu không?",
+      "POS Nhanh phiên bản cũ so tài khoản theo tên đăng nhập hay email trước?"
+    ]
+  },
+  {
+    "id": "vi-5673",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu POS Nhanh bản cũ gửi tên nguồn đơn chưa có trong Getfly thì nguồn có được tạo không?",
+    "answerVi": "Có thể. Khi POS Nhanh cung cấp tên nguồn, luồng này tìm nguồn cùng tên ở Getfly và tạo mục nguồn nếu chưa thấy. Không suy ra mọi đơn POS Nhanh dùng chung một nguồn mặc định.",
+    "tags": [
+      "pos-nhanh-cu",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn bán mới từ POS Nhanh có hiện trong danh mục nguồn không?",
+      "Getfly có giữ tên nguồn theo đơn POS Nhanh cũ khi đồng bộ không?"
+    ]
+  },
+  {
+    "id": "vi-5674",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "POS Nhanh và Nhanh.vn trong Tích hợp phần mềm khác có phải cùng một màn hình không?",
+    "answerVi": "Không. POS Nhanh là mục tích hợp cũ; mục Nhanh.vn mở cấu hình v3. Trước khi làm theo hướng dẫn, kiểm tra tên mục đang mở để không dùng thiết lập của phiên bản này cho phiên bản kia.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Mục nào trong Getfly là cấu hình Nhanh.vn v3?",
+      "Nhanh.vn hay POS Nhanh là ô cấu hình tích hợp đời cũ?"
+    ]
+  },
+  {
+    "id": "vi-5675",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân quyền",
+    "questionVi": "Muốn tải danh sách nhân viên Nhanh.vn v3 cho việc ghép người dùng thì chỉ cần thấy mục tích hợp không?",
+    "answerVi": "Không. Danh sách này chỉ lấy được khi đã kết nối Nhanh.vn v3. Để lưu cấu hình ghép, còn cần quyền chỉnh sửa cấu hình tích hợp. Kiểm tra hai điều kiện riêng nếu xem được màn hình nhưng không cấu hình được.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "phan-quyen"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhanh.vn v3 chưa kết nối có lấy danh sách nhân viên để ghép được không?",
+      "Xem thấy Nhanh.vn v3 không lưu được ghép người dùng thì cần kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-5676",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhân viên bán Nhanh.vn v3 không có liên kết người dùng thì đơn thường gán cho ai?",
+    "answerVi": "Trong luồng đơn thường v3, hệ thống dùng liên kết người bán nếu khớp; nếu không, dùng tài khoản hệ thống mặc định. Không dùng quy tắc so tên đăng nhập rồi email của POS Nhanh bản cũ cho v3.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa ghép nhân viên Nhanh.vn v3 thì đơn thường lấy người phụ trách thế nào?",
+      "Nhanh.vn v3 thiếu ánh xạ nhân viên có tự dò tài khoản theo email không?"
+    ]
+  },
+  {
+    "id": "vi-5677",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn thường Nhanh.vn v3 vẫn tạo nhưng thiếu liên kết khách: nên kiểm tra gì trước?",
+    "answerVi": "Kiểm tra khách đó đã có bản ghi tương ứng trong Getfly chưa. Luồng đơn thường tra khách đã liên kết và vẫn có thể lưu đơn nếu không tìm thấy khách; thấy đơn không đồng nghĩa với việc đã ghép được hồ sơ khách.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhanh.vn v3 sao thấy đơn nhưng không mở được hồ sơ khách liên kết?",
+      "Không tìm được khách đã liên kết có luôn chặn nhập đơn thường Nhanh.vn v3 không?"
+    ]
+  },
+  {
+    "id": "vi-5678",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có thể xem đơn thường Nhanh.vn v3 đã thu tiền chỉ vì đơn xuất hiện trong Getfly không?",
+    "answerVi": "Không. Nhánh đồng bộ đơn thường không biến thông tin thanh toán nguồn thành bút toán thu tiền Getfly. Kiểm tra khoản thanh toán trên đơn trong Getfly và đối chiếu chứng từ nguồn trước khi kết luận đã thu.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhìn thấy đơn Nhanh.vn v3 là đủ để xác nhận đã thu COD chưa?",
+      "Đơn thường Nhanh.vn v3 có tự lập thanh toán CRM từ dữ liệu nguồn không?"
+    ]
+  },
+  {
+    "id": "vi-5679",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn bán lẻ được kéo từ Nhanh.vn v3 có chạy cùng bước xuất kho như bán tại quầy Getfly không?",
+    "answerVi": "Không trong nhánh đã kiểm chứng. Đơn bán lẻ nguồn được nhập thành đơn bán; luồng này không truyền ngữ cảnh POS và kho cần cho bước tự sinh phiếu xuất của bán tại quầy. Kiểm tra chứng từ kho riêng nếu cần đối soát tồn.",
+    "tags": [
+      "nhanh-vn-v3",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo đơn bán lẻ Nhanh.vn v3 về có tự phát sinh phiếu xuất POS Getfly không?",
+      "Có thể coi bán lẻ đồng bộ từ Nhanh.vn v3 là thao tác bán trực tiếp tại quầy Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5680",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn kéo đúng một đơn Pancake thì có cần nhập cả khoảng ngày không?",
+    "answerVi": "Không. Chọn đúng cửa hàng, chuyển sang chế độ lấy theo mã đơn Pancake và nhập mã đơn. Màn hình dùng một trong hai cách: mã một đơn hoặc khoảng ngày, không kết hợp đồng thời.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "cai-dat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ lẻ một đơn Pancake có bỏ trống hai mốc ngày được không?",
+      "Pancake lấy theo mã đơn và theo ngày có thể áp dụng cùng lúc không?"
+    ]
+  },
+  {
+    "id": "vi-5681",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn Pancake đã bị sửa hoặc hủy ở Pancake có tự đổi trạng thái trong Getfly qua luồng nhận đơn này không?",
+    "answerVi": "Không nên dựa vào luồng này để cập nhật. Nhánh nhận đã kiểm tra chỉ xử lý sự kiện tạo đơn; sửa hoặc hủy không được xử lý ở nhánh đó. Khi cần hủy hay sửa một đơn đã có, kiểm tra chứng từ ở cả hai bên.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Webhook nhập đơn Pancake có xử lý lần sửa đơn không?",
+      "Hủy đơn trên Pancake thì có thể mặc định Getfly tự hủy theo không?"
+    ]
+  },
+  {
+    "id": "vi-5682",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn Getfly đã đẩy sang Pancake có được nhận ngược lại thành đơn Getfly thứ hai không?",
+    "answerVi": "Không qua nhánh nhận đơn này nếu đơn được nhận diện là do Getfly đẩy trước đó. Nhánh đồng bộ bỏ qua các đơn như vậy và kiểm tra trùng theo cửa hàng cùng đơn nguồn đối với các đơn còn lại.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly chống tạo vòng lặp khi đơn đã đẩy sang Pancake quay lại thế nào?",
+      "Đơn Pancake do Getfly gửi sang có bị tạo lần nữa khi nhận về không?"
+    ]
+  },
+  {
+    "id": "vi-5683",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày đơn nhập từ Pancake phản ánh ngày đặt ban đầu hay lần cập nhật nguồn?",
+    "answerVi": "Trong luồng nhận đơn này, ngày đơn nhận từ mốc cập nhật của đơn Pancake. Vì vậy không mặc định ngày đơn Getfly bằng ngày đặt đầu tiên ở Pancake; khi lệch, đối chiếu cả hai mốc trên đơn nguồn.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao ngày đơn Getfly có thể khác ngày tạo ban đầu bên Pancake?",
+      "Đồng bộ Pancake dùng mốc thời gian nào để điền ngày đơn?"
+    ]
+  },
+  {
+    "id": "vi-5684",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiết khấu dòng Pancake đã là 15.000 đồng thì Getfly có nhân tiếp với số lượng 3 không?",
+    "answerVi": "Không. Luồng nhập lấy giá bán lẻ đơn vị nhân số lượng, rồi trừ tổng chiết khấu dòng. Ví dụ 3 món giá 100.000 đồng, giảm tổng 15.000 đồng: thành tiền dòng là 285.000 đồng trước các khoản toàn đơn.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "tinh-tien"
+    ],
+    "alternativeQuestionsVi": [
+      "Pancake giảm 15.000 trên một dòng 3 món thì trừ 15.000 hay 45.000?",
+      "Chiết khấu dòng đồng bộ Pancake là số theo đơn vị hay số tổng cả dòng?"
+    ]
+  },
+  {
+    "id": "vi-5685",
+    "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Biết số tiền COD từ Pancake có đồng nghĩa đã có phiếu thu trong Getfly không?",
+    "answerVi": "Không. COD là khoản cần thu, không phải xác nhận đã thu. Luồng nhập đơn không lập phiếu thu từ số COD; cần xem chứng từ hoặc thanh toán đã ghi nhận để xác nhận.",
+    "tags": [
+      "pancake",
+      "dong-bo",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Mang số COD từ Pancake sang có tự tạo chứng từ thanh toán không?",
+      "Đơn đồng bộ Pancake có COD thì đã ghi thu vào Getfly chưa?"
+    ]
+  },
+  {
+    "id": "vi-5686",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã kết nối GHN nhưng không tìm được cửa hàng gửi khi chọn một kho Getfly thì phải kiểm tra gì?",
+    "answerVi": "Kiểm tra tài khoản kết nối và việc liên kết đúng kho Getfly đang chọn với cửa hàng GHN. Kết nối đang hoạt động không có nghĩa mọi kho đều đã liên kết. Đối soát lại cả kho xuất và cửa hàng gửi trước khi tiếp tục.",
+    "tags": [
+      "ghn",
+      "van-chuyen",
+      "cai-dat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi kho Getfly rồi không thấy cửa hàng GHN thì cần rà cấu hình nào?",
+      "GHN đã kết nối mà một kho không dùng được đưa đơn đi thì xem ở đâu trước?"
+    ]
+  },
+  {
+    "id": "vi-5687",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền sửa tích hợp GHN có tự cho phép tạo vận đơn GHN không?",
+    "answerVi": "Không thể suy ra từ quyền sửa cấu hình. Hai thao tác được kiểm tra quyền riêng. Khi cấu hình vẫn mở được nhưng không lập được vận đơn, kiểm tra quyền tạo vận đơn của tài khoản đang thực hiện.",
+    "tags": [
+      "ghn",
+      "van-chuyen",
+      "phan-quyen"
+    ],
+    "alternativeQuestionsVi": [
+      "Tài khoản lưu được cài đặt GHN có đương nhiên được gửi đơn không?",
+      "Quyền cài đặt và quyền lập vận đơn GHN có được kiểm tra riêng không?"
     ]
   }
 ]

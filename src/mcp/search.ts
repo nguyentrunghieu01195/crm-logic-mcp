@@ -10,6 +10,7 @@ import {
   getChangelogsIndex,
   getDataFieldGroups,
   getDiscoverableDocs,
+  getDocContent,
   getDocsIndex,
   getPermissionRulesIndex,
   getScreens,
@@ -470,13 +471,75 @@ function matchesKiotVietHit(hit: SearchHitVi): boolean {
   return isKiotVietTopic(hit.titleVi + ' ' + hit.categoryVi);
 }
 
+// Only rewrite the named integration, not arbitrary Vietnamese text. Preserve
+// exact editorial aliases and narrow version questions before overview routing.
+const GOOGLE_SHEET_TOPIC = /\b(?:google\s+(?:sheets?|spreadsheets?)|gg\s+sheets?|bang tinh google)\b/;
+export function isGoogleSheetTopic(input: string): boolean {
+  return GOOGLE_SHEET_TOPIC.test(normalizeVi(input));
+}
+function googleSheetQuery(input: string): string {
+  return normalizeVi(input).replace(GOOGLE_SHEET_TOPIC, 'google sheet');
+}
+// Resolve a few narrowly verified intent families, after exact question/alias
+// matching. These are existing editorial questions, not inferred answers.
+function googleSheetIntentQuery(input: string): string | undefined {
+  const q = googleSheetQuery(input);
+  if (/\bv2\b/.test(q) && /\b(?:don hang|san pham|ton kho|co hoi)\b/.test(q) && /\b(?:nhap|dong bo|tao|lay|co)\b/.test(q))
+    return 'Google Sheets v2 có nhập đơn hàng, sản phẩm hay tự tạo cơ hội bán hàng không?';
+  if (/\btrung\b/.test(q) && /\bkhach\b/.test(q) && /\btao\b/.test(q) && !/\b(?:v1|ban cu|co hoi|dat lai)\b/.test(q))
+    return 'Trùng một email hoặc số điện thoại trên Google Sheets v2 có được tạo khách mới không?';
+  if (/\b(?:dong|hang) trong\b/.test(q) && !/\bcot\b/.test(q))
+    return 'Số dòng bỏ qua trên màn Đồng bộ ngay có tính hết khách trùng sau khi xử lý không?';
+  if (/\b(?:dong|hang)\b/.test(q) && /\b(?:sua|chinh sua|cap nhat)\b/.test(q) && !/\b(?:anh xa|dat lai|cau hinh|cot|tieu de)\b/.test(q))
+    return 'Sửa thông tin trên dòng đã từng đồng bộ Google Sheets có sửa hồ sơ Getfly ngay không?';
+  return undefined;
+}
+function isGoogleSheetOverview(input: string): boolean {
+  if (!isGoogleSheetTopic(input) || isKiotVietTopic(input)) return false;
+  const rest = normalizeVi(input).replace(GOOGLE_SHEET_TOPIC, ' ').replace(/\bv(?:1|2)\b/g, ' ');
+  const allowed = new Set(['cach','tich','hop','ket','noi','cai','dat','huong','dan','tong','quan','bat','dau','su','dung','lam','the','nao','nhu','gi','la','vao','getfly','crm','dong','bo','khach','hang','tu','lay','du','lieu','ho','tro','chi','toi','minh','xin','cho','biet','thiet','lap','quy','trinh','cac','buoc','co','ban','muon','can','de','va','trien','khai','ve','phan','mem','tren','nhe','a','voi','ra','sao','hay','gioi','thieu','nhap','bang','tinh']);
+  return rest.trim().split(/\s+/).filter(Boolean).every(word => allowed.has(word));
+}
+function googleSheetOverviewHit(query: string): SearchHitVi | undefined {
+  if (!isGoogleSheetOverview(query)) return undefined;
+  const doc = getDiscoverableDocs().find(d => d.id === 'cam-nang-huong-dan-tich-hop-google-sheets');
+  if (!doc) return undefined;
+  const content = getDocContent(doc.id)?.content;
+  if (!content) return undefined;
+  const summary = content.replace(/^# [^\n]+\n+/, '').trim();
+  return { type: 'playbook', titleVi: doc.titleVi, categoryVi: 'Cẩm nang • Tích hợp Google Sheets',
+    referenceId: doc.id, summaryVi: summary + '\n\nXem cẩm nang đầy đủ bằng read_doc: ' + doc.id, score: 800 };
+}
+function filterNamedIntegration(query: string, hits: SearchHitVi[]): SearchHitVi[] {
+  const kiot = isKiotVietTopic(query), sheet = isGoogleSheetTopic(query);
+  if (kiot && !sheet) return hits.filter(matchesKiotVietHit);
+  if (sheet && !kiot) return hits.filter(h => isGoogleSheetTopic(h.titleVi + ' ' + h.categoryVi));
+  return hits;
+}
+
 export function searchKnowledgeScopes(
   query: string, scopes: readonly KnowledgeScopeVi[], limit: number,
 ): SearchHitVi[] {
   const hits: SearchHitVi[] = [];
+  const overview = scopes.includes('playbook') ? googleSheetOverviewHit(query) : undefined;
+  if (overview && !getQaIndex().exact.has(qaField(query).normalized)) hits.push(overview);
   for (const scope of scopes) {
     if (scope === 'qa_bank') {
-      hits.push(...searchQaIndex(query));
+      const exactOrFuzzy = searchQaIndex(query);
+      const canonical = isGoogleSheetTopic(query) ? googleSheetQuery(query) : query;
+      if (canonical !== normalizeVi(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
+        const rewritten = searchQaIndex(canonical);
+        const best = new Map<string,SearchHitVi>();
+        for (const hit of [...exactOrFuzzy,...rewritten]) if ((best.get(hit.referenceId)?.score ?? -1) < hit.score) best.set(hit.referenceId,hit);
+        hits.push(...best.values());
+      } else hits.push(...exactOrFuzzy);
+      if (isGoogleSheetTopic(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
+        const intent = googleSheetIntentQuery(query);
+        if (intent && getQaIndex().exact.has(qaField(intent).normalized)) {
+          const direct = searchQaIndex(intent);
+          for (const hit of direct) hits.push({...hit,score:760});
+        }
+      }
       continue;
     }
     let records = knowledgeRecords(scope);
@@ -508,7 +571,7 @@ export function searchKnowledgeScopes(
       if (exact.length > 0) records = exact;
     }
     for (const record of records) {
-      const score = literalError ? 205 : focusScore(query, record);
+      const score = literalError ? 205 : Math.max(focusScore(query, record), isGoogleSheetTopic(query) ? focusScore(googleSheetQuery(query), record) : 0);
       if (!score || !record.answer.trim()) continue;
       hits.push({
         type: scope, titleVi: record.title, categoryVi: record.category,
@@ -517,7 +580,12 @@ export function searchKnowledgeScopes(
       });
     }
   }
-  return (isKiotVietTopic(query) ? hits.filter(matchesKiotVietHit) : hits)
+  const distinct = new Map<string, SearchHitVi>();
+  for (const hit of filterNamedIntegration(query, hits)) {
+    const key=hit.type+'|'+hit.referenceId;
+    if ((distinct.get(key)?.score ?? -1) < hit.score) distinct.set(key,hit);
+  }
+  return [...distinct.values()]
     .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
     a.referenceId.localeCompare(b.referenceId)).slice(0, Math.max(1, Math.min(limit, 40)));
 }
@@ -660,7 +728,7 @@ export function searchVietnameseLogic(
 
   if (scope === 'all' || scope === 'doc') {
     for (const d of (scope==='doc' ? getDiscoverableDocs() : getDocsIndex())) {
-      const score = scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
+      const score = isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi) ? 300 : scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
       if (score > 0) {
         hits.push({
           type: 'tai_lieu',
@@ -703,7 +771,7 @@ export function searchVietnameseLogic(
     const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
     return [{ ...hit, score: score + weight }];
   });
-  return (isKiotVietTopic(query) ? relevant.filter(matchesKiotVietHit) : relevant)
+  return filterNamedIntegration(query, relevant)
     .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
       a.referenceId.localeCompare(b.referenceId))
     .slice(0, Math.max(1, Math.min(limit, 40)));

@@ -9,7 +9,7 @@
 
 ## Tích hợp bán hàng và thanh toán
 
-- KiotViet cho cấu hình tối đa 10 gian hàng; đồng bộ khách và đơn có công tắc riêng theo gian hàng. Haravan có các bước riêng để kết nối, đăng ký nhận thay đổi và đồng bộ thủ công. Đồng bộ thủ công cần khoảng ngày đã lưu và ngày đầu không sau ngày cuối.
+- KiotViet cho cấu hình tối đa 10 gian hàng; đồng bộ khách và đơn có công tắc riêng theo gian hàng. Haravan có các bước riêng để kết nối, đăng ký nhận thay đổi và đồng bộ thủ công. Đồng bộ thủ công cần khoảng ngày hợp lệ, ưu tiên cả hai mốc đang chọn, nếu không có cặp mới thì dùng cặp đã lưu và ngày đầu không sau ngày cuối.
 - Nhanh.vn phiên bản 3 cần danh sách cặp người dùng giữa hai bên khi lưu cấu hình. Kiểm tra kết nối nếu danh sách từ Nhanh.vn trống.
 - Pancake cần đúng cửa hàng đích khi bật đẩy đơn. Trường điểm thưởng là trường số, trường hạng thành viên là trường văn bản. Lấy đơn thủ công cũng cần chọn một cửa hàng đã cấu hình.
 - VietQR bắt đầu từ tài khoản mặc định; một lựa chọn ngân hàng và tài khoản trùng cấu hình có thể thay mặc định. Kiểm tra thanh toán cần kích hoạt tích hợp. Tạo mã Sepay cần ngân hàng, tài khoản, số tiền dương và nội dung chuyển khoản.
