@@ -3,7 +3,7 @@
  * @description Pure Vietnamese business logic search engine with diacritic-insensitive
  *              matching and Vietnamese business synonym expansion.
  */
-import { getAutomations, getBusinessRulesIndex, getChangelogsIndex, getDataFieldGroups, getDocsIndex, getPermissionRulesIndex, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
+import { getAutomations, getBusinessRulesIndex, getChangelogsIndex, getDataFieldGroups, getDiscoverableDocs, getDocsIndex, getPermissionRulesIndex, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
 export const SEARCH_SCOPES_VI = [
     'all', 'permission', 'rule', 'screen', 'field', 'automation', 'status', 'doc', 'changelog',
     'troubleshooting', 'setting', 'lifecycle', 'creation_flow', 'qa_bank', 'playbook',
@@ -63,6 +63,7 @@ export function normalizeVi(input) {
         .replace(/Đ/g, 'd')
         .replace(/[^a-zA-Z0-9\s]+/g, ' ')
         .toLowerCase()
+        .replace(/\bkiot\s+viet\b/g, 'kiotviet')
         .replace(/\s+/g, ' ')
         .trim();
 }
@@ -376,6 +377,12 @@ function knowledgeRecords(scope) {
 const KNOWLEDGE_SCOPES = [
     'qa_bank', 'playbook', 'troubleshooting', 'setting', 'lifecycle', 'creation_flow',
 ];
+export function isKiotVietTopic(input) {
+    return /(?:^| )kiotviet(?: |$)/.test(normalizeVi(input));
+}
+function matchesKiotVietHit(hit) {
+    return isKiotVietTopic(hit.titleVi + ' ' + hit.categoryVi);
+}
 export function searchKnowledgeScopes(query, scopes, limit) {
     const hits = [];
     for (const scope of scopes) {
@@ -427,7 +434,8 @@ export function searchKnowledgeScopes(query, scopes, limit) {
             });
         }
     }
-    return hits.sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
+    return (isKiotVietTopic(query) ? hits.filter(matchesKiotVietHit) : hits)
+        .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
         a.referenceId.localeCompare(b.referenceId)).slice(0, Math.max(1, Math.min(limit, 40)));
 }
 export function searchVietnameseLogic(query, scope = 'all', limit = 15) {
@@ -539,7 +547,7 @@ export function searchVietnameseLogic(query, scope = 'all', limit = 15) {
         }
     }
     if (scope === 'all' || scope === 'doc') {
-        for (const d of getDocsIndex()) {
+        for (const d of (scope === 'doc' ? getDiscoverableDocs() : getDocsIndex())) {
             const score = scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
             if (score > 0) {
                 hits.push({
@@ -583,7 +591,7 @@ export function searchVietnameseLogic(query, scope = 'all', limit = 15) {
         const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
         return [{ ...hit, score: score + weight }];
     });
-    return relevant
+    return (isKiotVietTopic(query) ? relevant.filter(matchesKiotVietHit) : relevant)
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
         a.referenceId.localeCompare(b.referenceId))
         .slice(0, Math.max(1, Math.min(limit, 40)));

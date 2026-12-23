@@ -9,6 +9,7 @@ import {
   getBusinessRulesIndex,
   getChangelogsIndex,
   getDataFieldGroups,
+  getDiscoverableDocs,
   getDocsIndex,
   getPermissionRulesIndex,
   getScreens,
@@ -116,6 +117,7 @@ export function normalizeVi(input: string): string {
     .replace(/Đ/g, 'd')
     .replace(/[^a-zA-Z0-9\s]+/g, ' ')
     .toLowerCase()
+    .replace(/\bkiot\s+viet\b/g, 'kiotviet')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -460,6 +462,14 @@ const KNOWLEDGE_SCOPES: KnowledgeScopeVi[] = [
   'qa_bank', 'playbook', 'troubleshooting', 'setting', 'lifecycle', 'creation_flow',
 ];
 
+export function isKiotVietTopic(input: string): boolean {
+  return /(?:^| )kiotviet(?: |$)/.test(normalizeVi(input));
+}
+
+function matchesKiotVietHit(hit: SearchHitVi): boolean {
+  return isKiotVietTopic(hit.titleVi + ' ' + hit.categoryVi);
+}
+
 export function searchKnowledgeScopes(
   query: string, scopes: readonly KnowledgeScopeVi[], limit: number,
 ): SearchHitVi[] {
@@ -507,7 +517,8 @@ export function searchKnowledgeScopes(
       });
     }
   }
-  return hits.sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
+  return (isKiotVietTopic(query) ? hits.filter(matchesKiotVietHit) : hits)
+    .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
     a.referenceId.localeCompare(b.referenceId)).slice(0, Math.max(1, Math.min(limit, 40)));
 }
 
@@ -648,7 +659,7 @@ export function searchVietnameseLogic(
   }
 
   if (scope === 'all' || scope === 'doc') {
-    for (const d of getDocsIndex()) {
+    for (const d of (scope==='doc' ? getDiscoverableDocs() : getDocsIndex())) {
       const score = scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
       if (score > 0) {
         hits.push({
@@ -692,7 +703,7 @@ export function searchVietnameseLogic(
     const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
     return [{ ...hit, score: score + weight }];
   });
-  return relevant
+  return (isKiotVietTopic(query) ? relevant.filter(matchesKiotVietHit) : relevant)
     .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
       a.referenceId.localeCompare(b.referenceId))
     .slice(0, Math.max(1, Math.min(limit, 40)));

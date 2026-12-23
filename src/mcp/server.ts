@@ -26,6 +26,7 @@ import {
 } from './loader.js';
 import {
   normalizeVi,
+  isKiotVietTopic,
   scoreViMatch,
   scorePermissionMatch,
   PERMISSION_DIRECT_MATCH_FLOOR,
@@ -290,7 +291,7 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ topic, limit }) => {
-      const index = getBusinessRulesIndex();
+      const index = getBusinessRulesIndex().filter((r) => !isKiotVietTopic(topic) || isKiotVietTopic(r.entityVi + ' ' + r.titleVi));
       const tokens = tokenizeVi(topic);
 
       const scored = index
@@ -421,10 +422,10 @@ export function createCrmLogicMcpServer(): McpServer {
         mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
         mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
 
-      if (!matched) {
+      if (!matched || isKiotVietTopic(keyword ?? '')) {
         const term = keyword ? normalizeVi(keyword) : '';
         const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) =>
-          normalizeVi(d.titleVi).includes(qNorm) &&
+          (normalizeVi(d.titleVi).includes(qNorm) || (isKiotVietTopic(keyword ?? '') && isKiotVietTopic(d.titleVi))) &&
           (!term || normalizeVi([d.titleVi, ...d.headingsVi, d.summaryVi].join(' ')).includes(term))) : [];
         if (guides.length > 0) {
           return textResult([`# Cẩm nang nghiệp vụ: ${moduleName}`, '',
@@ -566,6 +567,7 @@ export function createCrmLogicMcpServer(): McpServer {
     async ({ query, limit }) => {
       const tokens = tokenizeVi(query);
       const matches = getAutomations()
+        .filter((a) => !isKiotVietTopic(query) || isKiotVietTopic(a.moduleNameVi + ' ' + a.triggerEventVi))
         .map((auto) => ({
           auto,
           score: scoreViMatch(

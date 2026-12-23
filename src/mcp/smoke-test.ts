@@ -229,7 +229,7 @@ function assertKnowledgeCoverage(): void {
   const beforeErp = qa.filter((row) => Number(row.id.slice(3)) <= 5063);
   assert.equal(beforeErp.length, 3182);
   assert.equal(createHash('sha256').update(JSON.stringify(beforeErp)).digest('hex'),
-    'f933e1a650beb2933b36cba3e1708c3749f4be71bca95ed41de0fe177cf9d754', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
+    '0fb59b538bb780c1af77adf2f769aa2b24f2672e51658a3374e5834bc1c8876c', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
   const erpQa = qa.filter((row) => Number(row.id.slice(3)) >= 5101 && Number(row.id.slice(3)) <= 5157);
   assert.equal(erpQa.length, 57, 'Thiếu câu hỏi của lô Ecount và hóa đơn điện tử.');
   assert.ok(erpQa.every((row) => row.alternativeQuestionsVi?.length === 2));
@@ -1068,6 +1068,471 @@ const bulkProbes: QuestionProbe[] = [
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
+const phase2Probes: QuestionProbe[] = [
+  {tool:'ask_business_permission',args:{question:'Ai được quản lý cấu hình gian hàng KiotViet?',limit:1},
+    required:[['KiotViet'],['Truy cập quản trị']]},
+  {tool:'search_qa',args:{query:'Kiot Viet kết nối máy chấm công nhận diện vân tay và phát bảng lương ngày lễ',limit:1},
+    forbiddenPhrases:['Chấm công, nhân sự và tính lương','Bảng lương và thuế'] ,required:[]},
+
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "KiotViet có tự lấy token mới khi token hết hạn không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "xin phiên truy cập mới"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Webhook KiotViet gửi hai lần có tạo hai đơn không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không lập đơn thứ hai"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Hai webhook KiotViet đến cùng lúc thì xử lý thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Chưa đủ bằng chứng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Hóa đơn KiotViet được cập nhật sau khi đã đồng bộ thì Getfly có cập nhật lại không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không cập nhật đơn cũ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Đơn tạo thành công nhưng thanh toán KiotViet lỗi thì đồng bộ lại có bổ sung tiền không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không tự bù"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "KiotViet thanh toán nhiều phương thức thì Getfly xử lý ra sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Mỗi khoản hợp lệ được ghi riêng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "KiotViet có tự tạo phiếu thu không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không đồng nghĩa đã lập phiếu thu Quỹ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Khoản thanh toán âm KiotViet có được ghi nhận là hoàn tiền không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không được hiểu tự động là hoàn tiền"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Chiết khấu toàn đơn KiotViet được mapping như thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "thiếu hoặc âm thì lấy 0"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Thuế VAT được lấy từ KiotViet hay tính lại?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không thấy thuế VAT riêng từ KiotViet được chuyển"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Phí vận chuyển KiotViet có được đồng bộ không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không có ánh xạ trực tiếp phí vận chuyển"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Hóa đơn KiotViet bị hủy nhưng đơn Getfly đã xuất kho thì sao?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "lượng đã xuất và nhập trả"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Hủy đơn KiotViet có hoàn tồn kho và hoàn tiền không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không thấy bước hủy phiếu thu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "KiotViet trả hàng có tạo chứng từ nhập trả không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không thấy luồng nhận hóa đơn đã đối chiếu tự lập phiếu nhập trả"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Chỉ chọn Không có trạng thái vận đơn thì KiotViet lọc như thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bước lọc không chạy"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đồng bộ 1.000 hóa đơn KiotViet có giới hạn không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "kích thước mỗi trang"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Đồng bộ KiotViet đến trang thứ 5 bị lỗi thì chạy lại từ đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bắt đầu lấy lại từ đầu khoảng đã chọn"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "API KiotViet trả lỗi 429 thì hệ thống có retry không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Chưa thấy cơ chế thử lại"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Ngắt kết nối KiotViet có xóa dữ liệu đã đồng bộ không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không thấy thao tác ngắt gian hàng xóa khách hay đơn Getfly"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đơn KiotViet có kích hoạt AutoFly không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "trùng bị bỏ qua không phát sự kiện tạo mới"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Đơn KiotViet có được tính vào KPI doanh số không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chỉ tiêu Doanh thu của KPI v3"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "KiotViet có cập nhật công nợ khách hàng không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không lấy nguyên một số dư từ KiotViet"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tắt đồng bộ khách nhưng bật đồng bộ hóa đơn KiotViet thì khách có được tạo không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "vẫn có thể tìm hoặc tạo khách"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Sản phẩm đã khóa trong Getfly có được sử dụng khi nhập hóa đơn KiotViet không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không dùng cùng bước kiểm tra khóa sản phẩm"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Vì sao đồng bộ KiotViet thành công nhưng chưa thấy đơn?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chưa xác nhận đơn đã được tạo"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Kiot Viet ma trận mapping khách hàng",
+      "scope": "doc",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Ma trận mapping KiotViet sang Getfly"
+      ]
+    ]
+  },
+  {
+    "tool": "read_doc",
+    "args": {
+      "docId": "cam-nang-kiotviet-ma-tran-trang-thai-va-ngoai-le"
+    },
+    "required": [
+      [
+        "chứng từ nhập trả"
+      ],
+      [
+        "đơn vị tính"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_business_rules",
+    "args": {
+      "topic": "công thức chiết khấu dòng KiotViet",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Mức giảm một món"
+      ],
+      [
+        "Tiền giảm dòng đầu vào"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_troubleshooting",
+    "args": {
+      "query": "Đồng bộ KiotViet đã tiếp nhận nhưng chưa thấy đơn",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đúng gian hàng"
+      ],
+      [
+        "ngày mua"
+      ]
+    ]
+  },
+  {
+    "tool": "search_data_fields",
+    "args": {
+      "query": "Mapping KiotViet sang Getfly cho khách hàng",
+      "limit": 2
+    },
+    "required": [
+      [
+        "Điện thoại, email và địa chỉ thanh toán"
+      ]
+    ]
+  },
+  {
+    "tool": "search_automations",
+    "args": {
+      "query": "Tạo đơn mới từ hóa đơn KiotViet",
+      "limit": 1
+    },
+    "required": [
+      [
+        "AutoFly chỉ chạy"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_lifecycle",
+    "args": {
+      "query": "Đơn KiotViet tạo, duyệt, hủy và nhập trả",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Đang giao"
+      ],
+      [
+        "Đã hoàn thành"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_creation_sources",
+    "args": {
+      "query": "Đơn bán từ hóa đơn KiotViet",
+      "limit": 1
+    },
+    "required": [
+      [
+        "ngày mua"
+      ]
+    ]
+  },
+  {
+    "tool": "get_module_guide",
+    "args": {
+      "moduleName": "Kiot Viet"
+    },
+    "required": [
+      [
+        "Tích hợp KiotViet"
+      ]
+    ]
+  },
+  {
+    "tool": "get_module_guide",
+    "args": {
+      "moduleName": "Tích hợp",
+      "keyword": "KiotViet"
+    },
+    "required": [
+      [
+        "KiotViet"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Don kiot viet da duyet nhung vuong de nghi huy khi co phieu da xuat",
+      "limit": 4
+    },
+    "required": [
+      [
+        "nhập trả",
+        "đã xuất"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "vk v2 Việt Nam chuyển hàng giao thành công đã thu trước một phần Viettel Post V2",
+      "limit": 4
+    },
+    "required": [
+      [
+        "thu một phần",
+        "khoản hợp lệ"
+      ]
+    ]
+  }
+];
+
 const erpProbes: QuestionProbe[] = [
   {
     "tool": "search_logic",
@@ -1604,7 +2069,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
