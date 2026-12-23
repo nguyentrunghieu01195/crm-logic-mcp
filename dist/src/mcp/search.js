@@ -279,6 +279,11 @@ function searchQaIndex(query) {
     const percentage = /\b(?:ty le|phan tram|phan bo|chia)\b/.test(q.normalized);
     if (refusesLead && percentage)
         q = qaField('Tắt nhận cơ hội của một nhân viên nhưng để tỷ lệ chia 10% được không?');
+    // Distinguish a generic points refund from a specific net-balance example.
+    const removesPointPayment = /\b(?:xoa|huy)\b/.test(q.normalized) && /\b(?:tra bang diem|thanh toan bang diem|thanh toan diem|khoan tra diem)\b/.test(q.normalized);
+    if (removesPointPayment && /\b(?:hoan|tra lai|cong lai|diem da dung)\b/.test(q.normalized) && !/\b(?:thuong|thieu|du|rong|\d+)\b/.test(q.normalized)) {
+        q = qaField('Xóa khoản trả bằng điểm có trả lại số điểm đã dùng không?');
+    }
     if (!q.words.size)
         return [];
     const candidates = new Set();
@@ -402,6 +407,8 @@ function googleSheetQuery(input) {
 // matching. These are existing editorial questions, not inferred answers.
 function googleSheetIntentQuery(input) {
     const q = googleSheetQuery(input);
+    if (/\b(?:mat|thieu|khong co|chua co|khong duoc cap) (?:quyen|quyen doc)\b/.test(q) && /\b(?:file|tep|bang tinh)\b/.test(q) && !/\b(?:tab|v1|ban cu|apps script)\b/.test(q))
+        return 'Tại sao file Google Sheets không hiện trong danh sách của tích hợp v2?';
     if (/\bv2\b/.test(q) && /\b(?:don hang|san pham|ton kho|co hoi)\b/.test(q) && /\b(?:nhap|dong bo|tao|lay|co)\b/.test(q))
         return 'Google Sheets v2 có nhập đơn hàng, sản phẩm hay tự tạo cơ hội bán hàng không?';
     if (/\btrung\b/.test(q) && /\bkhach\b/.test(q) && /\btao\b/.test(q) && !/\b(?:v1|ban cu|co hoi|dat lai)\b/.test(q))
@@ -480,6 +487,15 @@ const NAMED_OVERVIEWS = [
     { pattern: /\b(?:email marketing|email tiep thi|mailgun|smtp|sendgrid|amazon ses)\b/, doc: 'huong-dan-tich-hop-email-marketing' },
     { pattern: /\b(?:sms marketing|sms tiep thi|sms|esms|vietguys|cmc(?: v3)?|fpt(?: v2)?|mobifone(?: v3)?)\b/, doc: 'huong-dan-tich-hop-sms-marketing' },
     { pattern: /\b(?:cloudfone|mitek|mipbx|stringee|oncall cx|omicall)\b/, doc: 'huong-dan-tong-dai-theo-hang' },
+    { pattern: /\b(?:kpi v3|kpi phien ban moi)\b/, doc: 'huong-dan-kpi-v3-thiet-lap-chot-ket-qua' },
+    { pattern: /\b(?:quy trinh don tu|don tu nhan su|don tu|phieu yeu cau nhan su)\b/, doc: 'huong-dan-quy-trinh-va-ket-qua-don-tu' },
+    { pattern: /\b(?:circle|c3s|cong khach hang)\b/, doc: 'huong-dan-c3s-circle' },
+    { pattern: /\b(?:yeu cau ho tro|support ticket|ticket)\b/, doc: 'huong-dan-yeu-cau-ho-tro-va-bao-hanh' },
+    { pattern: /\b(?:bao hanh)\b/, doc: 'huong-dan-yeu-cau-ho-tro-va-bao-hanh', section: /bao hanh/ },
+    { pattern: /\b(?:quan ly tai lieu|kho tai lieu|tai lieu noi bo)\b/, doc: 'huong-dan-quan-ly-tai-lieu' },
+    { pattern: /\b(?:pos|ban le tai quay|ban hang tai quay)\b/, doc: 'huong-dan-pos-doi-soat-ban-le' },
+    { pattern: /\b(?:chinh sach gia|bang gia|qua tang|tich diem)\b/, doc: 'huong-dan-chinh-sach-gia-qua-diem' },
+    { pattern: /\b(?:mau in|bien tron)\b/, doc: 'huong-dan-mau-in-bien-tron-chung-tu' },
 ];
 const OVERVIEW_WORDS = new Set(['cach', 'tich', 'hop', 'ket', 'noi', 'cai', 'dat', 'huong', 'dan', 'tong', 'quan', 'bat', 'dau', 'su', 'dung', 'lam', 'the', 'nao', 'nhu', 'gi', 'la', 'vao', 'getfly', 'crm', 'dong', 'bo', 'khach', 'hang', 'tu', 'lay', 'du', 'lieu', 'ho', 'tro', 'chi', 'toi', 'minh', 'xin', 'cho', 'biet', 'thiet', 'lap', 'quy', 'trinh', 'cac', 'buoc', 'co', 'ban', 'muon', 'can', 'de', 'va', 'trien', 'khai', 've', 'phan', 'mem', 'tren', 'nhe', 'a', 'voi', 'ra', 'sao', 'hay', 'gioi', 'thieu', 'tao', 'moi', 'setup', 'config', 'cau', 'hinh', 'gui', 'don', 'van', 'chuyen', 'tong', 'dai', 'sms', 'email', 'v6', 'goi']);
 function namedGuideOverview(query) {
