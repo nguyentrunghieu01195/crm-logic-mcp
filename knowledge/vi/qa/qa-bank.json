@@ -34869,5 +34869,485 @@
       "bai trao doi co noi dung nhung khong tieu de co luu duoc khong",
       "Viết bài dài rồi không nhập tiêu đề, lỗi nằm ở đâu?"
     ]
+  },
+  {
+    "id": "vi-3301",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn 200 đơn xuất kho, không thấy bảng kết quả mà Kho có 133 phiếu thì đối soát thế nào?",
+    "answerVi": "Chưa thể kết luận 67 đơn thất bại. Hãy đối chiếu 200 mã đơn đã chọn với mã đơn trên phiếu xuất theo kho và thời điểm thao tác, kể cả phiếu chờ duyệt. Tách đơn đã có phiếu, đơn chưa có phiếu nhưng còn đủ điều kiện và đơn không đủ điều kiện. Lô ghi riêng từng đơn nên mất phản hồi không xóa các phiếu đã lưu; đừng chạy lại cả lô.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất kho hàng loạt 200 đơn chỉ thấy 133 phiếu mà không báo kết quả thì làm sao?",
+      "Chọn hai trăm đơn mà chỉ tìm được một trăm ba mươi ba chứng từ, cần so theo gì?"
+    ]
+  },
+  {
+    "id": "vi-3302",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thấy 133 phiếu trong Kho có được coi là 133 đơn khác nhau xử lý thành công trong lô không?",
+    "answerVi": "Không thể suy ra chỉ từ tổng số phiếu đang hiển thị. Danh sách có thể gồm phiếu cũ, nhiều phiếu của cùng một đơn hoặc phiếu ngoài lô. Ghép theo mã đơn, kho và thời điểm, rồi đếm số mã đơn khác nhau của đúng lô.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "133 dòng phiếu xuất có chắc là 133 đơn của lần bấm này không?",
+      "Có thể lấy tổng phiếu ở màn Kho làm tổng số đơn bán đã tạo phiếu trong lô không?"
+    ]
+  },
+  {
+    "id": "vi-3303",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một đơn lỗi trong lô có làm mất các phiếu xuất đã tạo cho những đơn khác không?",
+    "answerVi": "Không. Mỗi đơn được xử lý và lưu phiếu riêng. Lỗi riêng của một đơn có thể được ghi vào kết quả trong khi các đơn khác vẫn tiếp tục. Nếu cả lượt xử lý bị ngắt, các phiếu đã lưu trước đó vẫn có thể còn.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo phiếu cho một đơn thất bại có hủy hết phiếu đã tạo trong cùng lượt không?",
+      "Lỗi giữa lô xuất kho có bắt buộc quay lui toàn bộ chứng từ đã ghi không?"
+    ]
+  },
+  {
+    "id": "vi-3304",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trình duyệt hết thời gian chờ thì đã chắc hệ thống dừng tạo phiếu cho cả lô chưa?",
+    "answerVi": "Chưa. Việc trình duyệt không nhận phản hồi không cho biết phía xử lý đã dừng, tiếp tục hay lưu được đến đâu. Kiểm tra phiếu gắn với từng mã đơn; muốn xác định nguyên nhân của lần cụ thể cần đối chiếu nhật ký xử lý theo thời điểm thao tác.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Hết thời gian chờ khi xuất kho hàng loạt có nghĩa máy chủ ngừng luôn không?",
+      "Giao diện đứng ở lúc gửi yêu cầu, làm sao biết lô còn chạy hay đã ngừng?"
+    ]
+  },
+  {
+    "id": "vi-3305",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi mất kết quả tạo phiếu hàng loạt, nên chọn đơn nào để chạy lại?",
+    "answerVi": "Chỉ chạy lại các mã đơn đã xác nhận chưa có phiếu cho phần hàng cần xử lý và vẫn đủ điều kiện xuất. Đối với đơn đã có phiếu, kiểm tra phiếu chờ duyệt và số lượng còn được xuất trước; không bấm lại toàn bộ danh sách ban đầu.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỡ mất thông báo xuất lô thì chọn lại tất cả hay chỉ gửi những đơn đã xác nhận còn thiếu?",
+      "Cách chạy lại lô xuất kho mà không tạo thêm phiếu cho đơn đã có chứng từ là gì?"
+    ]
+  },
+  {
+    "id": "vi-3306",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Vừa tạo phiếu hàng loạt xong, sao vẫn chưa thể nói đơn đã xuất hàng?",
+    "answerVi": "Phiếu mới được tạo ở trạng thái chờ duyệt. Việc có mã phiếu chỉ xác nhận đã lập chứng từ, chưa xác nhận đã hoàn thành xuất kho. Mở phiếu để kiểm tra bước duyệt và đối chiếu lượng xuất đã ghi nhận trên đơn.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Có phiếu trong kết quả tạo hàng loạt nhưng hàng đã được ghi xuất chưa?",
+      "Đếm phiếu vừa tạo có thay cho đếm đơn đã xuất xong được không?"
+    ]
+  },
+  {
+    "id": "vi-3307",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn có phiếu xuất đang chờ duyệt còn nằm ở thẻ Chưa có phiếu xuất kho không?",
+    "answerVi": "Không nếu phiếu đã được liên kết với đơn. Thẻ này lọc theo việc chưa có chứng từ liên kết, không phải theo việc phiếu đã duyệt hay chưa. Tìm lại từ chi tiết đơn hoặc danh sách phiếu xuất, kể cả nhóm phiếu chờ duyệt.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Vừa lập phiếu chưa duyệt sao đơn bán biến khỏi mục chưa có phiếu xuất?",
+      "Phiếu đang chờ ký duyệt có làm đơn không còn hiện bên danh sách chưa lập phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-3308",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn không có phiếu và chỉ có dòng dịch vụ sao không hiện trong mục Chưa có phiếu xuất kho?",
+    "answerVi": "Thẻ này còn yêu cầu đơn có ít nhất một dòng hàng thường còn hiệu lực, không phải chỉ cần chưa có phiếu. Đơn chỉ có dịch vụ không đáp ứng bộ lọc; tìm mã đơn ở danh sách đơn bán thích hợp.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Thẻ chưa có phiếu xuất có liệt kê đơn bán thuần dịch vụ không?",
+      "Không có chứng từ kho nhưng đơn bán dịch vụ vẫn không lọt vào danh sách chưa lập phiếu, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-3309",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn đã hủy có thể dùng thẻ Chưa có phiếu xuất kho để tìm lại không?",
+    "answerVi": "Không. Thẻ Chưa có phiếu xuất kho loại đơn đã hủy. Khi đối soát các mã đã chọn từ trước, tra ở thẻ Đã hủy hoặc tra chi tiết theo mã, thay vì mặc định đơn mất khỏi thẻ là đã lập phiếu.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn hủy chưa lập phiếu thì nằm ở thẻ nào để kiểm tra?",
+      "Tại sao một mã đơn đã hủy không xuất hiện trong danh sách chưa có chứng từ xuất?"
+    ]
+  },
+  {
+    "id": "vi-3310",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thẻ Chưa có phiếu xuất kho có tìm được mọi đơn còn hàng chưa xuất không?",
+    "answerVi": "Không. Thẻ tìm đơn chưa có chứng từ kho liên kết và đáp ứng bộ lọc của danh sách. Đơn đã có phiếu cho một phần vẫn có thể còn lượng được xuất nhưng không xuất hiện ở đây; hãy mở chi tiết đơn và đối chiếu lượng còn lại từng dòng.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn xuất thiếu vài món vì sao không trở lại thẻ chưa có phiếu xuất?",
+      "Muốn tìm số hàng còn phải giao có dùng danh sách chưa có chứng từ xuất thay được không?"
+    ]
+  },
+  {
+    "id": "vi-3311",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn đã có phiếu nhập hàng trả, chưa có phiếu xuất, có chắc còn ở thẻ Chưa có phiếu xuất kho không?",
+    "answerVi": "Không chắc. Phần lọc kiểm tra chứng từ kho liên kết theo đơn, không giới hạn riêng loại phiếu xuất. Nếu thẻ không hiện đơn, mở lịch sử chứng từ của đơn để phân biệt phiếu xuất với phiếu nhập hàng trả.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã có chứng từ kho loại khác thì vì sao lọc chưa có phiếu xuất có thể không ra đơn?",
+      "Mục chưa có phiếu xuất kiểm tra riêng phiếu xuất hay kiểm tra chứng từ kho gắn với đơn?"
+    ]
+  },
+  {
+    "id": "vi-3312",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn nào được kiểm tra là có thể lập phiếu xuất từ đơn bán?",
+    "answerVi": "Đơn phải ở trạng thái Đã duyệt hoặc Đang xuất kho và còn mặt hàng hoặc quà tặng đủ điều kiện xuất. Nút tạo hàng loạt trên danh sách chỉ hiện ở một số thẻ; việc một mã nằm trong danh sách chọn không tự chứng minh đủ điều kiện.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã đơn chờ duyệt hay đã xuất hết có đủ điều kiện tạo phiếu xuất từ đơn bán không?",
+      "Trạng thái đơn bán nào cho phép tạo chứng từ xuất nếu vẫn còn số lượng phù hợp?"
+    ]
+  },
+  {
+    "id": "vi-3313",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nút Tạo phiếu xuất kho hàng loạt nằm ở thẻ nào của danh sách đơn bán?",
+    "answerVi": "Sau khi tích chọn đơn bán, tìm nút ở thẻ Đã duyệt hoặc Chưa có phiếu xuất kho. Nếu ở thẻ khác, nút chọn hàng loạt có thể không hiện; điều kiện tạo phiếu của từng đơn vẫn được kiểm tra riêng.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đang đứng ở Tất cả thì tìm thao tác lập phiếu xuất lô ở đâu?",
+      "Muốn mở cửa sổ tạo phiếu xuất cho nhiều đơn cùng lúc phải vào thẻ đơn bán nào?"
+    ]
+  },
+  {
+    "id": "vi-3314",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm chọn tất cả ở đầu bảng đơn bán có tự gửi toàn bộ đơn của mọi trang để lập phiếu không?",
+    "answerVi": "Không. Nút chọn tất cả đánh dấu các dòng trên trang đang hiển thị. Yêu cầu dùng danh sách mã đã tích, có thể gồm các trang đã được chọn trước đó. Hãy kiểm tra số đã chọn trước khi gửi.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Mỗi trang hiện 200 đơn thì kiểm tất cả có bao gồm các đơn trang sau không?",
+      "Tích ô đầu bảng có tự lấy hết kết quả bộ lọc để tạo phiếu xuất hàng loạt không?"
+    ]
+  },
+  {
+    "id": "vi-3315",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhảy sang thẻ đơn bán khác trước khi xuất lô sao số đơn đã tích bị mất?",
+    "answerVi": "Đổi thẻ sẽ xóa lựa chọn trên danh sách đơn. Chọn lại ở thẻ phù hợp, kiểm tra số lượng và lưu danh sách mã đã chọn nếu cần đối soát sau khi gửi.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao chuyển từ Đã duyệt sang Chưa có phiếu xuất thì các ô chọn lại trống?",
+      "Đổi nhóm trạng thái đơn có giữ lựa chọn lô xuất kho trước đó không?"
+    ]
+  },
+  {
+    "id": "vi-3316",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể chỉ định mỗi đơn một kho ngay trong cùng lần Tạo phiếu xuất kho hàng loạt không?",
+    "answerVi": "Không. Cửa sổ tạo hàng loạt chọn một kho xuất chung cho cả lượt. Nếu các đơn thực tế xuất ở kho khác nhau, chia theo từng kho rồi tạo riêng.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Lô có đơn đi kho Bắc và kho Nam thì chọn kho riêng từng đơn ở đâu?",
+      "Mỗi lượt tạo phiếu từ nhiều đơn có dùng được nhiều kho xuất không?"
+    ]
+  },
+  {
+    "id": "vi-3317",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tạo phiếu hàng loạt từ nhiều đơn bán có gộp toàn bộ hàng vào một phiếu chung không?",
+    "answerVi": "Không. Hệ thống lập tối đa một phiếu cho mỗi đơn trong một lượt, với mã đơn liên kết tương ứng và kho đã chọn. Đây là lập nhiều phiếu cùng lúc chứ không gộp các đơn lên một chứng từ.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn mười đơn để tạo cùng lúc thì ra một chứng từ gộp hay từng phiếu theo đơn?",
+      "Tạo phiếu xuất hàng loạt có trộn dòng hàng của hai đơn vào cùng một phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-3318",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Số lượng đưa lên phiếu hàng loạt lấy nguyên số đặt hay chỉ lấy lượng còn có thể xuất?",
+    "answerVi": "Hệ thống lấy số lượng còn được phép xuất tại thời điểm tạo phiếu, không lấy lại nguyên số đặt. Với dòng có phân loại, lấy lượng riêng của từng phân loại còn dương; hàng đã hết lượng được xuất không được đưa lên.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã xuất trước một phần rồi chạy tạo phiếu lô có lấy lại từ số ban đầu không?",
+      "Phiếu tự lập theo lô điền lượng nào cho món từng xuất dở?"
+    ]
+  },
+  {
+    "id": "vi-3319",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Quà tặng vật lý còn phải giao có được đưa lên phiếu xuất tạo hàng loạt không?",
+    "answerVi": "Có, nếu dòng quà tặng còn hiệu lực, không phải dịch vụ và còn số lượng được xuất. Nếu quà có phân loại, chỉ đưa các phân loại còn lượng được xuất. Quà dịch vụ không được đưa lên phiếu kho.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo chứng từ xuất lô có bỏ hết quà khuyến mại không?",
+      "Quà tặng kèm đơn bán xuất cùng lô với hàng bán được không?"
+    ]
+  },
+  {
+    "id": "vi-3320",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao phiếu xuất tạo hàng loạt chỉ có một màu của cùng sản phẩm, dù đơn có nhiều màu?",
+    "answerVi": "Hệ thống lấy phần còn được phép xuất theo từng phân loại. Màu đã hết lượng được xuất bị bỏ qua dù một màu khác vẫn còn. So từng màu trên đơn và các phiếu đã lập, không chỉ so tổng sản phẩm.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng mã hàng còn màu xanh mà phiếu lô không ghi màu đỏ thì kiểm tra gì?",
+      "Phiếu tạo tự động từ lô có thể loại riêng phân loại đã đủ số lượng xuất không?"
+    ]
+  },
+  {
+    "id": "vi-3321",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền tạo phiếu xuất nhưng bị từ chối ở kho đã chọn khi chạy lô, cần kiểm tra quyền nào?",
+    "answerVi": "Ngoài quyền tạo phiếu xuất, người dùng phải có quyền yêu cầu xuất tại đúng kho còn hiệu lực. Có quyền ở kho khác hoặc nhìn thấy danh sách đơn không thay thế quyền yêu cầu xuất tại kho này.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo lô xuất được ở kho A, kho B báo không có quyền dù cùng tài khoản thì vì sao?",
+      "Quyền lập phiếu toàn phân hệ có đủ để yêu cầu xuất từ một kho cụ thể không?"
+    ]
+  },
+  {
+    "id": "vi-3322",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật quy trình duyệt kho có làm thiếu tồn được kiểm tra ở lúc tạo phiếu lô như khi tắt không?",
+    "answerVi": "Không giống nhau. Với luồng từ đơn bán, khi bật quy trình duyệt kho, hệ thống bỏ bước kiểm tra tồn ở lúc tạo hoặc sửa phiếu; phiếu mới vẫn chờ duyệt. Khi tắt, lượng hàng và phân loại được kiểm tra với tồn tại kho chọn ngay lúc lập. Không coi phiếu tạo được là tồn đã đủ để xuất.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng thiếu tồn mà một nơi tạo được phiếu chờ, nơi khác báo lỗi tạo lô, khác cấu hình gì?",
+      "Luồng duyệt kho ảnh hưởng thế nào đến kiểm tra tồn khi lập phiếu xuất hàng loạt?"
+    ]
+  },
+  {
+    "id": "vi-3323",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao có báo Tạo thành công nhưng bảng xuất kho hàng loạt vẫn liệt kê đơn thất bại?",
+    "answerVi": "Thông báo Tạo thành công cho biết giao diện đã nhận phản hồi của lượt. Phải xem riêng các dòng Phiếu tạo thành công và Phiếu tạo thất bại, kèm mã đơn và lý do. Thông báo chung không xác nhận mọi đơn đều tạo được.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thông báo xanh mà trong bảng kết quả vẫn hiện lỗi từng mã đơn thì tin số nào?",
+      "Tạo hàng loạt báo xong nhưng có phiếu không tạo được, có mâu thuẫn không?"
+    ]
+  },
+  {
+    "id": "vi-3324",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đóng rồi mở lại cửa sổ tạo hàng loạt có xem được bảng lỗi của lượt vừa chạy không?",
+    "answerVi": "Không trong cửa sổ này. Khi mở lại, cửa sổ trở về bước chọn kho và xóa bảng kết quả lượt cũ. Nếu bảng còn mở, lưu mã đơn lỗi và lý do trước khi đóng; nếu đã đóng, đối chiếu bằng mã đơn và phiếu đã có.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở lại thao tác xuất lô sao không thấy danh sách thành công hoặc thất bại cũ?",
+      "Kết quả tạo phiếu lô có giữ trong cửa sổ khi đóng rồi mở lại không?"
+    ]
+  },
+  {
+    "id": "vi-3325",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phát hiện hết hạn mức chứng từ trong lúc chạy lô thì xử lý thế nào trước khi thử lại?",
+    "answerVi": "Kiểm tra hạn mức phiếu nhập, xuất và chuyển kho của gói đang dùng. Các phiếu đã tạo trước khi chạm hạn mức có thể vẫn còn. Sau khi xử lý hạn mức, chỉ gửi lại các đơn đã xác nhận còn thiếu phiếu và đủ điều kiện.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Nếu đang tạo nhiều phiếu mà chạm hạn mức kho thì cần làm gì với số đã tạo?",
+      "Báo vượt giới hạn chứng từ xuất giữa đợt thì có gửi lại toàn bộ các đơn không?"
+    ]
+  },
+  {
+    "id": "vi-3326",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có giới hạn cố định 133 phiếu cho một lần thao tác xuất kho hàng loạt không?",
+    "answerVi": "Không thấy giới hạn 133 phiếu trong luồng xử lý này. Con số quan sát được không tự chỉ ra giới hạn. Hãy đối chiếu số đơn đã chọn, số mã có phiếu đã tạo và lỗi từng mã nếu còn bảng kết quả; hạn mức chứng từ của gói là điều kiện riêng.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Cứ dừng ở 133 phiếu thì kết luận đó là trần xuất lô được không?",
+      "Có phải tạo phiếu từ danh sách đơn chỉ được tối đa một trăm ba mươi ba phiếu mỗi lượt?"
+    ]
+  },
+  {
+    "id": "vi-3327",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Trong phiếu xuất tạo theo lô, ngày phiếu có lấy từ ngày ghi trên đơn bán không?",
+    "answerVi": "Không. Luồng hàng loạt đặt ngày phiếu theo thời điểm tạo phiếu. Khi tìm chứng từ sau một đợt xử lý, lọc theo thời điểm thao tác ở Kho rồi ghép mã đơn, không dùng riêng ngày của đơn bán.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn tháng trước tạo phiếu lô hôm nay thì nên tìm phiếu theo ngày nào?",
+      "Lọc ngày đơn để tìm phiếu tạo hàng loạt cùng ngày có chính xác không?"
+    ]
+  },
+  {
+    "id": "vi-3328",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Không thấy đơn ở thẻ Chưa có phiếu xuất kho, nên kiểm tra khoảng ngày nào trước?",
+    "answerVi": "Kiểm tra khoảng ngày áp trên danh sách đơn. Khi chưa chọn khoảng thời gian khác, danh sách mặc định theo tháng này. Đơn từ tháng trước có thể không hiện dù chưa tạo phiếu. Mở rộng khoảng ngày rồi tra theo mã đơn.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Mới chuyển tháng, đơn cũ chưa tạo phiếu biến khỏi thẻ thì cần đổi bộ lọc nào?",
+      "Đã bỏ lọc kho mà đơn tháng trước vẫn không hiện trong danh sách chưa tạo phiếu, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-3329",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu lập hàng loạt từ đơn bán có phải phiếu xuất trả nhà cung cấp không?",
+    "answerVi": "Không. Phiếu được lập từ đơn bán là phiếu xuất thông thường và mang liên kết với đơn bán nguồn. Xuất trả nhà cung cấp dùng nguồn đơn mua và luồng trả hàng riêng.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Lệnh tạo phiếu xuất lô trên đơn bán sinh phiếu xuất thường hay phiếu trả hàng cho bên bán?",
+      "Có dùng nút tạo phiếu theo lô của đơn bán để gửi trả hàng về nhà cung cấp được không?"
+    ]
+  },
+  {
+    "id": "vi-3330",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tồn kho đủ nhưng đơn không còn lượng được phép xuất thì có tạo phiếu lô cho đơn đó được không?",
+    "answerVi": "Không. Tồn tại kho và lượng đơn còn được phép xuất là hai điều kiện khác nhau. Kho có hàng không làm tăng lượng được xuất từ một đơn đã hết phần có thể xuất. Mở từng dòng và phân loại trên đơn để xác nhận.",
+    "tags": [
+      "phiếu xuất kho",
+      "đơn bán",
+      "xuất kho hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Còn hàng trong kho nhưng đơn không còn phần xuất được, hệ thống có lấy hàng lên phiếu không?",
+      "Tồn dương có thay cho điều kiện số lượng còn được phép ghi xuất theo đơn không?"
+    ]
   }
 ]

@@ -211,6 +211,10 @@ function assertKnowledgeCoverage(): void {
   assert.ok(bulkQa.length >= 150, 'Lô mở rộng thiếu câu hỏi đã xác minh.');
   assert.equal(new Set(bulkQa.map((row) => row.moduleNameVi)).size, 5,
     'Lô mở rộng thiếu nhóm nghiệp vụ.');
+  const bulkStockQa = qa.filter((row) => Number(row.id.slice(3)) >= 3301 && Number(row.id.slice(3)) <= 3330);
+  assert.equal(bulkStockQa.length, 30, 'Thiếu câu hỏi đợt đối soát tạo phiếu xuất.');
+  assert.ok(playbooks.has('Tạo phiếu xuất kho hàng loạt và đối soát khi thiếu kết quả'),
+    'Thiếu cẩm nang đối soát tạo phiếu xuất.');
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -883,6 +887,90 @@ const operationalProbes: QuestionProbe[] = [
 ];
 
 
+
+const stockBatchProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Chọn 200 đơn xuất kho, không thấy bảng kết quả mà Kho có 133 phiếu thì đối soát thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Chưa thể kết luận 67 đơn thất bại"
+      ],
+      [
+        "kể cả phiếu chờ duyệt"
+      ],
+      [
+        "không xóa các phiếu đã lưu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Vua lap phieu chua duyet sao don ban bien khoi muc chua co phieu xuat",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chưa có chứng từ liên kết"
+      ],
+      [
+        "phiếu chờ duyệt"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Lô có đơn đi kho Bắc và kho Nam thì chọn kho riêng từng đơn ở đâu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "một kho xuất chung"
+      ],
+      [
+        "chia theo từng kho"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Bật quy trình duyệt kho có làm thiếu tồn được kiểm tra ở lúc tạo phiếu lô như khi tắt không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bỏ bước kiểm tra tồn"
+      ],
+      [
+        "phiếu mới vẫn chờ duyệt"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Đối soát từng mã trước khi chạy lại",
+      "scope": "playbook",
+      "limit": 1
+    },
+    "firstTitleIncludes": "Tạo phiếu xuất kho hàng loạt",
+    "required": [
+      [
+        "Nhóm thứ hai"
+      ],
+      [
+        "khớp 133 mã khác nhau"
+      ]
+    ]
+  }
+];
+
 const bulkProbes: QuestionProbe[] = [
   {"tool":"search_qa","args":{"query":"Muốn một khách có ba người liên hệ trong cùng tệp thì có điền lại mã khách ba lần không?","limit":1},"required":[["dòng khách gần nhất phía trên"]]},
   {
@@ -1056,7 +1144,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
