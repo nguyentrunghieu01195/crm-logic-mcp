@@ -71797,5 +71797,1901 @@
       "Đổi thông tin chung ngân sách có ghi đè luôn cây phân bổ chi phí không?",
       "Muốn vừa sửa tên ngân sách vừa sửa chi phí mục con thì có dùng một biểu mẫu duy nhất không?"
     ]
+  },
+  {
+    "id": "vi-6901",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong khung Trả hàng của đơn bán, tôi có thể nhận lại riêng quà tặng mà không trả các món có tính tiền không?",
+    "answerVi": "Các quà tặng vật lý đã xuất và còn lượng được trả có danh sách riêng, khác các dòng hàng bán. Khung Trả hàng đưa cả hai loại vào danh sách để chọn. Nếu chỉ nhận lại quà tặng, giữ dòng quà đủ điều kiện và bỏ các dòng hàng không nhận lại trước khi lập phiếu.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách chỉ trả món quà đính kèm thì có lập phiếu nhập trả quà không?",
+      "Trả quà đã xuất có nhất thiết trả luôn sản phẩm bán cùng không?"
+    ]
+  },
+  {
+    "id": "vi-6902",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Món quà tặng là dịch vụ có xuất hiện để khách trả lại vào kho không?",
+    "answerVi": "Không. Danh sách quà tặng trả lại loại dòng được khai là dịch vụ, dù chúng xuất hiện trong đơn bán. Xử lý điều chỉnh dịch vụ theo nghiệp vụ phù hợp, không lập phiếu nhập kho vật lý cho dịch vụ.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Dịch vụ tặng miễn phí sao không thấy trong khung Trả hàng?",
+      "Có trả lại vào kho quà tặng không phải hàng vật lý không?"
+    ]
+  },
+  {
+    "id": "vi-6903",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn mua có một mặt hàng hữu hình và một dòng dịch vụ, sao khi trả nhà cung cấp chỉ thấy mặt hàng hữu hình?",
+    "answerVi": "Khung trả nhà cung cấp chỉ đưa dòng có khả năng trả vật lý vào danh sách; loại dịch vụ. Kiểm tra loại sản phẩm và số đã nhận chưa trả. Không nhầm việc giảm tiền dịch vụ với việc xuất trả hàng về kho nhà cung cấp.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao dòng dịch vụ trên đơn mua không chọn xuất trả được?",
+      "Dịch vụ trên đơn mua có lập phiếu xuất trả cùng hàng hóa được không?"
+    ]
+  },
+  {
+    "id": "vi-6904",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Một đơn có 5 chiếc đỏ đã nhận, trả 2 đỏ; 4 chiếc xanh đã nhận, trả hết 4. Khung trả hàng mua còn hiện biến thể nào?",
+    "answerVi": "Biến thể đỏ còn tối đa 3 chiếc; xanh không còn lượng đủ điều kiện nên không được đưa vào nhóm biến thể trả tiếp. Số lượng đề xuất từng biến thể lấy lượng đã nhận trừ đã trả của đúng biến thể, không dùng số lượng của màu khác bù vào.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Trả hết biến thể xanh nhưng chưa hết đỏ thì màn trả hàng còn cho chọn xanh không?",
+      "Khung trả nhà cung cấp lấy lượng còn trả từng màu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6905",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Khách chỉ mang trả một món trong nhiều dòng đủ điều kiện, cần xóa các dòng không trả trên đơn gốc không?",
+    "answerVi": "Không cần sửa danh sách hàng trên đơn gốc. Trong khung Trả hàng, chỉ giữ các dòng thực tế nhận lại và điều chỉnh số lượng trả tương ứng. Nút thùng rác trong khung bỏ dòng khỏi yêu cầu đang lập; đơn gốc vẫn là căn cứ đối chiếu.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ món không nhận lại trong khung Trả hàng có xóa món trên đơn bán không?",
+      "Làm sao chỉ lập phiếu trả cho một sản phẩm trong đơn nhiều sản phẩm?"
+    ]
+  },
+  {
+    "id": "vi-6906",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Chưa chọn kho trả nhưng đã nhập số lượng và ghi chú, vì sao không gửi yêu cầu trả được?",
+    "answerVi": "Kho nhận hoặc kho xuất trả và ngày trả là thông tin bắt buộc. Chọn đúng kho của nghiệp vụ và ngày trả rồi gửi yêu cầu; ghi chú không thay thế hai trường này. Chọn kho trong danh sách được phép sử dụng.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo phiếu trả hàng bị báo thiếu kho trả thì điền ở đâu?",
+      "Khung trả hàng có bắt buộc kho và ngày trả không?"
+    ]
+  },
+  {
+    "id": "vi-6907",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vừa bấm yêu cầu trả hàng thấy mở một mã phiếu kho, có phải hệ thống sinh đơn bán hoặc đơn mua mới không?",
+    "answerVi": "Không. Luồng này lập phiếu nhập trả khách hoặc phiếu xuất trả nhà cung cấp và chuyển tới chi tiết phiếu vừa tạo. Đơn gốc vẫn là nguồn của phiếu. Hãy đối chiếu mã đơn, mã phiếu trả và trạng thái duyệt riêng; đừng xem mã phiếu là đơn mới.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã sau khi gửi yêu cầu Trả hàng là mã đơn đổi hàng hay mã phiếu kho?",
+      "Bấm Trả hàng sao chuyển sang màn hình phiếu thay vì sang đơn mới?"
+    ]
+  },
+  {
+    "id": "vi-6908",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã nhận đủ hàng trên đơn mua nhưng muốn trả hàng lỗi về, trạng thái Hoàn thành có tự chặn trả không?",
+    "answerVi": "Trạng thái Hoàn thành chặn yêu cầu nhập thêm, không phải điều kiện chặn chung cho xuất trả nhà cung cấp. Với đơn đã nhận đủ còn lượng hàng được trả, kiểm tra quyền lập phiếu xuất trả và các điều kiện kho; không cần tạo đơn mới chỉ vì đơn gốc hoàn thành.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn mua hoàn thành còn lập phiếu xuất trả hàng lỗi được không?",
+      "Đã hoàn tất nhập kho có phải không thể trả hàng cho nhà cung cấp nữa không?"
+    ]
+  },
+  {
+    "id": "vi-6909",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn mua đã chuyển sang Đang giao hàng, còn quyền Hủy thì có hủy trực tiếp được không?",
+    "answerVi": "Không. Trạng thái đang giao hàng và hoàn thành đều bị chặn khi hủy đơn mua. Việc có quyền hủy không thay thế điều kiện nghiệp vụ; đối chiếu trạng thái và các chứng từ nhập, trả, thanh toán trước khi xử lý theo quy trình.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn mua đang nhận dở sao không hủy được dù có quyền?",
+      "Có quyền hủy đơn mua đã hoàn thành thì hệ thống cho hủy không?"
+    ]
+  },
+  {
+    "id": "vi-6910",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục đơn mua đã hủy trước đây có quay về đã duyệt luôn không?",
+    "answerVi": "Không. Khôi phục đơn mua hợp lệ đã hủy đưa đơn trở lại Chờ duyệt. Hãy xem lại nội dung và thực hiện quy trình duyệt nếu cần; không coi khôi phục là xác nhận nhập kho hay duyệt mua mới.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Khôi phục đơn mua trả lại trạng thái cũ hay chờ duyệt?",
+      "Vừa phục hồi đơn mua vì sao cần duyệt lại?"
+    ]
+  },
+  {
+    "id": "vi-6911",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Đối chiếu hoàn thành nhập kho của đơn mua có cộng cả số lần nhập và số lần xuất trả không?",
+    "answerVi": "Không cộng hai chiều cùng dấu. Phép đối chiếu tồn theo đơn tính lượng nhập hợp lệ trừ lượng xuất hợp lệ rồi so với số lượng đặt của sản phẩm không phải dịch vụ. Ví dụ nhập 10 và có nhật ký xuất trả 2 thì số thuần là 8. Không dùng số thuần đó làm kết luận duy nhất về trạng thái đang hiển thị, vì trạng thái còn theo bước xử lý chứng từ.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhật ký nhập 10 xuất trả 2 thì đối chiếu lượng thuần của đơn mua là bao nhiêu?",
+      "Số lượng phục vụ đối chiếu hoàn thành đơn mua có lấy nhập cộng xuất không?"
+    ]
+  },
+  {
+    "id": "vi-6912",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Hủy được phiếu xuất trả nhà cung cấp đang xử lý thì lượng dành cho lần trả đó được xử lý ra sao?",
+    "answerVi": "Nhánh xử lý hủy phiếu chưa hoàn thành có hoàn lại lượng trả đang theo dõi trên dòng đơn mua và từng biến thể của phiếu. Kiểm tra quyết định hủy đã được thực hiện, mở lại đơn rồi đối chiếu lượng còn trả. Không suy rằng phiếu đã hoàn thành cũng có thể hủy theo cùng cách.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu xuất trả chưa hoàn thành đã hủy thì lượng dành trả có được trả lại không?",
+      "Sau khi hủy yêu cầu xuất trả có cần kiểm tra lại số còn trả từng màu trên đơn không?"
+    ]
+  },
+  {
+    "id": "vi-6913",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảng hàng trả có cả nhân viên dưới mã đơn và người ở cột cuối, hai người có cùng ý nghĩa không?",
+    "answerVi": "Không. Tên dưới mã đơn là người được giao thực hiện đơn. Cột nhân viên ở cuối lấy người tạo chứng từ kho trả. Có thể khác nhau giữa nhân viên mua hàng và thủ kho; không quy kết người lập phiếu trả chỉ dựa vào tên dưới mã đơn.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn biết ai lập phiếu trả thì nhìn tên dưới mã đơn hay cột người tạo phiếu?",
+      "Nhân viên lập phiếu xuất trả và nhân viên thực hiện đơn mua khác nhau được không?"
+    ]
+  },
+  {
+    "id": "vi-6914",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trong bảng hàng trả, muốn đối chiếu chính xác phiếu xuất trả của một dòng thì mở mã nào?",
+    "answerVi": "Mã đơn mở đơn gốc; mã phiếu kho ở gần cuối dòng mở phiếu trả tương ứng. Khi một đơn có nhiều lần trả, đối chiếu bằng mã phiếu kho, sản phẩm và số lượng dòng thay vì chỉ bằng mã đơn.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Từ danh sách hàng trả có mở trực tiếp phiếu kho liên quan không?",
+      "Hai dòng chung mã đơn trả nhưng khác mã phiếu thì mở chứng từ nào để so sánh?"
+    ]
+  },
+  {
+    "id": "vi-6915",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn mua đã trả nhà cung cấp 1,2 triệu, sau đó nhận lại hợp lệ 300.000 thì lịch sử và tiền đã trả thể hiện thế nào?",
+    "answerVi": "Khoản hoàn được ghi nhận với dấu âm trong lịch sử thanh toán đơn mua. Số đã thanh toán tính tổng giao dịch còn hiệu lực, nên với dữ liệu ví dụ còn 900.000 đồng. Đối chiếu với tổng đơn trước khi kết luận công nợ còn thiếu hay dư.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhận hoàn tiền mua 300.000 sau khi trả 1,2 triệu thì tiền đã trả thuần là bao nhiêu?",
+      "Tại sao số tiền hoàn từ nhà cung cấp trong lịch sử đơn mua hiện dấu âm?"
+    ]
+  },
+  {
+    "id": "vi-6916",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Hoàn tiền trực tiếp từ nhà cung cấp nhưng không điền ghi chú, CRM hiện diễn giải gì trong lịch sử?",
+    "answerVi": "Với giao dịch hoàn của đơn mua, nếu để trống diễn giải thì hệ thống gán nội dung Hoàn tiền. Khi đối chiếu nhiều khoản hoàn cần nhập mô tả nghiệp vụ cụ thể thay vì chỉ nhìn nội dung mặc định.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng hoàn tiền mua không nhập diễn giải sao vẫn có chữ Hoàn tiền?",
+      "Có cần gõ lại ghi chú Hoàn tiền mới nhận ra khoản hoàn trong lịch sử đơn mua không?"
+    ]
+  },
+  {
+    "id": "vi-6917",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tại sao nhận hoàn tiền nhà cung cấp lại không kích hoạt tự động hóa Thanh toán đơn hàng giống một lần chi tiền mua?",
+    "answerVi": "Sự kiện Thanh toán đơn hàng của đơn mua chỉ xử lý giao dịch thuộc loại thanh toán, không xử lý giao dịch thuộc loại hoàn. Vì vậy không nên dùng việc tự động hóa Thanh toán chạy hay không để xác nhận nhận hoàn tiền; hãy kiểm tra lịch sử và chứng từ liên quan.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Hoàn tiền đơn mua có đi qua trigger Thanh toán đơn hàng như thanh toán thường không?",
+      "Vì sao quy trình tự động hóa lúc chi tiền mua không chạy lúc nhận hoàn?"
+    ]
+  },
+  {
+    "id": "vi-6918",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao có quyền thanh toán đơn mua mà không xóa được dòng tiền đã ghi từ phiếu quỹ?",
+    "answerVi": "Dòng lịch sử có liên kết chứng từ quỹ không được coi như giao dịch nhập tay có thể xóa trực tiếp. Kiểm tra mã phiếu thu hoặc chi và xử lý chứng từ qua quy trình quỹ với người có quyền. Không xóa lịch sử riêng để làm mất liên kết hay lệch số quỹ.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể xóa trực tiếp lịch sử chi đơn mua gắn phiếu chi không?",
+      "Dòng nhận tiền hoàn từ phiếu thu không có nút xóa thì kiểm tra đâu?"
+    ]
+  },
+  {
+    "id": "vi-6919",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn mua có thể dùng phương thức thanh toán Điểm tích lũy như khách mua hàng không?",
+    "answerVi": "Không. Luồng tạo khoản chi hoặc hoàn của đơn mua có kiểm tra phương thức và không chấp nhận phương thức điểm tích lũy. Chọn hình thức tiền phù hợp nghiệp vụ mua, đối chiếu với chứng từ thực tế.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao chọn Điểm ở thanh toán đơn mua bị báo không hỗ trợ?",
+      "Dùng điểm khách hàng để trả tiền cho nhà cung cấp trong đơn mua được không?"
+    ]
+  },
+  {
+    "id": "vi-6920",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Thanh toán hàng loạt ba đơn mua còn thiếu lần lượt 100.000, 300.000, 500.000 thì CRM gửi một số tiền chung hay từng phần thiếu?",
+    "answerVi": "Luồng thanh toán hàng loạt trực tiếp xác định tiền theo từng đơn bằng tổng thực trả của đơn trừ số đã thanh toán. Với ba đơn đều đủ điều kiện ở ví dụ, tạo ba khoản tương ứng 100.000, 300.000 và 500.000; không phân đều tổng. Đối chiếu kết quả thành công và lỗi trước khi thực hiện lại.",
+    "tags": [
+      "don-mua",
+      "tra-hang",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Thanh toán hàng loạt đơn mua lấy số còn phải trả riêng từng đơn không?",
+      "Ba đơn có số dư khác nhau thì hàng loạt ghi tiền thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6921",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong bộ lọc phiếu nhập, ô Bước duyệt bị khóa khi chưa chọn kho, phải làm gì?",
+    "answerVi": "Chọn kho trước. Danh sách bước duyệt được tải riêng theo kho và loại phiếu nhập hoặc xuất đang xem. Sau đó chọn bước và trạng thái duyệt, bấm tìm để đối chiếu.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn lọc phiếu xuất theo bước duyệt cần chọn trường nào trước?",
+      "Vì sao bộ lọc bước duyệt không hiện danh sách khi chưa chọn kho?"
+    ]
+  },
+  {
+    "id": "vi-6922",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Xóa bộ lọc Kho trong danh sách phiếu nhập có giữ lại bước duyệt cũ không?",
+    "answerVi": "Không. Khi bỏ chọn kho, màn xóa cả lựa chọn bước duyệt và trạng thái duyệt kèm theo. Chọn kho mới và rà lại hai trường trước khi tìm.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ chọn kho thì bộ lọc quy trình phiếu xuất có bị đặt lại không?",
+      "Sao xóa ô Kho rồi lựa chọn bước duyệt cũng mất?"
+    ]
+  },
+  {
+    "id": "vi-6923",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chỉ chọn một tên bước duyệt mà không chọn trạng thái duyệt, sao vẫn thấy nhiều phiếu khác bước đó?",
+    "answerVi": "Luồng lọc đã rà không áp phạm vi bước khi trạng thái duyệt để trống hoặc chọn Tất cả. Cần chọn trạng thái Chờ duyệt, Đã duyệt hoặc Từ chối phù hợp nếu muốn lọc theo bước.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn bước duyệt rồi để Tất cả ở trạng thái có lọc riêng bước đó không?",
+      "Vì sao tên bước đã chọn nhưng kết quả danh sách phiếu kho không thu hẹp?"
+    ]
+  },
+  {
+    "id": "vi-6924",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Lọc Chờ duyệt ở bước cuối có đưa mọi phiếu có cấu hình bước cuối nhưng chưa tới lượt vào không?",
+    "answerVi": "Không. Bộ lọc theo Chờ duyệt tìm bước đang chờ xử lý trong quy trình. Một phiếu vẫn đang chờ bước trước không được coi là đang chờ bước cuối chỉ vì có bước đó trong sơ đồ.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm phiếu chờ xử lý ở một bước có tính cả các bước chưa đến lượt không?",
+      "Chờ duyệt trong bộ lọc bước kho là đang chờ ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6925",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Chọn bước A và Đã duyệt nhưng thiếu phiếu từng duyệt A rồi chuyển qua B, vì sao?",
+    "answerVi": "Bộ lọc Đã duyệt hoặc Từ chối xét lần thao tác gần nhất trong quy trình. Nếu đã có thao tác ở bước B sau A, kết quả không phải danh sách mọi phiếu từng qua A. Mở chi tiết quy trình để đối chiếu lịch sử của phiếu.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc đã duyệt một bước có tìm toàn bộ phiếu từng duyệt bước đó từ trước không?",
+      "Phiếu đã qua bước A nhưng lọc Đã duyệt A không thấy, kiểm tra lịch sử ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6926",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Kho không cấu hình bước trung gian, vẫn thấy lựa chọn bước cuối trong Bộ lọc bước duyệt, có bình thường không?",
+    "answerVi": "Có. Danh sách lấy các bước cấu hình của đúng kho và loại phiếu rồi thêm lựa chọn bước cuối để đối chiếu. Không cần tạo một bước trung gian mới chỉ để tìm phiếu ở giai đoạn cuối.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc theo người hoàn thành kho có lựa chọn bước cuối riêng không?",
+      "Vì sao danh sách bộ lọc vẫn có bước kết thúc dù không tự khai tên bước đó?"
+    ]
+  },
+  {
+    "id": "vi-6927",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Trạng thái duyệt gần nhất trống nhưng phiếu đang Chờ nhập, có phải phiếu không có quy trình không?",
+    "answerVi": "Chưa thể kết luận. Cột này hiển thị bước gần nhất đã có thao tác duyệt hoặc từ chối; nếu chưa có thao tác thì có thể trống. Cột trạng thái chung của phiếu và sơ đồ bước duyệt là thông tin riêng.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu mới chưa có nhãn bước duyệt gần nhất có chắc không cần duyệt?",
+      "Cột trạng thái duyệt và trạng thái phiếu nhập có cùng ý nghĩa không?"
+    ]
+  },
+  {
+    "id": "vi-6928",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong chi tiết bước duyệt có danh sách Người có quyền duyệt, tất cả những tên đó đã bấm duyệt rồi à?",
+    "answerVi": "Không. Với bước đang chờ, danh sách đó cho biết những người được phân công; người đã thao tác được hiển thị riêng ở Người duyệt cùng trạng thái và thời điểm. Đối chiếu hai phần trước khi kết luận đã có xác nhận.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách avatar ở bước chờ có phải danh sách người đã xác nhận phiếu kho?",
+      "Muốn xem ai thực sự duyệt phải đọc Người duyệt hay Người có quyền duyệt?"
+    ]
+  },
+  {
+    "id": "vi-6929",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Sau khi một bước bị từ chối, vì sao chi tiết không hiện đầy đủ Người duyệt của các bước sau?",
+    "answerVi": "Màn sơ đồ chỉ hiện chi tiết trạng thái/người xử lý đến bước bị từ chối. Các bước sau không có cùng phần thông tin như những bước đã đi qua. Không coi phần trống đó là đã được xác nhận.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Bước sau mốc từ chối không hiện người duyệt, có nghĩa họ cũng đã từ chối không?",
+      "Đọc lịch sử nhiều bước trên phiếu bị hủy cần dừng ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6930",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Không thấy phiếu đã hủy trong các lựa chọn trạng thái nhanh của danh sách nhập/xuất, tìm bằng cách nào?",
+    "answerVi": "Bộ chọn nhanh đã rà có Tất cả, Chờ nhập hoặc xuất, Đã nhập hoặc xuất và Báo hủy. Chọn Tất cả rồi tìm mã phiếu hoặc các bộ lọc phù hợp; đọc trạng thái Đã hủy trên dòng hoặc chi tiết, không dùng Báo hủy để thay thế.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu đã hủy có đồng nghĩa nằm trong nhóm Báo hủy của danh sách không?",
+      "Muốn tìm phiếu bị hủy hoàn toàn nhưng không có lựa chọn nhanh riêng thì làm gì?"
+    ]
+  },
+  {
+    "id": "vi-6931",
+    "moduleNameVi": "Đối soát duyệt kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Duyệt phiếu xuất hiện khung Danh sách sản phẩm không hợp lệ, cần đối chiếu hai cột nào?",
+    "answerVi": "Khung này liệt kê các dòng gặp kiểm tra tồn khi duyệt, có mã/tên, thuộc tính, tồn kho và số yêu cầu xuất. Đối chiếu đúng biến thể trong đúng kho, không chỉ tổng mã hàng; xử lý nguyên nhân theo quy trình rồi mới duyệt lại.",
+    "tags": [
+      "Đối soát duyệt kho",
+      "kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Cửa sổ báo thiếu tồn lúc duyệt xuất dùng để xác định dòng hàng nào?",
+      "Trong khung thiếu hàng, đọc tồn và lượng xuất ở đâu để tìm chênh?"
+    ]
+  },
+  {
+    "id": "vi-6932",
+    "moduleNameVi": "Đối soát kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Người duyệt bước đang chờ từ chối biên bản kiểm kho thì biên bản quay lại Mới tạo hay thành Đã hủy?",
+    "answerVi": "Luồng từ chối đã rà đưa biên bản về trạng thái Đã hủy và ghi bước đang xử lý. Không mặc định hệ thống mở lại biên bản để chỉnh số đếm; đối chiếu trạng thái và lịch sử trước khi quyết định lập biên bản khác.",
+    "tags": [
+      "Đối soát kiểm kho",
+      "kho",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Từ chối một bước trong kiểm kê có tự đưa biên bản về nháp không?",
+      "Kết quả phiếu kiểm kho sau thao tác Từ chối là gì?"
+    ]
+  },
+  {
+    "id": "vi-6933",
+    "moduleNameVi": "Đối soát kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Biên bản kiểm kho bị hủy, có thể nhìn trạng thái đó để biết người lập hủy hay người duyệt từ chối không?",
+    "answerVi": "Không chỉ từ nhãn. Cả hai luồng có thể đưa biên bản về Đã hủy, nhưng từ chối ghi bước duyệt đang xử lý. Kiểm tra lịch sử bước và trao đổi trên đúng biên bản để phân biệt.",
+    "tags": [
+      "Đối soát kiểm kho",
+      "kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Từ chối và Hủy biên bản có cùng nhãn kết quả nhưng khác thao tác ở đâu?",
+      "Biên bản Đã hủy có luôn là do người duyệt từ chối?"
+    ]
+  },
+  {
+    "id": "vi-6934",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Vừa mở báo cáo Tồn kho thấy chỉ một cột kho dù công ty có nhiều kho, có phải kho khác đã mất không?",
+    "answerVi": "Không. Màn lấy một kho làm lựa chọn ban đầu, rồi cho chọn nhiều kho trong bộ chọn. Kiểm tra kho đang được chọn và phạm vi quyền trước khi kết luận tồn của kho khác không có.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tồn kho mặc định có hiển thị mọi kho khi mới mở danh sách không?",
+      "Muốn đối chiếu thêm kho thứ hai trên cùng bảng cần thao tác ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6935",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Bỏ tích hết kho trong báo cáo tồn có tự chuyển sang xem tất cả kho không?",
+    "answerVi": "Không theo giao diện đã rà. Khi không có kho được chọn, màn bỏ danh sách và không tự hiểu là tất cả. Chọn lại các kho cần đối chiếu trước khi tải số.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ chọn kho để xem tổng mọi kho có hoạt động không?",
+      "Bảng tồn trống sau khi bỏ hết kho thì cần chọn gì?"
+    ]
+  },
+  {
+    "id": "vi-6936",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Bảng tồn có hai hàng Tổng và Tổng cộng, vì sao số không bằng nhau khi đang ở trang đầu?",
+    "answerVi": "Hàng Tổng cộng là tổng hợp theo toàn bộ phạm vi lọc và các kho đã chọn; hàng Tổng là phần cộng theo các dòng đang tải trên trang. Khi còn trang khác, đối chiếu đúng hai nhãn, không cộng cả hai hàng vì chúng có dữ liệu trùng nhau.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng tổng cuối bảng tồn lấy tất cả trang hay chỉ dữ liệu trên màn?",
+      "Tổng theo trang và tổng hợp theo bộ lọc trong tồn kho được tính khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6937",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Một mã có nhiều biến thể và nhiều kho, tổng lượng hiển thị có cộng thêm tồn dòng mã cha nữa không?",
+    "answerVi": "Khi dữ liệu có biến thể, giao diện cộng theo lượng từng biến thể ở các kho; nhánh không có biến thể mới cộng theo danh sách tồn của mã. Không cộng lại tổng mã cha vào các dòng biến thể khi đối soát.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính tổng tồn sản phẩm có biến thể trên bảng nhiều kho sao cho không đếm hai lần?",
+      "Có cần cộng cả dòng tổng mã và từng dòng màu/cỡ không?"
+    ]
+  },
+  {
+    "id": "vi-6938",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đặt lọc tồn từ 20 đến 5 rồi bấm tìm, vì sao báo số lượng không hợp lệ?",
+    "answerVi": "Khoảng số lượng phải có cận dưới không lớn hơn cận trên. Đổi lại phạm vi đúng theo lượng cần tìm rồi bấm lọc. Không hiểu lỗi này là kho hết hàng.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc tồn từ lớn xuống nhỏ bị chặn vì sao?",
+      "Từ 20 đến 5 là khoảng tìm tồn hợp lệ không?"
+    ]
+  },
+  {
+    "id": "vi-6939",
+    "moduleNameVi": "Đối soát tồn theo kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Biểu tượng thông tin cạnh Có thể xuất không có trên một dòng, có khẳng định sản phẩm không có lịch sử phiếu kho không?",
+    "answerVi": "Không. Biểu tượng chi tiết dự kiến trên màn được hiển thị khi hai lượng tồn và có thể xuất khác nhau. Không hiện biểu tượng đó không chứng minh không có giao dịch; mở thẻ kho nếu cần đối chiếu lịch sử phát sinh.",
+    "tags": [
+      "Đối soát tồn theo kho",
+      "kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy nút chi tiết tồn dự kiến có nghĩa chưa từng xuất nhập mã đó không?",
+      "Khi nào biểu tượng cạnh lượng có thể xuất được hiển thị?"
+    ]
+  },
+  {
+    "id": "vi-6940",
+    "moduleNameVi": "Đối soát hạch toán kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Tích phiếu nhập ở trang 1 rồi chuyển trang 2, khi bấm Hạch toán cho các phiếu đã chọn có còn phiếu trang 1 không?",
+    "answerVi": "Có thể còn. Màn duy trì danh sách phiếu đã chọn theo mã định danh qua các trang. Trước khi xác nhận hạch toán, mở danh sách đã chọn để kiểm tra số lượng và từng mã, không chỉ các ô tích ở trang đang xem.",
+    "tags": [
+      "Đối soát hạch toán kho",
+      "kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn nhiều trang để hạch toán phiếu nhập/xuất có giữ lựa chọn trang cũ không?",
+      "Bỏ tích cả trang hiện tại có bỏ hết phiếu đã chọn ở trang khác không?"
+    ]
+  },
+  {
+    "id": "vi-6941",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn thiết lập khách mục tiêu và hành động sau chốt cơ hội thì vào cùng bước nào của màn sửa chiến dịch?",
+    "answerVi": "Không cùng bước. Màn thêm/sửa chiến dịch gồm Thông tin chiến dịch, Cài đặt chiến dịch, Các bước xử lý cơ hội và Khách hàng và mục tiêu. Hành động khi thành công/thất bại nằm ở Cài đặt; chọn khách, nhóm hoặc đơn nằm ở Khách hàng và mục tiêu.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm chỗ cài điều kiện lấy khách từ đơn và chỗ cài hành động khi chốt ở đâu?",
+      "Màn sửa chiến dịch chia cấu hình lấy khách và xử lý cơ hội thành các bước nào?"
+    ]
+  },
+  {
+    "id": "vi-6942",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi mở thêm chiến dịch mới, tên và người quản lý ban đầu được gợi ý ra sao?",
+    "answerVi": "Màn hiện tại gợi ý tên Chiến dịch bán hàng ngày kèm ngày hiện tại, và chọn người dùng đang thao tác làm người quản lý. Đây là giá trị gợi ý để kiểm tra/chỉnh trước khi lưu, không phải bắt buộc dùng tên đó.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo chiến dịch mới thấy tên và quản lý tự điền, hệ thống lấy theo đâu?",
+      "Có phải mọi chiến dịch tạo mới bắt buộc mang tên Chiến dịch bán hàng ngày không?"
+    ]
+  },
+  {
+    "id": "vi-6943",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Chiến dịch mới có mặc định tự chia cơ hội và cấm trùng khách không?",
+    "answerVi": "Màn tạo mới mặc định tắt tự chia và cho phép trùng cơ hội. Kiểm tra lại cả hai lựa chọn trong thông tin/cài đặt chiến dịch trước khi lưu; các lựa chọn chỉ tác động theo luồng nghiệp vụ tương ứng.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa tự chỉnh gì thì chiến dịch mới có chia cơ hội không?",
+      "Tự chia và cho phép trùng cơ hội là hai lựa chọn độc lập phải không?"
+    ]
+  },
+  {
+    "id": "vi-6944",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Người tạo hoặc quản lý được bổ sung vào người tham gia chiến dịch thì có tự được nhận cơ hội không?",
+    "answerVi": "Không mặc nhiên. Khi lập hoặc cập nhật danh sách liên quan, người tạo và người quản lý còn thiếu có thể được thêm vào với Nhận cơ hội tự động tắt và tỷ lệ chia bằng 0. Kiểm tra riêng tư cách tham gia và lựa chọn nhận.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Quản lý chiến dịch có tên trong thành viên đã đủ để được chia cơ hội không?",
+      "Vì sao người tạo xuất hiện ở danh sách tham gia nhưng chưa được nhận cơ hội tự động?"
+    ]
+  },
+  {
+    "id": "vi-6945",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi từ Chia đều sang Chia lần lượt có giữ ngưỡng số khách phụ trách đã nhập trên màn không?",
+    "answerVi": "Khi đổi chế độ bằng nút Chia lần lượt hoặc Chia đều, giao diện đặt lại điều kiện số khách phụ trách về trạng thái chưa bật. Nếu muốn áp dụng ngưỡng ở chế độ mới, bật lại và kiểm tra quan hệ, phép so sánh, giá trị trước khi lưu.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi hai cách chia thì điều kiện giới hạn số khách có tự giữ nguyên không?",
+      "Tại sao chuyển phương thức chia thấy công tắc số khách phụ trách mất lựa chọn?"
+    ]
+  },
+  {
+    "id": "vi-6946",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Ngưỡng số khách phụ trách trong Chia đều có dùng phép bằng đúng một con số không?",
+    "answerVi": "Màn hỗ trợ các phép lớn hơn, lớn hơn hoặc bằng, nhỏ hơn, nhỏ hơn hoặc bằng. Giá trị không âm và cần chọn mối quan hệ khi bật điều kiện. Dùng phép so sánh phù hợp với mục tiêu nhận thêm khách.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Điều kiện số khách đang phụ trách hỗ trợ các dấu so sánh nào?",
+      "Có cài ngưỡng âm cho điều kiện chia khách được không?"
+    ]
+  },
+  {
+    "id": "vi-6947",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn khách cụ thể và bật Thêm từ nhóm khách hàng có phải cùng một cơ chế không?",
+    "answerVi": "Không. Chọn khách cụ thể là danh sách hồ sơ đã chọn, còn Thêm từ nhóm khách hàng lấy hồ sơ khớp các tiêu chí được bật. Khi lưu có các nhánh xử lý riêng; đối chiếu cơ hội thực tế chứ không lấy số hồ sơ chọn tay làm số của bộ lọc.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Mục danh sách khách và nhóm khách mục tiêu khác nhau thế nào?",
+      "Chỉ chọn khách bằng tay thì đã cấu hình bộ lọc nhóm khách chưa?"
+    ]
+  },
+  {
+    "id": "vi-6948",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tích Thêm từ nhóm khách hàng nhưng bỏ trống cả Loại, Tỉnh, Người phụ trách và Ngành có lấy tất cả khách không?",
+    "answerVi": "Không. Luồng thêm từ nhóm không xử lý khi cả bốn tiêu chí đều trống. Điền ít nhất một tiêu chí thực sự cần dùng rồi kiểm tra các hồ sơ phù hợp.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật thêm nhóm mà không chọn gì có nghĩa lấy toàn bộ CRM không?",
+      "Tại sao không có cơ hội từ nhóm khi checkbox đã bật mà các ô đều trống?"
+    ]
+  },
+  {
+    "id": "vi-6949",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc nhóm mục tiêu theo Ngành có dùng danh sách người tham gia chiến dịch giống lọc theo ngày tạo không?",
+    "answerVi": "Không theo cùng quy tắc. Nhánh lấy theo nhóm chỉ áp Loại, Tỉnh, Người phụ trách và Ngành nào đã điền, cùng điều kiện hồ sơ còn hiệu lực. Nhánh theo ngày tạo có thêm điều kiện người phụ trách thuộc danh sách người liên quan chiến dịch.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Ngành nhưng không chọn người phụ trách có nghĩa dùng người tham gia giống bộ lọc ngày tạo không?",
+      "Khi đối soát khách mục tiêu, bộ lọc nhóm và bộ lọc ngày có cùng phạm vi người phụ trách không?"
+    ]
+  },
+  {
+    "id": "vi-6950",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Công thức tính",
+    "questionVi": "Khoảng ngày tạo khách từ 10 đến 12 trong mục khách mục tiêu có tính cả buổi tối ngày 12 không?",
+    "answerVi": "Có. Bước lấy khách theo ngày tạo sử dụng mốc 00:00:00 ngày bắt đầu đến 23:59:59 ngày kết thúc. Nếu chọn 10–12 thì khách tạo cuối ngày 12 vẫn đáp ứng phần thời gian, còn cần thỏa các điều kiện khác.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bộ lọc khách mục tiêu lấy hết ngày To hay chỉ tới đầu ngày?",
+      "Khách tạo 22 giờ ngày cuối kỳ có nằm trong phạm vi ngày đã chọn không?"
+    ]
+  },
+  {
+    "id": "vi-6951",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã đặt Không tương tác trong 30 ngày hoặc Không đặt hàng trong 60 ngày mà không chọn khoảng ngày tạo, sao không thêm khách?",
+    "answerVi": "Hai ô này có trên màn, nhưng nhánh tạo cơ hội từ bộ lọc khách khi lưu yêu cầu ít nhất một đầu mốc ngày tạo. Trong luồng đã kiểm chứng, phép lấy hồ sơ dùng ngày tạo, người phụ trách và hiệu lực; chưa xác nhận hai ô không hoạt động/không đặt hàng thực sự lọc ở lượt đó. Không dùng chúng làm cam kết chọn đúng khách chưa mua.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ nhập số ngày không tương tác có đủ kích hoạt nhánh thêm khách lúc lưu không?",
+      "Bộ lọc Không đặt hàng trong ngày có chắc lọc đúng tại lúc lưu chiến dịch không?"
+    ]
+  },
+  {
+    "id": "vi-6952",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Tự động thêm từ đơn hàng, điền riêng Tổng giá trị đơn từ 1 triệu còn đầu đến trống có áp giới hạn đó không?",
+    "answerVi": "Màn lưu hiện tại chỉ đưa cặp giới hạn Tổng giá trị đơn đi khi cả hai đầu đều có giá trị. Đừng kỳ vọng riêng một đầu trống tạo điều kiện một phía; điền khoảng phù hợp và đối soát cơ hội được thêm.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ điền giá trị tối thiểu mà không điền tối đa khi chọn khách từ đơn được không?",
+      "Tại sao điều kiện tổng giá trị đơn một phía không như dự kiến sau lưu?"
+    ]
+  },
+  {
+    "id": "vi-6953",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tự động thêm từ đơn hàng có lấy theo tổng chi tiêu lũy kế của khách không?",
+    "answerVi": "Không. Luồng lấy khách theo đơn dùng số tiền thực của đơn trong khoảng đã cấu hình. Khi chọn thêm sản phẩm, đơn còn phải có dòng hàng phù hợp. Không dùng tổng doanh thu hồ sơ thay cho giá trị của đơn cần đối chiếu.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai đơn 500.000 có được cộng thành một đơn 1 triệu khi xét bộ lọc chiến dịch không?",
+      "Tổng giá trị đơn trong khách mục tiêu khác tổng mua hàng của khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6954",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Liệt kê sản phẩm A và B trong bộ lọc đơn của chiến dịch có bắt buộc đơn chứa cả hai không?",
+    "answerVi": "Không. Đơn được xét nếu có ít nhất một dòng hợp lệ khớp một mục điều kiện sản phẩm. Các tiêu chí thời gian và giá trị đơn vẫn áp riêng. Đừng dùng cách liệt kê này để bảo đảm khách từng mua đủ cả A và B.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn lọc đơn có A hoặc B, danh sách sản phẩm chiến dịch được hiểu thế nào?",
+      "Chọn hai dòng sản phẩm trong mục thêm khách từ đơn có dùng điều kiện và hay hoặc?"
+    ]
+  },
+  {
+    "id": "vi-6955",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Giá trong dòng sản phẩm của bộ lọc đơn chiến dịch đối chiếu với giá danh mục hay giá trên đơn đã bán?",
+    "answerVi": "Luồng đang kiểm tra giá tại dòng chi tiết đơn, không phải chỉ dựa vào giá danh mục hiện tại. Nếu đã đổi giá sản phẩm từ lúc bán, đối chiếu dòng của đơn gốc và giá đã cấu hình khi rà khách không được lấy.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi giá niêm yết sau khi đã bán có làm thay lịch sử giá được bộ lọc đối chiếu không?",
+      "Vì sao sản phẩm đúng mà đơn không đạt giá trong điều kiện thêm khách mục tiêu?"
+    ]
+  },
+  {
+    "id": "vi-6956",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Tự động hóa",
+    "questionVi": "Hành động khi thành công và khi thất bại có thể chọn hai chiến dịch khác nhau không?",
+    "answerVi": "Có. Hai mục Hành động khi thành công và Hành động khi thất bại cấu hình riêng, mỗi mục có lựa chọn tạo cơ hội ở chiến dịch đích. Khi lưu, chỉ mục đã bật và có chiến dịch đích được ghi thành hành động.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể đưa khách chốt thành công vào chăm sóc và khách thất bại vào chiến dịch tiếp cận lại không?",
+      "Tắt hành động thất bại có bắt buộc tắt hành động thành công cùng lúc không?"
+    ]
+  },
+  {
+    "id": "vi-6957",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hành động tạo cơ hội trong chiến dịch khác khi chốt có chuyển mất cơ hội gốc không?",
+    "answerVi": "Không. Khi kết quả nguồn khớp hành động đã cấu hình và chiến dịch đích còn hiệu lực, hệ thống tạo bản sao cơ hội ở đích. Cơ hội gốc vẫn là bản ghi cần đối soát kết quả; không nhầm với chuyển bước trong cùng chiến dịch.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi cơ hội thành công được đưa qua chiến dịch sau bán, cơ hội cũ có bị xóa không?",
+      "Tạo cơ hội ở chiến dịch khác theo hành động chốt là sao chép hay di chuyển?"
+    ]
+  },
+  {
+    "id": "vi-6958",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Trạng thái",
+    "questionVi": "Cơ hội được tạo qua hành động khi chốt sang chiến dịch khác có giữ người nhận cũ bất kể danh sách đích không?",
+    "answerVi": "Không. Bước tạo bản sao kiểm tra người nhận cũ có trong danh sách liên quan của chiến dịch đích không; nếu không, không giữ người đó. Sau khi tạo, kiểm tra người nhận thực tế và quy tắc chia của chiến dịch đích.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Người nhận từ chiến dịch nguồn không tham gia đích thì có được chép nguyên người nhận không?",
+      "Cơ hội mới theo hành động thành công có thể chưa giao người dù cơ hội nguồn đã có người không?"
+    ]
+  },
+  {
+    "id": "vi-6959",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Trạng thái",
+    "questionVi": "Cơ hội bản sao sinh bởi Hành động khi thất bại bắt đầu ở bước nào của chiến dịch đích?",
+    "answerVi": "Luồng sao chép do hành động kết quả dùng bước đầu của chiến dịch đích nếu danh sách bước có sẵn. Không tự lấy tên hoặc vị trí bước thất bại của nguồn. Kiểm tra cơ hội mới ở đích và kết quả đã chốt ở nguồn riêng.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Cơ hội tái tiếp cận sinh khi thất bại có bắt đầu ở bước cũ không?",
+      "Sang chiến dịch mới do hành động kết quả có dùng bước tiếp cận đầu tiên không?"
+    ]
+  },
+  {
+    "id": "vi-6960",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao phải cài Lý do thất bại riêng ở mỗi chiến dịch thay vì chỉ sửa tên giai đoạn?",
+    "answerVi": "Lý do thất bại là danh mục riêng trong Cài đặt chiến dịch. Có thể thêm, sửa hoặc bỏ mục khi lưu; lý do khác bước cơ hội. Không suy chỉnh tên bước là đã đổi danh mục nguyên nhân.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "khách mục tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa nguyên nhân thất bại của chiến dịch ở phần Các bước cơ hội hay Cài đặt?",
+      "Có thể dùng tên bước thay cho lý do đánh dấu thất bại không?"
+    ]
+  },
+  {
+    "id": "vi-6961",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao công thức KPI tự thiết lập 2(V1) không lưu được?",
+    "answerVi": "Ở KPI phiên bản cũ, phép nhân phải viết rõ dấu *. Hãy đổi thành 2*V1. Hai cụm ngoặc đứng cạnh nhau cũng cần dấu nhân. Kiểm tra lại cú pháp trước khi ban hành phiếu.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân ngầm trong công thức chỉ tiêu KPI được không?",
+      "KPI báo lỗi khi nhập 2 nhân V1 không có dấu sao"
+    ]
+  },
+  {
+    "id": "vi-6962",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Viết công thức KPI tự thiết lập 2^3^2 có được lưu không?",
+    "answerVi": "Không đối với công thức mới hoặc đã sửa ở KPI phiên bản cũ. Hệ thống yêu cầu ghi ngoặc để xác định thứ tự lũy thừa: (2^3)^2 = 64, hoặc 2^(3^2) = 512.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI có cho viết lũy thừa liên tiếp không?",
+      "Cách xử lý lỗi công thức KPI có nhiều dấu mũ"
+    ]
+  },
+  {
+    "id": "vi-6963",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Công thức KPI dùng V3 nhưng chỉ khai báo V1 và V2 thì hệ thống làm gì?",
+    "answerVi": "Getfly kiểm tra các biến xuất hiện trong công thức với danh sách biến đã cấu hình. V3 chưa khai báo sẽ bị báo lỗi; thêm biến V3 đúng chỉ tiêu và điều kiện hoặc sửa công thức dùng biến đã có.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu khai báo biến trên chỉ tiêu nâng cao KPI xử lý ra sao?",
+      "KPI báo biến V3 chưa định nghĩa dù đã có hai biến khác"
+    ]
+  },
+  {
+    "id": "vi-6964",
+    "moduleNameVi": "KPI",
+    "questionType": "Cài đặt",
+    "questionVi": "KPI phiên bản cũ cho dùng những hàm toán học nào trong công thức mới?",
+    "answerVi": "Các hàm được phép gồm ABS, AVG, CEIL, FLOOR, IF, INTDIV, MAX, MIN, POW, ROUND, SQRT. Có thể dùng tên hàm viết hoa hoặc thường. Đây là danh sách cú pháp công thức mới, không phải tất cả hàm Excel.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể dùng các hàm MAX MIN ROUND trong chỉ tiêu nâng cao không?",
+      "Những hàm toán được hỗ trợ khi tạo chỉ tiêu tự thiết lập KPI"
+    ]
+  },
+  {
+    "id": "vi-6965",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong công thức KPI nâng cao, số 5 và 5.0 so sánh bằng nhau không?",
+    "answerVi": "Có. Cơ chế hiện tại so sánh giá trị số, nên biểu thức IF(5==5.0,100,0) cho 100. Không cần đổi số thập phân sang số nguyên chỉ để kiểm tra bằng nhau.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "IF trong công thức KPI so sánh 5 với 5 phẩy 0 ra sao?",
+      "KPI tự thiết lập so sánh số nguyên và số thập phân bằng nhau chứ?"
+    ]
+  },
+  {
+    "id": "vi-6966",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu biến KPI V1 nhận giá trị âm -3 thì công thức V1^2 ra bao nhiêu?",
+    "answerVi": "Công thức tự thiết lập phiên bản cũ giữ giá trị âm trong ngoặc khi thay biến, vì vậy (-3)^2 = 9. Ví dụ 10-V1 = 13. Đây là kết quả của phép toán, không phải quyền nhập tay giá trị âm.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Biến âm khi bình phương trong chỉ tiêu KPI được tính thế nào?",
+      "V1 âm có làm mất dấu trừ khi tính KPI không?"
+    ]
+  },
+  {
+    "id": "vi-6967",
+    "moduleNameVi": "KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao phiếu KPI cũ còn lưu được công thức không đạt cú pháp mới?",
+    "answerVi": "Khi sửa phiếu ở phiên bản cũ, công thức đã tồn tại và giữ nguyên được miễn kiểm tra lại cú pháp mới; công thức mới hoặc đã chỉnh sửa phải qua kiểm tra. Biến chưa khai báo vẫn bị kiểm tra. Việc lưu được không chứng minh công thức sẽ cho số đúng, cần xem thử kết quả trước khi sử dụng.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Giữ nguyên công thức cũ khi chỉnh phiếu KPI có bị kiểm tra cú pháp mới không?",
+      "Đổi công thức cũ khác gì giữ nguyên công thức trên phiếu KPI?"
+    ]
+  },
+  {
+    "id": "vi-6968",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao công thức KPI vẫn lưu được dù tháng thực tế có mẫu số bằng 0?",
+    "answerVi": "Kiểm tra cú pháp chấp nhận trường hợp phép chia thử bị 0 vì giá trị thật của biến có thể khác. Khi tính kỳ thực tế, nếu mẫu số bằng 0 thì kết quả được trả về 0. Phân biệt cấu hình hợp lệ với dữ liệu hợp lệ; đối soát mẫu số theo đúng kỳ.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "cong-thuc"
+    ],
+    "alternativeQuestionsVi": [
+      "Công thức chia cho biến có thể bằng 0 có lưu được trên KPI không?",
+      "KPI lưu công thức chia thành công nhưng tính kỳ có mẫu số 0"
+    ]
+  },
+  {
+    "id": "vi-6969",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu KPI tăng có mục tiêu giao bằng 0 và thực hiện dương thì tỷ lệ là bao nhiêu?",
+    "answerVi": "Trong phiên bản cũ, khi mục tiêu bằng 0, tỷ lệ cơ sở là 0, kể cả khi số thực hiện dương. Nếu bật giới hạn sàn/trần, tỷ lệ tiếp tục được áp giới hạn theo cấu hình. Không chia thực hiện cho 0 để suy ra vô hạn.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "muc-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Giao KPI doanh số bằng 0 rồi bán được hàng thì tỷ lệ tính ra sao?",
+      "Mức mục tiêu 0 của chỉ tiêu tăng có tự đạt 100 phần trăm không?"
+    ]
+  },
+  {
+    "id": "vi-6970",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu mục tiêu KPI tốt theo chiều hướng giảm bằng 0 và thực tế cũng bằng 0 thì kết quả thế nào?",
+    "answerVi": "Ở KPI phiên bản cũ, trường hợp này đạt mức trần: mặc định 100%; nếu bật giới hạn sàn/trần thì dùng trần đã đặt. Nếu thực tế khác 0, tỷ lệ cơ sở là 0 rồi áp sàn/trần nếu bật.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "muc-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu giảm đặt 0 và không phát sinh có được điểm tối đa?",
+      "KPI hướng giảm mục tiêu 0 và kết quả 0 tính bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-6971",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai nhân viên có tỷ lệ KPI tổng bằng nhau thì người kế tiếp được xếp hạng mấy?",
+    "answerVi": "Bộ thống kê của phiên bản cũ sử dụng xếp hạng liền bậc theo tỷ lệ hoàn thành trước trọng số. Hai người đồng hạng 1 thì người tiếp theo xếp hạng 2, không nhảy xuống hạng 3. Tương tự ở từng chỉ tiêu.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "bao-cao"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI phiên bản cũ đồng hạng có bỏ qua thứ hạng kế tiếp không?",
+      "Cách đánh số hạng khi hai người có KPI bằng nhau"
+    ]
+  },
+  {
+    "id": "vi-6972",
+    "moduleNameVi": "KPI",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi vừa mở chi tiết phiếu KPI phiên bản cũ, tháng nào được chọn mặc định?",
+    "answerVi": "Phiếu lặp hằng tháng mở tháng hiện tại. Phiếu cấu hình theo các tháng lựa chọn mở tháng đầu tiên trong danh sách kỳ cấu hình đã trả về. Đổi tháng/năm để đối chiếu đúng kỳ trước khi xem hoặc tải kết quả.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "bao-cao"
+    ],
+    "alternativeQuestionsVi": [
+      "Chi tiết KPI cũ tự chọn tháng nào lúc mới mở?",
+      "Vì sao mở phiếu KPI theo tháng cài đặt lại không đứng ở tháng hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-6973",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã lọc một nhân viên ở chi tiết KPI nhưng file Excel phiên bản cũ có nhiều người, vì sao?",
+    "answerVi": "Màn chi tiết gửi bộ lọc nhân viên khi tải danh sách, nhưng nút tải KPI ở đây chỉ gửi loại dữ liệu tạm/chốt, chức danh, tháng/năm và khoảng tỷ lệ. Do đó bộ lọc nhân viên trên màn hình không nhất thiết giới hạn file. Kiểm tra người trong file và lọc lại trong Excel trước khi chia sẻ.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải KPI cũ có giữ lọc riêng nhân viên đang chọn không?",
+      "File KPI tải về khác danh sách nhân viên đang xem"
+    ]
+  },
+  {
+    "id": "vi-6974",
+    "moduleNameVi": "KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xuất Excel KPI phiên bản cũ sẽ dùng kết quả tạm hay kết quả đã chốt?",
+    "answerVi": "Nút tải trên chi tiết KPI dùng đúng chế độ dữ liệu tạm hoặc đã chốt đang chọn và kỳ tháng/năm hiện tại. Hãy chọn chế độ đã chốt trước khi tải số dùng đối soát chính thức, thay vì mặc định số đang xem là số chốt.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn tải bản KPI đã chốt phải làm gì trước khi tải?",
+      "File KPI xuất ra lấy số tạm hay số chính thức?"
+    ]
+  },
+  {
+    "id": "vi-6975",
+    "moduleNameVi": "KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong Excel KPI cũ, mỗi chỉ tiêu có các cột nào?",
+    "answerVi": "Mỗi chỉ tiêu gồm mục tiêu, thực hiện, đơn vị, trọng số và điểm KPI sau trọng số. Mỗi dòng nhân viên có Tổng KPI %. Dòng Tổng cộng cuối file chỉ điền tổng mục tiêu và tổng thực hiện của từng chỉ tiêu, không phải tổng các tỷ lệ.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Đọc các cột trong file Excel KPI cũ như thế nào?",
+      "Tổng cộng KPI xuất Excel cộng mục tiêu hay phần trăm?"
+    ]
+  },
+  {
+    "id": "vi-6976",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Không thấy biểu tượng tải KPI trong chi tiết phiếu phiên bản cũ khi kỳ chưa có người, tại sao?",
+    "answerVi": "Nút tải KPI hiển thị khi danh sách kết quả có ít nhất một người. Nếu kỳ/chế độ dữ liệu đang xem không có kết quả thì nút không hiện; hãy kiểm tra tháng, năm, chức danh và chế độ tạm/chốt trước.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "xuat-excel"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI cũ không có kết quả thì có nút tải Excel không?",
+      "Vì sao nút tải KPI mất khi tôi đổi kỳ xem?"
+    ]
+  },
+  {
+    "id": "vi-6977",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu KPI Số công việc tốt có cộng luôn việc được đánh giá xuất sắc 5 sao không?",
+    "answerVi": "Với bộ tính KPI phiên bản cũ, nhóm xuất sắc lấy đúng 5 sao, nhóm tốt đúng 4 sao và nhóm trung bình đúng 3 sao; công việc phải hoàn thành, hợp lệ và thuộc kỳ xử lý theo bộ lọc mặc định. Việc 5 sao không mặc nhiên cộng vào nhóm 4 sao.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "chi-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI đếm công việc tốt là 4 sao trở lên hay đúng 4 sao?",
+      "Một công việc 5 sao có cùng lúc vào chỉ tiêu tốt và xuất sắc?"
+    ]
+  },
+  {
+    "id": "vi-6978",
+    "moduleNameVi": "KPI",
+    "questionType": "Công thức tính",
+    "questionVi": "Cơ hội được gọi ba lần trong tháng có làm KPI số cơ hội đã gọi tăng ba không?",
+    "answerVi": "KPI cũ đếm hồ sơ cơ hội thỏa điều kiện chứ không đếm số bản ghi cuộc gọi. Mặc định xét cuộc gọi đi được trả lời trong kỳ; KPI cá nhân mặc định gắn cả người phụ trách cơ hội và người gọi với nhân viên đó. Vì vậy ba cuộc gọi hợp lệ tới cùng một cơ hội vẫn là một cơ hội.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "chi-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Số cơ hội đã gọi khác số lượt gọi thế nào trong KPI?",
+      "Gọi nhiều lượt tới một cơ hội thì KPI cơ hội đã gọi cộng mấy?"
+    ]
+  },
+  {
+    "id": "vi-6979",
+    "moduleNameVi": "KPI",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một phiếu bảo hành do A lập, B tiếp nhận, KPI cũ số phiếu tiếp nhận mới mặc định thuộc ai?",
+    "answerVi": "Chỉ tiêu số phiếu tiếp nhận mới của phiên bản cũ chọn người tạo phiếu (A), ngày tạo trong kỳ và phiếu hợp lệ; KPI theo phòng chọn phòng người tạo. Không mặc nhiên tính cho người tiếp nhận B.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "chi-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI phiếu bảo hành mới lấy người lập hay người nhận xử lý?",
+      "Ai được ghi nhận KPI khi tạo phiếu tiếp nhận bảo hành?"
+    ]
+  },
+  {
+    "id": "vi-6980",
+    "moduleNameVi": "KPI",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao KPI phiên bản cũ có chỉ tiêu bảo hành nhưng hệ thống không dùng phân hệ bảo hành lại ra 0?",
+    "answerVi": "Hai chỉ tiêu số phiếu tiếp nhận mới và số phiếu hoàn thành của bộ KPI cũ yêu cầu phân hệ tiếp nhận bảo hành đang hoạt động; nếu không hoạt động, bộ tính trả 0. Kiểm tra phân hệ và loại phiếu trước khi đối chiếu kết quả.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "chi-tieu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt phân hệ bảo hành KPI số phiếu mới và hoàn thành tính thế nào?",
+      "Số KPI bảo hành bằng 0 vì không sử dụng phân hệ?"
+    ]
+  },
+  {
+    "id": "vi-6981",
+    "moduleNameVi": "KPI",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có nên đối chiếu KPI tổng số ticket của phiên bản cũ giống KPI v3 không?",
+    "answerVi": "Không nên mặc định hai phiên bản giống nhau. Bộ tính KPI cũ đang khảo sát chưa triển khai giá trị thực tế cho tổng ticket, điểm trung bình ticket, số ngày đi muộn, vắng mặt và doanh thu theo phiếu thu. KPI v3 có logic riêng cho những chỉ tiêu đã được hỗ trợ. Kiểm tra phiên bản đang dùng; hiện chưa xác minh hành vi hiển thị của những chỉ tiêu cũ chưa có bộ tính.",
+    "tags": [
+      "kpi",
+      "kpi-phien-ban-cu",
+      "phien-ban"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI cũ có hỗ trợ tính ticket như KPI v3 không?",
+      "Các chỉ tiêu ticket chấm công trên KPI cũ có giống bản mới?"
+    ]
+  },
+  {
+    "id": "vi-6982",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo Getfly Form mới từ đầu, những ô lấy thông tin nào được chọn bắt buộc sẵn?",
+    "answerVi": "Trình tạo mới chọn sẵn Tên khách hàng, Số điện thoại khách hàng và Tên người liên hệ, đồng thời tích Bắt buộc cho ba trường này. Có thể xem và điều chỉnh trong bước Bạn cần lấy thông tin gì? trước khi lưu. Khi sửa biểu mẫu đã có, màn đọc danh sách trường đã lưu.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Form mới mặc định cần khách điền gì?",
+      "Ba ô bắt buộc ban đầu khi tạo Optin form là gì?"
+    ]
+  },
+  {
+    "id": "vi-6983",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi chiến dịch của một Getfly Form đang chỉnh sửa có giữ nguyên người phụ trách cơ hội không?",
+    "answerVi": "Không trên màn Thiết lập đang sửa. Mỗi lần chọn lại chiến dịch, trình chỉnh sửa bỏ lựa chọn trạng thái cơ hội, người tạo và người phụ trách cơ hội trước đó. Hãy chọn lại ba mục phù hợp chiến dịch mới rồi lưu biểu mẫu.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi chiến dịch nhận lead Getfly Form cần cài lại gì?",
+      "Vì sao người tạo cơ hội tự trống khi thay chiến dịch của form?"
+    ]
+  },
+  {
+    "id": "vi-6984",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ô nhóm khách hàng trong bước lấy thông tin của Getfly Form có phải câu hỏi khách tự chọn không?",
+    "answerVi": "Trình chỉnh sửa dành riêng ô chọn nhiều nhóm khách hàng cho người cấu hình biểu mẫu. Mục này không được đưa vào danh sách ô nhập của khách như các trường thông thường. Hãy chọn nhóm phù hợp khi cấu hình; nếu muốn hỏi khách một thông tin phân loại khác, dùng trường nhập phù hợp.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Loại khách hàng chọn ở trình cấu hình có thành câu hỏi công khai không?",
+      "Nhóm khách của form khác trường khách nhập như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6985",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao đã chuyển Getfly Form sang trang cảm ơn, khi đổi lại lời cảm ơn lại không thấy địa chỉ cũ?",
+    "answerVi": "Khi đổi sang chế độ thông báo, trình chỉnh sửa xóa giá trị địa chỉ chuyển tới; khi đổi sang chế độ chuyển trang, xóa nội dung thông báo. Nếu đổi ý, nhập lại nội dung tương ứng trước khi cập nhật. Nếu chưa lưu thì có thể mở lại cấu hình đã lưu để đối chiếu.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi giữa thông báo thành công và điều hướng có giữ nội dung cũ không?",
+      "Chuyển qua lại hai chế độ sau đăng ký làm mất URL vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6986",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn ẩn tiêu đề bên cạnh ô nhập trên Getfly Form mà vẫn giữ trường cho khách điền thì làm ở đâu?",
+    "answerVi": "Dùng thiết lập ẩn nhãn trong phần Mã nhúng. Thiết lập này thay đổi cách hiển thị nhãn, không bỏ trường khỏi danh sách lấy thông tin. Nếu cần bỏ hẳn một trường, quay lại bước Bạn cần lấy thông tin gì? và bỏ chọn trường tương ứng. Xem trước để khách vẫn hiểu cần điền gì.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn nhãn form khác với bỏ trường dữ liệu như thế nào?",
+      "Không hiện tên ô nhập nhưng vẫn thu dữ liệu từ form được không?"
+    ]
+  },
+  {
+    "id": "vi-6987",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Getfly Form có những lựa chọn mã nhúng nào trên màn thiết kế?",
+    "answerVi": "Phần Mã nhúng có hai thẻ Code JS và Code Iframe. Chọn loại phù hợp với website thuộc quyền quản lý và nhờ người phụ trách website tích hợp nếu cần. Đây là hai cách hiển thị cùng biểu mẫu, không phải thao tác tạo thêm biểu mẫu độc lập.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể chọn iframe thay vì JS khi lấy phần nhúng form không?",
+      "Hai thẻ Code JS và Code Iframe có làm phát sinh form thứ hai không?"
+    ]
+  },
+  {
+    "id": "vi-6988",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tiêu đề Getfly Form chỉ nhập khoảng trắng thì có hoàn thành được không?",
+    "answerVi": "Không. Nút Hoàn thành hoặc Cập nhật kiểm tra tiêu đề sau khi bỏ khoảng trắng ở hai đầu. Nhập tên có nội dung rõ ràng để phân biệt biểu mẫu trong quản lý và báo cáo.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm hoàn thành form báo điền tiêu đề dù đã gõ dấu cách?",
+      "Tên mẫu chỉ chứa khoảng trống có được lưu không?"
+    ]
+  },
+  {
+    "id": "vi-6989",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Người tạo và người phụ trách cơ hội do Getfly Form nhận có phải chọn cùng một người không?",
+    "answerVi": "Không bắt buộc trên trình cấu hình. Bước Thiết lập có hai ô riêng: Ai sẽ là người tạo ra cơ hội này? và Bạn có muốn chỉ định một người nào đó phụ trách cơ hội này không? Danh sách chọn dựa vào người liên quan của chiến dịch đang chọn. Khi đã lưu, đối chiếu cơ hội thực tế, nhất là nếu chiến dịch có chia tự động.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài người tạo và người nhận cơ hội khác nhau trên form được không?",
+      "Danh sách nhân viên chọn trong form theo đâu?"
+    ]
+  },
+  {
+    "id": "vi-6990",
+    "moduleNameVi": "Marketing và biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt yêu cầu xác nhận điều khoản của Getfly Form rồi có còn kiểm tra độ dài nội dung cũ khi lưu không?",
+    "answerVi": "Có. Trình chỉnh sửa vẫn kiểm tra giới hạn nội dung điều khoản khi lưu, kể cả lúc tắt công tắc yêu cầu xác nhận. Nếu bị báo vượt 500 ký tự, cần rút gọn nội dung trước khi cập nhật. Tắt yêu cầu không có nghĩa nội dung đã tự bị xóa.",
+    "tags": [
+      "getfly form",
+      "optin form"
+    ],
+    "alternativeQuestionsVi": [
+      "Điều khoản đã tắt nhưng lưu form vẫn báo quá dài vì sao?",
+      "Bỏ bắt buộc đồng ý rồi có cần rút ngắn văn bản điều khoản không?"
+    ]
+  },
+  {
+    "id": "vi-6991",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Báo cáo phản hồi khách hàng lần đầu mặc định lọc kỳ nào?",
+    "answerVi": "Trong Thống kê, mở Báo cáo phản hồi khách hàng nếu có phân hệ và quyền phù hợp. Màn khởi tạo khoảng thời gian Tháng này, tất cả mức sao và tất cả tình trạng mua hàng, không gắn sẵn nguồn, chiến dịch hay người phụ trách.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo đánh giá khách hàng mặc định xem tháng hiện tại hay tất cả?",
+      "Khi mới mở báo cáo feedback bộ lọc ban đầu là gì?"
+    ]
+  },
+  {
+    "id": "vi-6992",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Bộ lọc Báo cáo phản hồi khách hàng có lựa chọn Tất cả thời gian và Hôm qua không?",
+    "answerVi": "Màn này loại hai lựa chọn Tất cả và Hôm qua khỏi bộ chọn kỳ. Để xem lại một kỳ cụ thể, dùng khoảng ngày phù hợp trong các lựa chọn còn lại. Không lấy bộ lọc thời gian từ báo cáo khác làm mặc định cho báo cáo phản hồi.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao kỳ phản hồi khách không có Hôm qua?",
+      "Báo cáo feedback không cho chọn toàn bộ thời gian ở danh sách kỳ?"
+    ]
+  },
+  {
+    "id": "vi-6993",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể tìm riêng khách phản hồi chưa mua hàng với một từ trong nhận xét không?",
+    "answerVi": "Có hai điều kiện riêng trong Bộ lọc báo cáo: Nhận xét phản hồi để nhập nội dung cần tìm và Hình thức mua hàng để chọn Tất cả, Đã mua hoặc Chưa mua. Chọn điều kiện và bấm Áp dụng. Nếu muốn mở rộng kết quả, xóa bớt điều kiện rồi tìm lại.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc nhận xét feedback của khách chưa mua bằng cách nào?",
+      "Tách phản hồi khách theo tình trạng mua và nội dung đánh giá được không?"
+    ]
+  },
+  {
+    "id": "vi-6994",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn nguồn khách, chiến dịch hoặc người phụ trách trong Báo cáo phản hồi có cập nhật ngay khi chọn không?",
+    "answerVi": "Các điều kiện trong hộp Bộ lọc được chỉnh trước rồi bấm Áp dụng để tải lại báo cáo. Riêng bộ chọn khoảng thời gian phía trên cập nhật sau khi chọn kỳ. Ngoài ba điều kiện nêu trên còn có mối quan hệ và nhóm khách hàng.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chọn nguồn khách nhưng biểu đồ phản hồi chưa đổi phải bấm gì?",
+      "Khi đổi bộ lọc feedback cần Áp dụng hay không?"
+    ]
+  },
+  {
+    "id": "vi-6995",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục mặc định trong báo cáo phản hồi khách hàng có chỉ xóa điều kiện sao không?",
+    "answerVi": "Không. Thao tác đưa kỳ về Tháng này, bỏ điều kiện số sao, nội dung nhận xét, nguồn khách, nhóm, mối quan hệ, người phụ trách và chiến dịch; trạng thái mua hàng về Tất cả. Màn cũng mở lại các bảng theo nhóm sao. Không làm thay đổi dữ liệu phản hồi của khách.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm khôi phục bộ lọc phản hồi có trả kỳ về tháng này không?",
+      "Xóa lọc feedback để xem đủ các bảng sao bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-6996",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Lọc phản hồi 2 sao thì vì sao không còn thấy các bảng danh sách 1, 3, 4, 5 sao?",
+    "answerVi": "Sau khi Áp dụng mức sao, giao diện giữ bảng chi tiết đúng nhóm sao đã chọn. Chọn Tất cả số sao và Áp dụng hoặc khôi phục mặc định để hiện các nhóm còn lại. Đây là thay đổi góc xem, không xóa phản hồi ở nhóm khác.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ còn một bảng sao trong báo cáo feedback sau khi lọc?",
+      "Muốn xem lại cả năm nhóm đánh giá phản hồi phải làm gì?"
+    ]
+  },
+  {
+    "id": "vi-6997",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Báo cáo phản hồi khách hàng có phải chỉ gồm một biểu đồ số sao không?",
+    "answerVi": "Không. Có biểu đồ Thống kê số điểm theo phản hồi khách hàng thể hiện hai chuỗi điểm sao trung bình và điểm chăm sóc; biểu đồ Thống kê phản hồi theo số sao là phần riêng. Các bảng dưới giúp mở từng hồ sơ khách theo mức sao. Chưa có đủ căn cứ để khẳng định công thức tính điểm chăm sóc hay mốc ngày của từng chuỗi.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Điểm chăm sóc và số sao nằm cùng báo cáo feedback thế nào?",
+      "Báo cáo phản hồi theo sao khác biểu đồ số điểm ra sao?"
+    ]
+  },
+  {
+    "id": "vi-6998",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tiêu đề Phản hồi 1 sao hiển thị 10 khách, có chắc chỉ có 10 khách trong kỳ không?",
+    "answerVi": "Không nên kết luận như vậy. Tiêu đề dùng số dòng đang nạp cho bảng, mỗi trang lấy 10 dòng. Dùng phân trang tiếp để đối chiếu danh sách theo điều kiện đang lọc; đừng đọc số trong ngoặc như tổng toàn kỳ.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng phản hồi 5 sao đang hiện 10 khách có phải tổng toàn bộ không?",
+      "Số lượng khách trong tiêu đề bảng feedback tính theo trang hay cả kỳ?"
+    ]
+  },
+  {
+    "id": "vi-6999",
+    "moduleNameVi": "Báo cáo phản hồi khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Từ danh sách khách đánh giá thấp, mở hồ sơ khách và nhân viên phụ trách ở đâu?",
+    "answerVi": "Trong bảng theo sao, bấm tên ở cột Khách hàng để mở hồ sơ; tên ở cột Người phụ trách dẫn tới thông tin nhân viên nếu có. Nếu hồ sơ chưa có người phụ trách, bảng hiện Chưa có người phụ trách. Quyền xem hồ sơ chi tiết vẫn cần được đáp ứng.",
+    "tags": [
+      "phản hồi khách hàng",
+      "khảo sát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đi từ danh sách phản hồi 1 sao sang thông tin khách hàng thế nào?",
+      "Khách feedback chưa có người quản lý thì bảng thể hiện sao?"
+    ]
+  },
+  {
+    "id": "vi-7000",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tạo hồ sơ nhân sự trên web, đã có họ tên nhưng chưa chọn phòng ban và chức danh thì lưu được không?",
+    "answerVi": "Không. Luồng thêm hồ sơ trên web yêu cầu phòng ban, chức danh, họ và tên. Chọn đúng phòng ban và chức danh đang sử dụng trước khi lưu; hồ sơ nhân sự khác với tài khoản đăng nhập.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo nhân sự trước khi xác định phòng ban và vị trí có được không?",
+      "Màn thêm hồ sơ báo thiếu chức danh dù nhập đủ tên cần xử lý gì?"
+    ]
+  },
+  {
+    "id": "vi-7001",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Khôi phục hồ sơ nhân sự đã xóa từ danh sách nhân sự có cần chọn lại phòng ban và chức danh không?",
+    "answerVi": "Luồng khôi phục hồ sơ trực tiếp cần có phòng ban và chức danh; tình trạng hiển thị sau khôi phục được đặt về trạng thái mặc định đang làm việc. Kiểm tra thông tin tổ chức trước khi xác nhận. Đây không phải hướng dẫn khôi phục tài khoản đăng nhập.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Khôi phục hồ sơ nhân viên cũ phải khai thông tin tổ chức gì?",
+      "Khi khôi phục hồ sơ đã xóa, hệ thống giữ tình trạng cũ hay đặt mặc định?"
+    ]
+  },
+  {
+    "id": "vi-7002",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong bộ lọc hồ sơ nhân sự, chọn hai phòng ban khiến ô chức danh bị khóa, vì sao?",
+    "answerVi": "Bộ lọc chức danh đi theo một phòng ban cụ thể. Khi chọn nhiều phòng ban, hệ thống bỏ lựa chọn chức danh trước đó và khóa ô này. Chọn một phòng ban nếu cần lọc đồng thời theo chức danh; nếu xem nhiều phòng thì dùng phạm vi phòng ban.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao không chọn được vị trí khi đang lọc nhiều phòng?",
+      "Lọc chức danh nhân sự ở hai bộ phận một lần có giữ chức danh đang chọn không?"
+    ]
+  },
+  {
+    "id": "vi-7003",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Bộ lọc Thâm niên trên danh sách Hồ sơ có lấy ngày vào công ty để tính số ngày không?",
+    "answerVi": "Không phải riêng ngày vào làm trên hồ sơ. Luồng lọc đang xét tính chênh lệch ngày của hợp đồng từ ngày hiệu lực tới ngày hết hạn hoặc hôm nay nếu hợp đồng còn tới tương lai. Không dùng số này như tổng thâm niên cộng dồn của mọi hợp đồng.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Thâm niên khi lọc hồ sơ tính theo hợp đồng hay ngày gia nhập?",
+      "Nhân viên làm lâu nhưng hợp đồng mới có thâm niên lọc thấp, kiểm tra mốc nào?"
+    ]
+  },
+  {
+    "id": "vi-7004",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Ngày hết hạn hợp đồng trên Hồ sơ nhân sự có nhất thiết là ngày hết hạn xa nhất trong tất cả hợp đồng không?",
+    "answerVi": "Không. Cột này lấy ngày hết hạn của hợp đồng chưa bị xóa được tạo sau cùng, không tìm ngày hết hạn xa nhất. Mở thẻ Hợp đồng của nhân sự để xem từng ngày, nhất là khi vừa thêm lại chứng từ cũ.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày hết hạn hiện trên danh sách nhân sự căn theo hợp đồng nào?",
+      "Tại sao người có hợp đồng dài hơn mà cột hết hạn đang hiện ngày của hợp đồng khác?"
+    ]
+  },
+  {
+    "id": "vi-7005",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao bộ lọc Hợp đồng còn hạn có thể hiện nhân sự có cột Ngày hết hạn đang là ngày khác?",
+    "answerVi": "Bộ lọc Còn hạn xét có ít nhất một hợp đồng chưa xóa mà ngày hôm nay nằm từ ngày hiệu lực tới ngày hết hạn. Cột ngày hết hạn lại lấy hợp đồng được tạo sau cùng chưa xóa; hai nguồn chọn có thể khác nhau. Mở danh sách hợp đồng của nhân sự để đối chiếu từng dòng.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc hợp đồng còn hiệu lực có chỉ xét hợp đồng đang hiện ngày trên hồ sơ không?",
+      "Một hồ sơ có nhiều hợp đồng thì lọc còn hạn kiểm tra hợp đồng nào?"
+    ]
+  },
+  {
+    "id": "vi-7006",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Bộ lọc Sắp hết hạn hợp đồng trên Hồ sơ xét theo tháng lịch hay 30 ngày tới?",
+    "answerVi": "Bộ lọc đang xét lấy hợp đồng chưa xóa có ngày hết hạn trong khoảng từ hôm nay đến hôm nay cộng 30 ngày. Không phải chỉ lấy hợp đồng hết hạn trong tháng lịch hiện tại. Kiểm tra từng hợp đồng khi có nhiều hợp đồng trên cùng hồ sơ.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Sắp hết hạn dưới một tháng tính mốc 30 ngày hay cuối tháng này?",
+      "Hợp đồng hết hạn tháng sau có vào lọc sắp hết hạn không?"
+    ]
+  },
+  {
+    "id": "vi-7007",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bộ lọc Trình độ học vấn của Hồ sơ dùng thông tin chung hay các dòng Bằng cấp đã khai?",
+    "answerVi": "Bộ lọc tìm nhân sự có ít nhất một bản ghi bằng cấp chưa xóa thuộc trình độ được chọn. Nếu hồ sơ không hiện dù đã ghi mô tả học vấn ở nơi khác, kiểm tra thẻ Bằng cấp và trình độ đã chọn trên từng bản ghi.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn tìm nhân viên theo trình độ thì cần khai nguồn dữ liệu ở tab nào?",
+      "Lọc đại học có dựa vào bản ghi bằng cấp còn hiệu lực không?"
+    ]
+  },
+  {
+    "id": "vi-7008",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Lọc sinh nhật nhân sự có cần nhập cả ngày, tháng, năm cùng một lúc không?",
+    "answerVi": "Không nhất thiết. Giao diện có ba ô riêng và bộ lọc xét riêng ngày, tháng, năm của ngày sinh. Ví dụ muốn tìm sinh nhật trong tháng 8 của mọi năm, chọn tháng 8 và để trống ngày, năm rồi tìm kiếm.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm sinh nhật tháng này bất kể tuổi thì lọc ô nào?",
+      "Có tìm nhân viên sinh một tháng mà không cần biết năm sinh không?"
+    ]
+  },
+  {
+    "id": "vi-7009",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn Thời hạn hợp đồng 12 tháng có tự điền Ngày hiệu lực và Ngày hết hạn trên biểu mẫu lao động không?",
+    "answerVi": "Không ở biểu mẫu đang xét. Thời hạn là lựa chọn danh mục; ngày hiệu lực và ngày hết hạn là hai ô ngày riêng có đánh dấu bắt buộc. Nhập và kiểm tra cả hai ngày theo hợp đồng thực tế, không dựa vào tên danh mục để suy ra mốc.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Thời hạn 12 tháng có tự cộng vào ngày bắt đầu hợp đồng nhân sự không?",
+      "Đã chọn kỳ hạn lao động nhưng hai ô ngày vẫn trống cần làm gì?"
+    ]
+  },
+  {
+    "id": "vi-7010",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tại sao ô Mã nhân viên và Chức danh trên hợp đồng lao động bị khóa không cho gõ tay?",
+    "answerVi": "Khi chọn nhân viên từ hồ sơ theo phòng ban, biểu mẫu lấy mã nhân viên và chức danh của hồ sơ đó; hai ô dùng để hiển thị. Chọn lại đúng hồ sơ nếu dữ liệu không đúng, rồi kiểm tra thông tin nhân sự thay vì sửa mã tại hợp đồng.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã và vị trí người lao động trên form hợp đồng lấy tự động từ đâu?",
+      "Chức danh hợp đồng lao động không nhập trực tiếp được thì chỉnh ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7011",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chức danh người đại diện ký hợp đồng lao động lấy theo người đang đăng nhập hay người được chọn?",
+    "answerVi": "Biểu mẫu chọn riêng phòng ban và hồ sơ người đại diện. Khi chọn người, chức danh của hồ sơ đó được đưa vào ô chức danh đại diện chỉ hiển thị. Người đang lập hợp đồng không tự thay cho người được chọn ký.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Người đại diện ký trên hợp đồng có mặc định dùng chức danh người lập không?",
+      "Thay người ký đại diện có tự hiện chức danh tương ứng không?"
+    ]
+  },
+  {
+    "id": "vi-7012",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Thêm nhanh Loại hợp đồng mới ngay trong biểu mẫu lao động có tự chọn loại vừa tạo không?",
+    "answerVi": "Có. Khi thêm nhanh thành công, biểu mẫu gán loại mới vào ô Loại hợp đồng và đóng cửa sổ thêm nhanh. Tương tự với Thời hạn hợp đồng; vẫn phải lưu hợp đồng để ghi nhận chứng từ.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm danh mục thời hạn ngay từ màn hợp đồng có tự chọn mục vừa thêm không?",
+      "Thêm nhanh loại hợp đồng thành công có nghĩa hợp đồng đã được tạo chưa?"
+    ]
+  },
+  {
+    "id": "vi-7013",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tạo nhanh phụ cấp trong lúc lập hợp đồng có tự đánh dấu phụ cấp mới áp dụng lên hợp đồng không?",
+    "answerVi": "Luồng thêm nhanh tạo danh mục phụ cấp rồi tải lại danh sách để chọn. Không tự đánh dấu mục mới trên hợp đồng. Sau khi tạo, tìm khoản phụ cấp trong danh sách và đánh dấu nếu cần đưa vào hợp đồng, rồi lưu.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm phụ cấp từ form hợp đồng thì có phải tick lại mục đó không?",
+      "Đã tạo danh mục phụ cấp nhanh nhưng tổng phụ cấp hợp đồng chưa có khoản mới, kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-7014",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng lương theo vị trí trên biểu mẫu hợp đồng lao động có bao gồm phần P2 và P3 không?",
+    "answerVi": "Có. Khối lương vị trí trên biểu mẫu hiển thị tổng P1 + P2 + P3 của bậc được chọn. Đây là tổng cấu hình hiển thị trên hợp đồng, không phải tiền thực lĩnh theo bảng lương. Kiểm tra đúng bậc sau khi đổi thang.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Ba phần P1 P2 P3 trên form hợp đồng được cộng thành số tổng nào?",
+      "Tổng mức lương vị trí trong hợp đồng có chỉ tính P1 không?"
+    ]
+  },
+  {
+    "id": "vi-7015",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng khối Ngạch lương trên biểu mẫu hợp đồng lao động tính từ các khoản nào?",
+    "answerVi": "Màn hình cộng mức lương cơ bản và khoản lương năng lực của bậc ngạch đã chọn. Khối này tách với tổng P1/P2/P3 ở phần lương vị trí và không phải số thực lĩnh. Xem bậc đang chọn nếu số tổng không khớp dự kiến.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Lương cơ bản và lương năng lực trong ngạch có cộng thành tổng riêng không?",
+      "Sao tổng ngạch lương khác tổng lương vị trí trên hợp đồng?"
+    ]
+  },
+  {
+    "id": "vi-7016",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gõ tên hợp đồng lao động trong ô tìm kiếm danh sách mà không ra, nên dùng giá trị nào?",
+    "answerVi": "Màn danh sách đang xét tìm theo số hợp đồng chứa chuỗi đã nhập, không tìm theo tên hợp đồng. Hãy nhập một phần số hợp đồng hoặc lọc riêng nhân viên, loại hợp đồng, phòng ban để thu hẹp.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm hợp đồng nhân sự theo từ trong tên nhưng không có kết quả, cần nhập gì?",
+      "Ô tìm kiếm hợp đồng lao động dò mã số hay tên?"
+    ]
+  },
+  {
+    "id": "vi-7017",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm dòng Bằng cấp của nhân sự có bắt buộc nhập cả nơi đào tạo không?",
+    "answerVi": "Có. Một dòng bằng cấp cần gắn hồ sơ nhân sự, chọn trình độ và nhập nơi đào tạo. Khoa, chuyên ngành, năm tốt nghiệp và xếp loại có ô riêng trên biểu mẫu; xử lý theo thông tin hồ sơ có thực.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu bằng cấp chỉ chọn trình độ nhưng chưa nhập trường đào tạo có được không?",
+      "Mục bằng cấp báo thiếu trường đào tạo dù đã chọn học vấn cần điền gì?"
+    ]
+  },
+  {
+    "id": "vi-7018",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn kỹ năng cho nhân sự mà chưa chọn mức độ thành thạo có lưu được không?",
+    "answerVi": "Không. Bản ghi kỹ năng yêu cầu hồ sơ nhân sự, kỹ năng và cấp độ. Chọn mức độ đúng từ danh mục; biểu mẫu có hỗ trợ thêm nhanh cấp độ rồi chọn giá trị phù hợp.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ chọn kỹ năng mà bỏ trống cấp độ có thêm được hồ sơ kỹ năng?",
+      "Màn thêm kỹ năng báo thiếu mức độ thì kiểm tra danh mục nào?"
+    ]
+  },
+  {
+    "id": "vi-7019",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đánh dấu người thân là Người phụ thuộc trong hồ sơ có tự bật Nhận trợ cấp không?",
+    "answerVi": "Không. Trên biểu mẫu thông tin gia đình, Người phụ thuộc và Nhận trợ cấp là hai lựa chọn độc lập. Chỉ khai theo thông tin thực tế và quy định của doanh nghiệp; không suy ra quyền hưởng hay mức trợ cấp chỉ từ một ô.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai ô phụ thuộc và nhận trợ cấp trên thông tin gia đình có đồng bộ tự động không?",
+      "Tích người phụ thuộc mà ô nhận trợ cấp chưa tích có bình thường không?"
+    ]
+  },
+  {
+    "id": "vi-7020",
+    "moduleNameVi": "Hồ sơ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Nhận trợ cấp trong thông tin gia đình, tại sao xuất hiện Ngày hết hạn trợ cấp bắt buộc?",
+    "answerVi": "Khi đánh dấu nhận trợ cấp, biểu mẫu hiện ô ngày hết hạn và kiểm tra bắt buộc ngày này khi tạo hoặc sửa bản ghi. Đây là điều kiện dữ liệu Getfly, không xác định người thân có được hưởng trợ cấp theo quy định hay không.",
+    "tags": [
+      "phase11-hr",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Người thân có nhận trợ cấp nhưng chưa nhập hạn thì lưu được không?",
+      "Trường ngày hết hạn trợ cấp chỉ hiện khi chọn gì?"
+    ]
+  },
+  {
+    "id": "vi-7021",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Phân quyền",
+    "questionVi": "Thấy hợp đồng lao động trong thẻ của hồ sơ nhân sự nhưng bấm xóa bị từ chối, quyền xem có đủ không?",
+    "answerVi": "Không. Xóa hợp đồng kiểm tra quyền xóa của chính hợp đồng còn hiệu lực trong phạm vi người thao tác. Việc nhìn thấy ở thẻ Hồ sơ không đồng nghĩa được xóa. Nhờ quản trị kiểm tra quyền và đối tượng được phép xử lý; không xóa hồ sơ nhân sự để thay cho thao tác xóa hợp đồng.",
+    "tags": [
+      "phase11-hr",
+      "hợp đồng lao động"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở hợp đồng từ thẻ nhân viên có mặc nhiên được xóa hợp đồng không?",
+      "Có quyền xem hồ sơ nhưng không xóa được hợp đồng lao động thì kiểm tra quyền nào?"
+    ]
   }
 ]

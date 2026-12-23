@@ -521,6 +521,12 @@ const NAMED_OVERVIEWS = [
     { pattern: /\bluot di tuyen\b/, doc: 'huong-dan-doi-soat-luot-di-tuyen' },
     { pattern: /\bthanh toan theo ky\b/, doc: 'huong-dan-ky-thu-va-lich-su-thanh-toan' },
     { pattern: /\bbao cao tai chinh tu thiet lap\b/, doc: 'huong-dan-hach-toan-va-de-nghi-chi' },
+    { pattern: /\btra hang don(?: hang)? mua\b/, doc: 'huong-dan-don-mua-va-hang-tra' },
+    { pattern: /\bkiem duyet kho\b/, doc: 'huong-dan-doi-soat-kho-va-chung-tu' },
+    { pattern: /\bcau hinh chien dich\b/, doc: 'huong-dan-cau-hinh-va-doi-soat-chien-dich' },
+    { pattern: /\bkpi phien ban cu\b/, doc: 'huong-dan-kpi-va-chi-tieu-hieu-suat' },
+    { pattern: /\bgetfly form\b/, doc: 'huong-dan-getfly-form-va-phan-hoi-khach-hang' },
+    { pattern: /\bho so nhan su\b/, doc: 'huong-dan-ho-so-va-hop-dong-nhan-su' },
 ];
 const OVERVIEW_WORDS = new Set(['cach', 'tich', 'hop', 'ket', 'noi', 'cai', 'dat', 'huong', 'dan', 'tong', 'quan', 'bat', 'dau', 'su', 'dung', 'lam', 'the', 'nao', 'nhu', 'gi', 'la', 'vao', 'getfly', 'crm', 'dong', 'bo', 'khach', 'hang', 'tu', 'lay', 'du', 'lieu', 'ho', 'tro', 'chi', 'toi', 'minh', 'xin', 'cho', 'biet', 'thiet', 'lap', 'quy', 'trinh', 'cac', 'buoc', 'co', 'ban', 'muon', 'can', 'de', 'va', 'trien', 'khai', 've', 'phan', 'mem', 'tren', 'nhe', 'a', 'voi', 'ra', 'sao', 'hay', 'gioi', 'thieu', 'tao', 'moi', 'setup', 'config', 'cau', 'hinh', 'gui', 'don', 'van', 'chuyen', 'tong', 'dai', 'sms', 'email', 'v6', 'goi']);
 function namedGuideOverview(query) {
