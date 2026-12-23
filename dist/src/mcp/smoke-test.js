@@ -185,6 +185,12 @@ function assertKnowledgeCoverage() {
     assert.equal(new Set(catalogQa.map((row) => row.moduleNameVi)).size, 5);
     for (const item of catalogQa)
         assert.equal(item.alternativeQuestionsVi?.length, 2);
+    const beforeErp = qa.filter((row) => Number(row.id.slice(3)) <= 5063);
+    assert.equal(beforeErp.length, 3182);
+    assert.equal(createHash('sha256').update(JSON.stringify(beforeErp)).digest('hex'), 'f933e1a650beb2933b36cba3e1708c3749f4be71bca95ed41de0fe177cf9d754', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
+    const erpQa = qa.filter((row) => Number(row.id.slice(3)) >= 5101 && Number(row.id.slice(3)) <= 5157);
+    assert.equal(erpQa.length, 57, 'Thiếu câu hỏi của lô Ecount và hóa đơn điện tử.');
+    assert.ok(erpQa.every((row) => row.alternativeQuestionsVi?.length === 2));
     const additions = getNewQaGroups();
     assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
     for (const [module, rows] of additions) {
@@ -994,6 +1000,138 @@ const bulkProbes = [
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
+const erpProbes = [
+    {
+        "tool": "search_logic",
+        "args": {
+            "query": "Getfly đẩy đơn Ecount ở trạng thái chờ hay đã duyệt?",
+            "limit": 1
+        },
+        "required": [
+            [
+                "Chờ duyệt"
+            ],
+            [
+                "Đã duyệt"
+            ],
+            [
+                "đơn có mã"
+            ]
+        ]
+    },
+    {
+        "tool": "search_qa",
+        "args": {
+            "query": "Tại sao đơn có tỷ giá, đã chọn VNĐ mà Ecount không nhận loại ngoại tệ?",
+            "limit": 3
+        },
+        "required": [
+            [
+                "nội tệ"
+            ],
+            [
+                "bỏ thông tin dành cho ngoại tệ"
+            ]
+        ]
+    },
+    {
+        "tool": "search_qa",
+        "args": {
+            "query": "Kho xuất Getfly khác kho Ecount, cần kiểm tra trường nào trên đơn?",
+            "limit": 1
+        },
+        "required": [
+            [
+                "trường tùy chỉnh"
+            ],
+            [
+                "Không lấy phiếu xuất"
+            ]
+        ]
+    },
+    {
+        "tool": "search_logic",
+        "args": {
+            "query": "Ecount báo một dòng OK, một dòng lỗi thì Getfly kết luận cả đơn thế nào?",
+            "limit": 1
+        },
+        "required": [
+            [
+                "ít nhất một mục thành công"
+            ],
+            [
+                "không có mục thất bại"
+            ]
+        ]
+    },
+    {
+        "tool": "search_qa",
+        "args": {
+            "query": "VNPay Invoice hiện trên danh sách nhưng tạo bị từ chối, cần kiểm tra quyền nào?",
+            "limit": 1
+        },
+        "required": [
+            [
+                "khả năng duyệt đơn bán"
+            ],
+            [
+                "Điều kiện hiển thị"
+            ]
+        ]
+    },
+    {
+        "tool": "search_logic",
+        "args": {
+            "query": "Email trên biểu mẫu lập hóa đơn lấy ở đâu trong chi tiết đơn bán?",
+            "limit": 1
+        },
+        "required": [
+            [
+                "dữ liệu đơn bán"
+            ]
+        ]
+    },
+    {
+        "tool": "search_qa",
+        "args": {
+            "query": "Chỉnh tên sản phẩm Haravan rồi kéo đơn, CRM có thay tên và ảnh trên danh mục không?",
+            "limit": 3
+        },
+        "required": [
+            [
+                "không ghi đè tên"
+            ],
+            [
+                "giá niêm yết"
+            ]
+        ]
+    },
+    {
+        "tool": "search_docs",
+        "args": {
+            "query": "Ecount gửi khách hàng sản phẩm đơn bán"
+        },
+        "required": [
+            [
+                "Ecount: gửi khách hàng, sản phẩm và đơn bán từ Getfly"
+            ]
+        ]
+    },
+    {
+        "tool": "read_doc",
+        "args": {
+            "docId": "cam-nang-ecount-tu-getfly-sang-erp"
+        },
+        "required": [
+            [
+                "Kho lấy từ giá trị"
+            ],
+            [
+                "không phải thành công toàn phần"
+            ]
+        ]
+    }
+];
 const kiotAuditProbes = [
     {
         "tool": "search_logic",
@@ -1381,7 +1519,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...aliasProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...aliasProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {

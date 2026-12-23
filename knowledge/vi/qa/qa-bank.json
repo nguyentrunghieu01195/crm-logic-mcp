@@ -49527,5 +49527,917 @@
       "Autofly đã trả kết quả nhưng còn chờ duyệt, Automation có được tiếp tục không?",
       "Chờ người duyệt kết quả Autofly có luôn giữ lại toàn bộ bước kế tiếp không?"
     ]
+  },
+  {
+    "id": "vi-5101",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được mở bảng ghép trường dòng đơn Getfly với Ecount?",
+    "answerVi": "Cần quyền truy cập cài đặt tích hợp. Chỉ có quyền xem đơn bán hoặc sửa dòng hàng không thay cho quyền mở, xem danh sách trường nguồn và trường đích trong cấu hình Ecount.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Người phụ trách đơn có được chỉnh ghép trường Ecount không?",
+      "Muốn xem bảng đối chiếu trường đơn sang Ecount cần quyền nào?"
+    ]
+  },
+  {
+    "id": "vi-5102",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Đơn bán được gửi sang Ecount khi vừa tạo hay khi đã duyệt?",
+    "answerVi": "Tùy trạng thái gửi đã thiết lập. Nếu chọn Chờ duyệt, luồng chỉ gửi khi đơn đang chờ duyệt ở sự kiện tạo. Nếu chọn Đã duyệt, luồng chỉ gửi khi đơn đã duyệt. Kết nối phải đang hoạt động và đơn có mã.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount lấy đơn lúc lập đơn hay sau phê duyệt?",
+      "Getfly đẩy đơn Ecount ở trạng thái chờ hay đã duyệt?"
+    ]
+  },
+  {
+    "id": "vi-5103",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bật kết nối Ecount nhưng đơn bán không có mã, hệ thống có tự gửi đơn không?",
+    "answerVi": "Không qua luồng gửi đơn đã đối chiếu. Bên cạnh kết nối phải hoạt động và trạng thái phải phù hợp với cấu hình, đơn cần có mã. Kiểm tra mã đơn trước khi đối chiếu lý do không gửi.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn Getfly chưa có số chứng từ có sang Ecount không?",
+      "Không thấy đơn Ecount, mã đơn trống có phải một điều kiện chặn không?"
+    ]
+  },
+  {
+    "id": "vi-5104",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sửa một đơn bán cũ có phải sự kiện gửi lại đơn sang Ecount không?",
+    "answerVi": "Không thấy sửa đơn là sự kiện gửi lại trong luồng đã đối chiếu. Các điểm gửi là sau khi tạo hoặc sau khi duyệt thành công, còn điều kiện trạng thái xét theo cấu hình. Không coi lưu một chỉnh sửa là đã đồng bộ lại.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi số lượng trên đơn Getfly rồi lưu có tự gửi lại Ecount không?",
+      "Cập nhật đơn đã đẩy Ecount có đồng nghĩa Ecount đã nhận bản mới không?"
+    ]
+  },
+  {
+    "id": "vi-5105",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn Getfly không liên kết hồ sơ khách có thể gửi đầy đủ sang Ecount không?",
+    "answerVi": "Luồng chuẩn bị dữ liệu đơn cần lấy mã và tên từ hồ sơ khách liên kết. Nếu không lấy được hồ sơ khi chuẩn bị các dòng hàng, lượt gửi đơn dừng ở bước đó, kể cả đơn hiển thị thông tin người mua nhập tay.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn bán khách lẻ chỉ điền tên trên đơn có đủ để đẩy Ecount không?",
+      "Không gắn khách Getfly có phải lý do không lên đơn trên Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-5106",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi gửi đơn bán sang Ecount, Getfly có gửi hồ sơ khách trước không?",
+    "answerVi": "Nếu lấy được hồ sơ khách liên kết, Getfly gọi bước gửi dữ liệu khách trước khi chuẩn bị và gửi đơn. Hai bước có kết quả riêng; khách đã xuất hiện bên Ecount không chứng minh đơn đã được tạo.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao Ecount thấy khách của đơn nhưng chưa có chứng từ bán?",
+      "Đẩy đơn Ecount có thực hiện bước lưu khách tách riêng không?"
+    ]
+  },
+  {
+    "id": "vi-5107",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tạo khách mới trên Getfly thì luồng Ecount cần những thông tin tối thiểu nào?",
+    "answerVi": "Nếu tích hợp đang hoạt động, luồng sau tạo khách thử gửi khi có cả mã và tên khách. Điện thoại, email và địa chỉ thanh toán được lấy nếu có; không thay thế điều kiện mã và tên.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hồ sơ thiếu mã khách nhưng có số điện thoại thì có được gửi Ecount không?",
+      "Getfly tạo khách mới, Ecount có cần cả mã và tên khách không?"
+    ]
+  },
+  {
+    "id": "vi-5108",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ecount lấy địa chỉ nào khi Getfly gửi hồ sơ khách hàng?",
+    "answerVi": "Luồng hồ sơ khách dùng phần địa chỉ thanh toán nếu có. Dữ liệu địa chỉ gắn với chính đơn bán được chuyển riêng khi gửi đơn; hai giá trị có thể khác nhau.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Địa chỉ giao trên đơn và địa chỉ hồ sơ khách đưa sang Ecount có phải cùng một trường không?",
+      "Getfly lấy địa chỉ thanh toán hay địa chỉ trên đơn khi đồng bộ khách riêng sang Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5109",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sản phẩm mới tạo trên Getfly có được gửi Ecount nếu không có mã hoặc tên không?",
+    "answerVi": "Không qua luồng gửi sản phẩm. Kết nối phải hoạt động, sản phẩm cần cả mã và tên. Có giá, đơn vị tính hay mô tả không bù được một trong hai trường bị thiếu.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount không nhận danh mục mới vì thiếu mã hàng Getfly có đúng không?",
+      "Muốn sản phẩm vừa tạo được gửi Ecount phải có mã và tên hay chỉ tên là đủ?"
+    ]
+  },
+  {
+    "id": "vi-5110",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Dòng đơn trỏ tới sản phẩm chưa có ở Ecount thì Getfly xử lý thế nào?",
+    "answerVi": "Khi chuẩn bị gửi đơn, Getfly kiểm tra sản phẩm ở Ecount theo mã hàng. Nếu chưa xác nhận tìm thấy, hệ thống tìm sản phẩm Getfly theo mã và thử gửi dữ liệu danh mục. Không coi bước thử là bảo đảm đã tạo thành công.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn có mặt hàng chưa tạo bên Ecount thì hệ thống có thử gửi danh mục trước không?",
+      "Mặt hàng trên đơn được đối chiếu bằng tên hay mã khi gửi Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5111",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tạo sản phẩm từ một lượt nhập tệp trong Getfly có chắc gửi ngay từng mặt hàng sang Ecount không?",
+    "answerVi": "Không. Luồng gửi sản phẩm bỏ qua bản ghi thuộc lượt tạo có phiên nhập. Không suy ra từng sản phẩm đã được gửi chỉ vì tệp nhập thành công; đối chiếu mã hàng ở Ecount.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập danh mục bằng tệp Getfly có tự đẩy từng sản phẩm mới đi Ecount ngay không?",
+      "Vì sao hàng nhập hàng loạt đã thấy trong Getfly nhưng chưa có trên Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5112",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Mã nhân viên trên đơn Ecount lấy tên người bán hay lấy theo bảng ghép?",
+    "answerVi": "Lấy từ bảng ghép giữa người dùng CRM và mã nhân viên Ecount, dựa trên người phụ trách trên đơn. Nếu không có dòng ghép tương ứng, mã nhân viên có thể để trống; tên giống nhau không được dùng làm phương án dự phòng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên Getfly cùng tên ở Ecount sao mã người bán không tự điền?",
+      "Đổi người tạo có quyết định mã nhân viên Ecount hay theo người phụ trách và cấu hình ghép?"
+    ]
+  },
+  {
+    "id": "vi-5113",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Getfly lấy mã kho Ecount từ kho đã xuất hay từ trường trên đơn?",
+    "answerVi": "Luồng chuẩn bị đơn lấy mã kho từ trường tùy chỉnh đã cấu hình cho Ecount và đọc giá trị của lựa chọn trên đơn. Không lấy phiếu xuất hay kho đã xuất làm nguồn thay thế trong bước này.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Kho xuất Getfly khác kho Ecount, cần kiểm tra trường nào trên đơn?",
+      "Vì sao đơn đã xuất kho nhưng Ecount vẫn thiếu mã kho nhận?"
+    ]
+  },
+  {
+    "id": "vi-5114",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn đã nhập mục kho nhưng mã kho gửi Ecount vẫn trống thì kiểm tra gì?",
+    "answerVi": "Kiểm tra cấu hình có chọn đúng trường đơn hay không, trường còn tồn tại và lựa chọn đã lưu còn khớp một giá trị trong danh sách. Luồng chỉ lấy được mã từ chính giá trị của lựa chọn khớp; không tự suy ra mã từ tên kho nhìn thấy.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Trường kho Ecount đã điền nhưng không ra mã thì đối chiếu danh mục nào?",
+      "Nếu lựa chọn kho đã bị bỏ khỏi trường trên đơn, hệ thống còn biết mã kho Ecount cũ không?"
+    ]
+  },
+  {
+    "id": "vi-5115",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Cấu hình định dạng tỷ giá Ecount phải dùng trường tùy chỉnh loại nào?",
+    "answerVi": "Dùng trường thuộc phân hệ đơn hàng, còn hiệu lực, loại ô nhập văn bản hoặc nhập số. Danh sách chọn hoặc trường từ phân hệ khác không đạt điều kiện kiểm tra lưu cấu hình tỷ giá.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Trường danh sách thả xuống có dùng làm tỷ giá của Ecount được không?",
+      "Chọn ô tỷ giá ở hồ sơ khách thay cho trường đơn hàng có lưu Ecount được không?"
+    ]
+  },
+  {
+    "id": "vi-5116",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Ecount yêu cầu trường loại tiền trên đơn là ô nhập hay danh sách chọn?",
+    "answerVi": "Dùng trường còn hiệu lực của phân hệ đơn hàng, dạng danh sách chọn đúng một giá trị. Ô văn bản và danh sách chọn nhiều giá trị không đáp ứng điều kiện của cấu hình loại tiền.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình loại tiền Ecount có cho chọn nhiều tiền tệ trên một trường không?",
+      "Tại sao dùng ô văn bản cho mã tiền tệ Ecount bị báo không hợp lệ?"
+    ]
+  },
+  {
+    "id": "vi-5117",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao tỷ giá trên đơn không được dùng khi gửi Ecount dù đã nhập giá trị 0?",
+    "answerVi": "Luồng chỉ lấy tỷ giá dương từ trường đã cấu hình. Trường trống, không tìm thấy hoặc giá trị không lớn hơn 0 không trở thành tỷ giá áp dụng; kiểm tra trường còn hiệu lực và giá trị đã lưu trên đúng đơn.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ giá Ecount bằng không có coi như tỷ giá 1 không?",
+      "Nhập tỷ giá âm hay bỏ trống thì Getfly chuyển tỷ giá nào sang Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5118",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn có tỷ giá nhưng chọn VNĐ, Ecount có mặc định nhận thành đơn ngoại tệ không?",
+    "answerVi": "Không nếu đã cấu hình trường loại tiền và giá trị được nhận diện là nội tệ như VNĐ. Lúc đó luồng bỏ thông tin dành cho ngoại tệ dù ô tỷ giá có số. Trường hợp chưa cấu hình loại tiền đi theo quy tắc dự phòng khác.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn VNĐ có tỷ giá sao không được gửi kiểu USD sang Ecount?",
+      "Điền tỷ giá có tự đổi loại tiền của đơn nội tệ khi cấu hình Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-5119",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Chưa cấu hình trường loại tiền Ecount nhưng có tỷ giá dương thì dùng loại tiền gì?",
+    "answerVi": "Trong cách dự phòng khi không cấu hình trường loại tiền, tỷ giá dương làm luồng nhận diện đơn ngoại tệ và dùng USD. Nếu đã cấu hình trường loại tiền nhưng để lựa chọn trống, không áp dụng cách dự phòng này.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount dùng USD dự phòng trong trường hợp nào?",
+      "Chưa đặt trường loại tiền và chọn một trường loại tiền nhưng bỏ trống có cùng cách gửi không?"
+    ]
+  },
+  {
+    "id": "vi-5120",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tiền chiết khấu của dòng Ecount lấy phần trăm trước hay tiền chiết khấu đã ghi trước?",
+    "answerVi": "Luồng giữ tiền chiết khấu đã có. Khi lượng và đơn giá dương, nếu chưa có tiền chiết khấu dương nhưng có phần trăm, tiền giảm dự phòng bằng đơn giá có thuế × số lượng × tỷ lệ chia 100, làm tròn hai chữ số.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ có tỷ lệ chiết khấu trên dòng Getfly thì Ecount tính số tiền giảm thế nào?",
+      "Dòng có cả phần trăm và tiền giảm thì có tự cộng hai mức giảm khi gửi Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-5121",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn giá sau giảm khi gửi Ecount được tính từ thành tiền dòng hay giá ban đầu?",
+    "answerVi": "Khi số lượng và thành tiền dòng sau giảm đều dương, đơn giá có thuế sau giảm bằng thành tiền chia số lượng, làm tròn hai chữ số. Khi không đáp ứng, bước này dùng giá có thuế ban đầu của dòng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount lấy giá sau chiết khấu của một đơn vị từ tổng dòng ra sao?",
+      "Chia thành tiền cho số lượng có phải cách ra giá có thuế sau giảm để gửi Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-5122",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi gửi Ecount, tiền trước thuế và tiền thuế dùng đơn giá trước hay sau chiết khấu?",
+    "answerVi": "Bước dựng dòng chuẩn dùng đơn giá sau chiết khấu để tính hai khoản: tiền trước thuế bằng đơn giá chưa thuế sau giảm nhân lượng; tiền thuế là chênh giữa giá có thuế và chưa thuế sau giảm nhân lượng. Cả hai làm tròn hai chữ số; cấu hình ghép riêng vẫn có thể ảnh hưởng trường đích.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Phần tiền hàng và thuế trên dòng Ecount có lấy theo đơn giá sau giảm không?",
+      "Vì sao đơn giá niêm yết và thành tiền trước thuế gửi Ecount không nhân ra cùng một kết quả?"
+    ]
+  },
+  {
+    "id": "vi-5123",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Thuế Ecount ưu tiên lựa chọn trên đơn hay tỷ lệ mặc định trong phần tích hợp?",
+    "answerVi": "Nếu tìm được lựa chọn thuế của trường đã cấu hình trên đơn, dùng lựa chọn đó. Nếu không có lựa chọn khớp, dùng tỷ lệ mặc định nếu lớn hơn 0. Nếu không có cả hai, luồng không tách giá theo một tỷ lệ thuế mặc định.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn chọn nhóm thuế riêng thì Ecount dùng thuế trên đơn hay thuế cấu hình chung?",
+      "Không chọn mã thuế trên đơn thì Getfly lấy thuế suất nào để gửi Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5124",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tách giá chưa thuế khi gửi Ecount có phải trừ trực tiếp phần trăm khỏi giá đã thuế không?",
+    "answerVi": "Không. Luồng chia giá có thuế cho (100 + tỷ lệ thuế) rồi nhân 100. Ví dụ giá có thuế 110 và tỷ lệ 10% thì giá chưa thuế là 100, không phải 99.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly quy ngược giá có thuế sang giá chưa thuế cho Ecount bằng công thức nào?",
+      "Giá 110 thuế 10 phần trăm thì giá chưa thuế gửi Ecount bằng bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5125",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Bảng ghép trường dòng đơn Ecount mới có cộng với cấu hình chiết khấu cũ không?",
+    "answerVi": "Không. Khi đã có bảng ghép dòng mới, luồng dùng bảng đó. Chỉ khi chưa có bảng mới, hệ thống mới dùng các mục ghép tỷ lệ và tiền chiết khấu cũ làm dự phòng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã thêm một dòng ghép mới, chiết khấu cấu hình cũ còn tự áp sang Ecount không?",
+      "Ecount ưu tiên toàn bộ bảng ghép dòng mới hay luôn hợp nhất với trường chiết khấu cũ?"
+    ]
+  },
+  {
+    "id": "vi-5126",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Tên cột trong bảng ghép dòng Ecount hiển thị khác trên hai hệ thống, lấy nhãn từ đâu?",
+    "answerVi": "Getfly có thể lấy tên trường từ mẫu đơn Ecount của kết nối đang dùng. Nếu không lấy được tên mẫu, danh sách dùng nhãn chuẩn dự phòng. Tên hiển thị thay đổi không tự chứng minh một cột nghiệp vụ đã đổi cách tính.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên cột mẫu Ecount không tải được có làm mất hẳn danh sách trường để ghép không?",
+      "Tại sao tài khoản Ecount của hai cửa hàng hiển thị tên trường dòng khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-5127",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Một hàng ghép dòng đơn Ecount chỉ chọn bên Getfly mà chưa điền bên Ecount có lưu được không?",
+    "answerVi": "Giao diện kiểm tra cả hai phía của từng hàng ghép dòng. Bỏ hàng dở hoặc chọn đủ trường nguồn và trường đích rồi lưu; đừng chỉ dựa vào hàng đã xuất hiện trong bảng để cho rằng cấu hình đã được áp dụng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu trường đích ở một dòng ghép Ecount có bị chặn cập nhật không?",
+      "Tại sao đã chọn trường Getfly rồi mà bảng ghép dòng Ecount vẫn báo thiếu?"
+    ]
+  },
+  {
+    "id": "vi-5128",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trường tùy chỉnh đã ghép sang Ecount bị xóa, khách, sản phẩm và đơn có xử lý giống nhau không?",
+    "answerVi": "Không. Khi nhánh ghép trường đang chạy mà không còn tìm được trường nguồn, luồng khách hoặc đơn có thể dừng; luồng gửi sản phẩm bỏ qua dòng ghép đó và tiếp tục. Rà đúng nhóm cấu hình và lưu lại trường còn hiệu lực.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa trường tùy chỉnh đã ghép có làm cả đơn Ecount ngừng gửi không?",
+      "Cùng mất trường ghép, sao danh mục hàng vẫn gửi Ecount còn đơn hoặc khách thì không?"
+    ]
+  },
+  {
+    "id": "vi-5129",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thể xem kết quả gửi đơn sang Ecount ở đâu trong Getfly?",
+    "answerVi": "Khi nhận phản hồi và ghi được kết quả, phần trao đổi trên đơn có thể hiện thành công hoặc thất bại, số phiếu, số dòng và lỗi từng dòng nếu có. Đối chiếu với chứng từ bên Ecount trước khi gửi lại.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount trả lỗi dòng nào thì xem ở đâu trên đơn Getfly?",
+      "Có cách kiểm tra kết quả đẩy đơn sang Ecount mà không cần đoán theo trạng thái duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-5130",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Trạng thái",
+    "questionVi": "Có dòng Ecount thành công và dòng thất bại thì cả lượt được ghi thành công không?",
+    "answerVi": "Không. Phần tóm tắt chỉ coi lần gửi thành công khi có ít nhất một mục thành công và không có mục thất bại. Kết quả hỗn hợp cần rà từng dòng; không coi nhãn thất bại là bằng chứng chưa có bất kỳ phiếu nào.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount báo một dòng OK, một dòng lỗi thì Getfly kết luận cả đơn thế nào?",
+      "Tóm tắt đẩy đơn thất bại có thể kèm số phiếu hoặc dòng đã xử lý không?"
+    ]
+  },
+  {
+    "id": "vi-5131",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Không thấy bình luận kết quả Ecount thì có chắc Getfly chưa từng gửi đơn không?",
+    "answerVi": "Chưa chắc. Nhánh không nhận được phản hồi có thể lưu kết quả ở dữ liệu xử lý rồi dừng trước bước thêm trao đổi lên đơn. Kiểm tra trạng thái phù hợp, lịch sử xử lý và chứng từ bên Ecount; không gửi lặp ngay chỉ vì thiếu bình luận.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn không có thông báo Ecount có thể do chưa nhận phản hồi không?",
+      "Không có ghi chú đẩy đơn thì đã đủ kết luận chưa gọi sang Ecount chưa?"
+    ]
+  },
+  {
+    "id": "vi-5132",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Số tiền chiết khấu quy USD gửi Ecount được lấy tỷ giá nào?",
+    "answerVi": "Nếu đã chọn đơn ngoại tệ và có tỷ giá dương từ trường đơn, số tiền chiết khấu quy đổi lấy tiền chiết khấu của dòng chia tỷ giá, làm tròn hai chữ số. Nếu không có tỷ giá dương hoặc không có tiền giảm dương, không tạo giá trị quy đổi theo nhánh đó.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount lấy tiền giảm VNĐ chia tỷ giá để ra chiết khấu USD như thế nào?",
+      "Không có tỷ giá trên đơn thì trường chiết khấu ngoại tệ Ecount được tính không?"
+    ]
+  },
+  {
+    "id": "vi-5133",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu chưa có thành tiền dòng dương, số tiền ngoại tệ chuẩn gửi Ecount có dự phòng không?",
+    "answerVi": "Trong nhánh tính từ thành tiền dòng, nếu không có thành tiền dương thì lấy giá có thuế ban đầu nhân số lượng. Chỉ khi còn số tiền dương và có tỷ giá dương mới chia tỷ giá và làm tròn hai chữ số. Cấu hình trường ngoại tệ khác có thể dùng cách tính riêng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Số tiền ngoại tệ của dòng Ecount tính sao khi Getfly chưa có thành tiền dòng?",
+      "Thành tiền dòng trống mà đã có đơn giá và số lượng thì có nguồn dự phòng khi quy đổi Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-5134",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Giá chưa thuế trước giảm và giá chưa thuế sau giảm có phải cùng lựa chọn khi ghép dòng Ecount không?",
+    "answerVi": "Không. Cấu hình nguồn phân biệt đơn giá chưa thuế trước chiết khấu với đơn giá chưa thuế sau chiết khấu. Chọn nguồn phù hợp với ý nghĩa của cột Ecount; chỉ thay tên trường không làm hai giá trị trở thành một.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ghép cột giá Ecount nên chọn đơn giá gốc hay giá sau chiết khấu tùy gì?",
+      "Ecount có thể lấy riêng hai loại đơn giá chưa thuế từ Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5135",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày điền sang dòng đơn Ecount mặc định lấy theo ngày giao hay ngày đơn Getfly?",
+    "answerVi": "Luồng dòng đơn chuẩn dùng ngày ghi trên đơn Getfly. Nguồn dành cho ghép tùy chọn ngày giao ở dòng cũng được cấp từ ngày đơn trong luồng đã đối chiếu; không mặc định lấy ngày giao thực tế.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao cột ngày giao trên Ecount lại trùng ngày ghi đơn Getfly?",
+      "Getfly gửi ngày lệnh giao hàng hay ngày đơn khi ghép trường ngày ở Ecount?"
+    ]
+  },
+  {
+    "id": "vi-5136",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao mở đơn mua Getfly không thấy nút Tạo hóa đơn điện tử giống đơn bán?",
+    "answerVi": "Nút đang được đối chiếu thuộc chi tiết đơn bán và chỉ hiện khi có cấu hình nhà cung cấp đủ điều kiện. Không dùng việc không thấy nút ở đơn mua để kết luận kết nối của đơn bán bị lỗi.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo hóa đơn điện tử từ đơn mua có cùng menu với đơn bán Getfly không?",
+      "Đổi từ đơn bán sang đơn mua thì vì sao menu hóa đơn điện tử biến mất?"
+    ]
+  },
+  {
+    "id": "vi-5137",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Đơn bán đang chờ duyệt có thấy nhà cung cấp hóa đơn điện tử không?",
+    "answerVi": "Danh sách chỉ hiện nhà cung cấp đang kết nối và được phép tạo trên đơn chờ duyệt. Nếu có nhiều nhà cung cấp, cấu hình được xét cho từng bên; bên cho phép không mở nút thay cho bên khác.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Một nhà cung cấp xuất được trên đơn chờ duyệt, vì sao nhà cung cấp khác không hiện?",
+      "Tùy chọn lập hóa đơn điện tử trước duyệt áp dụng theo từng kết nối hay chung cho tất cả?"
+    ]
+  },
+  {
+    "id": "vi-5138",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao thấy lựa chọn VNPay Invoice trên đơn nhưng bấm tạo vẫn báo không có quyền?",
+    "answerVi": "Điều kiện hiển thị trên đơn và điều kiện thao tác không giống nhau. Luồng VNPay Invoice kiểm tra kết nối, khả năng duyệt đơn bán của người thao tác và trạng thái phù hợp với cấu hình xử lý đơn chờ. Nhờ quản trị đối chiếu quyền của đúng người và đúng đơn.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy nút lập hóa đơn VNPay có đồng nghĩa có quyền lập không?",
+      "VNPay Invoice hiện trên danh sách nhưng tạo bị từ chối, cần kiểm tra quyền nào?"
+    ]
+  },
+  {
+    "id": "vi-5139",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Trạng thái",
+    "questionVi": "VNPay Invoice chỉ kiểm tra thứ tự trạng thái như danh sách trên giao diện hay kiểm tra chính xác Đã duyệt?",
+    "answerVi": "Khi không bật cho phép tạo lúc chờ duyệt, bước tạo hóa đơn VNPay đã đối chiếu kiểm tra chính xác đơn ở trạng thái Đã duyệt. Giao diện có thể hiển thị lựa chọn theo điều kiện rộng hơn. Nếu nút có nhưng thao tác bị từ chối, kiểm tra trạng thái và quyền trên đơn.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn VNPay qua Đã duyệt rồi mà nút lập hóa đơn còn hiện, tại sao vẫn bị chặn?",
+      "Trạng thái cao hơn Đã duyệt trên danh sách có mặc định lập hóa đơn VNPay được không?"
+    ]
+  },
+  {
+    "id": "vi-5140",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Biểu mẫu hóa đơn điện tử lấy tên người mua và tên công ty cùng một chỗ không?",
+    "answerVi": "Khi mở biểu mẫu từ đơn bán, tên người mua được điền từ tên liên hệ trên đơn, còn tên công ty từ tên hồ sơ khách trên đơn. Hai ô có thể khác nhau hoặc một ô trống; Kiểm tra lại dữ liệu trước khi gửi.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên liên hệ và tên công ty trên hóa đơn Getfly khác nhau thì đang lấy từ đâu?",
+      "Tại sao hồ sơ có công ty nhưng ô người mua trên biểu mẫu hóa đơn điện tử lại trống?"
+    ]
+  },
+  {
+    "id": "vi-5141",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Biểu mẫu hóa đơn điện tử của đơn bán tự điền thông tin liên hệ nào?",
+    "answerVi": "Biểu mẫu lấy địa chỉ, điện thoại, email và mã số thuế đang có trong dữ liệu đơn bán, bên cạnh người mua và công ty. Các giá trị này là bản điền ban đầu để người thao tác đối chiếu, không phải xác nhận nhà cung cấp đã nhận hóa đơn.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở ngăn hóa đơn Getfly thì địa chỉ, email và mã số thuế được điền từ dữ liệu nào?",
+      "Email trên biểu mẫu lập hóa đơn lấy ở đâu trong chi tiết đơn bán?"
+    ]
+  },
+  {
+    "id": "vi-5142",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nút Cập nhật trên hóa đơn điện tử của nhà cung cấp cũ có giống Tạo hóa đơn gốc không?",
+    "answerVi": "Không. Khi nhà cung cấp đang mở trùng với nhà cung cấp của hóa đơn đã liên kết trên đơn, biểu mẫu gửi theo luồng hóa đơn thay thế. Nếu không trùng, giao diện chuẩn bị yêu cầu lập hóa đơn gốc cho bên đang chọn. Cần đối chiếu hóa đơn hiện có trước khi thao tác.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở lại cùng nhà cung cấp sao nút hóa đơn hiện Cập nhật thay vì Tạo?",
+      "Cập nhật hóa đơn trên Getfly dùng luồng thay thế hay chỉ sửa nội dung nháp?"
+    ]
+  },
+  {
+    "id": "vi-5143",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "VNPay Invoice mặc định chọn hóa đơn giá trị gia tăng hay hóa đơn từ máy tính tiền?",
+    "answerVi": "Biểu mẫu Getfly mặc định chọn hóa đơn giá trị gia tăng khi mở VNPay. Người dùng có thể chọn hóa đơn từ máy tính tiền; ứng dụng gửi loại đã chọn và dùng luồng tương ứng. Đây là mặc định của phần mềm, không phải lời khuyên chọn loại hóa đơn.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở VNPay Invoice mà chưa đổi loại thì mặc định tạo loại hóa đơn nào?",
+      "Getfly có tách hai lựa chọn VAT và hóa đơn từ máy tính tiền cho VNPay không?"
+    ]
+  },
+  {
+    "id": "vi-5144",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Hàng tặng trên đơn bán có được gửi vào dữ liệu lập hóa đơn điện tử không?",
+    "answerVi": "Biểu mẫu gộp danh sách dòng hàng và quà tặng rồi gửi dữ liệu từng dòng, gồm số lượng, giá, chiết khấu và thuế nếu có. Đây là đầu vào của yêu cầu; không tự kết luận mọi nhà cung cấp hiển thị hoặc xử lý quà tặng giống nhau.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn điện tử có nhận dòng hàng tặng của Getfly không hay chỉ hàng bán?",
+      "Quà tặng trên đơn đưa vào danh sách lập hóa đơn theo luồng nào?"
+    ]
+  },
+  {
+    "id": "vi-5145",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Đổi số lượng hoặc giá một dòng trên ngăn hóa đơn điện tử thì phần thuế dòng tính trên giá nào?",
+    "answerVi": "Ở phép tính trên biểu mẫu, tiền gốc là số lượng × đơn giá. Nếu có chiết khấu phần trăm dương thì tính theo phần trăm; nếu không dùng khoản giảm tiền đang nhập. Thuế dòng bằng thuế suất nhân phần tiền còn lại sau giảm, trước khi cộng vào thành tiền dòng.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngăn hóa đơn điện tử tính chiết khấu và thuế dòng theo thứ tự nào?",
+      "Tiền thuế của một mặt hàng trong form hóa đơn Getfly được tính trước hay sau giảm tiền dòng?"
+    ]
+  },
+  {
+    "id": "vi-5146",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Biểu mẫu hóa đơn Getfly có cộng cước vận chuyển vào cơ sở tính thuế trước không?",
+    "answerVi": "Tùy cách đặt phí dịch vụ trước hay sau thuế. Khi đặt phí trước thuế, giá trị vận chuyển được cộng vào cơ sở tính tiếp. Khi đặt sau, phí vẫn cộng vào tổng thanh toán nhưng không đi vào bước tính thuế phía trước của biểu mẫu.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tùy chọn phí dịch vụ sau VAT làm đổi cơ sở tính thuế trên ngăn hóa đơn thế nào?",
+      "Phí vận chuyển có luôn đi vào số tiền tính VAT ở cửa sổ lập hóa đơn Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5147",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Chọn chiết khấu sau VAT trong ngăn hóa đơn ảnh hưởng cách tính phần trăm thế nào?",
+    "answerVi": "Khi chiết khấu sau VAT, biểu mẫu tính thuế trên cơ sở chưa giảm; phần trăm chiết khấu tính trên cơ sở cộng tiền thuế. Nếu chiết khấu trước VAT, phần trăm giảm tính trước và thuế tính sau khi trừ giảm. Đây là phép tính của biểu mẫu.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cùng tỷ lệ giảm mà đổi chiết khấu trước và sau VAT trong cửa sổ hóa đơn ra số tiền khác?",
+      "Chiết khấu sau thuế trên form hóa đơn tính phần trăm trên tiền đã có thuế hay chưa thuế?"
+    ]
+  },
+  {
+    "id": "vi-5148",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Phí lắp đặt theo tỷ lệ trên biểu mẫu hóa đơn có thể tính sau chiết khấu không?",
+    "answerVi": "Có. Khi phí lắp đặt được nhập theo phần trăm, biểu mẫu lấy cơ sở đang tính; nếu chọn tính sau chiết khấu, cơ sở này được trừ đi số tiền giảm trước khi nhân tỷ lệ. Phí lắp đặt vẫn được cộng khi tính tổng thanh toán.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Phí lắp đặt trên ngăn hóa đơn nhân tỷ lệ trên số tiền trước giảm hay sau giảm?",
+      "Chọn lắp đặt sau chiết khấu thay đổi phép tính nào của cửa sổ hóa đơn?"
+    ]
+  },
+  {
+    "id": "vi-5149",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Mã số thuế để trống khi lập hóa đơn gốc BKAV thì Getfly có dùng mã của hồ sơ khách không?",
+    "answerVi": "Trong luồng lập hóa đơn gốc BKAV, nếu mã số thuế người thao tác gửi không có giá trị, hệ thống dùng mã số thuế từ hồ sơ khách liên kết nếu có. Kiểm tra thông tin hiển thị hoặc dữ liệu gửi trước khi xác nhận hóa đơn.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "BKAV lấy mã số thuế từ ô trên hóa đơn hay từ hồ sơ khách khi ô điền trống?",
+      "Hóa đơn BKAV có thể tự lấy mã thuế đã lưu trên khách Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5150",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Nếu yêu cầu lập hóa đơn gốc BKAV không chỉ định ký hiệu thì lấy ký hiệu ở đâu?",
+    "answerVi": "Luồng sử dụng ký hiệu từ yêu cầu nếu được cung cấp. Khi không có trường ký hiệu trong yêu cầu, hệ thống dùng ký hiệu đã lưu trong kết nối BKAV. Cần so cấu hình kết nối nếu ký hiệu thực tế không như dự kiến.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ký hiệu hóa đơn mặc định BKAV trên Getfly lấy từ cấu hình nào?",
+      "Không gửi ký hiệu riêng cho hóa đơn gốc BKAV thì Getfly dùng mục nào thay thế?"
+    ]
+  },
+  {
+    "id": "vi-5151",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lập hóa đơn điện tử báo lỗi thì có xem được trường nào cần sửa trước khi đóng cửa sổ không?",
+    "answerVi": "Với phản hồi có lỗi theo trường, biểu mẫu giữ cửa sổ mở và điền các lỗi tương ứng ở dữ liệu đang sửa. Khi thành công, cửa sổ đóng và tải lại chi tiết đơn. Nếu không có lỗi rõ theo trường, đối chiếu kết nối, quyền và dữ liệu của đúng nhà cung cấp.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm tạo hóa đơn lỗi có tự đóng ngăn và lưu đơn không?",
+      "Phản hồi lỗi của nhà cung cấp hóa đơn trên Getfly có gắn vào ô sai không?"
+    ]
+  },
+  {
+    "id": "vi-5152",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có thể xem lại mã tra cứu hóa đơn điện tử đã liên kết trên chi tiết đơn bán ở đâu?",
+    "answerVi": "Mở phần xem hóa đơn của đơn bán. Khi hóa đơn đã liên kết có dữ liệu tương ứng, màn hình có thể hiện nhà cung cấp, trạng thái, mã tra cứu và bản xem. Có mã tra cứu hay bản xem không tự thay cho việc đối soát trạng thái chính thức ở bên phát hành.",
+    "tags": [
+      "Hóa đơn điện tử",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã tra cứu hóa đơn điện tử của đơn Getfly tìm ở phần xem nào?",
+      "Đơn đã có hóa đơn thì xem mã và trạng thái nhà cung cấp ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5153",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Kéo đơn Haravan có tự cập nhật tên, ảnh và giá niêm yết của sản phẩm đã có không?",
+    "answerVi": "Nếu tìm được sản phẩm theo mã nguồn, luồng dùng lại và không ghi đè tên, ảnh hay giá niêm yết trên danh mục. Khi chưa có, hệ thống có thể tạo sản phẩm từ dữ liệu dòng hàng. Giá của dòng đơn vẫn lấy theo dữ liệu Haravan.",
+    "tags": [
+      "Haravan",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa tên hàng Haravan rồi kéo lại đơn có sửa danh mục Getfly không?",
+      "Hàng Haravan đã có trong CRM thì đồng bộ đơn có đè giá niêm yết không?"
+    ]
+  },
+  {
+    "id": "vi-5154",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Không có thông tin nguồn đơn bên Haravan thì Getfly lấy nguồn nào?",
+    "answerVi": "Luồng ưu tiên dữ liệu nguồn do Haravan gửi, sau đó thử tên nguồn thay thế. Nếu không có cả hai, dùng Haravan làm mặc định. Khi chưa có danh mục nguồn tương ứng, Getfly có thể tạo để gắn cho đơn.",
+    "tags": [
+      "Haravan",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Haravan không gửi kênh bán thì đơn Getfly hiện nguồn gì?",
+      "Chưa có danh mục nguồn Haravan trong Getfly thì đơn được gắn nguồn ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5155",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn Haravan đã xác nhận có được tự coi là Đã duyệt trong Getfly không?",
+    "answerVi": "Không sao chép trạng thái duyệt từ Haravan. Đơn mới vào quy trình đơn bán Getfly ở trạng thái chờ duyệt; bước sau chỉ tự duyệt nếu phù hợp quy tắc nội bộ, chẳng hạn khi không dùng quy trình duyệt đơn.",
+    "tags": [
+      "Haravan",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Lấy đơn Haravan đã xác nhận mà ở Getfly vẫn Chờ duyệt vì sao?",
+      "Công tắc quy trình duyệt Getfly ảnh hưởng đơn mới từ Haravan thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5156",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Khoản thu Haravan đã ghi thành công có cập nhật tiền đã thanh toán trên đơn Getfly không?",
+    "answerVi": "Khi bản ghi thanh toán được tạo, Getfly tính lại số đã thanh toán từ các khoản hợp lệ của đơn. Nếu có khách được liên kết, khoản này còn đi qua bước xử lý công nợ theo quy tắc chung. Điều đó không xác nhận đã tạo phiếu thu Quỹ.",
+    "tags": [
+      "Haravan",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn Haravan có giao dịch thu mới thì tiền đã trả trên Getfly lấy từ đâu?",
+      "Có khoản thanh toán Haravan trên đơn có phải đã có phiếu thu Quỹ không?"
+    ]
+  },
+  {
+    "id": "vi-5157",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Vì sao đơn thường Nhanh.vn v3 có khách là công ty nhưng người đặt lại là liên hệ cá nhân?",
+    "answerVi": "Khi tạo hồ sơ từ đơn thường, nếu khách nguồn có tên doanh nghiệp, thông tin doanh nghiệp dùng cho hồ sơ khách và thông tin cá nhân dùng cho liên hệ. Nếu đã tìm được khách theo mã nguồn, Getfly dùng lại hồ sơ thay vì tự thay tên.",
+    "tags": [
+      "Nhanh.vn",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên doanh nghiệp và người mua Nhanh.vn v3 được đưa vào hai mục nào?",
+      "Đơn Nhanh.vn v3 có thông tin công ty thì Getfly tạo khách tổ chức hay lấy tên người đặt?"
+    ]
   }
 ]
