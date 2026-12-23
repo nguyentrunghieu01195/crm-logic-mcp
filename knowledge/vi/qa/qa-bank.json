@@ -1558,5 +1558,19 @@
       "biểu mẫu",
       "phân biệt khái niệm"
     ]
+  },
+  {
+    "id": "vi-121",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Thứ tự ưu tiên trong khi áp dụng chính sách giá là gì?",
+    "answerVi": "Trước tiên, chính sách giá phải đang kích hoạt, còn hiệu lực, trong thời gian áp dụng, khớp nhân viên áp dụng, khớp đối tượng khách hàng và điều kiện giá trị đơn hàng (nếu có). Khi nhiều chính sách cùng thỏa mãn, hệ thống xét theo thứ tự ưu tiên: (1) Chính sách theo từng sản phẩm cụ thể > Chính sách giảm giá chung cho tất cả sản phẩm hoặc theo nhóm sản phẩm; (2) Trong chính sách theo sản phẩm: Áp dụng cho mọi số lượng > Áp dụng theo điều kiện số lượng; (3) Theo đối tượng áp dụng: Tổng giá trị đơn hàng > Khách hàng cụ thể > Nhóm khách hàng > Toàn bộ khách hàng (nếu đơn chưa chọn khách thì chỉ xét loại toàn bộ khách hàng); (4) Nếu vẫn trùng cùng cấp thì ưu tiên dòng chi tiết chính sách tạo mới hơn. Nếu dòng chính sách có chiết khấu phần trăm lớn hơn 0 thì ưu tiên dùng chiết khấu phần trăm và bỏ chiết khấu tiền mặt; không có chính sách nào khớp thì dùng giá bán và chiết khấu mặc định của sản phẩm.",
+    "tags": [
+      "chính sách giá",
+      "thứ tự ưu tiên",
+      "đơn hàng bán",
+      "chiết khấu",
+      "sản phẩm"
+    ]
   }
 ]
