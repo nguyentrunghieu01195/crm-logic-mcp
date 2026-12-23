@@ -8799,7 +8799,7 @@
     "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
     "questionType": "Cài đặt",
     "questionVi": "Đã kết nối KiotViet nhưng chỉ muốn đồng bộ khách, không đồng bộ đơn thì được không?",
-    "answerVi": "Có. Cấu hình của gian hàng có lựa chọn đồng bộ khách hàng và đồng bộ đơn riêng. Nếu chỉ bật phần khách thì sự kiện khách vẫn được tiếp nhận theo phần đó, còn sự kiện hóa đơn không đi qua chế độ tạo đơn chưa bật.",
+    "answerVi": "Có hai công tắc khác nhau theo gian hàng: nhận thay đổi khách và nhận hóa đơn. Chỉ bật nhận khách không tự bật luồng nhận hóa đơn. Khi tắt một công tắc, đối chiếu lại cả danh sách đăng ký của gian hàng; một lượt Đồng bộ ngay là luồng xử lý hóa đơn riêng.",
     "tags": [
       "KiotViet",
       "đồng bộ khách",
@@ -17041,7 +17041,7 @@
     "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
     "questionType": "Tự động hóa",
     "questionVi": "Vì sao bấm “Đồng bộ ngay” KiotViet mà chưa thấy đơn trong Getfly?",
-    "answerVi": "“Đồng bộ ngay” đưa yêu cầu lấy hóa đơn từ cửa hàng KiotViet đã chọn vào hàng chờ xử lý, theo ngày bắt đầu và ngày kết thúc bạn chọn. Thông báo tiếp nhận chưa có nghĩa là đơn đã được tạo trong Getfly. Khi kiểm tra lại, đối chiếu đúng cửa hàng, khoảng ngày và mã hóa đơn.",
+    "answerVi": "Đồng bộ ngay ghi nhận yêu cầu lấy hóa đơn của đúng gian hàng theo khoảng ngày mua; chưa xác nhận đơn đã được tạo. So mã hóa đơn và chi nhánh, rồi kiểm tra bộ lọc vận đơn, dữ liệu mặt hàng và đơn đã có. Nếu đơn đã có, hãy đối soát khoản thanh toán riêng; lần lấy lại hóa đơn thường không tự bù khoản còn thiếu.",
     "tags": [
       "kiotviet",
       "đồng bộ thủ công",
@@ -17049,7 +17049,8 @@
     ],
     "alternativeQuestionsVi": [
       "Tải đơn KiotViet báo thành công sao Getfly chưa có đơn?",
-      "Bấm đồng bộ KiotViet có lên đơn ngay không?"
+      "Bấm đồng bộ KiotViet có lên đơn ngay không?",
+      "Vì sao đồng bộ KiotViet thành công nhưng chưa thấy đơn?"
     ]
   },
   {
@@ -17057,7 +17058,7 @@
     "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
     "questionType": "Nguồn tạo",
     "questionVi": "Khi nhập khách từ KiotViet, Getfly ưu tiên mã khách hay số điện thoại?",
-    "answerVi": "Getfly dò mã khách trước. Chỉ khi không tìm được theo mã, hệ thống mới đối chiếu theo số điện thoại hoặc email tùy thiết lập. Nếu đã khớp theo mã, dữ liệu KiotViet chỉ bổ sung số điện thoại, email và địa chỉ đang trống, không ghi đè ba thông tin đã có.",
+    "answerVi": "Trong luồng đồng bộ nền, Getfly dò mã trước. Nếu chưa khớp, thử điện thoại hoặc email theo thiết lập. Trước khi tạo mới còn rà email và số điện thoại đã chuẩn hóa; nếu hai trường ở bước rà này khớp hai hồ sơ khác nhau, kết quả theo điện thoại được giữ lại. Khi khớp theo mã, chỉ điền điện thoại, email và địa chỉ thanh toán đang trống, đồng thời có thể bổ sung nhóm.",
     "tags": [
       "kiotviet",
       "khách hàng",
@@ -17065,7 +17066,8 @@
     ],
     "alternativeQuestionsVi": [
       "Khách Kiot đã có cùng mã thì có tạo thêm khách không?",
-      "Chọn dò khách Kiot qua email thì có bỏ qua mã khách không?"
+      "Chọn dò khách Kiot qua email thì có bỏ qua mã khách không?",
+      "KiotViet tìm khách theo mã hay số điện thoại trước?"
     ]
   },
   {
@@ -17073,7 +17075,7 @@
     "moduleNameVi": "Ma trận tích hợp và đồng bộ dữ liệu",
     "questionType": "Trạng thái",
     "questionVi": "Hủy hóa đơn bên KiotViet có hủy đơn đã đồng bộ trong Getfly không?",
-    "answerVi": "Nếu cửa hàng đã bật nhận hóa đơn từ KiotViet, khi nhận hóa đơn đã hủy Getfly sẽ tìm và thử hủy đơn tương ứng đang có. Nếu không tìm thấy đơn tương ứng, Getfly không tạo một đơn mới chỉ để ghi nhận hóa đơn đã hủy. Hãy đối chiếu mã và trạng thái trên Getfly trước khi coi đơn đã hủy ở cả hai bên.",
+    "answerVi": "Khi luồng nhận hóa đơn hoặc Đồng bộ ngay xử lý hóa đơn đã hủy, Getfly tìm và thử hủy đơn tương ứng theo điều kiện hủy của CRM. Nếu không có đơn khớp, không lập một đơn hủy mới. Đối chiếu mã và trạng thái thực tế; không mặc định đơn đã hủy, phiếu kho đã đảo hoặc tiền đã hoàn.",
     "tags": [
       "kiotviet",
       "hủy hóa đơn",
@@ -17081,7 +17083,8 @@
     ],
     "alternativeQuestionsVi": [
       "Đơn KiotViet vừa hủy thì Getfly xử lý ra sao?",
-      "Getfly chưa có đơn mà Kiot báo hóa đơn hủy thì có sinh đơn mới không?"
+      "Getfly chưa có đơn mà Kiot báo hóa đơn hủy thì có sinh đơn mới không?",
+      "Hủy hóa đơn KiotViet có hủy đơn Getfly không?"
     ]
   },
   {
@@ -48578,6 +48581,951 @@
     "alternativeQuestionsVi": [
       "Lưu khi tạo hoặc cập nhật đơn hàng mua thì CRM xác thực mục phương thức thanh toán như thế nào?",
       "Nhập phương thức thanh toán thế nào để hợp lệ ở bước tạo hoặc cập nhật đơn hàng mua?"
+    ]
+  },
+  {
+    "id": "vi-5001",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "KiotViet có đồng bộ toàn bộ danh mục sản phẩm sang Getfly không?",
+    "answerVi": "Luồng KiotViet đã đối chiếu không có đồng bộ danh mục sản phẩm riêng. Khi xử lý hóa đơn, Getfly tìm sản phẩm bằng mã hàng trên từng dòng. Nếu chưa có, hệ thống có thể tạo sản phẩm từ mã, tên và giá của dòng đó. Mặt hàng chưa xuất hiện trên hóa đơn không tự được lấy về theo luồng này.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet có đồng bộ sản phẩm không?",
+      "Mặt hàng chưa từng bán bên KiotViet có tự sang Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5002",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi tên hoặc giá sản phẩm KiotViet rồi đồng bộ hóa đơn, danh mục Getfly có bị ghi đè không?",
+    "answerVi": "Không theo luồng nhập hóa đơn. Nếu tìm thấy mã hàng, Getfly dùng lại sản phẩm hiện có. Số lượng, giá và chiết khấu của hóa đơn đi vào dòng đơn, không dùng để sửa tên hay giá niêm yết trong danh mục Getfly.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Giá trên hóa đơn KiotViet mới có sửa giá sản phẩm gốc trong CRM không?",
+      "Đổi tên mặt hàng ở KiotViet có làm đổi tên thành phẩm đã có trên Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5003",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai mặt hàng KiotViet giống tên nhưng khác mã thì Getfly ghép theo tên hay mã?",
+    "answerVi": "Getfly dò theo mã sản phẩm trên từng dòng hóa đơn, không dò trùng tên ở bước này. Nếu mã khác và chưa có bản ghi khớp, hệ thống có thể tạo mặt hàng mới dù tên giống nhau.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ghép sản phẩm trên hóa đơn KiotViet dựa vào tên hay mã hàng?",
+      "Tên sản phẩm giống nhau mà mã KiotViet khác thì CRM có lấy chung sản phẩm không?"
+    ]
+  },
+  {
+    "id": "vi-5004",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sản phẩm mới tạo từ hóa đơn KiotViet có mang theo đơn vị tính, thuế danh mục và biến thể không?",
+    "answerVi": "Ở bước tạo sản phẩm từ hóa đơn, chỉ thấy lấy mã, tên và giá. Không thấy bước sao chép đơn vị tính, thuế danh mục hay biến thể. Không nên coi sản phẩm được tạo theo hóa đơn là bản sao đầy đủ của danh mục KiotViet.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Màu và kích cỡ KiotViet có biến thành phân loại Getfly khi nhận hóa đơn không?",
+      "Sản phẩm sinh từ đơn KiotViet có sao chép luôn tất cả thuộc tính danh mục không?"
+    ]
+  },
+  {
+    "id": "vi-5005",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thấy mục cập nhật sản phẩm trong danh sách webhook KiotViet có chắc Getfly đã đồng bộ danh mục không?",
+    "answerVi": "Không. Tên hiển thị chỉ mô tả loại thông báo và không chứng minh Getfly đăng ký hoặc xử lý loại đó. Luồng tích hợp đã đối chiếu xử lý thông báo thay đổi khách và hóa đơn; sản phẩm được tra hoặc tạo khi xử lý hóa đơn.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách thông báo KiotViet hiện loại sản phẩm cập nhật thì đã bật nhận danh mục chưa?",
+      "Thấy webhook sản phẩm KiotViet có đồng nghĩa đổi giá hàng tự về CRM không?"
+    ]
+  },
+  {
+    "id": "vi-5006",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hóa đơn KiotViet có mặt hàng mới thiếu tên hoặc Getfly đã chạm hạn mức sản phẩm thì sao?",
+    "answerVi": "Khi chưa có mã hàng tương ứng, luồng có thể phải tạo sản phẩm trước. Tên sản phẩm là điều kiện tạo và danh mục phải còn hạn mức. Kiểm tra tên hàng trên chứng từ nguồn và hạn mức trước khi đồng bộ lại.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu tên mặt hàng KiotViet có thể cản tạo đơn Getfly không?",
+      "Vì sao hóa đơn KiotViet có mã hàng lần đầu gặp không về khi danh mục đã đầy?"
+    ]
+  },
+  {
+    "id": "vi-5007",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "KiotViet xóa khách hàng thì Getfly có tự xóa hồ sơ tương ứng không?",
+    "answerVi": "Không thấy luồng tích hợp này xử lý việc xóa hồ sơ Getfly từ thông báo xóa khách ở KiotViet. Loại thông báo có thể hiện trong danh sách miền KiotViet nhưng không phải bằng chứng đã được Getfly xử lý. Kiểm tra hồ sơ hai bên trước khi thay đổi dữ liệu.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa khách ở KiotViet có kéo theo xóa hồ sơ CRM không?",
+      "Sự kiện xóa khách KiotViet có tự làm mất khách trên Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5008",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tắt nhận thay đổi khách KiotViet nhưng vẫn nhập hóa đơn, sao khách có thể vẫn được tạo?",
+    "answerVi": "Nhận thông báo khách là một luồng riêng. Trong lúc xử lý hóa đơn, Getfly vẫn có thể tìm hoặc tạo khách gắn với đơn nếu hóa đơn có khách nguồn đủ dữ liệu. Tắt nhận thông báo khách không có nghĩa luồng hóa đơn không bao giờ tạo khách.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa bật nhận khách KiotViet sao hóa đơn về lại có khách mới?",
+      "Tắt thông báo khách của KiotViet có tắt luôn việc tạo khách theo hóa đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5009",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bật nhận thay đổi khách KiotViet có tự nạp lại toàn bộ danh bạ khách cũ không?",
+    "answerVi": "Không thấy thao tác bật này tự nhập toàn bộ khách cũ. Nó đăng ký nhận thay đổi khách; còn Đồng bộ ngay theo khoảng ngày lấy hóa đơn. Khách cũ có thể được tra hoặc tạo khi một hóa đơn có thông tin khách được xử lý.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật tích hợp khách có lập tức kéo hết khách KiotViet tháng trước không?",
+      "Nút đồng bộ theo thời gian có nhập hàng loạt danh bạ KiotViet cũ không?"
+    ]
+  },
+  {
+    "id": "vi-5010",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hóa đơn KiotViet ghi tên và số điện thoại nhưng không có mã khách nguồn thì có gắn hồ sơ Getfly không?",
+    "answerVi": "Trong luồng xử lý hóa đơn đã đối chiếu, khi không có định danh khách từ KiotViet, Getfly không chạy bước tra hoặc tạo hồ sơ khách theo hóa đơn. Có thể có đơn nhưng không gắn được hồ sơ; kiểm tra khách trên hóa đơn nguồn thay vì dò riêng theo tên ghi trên đơn.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn KiotViet về nhưng khách vãng lai vẫn không được ghép hồ sơ, cần xem gì?",
+      "Chỉ có tên khách trên hóa đơn KiotViet có đủ để Getfly tìm và gắn hồ sơ không?"
+    ]
+  },
+  {
+    "id": "vi-5011",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu mã khách KiotViet trùng với hồ sơ đã có nhưng số điện thoại khác thì Getfly lấy hồ sơ nào?",
+    "answerVi": "Trong luồng xử lý nền, mã khách được ưu tiên. Nếu khớp mã, Getfly dùng hồ sơ đó; chỉ bổ sung số điện thoại, email và địa chỉ thanh toán đang trống. Số mới từ KiotViet không tự thay số đã có ở hồ sơ khớp mã.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã khách trùng mà điện thoại khác thì KiotViet có ghi đè điện thoại CRM không?",
+      "Nếu cùng mã KiotViet nhưng hồ sơ Getfly có email khác thì hệ thống chọn khách nào?"
+    ]
+  },
+  {
+    "id": "vi-5012",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngay trước khi tạo khách KiotViet, email và số điện thoại khớp hai hồ sơ khác nhau thì bước cuối lấy hồ sơ nào?",
+    "answerVi": "Trong nhánh xử lý nền chuẩn bị tạo khách mới, Getfly rà email rồi rà số điện thoại đã chuẩn hóa. Nếu cả hai lần dò ở bước này khớp hai hồ sơ khác nhau, kết quả theo điện thoại được giữ lại. Quy tắc này không đảo thứ tự ưu tiên mã ở các bước tra trước đó.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ở bước chống trùng cuối khi nhận khách KiotViet, khớp email và điện thoại ở hai khách khác nhau thì sao?",
+      "Nếu rà trước khi thêm khách KiotViet thấy hai hồ sơ, điện thoại có thể thắng email không?"
+    ]
+  },
+  {
+    "id": "vi-5013",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "Các nhóm khách KiotViet có thể bổ sung vào hồ sơ Getfly đã khớp không?",
+    "answerVi": "Có trong luồng đồng bộ nền. Khi hồ sơ đã khớp theo mã hoặc theo cách dò đã cấu hình, danh sách nhóm từ KiotViet có thể được bổ sung phần nhóm còn thiếu. Không nên coi đây là thao tác thay thế toàn bộ nhóm đang có ở Getfly.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhận khách KiotViet đã có trong CRM thì nhóm khách cũ có bị thay hết không?",
+      "KiotViet gửi thêm một nhóm cho khách đã ghép, Getfly có giữ các nhóm đã có không?"
+    ]
+  },
+  {
+    "id": "vi-5014",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet xử lý hóa đơn trùng như thế nào?",
+    "answerVi": "Trong luồng nhận hóa đơn và Đồng bộ ngay theo khoảng ngày, Getfly so mã đơn đối chiếu, có phân biệt chi nhánh khi hóa đơn có thông tin chi nhánh. Nếu đã có đơn còn hiệu lực khớp mã, hóa đơn thông thường được bỏ qua: không lập đơn thứ hai, không cập nhật đơn cũ và không ghi lại khoản thu. Hóa đơn đã hủy đi theo nhánh riêng.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ lại một hóa đơn KiotViet đã có có tạo trùng đơn không?",
+      "Webhook gửi lại hóa đơn KiotViet lần nữa thì có sửa đơn hoặc thêm khoản thu không?"
+    ]
+  },
+  {
+    "id": "vi-5015",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tra hóa đơn KiotViet theo số gốc không thấy đơn Getfly, có cần đối chiếu theo chi nhánh không?",
+    "answerVi": "Có. Khi hóa đơn có thông tin chi nhánh, luồng xử lý nền đưa chi nhánh vào mã đối chiếu. Khi không có thông tin chi nhánh, mã hóa đơn được dùng trực tiếp. Xem chi nhánh trên chứng từ nguồn và mã đã ghi trên đơn Getfly khi tra cứu.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng mã hóa đơn KiotViet ở hai chi nhánh có cùng mã đối chiếu Getfly không?",
+      "Vì sao mã đơn bên CRM không giống hệt mã hóa đơn KiotViet?"
+    ]
+  },
+  {
+    "id": "vi-5016",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Hóa đơn KiotViet bị hủy trước lúc Getfly từng ghi đơn thì có tạo một đơn hủy mới không?",
+    "answerVi": "Không. Khi luồng xử lý nhận một hóa đơn đã hủy, nó tìm đơn tương ứng để thử hủy. Nếu chưa có đơn phù hợp trong Getfly, không tạo chứng từ mới chỉ để thể hiện việc hủy nguồn.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn KiotViet đã hủy trước lần kéo đầu có xuất hiện một đơn hủy bên CRM không?",
+      "Trường hợp không tìm thấy đơn gốc, đồng bộ hóa đơn KiotViet bị hủy có lập đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5017",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet đã hủy hóa đơn nhưng đơn Getfly không hủy theo, cần kiểm tra trạng thái nào?",
+    "answerVi": "Getfly chỉ thử hủy đơn theo điều kiện hủy thông thường; không bảo đảm hủy thành công. Đơn đã hủy, đã hoàn thành hoặc đang ở trạng thái giao/xuất thuộc nhóm chặn của luồng này. Đã xuất một phần mà chưa nhập trả cũng có thể bị chặn. Kiểm tra trạng thái đơn và chứng từ kho trước khi xử lý.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn CRM đã xuất hàng mà hóa đơn KiotViet hủy thì CRM có hủy bằng mọi cách không?",
+      "Hủy từ KiotViet không phản ánh sang Getfly, cần rà chứng từ xuất trả nào?"
+    ]
+  },
+  {
+    "id": "vi-5018",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Đơn mới từ hóa đơn KiotViet tự duyệt hay dừng ở chờ duyệt?",
+    "answerVi": "Đơn từ luồng hóa đơn được tạo ở trạng thái chờ duyệt. Nếu Getfly đang bật quy trình duyệt đơn bán, đơn vẫn đi theo quy trình; khi không dùng quy trình đó, nhánh tạo đơn thông thường có thể tự duyệt. Kiểm tra trạng thái thực tế của đơn sau khi nhập.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ đơn KiotViet xong có bắt buộc nhân viên duyệt riêng không?",
+      "Tại sao đơn KiotViet bên Getfly có nơi chờ duyệt còn nơi lại tự duyệt?"
+    ]
+  },
+  {
+    "id": "vi-5019",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet có đồng bộ thanh toán không?",
+    "answerVi": "Có ghi nhận thanh toán trực tiếp trên đơn mới nếu hóa đơn gửi kèm các khoản đủ điều kiện, trong luồng nhận hóa đơn và Đồng bộ ngay theo khoảng ngày. Đây là khoản thanh toán gắn với đơn bán, không đồng nghĩa đã lập phiếu thu Quỹ. Hóa đơn thông thường đã khớp đơn cũ không chạy lại bước ghi tiền.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn KiotViet có khoản thu thì Getfly có ghi tiền đã trả trên đơn không?",
+      "Đồng bộ KiotViet có mang theo số tiền khách trả hay chỉ tạo đơn bán?"
+    ]
+  },
+  {
+    "id": "vi-5020",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một hóa đơn KiotViet có hai lần trả tiền thì Getfly có gộp thành một khoản không?",
+    "answerVi": "Không mặc định gộp. Với đơn mới trong luồng nền, các khoản hợp lệ được xử lý riêng theo dữ liệu hóa đơn. Khi đối soát, xem từng khoản trên chi tiết thanh toán của đơn, không lấy số dòng thanh toán làm số phiếu thu Quỹ.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách chia trả tiền KiotViet hai lần, chứng từ Getfly ghi một dòng hay xử lý từng khoản?",
+      "Hóa đơn KiotViet nhận nhiều khoản thì kiểm tra các giao dịch ở đâu trên đơn Getfly?"
+    ]
+  },
+  {
+    "id": "vi-5021",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phương thức thanh toán nào từ hóa đơn KiotViet được nhận diện khi lập đơn mới?",
+    "answerVi": "Luồng nền nhận diện được Ví, Thẻ, Chuyển khoản và Tiền mặt từ các phương thức tương ứng trên hóa đơn. Phương thức ngoài danh sách này không được ánh xạ trong nhánh đó; kiểm tra phương thức thực tế trên khoản thanh toán đã ghi.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet nhận trả thẻ hoặc ví thì tên hình thức nào sang Getfly?",
+      "Thanh toán KiotViet có tự ghép mọi cách trả tiền vào CRM không?"
+    ]
+  },
+  {
+    "id": "vi-5022",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lỗi khi ghi khoản thanh toán KiotViet có thể xảy ra sau khi đơn Getfly đã tạo không?",
+    "answerVi": "Có. Đơn được lưu trước, các khoản thanh toán trực tiếp được ghi sau. Đơn có thể đã tồn tại dù bước ghi tiền chưa đủ hoặc gặp lỗi. Lần đồng bộ hóa đơn thông thường sau không tự bù phần thanh toán nếu đã khớp đơn. Đối chiếu riêng đơn và từng giao dịch.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet báo lỗi đồng bộ nhưng mã đơn đã tồn tại mà thiếu khoản thu là sao?",
+      "Kéo lại đơn KiotViet có tự khôi phục giao dịch thiếu nếu lần trước lỗi sau khi tạo đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5023",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số tiền âm trên khoản thanh toán KiotViet có tự biến thành hoàn tiền Getfly không?",
+    "answerVi": "Luồng ghi thanh toán trực tiếp của đơn mới yêu cầu số tiền thanh toán lớn hơn 0. Khoản âm không được hiểu tự động là hoàn tiền trong nhánh này. Kiểm tra nghiệp vụ hoàn hoặc trả hàng riêng, không kết luận đã hoàn chỉ từ dữ liệu nguồn.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet gửi khoản trừ tiền thì CRM có tự tạo khoản hoàn âm không?",
+      "Hoàn tiền từ hóa đơn KiotViet có thể được suy ra khi thấy khoản thanh toán âm không?"
+    ]
+  },
+  {
+    "id": "vi-5024",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chứng từ đơn KiotViet đã được ghi trong Getfly có nghĩa tồn kho đã trừ không?",
+    "answerVi": "Không. Luồng tạo đơn thông thường từ KiotViet không tự lập phiếu xuất kho chỉ vì tạo đơn và không tự chọn kho xuất từ chi nhánh trong nhánh đã đối chiếu. Kiểm tra chứng từ kho phát sinh thực tế và trạng thái duyệt trước khi kết luận tồn đã thay đổi.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn KiotViet đã lên CRM có tự xuất kho theo chi nhánh nguồn không?",
+      "Có mã đơn KiotViet nhưng không thấy phiếu xuất thì có chắc tồn kho đã giảm không?"
+    ]
+  },
+  {
+    "id": "vi-5025",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi Getfly hủy được đơn từ hóa đơn KiotViet, phiếu xuất đã duyệt và phiếu đang chờ có giống nhau không?",
+    "answerVi": "Không. Nhánh xử lý hủy có thể từ chối phiếu kho liên kết đang chờ duyệt. Không nên suy ra phiếu đã ký duyệt hay tồn đã ghi nhận được đảo tự động; hãy kiểm tra nhánh nhập trả hoặc xử lý hủy chứng từ theo trạng thái thực tế.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy hóa đơn KiotViet có tự đảo phiếu xuất kho đã duyệt không?",
+      "Phiếu kho còn chờ duyệt khác phiếu đã duyệt thế nào khi đơn KiotViet được hủy?"
+    ]
+  },
+  {
+    "id": "vi-5026",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Lọc trạng thái giao hàng KiotViet ảnh hưởng ra sao đến việc tạo đơn?",
+    "answerVi": "Nếu cửa hàng chọn danh sách trạng thái giao hàng được nhận, luồng hóa đơn thông thường chỉ xử lý các trạng thái nằm trong danh sách. Nếu hóa đơn không có trạng thái giao, luồng xét như trạng thái chưa có giá trị trạng thái giao. Hóa đơn đã hủy đi theo nhánh xử lý riêng, không nên suy luận theo điều kiện lọc này.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn KiotViet không về dù được gửi vì cấu hình lọc giao hàng có thể chặn không?",
+      "Bộ lọc trạng thái giao hàng KiotViet có dùng giống nhau cho hóa đơn thường và hóa đơn hủy không?"
+    ]
+  },
+  {
+    "id": "vi-5027",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Nút Đồng bộ ngay của KiotViet lấy hóa đơn theo ngày mua hay ngày giao hàng?",
+    "answerVi": "Luồng Đồng bộ ngay theo khoảng ngày lấy hóa đơn theo ngày mua trên chứng từ KiotViet. Cần nhập đủ ngày bắt đầu và kết thúc; ngày bắt đầu không được sau ngày kết thúc. Không dùng ngày giao hoặc ngày cập nhật để đoán đơn có vào khoảng chọn hay không.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn lọc kéo hóa đơn KiotViet theo thời điểm mua hay thời điểm giao?",
+      "Đơn KiotViet đổi trạng thái hôm nay nhưng mua tuần trước thì Đồng bộ ngay nhìn theo ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-5028",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đồng bộ ngay hơn 100 hóa đơn KiotViet có tự dừng ở 100 hóa đơn không?",
+    "answerVi": "Không thể coi 100 là trần của một lượt. Đây là kích thước mỗi trang lấy hóa đơn ở luồng theo khoảng ngày; hệ thống lấy trang tiếp theo nếu trang hiện tại đủ và xử lý riêng từng hóa đơn. Không thấy giao diện trả số hóa đơn đã tạo ngay sau khi gửi.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet đồng bộ 150 hóa đơn có chỉ kéo được đúng 100 chứng từ đầu không?",
+      "Lấy từng lượt 100 hóa đơn KiotViet có nghĩa một lần bấm chỉ xử lý tối đa 100 đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5029",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lượt lấy hóa đơn KiotViet trả về rỗng có chắc cửa hàng không phát sinh hóa đơn không?",
+    "answerVi": "Không. Phản hồi rỗng có thể do không có hóa đơn khớp ngày mua, hoặc do chưa lấy được dữ liệu từ gian hàng ở thời điểm đó. Kiểm tra khoảng ngày, kết nối và một mã hóa đơn đã biết trước khi kết luận không phát sinh.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet kéo đơn ra rỗng thì có thể do kết nối chứ không phải không bán gì không?",
+      "Không thấy hóa đơn KiotViet trong lượt thủ công thì làm sao phân biệt trống với chưa lấy được dữ liệu?"
+    ]
+  },
+  {
+    "id": "vi-5030",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "KiotViet có tự quét lại lịch sử hóa đơn định kỳ dù chưa bấm Đồng bộ ngay không?",
+    "answerVi": "Luồng tự động đã đối chiếu xử lý các thông báo đang chờ. Chưa thấy lịch tự quét lại lịch sử hóa đơn thay cho chức năng Đồng bộ ngay theo khoảng ngày. Không nên coi việc có tác vụ xử lý nền là cam kết kéo bù hóa đơn cũ.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật KiotViet rồi có tự nạp bù toàn bộ hóa đơn cũ mỗi đêm không?",
+      "Chạy nền của KiotViet có thay chức năng đồng bộ lịch sử theo ngày không?"
+    ]
+  },
+  {
+    "id": "vi-5031",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Thông báo KiotViet đã xử lý có chắc tạo được một đơn Getfly không?",
+    "answerVi": "Không. Một yêu cầu có thể kết thúc do đơn đã tồn tại, không qua điều kiện nghiệp vụ hoặc thuộc nhánh hủy, thay vì lập mới. Đối chiếu kết quả thực tế theo mã đơn và khoản thanh toán, không dùng số đã xử lý làm số đơn đã tạo.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Số đã xử lý trong tích hợp KiotViet có bằng số đơn mới không?",
+      "Một thông báo KiotViet đã đi qua hàng chờ có thể vẫn không có đơn mới vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5032",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt nhận thay đổi khách KiotViet có cần kiểm tra lại cả đăng ký nhận hóa đơn không?",
+    "answerVi": "Có. Hai nút thể hiện hai cấu hình riêng, nhưng trong bản đã đối chiếu, thao tác tắt có thể gỡ cả đăng ký nhận thông báo đang liệt kê cho gian hàng. Sau khi thay đổi, kiểm tra danh sách đăng ký và cả hai luồng thực tế; không chỉ nhìn trạng thái nút.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt đồng bộ khách KiotViet có chắc thông báo hóa đơn vẫn còn được đăng ký không?",
+      "Tại sao đã tắt một luồng KiotViet lại cần rà danh sách webhook của gian hàng?"
+    ]
+  },
+  {
+    "id": "vi-5033",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Ngắt kết nối một gian hàng KiotViet có tự xóa đơn và khách đã ghi trong Getfly không?",
+    "answerVi": "Không thấy thao tác ngắt gian hàng xóa khách hay đơn Getfly đã được đồng bộ. Nó xử lý kết nối và đăng ký nhận thay đổi của gian hàng được chọn. Kiểm tra các chứng từ vẫn còn; không dùng ngắt kết nối như cách hủy dữ liệu nghiệp vụ.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa kết nối KiotViet có dọn luôn lịch sử đơn bán trong CRM không?",
+      "Ngắt một shop KiotViet có làm hồ sơ khách đã nhập biến mất không?"
+    ]
+  },
+  {
+    "id": "vi-5034",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được quản lý đăng ký nhận hóa đơn và khách của KiotViet trong Getfly?",
+    "answerVi": "Các thao tác quản lý kết nối và danh sách đăng ký nhận thay đổi đã đối chiếu dùng quyền Truy cập quản trị. Cần chọn đúng gian hàng; quyền mở danh sách đơn bán không thay quyền quản lý tích hợp.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn quản lý webhook KiotViet cần quyền quản trị hay chỉ quyền xem đơn bán?",
+      "Nhân viên bán hàng có quyền vào đơn thì có được sửa cấu hình thông báo KiotViet không?"
+    ]
+  },
+  {
+    "id": "vi-5035",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Mỗi gian hàng KiotViet có thể chọn một cách dò trùng khách riêng không?",
+    "answerVi": "Không trong màn hình đã đối chiếu. Tùy chọn Tìm kiếm khách hàng CRM dùng chung cho tích hợp, gồm mã khách, số điện thoại hoặc email; nếu chưa đặt thì mặc định theo mã. Khác với bộ lọc vận đơn, vốn lưu theo gian hàng.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Shop KiotViet A dò số điện thoại còn B dò email được không?",
+      "Cấu hình tìm khách CRM KiotViet dùng chung hay riêng từng shop?"
+    ]
+  },
+  {
+    "id": "vi-5036",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Người phụ trách đơn KiotViet được ghép theo thông tin nào?",
+    "answerVi": "Getfly tra người bán của hóa đơn ở đúng gian hàng, rồi đối chiếu số di động với người dùng Getfly. Nếu không khớp, bước này không tự gán nhân viên nguồn tương ứng.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đơn KiotViet không hiện đúng nhân viên bán?",
+      "Getfly đối chiếu nhân viên KiotViet theo tên hay điện thoại?"
+    ]
+  },
+  {
+    "id": "vi-5037",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng tiền đơn Getfly có luôn giữ nguyên tổng hóa đơn KiotViet không?",
+    "answerVi": "Không nên coi là sao chép nguyên giá trị. Dữ liệu nguồn đưa vào giá, lượng và giảm giá; khi lập đơn Getfly tính lại từ chi tiết và các khoản của đơn. Nếu lệch, đối chiếu từng dòng và chính sách giá Getfly có thể áp dụng. Chưa xác nhận mọi trường thuế và phí của KiotViet được ánh xạ đầy đủ.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tổng tiền đơn Getfly lệch tổng hóa đơn KiotViet?",
+      "Đồng bộ KiotViet lấy nguyên tổng hóa đơn hay Getfly tính lại từ dòng hàng?"
+    ]
+  },
+  {
+    "id": "vi-5038",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa riêng đăng ký cập nhật hóa đơn KiotViet trong danh sách thì công tắc nào đổi?",
+    "answerVi": "Nếu công tắc nhận hóa đơn của gian hàng đang bật, xóa đăng ký cập nhật hóa đơn làm tắt công tắc này. Xóa đăng ký cập nhật khách tác động công tắc khách tương ứng. Sau thao tác này nên kiểm tra danh sách của đúng gian hàng.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa một webhook hóa đơn có tắt công tắc đơn KiotViet của shop không?",
+      "Nếu xóa riêng đăng ký nhận khách, Getfly đổi công tắc nào?"
+    ]
+  },
+  {
+    "id": "vi-5039",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đồng bộ KiotViet bị gián đoạn có tự thử lại đúng từ hóa đơn đang dở không?",
+    "answerVi": "Chưa có căn cứ cam kết tự tiếp tục đúng từ hóa đơn hoặc trang đang dở. Việc chia trang và xử lý dữ liệu chưa hoàn tất không chứng minh có thể nối từ điểm dừng. Đối chiếu những mã chưa có đơn hoặc thiếu thanh toán trước khi xử lý lại.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lượt KiotViet ngắt giữa chừng có tiếp tục tự động từ trang cũ không?",
+      "Đơn KiotViet đã đánh dấu xử lý có chắc đợt sau thử lại không?"
+    ]
+  },
+  {
+    "id": "vi-5040",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn riêng “Không có trạng thái vận đơn” có chắc KiotViet chỉ lấy nhóm đó không?",
+    "answerVi": "Chưa nên coi đó là điều kiện tuyệt đối. Trong bản đối chiếu, màn hình cho chọn riêng nhóm này nhưng điều kiện xử lý có thể không áp bộ lọc khi chỉ lưu giá trị đó. Chưa thử trên môi trường thực tế; nếu cần giới hạn chính xác, đối chiếu một số hóa đơn theo tình trạng vận đơn trước khi lấy lô.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chỉ chọn Không có trạng thái vận đơn mà còn thấy hóa đơn KiotViet có tình trạng giao?",
+      "KiotViet chọn duy nhất không có trạng thái giao có chắc hoạt động như bộ lọc các trạng thái khác không?"
+    ]
+  },
+  {
+    "id": "vi-5041",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao ô thông tin kết nối KiotViet bị khóa khi mở gian hàng?",
+    "answerVi": "Giao diện khóa chỉnh thông tin kết nối khi gian hàng đang kết nối. Nhờ người quản trị xem đúng gian hàng và lên phương án thay đổi. Sau khi kết nối lại, kiểm tra các đăng ký đồng bộ trước khi xác nhận chúng hoạt động.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Có sửa thông tin kết nối của shop KiotViet khi đang kết nối được không?",
+      "Các ô cấu hình shop KiotViet bị mờ thì có phải vì kết nối còn hiệu lực không?"
+    ]
+  },
+  {
+    "id": "vi-5042",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một gian hàng KiotViet sai thông tin khi lưu nhiều gian hàng thì các dòng khác đã lưu chưa?",
+    "answerVi": "Luồng kiểm tra danh sách trước khi hoàn tất lưu. Nếu có lỗi xác thực ở một gian hàng, không nên coi các dòng còn lại đã được lưu trong lượt đó. Người quản trị kiểm tra gian hàng báo lỗi và xem lại danh sách đã lưu; không gửi thông tin xác thực qua chat.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu nhiều cửa hàng KiotViet mà một gian hàng báo lỗi thì có lưu một phần không?",
+      "Một shop KiotViet lỗi xác thực khi kết nối theo lô có ảnh hưởng cả lần lưu không?"
+    ]
+  },
+  {
+    "id": "vi-5043",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Một thông báo KiotViet chứa nhiều hóa đơn, một hóa đơn không đạt thì các hóa đơn sau có chắc được xử lý không?",
+    "answerVi": "Không chắc. Luồng nhận nhiều hóa đơn có một số nhánh kết thúc sớm, nên các hóa đơn phía sau của chính thông báo có thể chưa được xử lý. Với Đồng bộ ngay theo khoảng ngày, mỗi hóa đơn được đưa vào xử lý riêng, không áp dụng nguyên trạng tình huống này.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Webhook KiotViet chứa nhiều hóa đơn, đơn trùng ở giữa có thể làm thiếu mã phía sau không?",
+      "Thông báo KiotViet đã xử lý mà chỉ có vài hóa đơn về thì cần đối chiếu theo lô hay theo mã?"
+    ]
+  },
+  {
+    "id": "vi-5044",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hóa đơn KiotViet dùng trạng thái giao hàng để lọc hay để đổi trạng thái đơn trong Getfly?",
+    "answerVi": "Danh sách trạng thái giao hàng là bộ lọc đầu vào theo gian hàng, không phải bảng đổi trạng thái đơn Getfly. Sau khi đơn được tạo, trạng thái duyệt đi theo quy trình Getfly. Đã giao ở KiotViet không tự làm Getfly coi đơn hoàn thành trong luồng này.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet giao xong có tự chuyển đơn Getfly sang hoàn tất không?",
+      "Cấu hình trạng thái vận đơn KiotViet ánh xạ trạng thái đơn hay chỉ lọc hóa đơn?"
+    ]
+  },
+  {
+    "id": "vi-5045",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi dữ liệu khách trên hóa đơn khác hồ sơ ở KiotViet, Getfly ưu tiên dữ liệu nào?",
+    "answerVi": "Nếu hóa đơn gắn thông tin khách, luồng có thể đọc hồ sơ khách từ đúng gian hàng. Một số trường như tên, mã hoặc địa chỉ dùng dữ liệu trên hóa đơn khi trường tương ứng không có trong hồ sơ trả về. Không nhất thiết dùng giá trị trên hóa đơn khi hồ sơ trả giá trị trống nhưng có trường đó.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly lấy địa chỉ từ hồ sơ khách KiotViet hay từ hóa đơn?",
+      "Khi tên trên hóa đơn cũ khác dữ liệu khách KiotViet hiện tại thì CRM đọc từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-5046",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nhóm khách KiotViet chưa có ở Getfly sẽ được gắn bằng cách nào?",
+    "answerVi": "Khi nhận được nhóm khách nguồn, hệ thống tìm nhóm tương ứng theo mã chuẩn hóa từ tên. Nếu chưa có, luồng có thể tạo nhóm theo tên nguồn rồi thêm vào hồ sơ. Không thay thế toàn bộ danh sách nhóm đã có.",
+    "tags": [
+      "KiotViet",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm KiotViet chưa có ở Getfly có được tạo cùng hồ sơ khách không?",
+      "Getfly dùng gì để nhận ra nhóm khách KiotViet đã tồn tại?"
+    ]
+  },
+  {
+    "id": "vi-5047",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Kéo lại một đơn Haravan đã có trong Getfly có nhập thêm khoản thanh toán mới không?",
+    "answerVi": "Không theo luồng kéo đơn đã đối chiếu. Nếu tìm thấy đơn còn hiệu lực tương ứng, hệ thống cập nhật đơn rồi kết thúc trước bước ghi thanh toán. Đối chiếu khoản thu riêng, không dựa vào việc đồng bộ lại để bù giao dịch.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ lại Haravan có lấy bổ sung tiền thu của đơn cũ không?",
+      "Đơn Haravan đã tồn tại thì lần kéo sau có ghi thêm giao dịch thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-5048",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao lượt kéo Haravan báo đơn lỗi nhưng tìm lại vẫn thấy mã đơn trong Getfly?",
+    "answerVi": "Đơn mới được lưu trước, rồi các giao dịch thu tiền được ghi riêng. Nếu bước sau gặp lỗi, đơn có thể đã tồn tại dù lượt kéo tính nó vào nhóm lỗi. Kiểm tra cả đơn và khoản thu trước khi thử lại.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ Haravan thất bại mà đơn đã có là sao?",
+      "Báo lỗi Haravan có chắc đơn chưa được tạo không?"
+    ]
+  },
+  {
+    "id": "vi-5049",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Giao dịch nào trên đơn Haravan mới có thể được ghi thành thanh toán trong Getfly?",
+    "answerVi": "Luồng tạo đơn mới chỉ xét giao dịch thu tiền được gửi kèm đơn. Từng giao dịch loại này được xử lý riêng theo số tiền nguồn. Không dùng nhánh này để suy ra việc ghi nhận giao dịch chỉ giữ tiền hoặc giao dịch hoàn.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Haravan có ghi cả giao dịch chỉ giữ tiền và hoàn tiền sang Getfly không?",
+      "Loại giao dịch Haravan nào được nhận khi tạo thanh toán từ đơn mới?"
+    ]
+  },
+  {
+    "id": "vi-5050",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngày thanh toán ghi từ Haravan lấy ngày khách trả hay ngày Getfly xử lý?",
+    "answerVi": "Với khoản thu được tạo khi lập đơn Haravan mới, Getfly dùng thời điểm xử lý làm ngày thanh toán, không lấy ngày giao dịch gốc. Ngày đặt đơn lấy theo thời điểm tạo đơn Haravan, nên hai mốc có thể khác.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao ngày thu trên đơn Haravan khác lúc khách trả tiền?",
+      "Ngày giao dịch Haravan có giữ nguyên khi ghi thanh toán Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5051",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn Haravan có mang theo phương thức thanh toán gốc vào khoản thu Getfly không?",
+    "answerVi": "Phần tạo khoản thu trong luồng này không đối chiếu phương thức thanh toán từ Haravan. Số tiền lấy từ giao dịch thu đi kèm, còn phương thức không được lấy từ giao dịch nguồn.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao khoản thanh toán đơn Haravan không hiện đúng cách khách trả tiền?",
+      "Thẻ và chuyển khoản Haravan có được ánh xạ thành hình thức thanh toán Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5052",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn Haravan của khách vãng lai có tự sinh hồ sơ khách hàng không?",
+    "answerVi": "Luồng này không tự tạo hồ sơ nếu thiếu mã khách nguồn hoặc mang dấu hiệu khách vãng lai mặc định. Chứng từ bán có thể được lập cùng thông tin giao hàng sẵn có mà không gắn hồ sơ khách.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn Haravan không có mã khách vẫn lên nhưng vì sao không gắn khách?",
+      "Kéo đơn Haravan khách vãng lai có bắt buộc tạo một khách Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-5053",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Kéo đơn mới Haravan có xóa số điện thoại hay email đã lưu nếu phía Haravan để trống không?",
+    "answerVi": "Không. Khi nhận ra hồ sơ đang còn hiệu lực theo mã khách nguồn, luồng chỉ lấy email và điện thoại có giá trị để cập nhật; giá trị trống không xóa dữ liệu đang có. Nhánh này không cập nhật tên hay địa chỉ hồ sơ.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Email Haravan bị trống, lần kéo đơn có xóa email CRM không?",
+      "Khi khách Haravan đã có hồ sơ, kéo đơn cập nhật thông tin nào?"
+    ]
+  },
+  {
+    "id": "vi-5054",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Kéo đơn Haravan dùng giá gốc, giá bán hay giá khuyến mãi cho từng món?",
+    "answerVi": "Luồng ưu tiên giá khuyến mãi nếu lớn hơn 0, sau đó là giá bán lớn hơn 0. Trường hợp còn lại dùng giá gốc nếu có, rồi dùng giá nhận được làm dự phòng. Đây là giá ở đầu vào của dòng đơn, không phải tính lại giá niêm yết của sản phẩm.",
+    "tags": [
+      "Haravan",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn Haravan có giá khuyến mãi dương thì giá nào vào dòng hàng?",
+      "Thứ tự chọn giá dòng hàng khi lấy đơn Haravan là gì?"
+    ]
+  },
+  {
+    "id": "vi-5055",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Dùng nút Đồng bộ đơn bán lẻ Nhanh.vn ở danh sách đơn có kéo kết nối v3 không?",
+    "answerVi": "Nút trên danh sách đơn trong bản đã đối chiếu gọi luồng Nhanh.vn cũ. Không dùng nút này để kết luận trạng thái kéo đơn v3. Với v3, kiểm tra kết nối, cấu hình lấy đơn bán lẻ và lượt xử lý theo lịch.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm đồng bộ Nhanh.vn ở màn đơn khi đang dùng v3 thì nó dùng kết nối nào?",
+      "Nút ở danh sách đơn có phải lối kéo thủ công dành riêng cho Nhanh.vn v3 không?"
+    ]
+  },
+  {
+    "id": "vi-5056",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đồng bộ đơn Nhanh.vn bản cũ báo thành công có chắc mã đã lên Getfly không?",
+    "answerVi": "Không. Thông báo chung không kèm số đơn được tạo. Luồng có thể không tìm được dữ liệu phù hợp hoặc chưa có kết nối cũ đang hoạt động. Tra từng mã và đối chiếu ngày, loại đơn bán lẻ ở nguồn.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm cập nhật đồng bộ Nhanh.vn thấy báo xong nhưng chưa có đơn thì kiểm tra gì?",
+      "Thông báo xong của Nhanh.vn cũ có thống kê đơn thực sự được tạo không?"
+    ]
+  },
+  {
+    "id": "vi-5057",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Sửa một đơn bán lẻ Nhanh.vn v3 đã lên rồi, lượt lấy tiếp có ghi đè không?",
+    "answerVi": "Nếu tìm thấy đơn bán lẻ tương ứng còn hiệu lực, luồng lấy bán lẻ bỏ qua thay vì cập nhật. Khác với đơn thường: thông báo thay đổi đơn thường có nhánh cập nhật chứng từ đã khớp.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn bán lẻ v3 đã tồn tại sao sửa từ nguồn không đổi bên CRM?",
+      "Nhanh.vn v3 lấy lại đơn bán lẻ cũ để cập nhật hay bỏ qua?"
+    ]
+  },
+  {
+    "id": "vi-5058",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một đơn bán lẻ Nhanh.vn v3 bị lỗi thì các đơn còn lại của lượt định kỳ có chạy tiếp không?",
+    "answerVi": "Lượt định kỳ xử lý từng đơn. Khi bắt được lỗi riêng của một đơn, hệ thống ghi nhận và tiếp tục các đơn sau. Cần đối chiếu theo mã lỗi cụ thể thay vì coi cả lượt đều thành công hay thất bại.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỗi một mã bán lẻ giữa đợt Nhanh.vn v3 có dừng toàn bộ lượt không?",
+      "Đợt định kỳ Nhanh.vn v3 xử lý lỗi theo cả đợt hay theo từng đơn?"
+    ]
+  },
+  {
+    "id": "vi-5059",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sao đơn bán lẻ Nhanh.vn v3 đã tạo nhưng thiếu một dòng hàng?",
+    "answerVi": "Trong lượt định kỳ, dòng thiếu mã sản phẩm hoặc không tạo được sản phẩm mới có thể bị bỏ qua trước khi lập đơn. Các dòng còn lại vẫn được đưa vào bước lập chứng từ nếu đơn đủ điều kiện. So từng dòng theo mã hàng nguồn.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo đơn bán lẻ Nhanh.vn v3 thấy thiếu món thì đối chiếu gì?",
+      "Lỗi một dòng sản phẩm có luôn chặn cả đơn bán lẻ Nhanh.vn v3 không?"
+    ]
+  },
+  {
+    "id": "vi-5060",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiết khấu tính theo tiền trên một sản phẩm của Nhanh.vn v3 được nhập lên dòng Getfly thế nào?",
+    "answerVi": "Tiền giảm của dòng bằng mức giảm một đơn vị nhân số lượng; thành tiền dòng gửi sang bước lập đơn bằng đơn giá trừ mức giảm một đơn vị rồi nhân số lượng. Thuế suất được chuyển riêng nếu có. Đây chưa phải tổng tiền của cả đơn.",
+    "tags": [
+      "Nhanh.vn",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhanh.vn v3 chiết khấu theo đơn vị hay theo toàn dòng?",
+      "Mua ba món cùng giá thì mức giảm dòng của đơn Nhanh.vn v3 được tính ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5061",
+    "moduleNameVi": "Quỹ, phiếu thu chi và chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Phiếu phát sinh trước ngày chốt quỹ có được tính không?",
+    "answerVi": "Nếu quỹ đã có số dư và ngày chốt, chứng từ ghi ngày trước hoặc ngay ngày chốt không được cộng lại vào phần phát sinh sau chốt. Báo cáo lấy ngày ghi trên phiếu, không dùng ngày xác nhận thay thế. Sau ngày chốt, chỉ tính những chứng từ đáp ứng trạng thái của báo cáo.",
+    "tags": [
+      "Quỹ",
+      "đối soát nghiệp vụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu ghi trước ngày chốt nhưng duyệt sau ngày chốt có cộng lại vào số phát sinh không?",
+      "Báo cáo quỹ tính phiếu cùng ngày hoặc trước ngày chốt vào phần phát sinh nào?"
+    ]
+  },
+  {
+    "id": "vi-5062",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly và biểu mẫu",
+    "questionType": "Tự động hóa",
+    "questionVi": "AutoFly chạy khi nào và tại sao không chạy?",
+    "answerVi": "Tách ba bước: quy trình kích hoạt tác vụ, Autofly trả kết quả, rồi Getfly áp dụng kết quả. Tác vụ mới khởi động không có nghĩa các bước sau đã tiếp tục. Khi kết quả hợp lệ, luồng tự động hóa đủ điều kiện có thể chạy bước sau; nếu yêu cầu duyệt, việc ghi kết quả vào CRM vẫn chờ người duyệt. Kiểm tra điều kiện kích hoạt, kết quả và trạng thái duyệt theo đúng thứ tự.",
+    "tags": [
+      "Autofly",
+      "đối soát nghiệp vụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly chưa chạy tiếp thì kiểm tra điều kiện kích hoạt, kết quả hay duyệt trước?",
+      "Làm sao phân biệt Autofly chưa khởi động, đang chờ trả và đang chờ duyệt?"
+    ]
+  },
+  {
+    "id": "vi-5063",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly và biểu mẫu",
+    "questionType": "Trạng thái",
+    "questionVi": "Quản lý chưa duyệt Autofly thì bước tiếp theo có phải đợi không?",
+    "answerVi": "Cần tách hai việc: áp dụng kết quả vào CRM có thể phải chờ duyệt; luồng tự động hóa sau khi nhận kết quả thành công vẫn có thể tiếp tục nếu đủ điều kiện. Nếu Autofly mới khởi động mà chưa trả kết quả thì không coi là đã đủ điều kiện chạy bước tiếp theo.",
+    "tags": [
+      "Autofly",
+      "đối soát nghiệp vụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly đã trả kết quả nhưng còn chờ duyệt, Automation có được tiếp tục không?",
+      "Chờ người duyệt kết quả Autofly có luôn giữ lại toàn bộ bước kế tiếp không?"
     ]
   }
 ]

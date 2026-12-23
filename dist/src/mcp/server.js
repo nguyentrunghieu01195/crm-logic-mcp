@@ -5,7 +5,7 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDocsIndex, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, } from './loader.js';
+import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, } from './loader.js';
 import { normalizeVi, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
@@ -322,6 +322,14 @@ export function createCrmLogicMcpServer() {
         const matched = mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
             mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
         if (!matched) {
+            const term = keyword ? normalizeVi(keyword) : '';
+            const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) => normalizeVi(d.titleVi).includes(qNorm) &&
+                (!term || normalizeVi([d.titleVi, ...d.headingsVi, d.summaryVi].join(' ')).includes(term))) : [];
+            if (guides.length > 0) {
+                return textResult([`# Cẩm nang nghiệp vụ: ${moduleName}`, '',
+                    ...guides.slice(0, 5).map((d) => `- **${d.titleVi}** (mã: ${d.id})`),
+                    '', 'Dùng read_doc với mã cẩm nang để xem điều kiện và hướng dẫn đã đối chiếu.'].join('\n'));
+            }
             return textResult(`Không tìm thấy phân hệ "${moduleName}". Gọi công cụ list_modules để xem danh sách phân hệ hiện có.`);
         }
         const kwNorm = keyword ? normalizeVi(keyword) : '';
@@ -490,7 +498,7 @@ export function createCrmLogicMcpServer() {
             query: z.string().optional(),
         },
     }, async ({ query }) => {
-        const docs = getDocsIndex();
+        const docs = getDiscoverableDocs();
         if (!query || query.trim().length === 0) {
             const lines = [`# Danh sách tài liệu nghiệp vụ (${docs.length})`, ''];
             for (const d of docs) {

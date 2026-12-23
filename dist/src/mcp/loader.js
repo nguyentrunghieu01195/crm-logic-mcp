@@ -26,12 +26,17 @@ export function resolveViKnowledgeRoot() {
 }
 const jsonCache = new Map();
 const textCache = new Map();
-let lastManifestMtimeMs = 0;
+let lastManifestVersion;
 let lastFreshnessCheckMs = 0;
-export function clearKnowledgeCache() {
+function invalidateKnowledgeCaches() {
     jsonCache.clear();
     textCache.clear();
-    lastManifestMtimeMs = 0;
+    checkedQuestions = undefined;
+    playbookSections = undefined;
+}
+export function clearKnowledgeCache() {
+    invalidateKnowledgeCaches();
+    lastManifestVersion = undefined;
     lastFreshnessCheckMs = 0;
 }
 function ensureFreshCache() {
@@ -43,11 +48,11 @@ function ensureFreshCache() {
     const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
     try {
         const stat = fs.statSync(manifestPath);
-        if (lastManifestMtimeMs > 0 && stat.mtimeMs !== lastManifestMtimeMs) {
-            jsonCache.clear();
-            textCache.clear();
+        const version = [stat.ino, stat.mtimeMs, stat.ctimeMs, stat.size].join(':');
+        if (lastManifestVersion !== undefined && lastManifestVersion !== version) {
+            invalidateKnowledgeCaches();
         }
-        lastManifestMtimeMs = stat.mtimeMs;
+        lastManifestVersion = version;
     }
     catch {
         // Ignore when manifest is absent
@@ -115,8 +120,26 @@ export function getStatuses() {
 export function getDocsIndex() {
     return readJsonCached('docs/index.json', []);
 }
+/** Editorial handbooks are already scanned by the same publication guard as other docs. */
+export function getDiscoverableDocs() {
+    const handbooks = new Map();
+    for (const entry of getPlaybookSections()) {
+        const slug = entry.id.replace(/-\d+$/, '');
+        const known = handbooks.get(slug);
+        if (known) {
+            known.headingsVi.push(entry.headingVi);
+            continue;
+        }
+        handbooks.set(slug, {
+            id: 'cam-nang-' + slug, titleVi: entry.playbookTitleVi,
+            categoryVi: 'Cẩm nang nghiệp vụ', contentFile: 'playbooks/' + slug + '.md',
+            headingsVi: [entry.headingVi], summaryVi: entry.contentVi.split('\n')[0]?.slice(0, 230) ?? '',
+        });
+    }
+    return [...getDocsIndex(), ...handbooks.values()];
+}
 export function getDocContent(docIdOrTitle) {
-    const docs = getDocsIndex();
+    const docs = getDiscoverableDocs();
     const q = docIdOrTitle.trim().toLowerCase();
     const entry = docs.find((d) => d.id.toLowerCase() === q) ??
         docs.find((d) => d.titleVi.toLowerCase().includes(q));
@@ -147,6 +170,7 @@ export function getCreationFlows() {
 }
 let checkedQuestions;
 export function getQuestionAnswers() {
+    ensureFreshCache();
     if (checkedQuestions)
         return checkedQuestions;
     const rows = readJsonCached('qa/qa-bank.json', []);
@@ -162,6 +186,7 @@ export function getQuestionAnswers() {
 }
 let playbookSections;
 export function getPlaybookSections() {
+    ensureFreshCache();
     if (playbookSections)
         return playbookSections;
     const root = path.join(resolveViKnowledgeRoot(), 'playbooks');

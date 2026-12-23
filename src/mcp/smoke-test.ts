@@ -159,7 +159,7 @@ function assertKnowledgeCoverage(): void {
     .map((row) => [row.id, row.moduleNameVi, row.questionType, row.questionVi, row.answerVi, row.tags]);
   assert.equal(matrixBaseline.length, 843, 'Phải giữ đủ 843 câu trước đợt ma trận.');
   assert.equal(createHash('sha256').update(JSON.stringify(matrixBaseline)).digest('hex'),
-    'a766807399c7b2f852d31607978e69810af9d2d809761378059cf33375718b54',
+    '78d9e1adbb7af9c649402597bb6e6d232572d19c220cdc1b6f1dbcd13c272d06',
     'Các nội dung hỏi đáp đã duyệt phải giữ nguyên; chỉ bổ sung cách hỏi tương đương.');
   const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961 && Number(row.id.slice(3)) <= 1477);
   assert.ok(matrixQa.length >= 300, 'Phải có ít nhất 300 câu ma trận mới.');
@@ -170,7 +170,7 @@ function assertKnowledgeCoverage(): void {
   const preNiche = qa.filter((row) => Number(row.id.slice(3)) <= 1477);
   assert.equal(preNiche.length, 1210, 'Phải giữ đủ câu hỏi trước đợt bổ sung ngách.');
   assert.equal(createHash('sha256').update(JSON.stringify(preNiche)).digest('hex'),
-    '98a610ab13f4ec36fc4f8fcb052101679981706ef3f5e7843165e5be0c51b0ae',
+    'ca920360140ff44f1ac796e18b50c09619901f49e3e38725785f4680b83780cd',
     'Không thay đổi câu hỏi, đáp án hoặc biến thể đã nghiệm thu.');
   const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501 && Number(row.id.slice(3)) <= 1652);
   assert.ok(nicheQa.length >= 120, 'Cần tối thiểu 120 câu hỏi cho các ngách mới.');
@@ -179,7 +179,7 @@ function assertKnowledgeCoverage(): void {
   const stableReleaseQa = qa.filter((row) => Number(row.id.slice(3)) <= 1652);
   assert.equal(stableReleaseQa.length, 1344, 'Phải giữ đủ 1.344 câu đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(stableReleaseQa)).digest('hex'),
-    '4793a094dfc539868d3da71a4c45451403190cba77c3d4402a93e2add309afeb',
+    'a667eaa43097d86550d0968a8629ec070c6ebf4d2ff08afbec55da2052f2ac77',
     'Nội dung đã nghiệm thu trước sáu ngách phải được giữ nguyên.');
   const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701 && Number(row.id.slice(3)) <= 2092);
   assert.ok(finalNicheQa.length >= 250, 'Cần ít nhất 250 tình huống mới.');
@@ -198,7 +198,7 @@ function assertKnowledgeCoverage(): void {
   const preOperational = qa.filter((row) => Number(row.id.slice(3)) <= 2092);
   assert.equal(preOperational.length, 1618, 'Cần giữ đủ hồ sơ hỏi đáp đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(preOperational)).digest('hex'),
-    '91ca11ab833a9bee2d8528c32c0ca9b73819999a4c911937e94586ca4302a3a9',
+    'd432da1bf3c8ae88f3810039316a1912cab7571106f685f02343e040533671e2',
     'Nội dung 1.618 câu đã duyệt phải nguyên vẹn.');
   const operational = qa.filter((row) => Number(row.id.slice(3)) >= 2121 && Number(row.id.slice(3)) <= 2280);
   assert.ok(operational.length >= 120, 'Cần ít nhất 120 câu hỏi thao tác mới.');
@@ -207,7 +207,7 @@ function assertKnowledgeCoverage(): void {
   const beforeBulk = qa.filter((row) => Number(row.id.slice(3)) <= 2272);
   assert.equal(beforeBulk.length, 1760, 'Cần giữ đủ câu hỏi trước đợt mở rộng theo lô.');
   assert.equal(createHash('sha256').update(JSON.stringify(beforeBulk)).digest('hex'),
-    'ce63bb545c74a6e8c559247f8e3410cf17836d501f915c9e89de93065718aa0d',
+    'd616e0a5ba6a2e5fcbac89b5c2c9c3eaa5d38de0e54c02b24a226877e7a6b487',
     'Nội dung 1.760 câu đã nghiệm thu phải giữ nguyên.');
   const bulkQa = qa.filter((row) => Number(row.id.slice(3)) >= 2301 && Number(row.id.slice(3)) <= 3299);
   assert.ok(bulkQa.length >= 150, 'Lô mở rộng thiếu câu hỏi đã xác minh.');
@@ -217,10 +217,11 @@ function assertKnowledgeCoverage(): void {
   assert.equal(bulkStockQa.length, 30, 'Thiếu câu hỏi đợt đối soát tạo phiếu xuất.');
   assert.ok(playbooks.has('Tạo phiếu xuất kho hàng loạt và đối soát khi thiếu kết quả'),
     'Thiếu cẩm nang đối soát tạo phiếu xuất.');
+  // Bốn câu KiotViet được hiệu chỉnh có chủ đích ở đợt rà soát nghiệp vụ.
   const preCatalog = qa.filter((row) => Number(row.id.slice(3)) <= 3330);
   assert.equal(preCatalog.length, 2237, 'Thiếu câu hỏi của các lô trước.');
   assert.equal(createHash('sha256').update(JSON.stringify(preCatalog)).digest('hex'),
-    'f18443ee109394479b9a0c16a38c06bfacfa061e04423ee8924ae9cba00bd70b', 'Nội dung của các lô trước phải giữ nguyên.');
+    '7b2c2418bd1936a3c184f2341721076de77222df9a879607379f9810312a00ed', 'Nội dung của các lô trước phải giữ nguyên.');
   const catalogQa = qa.filter((row) => Number(row.id.slice(3)) >= 4001 && Number(row.id.slice(3)) <= 4882);
   assert.equal(catalogQa.length, 882, 'Chưa đủ câu hỏi tham chiếu đã đối chiếu.');
   assert.equal(new Set(catalogQa.map((row) => row.moduleNameVi)).size, 5);
@@ -1060,6 +1061,247 @@ const bulkProbes: QuestionProbe[] = [
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
+const kiotAuditProbes: QuestionProbe[] = [
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "KiotViet tìm khách theo mã hay số điện thoại trước?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "dò mã trước"
+      ],
+      [
+        "điện thoại đã chuẩn hóa"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "KiotViet có đồng bộ sản phẩm không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không có đồng bộ danh mục sản phẩm riêng"
+      ],
+      [
+        "mã, tên và giá"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "KiotViet xử lý hóa đơn trùng như thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không lập đơn thứ hai"
+      ],
+      [
+        "không ghi lại khoản thu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "KiotViet có đồng bộ thanh toán không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "thanh toán trực tiếp"
+      ],
+      [
+        "không đồng nghĩa đã lập phiếu thu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Hủy hóa đơn KiotViet có hủy đơn Getfly không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "theo điều kiện hủy"
+      ],
+      [
+        "không lập một đơn hủy mới"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Vì sao đồng bộ KiotViet thành công nhưng chưa thấy đơn?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chưa xác nhận đơn đã được tạo"
+      ],
+      [
+        "ngày mua"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Phiếu phát sinh trước ngày chốt quỹ có được tính không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không được cộng lại"
+      ],
+      [
+        "ngày ghi trên phiếu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "AutoFly chạy khi nào và tại sao không chạy?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Tách ba bước"
+      ],
+      [
+        "vẫn chờ người duyệt"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Quản lý chưa duyệt Autofly thì bước tiếp theo có phải đợi không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "áp dụng kết quả vào CRM có thể phải chờ duyệt"
+      ],
+      [
+        "vẫn có thể tiếp tục"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Đồng bộ lại Haravan có lấy bổ sung tiền thu của đơn cũ không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "kết thúc trước bước ghi thanh toán"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Nhanh.vn v3 lấy lại đơn bán lẻ cũ để cập nhật hay bỏ qua?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "luồng lấy bán lẻ bỏ qua"
+      ]
+    ]
+  },
+  {
+    "tool": "search_docs",
+    "args": {
+      "query": "Tích hợp KiotViet đối soát đơn hàng"
+    },
+    "required": [
+      [
+        "Tích hợp KiotViet: kết nối, lọc hóa đơn và đối soát đơn hàng"
+      ]
+    ]
+  },
+  {
+    "tool": "read_doc",
+    "args": {
+      "docId": "cam-nang-tich-hop-kiotviet-doi-soat"
+    },
+    "required": [
+      [
+        "Hóa đơn thường đã khớp"
+      ],
+      [
+        "chứng từ kho"
+      ]
+    ]
+  },
+  {
+    "tool": "search_docs",
+    "args": {
+      "query": "Điều gì xảy ra sau khi duyệt đơn hàng bán?"
+    },
+    "required": [
+      [
+        "Điều gì xảy ra sau khi duyệt đơn hàng bán?"
+      ]
+    ]
+  },
+  {
+    "tool": "read_doc",
+    "args": {
+      "docId": "tl-duyet-don-ban"
+    },
+    "required": [
+      [
+        "cập nhật công nợ"
+      ],
+      [
+        "lịch chăm sóc"
+      ]
+    ]
+  },
+  {
+    "tool": "get_module_guide",
+    "args": {
+      "moduleName": "KiotViet"
+    },
+    "required": [
+      [
+        "Tích hợp KiotViet"
+      ],
+      [
+        "read_doc"
+      ]
+    ]
+  },
+  {
+    "tool": "ask_system_setting",
+    "args": {
+      "query": "Tìm kiếm khách hàng CRM KiotViet",
+      "limit": 1
+    },
+    "required": [
+      [
+        "dùng chung"
+      ],
+      [
+        "mã khách"
+      ]
+    ]
+  }
+];
+
 const catalogProbes: QuestionProbe[] = [
   {
     "tool": "search_qa",
@@ -1222,7 +1464,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

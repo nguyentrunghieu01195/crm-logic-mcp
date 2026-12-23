@@ -15,7 +15,7 @@ import {
   getChangelogsIndex,
   getDataFieldGroups,
   getDocContent,
-  getDocsIndex,
+  getDiscoverableDocs,
   getManifest,
   getModulesDirectory,
   getPermissionRulesByModule,
@@ -422,6 +422,15 @@ export function createCrmLogicMcpServer(): McpServer {
         mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
 
       if (!matched) {
+        const term = keyword ? normalizeVi(keyword) : '';
+        const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) =>
+          normalizeVi(d.titleVi).includes(qNorm) &&
+          (!term || normalizeVi([d.titleVi, ...d.headingsVi, d.summaryVi].join(' ')).includes(term))) : [];
+        if (guides.length > 0) {
+          return textResult([`# Cẩm nang nghiệp vụ: ${moduleName}`, '',
+            ...guides.slice(0, 5).map((d) => `- **${d.titleVi}** (mã: ${d.id})`),
+            '', 'Dùng read_doc với mã cẩm nang để xem điều kiện và hướng dẫn đã đối chiếu.'].join('\n'));
+        }
         return textResult(
           `Không tìm thấy phân hệ "${moduleName}". Gọi công cụ list_modules để xem danh sách phân hệ hiện có.`,
         );
@@ -647,7 +656,7 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query }) => {
-      const docs = getDocsIndex();
+      const docs = getDiscoverableDocs();
       if (!query || query.trim().length === 0) {
         const lines = [`# Danh sách tài liệu nghiệp vụ (${docs.length})`, ''];
         for (const d of docs) {

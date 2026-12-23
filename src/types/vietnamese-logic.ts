@@ -41,6 +41,7 @@ export interface VietnameseManifest {
   be: SyncVersionInfo;
   fe: SyncVersionInfo;
   stats: VietnameseKnowledgeStats;
+  authoredDigest?: string;
 }
 
 export interface ModuleDirectoryItem {

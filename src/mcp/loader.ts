@@ -51,13 +51,19 @@ export function resolveViKnowledgeRoot(): string {
 
 const jsonCache = new Map<string, unknown>();
 const textCache = new Map<string, string>();
-let lastManifestMtimeMs = 0;
+let lastManifestVersion: string | undefined;
 let lastFreshnessCheckMs = 0;
 
-export function clearKnowledgeCache(): void {
+function invalidateKnowledgeCaches(): void {
   jsonCache.clear();
   textCache.clear();
-  lastManifestMtimeMs = 0;
+  checkedQuestions = undefined;
+  playbookSections = undefined;
+}
+
+export function clearKnowledgeCache(): void {
+  invalidateKnowledgeCaches();
+  lastManifestVersion = undefined;
   lastFreshnessCheckMs = 0;
 }
 
@@ -70,11 +76,11 @@ function ensureFreshCache(): void {
   const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
   try {
     const stat = fs.statSync(manifestPath);
-    if (lastManifestMtimeMs > 0 && stat.mtimeMs !== lastManifestMtimeMs) {
-      jsonCache.clear();
-      textCache.clear();
+    const version = [stat.ino, stat.mtimeMs, stat.ctimeMs, stat.size].join(':');
+    if (lastManifestVersion !== undefined && lastManifestVersion !== version) {
+      invalidateKnowledgeCaches();
     }
-    lastManifestMtimeMs = stat.mtimeMs;
+    lastManifestVersion = version;
   } catch {
     // Ignore when manifest is absent
   }
@@ -156,8 +162,27 @@ export function getDocsIndex(): VietnameseDocEntry[] {
   return readJsonCached<VietnameseDocEntry[]>('docs/index.json', []);
 }
 
+/** Editorial handbooks are already scanned by the same publication guard as other docs. */
+export function getDiscoverableDocs(): VietnameseDocEntry[] {
+  const handbooks = new Map<string,VietnameseDocEntry>();
+  for (const entry of getPlaybookSections()) {
+    const slug = entry.id.replace(/-\d+$/, '');
+    const known = handbooks.get(slug);
+    if (known) {
+      known.headingsVi.push(entry.headingVi);
+      continue;
+    }
+    handbooks.set(slug, {
+      id: 'cam-nang-' + slug, titleVi: entry.playbookTitleVi,
+      categoryVi: 'Cẩm nang nghiệp vụ', contentFile: 'playbooks/' + slug + '.md',
+      headingsVi: [entry.headingVi], summaryVi: entry.contentVi.split('\n')[0]?.slice(0,230) ?? '',
+    });
+  }
+  return [...getDocsIndex(), ...handbooks.values()];
+}
+
 export function getDocContent(docIdOrTitle: string): { entry: VietnameseDocEntry; content: string } | null {
-  const docs = getDocsIndex();
+  const docs = getDiscoverableDocs();
   const q = docIdOrTitle.trim().toLowerCase();
   const entry =
     docs.find((d) => d.id.toLowerCase() === q) ??
@@ -202,6 +227,7 @@ export function getCreationFlows(): CreationFlowVi[] {
 let checkedQuestions: QuestionAnswerVi[] | undefined;
 
 export function getQuestionAnswers(): QuestionAnswerVi[] {
+  ensureFreshCache();
   if (checkedQuestions) return checkedQuestions;
   const rows = readJsonCached<QuestionAnswerVi[]>('qa/qa-bank.json', []);
   for (const row of rows) {
@@ -218,6 +244,7 @@ export function getQuestionAnswers(): QuestionAnswerVi[] {
 let playbookSections: PlaybookSectionVi[] | undefined;
 
 export function getPlaybookSections(): PlaybookSectionVi[] {
+  ensureFreshCache();
   if (playbookSections) return playbookSections;
   const root = path.join(resolveViKnowledgeRoot(), 'playbooks');
   if (!fs.existsSync(root)) return [];

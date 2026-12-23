@@ -220,12 +220,13 @@ function appendPosting(map, key, index) {
         map.set(key, [index]);
 }
 function getQaIndex() {
-    if (preparedQa)
+    const source = getQuestionAnswers();
+    if (preparedQa?.source === source)
         return preparedQa;
     const entries = [];
     const postings = new Map();
     const exact = new Map();
-    for (const item of getQuestionAnswers()) {
+    for (const item of source) {
         const question = qaField(item.questionVi);
         const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
         const tags = qaField(item.tags.join(' '));
@@ -245,7 +246,7 @@ function getQaIndex() {
                 categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
             } });
     }
-    preparedQa = { entries, postings, exact };
+    preparedQa = { source, entries, postings, exact };
     return preparedQa;
 }
 function searchQaIndex(query) {

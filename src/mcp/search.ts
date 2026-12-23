@@ -289,7 +289,7 @@ interface QaEntry {
   category: QaField;
   answer: QaField;
 }
-interface QaIndex { entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]> }
+interface QaIndex { source: ReturnType<typeof getQuestionAnswers>; entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]> }
 let preparedQa: QaIndex | undefined;
 
 function qaField(text: string): QaField {
@@ -304,11 +304,12 @@ function appendPosting(map: Map<string, number[]>, key: string, index: number): 
   if (list) list.push(index); else map.set(key, [index]);
 }
 function getQaIndex(): QaIndex {
-  if (preparedQa) return preparedQa;
+  const source = getQuestionAnswers();
+  if (preparedQa?.source === source) return preparedQa;
   const entries: QaEntry[] = [];
   const postings = new Map<string, number[]>();
   const exact = new Map<string, number[]>();
-  for (const item of getQuestionAnswers()) {
+  for (const item of source) {
     const question = qaField(item.questionVi);
     const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
     const tags = qaField(item.tags.join(' '));
@@ -324,7 +325,7 @@ function getQaIndex(): QaIndex {
       categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
     } });
   }
-  preparedQa = { entries, postings, exact };
+  preparedQa = { source, entries, postings, exact };
   return preparedQa;
 }
 function searchQaIndex(query: string): SearchHitVi[] {
