@@ -159,12 +159,21 @@ function assertKnowledgeCoverage(): void {
   assert.equal(createHash('sha256').update(JSON.stringify(matrixBaseline)).digest('hex'),
     'a766807399c7b2f852d31607978e69810af9d2d809761378059cf33375718b54',
     'Các nội dung hỏi đáp đã duyệt phải giữ nguyên; chỉ bổ sung cách hỏi tương đương.');
-  const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961);
+  const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961 && Number(row.id.slice(3)) <= 1477);
   assert.ok(matrixQa.length >= 300, 'Phải có ít nhất 300 câu ma trận mới.');
   assert.equal(new Set(matrixQa.map((row) => row.moduleNameVi)).size, 9,
     'Kho phải có đủ chín ma trận nghiệp vụ; cách hỏi tương đương được kiểm tra theo từng câu.');
   assert.ok(fs.existsSync(path.join(resolveViKnowledgeRoot(), 'playbooks/ma-tran-automation-hanh-dong-he-qua.md')),
     'Thiếu cẩm nang ma trận Automation.');
+  const preNiche = qa.filter((row) => Number(row.id.slice(3)) <= 1477);
+  assert.equal(preNiche.length, 1210, 'Phải giữ đủ câu hỏi trước đợt bổ sung ngách.');
+  assert.equal(createHash('sha256').update(JSON.stringify(preNiche)).digest('hex'),
+    '98a610ab13f4ec36fc4f8fcb052101679981706ef3f5e7843165e5be0c51b0ae',
+    'Không thay đổi câu hỏi, đáp án hoặc biến thể đã nghiệm thu.');
+  const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501);
+  assert.ok(nicheQa.length >= 120, 'Cần tối thiểu 120 câu hỏi cho các ngách mới.');
+  assert.equal(new Set(nicheQa.map((row) => row.moduleNameVi)).size, 4,
+    'Cần đủ bốn ngách hỗ trợ khách hàng.');
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -521,6 +530,79 @@ const matrixProbes: QuestionProbe[] = [
   }
 ];
 
+
+const nicheProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "GHN báo giao thành công nhưng đơn mới thu trước 200.000 đồng; tại sao không tự thu nốt phần còn lại?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "đã có một khoản thanh toán hợp lệ"
+      ],
+      [
+        "không tự bù phần còn thiếu"
+      ],
+      [
+        "tiền hãng thực thu riêng"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tại sao chọn đúng một mối quan hệ khách rồi số ở các thẻ đếm vẫn rộng hơn danh sách đang xem?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "màn hình bỏ điều kiện quan hệ"
+      ],
+      [
+        "danh sách vẫn lọc"
+      ],
+      [
+        "từ hai quan hệ, bộ đếm giữ"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "thay hach toan nhieu phieu trong nhat ky nhung doi soat chua tang",
+      "limit": 1
+    },
+    "required": [
+      [
+        "Bảng cân đối chỉ cộng bút toán còn hiệu lực và đã kích hoạt"
+      ],
+      [
+        "Nhật ký chung có thể hiện"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Báo cáo SLA hỗ trợ có 3 yêu cầu chậm trong 12 yêu cầu còn hiệu lực, tỷ lệ Không đạt tính bao nhiêu?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "25%"
+      ],
+      [
+        "75%"
+      ],
+      [
+        "tổng yêu cầu khớp bộ lọc"
+      ]
+    ]
+  }
+];
+
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
@@ -598,7 +680,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

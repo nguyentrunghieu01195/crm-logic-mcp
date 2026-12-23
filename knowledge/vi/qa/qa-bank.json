@@ -18958,5 +18958,2152 @@
       "KPI trung bình sao ticket lọc theo ngày đánh giá hay ngày mở phiếu?",
       "Khách chấm sao tháng 7 cho ticket mở tháng 6 thì dữ liệu nguồn của KPI thuộc kỳ nào?"
     ]
+  },
+  {
+    "id": "vi-1501",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "GHN báo giao thành công nhưng đơn mới thu trước 200.000 đồng; tại sao không tự thu nốt phần còn lại?",
+    "answerVi": "Khi nhận cập nhật giao thành công cho vận đơn đã khớp, Getfly chỉ tự tạo khoản thanh toán nếu đơn chưa có khoản thanh toán hợp lệ. Nếu đã có một khoản thanh toán hợp lệ 200.000 đồng, Getfly không tự bù phần còn thiếu. Đối chiếu tiền hãng thực thu riêng; trạng thái vận đơn không xác nhận số tiền đó.",
+    "tags": [
+      "Giao Hàng Nhanh",
+      "giao thành công",
+      "thu trước"
+    ],
+    "alternativeQuestionsVi": [
+      "GHN giao xong nhưng Getfly không thêm khoản còn thiếu của đơn đã đặt cọc?",
+      "Đã ghi một phần tiền, cập nhật GHN có tự ghi thu phần còn lại không?"
+    ]
+  },
+  {
+    "id": "vi-1502",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn 900.000 đồng chưa có lần thanh toán, vận đơn GHN báo giao thành công: Getfly lấy số nào để ghi thanh toán tự động?",
+    "answerVi": "Ở nhánh ghi tự động sau cập nhật khớp vận đơn, Getfly lấy doanh thu đơn, ở đây là 900.000 đồng, và ngày xử lý cập nhật. Đây là ghi nhận nội bộ, không phải phép đối soát số tiền thu hộ thực tế do hãng chuyển về.",
+    "tags": [
+      "Giao Hàng Nhanh",
+      "giao thành công",
+      "ghi thu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn không đặt cọc giao GHN thành công, CRM ghi tiền theo doanh thu hay tiền chuyển khoản từ hãng?",
+      "GHN giao xong mà chưa có lần trả, khoản tự ghi trên đơn tính bằng bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-1503",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mã vận đơn trên đơn trông đúng nhưng GHN gửi cập nhật mà đơn không đổi thì kiểm tra gì?",
+    "answerVi": "Getfly tìm đơn còn hiệu lực theo cả mã vận đơn và hãng Giao Hàng Nhanh đã gắn trên đơn. Có cùng mã nhưng chọn hãng khác, hoặc đơn không còn hiệu lực, thì cập nhật không tìm được đơn phù hợp.",
+    "tags": [
+      "Giao Hàng Nhanh",
+      "trùng mã vận đơn",
+      "hãng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập đúng số vận đơn rồi, gán nhầm hãng có làm trạng thái GHN không cập nhật không?",
+      "Vì sao Giao Hàng Nhanh không khớp đơn dù nhìn thấy cùng mã?"
+    ]
+  },
+  {
+    "id": "vi-1504",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Hủy đơn bán đã gắn hãng GHN có tự gửi hủy vận đơn sang hãng không?",
+    "answerVi": "Sau khi hủy đơn thành công, Getfly gửi yêu cầu hủy nếu đơn có mã vận đơn và hãng đang gắn đúng là Giao Hàng Nhanh. Không áp dụng phép này cho vận đơn hãng khác. Kiểm tra trạng thái trên hãng để xác nhận việc hủy đã thực hiện.",
+    "tags": [
+      "Giao Hàng Nhanh",
+      "hủy đơn",
+      "hủy vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy đơn CRM có gửi hủy vận đơn GHN nếu đã chọn đúng hãng không?",
+      "Đơn bán đã hủy có chắc vận đơn của mọi hãng bị hủy theo không?"
+    ]
+  },
+  {
+    "id": "vi-1505",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong khung GHN, tiền thu hộ và giá trị bảo hiểm cùng có số tiền đơn lúc mở; có phải cùng một khoản không?",
+    "answerVi": "Không. Màn hình điền số tiền đơn vào cả hai ô ban đầu, nhưng gửi chúng là hai thông tin độc lập: số cần thu hộ và giá trị bảo hiểm khai báo. Nếu đơn đã thu trước, kiểm tra và chỉnh số thu hộ trước khi tạo vận đơn, không suy từ giá trị bảo hiểm.",
+    "tags": [
+      "Giao Hàng Nhanh",
+      "tiền thu hộ",
+      "giá trị bảo hiểm"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai ô tiền GHN đều bằng tiền đơn, ô nào là tiền thu của khách?",
+      "Đơn có cọc thì cần xem tiền thu hộ hay chỉ chỉnh bảo hiểm?"
+    ]
+  },
+  {
+    "id": "vi-1506",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "J&T cập nhật vận đơn thành đã giao có tự xuất hàng khỏi kho hoặc đóng đơn bán theo cập nhật đó không?",
+    "answerVi": "Không qua luồng cập nhật này. Getfly tìm đơn còn hiệu lực theo mã vận đơn rồi ghi trạng thái vận đơn. Tồn kho theo phiếu xuất và trạng thái nghiệp vụ của đơn là các bước riêng, không bị thay bằng cập nhật J&T này.",
+    "tags": [
+      "J&T",
+      "trạng thái vận đơn",
+      "kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Vận đơn J&T báo giao xong nhưng đơn và kho chưa đổi có đúng không?",
+      "J&T cập nhật giao thành công có làm xong phiếu xuất luôn không?"
+    ]
+  },
+  {
+    "id": "vi-1507",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tạo vận đơn J&T hàng loạt, một đơn sai thông tin người nhận thì các đơn hợp lệ có bị hủy theo không?",
+    "answerVi": "Không. Getfly xử lý từng đơn, ghi mã vận đơn cho đơn thành công và trả lỗi riêng cho đơn thất bại. Đối chiếu hai danh sách trước khi sửa và gửi lại các đơn lỗi.",
+    "tags": [
+      "J&T",
+      "hàng loạt",
+      "kết quả riêng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một đơn lỗi có phải tạo lại cả lô J&T không?",
+      "Tạo vận đơn hàng loạt có cho thành công một phần không?"
+    ]
+  },
+  {
+    "id": "vi-1508",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau đợt tạo J&T thành công một phần, có nên chọn lại cả những đơn đã có mã để thử lại không?",
+    "answerVi": "Không nên. Luồng gửi hàng loạt chuẩn bị một yêu cầu tạo mới cho mỗi đơn được gửi, không dùng lại lần tạo trước theo mặc định. Kiểm tra mã đã ghi trên đơn và trên hãng rồi chỉ gửi lại đơn thực sự chưa có vận đơn.",
+    "tags": [
+      "J&T",
+      "gửi lại",
+      "vận đơn đã có"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo lại toàn bộ lô J&T có tự bỏ qua đơn đã thành công không?",
+      "Những đơn đã lên vận đơn có nên tick lại khi thử lại đợt lỗi không?"
+    ]
+  },
+  {
+    "id": "vi-1509",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi tài khoản J&T trong màn tạo hàng loạt, sao tên, địa chỉ và điện thoại người gửi bị trống?",
+    "answerVi": "Màn hình xóa kho lấy hàng đang chọn và thông tin người gửi khi đổi tài khoản, để không dùng nhầm kho của tài khoản cũ. Chọn lại kho thuộc tài khoản mới để điền thông tin gửi.",
+    "tags": [
+      "J&T",
+      "hàng loạt",
+      "kho lấy hàng",
+      "đổi tài khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tài khoản J&T thì kho gửi cũ có được giữ không?",
+      "Vừa chọn cửa hàng J&T khác, sao phải chọn lại nơi lấy hàng?"
+    ]
+  },
+  {
+    "id": "vi-1510",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Tạo J&T hàng loạt, dòng 3 món chưa khai trọng lượng sản phẩm đóng góp bao nhiêu vào số trọng lượng gợi ý?",
+    "answerVi": "Khi không có trọng lượng chung được truyền, luồng này nhân số lượng với trọng lượng danh mục của từng sản phẩm. Mặt hàng trống dùng mức mặc định 1 cho mỗi đơn vị, nên đóng góp 3 vào tổng. Hãy kiểm tra trọng lượng thực của kiện trước khi gửi.",
+    "tags": [
+      "J&T",
+      "hàng loạt",
+      "trọng lượng",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "J&T hàng loạt lấy trọng lượng nào nếu danh mục bỏ trống?",
+      "Ba sản phẩm không có khối lượng, phép tính gợi ý có ra 0 không?"
+    ]
+  },
+  {
+    "id": "vi-1511",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn giảm giá còn 180.000 đồng nhưng J&T hàng loạt khai giá trị hàng 200.000, vì sao?",
+    "answerVi": "Luồng tạo hàng loạt cộng đơn giá từng dòng nhân số lượng để ra giá trị hàng khai báo, không lấy doanh thu đơn sau chiết khấu và phí. Vì vậy hàng 200.000 giảm còn 180.000 vẫn có thể được khai 200.000 trong luồng này.",
+    "tags": [
+      "J&T",
+      "hàng loạt",
+      "giá trị khai báo",
+      "chiết khấu"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao giá trị hàng trên vận đơn J&T không bằng tiền đơn đã giảm?",
+      "J&T tạo hàng loạt lấy giá trước hay sau ưu đãi?"
+    ]
+  },
+  {
+    "id": "vi-1512",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tạo một vận đơn J&T trong đơn và tạo hàng loạt có đưa quà tặng sang hãng giống nhau không?",
+    "answerVi": "Không. Màn tạo một vận đơn ghép hàng mua với danh sách quà; luồng hàng loạt đang dựng danh sách từ các dòng hàng bán. Nếu kiện có quà cần thể hiện rõ trên vận đơn, kiểm tra danh mục gửi thay vì giả định hai cách giống nhau.",
+    "tags": [
+      "J&T",
+      "hàng tặng",
+      "gửi một đơn",
+      "hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Món quà thấy trong J&T tạo lẻ sao không hiện khi tạo hàng loạt?",
+      "J&T gửi theo từng đơn hay theo lô khác nhau ở danh sách hàng tặng?"
+    ]
+  },
+  {
+    "id": "vi-1513",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Báo cáo doanh thu theo tỉnh lấy tỉnh trên hồ sơ khách hay tỉnh giao của từng vận đơn?",
+    "answerVi": "Lấy tỉnh trên hồ sơ khách. Một đơn của khách ở Hà Nội giao tới Hải Phòng vẫn có thể nằm ở Hà Nội trong báo cáo doanh thu theo tỉnh. Báo cáo này không phải bảng phân bổ địa điểm giao hàng của vận đơn.",
+    "tags": [
+      "doanh thu theo tỉnh",
+      "tỉnh khách",
+      "địa chỉ giao"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách ở tỉnh A giao sang tỉnh B, doanh thu nằm ở tỉnh nào?",
+      "Top doanh thu theo tỉnh dựa địa chỉ giao hay địa chỉ hồ sơ khách?"
+    ]
+  },
+  {
+    "id": "vi-1514",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có doanh thu nhưng không gắn được vào một tỉnh trên biểu đồ vì sao?",
+    "answerVi": "Bộ tổng hợp theo tỉnh lấy từ hồ sơ khách. Nếu hồ sơ khách không có tỉnh hoặc đơn không có hồ sơ khớp, doanh thu thuộc nhóm chưa xác định tỉnh; địa chỉ giao trên đơn không tự thay cho tỉnh hồ sơ.",
+    "tags": [
+      "doanh thu theo tỉnh",
+      "không phân loại",
+      "khách lẻ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn giao đúng tỉnh mà biểu đồ đẩy doanh thu vào nhóm chưa xác định?",
+      "Khách lẻ chưa khai tỉnh có bị xếp vào nhóm không xác định không?"
+    ]
+  },
+  {
+    "id": "vi-1515",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc nguồn khách là Giới thiệu có giống lọc nguồn đơn là Cửa hàng trên báo cáo sản phẩm không?",
+    "answerVi": "Không. Lọc nguồn khách xem thông tin nguồn trên hồ sơ khách; lọc nguồn đơn xem nguồn của giao dịch bán hàng. Một khách do giới thiệu vẫn có thể mua qua cửa hàng. Nếu dùng cả hai, đơn cần khớp cả hai bộ lọc.",
+    "tags": [
+      "báo cáo bán hàng",
+      "nguồn khách",
+      "nguồn đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn khách và nguồn đơn lọc chung trên báo cáo khác nhau ở đâu?",
+      "Khách đến từ giới thiệu, đơn đặt tại cửa hàng thì chọn bộ lọc nào?"
+    ]
+  },
+  {
+    "id": "vi-1516",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Doanh thu theo sản phẩm tăng dù đơn mới còn Chờ duyệt, có phải báo cáo chỉ tính đơn đã thu không?",
+    "answerVi": "Không. Báo cáo doanh thu theo sản phẩm lấy thành tiền dòng hàng từ các đơn còn hiệu lực ở trạng thái Chờ duyệt, Đã duyệt, Đang giao và Hoàn thành. Không yêu cầu đã thanh toán mới cộng.",
+    "tags": [
+      "doanh thu theo sản phẩm",
+      "đơn chờ duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn chưa duyệt sao vẫn có doanh thu theo mặt hàng?",
+      "Báo cáo sản phẩm này dùng tiền thực thu hay các dòng đơn chưa thu?"
+    ]
+  },
+  {
+    "id": "vi-1517",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai dòng hàng có thành tiền 400.000 và 600.000, thêm vận chuyển 100.000 và giảm toàn đơn 50.000, sao báo cáo sản phẩm không tổng 1,05 triệu?",
+    "answerVi": "Tổng doanh thu theo sản phẩm lấy thành tiền từng dòng, ở đây là 1 triệu, không phân bổ riêng phí vận chuyển hay giảm cấp đơn vào các mặt hàng. So sánh với tổng đơn phải tính phần điều chỉnh cấp đơn riêng.",
+    "tags": [
+      "doanh thu theo sản phẩm",
+      "phí và giảm toàn đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu theo từng sản phẩm sao lệch tổng tiền có phí của đơn?",
+      "Báo cáo mặt hàng có tự phân bổ giảm giá cả đơn không?"
+    ]
+  },
+  {
+    "id": "vi-1518",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Top bán chạy cộng 2 thùng và 5 cái thành 7 thì có nghĩa đã quy đổi quy cách không?",
+    "answerVi": "Không. Biểu đồ cộng số lượng ghi ở các dòng hàng và giữ đơn vị là thông tin của từng mặt hàng. Tổng 7 ở ví dụ chỉ là tổng các con số ghi nhận, không chứng minh 2 thùng đã được đổi thành số cái.",
+    "tags": [
+      "bán chạy",
+      "đơn vị tính",
+      "số lượng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng số lượng top bán chạy quy đổi thùng ra cái tự động không?",
+      "Xem báo cáo sản phẩm khác đơn vị, tổng số lượng có cùng một đơn vị chuẩn không?"
+    ]
+  },
+  {
+    "id": "vi-1519",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một sản phẩm xuất kho 10 món gồm 7 món bán và 3 món tặng, Top bán chạy có nhất thiết hiện 10 không?",
+    "answerVi": "Không. Top bán chạy cộng lượng trên các dòng bán và loại dòng quà. Nếu 7 món bán đều thuộc các đơn đủ điều kiện báo cáo, lượng từ tình huống này là 7. Số xuất kho có thể gồm cả 3 món quà.",
+    "tags": [
+      "bán chạy",
+      "số lượng bán",
+      "quà"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao kho xuất 10 mà top chỉ tính 7 sản phẩm?",
+      "Top theo số lượng bán có cộng số hàng tặng và hàng xuất kho không?"
+    ]
+  },
+  {
+    "id": "vi-1520",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Tất cả sản phẩm đã lọt Top bán chạy, tại sao vẫn có nhãn Khác bằng 0?",
+    "answerVi": "Khi danh sách top có kết quả, biểu đồ vẫn thêm nhóm Khác. Số lượng nhóm là tổng đủ điều kiện trừ tổng các sản phẩm xuất hiện trong top, không thấp hơn 0. Nếu top chứa hết thì chênh lệch là 0.",
+    "tags": [
+      "top bán chạy",
+      "nhóm Khác",
+      "số lượng"
+    ],
+    "alternativeQuestionsVi": [
+      "Mục Khác bằng 0 trong top số lượng có phải có dữ liệu bị thiếu không?",
+      "Top đã liệt kê đủ mà vẫn có một mẩu Khác bằng 0 là sao?"
+    ]
+  },
+  {
+    "id": "vi-1521",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Top doanh thu có tổng 900.000 đồng còn các mặt hàng ngoài Top là 300.000, nhóm Khác thể hiện gì?",
+    "answerVi": "Khi dùng biểu đồ có nhóm Khác và có giới hạn Top, số đó là 300.000 đồng doanh thu của sản phẩm không nằm trong danh sách Top theo cùng bộ lọc. Đây không phải số doanh thu của một sản phẩm có tên Khác.",
+    "tags": [
+      "top doanh thu",
+      "nhóm Khác",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Mục Khác trong Top doanh thu là khoản thiếu hàng hay doanh thu ngoài Top?",
+      "Top doanh thu không hiện từng mã cuối, phần còn lại nằm ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-1522",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn bán từ tháng 6, phiếu nhập trả đã hoàn thành ghi ngày tháng 7 thì vào kỳ nào của Báo cáo sản phẩm trả lại?",
+    "answerVi": "Báo cáo sản phẩm trả lại lọc theo ngày phiếu kho trả hàng, nên ví dụ này vào kỳ tháng 7. Báo cáo bán ra theo sản phẩm lại lọc theo ngày đơn. Chênh tháng giữa hai báo cáo không tự nói lên phiếu nhập trả bị sai.",
+    "tags": [
+      "báo cáo trả hàng",
+      "mốc ngày",
+      "ngày đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Hàng bán từ tháng trước trả tháng này, báo cáo trả ghi theo tháng nào?",
+      "Báo cáo trả hàng dùng ngày lập đơn hay ngày phiếu trả?"
+    ]
+  },
+  {
+    "id": "vi-1523",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã có phiếu trả hàng trên đơn, vì sao số lượng chưa xuất hiện trong Báo cáo sản phẩm trả lại?",
+    "answerVi": "Báo cáo cần phiếu trả đúng chiều theo loại đơn, hoàn thành và còn hiệu lực, dòng phiếu hợp lệ, và đơn nguồn không ở trạng thái hủy. Phiếu đang duyệt hoặc đơn đã hủy không tự xuất hiện chỉ vì có chứng từ liên kết.",
+    "tags": [
+      "báo cáo trả hàng",
+      "phiếu hoàn thành",
+      "đơn hủy"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu trả đang chờ duyệt có tính vào báo cáo chưa?",
+      "Đơn hủy nhưng có phiếu trả, sao báo cáo trả không hiện?"
+    ]
+  },
+  {
+    "id": "vi-1524",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn Đơn mua trong báo cáo trả hàng, Getfly tìm phiếu nhập khách trả hay phiếu xuất trả nhà cung cấp?",
+    "answerVi": "Đơn mua lấy phiếu xuất trả hàng về nhà cung cấp; Đơn bán lấy phiếu nhập ghi hàng khách trả. Một loại trả tạo chiều vào kho, loại kia chiều ra kho; chọn nhầm loại đơn sẽ nhìn thấy tập phiếu khác.",
+    "tags": [
+      "báo cáo trả hàng",
+      "đơn mua",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo trả hàng mua là hàng xuất hay nhập kho?",
+      "Xem trả khách và trả nhà cung cấp có cần đổi loại đơn không?"
+    ]
+  },
+  {
+    "id": "vi-1525",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo cáo sản phẩm trả lại ghi 3 món đơn giá trên phiếu 80.000, vì sao trị giá không nhất thiết bằng số đã hoàn khách?",
+    "answerVi": "Báo cáo cộng lượng trả nhân đơn giá trên dòng phiếu, ở đây là 240.000 đồng. Số đã hoàn phụ thuộc chứng từ tiền và có thể khác. Đừng dùng trị giá phiếu kho làm bằng chứng khách đã nhận tiền.",
+    "tags": [
+      "báo cáo trả hàng",
+      "giá trị hàng",
+      "hoàn tiền"
+    ],
+    "alternativeQuestionsVi": [
+      "Trị giá báo cáo trả lại là tiền hoàn khách hay giá của dòng phiếu kho?",
+      "Trả ba món giá dòng 80 nghìn, báo cáo tính theo chứng từ nào?"
+    ]
+  },
+  {
+    "id": "vi-1526",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân quyền",
+    "questionVi": "Bảng sản phẩm bán trong kỳ hiện lợi nhuận bằng 0 nhưng đồng nghiệp xem thấy có số, có phải hai người dùng giá vốn khác nhau?",
+    "answerVi": "Chưa chắc. Hệ thống đặt số lợi nhuận trên dòng báo cáo về 0 với tài khoản không có quyền xem lợi nhuận đơn bán. Kiểm tra quyền trước khi kết luận hàng bán hòa vốn hoặc số giá vốn khác nhau.",
+    "tags": [
+      "báo cáo sản phẩm",
+      "quyền lợi nhuận",
+      "hiển thị 0"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao báo cáo sản phẩm của tôi không có lợi nhuận nhưng người khác thấy?",
+      "Lợi nhuận hiện 0 có thể do quyền xem thay vì thực sự hòa vốn không?"
+    ]
+  },
+  {
+    "id": "vi-1527",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Chọn thẻ kho từ đầu ngày 1/7; một phiếu đúng 00:00 ngày đó vào tồn đầu hay phát sinh trong kỳ?",
+    "answerVi": "Tồn đầu chỉ cộng ròng phát sinh có ngày chứng từ trước mốc bắt đầu. Phiếu có thời điểm đúng mốc đầu ngày 1/7 thuộc phát sinh trong kỳ, không cộng thêm vào tồn đầu.",
+    "tags": [
+      "thẻ kho",
+      "đầu ngày",
+      "phát sinh trong kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu kho đúng mốc đầu kỳ nằm ở cột tồn đầu hay nhập trong kỳ?",
+      "Thẻ kho tính trước ngày mở kỳ hay tính luôn phiếu 00 giờ?"
+    ]
+  },
+  {
+    "id": "vi-1528",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một mã còn 4 tại kho A và 6 tại kho B nhưng thẻ kho tách hai dòng; có nên cộng gộp trước khi đối chiếu từng phiếu không?",
+    "answerVi": "Không. Thẻ kho tính đầu kỳ, phát sinh và cuối kỳ theo cặp mặt hàng và kho. Đối chiếu phiếu của A với dòng A, phiếu B với dòng B; chỉ cộng 10 khi mục đích là xem tồn của cả hai kho.",
+    "tags": [
+      "thẻ kho",
+      "phạm vi kho",
+      "tổng tồn"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao một mã hàng xuất hiện ở nhiều dòng trên thẻ kho?",
+      "Đối soát thẻ kho của mã phân ở hai kho có nên gộp luôn không?"
+    ]
+  },
+  {
+    "id": "vi-1529",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Cùng một đơn đã xuất một mã ở hai đợt khác giá vốn, khách trả lại thì nhật ký nhập lấy giá bán hay giá xuất gần nhất?",
+    "answerVi": "Nhật ký nhập trả từ đơn bán tra giá xuất lần ghi gần nhất theo đơn và mặt hàng, rồi dùng làm giá nhập trả; không lấy giá bán gốc. Nhánh này không mang phần giảm và thuế của dòng bán vào nhật ký nhập trả.",
+    "tags": [
+      "nhập trả",
+      "giá vốn",
+      "giá xuất gần nhất"
+    ],
+    "alternativeQuestionsVi": [
+      "Hàng khách trả lấy giá nhập mới theo giá bán hay giá vốn đã xuất?",
+      "Nhập trả sau nhiều đợt xuất, giá theo đợt nào trong nhật ký kho?"
+    ]
+  },
+  {
+    "id": "vi-1530",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn mua 10 món giảm cả dòng 50.000, lần đầu chỉ nhập 4; nhật ký kho phân bổ giảm bao nhiêu?",
+    "answerVi": "Khi ghi nhật ký từ đơn mua, khoản giảm của dòng được chia theo lượng đặt, 50.000 chia 10 là 5.000 mỗi món. Với 4 món nhập, phần giá trị giảm tương ứng là 20.000, không áp hết 50.000 vào lần đầu. Thuế dòng cũng có giá trị theo đơn vị được ghi riêng.",
+    "tags": [
+      "đơn mua",
+      "nhập từng phần",
+      "phân bổ giảm giá"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhận 4 trên 10, giảm giá cả dòng có dồn hết vào phiếu nhập đầu không?",
+      "Mua theo nhiều đợt thì nhật ký nhập chia chiết khấu trên một sản phẩm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-1531",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn đã xuất 10 món rồi nhận trả 2, vì sao trạng thái nghiệp vụ của đơn có thể quay về Đang giao?",
+    "answerVi": "Khi phiếu nhập trả qua bước cuối, hệ thống xét lại lượng xuất ròng bằng lượng xuất trừ lượng nhập trả. Nếu cần giao 10 mà lượng xuất ròng còn 8, đơn có thể trở về Đang giao. Không dùng trạng thái vận đơn để kết luận về lượng xuất ròng.",
+    "tags": [
+      "đơn bán",
+      "xuất từng phần",
+      "nhận trả hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhận lại hai món sao đơn bán từ hoàn thành thành đang giao?",
+      "Đơn đã giao đủ có tính lại trạng thái theo phần hàng khách trả không?"
+    ]
+  },
+  {
+    "id": "vi-1532",
+    "moduleNameVi": "Đối soát bán hàng, vận chuyển và kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn có 3 món hàng và một dòng dịch vụ, xuất đủ 3 mà không có phiếu cho dịch vụ có bị coi là thiếu hàng không?",
+    "answerVi": "Không chỉ vì dòng dịch vụ. Khi kiểm tra lượng cần xuất đối với đơn bán đang dùng kho, hệ thống so xuất ròng đã ghi với tổng lượng hàng không phải dịch vụ. Dòng dịch vụ không làm tăng số món phải xuất.",
+    "tags": [
+      "đơn bán",
+      "dịch vụ",
+      "hoàn thành kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Hệ thống có tính công lắp đặt vào số lượng hàng phải xuất không?",
+      "Đơn có hàng và dịch vụ thì giao đủ kho căn cứ các dòng nào?"
+    ]
+  },
+  {
+    "id": "vi-1541",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn 501 khách để đổi mối quan hệ trong một lượt có đổi 500 khách đầu tiên trước không?",
+    "answerVi": "Không. Thao tác đổi mối quan hệ hàng loạt từ chối cả lượt nếu danh sách vượt 500 khách, trước khi cập nhật từng hồ sơ. Hãy chia thành các lượt không quá 500 khách nếu có quyền phù hợp.",
+    "tags": [
+      "khách hàng",
+      "đổi mối quan hệ",
+      "giới hạn hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi quan hệ khách hàng bị báo quá 500 thì có đổi được một phần không?",
+      "Một lần đổi mối quan hệ hàng loạt chọn tối đa bao nhiêu khách?"
+    ]
+  },
+  {
+    "id": "vi-1542",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi quan hệ cho nhiều khách, một hồ sơ không đủ quyền sửa có làm hỏng những hồ sơ khác không?",
+    "answerVi": "Trong lượt hợp lệ về dữ liệu đầu vào, hệ thống kiểm tra quyền và cập nhật từng hồ sơ. Một hồ sơ bị từ chối được báo là thất bại riêng; các hồ sơ đủ điều kiện vẫn có thể đổi.",
+    "tags": [
+      "khách hàng",
+      "đổi mối quan hệ",
+      "kết quả từng hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi quan hệ theo lô lỗi một khách có hoàn tác cả lô không?",
+      "Vì sao kết quả đổi quan hệ vừa có thành công vừa có thất bại?"
+    ]
+  },
+  {
+    "id": "vi-1543",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đặt lại người xem mặc định cho khách riêng tư có xóa luôn người phụ trách khỏi danh sách không?",
+    "answerVi": "Không. Đặt lại danh sách người xem giữ chính người phụ trách nếu hồ sơ là riêng tư và đã có người phụ trách. Với hồ sơ thường, danh sách người liên quan được đặt về rỗng trong thao tác này.",
+    "tags": [
+      "khách hàng riêng tư",
+      "đặt lại người xem",
+      "người phụ trách"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Đặt lại mặc định, người quản lý khách kín còn được giữ không?",
+      "Danh sách người xem mặc định của khách riêng tư khác khách thường ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-1544",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Dùng mục Bỏ người xem để gỡ riêng người đang phụ trách khách riêng tư có xóa được không?",
+    "answerVi": "Không. Khi lưu thay đổi người liên quan của hồ sơ riêng tư, hệ thống loại người phụ trách khỏi danh sách cần gỡ và giữ họ trong danh sách liên quan. Đổi người xem khác với chuyển người phụ trách.",
+    "tags": [
+      "khách hàng riêng tư",
+      "bỏ người xem",
+      "giữ người phụ trách"
+    ],
+    "alternativeQuestionsVi": [
+      "Gỡ người phụ trách khỏi người xem của khách kín sao chọn rồi vẫn còn?",
+      "Bỏ người xem có làm mất vai trò phụ trách của khách riêng tư không?"
+    ]
+  },
+  {
+    "id": "vi-1545",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thêm và thay thế người xem hàng loạt khác nhau thế nào nếu hồ sơ đã có một người xem cũ?",
+    "answerVi": "Thêm giữ những người hiện có rồi thêm người được chọn. Thay thế đặt lại danh sách trước rồi thêm lựa chọn mới; nếu là khách riêng tư, quy tắc giữ người phụ trách vẫn áp dụng.",
+    "tags": [
+      "khách hàng",
+      "thêm người xem",
+      "thay thế danh sách"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn thay thế thì người xem cũ có bị bỏ không?",
+      "Thêm người xem hàng loạt có làm mất danh sách đang có không?"
+    ]
+  },
+  {
+    "id": "vi-1546",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khách đang có loại Bán lẻ, thêm hàng loạt Bán lẻ và Đại lý thì có hiện hai lần Bán lẻ không?",
+    "answerVi": "Không. Chế độ thêm kết hợp danh sách loại đang có và danh sách mới rồi bỏ mục trùng. Kết quả của ví dụ là Bán lẻ và Đại lý, mỗi loại một lần.",
+    "tags": [
+      "khách hàng",
+      "loại khách hàng",
+      "gộp không trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Gắn lại loại khách đã có có tạo bản sao không?",
+      "Thêm nhiều loại khách nhưng có một loại trùng thì hệ thống giữ mấy mục?"
+    ]
+  },
+  {
+    "id": "vi-1547",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn Thay thế nguồn hàng loạt bằng Zalo có giữ nguồn Hội chợ cũ không?",
+    "answerVi": "Không. Chế độ thay thế lấy danh sách nguồn vừa chọn làm danh sách mới; nếu muốn giữ Hội chợ và thêm Zalo, dùng chế độ thêm. Chỉ các hồ sơ cập nhật thành công mới đổi.",
+    "tags": [
+      "khách hàng",
+      "nguồn",
+      "thay thế hàng loạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi nguồn theo lô kiểu thay thế có cộng thêm hay xóa nguồn cũ?",
+      "Khách đã có một nguồn, chọn nguồn mới mà muốn giữ cả hai dùng gì?"
+    ]
+  },
+  {
+    "id": "vi-1548",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi đổi người phụ trách khách thường theo lô, không chọn bỏ người phụ trách cũ thì họ còn ở danh sách liên quan không?",
+    "answerVi": "Với khách không riêng tư và được gán người phụ trách mới, luồng đổi theo lô giữ hoặc đưa người phụ trách cũ vào danh sách liên quan nếu không chọn bỏ họ. Người phụ trách chính vẫn là người mới.",
+    "tags": [
+      "khách hàng",
+      "chuyển phụ trách",
+      "người liên quan"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển phụ trách khách thường nhưng muốn người cũ tiếp tục theo dõi thì sao?",
+      "Bỏ trống ô gỡ người cũ thì người phụ trách cũ còn là người liên quan không?"
+    ]
+  },
+  {
+    "id": "vi-1549",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bật chuyển kèm cơ hội khi đổi người phụ trách, sao cơ hội trong chiến dịch khóa không đi theo?",
+    "answerVi": "Luồng này chỉ chọn cơ hội còn hiệu lực trong chiến dịch chưa khóa và có liên quan đến người phụ trách nhận chuyển. Cơ hội của chiến dịch đã khóa hoặc không có người mới trong phạm vi liên quan không được chọn để chuyển.",
+    "tags": [
+      "khách hàng",
+      "chuyển cơ hội",
+      "chiến dịch khóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển khách sang An mà cơ hội cũ chưa chuyển, cần kiểm tra hai điều kiện gì?",
+      "Đổi phụ trách khách có tự chuyển cơ hội của chiến dịch đã khóa không?"
+    ]
+  },
+  {
+    "id": "vi-1550",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Giữ nguyên người phụ trách nhưng bật Chuyển cơ hội khi cập nhật hàng loạt có còn chuyển cơ hội phù hợp không?",
+    "answerVi": "Có. Nhánh người phụ trách không thay đổi vẫn chạy việc chuyển cơ hội nếu đã bật tùy chọn; hệ thống chỉ xét các cơ hội còn hiệu lực trong chiến dịch mở và phù hợp với người được gán.",
+    "tags": [
+      "khách hàng",
+      "chuyển cơ hội",
+      "giữ người phụ trách"
+    ],
+    "alternativeQuestionsVi": [
+      "Gán lại đúng người phụ trách và tích chuyển cơ hội thì có chạy không?",
+      "Không đổi quản lý chính nhưng muốn chuyển thêm cơ hội phù hợp thì tùy chọn còn tác dụng không?"
+    ]
+  },
+  {
+    "id": "vi-1551",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn một người phụ trách đã không còn hiệu lực trong danh sách chia khách hàng loạt, những người khác có được chạy trước không?",
+    "answerVi": "Không. Danh sách người nhận được kiểm tra trước khi chia khách. Nếu có người được chọn không còn hợp lệ, sửa lựa chọn rồi gửi lại, thay vì chờ hệ thống tự bỏ qua người đó.",
+    "tags": [
+      "khách hàng",
+      "chia phụ trách",
+      "người dùng không hợp lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chia khách cho ba người mà một người đã nghỉ thì có chạy hai người còn lại không?",
+      "Đổi phụ trách hàng loạt báo người dùng không tồn tại thì có đổi ai chưa?"
+    ]
+  },
+  {
+    "id": "vi-1552",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao chọn đúng một mối quan hệ khách rồi số ở các thẻ đếm vẫn rộng hơn danh sách đang xem?",
+    "answerVi": "Khi chỉ chọn một quan hệ, màn hình bỏ điều kiện quan hệ đó khỏi phép đếm các nhóm và các ô thống kê; danh sách vẫn lọc theo quan hệ đang chọn. Nếu chọn từ hai quan hệ, bộ đếm giữ tập quan hệ đã chọn.",
+    "tags": [
+      "khách hàng",
+      "bộ đếm",
+      "bộ lọc quan hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc một mối quan hệ mà tổng trên thẻ không giống số dòng vì sao?",
+      "Chọn một quan hệ hay nhiều quan hệ có làm bộ đếm khách đổi cách tính không?"
+    ]
+  },
+  {
+    "id": "vi-1553",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Công thức tính",
+    "questionVi": "Ô Khách sinh nhật hôm nay có lọc theo năm sinh hiện tại không?",
+    "answerVi": "Không. Ô này thêm ngày và tháng hôm nay vào phép đếm, không thêm năm sinh hiện tại. Phạm vi xem khách và các điều kiện khác đang dùng cho ô thống kê vẫn được xét.",
+    "tags": [
+      "khách hàng",
+      "sinh nhật hôm nay",
+      "bộ đếm"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách sinh hôm nay có tính mọi năm sinh không?",
+      "Ô sinh nhật hôm nay so ngày tháng hay đòi năm sinh trùng năm nay?"
+    ]
+  },
+  {
+    "id": "vi-1554",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một khách có ba thông báo chưa đọc thì cộng một hay ba vào ô khách có cập nhật mới?",
+    "answerVi": "Ô đếm này đếm số hồ sơ khách có thông báo chưa đọc, không đếm từng thông báo. Một hồ sơ thỏa điều kiện được tính là một khách.",
+    "tags": [
+      "khách hàng",
+      "thông báo chưa đọc",
+      "bộ đếm hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Số ở ô cập nhật mới là số khách hay số tin chưa đọc?",
+      "Ba thông báo của cùng một khách làm bộ đếm hồ sơ tăng mấy?"
+    ]
+  },
+  {
+    "id": "vi-1555",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khôi phục một khách còn liên hệ chính có tự tạo thêm liên hệ chính mới không?",
+    "answerVi": "Không. Luồng khôi phục kiểm tra liên hệ chính hiện có trước. Nếu còn liên hệ chính thì không tạo thêm qua bước này.",
+    "tags": [
+      "khách hàng",
+      "khôi phục",
+      "liên hệ chính"
+    ],
+    "alternativeQuestionsVi": [
+      "Lấy lại hồ sơ khách có nhân đôi người liên hệ chính không?",
+      "Khách bị xóa rồi khôi phục, còn liên hệ chính có được giữ không?"
+    ]
+  },
+  {
+    "id": "vi-1556",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khôi phục khách thiếu liên hệ chính, hệ thống lấy số và thư từ đâu để điền lại?",
+    "answerVi": "Luồng khôi phục ưu tiên tên, số và thư của người liên hệ gần nhất đã lưu trên hồ sơ. Nếu từng mục không có, nó lấy thông tin tương ứng trên khách hàng. Liên hệ mới được đánh dấu là liên hệ chính.",
+    "tags": [
+      "khách hàng",
+      "khôi phục",
+      "ưu tiên liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phục hồi khách không còn liên hệ chính thì hệ thống dựng lại từ dữ liệu nào?",
+      "Lấy lại khách thiếu người liên hệ, số chung hay số liên hệ cũ được lấy trước?"
+    ]
+  },
+  {
+    "id": "vi-1557",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ghi đè khách bằng tệp chỉ chứa một liên hệ, các liên hệ cũ không có trong tệp có bị xóa hết không?",
+    "answerVi": "Không trong bước ghép liên hệ của luồng ghi đè. Sau khi ghép các liên hệ có trong tệp, hệ thống giữ lại các liên hệ cũ chưa được ghép. Ghi đè hồ sơ không phải xóa sạch sổ liên hệ.",
+    "tags": [
+      "khách hàng",
+      "nhập ghi đè",
+      "giữ liên hệ cũ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tệp ghi đè khách chỉ có một liên hệ thì những người còn lại bị bỏ không?",
+      "Nhập cập nhật một liên hệ có làm mất các liên hệ phụ ngoài tệp không?"
+    ]
+  },
+  {
+    "id": "vi-1558",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhập ghi đè một liên hệ phụ, bộ ghép xem tên, thư hay điện thoại trước?",
+    "answerVi": "Luồng ghép liên hệ phụ tìm theo tên trước, rồi đến thư điện tử nếu chưa khớp, và cuối cùng đến số điện thoại. Nếu dòng là liên hệ chính và hồ sơ đã có liên hệ chính, luồng dùng liên hệ chính hiện tại trước các bước dò này.",
+    "tags": [
+      "khách hàng",
+      "nhập ghi đè",
+      "ghép liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tệp cập nhật liên hệ phụ ưu tiên trùng số hay trùng tên?",
+      "Ghi đè khách nhiều người liên hệ đối chiếu theo thứ tự gì?"
+    ]
+  },
+  {
+    "id": "vi-1559",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền ghi đè hồ sơ nhưng không được sửa trường nhạy cảm, tệp nhập có thay được trường đó không?",
+    "answerVi": "Không. Luồng nhập vẫn kiểm tra quyền sửa dữ liệu nhạy cảm và bỏ các giá trị được bảo vệ khỏi phần cập nhật khi người nhập thiếu quyền. Các thông tin được phép của cùng dòng vẫn có thể cập nhật.",
+    "tags": [
+      "khách hàng",
+      "nhập ghi đè",
+      "dữ liệu nhạy cảm"
+    ],
+    "alternativeQuestionsVi": [
+      "Ghi đè khách thành công mà trường nhạy cảm giữ nguyên vì sao?",
+      "Quyền nhập cập nhật có thay cho quyền sửa thông tin nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-1560",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ghi đè khách với một cột kiểu số đã chọn nhưng bỏ trống ô, có thể giữ số cũ mặc định không?",
+    "answerVi": "Không nên giả định vậy. Với trường số thông thường có trong danh sách nhập nhưng không có giá trị, luồng ghi đè có thể điền mặc định 0. Khi muốn bảo toàn dữ liệu, loại cột không cần sửa khỏi mẫu và thử trên một hồ sơ trước.",
+    "tags": [
+      "khách hàng",
+      "nhập ghi đè",
+      "ô trống"
+    ],
+    "alternativeQuestionsVi": [
+      "Để ô số trống trong file ghi đè có thể về 0 không?",
+      "Ghi đè khách, cột rỗng có chắc là không động vào dữ liệu cũ không?"
+    ]
+  },
+  {
+    "id": "vi-1561",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Thêm khách từ danh bạ theo lô, một dòng lỗi ngay lúc kiểm tra có chiếm lượt phân người phụ trách không?",
+    "answerVi": "Không tại bước kiểm tra trước khi lưu. Dòng lỗi lùi lượt chia lại để dòng tiếp theo dùng lượt đó. Kết quả nhập vẫn trả lỗi theo từng dòng; lỗi phát sinh sau khi đã sang bước lưu là chuyện khác.",
+    "tags": [
+      "khách hàng",
+      "nhập danh bạ",
+      "phân công luân phiên"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm danh bạ chia vòng mà một liên hệ sai thì lượt đó có bị mất không?",
+      "Dòng lỗi kiểm tra trong danh bạ có làm bỏ qua một nhân viên khi chia khách không?"
+    ]
+  },
+  {
+    "id": "vi-1562",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chuyển giai đoạn một loạt cơ hội trong chiến dịch A có chọn giai đoạn đang thuộc chiến dịch B không?",
+    "answerVi": "Không. Phép kiểm tra đầu vào yêu cầu giai đoạn đích hợp lệ trong đúng chiến dịch đang thao tác. Các cơ hội được xét cũng phải thuộc chiến dịch đó.",
+    "tags": [
+      "cơ hội",
+      "đổi giai đoạn hàng loạt",
+      "chiến dịch"
+    ],
+    "alternativeQuestionsVi": [
+      "Có dùng bước của chiến dịch khác khi đổi giai đoạn hàng loạt không?",
+      "Chuyển nhóm cơ hội sang bước thuộc chiến dịch B có sai điều kiện gì?"
+    ]
+  },
+  {
+    "id": "vi-1563",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi đổi giai đoạn hàng loạt mà không có quyền đổi một cơ hội, các cơ hội khác có được xử lý không?",
+    "answerVi": "Có thể. Sau khi kiểm tra đầu vào hợp lệ, hệ thống xử lý từng cơ hội, ghi riêng lỗi không đủ quyền hoặc không tìm thấy, và vẫn có thể đổi các cơ hội đủ điều kiện.",
+    "tags": [
+      "cơ hội",
+      "hàng loạt",
+      "kết quả từng cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi bước nhiều cơ hội báo một lỗi, có phải cả danh sách không đổi không?",
+      "Kết quả chuyển giai đoạn theo lô có xem được mục đổi thất bại không?"
+    ]
+  },
+  {
+    "id": "vi-1564",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chuyển người nhận cơ hội hàng loạt, nhân viên còn làm việc nhưng không thuộc chiến dịch thì có được chọn làm người nhận không?",
+    "answerVi": "Không. Luồng này kiểm tra người mới là người dùng hợp lệ có liên quan đến chiến dịch, không chỉ kiểm tra họ còn hoạt động trong công ty. Kiểm tra phân công chiến dịch trước.",
+    "tags": [
+      "cơ hội",
+      "phân công hàng loạt",
+      "người thuộc chiến dịch"
+    ],
+    "alternativeQuestionsVi": [
+      "Gán nhiều cơ hội cho nhân viên ngoài chiến dịch có được không?",
+      "Đổi người nhận theo lô báo nhân viên không hợp lệ dù vẫn đang làm vì sao?"
+    ]
+  },
+  {
+    "id": "vi-1565",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn lẫn việc tôi được chốt và việc tôi chỉ được đề nghị hoàn thành rồi bấm hoàn thành hàng loạt thì ra sao?",
+    "answerVi": "Màn hình tách hai nhóm. Việc đủ quyền hoàn thành đi theo luồng xác nhận; việc chỉ đủ quyền đề nghị đi theo luồng đề nghị hoàn thành. Vì vậy trạng thái sau thao tác có thể không giống nhau.",
+    "tags": [
+      "công việc",
+      "hoàn thành hàng loạt",
+      "đề nghị hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm xong việc theo lô sao có việc vẫn chờ xác nhận?",
+      "Vừa có quyền chốt vừa có quyền đề nghị thì nút hàng loạt chọn cách nào?"
+    ]
+  },
+  {
+    "id": "vi-1566",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi tích cả việc có thể xóa và việc màn hình đã báo không thể xóa, nút xóa hàng loạt gửi cả hai loại không?",
+    "answerVi": "Không ở màn hình danh sách này. Nó chỉ gửi những việc đang có khả năng xóa. Các việc không đủ điều kiện không được đưa vào yêu cầu, và hệ thống vẫn kiểm tra lại nhóm đã gửi.",
+    "tags": [
+      "công việc",
+      "xóa hàng loạt",
+      "lọc lựa chọn"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa hàng loạt sao việc không có quyền xóa vẫn còn trong bảng?",
+      "Tích hết công việc thì có bao gồm cả những việc không được xóa không?"
+    ]
+  },
+  {
+    "id": "vi-1567",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao xóa hàng loạt công việc có thể bị dừng trước khi xóa việc nào nếu trong nhóm gửi có một việc vừa bị khóa dự án?",
+    "answerVi": "Luồng xóa chuẩn bị và kiểm tra tất cả các việc được gửi trước khi bắt đầu lưu xóa. Nếu ở bước này gặp việc không đủ quyền, không tìm thấy hoặc bị chặn do trạng thái, nó báo lỗi trước khi đi vào phần xóa từng việc.",
+    "tags": [
+      "công việc",
+      "xóa hàng loạt",
+      "kiểm tra lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Một việc trong danh sách gửi xóa vừa bị khóa thì những việc đủ điều kiện có bị xóa trước không?",
+      "Lúc chọn xóa được nhưng đổi trạng thái rồi, xóa hàng loạt kiểm tra lại khi nào?"
+    ]
+  },
+  {
+    "id": "vi-1568",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đánh dấu đã đọc tất cả trong dự án có làm thông báo của đồng nghiệp biến khỏi hộp của họ không?",
+    "answerVi": "Không. Thao tác ghi đã đọc và cập nhật bộ đếm cho người đang thực hiện trong phạm vi dự án. Nó không đánh dấu hộ những người khác.",
+    "tags": [
+      "công việc",
+      "dự án",
+      "đọc thông báo"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm đọc hết dự án có xóa thông báo của cả nhóm không?",
+      "Đọc hết thông báo theo dự án áp cho mình hay toàn bộ thành viên?"
+    ]
+  },
+  {
+    "id": "vi-1569",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Xóa một công việc thành công thì những thông báo chưa đọc gắn với việc đó được xử lý ra sao?",
+    "answerVi": "Luồng xóa thành công đánh dấu các thông báo gắn chính công việc là đã đọc. Thao tác này khác với giữ việc rồi bấm đã đọc cho riêng tài khoản của mình.",
+    "tags": [
+      "công việc",
+      "xóa",
+      "thông báo chưa đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc đã bị xóa sao thông báo của việc không còn tính chưa đọc?",
+      "Xóa công việc có làm số thông báo chưa đọc của việc thay đổi không?"
+    ]
+  },
+  {
+    "id": "vi-1570",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bỏ ghim một bình luận có xóa nội dung khỏi lịch sử công việc không?",
+    "answerVi": "Không. Bỏ ghim chỉ tắt trạng thái ghim; mục đó rời danh sách ghim nhưng vẫn là bình luận trong công việc. Xóa bình luận là một thao tác khác.",
+    "tags": [
+      "công việc",
+      "bỏ ghim",
+      "bình luận"
+    ],
+    "alternativeQuestionsVi": [
+      "Gỡ ghim trao đổi có làm mất lời nhắn không?",
+      "Bỏ ghim có giống xóa hẳn bình luận công việc không?"
+    ]
+  },
+  {
+    "id": "vi-1571",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ô tìm kiếm trong khung bình luận ghim có tìm trên toàn bộ trao đổi của công việc không?",
+    "answerVi": "Không. Khung này tải tối đa 100 bình luận ghim một lần và tìm trong nhóm đã tải theo người viết hoặc tiêu đề, nội dung hiển thị. Ký hiệu cộng sau số đếm cho biết còn bình luận ghim ngoài nhóm đang có.",
+    "tags": [
+      "công việc",
+      "bình luận ghim",
+      "giới hạn tìm kiếm"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tìm trong ghim không thấy một bình luận bình thường?",
+      "Khung ghim hiện 100 cộng thì ô tìm có tìm cả phần chưa tải không?"
+    ]
+  },
+  {
+    "id": "vi-1572",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Trạng thái",
+    "questionVi": "Tại sao một dòng nhật ký của công việc không có nút ghim như lời trao đổi của đồng nghiệp?",
+    "answerVi": "Trong danh sách trao đổi này, nút ghim được hiện cho bình luận thông thường đã đánh dấu đọc. Dòng lịch sử do hệ thống ghi không dùng nhóm nút đó.",
+    "tags": [
+      "công việc",
+      "ghi lịch sử",
+      "ghim bình luận"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy ghim cạnh nhật ký hoàn thành việc là do đâu?",
+      "Bình luận chưa đọc có hiện nút ghim như bình luận thường đã đọc không?"
+    ]
+  },
+  {
+    "id": "vi-1573",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Bấm thích cùng một bình luận nhiều lần có cộng nhiều lượt thích của chính tôi không?",
+    "answerVi": "Không. Luồng lưu một trạng thái thích cho mỗi người trên mỗi bình luận. Bấm bỏ thích làm mục của bạn không còn được tính, không ảnh hưởng lượt thích của người khác.",
+    "tags": [
+      "công việc",
+      "bình luận",
+      "phản ứng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một người có thể tăng hai lượt thích trên cùng trao đổi không?",
+      "Bỏ thích bình luận thay đổi số thích của ai?"
+    ]
+  },
+  {
+    "id": "vi-1574",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chỉ đổi thứ tự các nhãn đang có rồi lưu lại có ghi thêm một dòng lịch sử đổi nhãn không?",
+    "answerVi": "Không. Hệ thống bỏ mục trùng, chuẩn hóa danh sách và so nhãn được thêm hoặc bị gỡ. Nếu tập nhãn vẫn y như cũ, nó trả về danh sách hiện có mà không tạo dòng lịch sử mới.",
+    "tags": [
+      "công việc",
+      "nhãn",
+      "không thay đổi"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu lại cùng các nhãn nhưng đảo thứ tự có báo sửa công việc không?",
+      "Không đổi nhãn nào mà bấm lưu có phát sinh lịch sử mới không?"
+    ]
+  },
+  {
+    "id": "vi-1575",
+    "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhãn đã xóa hoặc nhãn của loại hồ sơ khác còn gắn thêm vào công việc được không?",
+    "answerVi": "Không. Khi lưu, hệ thống kiểm tra từng nhãn còn hiệu lực, chưa xóa và thuộc nhóm nhãn công việc. Cần bỏ lựa chọn không hợp lệ hoặc đổi sang nhãn dành cho công việc.",
+    "tags": [
+      "công việc",
+      "nhãn đã xóa",
+      "loại hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tên nhãn nhìn giống mà không dùng được cho việc này?",
+      "Lưu nhãn việc cũ báo không tồn tại, cần kiểm tra nhóm nhãn nào?"
+    ]
+  },
+  {
+    "id": "vi-1581",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn ngày 30/6 ở bộ lọc Thời gian của Danh sách công nợ thì Getfly lấy số đến lúc nào?",
+    "answerVi": "Danh sách dùng mốc cuối ngày 30/6 để lấy số công nợ đã ghi nhận đến thời điểm đó. Nếu hồ sơ chưa có bản ghi công nợ nào đến mốc đã chọn, các cột theo mốc trả về 0. Bỏ bộ lọc Thời gian thì các cột lấy số đang lưu hiện tại, không phải tổng phát sinh trong một ngày.",
+    "tags": [
+      "công nợ",
+      "bộ lọc thời gian",
+      "cuối ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem phải thu tại ngày cuối tháng thì chọn ngày nào?",
+      "Công nợ theo ngày 30/6 có tính cả phát sinh ngày 30/6 không?"
+    ]
+  },
+  {
+    "id": "vi-1582",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách có nợ cuối tháng trước nhưng đã trả hết hôm nay, vì sao lọc ngày cũ vẫn không thấy khách?",
+    "answerVi": "Mốc Thời gian đổi số dư hiển thị, còn bộ lọc Tình trạng công nợ xét số phải thu và phải trả hiện tại. Ngay cả “Tất cả” trong bộ lọc này cũng loại hồ sơ hiện có cả hai khoản bằng 0. Với khách đã tất toán, thử chọn “Có công nợ phải thu và công nợ phải trả bằng 0” rồi giữ nguyên ngày cũ để kiểm tra.",
+    "tags": [
+      "công nợ",
+      "tình trạng công nợ",
+      "tất toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Lùi ngày xem công nợ nhưng khách vừa tất toán biến mất vì sao?",
+      "Tình trạng công nợ có lùi theo ngày Thời gian không?"
+    ]
+  },
+  {
+    "id": "vi-1583",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Danh sách công nợ, dòng “Tổng” và “Tổng công nợ” cộng khác nhau thế nào?",
+    "answerVi": "“Tổng” cộng các khách hiện trên trang đang mở. “Tổng công nợ” cộng cả tập khách thỏa cùng bộ lọc, không chỉ trang đó. Lấy dòng “Tổng công nợ” để đối chiếu toàn bộ kết quả đang lọc; đổi trang không đổi phạm vi tổng này.",
+    "tags": [
+      "công nợ",
+      "tổng theo trang",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao sang trang 2 thì Tổng đổi còn Tổng công nợ không đổi?",
+      "Muốn lấy tổng của mọi trang đang lọc công nợ thì đọc dòng nào?"
+    ]
+  },
+  {
+    "id": "vi-1584",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột “Ngày tuổi công nợ” tính từ ngày đặt hay ngày đến hạn thanh toán?",
+    "answerVi": "Cột này đếm từ ngày của đơn bán cũ nhất còn thiếu tiền đến hôm nay, với đơn đã duyệt, đang giao hoặc đã hoàn thành. Không dùng ngày đến hạn và không lấy đơn mua. Nếu không có đơn bán đủ điều kiện, hoặc ngày đơn còn ở tương lai, cột trả 0. Chọn mốc công nợ cũ không đổi ngày dùng để đếm tuổi nợ.",
+    "tags": [
+      "công nợ",
+      "tuổi nợ",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao ngày tuổi nợ không khớp số ngày quá hạn trên hợp đồng?",
+      "Có nhiều đơn bán chưa trả hết thì Getfly lấy ngày nào để tính tuổi nợ?"
+    ]
+  },
+  {
+    "id": "vi-1585",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn bán ghi 28/6 nhưng duyệt 2/7, vì sao Chi tiết công nợ và Lịch sử hiển thị hai ngày?",
+    "answerVi": "Sau khi duyệt, dòng Chi tiết công nợ của đơn bán mang ngày đơn 28/6 và nằm trong khoảng lọc tháng 6. Lịch sử ghi ngày thao tác 2/7 và cho xem số công nợ trước, sau thay đổi. Khi so khớp hai màn hình, dùng mã đơn và phân biệt hai cột ngày.",
+    "tags": [
+      "công nợ",
+      "chứng từ lùi ngày",
+      "lịch sử"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt đơn lùi ngày thì tra nó ở tháng nào trong Chi tiết công nợ?",
+      "Ngày thay đổi của Lịch sử có phải Ngày chứng từ công nợ không?"
+    ]
+  },
+  {
+    "id": "vi-1586",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu chỉ chọn ngày kết thúc trong Chi tiết công nợ thì “Dư đầu kỳ” lấy từ đâu?",
+    "answerVi": "Nếu không chọn ngày bắt đầu, màn Chi tiết công nợ đặt dư đầu kỳ bằng 0; các phát sinh hợp lệ đến ngày kết thúc đi vào kỳ đang xem. Nếu chọn ngày bắt đầu, dư đầu kỳ lấy số phát sinh ròng có ngày chứng từ trước mốc đó. Dư cuối kỳ bằng dư đầu kỳ cộng phát sinh Nợ, trừ phát sinh Có.",
+    "tags": [
+      "chi tiết công nợ",
+      "dư đầu kỳ",
+      "dư cuối kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ ngày bắt đầu sao dư đầu kỳ ở Chi tiết công nợ về 0?",
+      "Tính số dư cuối kỳ từ phát sinh Nợ và Có trong Chi tiết công nợ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-1587",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao cộng tay các số tiền đang nhìn thấy lại lệch dòng Tổng công nợ một vài đơn vị?",
+    "answerVi": "Danh sách cộng các giá trị tiền trước khi định dạng. Sau đó, từng dòng và cả số tổng được hiển thị theo số chữ số thập phân trong thiết lập tiền tệ. Vì vậy cộng lại các số đã làm tròn trên màn hình có thể lệch so với tổng hiển thị, ngay cả khi bạn đang so đúng cùng một tập khách.",
+    "tags": [
+      "công nợ",
+      "làm tròn",
+      "định dạng tiền tệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Cộng các dòng công nợ đã làm tròn có bắt buộc bằng số tổng không?",
+      "Getfly làm tròn từng dòng rồi mới cộng hay làm tròn cả tổng khi hiển thị?"
+    ]
+  },
+  {
+    "id": "vi-1588",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã tìm đúng khách ở Danh sách công nợ rồi bấm “Tính lại công nợ”, Getfly có chỉ tính khách vừa tìm không?",
+    "answerVi": "Nút ở danh sách lấy nhóm khách theo “Số khách hàng trên một trang” và “Trang” trong cửa sổ tính lại, không dùng bộ lọc tìm kiếm đang xem. Nếu chỉ cần một khách, mở Chi tiết công nợ của khách đó và chọn “Tính lại công nợ” tại đó. Thao tác cần quyền sửa công nợ.",
+    "tags": [
+      "công nợ",
+      "tính lại",
+      "phạm vi khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại công nợ từ danh sách có dùng bộ lọc khách hiện hành không?",
+      "Chỉ cần tính lại một khách thì dùng nút ở danh sách hay trong chi tiết?"
+    ]
+  },
+  {
+    "id": "vi-1589",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khách đã có số công nợ nhập chốt 30/6, khoản trả 2/7 cho đơn đặt 25/6 còn được tính khi tính lại không?",
+    "answerVi": "Có. Với khách đã nhập số chốt, Getfly tách tại cuối ngày 30/6. Khoản thanh toán hợp lệ ngày 2/7 gắn với đơn cũ vẫn được xử lý sau chốt, theo ngày phiếu thu hoặc ngày thanh toán trực tiếp. Khoản ghi đúng ngày 30/6 thuộc phần đến mốc chốt, không được tính thêm lần nữa vào phần sau chốt.",
+    "tags": [
+      "công nợ",
+      "ngày chốt",
+      "thanh toán đơn cũ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn trước mốc chốt nhưng tiền về sau mốc chốt thì có bị bỏ sót khi tính lại nợ?",
+      "Phiếu thu đúng ngày chốt và phiếu thu sau chốt được tách thế nào khi tính lại?"
+    ]
+  },
+  {
+    "id": "vi-1590",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao dòng “Upload công nợ” không bằng số dư chốt đã nhập?",
+    "answerVi": "Dòng “Upload công nợ” là phần chênh cần điều chỉnh giữa số ròng đã có từ chứng từ đến ngày chốt và số ròng được nhập tại mốc đó. Ví dụ số ròng phải thu trước điều chỉnh là 3 triệu đồng, số nhập chốt là 5 triệu đồng, dòng điều chỉnh tăng 2 triệu đồng. Đây không phải phiếu thu hay phiếu chi mới.",
+    "tags": [
+      "công nợ",
+      "nhập số chốt",
+      "điều chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng tăng hoặc giảm do nhập công nợ có phải là một phiếu thu chi mới không?",
+      "Chi tiết công nợ đã có phát sinh cũ thì số nhập đầu kỳ được thể hiện thế nào?"
+    ]
+  },
+  {
+    "id": "vi-1591",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Dự đoán công nợ, nhiều hợp đồng của một khách có được cộng vào cùng một dòng không?",
+    "answerVi": "Getfly hiển thị kết quả theo từng hợp đồng bán đã duyệt: mỗi dòng lấy công nợ hiện tại của khách cộng phần hệ thống dự tính từ hợp đồng đó. Không cộng thẳng các dòng của cùng khách vì sẽ lặp số công nợ hiện tại. Nếu không có hợp đồng phù hợp, số dự đoán bằng công nợ hiện tại.",
+    "tags": [
+      "công nợ",
+      "dự đoán",
+      "hợp đồng bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Có nên cộng các số dự đoán ở các dòng hợp đồng của cùng một khách không?",
+      "Khách không có hợp đồng bán đã duyệt thì cột dự đoán lấy số nào?"
+    ]
+  },
+  {
+    "id": "vi-1592",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa thành công khoản khách đã trả trực tiếp trên đơn bán thì công nợ đổi thế nào?",
+    "answerVi": "Khi xóa một khoản thanh toán trực tiếp trên đơn bán có gắn khách, Getfly cộng lại số đã xóa vào phải thu và bỏ dòng thanh toán tương ứng trong Chi tiết công nợ. Lịch sử vẫn ghi lần thay đổi. Ví dụ, xóa khoản thu trực tiếp 300.000 đồng thì phải thu tăng 300.000 đồng nếu không có phát sinh khác. Đây không phải thao tác hủy phiếu thu qua quỹ.",
+    "tags": [
+      "công nợ",
+      "thanh toán trực tiếp",
+      "xóa thanh toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa dòng thanh toán trực tiếp 300.000 đồng có làm phải thu tăng lại không?",
+      "Đã gỡ một lần thu trực tiếp thì còn thấy dòng đó trong Chi tiết công nợ không?"
+    ]
+  },
+  {
+    "id": "vi-1593",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao phiếu tạm ứng đang chờ xuất quỹ không hiện để chọn trên đề nghị hoàn ứng?",
+    "answerVi": "Danh sách Tạm ứng kỳ này của đề nghị hoàn ứng chỉ lọc đề nghị loại Tạm ứng đã hoàn thành. Chờ xuất phiếu chưa phải Đã hoàn thành. Khi chọn được đề nghị đã hoàn thành, biểu mẫu lấy số tiền của đề nghị đó vào dòng tạm ứng; không nhập lại số tiền ở dòng này.",
+    "tags": [
+      "hoàn ứng",
+      "tạm ứng kỳ này",
+      "đã hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu tạm ứng đang chờ xuất sao không chọn được khi hoàn ứng?",
+      "Muốn chọn phiếu ứng ở phần tạm ứng kỳ này thì phiếu phải ở trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-1594",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Biểu mẫu hoàn ứng báo “Phiếu chi đã được chọn” khi chọn tạm ứng kỳ này, vì sao?",
+    "answerVi": "Cùng một đề nghị tạm ứng đã được chọn ở một dòng khác của biểu mẫu hoàn ứng đang mở. Hãy giữ khoản đó trên một dòng hoặc chọn đề nghị khác. Thông báo này kiểm tra trùng trong biểu mẫu hiện tại, không kết luận về các hồ sơ hoàn ứng khác.",
+    "tags": [
+      "hoàn ứng",
+      "chọn trùng phiếu",
+      "tạm ứng kỳ này"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi chọn lại cùng phiếu tạm ứng ở dòng thứ hai thì báo trùng, xử lý sao?",
+      "Một đề nghị tạm ứng có thêm hai dòng trên cùng phiếu hoàn ứng được không?"
+    ]
+  },
+  {
+    "id": "vi-1595",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Yêu cầu chi phí cũ có ngày yêu cầu trước hôm nay; sửa tiêu đề có bắt buộc dời ngày không?",
+    "answerVi": "Không chỉ vì ngày cũ. Với đề nghị thanh toán và tạm ứng, lúc tạo hoặc khi sửa sang một ngày yêu cầu khác, ngày đó không được trước ngày hiện tại. Sửa tiêu đề mà giữ nguyên ngày không làm phát sinh phép kiểm tra đổi ngày này. Ngày hôm nay vẫn được chấp nhận ở phép so sánh đó; hoàn ứng không dùng cùng kiểm tra ngày quá khứ.",
+    "tags": [
+      "yêu cầu chi phí",
+      "ngày yêu cầu",
+      "sửa đề nghị"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày yêu cầu đã qua, nếu giữ nguyên và chỉ sửa tên đề nghị chi thì sao?",
+      "Báo “Ngày yêu cầu không được nhỏ hơn ngày hiện tại” khi đổi ngày đề nghị tạm ứng là vì sao?"
+    ]
+  },
+  {
+    "id": "vi-1596",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc Yêu cầu chi phí theo ngày tạo hay ngày yêu cầu đang hiện trên bảng?",
+    "answerVi": "Từ ngày và Đến ngày ở danh sách và luồng tải bảng theo ngày tạo hồ sơ. Ô Thời gian trên từng dòng lại hiển thị ngày yêu cầu. Hãy đối chiếu hai ngày này nếu một phiếu nhìn như ở ngoài khoảng lọc.",
+    "tags": [
+      "yêu cầu chi phí",
+      "lọc ngày tạo",
+      "ngày yêu cầu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu đề ngày 8 nhưng danh sách lọc ngày 6 vẫn thấy, vì sao?",
+      "Xuất danh sách yêu cầu chi phí theo khoảng ngày thì căn theo ngày lập hay ngày trên phiếu?"
+    ]
+  },
+  {
+    "id": "vi-1597",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Dòng Số tiền đã chi trong đề nghị hoàn ứng có thể để trống nội dung hoặc nhập 0 không?",
+    "answerVi": "Không đối với một dòng đã thêm. Mỗi dòng chi cần có nội dung và số tiền lớn hơn 0. Điền đủ thông tin cho khoản chi thật sự hoặc xóa dòng trống thay vì để số 0. Khoản tạm ứng đã chọn ở phần trên không thay cho nội dung của dòng đã chi.",
+    "tags": [
+      "hoàn ứng",
+      "số tiền đã chi",
+      "dòng chi phí"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm một hàng thực chi để trống trong phiếu hoàn ứng có lưu được không?",
+      "Dòng tiền đã chi của hoàn ứng có ghi số 0 dù đã điền diễn giải không?"
+    ]
+  },
+  {
+    "id": "vi-1598",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao bấm duyệt yêu cầu chi phí lại báo “Vui lòng kiểm duyệt yêu cầu tài liệu trước!”?",
+    "answerVi": "Trên màn chi tiết, mọi dòng Tài liệu yêu cầu phải được người xử lý chấp nhận hoặc từ chối trước khi duyệt hoặc từ chối yêu cầu. Tệp đã tải lên mà chưa được xem xét vẫn là dòng chưa xử lý. Từ chối một tài liệu là kết quả xem xét của riêng tài liệu đó, không tự từ chối toàn bộ đề nghị chi.",
+    "tags": [
+      "yêu cầu chi phí",
+      "kiểm duyệt tài liệu",
+      "duyệt hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã tải đủ chứng từ bổ sung mà nút duyệt đề nghị chi vẫn bắt kiểm duyệt tài liệu?",
+      "Tài liệu bổ sung bị đánh dấu từ chối có còn được tính là chưa kiểm duyệt khi duyệt đề nghị chi không?"
+    ]
+  },
+  {
+    "id": "vi-1599",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tệp đính kèm khi lập yêu cầu chi phí có tự tạo dòng Tài liệu yêu cầu không?",
+    "answerVi": "Không. Tệp đính kèm là tệp gửi cùng đề nghị. Trong chi tiết, thao tác Yêu cầu tài liệu tạo các dòng hồ sơ cần bổ sung riêng; phải nhập tên cho từng dòng. Tệp bổ sung được tải vào đúng dòng cần đáp ứng để người xử lý xem xét.",
+    "tags": [
+      "yêu cầu chi phí",
+      "tài liệu bổ sung",
+      "tệp đính kèm"
+    ],
+    "alternativeQuestionsVi": [
+      "Có PDF đính kèm đề nghị chi rồi, sao mục Tài liệu yêu cầu vẫn trống?",
+      "Muốn xin thêm hóa đơn trên yêu cầu chi phí thì thêm tệp đính kèm hay tạo dòng yêu cầu tài liệu?"
+    ]
+  },
+  {
+    "id": "vi-1600",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Duyệt nhiều yêu cầu chi phí cùng lúc, một phiếu không duyệt được có làm hoàn tác các phiếu còn lại không?",
+    "answerVi": "Không nhất thiết cả nhóm cùng thành công hoặc cùng thất bại. Hệ thống xử lý từng yêu cầu riêng, nên một yêu cầu không đạt điều kiện không hoàn tác yêu cầu khác đã duyệt. Sau khi danh sách tải lại, hãy mở phiếu cần đối soát và xem bước hiện tại; thông báo cập nhật chung không thay cho kết quả từng phiếu.",
+    "tags": [
+      "yêu cầu chi phí",
+      "duyệt hàng loạt",
+      "kết quả từng phiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt một nhóm đề nghị chi có thể chỉ thành công một phần không?",
+      "Một hồ sơ lỗi lúc duyệt hàng loạt yêu cầu chi thì mấy hồ sơ đã qua có bị trả lại không?"
+    ]
+  },
+  {
+    "id": "vi-1601",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sao chép từ chi tiết ngân sách cũ đưa số Chi phí thực hiện vào cột nào của ngân sách mới?",
+    "answerVi": "Trong hộp Sao chép ở chi tiết ngân sách, hạng mục còn hiệu lực của ngân sách cũ được dùng làm mẫu. Chi phí thực hiện của mục cũ trở thành Dự kiến chi phí thực hiện ở mục mới, không tự thành Chi phí thực hiện đã duyệt. Nếu tạo bằng mẫu danh mục chung thay vì sao chép từ ngân sách cũ, số dự kiến của mục mẫu bắt đầu bằng 0.",
+    "tags": [
+      "ngân sách",
+      "sao chép theo mẫu",
+      "chi phí dự kiến"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngân sách cũ đã duyệt chi 20 triệu, sao chép sang ngân sách mới thì 20 triệu có là khoản đã duyệt không?",
+      "Sao chép ngân sách lấy chi phí cũ làm dự kiến hay ghi luôn là chi phí thực hiện mới?"
+    ]
+  },
+  {
+    "id": "vi-1602",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột phát sinh tháng của hạng mục ngân sách có cộng phiếu thu và phiếu chi cùng dấu không?",
+    "answerVi": "Không. Trong thống kê chi tiết, phát sinh còn hiệu lực gắn phiếu chi được cộng, còn phát sinh gắn phiếu thu được trừ. Ví dụ, chi 5 triệu và thu 2 triệu ở cùng hạng mục, cùng kỳ cho giá trị 3 triệu. Nếu không có phát sinh phù hợp thì ô kỳ đó là 0; đây không phải cột Chi phí thực hiện đã duyệt.",
+    "tags": [
+      "ngân sách",
+      "thống kê phát sinh",
+      "phiếu thu và phiếu chi"
+    ],
+    "alternativeQuestionsVi": [
+      "Một mục ngân sách phát sinh phiếu chi 5 triệu và phiếu thu 2 triệu thì cột theo tháng ra bao nhiêu?",
+      "Trong thống kê hạng mục ngân sách, phát sinh phiếu thu làm tăng hay giảm cột của kỳ?"
+    ]
+  },
+  {
+    "id": "vi-1603",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong thống kê chi tiết ngân sách, chọn Theo tháng hay Theo năm thay đổi cách nhóm dữ liệu thế nào?",
+    "answerVi": "Theo tháng là mặc định. Chọn Theo tháng thì mỗi cột gom phát sinh từ đầu đến cuối tháng; chọn Theo năm thì mỗi cột gom từ đầu đến cuối năm. Hai mốc chọn trên màn thống kê xác định các kỳ hiển thị; lựa chọn này không sửa kỳ đã thiết lập trên hồ sơ ngân sách.",
+    "tags": [
+      "ngân sách",
+      "thống kê theo kỳ",
+      "theo tháng theo năm"
+    ],
+    "alternativeQuestionsVi": [
+      "Thống kê theo năm ở chi tiết ngân sách gom dữ liệu theo năm hay vẫn tách từng tháng?",
+      "Đổi cách xem từ tháng sang năm có làm thay đổi kỳ gốc của ngân sách không?"
+    ]
+  },
+  {
+    "id": "vi-1604",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tệp PDF ở cột In của Yêu cầu chi phí có phải là phiếu đã xuất tiền từ quỹ không?",
+    "answerVi": "Không. Liên kết PDF in đề nghị đang mở theo đúng mẫu của loại Thanh toán, Tạm ứng hoặc Hoàn ứng; thao tác in không lập và không xác nhận phiếu thu hay phiếu chi. Muốn xác định tiền đã thực sự được xử lý trong Getfly, hãy kiểm tra chứng từ quỹ liên kết và trạng thái của chứng từ đó.",
+    "tags": [
+      "yêu cầu chi phí",
+      "in PDF",
+      "chứng từ quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "In PDF đề nghị thanh toán rồi có nghĩa là quỹ đã xuất tiền chưa?",
+      "Bản PDF của đề nghị hoàn ứng là bản yêu cầu hay là phiếu thu hoặc phiếu chi?"
+    ]
+  },
+  {
+    "id": "vi-1605",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bảng cân đối tài khoản báo không chọn được ngày 29/6 khi chốt số dư đầu kỳ 30/6, chọn ngày nào để xem?",
+    "answerVi": "Màn hình không cho chọn mốc trước ngày chốt; nếu ngày bắt đầu trước mốc chốt, báo cáo trả về bảng rỗng. Có thể chọn bắt đầu đúng 30/6, nhưng phép tính lấy phát sinh từ 1/7 vì số đầu kỳ đã chốt đến hết 30/6. Đối chiếu ngày chốt số dư của kế toán, không dùng ngày chốt của từng quỹ thay thế.",
+    "tags": [
+      "bảng cân đối tài khoản",
+      "chốt số dư đầu kỳ",
+      "ngày hạch toán"
+    ],
+    "alternativeQuestionsVi": [
+      "bảng cân đối trống khi kéo ngày đầu kỳ về trước ngày chốt",
+      "chọn đúng ngày chốt 30/6 thì các bút toán ngày 30/6 có cộng vào phát sinh không"
+    ]
+  },
+  {
+    "id": "vi-1606",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao bút toán gom nhiều phiếu đã hiện trong Nhật ký chung mà Bảng cân đối tài khoản chưa có phát sinh?",
+    "answerVi": "Nhật ký chung có thể hiện bút toán gom nhiều phiếu thu, chi, nhập hoặc xuất dù chưa kích hoạt. Bảng cân đối chỉ cộng bút toán còn hiệu lực và đã kích hoạt. Kiểm tra trạng thái và ngày hạch toán trước khi tìm sai lệch ở chứng từ gốc.",
+    "tags": [
+      "nhật ký chung",
+      "bảng cân đối tài khoản",
+      "bút toán chờ duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "thấy hạch toán nhiều phiếu trong nhật ký nhưng đối soát chưa tăng",
+      "bút toán gộp nhiều phiếu chưa kích hoạt có tính lên số dư tài khoản không"
+    ]
+  },
+  {
+    "id": "vi-1607",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Bảng cân đối có hai tài khoản con phát sinh Nợ 300.000 và 500.000 đồng, có phải cộng dòng cha lần nữa vào tổng không?",
+    "answerVi": "Không cộng dòng cha lần nữa. Dòng cha tổng hợp từng cột từ các dòng con; dòng tổng cuối bảng cộng tài khoản không còn cấp con trong nhánh đang xem. Với hai khoản phát sinh này, dòng cha là 800.000 đồng và phần đóng góp của nhánh vào tổng cũng là 800.000 đồng.",
+    "tags": [
+      "bảng cân đối tài khoản",
+      "tài khoản cha",
+      "tổng các tài khoản con"
+    ],
+    "alternativeQuestionsVi": [
+      "tổng cuối bảng cân đối tính cả tài khoản cha và tài khoản con không",
+      "cha hiện 800 nghìn và hai con cộng 800 nghìn, tổng cần đọc 800 nghìn hay 1,6 triệu"
+    ]
+  },
+  {
+    "id": "vi-1608",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Tài khoản 131 được cấu hình lưỡng tính có dư đầu kỳ bên Có 100.000 đồng, kỳ này Nợ 400.000 và Có 200.000 thì cuối kỳ dư bên nào?",
+    "answerVi": "Ở dòng chi tiết 131 có tính chất lưỡng tính, hệ thống lấy chênh lệch gộp đầu kỳ và phát sinh, rồi đưa số dương vào bên tương ứng. Ví dụ Nợ 400.000 trừ Có phát sinh 200.000 và dư Có đầu kỳ 100.000 còn dư Nợ 100.000 đồng, dư Có bằng 0. Đây là cách hiển thị của báo cáo phần mềm.",
+    "tags": [
+      "bảng cân đối tài khoản",
+      "tài khoản lưỡng tính",
+      "số dư 131"
+    ],
+    "alternativeQuestionsVi": [
+      "tài khoản 131 lưỡng tính có hiển thị chênh lệch cuối kỳ hai bên cùng lúc không",
+      "đối soát 131 còn có số dư đầu kỳ bên Có nhưng kỳ này Nợ nhiều hơn thì đọc số cuối thế nào"
+    ]
+  },
+  {
+    "id": "vi-1609",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Tài khoản chi tiết chỉ có tính chất dư Nợ có thể hiển thị số âm cuối kỳ không?",
+    "answerVi": "Không tự chuyển sang Có. Với tài khoản chi tiết cấu hình chỉ dư Nợ, phần mềm tính dư Nợ đầu kỳ cộng phát sinh Nợ trừ phát sinh Có; cột dư Có cuối kỳ không dùng cho loại này. Ví dụ 100.000 cộng 20.000 trừ 150.000 cho dư Nợ âm 30.000 đồng.",
+    "tags": [
+      "bảng cân đối tài khoản",
+      "dư Nợ",
+      "số âm"
+    ],
+    "alternativeQuestionsVi": [
+      "bên Có phát sinh lớn hơn bên Nợ mà tài khoản dư Nợ cuối kỳ ra âm vì sao",
+      "đầu Nợ 100 nghìn, kỳ Nợ 20 nghìn, kỳ Có 150 nghìn thì phần mềm tự chuyển sang Có 30 nghìn không"
+    ]
+  },
+  {
+    "id": "vi-1610",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc Tài khoản trong Nhật ký chung có tìm cả chứng từ mà mã đó chỉ nằm ở tài khoản đối ứng không?",
+    "answerVi": "Không. Nhật ký chung có bộ lọc riêng cho Tài khoản, Tài khoản đối ứng và Tài khoản thuế. Mỗi bộ lọc lấy mã được chọn và các mã con trong đúng cột tương ứng. Nếu mã chỉ nằm ở cột thuế thì dùng bộ lọc Tài khoản thuế.",
+    "tags": [
+      "nhật ký chung",
+      "tài khoản đối ứng",
+      "tài khoản thuế"
+    ],
+    "alternativeQuestionsVi": [
+      "chọn tài khoản cha trong nhật ký có lấy các mã con cùng nhánh không",
+      "sao lọc theo tài khoản không thấy bút toán có mã đó ở cột tài khoản thuế"
+    ]
+  },
+  {
+    "id": "vi-1611",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bấm chi tiết Phát sinh Nợ của một tài khoản có tìm bút toán mà mã chỉ xuất hiện ở cột Đối ứng không?",
+    "answerVi": "Có thể. Hộp chi tiết của Bảng cân đối lấy khoảng ngày hạch toán đang xem và xét đúng chiều phát sinh. Với nguồn đơn bán hoặc phiếu nhập, mã Nợ được xét ở dòng chính; với nguồn đơn mua, phiếu xuất hoặc chuyển quỹ, mã Nợ có thể nằm ở tài khoản đối ứng hoặc tài khoản thuế. Không phải chỉ tìm trong một cột tài khoản.",
+    "tags": [
+      "bảng cân đối tài khoản",
+      "chi tiết phát sinh",
+      "nợ có"
+    ],
+    "alternativeQuestionsVi": [
+      "sao mở chi tiết nợ trên bảng cân đối thấy tài khoản nằm ở phía đối ứng",
+      "chi tiết phát sinh Nợ khác lọc mã tài khoản trong Nhật ký chung thế nào"
+    ]
+  },
+  {
+    "id": "vi-1612",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Thiết lập chỉ tiêu tổng của báo cáo tài chính có thể tham chiếu chỉ tiêu cùng loại không?",
+    "answerVi": "Chỉ tiêu tổng nên ở cấp cao hơn các chỉ tiêu nguồn. Các kết quả trong một cấp được tính xong rồi mới dùng cho cấp sau, nên hai chỉ tiêu cùng cấp không dùng được kết quả vừa tính của nhau. Ví dụ hai dòng nguồn Loại 1 thì đặt dòng cộng ở Loại 2 để lấy được cả hai.",
+    "tags": [
+      "báo cáo tài chính",
+      "cấp công thức",
+      "tham chiếu chỉ tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "vì sao chỉ tiêu báo cáo đặt cùng cấp với dòng gốc không lấy được số",
+      "muốn cộng hai chỉ tiêu báo cáo đã tính thì đặt công thức ở cấp nào"
+    ]
+  },
+  {
+    "id": "vi-1613",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chỉ tiêu báo cáo tài chính tự thiết lập ra 0 khi mẫu số là 0, có phải không có phát sinh không?",
+    "answerVi": "Không nhất thiết là không có phát sinh. Khi không tính được công thức hoặc phép chia có mẫu số 0, phần mềm hiển thị kết quả 0 cho cột đó. Đối chiếu các số dùng để tính và mẫu số của từng kỳ trước khi kết luận số gốc bằng 0.",
+    "tags": [
+      "báo cáo tài chính",
+      "tự thiết lập",
+      "công thức bằng không"
+    ],
+    "alternativeQuestionsVi": [
+      "công thức tài chính chia cho 0 thì báo lỗi hay hiện 0",
+      "mọi số ở báo cáo tự thiết lập đều có dữ liệu nhưng kết quả chỉ tiêu lại 0 thì kiểm tra gì"
+    ]
+  },
+  {
+    "id": "vi-1614",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao tổng tiền hạch toán và tổng đối ứng cộng thuế nhìn giống nhau mà phần mềm báo lệch?",
+    "answerVi": "Ở dòng hạch toán thường, hệ thống làm tròn số tiền chính và tổng tiền đối ứng cộng tiền thuế tới 6 chữ số thập phân rồi mới so sánh. Hai số 100,000001 và 100,000002 vẫn khác khi kiểm tra, dù có thể cùng hiển thị là 100 theo định dạng tiền đang dùng. Đối chiếu số chi tiết của từng khoản.",
+    "tags": [
+      "hạch toán phiếu thu",
+      "tiền đối ứng",
+      "độ chính xác"
+    ],
+    "alternativeQuestionsVi": [
+      "đối chiếu dòng hạch toán có thuế làm tròn mấy chữ số sau dấu phẩy",
+      "kế toán kiểm tiền chứng từ với tiền đối ứng cộng thuế theo số hiển thị hay số chi tiết"
+    ]
+  },
+  {
+    "id": "vi-1615",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Lập bút toán kết chuyển có thể ghi chênh giữa hai bên bằng tiền thuế không?",
+    "answerVi": "Không. Khi lập bút toán kết chuyển, tiền tài khoản chính phải bằng tiền đối ứng, và luồng không nhận tài khoản thuế hay tiền thuế riêng. Ví dụ một bên 1.000.000 còn bên kia 900.000 không thể cân bằng bằng cách thêm 100.000 đồng thuế như ở loại hạch toán có thuế.",
+    "tags": [
+      "hạch toán",
+      "bút toán kết chuyển",
+      "tài khoản thuế"
+    ],
+    "alternativeQuestionsVi": [
+      "kết chuyển 1 triệu nhưng đối ứng 900 nghìn và thuế 100 nghìn có lưu được không",
+      "tại sao bút toán kết chuyển không có phần tài khoản thuế như hạch toán từ phiếu"
+    ]
+  },
+  {
+    "id": "vi-1621",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Tự động hóa",
+    "questionVi": "Autofly đã ghi nhận kết quả về hồ sơ trước khi phần tổng hợp của lần chạy xuất hiện, tải lại có làm mất phần đã nhận trước không?",
+    "answerVi": "Không theo luồng lưu kết quả này. Nếu thông tin phản hồi đã được lưu trước, hệ thống giữ thông tin đó khi lưu kết quả xử lý đến sau. Đối chiếu cùng lần chạy trong Lịch sử Autofly, thay vì coi hai phần cập nhật lệch nhau là hai lần chạy.",
+    "tags": [
+      "Autofly",
+      "Lịch sử Autofly",
+      "kết quả đến trước"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết quả Autofly đến trước bản tổng hợp rồi có bị mất khi phần sau được ghi không?",
+      "Vì sao cùng một lần Autofly có hai phần hiển thị ở hai thời điểm khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-1622",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Autofly hiện đã xử lý nhưng báo quá thời gian nhận kết quả, có nên coi hành động đã thành công không?",
+    "answerVi": "Không. Nếu lần chạy cần phản hồi để xác nhận kết quả nhưng quá hạn chờ, CRM ghi nhận lần chạy lỗi. Đối chiếu trạng thái và chi tiết hành động trong Lịch sử Autofly trước khi quyết định xử lý tiếp.",
+    "tags": [
+      "Autofly",
+      "quá hạn chờ",
+      "kết quả xác nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly báo hết giờ đợi kết quả dù có dòng đã xử lý, tính thành công hay lỗi?",
+      "Có nội dung tóm tắt nhưng Autofly thiếu phản hồi xác nhận, đã cập nhật hồ sơ chưa?"
+    ]
+  },
+  {
+    "id": "vi-1623",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chạy xem trước Autofly đã có kết quả thì các bước sau của quy trình thật có tự chạy theo không?",
+    "answerVi": "Không. Chế độ xem trước chỉ ghi nhận kết quả thử, không tiếp tục các bước phía sau trong quy trình thật. Dùng kết quả xem trước để kiểm tra cấu hình, không làm bằng chứng đã chạy luồng thật.",
+    "tags": [
+      "Autofly",
+      "xem trước",
+      "quy trình thật"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem trước Autofly thành công có kích hoạt các bước tiếp theo ngoài hệ thống thử không?",
+      "Chạy thử Autofly trả kết quả thì luồng chính có tự đi tiếp không?"
+    ]
+  },
+  {
+    "id": "vi-1624",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Chạy mẫu Autofly từ hồ sơ, kết quả thành công rồi có phải đợi thêm một bước tự động hóa mới thấy Hoàn thành không?",
+    "answerVi": "Không với lần chạy mẫu độc lập. Khi CRM nhận kết quả thành công, chính lần chạy mẫu được chốt Hoàn thành. Nó không có bước tiếp tục của một quy trình tự động hóa phía sau.",
+    "tags": [
+      "Autofly",
+      "chạy mẫu",
+      "Hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy riêng mẫu Autofly khi nào đổi sang Hoàn thành?",
+      "Kết quả của mẫu Autofly đã về, còn phải đợi luồng khác kết thúc không?"
+    ]
+  },
+  {
+    "id": "vi-1625",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi bước Autofly thất bại, sơ đồ có thể chạy bước xử lý lỗi riêng hay dừng cả quy trình ngay?",
+    "answerVi": "Có thể đi theo nhánh thất bại đã nối từ bước Autofly nếu quy trình còn hoạt động và lần chạy đủ điều kiện tiếp tục. Nhánh thành công không thay cho nhánh xử lý lỗi; kiểm tra đường nối tương ứng trên sơ đồ.",
+    "tags": [
+      "Autofly",
+      "nhánh thất bại",
+      "tiếp tục quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly lỗi thì có nhánh riêng để gửi cảnh báo thay vì chạy nhánh thành công không?",
+      "Bước Autofly thất bại có luôn chấm dứt mọi phần sau của quy trình không?"
+    ]
+  },
+  {
+    "id": "vi-1626",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Nếu quy trình bị tắt trong khi Autofly đang đợi kết quả, kết quả về sau có khởi chạy bước kế tiếp không?",
+    "answerVi": "Không khi quy trình vẫn tắt lúc hệ thống xét đi tiếp. CRM kiểm tra lại quy trình còn hoạt động trước khi tạo các bước sau. Có kết quả của Autofly và bước kế tiếp được lên lịch là hai việc khác nhau.",
+    "tags": [
+      "Autofly",
+      "tắt quy trình",
+      "bước kế tiếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt Automation trong lúc Autofly chưa trả kết quả thì các bước phía sau có chạy không?",
+      "Autofly xong nhưng luồng đã ngừng, vì sao không thấy tác vụ tiếp theo?"
+    ]
+  },
+  {
+    "id": "vi-1627",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chuyển sang kỳ mới, số lượt Autofly đã mua và lượt khuyến mại có cùng được làm mới không?",
+    "answerVi": "Không. Lượt khuyến mại có kỳ sử dụng và được làm mới theo ngày bắt đầu kỳ của quyền lợi nếu còn được hưởng. Lượt đã mua dùng dần, không tự đặt lại khi sang kỳ mới.",
+    "tags": [
+      "Autofly",
+      "lượt khuyến mại",
+      "lượt đã mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Đầu kỳ Autofly lấy lại lượt khuyến mại, lượt trả phí đã dùng có trở lại không?",
+      "Số lượt đã mua có tự hồi như lượt ưu đãi theo tháng không?"
+    ]
+  },
+  {
+    "id": "vi-1628",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã sang kỳ khuyến mại Autofly nhưng số lượt chưa được làm mới, lượt mua còn thì tác vụ có thể chạy không?",
+    "answerVi": "Có nếu lượt đã mua còn đủ toàn bộ số lượt cần. Trong lúc hệ thống chưa làm mới kỳ khuyến mại, phần khuyến mại chưa được dùng để bù thiếu; sau khi làm mới, phần đủ điều kiện lại được tính bình thường.",
+    "tags": [
+      "Autofly",
+      "chờ làm mới kỳ",
+      "lượt đã mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly chưa làm mới gói miễn phí tháng này nhưng còn đủ lượt trả phí thì có chạy không?",
+      "Đổi kỳ mà số lượt ưu đãi chưa về, CRM có xét riêng lượt đã mua không?"
+    ]
+  },
+  {
+    "id": "vi-1629",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Duyệt tất cả kết quả Autofly rồi nhận thông báo thành công, có nghĩa mọi đề xuất đều đã áp dụng không?",
+    "answerVi": "Không nên suy ra tất cả. Thao tác chỉ đưa các kết quả còn có nội dung cần duyệt vào xử lý; mục không đủ điều kiện có thể được bỏ qua và từng mục có thể lưu thành công hoặc không. Tải lại danh sách để kiểm tra từng kết quả còn chờ.",
+    "tags": [
+      "Autofly",
+      "duyệt tất cả",
+      "kết quả từng mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt hàng loạt Autofly báo xong nhưng vẫn còn việc chờ, kiểm tra ở đâu?",
+      "Thông báo duyệt tất cả có phải chứng nhận mọi mục đều cập nhật hồ sơ không?"
+    ]
+  },
+  {
+    "id": "vi-1630",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Công thức tính",
+    "questionVi": "Yêu cầu hỗ trợ chưa đóng có hạn đúng 15 giờ, lúc 15 giờ đã bị xếp Không đạt SLA chưa?",
+    "answerVi": "Chưa chỉ vì đã đến đúng 15 giờ. Với yêu cầu chưa đóng có đặt hạn, hệ thống đánh dấu chậm khi giờ hiện tại lớn hơn thời gian dự kiến. Đúng bằng mốc hạn chưa vượt hạn.",
+    "tags": [
+      "SLA hỗ trợ",
+      "đúng giờ hạn",
+      "quá hạn"
+    ],
+    "alternativeQuestionsVi": [
+      "SLA hỗ trợ báo trễ ngay lúc bằng giờ hẹn hay sau giờ hẹn?",
+      "Ticket 15 giờ đến hạn, đúng 15 giờ còn tính trong hạn không?"
+    ]
+  },
+  {
+    "id": "vi-1631",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Yêu cầu đã đóng đúng hạn hôm qua, hôm nay quá giờ hạn rồi thì biểu đồ SLA có đổi sang Không đạt không?",
+    "answerVi": "Không. Yêu cầu có thời điểm đóng được đối chiếu theo giờ đóng với hạn dự kiến, không so với giờ đang xem báo cáo. Yêu cầu chưa có thời điểm đóng mới dùng thời điểm hiện tại để đối chiếu.",
+    "tags": [
+      "SLA hỗ trợ",
+      "giờ đóng",
+      "đối chiếu hạn"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket đóng đúng hạn rồi, sau đó qua hai ngày có tự thành trễ SLA không?",
+      "Báo cáo SLA lấy giờ hiện tại hay giờ đã đóng cho phiếu xong?"
+    ]
+  },
+  {
+    "id": "vi-1632",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo cáo SLA hỗ trợ có 3 yêu cầu chậm trong 12 yêu cầu còn hiệu lực, tỷ lệ Không đạt tính bao nhiêu?",
+    "answerVi": "Tỷ lệ Không đạt là 3 chia 12, nhân 100, bằng 25%. Báo cáo lấy nhóm chậm chia tổng yêu cầu khớp bộ lọc và làm tròn đến hai chữ số thập phân; nhóm còn lại chiếm 75%.",
+    "tags": [
+      "SLA hỗ trợ",
+      "tỷ lệ Không đạt",
+      "tổng phiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ trễ SLA của 3 trên 12 ticket là mấy phần trăm?",
+      "Biểu đồ SLA lấy số phiếu trễ chia tổng phiếu lọc hay chỉ các phiếu đã đóng?"
+    ]
+  },
+  {
+    "id": "vi-1633",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Lọc báo cáo SLA tháng 7 thì phiếu tạo tháng 6 nhưng quá hạn trong tháng 7 có được tính không?",
+    "answerVi": "Không trong bộ lọc chỉ tháng 7. Báo cáo SLA chọn yêu cầu còn hiệu lực theo ngày tạo, rồi mới đối chiếu hạn dự kiến để chia nhóm. Muốn kiểm tra phiếu đó, mở khoảng lọc bao gồm ngày tạo của nó.",
+    "tags": [
+      "SLA hỗ trợ",
+      "bộ lọc ngày tạo",
+      "tháng quá hạn"
+    ],
+    "alternativeQuestionsVi": [
+      "SLA báo theo tháng tạo ticket hay tháng tới hạn xử lý?",
+      "Phiếu hỗ trợ sinh tháng trước nhưng trễ tháng này sao không có trong SLA kỳ này?"
+    ]
+  },
+  {
+    "id": "vi-1634",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Yêu cầu hỗ trợ chưa nhập thời gian dự kiến hoàn thành và vẫn đang mở thì báo cáo SLA tự cho là trễ không?",
+    "answerVi": "Không. Yêu cầu mở chỉ bị đánh dấu chậm nếu có hạn dự kiến và hiện đã qua hạn. Nhóm không chậm có thể gồm cả yêu cầu chưa đặt hạn; không diễn giải tất cả là đã xử lý đúng cam kết.",
+    "tags": [
+      "SLA hỗ trợ",
+      "không có hạn dự kiến",
+      "đang mở"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu hỗ trợ không có giờ hẹn sẽ vào nhóm SLA quá hạn hay không chậm?",
+      "Vì sao biểu đồ SLA có thể không báo trễ với ticket đang mở nhưng thiếu hạn?"
+    ]
+  },
+  {
+    "id": "vi-1635",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhắc nội bộ yêu cầu hỗ trợ đến hạn hôm nay có gửi cả yêu cầu đã đóng hoặc quá hạn từ hôm qua không?",
+    "answerVi": "Không theo lần nhắc đến hạn trong ngày. Lần nhắc này lấy yêu cầu chưa đóng có thời hạn dự kiến nằm trong hôm nay và báo cho người tạo, người tiếp nhận trên phiếu. Phiếu đã đóng hoặc hạn nằm ở ngày trước không thuộc lượt này.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "nhắc đến hạn hôm nay",
+      "người tiếp nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Sáng nay có nhắc lại các ticket quá hạn từ hôm qua không?",
+      "Nhắc đến hạn hôm nay có bỏ phiếu đã đóng và báo cho ai?"
+    ]
+  },
+  {
+    "id": "vi-1636",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tự đóng yêu cầu hỗ trợ sau hai ngày xét 48 giờ từ lúc tạo hay một mốc khác?",
+    "answerVi": "Hệ thống xét yêu cầu còn hiệu lực đã ở trạng thái cuối nhưng chưa có thời điểm đóng. Lần kiểm tra lấy lần cập nhật gần nhất và so với 00:00 của ngày lùi hai ngày, không lấy giờ tạo cộng 48 giờ.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "tự đóng",
+      "cập nhật gần nhất"
+    ],
+    "alternativeQuestionsVi": [
+      "Auto đóng ticket tính từ lần sửa cuối hay lúc tiếp nhận?",
+      "Vì sao tự đóng yêu cầu sau hai ngày dùng mốc đầu ngày chứ không đúng 48 tiếng?"
+    ]
+  },
+  {
+    "id": "vi-1637",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chờ đủ lâu nhưng yêu cầu hỗ trợ đang ở trạng thái giữa vẫn không tự đóng, cần kiểm tra gì?",
+    "answerVi": "Bước tự đóng chỉ xét trạng thái cuối được cấu hình, yêu cầu còn hiệu lực, chưa ghi thời điểm đóng và lần cập nhật cuối đã đủ cũ. Đợi lâu không tự chuyển yêu cầu từ bước đang xử lý sang trạng thái cuối.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "tự đóng",
+      "trạng thái cuối"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket để lâu ở Đang xử lý có tự đóng không?",
+      "Tại sao đặt tự đóng sau vài ngày mà phiếu chưa tới bước cuối vẫn mở?"
+    ]
+  },
+  {
+    "id": "vi-1638",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhân viên gửi câu trả lời mới vào ticket trong khi hẹn nhắc khách theo lời nhắn cũ, hệ thống tiếp tục đếm từ lời nhắn nào?",
+    "answerVi": "Hệ thống nhắc chờ khách dựa vào lời nhắn mới nhất của nhân viên không phải lời nhắc tự động. Nếu lời nhắn mới chưa đủ thời gian chờ thì chưa nhắc, dù lời nhắn trước đó đã đủ giờ.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "nhắc khách",
+      "lời nhắn nhân viên"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên nhắn lại trước khi hệ thống nhắc khách thì đồng hồ nhắc bắt đầu lại không?",
+      "Hai lời nhắn nhân viên cách nhau một giờ, tính mốc nhắc từ lời nào?"
+    ]
+  },
+  {
+    "id": "vi-1639",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Khách im lặng đủ thời gian nhưng ticket đã được đóng trong lúc đợi, lời nhắc tự động còn gửi không?",
+    "answerVi": "Không. Quy tắc nhắc khách còn yêu cầu phiếu chưa ghi thời điểm đóng, và với quy tắc chọn trạng thái thì phiếu cũng phải còn ở một trong các trạng thái đó. Đủ thời gian chờ không làm phiếu đã đóng quay lại danh sách nhắc.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "nhắc khách",
+      "đã đóng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đóng ticket trước giờ hẹn nhắc khách thì còn gửi lời nhắc không?",
+      "Khách chưa trả lời nhưng phiếu đã đóng có nằm trong lượt nhắc chưa phản hồi không?"
+    ]
+  },
+  {
+    "id": "vi-1640",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đổi biểu đồ số lượng yêu cầu hỗ trợ từ theo ngày sang theo tháng có đổi nguồn sang ngày xử lý xong không?",
+    "answerVi": "Không. Cả hai lấy yêu cầu còn hiệu lực theo ngày tạo trong khoảng lọc; đổi loại biểu đồ chỉ thay cách gom ngày tạo vào ngày hoặc tháng, không chuyển sang ngày đóng.",
+    "tags": [
+      "biểu đồ hỗ trợ",
+      "ngày tạo",
+      "nhóm ngày tháng"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu đồ theo tháng dùng ngày tạo ticket hay ngày hoàn thành?",
+      "Đổi biểu đồ hỗ trợ từ ngày sang tháng có đổi cách chọn phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-1641",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Ngày được chọn lịch đi tuyến đúng thứ trong tuần nhưng không thuộc tuần trong tháng đã đánh dấu, có sinh lượt Chờ thực hiện không?",
+    "answerVi": "Không. Lượt chờ chỉ xuất hiện khi ngày vừa khớp thứ được chọn, vừa khớp tuần trong tháng đã chọn và không nằm ngoài ngày bắt đầu hoặc ngày kết thúc của lịch.",
+    "tags": [
+      "đi tuyến",
+      "thứ trong tuần",
+      "tuần trong tháng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chọn thứ Hai nhưng tuần đó không được tích, lịch có hiện lượt chờ không?",
+      "Đi tuyến cần khớp thứ hay phải khớp cả tuần được cài?"
+    ]
+  },
+  {
+    "id": "vi-1642",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Cài đặt",
+    "questionVi": "Để trống ngày kết thúc của lịch ghé khách theo tuyến có làm những lượt sau hôm nay biến mất không?",
+    "answerVi": "Không vì lý do đó. Nếu không có ngày kết thúc, hệ thống vẫn xét ngày bắt đầu, thứ và tuần đã chọn để hiện lượt Chờ thực hiện trong khoảng người dùng lọc. Lịch trống ngày kết thúc không có nghĩa chỉ chạy một ngày.",
+    "tags": [
+      "đi tuyến",
+      "ngày kết thúc",
+      "lịch lặp"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch lặp đi tuyến không nhập ngày kết thúc thì còn liệt kê các tuần sau không?",
+      "Không chốt ngày cuối ghé khách, các lượt Chờ thực hiện sinh theo điều kiện nào?"
+    ]
+  },
+  {
+    "id": "vi-1643",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Cùng khách và cùng ngày tuyến đã ghi nhận một lượt hoàn thành, sao không còn thêm lượt Chờ thực hiện của chính lịch đó?",
+    "answerVi": "Lượt Chờ thực hiện được dự kiến từ lịch. Nếu cùng chi tiết lịch tuyến và cùng ngày đã có lượt thực tế, lượt dự kiến đó được bỏ khỏi danh sách chờ. Xem lượt trong trạng thái thực tế thay vì đếm bản dự kiến lần nữa.",
+    "tags": [
+      "đi tuyến",
+      "lượt dự kiến",
+      "lượt thực tế"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách đã ghé hôm nay sao mất khỏi danh sách Chờ thực hiện của tuyến?",
+      "Một lượt có được đếm vừa Chờ thực hiện vừa Hoàn thành ở cùng ngày không?"
+    ]
+  },
+  {
+    "id": "vi-1644",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lượt tuyến đã hủy có lại xuất hiện như một lượt Chờ thực hiện ngay trong ngày đó không?",
+    "answerVi": "Không trong danh sách dự kiến của cùng chi tiết lịch tuyến và ngày. Khi đã có bản ghi thực tế, ngay cả ở trạng thái Đã hủy, lượt dự kiến tương ứng không hiện lại; xem nhóm Đã hủy để đối chiếu.",
+    "tags": [
+      "đi tuyến",
+      "Đã hủy",
+      "Chờ thực hiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy một lượt đi tuyến hôm nay có tự trả nó vào danh sách chưa làm không?",
+      "Vì sao lượt đã hủy không xuất hiện lại trong Chờ thực hiện của cùng ngày?"
+    ]
+  },
+  {
+    "id": "vi-1645",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trên báo cáo đi tuyến, mở màn tuần này mặc định có lấy dữ liệu cả tháng không?",
+    "answerVi": "Không. Các màn Tổng quan, Thống kê và Báo cáo đi tuyến mặc định lấy khoảng Tuần này, rồi truyền hai đầu ngày vào bộ lọc. Muốn đối chiếu cả tháng thì đổi khoảng thời gian trên giao diện.",
+    "tags": [
+      "đi tuyến",
+      "bộ lọc mặc định",
+      "Tuần này"
+    ],
+    "alternativeQuestionsVi": [
+      "Vừa mở thống kê lịch tuyến sao số ít hơn báo cáo tháng?",
+      "Mặc định Báo cáo đi tuyến lấy tuần hay tháng hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-1646",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Công thức tính",
+    "questionVi": "Lịch đi tuyến mới có lượt Chờ thực hiện, vì sao dòng đó chưa có số đơn và doanh số?",
+    "answerVi": "Lượt chờ dự kiến chưa phải lượt đã ghi nhận thực tế, nên số đơn và doanh số của lượt chờ được hiển thị bằng 0. Không lấy doanh số cũ của khách để điền sẵn vào lượt chăm sóc chưa xảy ra.",
+    "tags": [
+      "đi tuyến",
+      "Chờ thực hiện",
+      "số đơn",
+      "doanh số"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem chi tiết điểm ghé chưa làm có tự mang doanh số khách cũ vào không?",
+      "Tại sao lượt dự kiến đi tuyến vẫn hiện doanh số 0 dù khách từng mua?"
+    ]
+  },
+  {
+    "id": "vi-1647",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Trạng thái",
+    "questionVi": "Thư tiếp thị đang ở trạng thái Đang gửi có đổi giờ hẹn như một thư Chưa gửi được không?",
+    "answerVi": "Không theo màn chỉnh sửa chiến dịch thư. Hệ thống chỉ cho sửa thư gốc khi còn ở trạng thái Chưa gửi. Khi đã Đang gửi, đổi giờ hẹn không phải cách để đưa lô đang thực hiện trở lại lịch mới.",
+    "tags": [
+      "thư tiếp thị",
+      "đổi lịch gửi",
+      "Chưa gửi"
+    ],
+    "alternativeQuestionsVi": [
+      "Có đổi lịch gửi email marketing trong lúc hệ thống đã bắt đầu gửi không?",
+      "Vì sao không sửa được giờ hẹn của đợt thư tiếp thị đang gửi?"
+    ]
+  },
+  {
+    "id": "vi-1648",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi soạn thư tiếp thị, nếu chọn Gửi ngay mà còn một giờ hẹn cũ trên bản soạn thì giờ nào được dùng?",
+    "answerVi": "Chế độ Gửi ngay ghi thời điểm gửi theo thời điểm tạo thư gốc, thay cho giờ hẹn còn trên bản soạn. Đây là mốc đưa vào luồng gửi; cần xem trạng thái từng thư để biết đã gửi thực tế chưa.",
+    "tags": [
+      "thư tiếp thị",
+      "Gửi ngay",
+      "giờ dự kiến"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật gửi ngay thì giờ hẹn trước có còn được áp dụng không?",
+      "Tôi đổi từ hẹn giờ sang Gửi ngay, lịch cũ có chặn lô thư đến giờ đó không?"
+    ]
+  },
+  {
+    "id": "vi-1649",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một chiến dịch thư gửi thành công 90 thư và lỗi 10 thư, Gửi lại cả chiến dịch có gửi lại cả 100 không?",
+    "answerVi": "Không. Chức năng gửi lại từ chiến dịch hoặc nhóm thư nhắm tới các thư gửi lỗi còn hiệu lực. Trong ví dụ này, số thư được chọn gửi lại là 10, không gửi lại 90 thư thành công. Số được chọn không phải số đã gửi thành công lần hai.",
+    "tags": [
+      "thư tiếp thị",
+      "gửi lại",
+      "gửi một phần"
+    ],
+    "alternativeQuestionsVi": [
+      "Email marketing thành công một phần, bấm Gửi lại có lặp thư gửi tốt không?",
+      "Gửi lại nhóm thư lỗi tính bao nhiêu khi 90 thư đã gửi được và 10 lỗi?"
+    ]
+  },
+  {
+    "id": "vi-1650",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Thư tiếp thị gửi thứ Hai nhưng người nhận đọc thứ Năm thì biểu đồ lượt đọc ghi ở ngày nào?",
+    "answerVi": "Biểu đồ lượt đọc xếp thư theo thời điểm hệ thống ghi nhận đọc, nên lượt đọc thuộc thứ Năm trong ví dụ. Ngày gửi dùng để theo dõi phát thư, không dùng thay cho ngày đọc ở biểu đồ này.",
+    "tags": [
+      "thư tiếp thị",
+      "biểu đồ lượt đọc",
+      "ngày đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lượt đọc email marketing đếm theo ngày gửi hay ngày khách mở thư?",
+      "Gửi đầu tuần, khách đọc cuối tuần, ngày nào có thêm lượt đọc?"
+    ]
+  },
+  {
+    "id": "vi-1651",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao biểu đồ lượt đọc của chiến dịch thư cũ gom thành nhóm thời gian thay vì vẽ từng ngày?",
+    "answerVi": "Biểu đồ bắt đầu từ ngày đọc hợp lệ đầu tiên. Khi khoảng đó đến hiện tại không quá 7 ngày, hệ thống vẽ từng ngày; khi dài hơn đến 31 ngày thì gom theo khoảng tuần, và dài hơn thì gom khoảng dài hơn. Đây là cách hiển thị, không làm thư đổi giờ đọc.",
+    "tags": [
+      "thư tiếp thị",
+      "biểu đồ lượt đọc",
+      "nhóm thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Biểu đồ lượt đọc email thay đổi từ ngày sang tuần dựa ngưỡng nào?",
+      "Chiến dịch thư cũ sao trục thời gian gộp lại thay vì một cột mỗi ngày?"
+    ]
+  },
+  {
+    "id": "vi-1652",
+    "moduleNameVi": "Mốc thời gian, lịch gửi và kết quả ghi nhận",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chưa có người đọc thư tiếp thị, vì sao biểu đồ lượt đọc vẫn có các ngày dù không có số liệu?",
+    "answerVi": "Khi chưa có thời điểm đọc hợp lệ để bắt đầu, biểu đồ dùng đầu ngày hiện tại làm mốc và thể hiện các ngày trong khung mặc định với số đọc bằng 0. Có trục thời gian không chứng minh thư đã được đọc.",
+    "tags": [
+      "thư tiếp thị",
+      "biểu đồ trống",
+      "không có lượt đọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Không ai mở email mà biểu đồ vẫn hiện nhãn ngày, có lỗi không?",
+      "Biểu đồ lượt đọc rỗng dữ liệu dùng ngày gửi hay ngày hiện tại làm mốc?"
+    ]
   }
 ]
