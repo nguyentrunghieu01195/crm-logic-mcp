@@ -51025,5 +51025,2440 @@
       "Kiểm tra VietQR báo thành công mà Getfly vẫn chờ thì vì sao?",
       "VietQR có cần thời điểm đã trả mới công nhận kỳ thanh toán thành công không?"
     ]
+  },
+  {
+    "id": "vi-5301",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Lượt chăm sóc đã có nhân viên nhận thì quản lý có được phân công cho người khác không?",
+    "answerVi": "Về trạng thái, có. Thao tác Phân công chấp nhận lượt Mới hoặc Đang xử lý; khác với Đăng ký tự nhận, chỉ dành cho lượt Mới. Người phân công vẫn cần quyền thao tác trên lượt đó.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch đang xử lý có được đổi người chăm sóc bằng phân công không?",
+      "Nhân viên đã nhận một lượt chăm sóc thì quản lý có thể giao lại cho người khác không?"
+    ]
+  },
+  {
+    "id": "vi-5302",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Lượt chăm sóc vừa tạo nhưng chưa có người nhận có bấm Kết thúc được không?",
+    "answerVi": "Không. Chỉ lượt Đang xử lý được kết thúc. Với lượt Mới, cần Đăng ký tự nhận hoặc Phân công trước; hai thao tác đó chuyển lượt sang Đang xử lý.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa ai nhận có thể hoàn tất luôn lượt chăm sóc không?",
+      "Tại sao chưa phân công thì mục kết thúc chăm sóc không xử lý được?"
+    ]
+  },
+  {
+    "id": "vi-5303",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi kết thúc lượt chăm sóc không thành công, vì sao chọn kết quả khách hàng rồi vẫn chưa lưu được?",
+    "answerVi": "Kết quả của khách hàng là mục bắt buộc nhưng chưa đủ. Khi kết thúc với trạng thái Thất bại, phải chọn thêm kết quả của lượt chăm sóc, chẳng hạn Không bắt máy, Máy bận, Không gọi được hoặc Khác.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Chốt lịch chăm sóc thất bại phải ghi thêm loại kết quả nào?",
+      "Báo kết quả khách hàng xong, lịch chăm sóc thất bại còn cần chọn gì?"
+    ]
+  },
+  {
+    "id": "vi-5304",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn Khác khi ghi nhận kết quả chăm sóc thì phải nhập ghi chú ở ô nào?",
+    "answerVi": "Nếu chọn Khác ở kết quả khách hàng, điền ghi chú kết quả khách hàng. Nếu chọn Khác ở kết quả lượt chăm sóc, điền ghi chú kết quả lượt chăm sóc. Hai mục được kiểm tra riêng và ghi chú chung không thay thế hai ô này.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn kết quả khách Khác, có thể nhập phần giải thích vào ghi chú chung của lịch không?",
+      "Hai chỗ chọn Khác trong kết quả lượt chăm sóc có dùng chung một ô giải thích không?"
+    ]
+  },
+  {
+    "id": "vi-5305",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một lượt chăm sóc có thời điểm kết thúc thì có chắc nhân viên đã hoàn thành chăm sóc không?",
+    "answerVi": "Không. Hủy lượt chăm sóc cũng ghi thời điểm kết thúc và chuyển trạng thái thành Đã hủy. Xem cả trạng thái và kết quả; chỉ có mốc kết thúc không chứng minh đã chăm sóc thành công.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch chăm sóc bị hủy mà vẫn có giờ kết thúc là vì sao?",
+      "Có ngày kết thúc trên lượt chăm sóc thì có phân biệt được hủy và làm xong không?"
+    ]
+  },
+  {
+    "id": "vi-5306",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Phân công lại lượt chăm sóc có giữ nguyên thời điểm phân công ban đầu không?",
+    "answerVi": "Không. Khi lưu Phân công, hệ thống đặt người chăm sóc đã chọn, giữ lượt ở trạng thái Đang xử lý và ghi lại thời điểm phân công theo lần thao tác đó. Mốc này không phải thời điểm chăm sóc đã hẹn.",
+    "tags": [
+      "lịch chăm sóc",
+      "kết quả chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày phân công đổi theo lần giao người mới hay vẫn theo lần đầu?",
+      "Sau khi điều chuyển người chăm sóc, giờ phân công vì sao đổi nhưng giờ lịch hẹn không đổi?"
+    ]
+  },
+  {
+    "id": "vi-5307",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao đã đặt giờ hẹn hoàn thành nhưng sửa mức ưu tiên ticket lại làm đổi hạn?",
+    "answerVi": "Khi lưu mức ưu tiên khác và mức mới không trống, hệ thống tính lại hạn theo cấu hình SLA cho mức ưu tiên mới. Mốc tính là thời điểm tạo ticket, không phải lúc đổi mức, và hạn vừa nhập có thể bị thay bằng kết quả tính lại.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi Ưu tiên của yêu cầu hỗ trợ tính thời hạn từ lúc tạo hay lúc đổi?",
+      "Hạn xử lý tôi nhập tay bị thay sau khi chỉnh ưu tiên ticket, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5308",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi lập yêu cầu hỗ trợ có mức Ưu tiên, CRM có ghi đè hạn hoàn thành đã nhập tay luôn không?",
+    "answerVi": "Không ở bước tạo. Hệ thống chỉ lấy mức ưu tiên và cấu hình SLA để tính hạn khi bạn chưa nhập thời gian dự kiến hoàn thành. Nếu đã nhập thời hạn khi lập, bước tính tự động này không thay hạn đó.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket mới có ưu tiên và đã chọn ngày hoàn thành thì theo ngày nào?",
+      "Có giữ hạn xử lý đặt riêng khi tạo yêu cầu hỗ trợ không?"
+    ]
+  },
+  {
+    "id": "vi-5309",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Tiếp nhận thủ công một yêu cầu hỗ trợ thì có trở thành người xử lý luôn không?",
+    "answerVi": "Có, khi thao tác Tiếp nhận thành công. Hệ thống gán người bấm làm Người tiếp nhận và Người xử lý, đồng thời ghi thời điểm tiếp nhận. Bước này không trực tiếp đổi trạng thái của yêu cầu trong dữ liệu tiếp nhận.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Tiếp nhận ticket có tự điền tên tôi vào người thực hiện không?",
+      "Tiếp nhận yêu cầu hỗ trợ ghi nhận những ai và có tự chuyển bước không?"
+    ]
+  },
+  {
+    "id": "vi-5310",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chuyển yêu cầu hỗ trợ cho nhân viên khác có đổi người đã tiếp nhận ban đầu không?",
+    "answerVi": "Không trong thao tác đổi Người xử lý. Hệ thống cập nhật người chịu trách nhiệm thực hiện; không đổi Người tiếp nhận hay thời điểm tiếp nhận đã ghi. Khi đối soát hãy xem đúng hai cột.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Lúc giao lại ticket thì phần người tiếp nhận có giữ người trước không?",
+      "Đổi người phụ trách xử lý ticket có ghi lại thời gian tiếp nhận không?"
+    ]
+  },
+  {
+    "id": "vi-5311",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi tạo ticket gắn khách hàng, có thể chọn liên hệ thuộc hồ sơ khách khác không?",
+    "answerVi": "Không. Nếu đã chỉ định một liên hệ, hệ thống kiểm tra liên hệ đó còn hợp lệ và thuộc đúng khách hàng trên phiếu. Nếu không chỉ định liên hệ, hệ thống thử lấy liên hệ chính của khách; không lấy liên hệ từ hồ sơ khách khác.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn liên hệ của công ty khác trên yêu cầu hỗ trợ sao báo không hợp lệ?",
+      "Tạo ticket chọn khách A và chọn liên hệ thuộc khách B có lưu được không?"
+    ]
+  },
+  {
+    "id": "vi-5312",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Không điền Số điện thoại khẩn cấp khi tạo yêu cầu hỗ trợ thì CRM lấy số ở đâu?",
+    "answerVi": "Khi ô này trống và phiếu xác định được người liên hệ, hệ thống dùng số điện thoại của liên hệ đó. Nếu không chỉ định, hệ thống thử chọn liên hệ chính của khách trước. Đây không mặc định là điện thoại chung của hồ sơ khách hàng.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Số gọi gấp trên ticket mới dùng điện thoại khách hay số của liên hệ?",
+      "Để trống điện thoại khẩn cấp thì CRM có tự điền theo người liên hệ trên phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-5313",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Bấm Tiếp nhận phiếu bảo hành của phòng ban khác có tự đổi phòng ban về phòng của tôi không?",
+    "answerVi": "Không. Phiếu phải ở trạng thái Mới nhập và người thao tác phải thuộc phòng ban tiếp nhận đã ghi. Nếu tiếp nhận thành công, hệ thống chuyển sang Mới nhận và gán người thao tác làm Người tiếp nhận.",
+    "tags": [
+      "phiếu bảo hành",
+      "người tiếp nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm nhận phiếu bảo hành có chuyển quyền sở hữu sang phòng ban của người bấm không?",
+      "Phiếu đã chọn phòng ban kỹ thuật, nhân viên phòng khác được tự nhận phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-5314",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sửa nội dung chung của phiếu bảo hành có lưu luôn thay đổi danh sách linh kiện không?",
+    "answerVi": "Không trong luồng sửa nội dung chung. Danh sách linh kiện không được lưu theo thao tác này; sử dụng mục cập nhật linh kiện của phiếu, nếu trạng thái và quyền của bạn cho phép.",
+    "tags": [
+      "phiếu bảo hành",
+      "người tiếp nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao sửa phiếu bảo hành xong mà danh sách linh kiện vẫn như cũ?",
+      "Muốn đổi linh kiện thay thế thì sửa phiếu chung hay cập nhật riêng?"
+    ]
+  },
+  {
+    "id": "vi-5315",
+    "moduleNameVi": "Chăm sóc khách hàng, hỗ trợ và bảo hành",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thay đổi linh kiện bảo hành cần nhập phí bảo hành trên mỗi dòng linh kiện không?",
+    "answerVi": "Không. Khi cập nhật linh kiện, hệ thống kiểm tra sản phẩm, mã, tên và số lượng của từng dòng. Phí bảo hành là dữ liệu ở dòng sản phẩm nhận bảo hành, không phải mục bắt buộc của dòng linh kiện thay thế.",
+    "tags": [
+      "phiếu bảo hành",
+      "người tiếp nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm linh kiện bảo hành chỉ cần chọn vật tư và số lượng hay phải nhập phí từng linh kiện?",
+      "Cập nhật phụ tùng bảo hành có yêu cầu phí như khi nhập sản phẩm bảo hành không?"
+    ]
+  },
+  {
+    "id": "vi-5316",
+    "moduleNameVi": "Mẫu in và biến trộn",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể đổi loại một mẫu in đã tạo từ Đơn hàng bán sang Báo giá bằng cách sửa mẫu không?",
+    "answerVi": "Không. Phần sửa không cập nhật Loại mẫu in. Muốn dùng nội dung tương tự cho Báo giá, tạo mẫu mới đúng loại rồi chọn lại các biến trộn phù hợp với báo giá.",
+    "tags": [
+      "mẫu in",
+      "mẫu mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa mẫu in đang dùng cho đơn sang một loại chứng từ khác có lưu được không?",
+      "Muốn dùng lại bố cục đơn hàng cho báo giá có đổi loại mẫu cũ được không?"
+    ]
+  },
+  {
+    "id": "vi-5317",
+    "moduleNameVi": "Mẫu in và biến trộn",
+    "questionType": "Cài đặt",
+    "questionVi": "Đặt một mẫu in Báo giá mới làm mặc định có đổi luôn mẫu mặc định của Đơn bán không?",
+    "answerVi": "Không. Mặc định được lưu riêng theo loại chứng từ. Đặt mẫu Báo giá mới thay mẫu mặc định cũ của Báo giá, nhưng không đổi mẫu mặc định Đơn bán, Hợp đồng hay các loại khác.",
+    "tags": [
+      "mẫu in",
+      "mẫu mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Có một mẫu mặc định chung cho toàn bộ các loại bản in không?",
+      "Vì sao đổi mặc định mẫu in Báo giá không làm đổi mặc định của Phiếu thu?"
+    ]
+  },
+  {
+    "id": "vi-5318",
+    "moduleNameVi": "Mẫu in và biến trộn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sắp xếp lại mẫu in chỉ gửi những mẫu vừa kéo thả có được không?",
+    "answerVi": "Không nên chỉ gửi phần thay đổi. Khi lưu sắp xếp, hệ thống kiểm tra số mẫu trong danh sách khớp với số mẫu đang có hiệu lực của đúng loại; lưu lại từ danh sách đầy đủ sau khi tải lại nếu có người mới thêm hoặc xóa mẫu.",
+    "tags": [
+      "mẫu in",
+      "mẫu mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo đổi chỗ hai mẫu in, có cần danh sách đầy đủ của cả loại đó không?",
+      "Sắp xếp mẫu in bị báo số lượng không khớp sau khi đồng nghiệp thêm mẫu thì làm gì?"
+    ]
+  },
+  {
+    "id": "vi-5319",
+    "moduleNameVi": "Mẫu in và biến trộn",
+    "questionType": "Trạng thái",
+    "questionVi": "Tạo thêm một mẫu in chỉ để thử có tự đặt nó làm mặc định và đứng đầu không?",
+    "answerVi": "Không mặc định thành mẫu ưu tiên. Nếu không chọn Làm mặc định, mẫu mới không thay cấu hình mặc định; thứ tự của mẫu mới được đặt sau thứ tự lớn nhất đang lưu của cùng loại.",
+    "tags": [
+      "mẫu in",
+      "mẫu mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu in mới sẽ đứng đầu hay cuối nếu tôi không kéo đổi thứ tự?",
+      "Thêm mẫu in mà không tích mặc định thì mẫu cũ có bị thay không?"
+    ]
+  },
+  {
+    "id": "vi-5320",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Có chuyển trường đã tạo cho Khách hàng sang phân hệ Đơn bán để dùng lại được không?",
+    "answerVi": "Không. Định nghĩa trường hiện có không cho đổi phân hệ khi sửa. Tạo trường riêng ở Đơn bán nếu cần; các giá trị đã lưu ở Khách hàng không tự chuyển sang trường mới.",
+    "tags": [
+      "trường tùy chỉnh",
+      "định nghĩa dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Trường tùy chỉnh đưa nhầm vào Khách hàng, sửa để chuyển sang Đơn bán được không?",
+      "Đổi nơi áp dụng của một trường tùy chỉnh đã tạo có chuyển theo dữ liệu cũ không?"
+    ]
+  },
+  {
+    "id": "vi-5321",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Nếu đổi trường chọn nhiều sang kiểu Văn bản thì có giữ chế độ chọn nhiều không?",
+    "answerVi": "Không, nếu trường đó được phép đổi kiểu. Khi lưu kiểu khác Chọn hoặc Ô đánh dấu, hệ thống tắt chế độ nhiều giá trị. Điều này không đồng nghĩa giá trị cũ tự được chuyển sang một định dạng văn bản phù hợp.",
+    "tags": [
+      "trường tùy chỉnh",
+      "định nghĩa dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi kiểu trường tùy chỉnh từ danh sách nhiều lựa chọn sang Văn bản, ô nhiều giá trị có còn bật không?",
+      "Sau khi đổi sang kiểu Số, trường có còn cho chọn nhiều giá trị không?"
+    ]
+  },
+  {
+    "id": "vi-5322",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Giới hạn độ dài điện thoại khi thêm một liên hệ mới của khách lấy từ cấu hình nào?",
+    "answerVi": "Khi luồng tạo liên hệ kiểm tra độ dài số điện thoại, nó lấy giới hạn đã cấu hình ở trường Số điện thoại của người liên hệ trên Khách hàng. Nếu có giới hạn và số nhập dài hơn, việc tạo liên hệ bị từ chối trước khi số được chuẩn hóa.",
+    "tags": [
+      "liên hệ",
+      "số điện thoại"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm người liên hệ báo số điện thoại dài quá dù điện thoại khách không bị giới hạn, xem trường nào?",
+      "Độ dài điện thoại liên hệ mới kiểm tra trước hay sau khi hệ thống chuẩn hóa?"
+    ]
+  },
+  {
+    "id": "vi-5323",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao bản in Chi tiết công nợ có Dư đầu kỳ âm nhưng Dư nợ cuối kỳ lại khác màn hình?",
+    "answerVi": "Trong bản in PDF Chi tiết công nợ, Dư đầu kỳ vẫn hiện số âm, nhưng phép tính Dư nợ cuối kỳ chỉ cộng dư đầu kỳ nếu số đó dương. Màn hình dùng Dư đầu kỳ + Phát sinh Nợ − Phát sinh Có, giữ dấu âm. Ví dụ dư đầu kỳ −3 triệu, phát sinh Nợ 5 triệu và Có 2 triệu: PDF có thể hiện cuối kỳ 3 triệu, còn màn hình là 0. Hãy đối chiếu cùng khách hàng và bộ lọc ngày trước khi dùng PDF để xác nhận số dư.",
+    "tags": [
+      "công nợ",
+      "pdf",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Dư đầu kỳ −3 triệu, Nợ 5 triệu và Có 2 triệu; sao PDF công nợ ra 3 triệu thay vì 0?",
+      "Khi dư mở kỳ âm, bản in Chi tiết công nợ có cộng số âm như trên màn hình không?"
+    ]
+  },
+  {
+    "id": "vi-5324",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bản PDF Chi tiết công nợ sắp xếp chứng từ theo ngày lập trong hệ thống hay Ngày chứng từ?",
+    "answerVi": "Bản PDF xếp từ Ngày chứng từ cũ đến mới. Nếu hai dòng trùng Ngày chứng từ, bản in xếp theo thời điểm tạo dòng công nợ, cũ trước. Vì vậy dòng được ghi nhận sau không nhất thiết đứng sau tất cả các dòng đã ghi nhận trước, nếu Ngày chứng từ của nó sớm hơn.",
+    "tags": [
+      "công nợ",
+      "pdf",
+      "sắp xếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai chứng từ cùng ngày trên PDF công nợ được xếp theo thứ tự nào?",
+      "Đơn được ghi nhận muộn nhưng Ngày chứng từ cũ hơn thì nằm ở đâu trên bản in công nợ?"
+    ]
+  },
+  {
+    "id": "vi-5325",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Thời gian trong Excel đơn bán tải từ Chi tiết công nợ là ngày đặt đơn hay ngày cập nhật?",
+    "answerVi": "Ở tệp Excel đơn bán tải từ Chi tiết công nợ, cột Thời gian lấy thời điểm cập nhật trên đơn, không lấy ngày đặt đơn. Vì vậy khi đối chiếu tệp với lịch trên đơn hoặc Ngày chứng từ của bảng công nợ, đừng dùng cột Thời gian của tệp thay cho ngày nghiệp vụ.",
+    "tags": [
+      "công nợ",
+      "xuất excel",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel đơn bán lấy từ tab công nợ hiển thị ngày muộn hơn ngày đặt; cột Thời gian đang lấy gì?",
+      "Tải danh sách đơn bán ở Chi tiết công nợ thì Thời gian trong tệp có phải ngày đặt đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5326",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Dự đoán công nợ, khách đang nợ 4 triệu nhưng chỉ có hợp đồng bán chưa duyệt thì số dự đoán là bao nhiêu?",
+    "answerVi": "Nếu khách vẫn xuất hiện trong danh sách và không có hợp đồng bán đủ điều kiện, số dự đoán bằng công nợ hiện tại, tức 4 triệu trong ví dụ. Phần dự đoán theo hợp đồng chỉ lấy hợp đồng bán còn hợp lệ, đã duyệt và có khách hàng còn hiệu lực. Đừng cộng giá trị hợp đồng chưa duyệt vào con số đang xem.",
+    "tags": [
+      "công nợ",
+      "dự đoán",
+      "hợp đồng bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Không có hợp đồng bán đã duyệt thì Dự đoán công nợ để 0 hay giữ số công nợ hiện tại?",
+      "Hợp đồng bán chờ duyệt có cộng vào công nợ dự đoán của khách không?"
+    ]
+  },
+  {
+    "id": "vi-5327",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Dự đoán công nợ tính thêm một phần giá trị cho kỳ lẻ của hợp đồng bán Sử dụng nhiều lần không?",
+    "answerVi": "Không. Với hợp đồng đủ điều kiện, chọn Sử dụng nhiều lần và có ngày hết hạn trước mốc cuối kỳ xem, phần cộng thêm bằng số kỳ tròn hệ thống tính từ lần hết hạn nhân toàn bộ giá trị hợp đồng. Ví dụ nếu đến mốc cuối đã đủ hai kỳ và đang sang kỳ thứ ba, hợp đồng 1 triệu cộng thêm 2 triệu, không tính theo tỷ lệ kỳ lẻ. Đây là số dự đoán, không phải bút toán hay chứng từ gia hạn.",
+    "tags": [
+      "công nợ",
+      "dự đoán",
+      "hợp đồng nhiều lần"
+    ],
+    "alternativeQuestionsVi": [
+      "Dự báo công nợ của hợp đồng dùng nhiều lần đã qua hai kỳ rưỡi sẽ cộng hai hay ba kỳ?",
+      "Hợp đồng bán nhiều lần qua ngày hết hạn, Getfly tính số lần lặp trong Dự đoán công nợ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5328",
+    "moduleNameVi": "Hạch toán và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng Phát sinh Nợ và Phát sinh Có trong Chi tiết công nợ chỉ tính các dòng trên trang đang mở không?",
+    "answerVi": "Không. Hai số tổng được lấy cho toàn bộ chứng từ khớp bộ lọc của Chi tiết công nợ, không chỉ trang đang hiển thị. Khi chuyển trang mà giữ nguyên bộ lọc, tổng không đổi; muốn đối chiếu số tổng cần cộng toàn bộ kết quả cùng bộ lọc.",
+    "tags": [
+      "công nợ",
+      "tổng phát sinh",
+      "phân trang"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi trang Chi tiết công nợ mà tổng phát sinh không đổi có đúng không?",
+      "Vì sao cộng các dòng công nợ đang nhìn thấy không bằng tổng Nợ và Có của cùng bộ lọc?"
+    ]
+  },
+  {
+    "id": "vi-5329",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ở Thống kê chi tiết ngân sách, ô phát sinh tháng của dòng cha có tự cộng chi phí từ các hạng mục con không?",
+    "answerVi": "Không. Ô phát sinh của từng dòng lấy nhật ký hợp lệ gắn trực tiếp với hạng mục đó trong kỳ. Ví dụ dòng cha có phát sinh trực tiếp 200.000 đồng và dòng con có 500.000 đồng thì ô của cha là 200.000 đồng, không phải 700.000 đồng. Đừng áp quy tắc của cột Giá trị hợp đồng bán sang ô phát sinh tháng.",
+    "tags": [
+      "ngân sách",
+      "phát sinh tháng",
+      "hạng mục cha con"
+    ],
+    "alternativeQuestionsVi": [
+      "Chi phí chỉ gắn mục con thì ô phát sinh theo tháng của mục cha có tăng không?",
+      "Dòng ngân sách cha có 200.000 phát sinh riêng và con có 500.000; cột tháng ở cha hiện bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5330",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Thống kê chi tiết một ngân sách có còn hiện hạng mục không có nhật ký phát sinh trong bất kỳ kỳ nào đang xem không?",
+    "answerVi": "Có, nếu hạng mục vẫn thuộc ngân sách và khớp bộ lọc của bảng. Dòng lấy từ danh sách hạng mục, còn từng kỳ không có nhật ký hợp lệ thì hiển thị 0. Số 0 trong các cột phát sinh không có nghĩa là hạng mục đã bị xóa.",
+    "tags": [
+      "ngân sách",
+      "thống kê",
+      "không phát sinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tất cả ô phát sinh đều 0 thì mục ngân sách có bị ẩn khỏi Thống kê chi tiết không?",
+      "Hạng mục đã lập nhưng chưa có thu, chi trong kỳ sẽ hiện 0 hay mất dòng ở Thống kê chi tiết ngân sách?"
+    ]
+  },
+  {
+    "id": "vi-5331",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tính lại Giá trị hợp đồng bán cho cả ngân sách có chỉ chạy các hạng mục đang mở trên màn hình không?",
+    "answerVi": "Không. Lệnh tính lại toàn bộ lấy danh sách hạng mục của ngân sách đó, không giới hạn vào nhánh đang mở hay những dòng đang nhìn thấy. Đây là tính lại Giá trị hợp đồng bán theo hạng mục, không phải duyệt dự toán hay cộng lại các phiếu chi.",
+    "tags": [
+      "ngân sách",
+      "tính lại",
+      "giá trị hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu gọn một nhánh trước khi tính lại toàn bộ ngân sách, hạng mục ẩn có được tính lại giá trị hợp đồng bán không?",
+      "Nút tính lại Giá trị hợp đồng bán toàn bộ dùng phạm vi một ngân sách hay danh sách đang hiển thị?"
+    ]
+  },
+  {
+    "id": "vi-5332",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi duyệt thay đổi chi phí của một hạng mục ngân sách, Getfly kiểm tra phần tăng thêm hay cộng nguyên số đề nghị vào tổng cũ?",
+    "answerVi": "Hệ thống lấy tổng Chi phí thực hiện hiện tại của các hạng mục cấp gốc, cộng phần chênh của hạng mục đang duyệt (số đề nghị mới trừ số cũ), rồi so với hạn mức ngân sách. Ví dụ tổng hiện tại 8 triệu, mục đang có 2 triệu đề nghị lên 5 triệu thì số đem so là 11 triệu. Hạn mức 10 triệu không đủ; bằng đúng hạn mức không bị chặn bởi phép kiểm tra này.",
+    "tags": [
+      "ngân sách",
+      "duyệt",
+      "hạn mức"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng chi phí đang là 8 triệu, một mục tăng từ 2 lên 5 triệu thì duyệt với hạn mức 10 triệu được không?",
+      "Duyệt một mục có kiểm tra giới hạn dựa trên chi phí mới trừ chi phí cũ hay lấy toàn bộ chi phí mới?"
+    ]
+  },
+  {
+    "id": "vi-5333",
+    "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi duyệt toàn bộ ngân sách, hạng mục không có Chi phí thực hiện đề nghị thay đổi có bị đặt chi phí về 0 không?",
+    "answerVi": "Không. Khi duyệt thành công, mục có số đề nghị khác 0 được thay Chi phí thực hiện bằng số đề nghị và xóa giá trị đề nghị. Mục có số đề nghị bằng 0 giữ Chi phí thực hiện đang có. Ví dụ mục A có 4 triệu và không đề nghị chỉnh vẫn giữ 4 triệu; mục B đang 2 triệu và đề nghị 3 triệu sẽ thành 3 triệu.",
+    "tags": [
+      "ngân sách",
+      "duyệt toàn bộ",
+      "chi phí thực hiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt ngân sách có ghi đè Chi phí thực hiện bằng 0 đối với các mục không đề nghị sửa không?",
+      "Sau duyệt toàn bộ, mục không chỉnh chi phí và mục có chi phí đề nghị khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5334",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Xem Chi tiết một quỹ cha, nếu một quỹ con có ngày chốt sau ngày kết thúc báo cáo thì cả nhánh có bị về 0 không?",
+    "answerVi": "Không. Thống kê xét ngày chốt riêng cho từng quỹ trong nhánh. Quỹ có ngày chốt sau ngày kết thúc không đóng góp số đầu kỳ hoặc biến động trong kỳ đang xem; các quỹ còn lại vẫn tính theo ngày chốt của chính chúng. Ví dụ cùng xem hết 30/6, quỹ con chốt 5/7 không đóng góp, nhưng quỹ con chốt 1/6 vẫn được tính theo quy tắc của nó.",
+    "tags": [
+      "quỹ",
+      "ngày chốt",
+      "quỹ cha con"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai quỹ con có ngày chốt khác nhau, có lấy một ngày chốt chung cho số liệu quỹ cha không?",
+      "Quỹ con chốt tháng sau thì có làm mất phần số liệu tháng này của quỹ con khác không?"
+    ]
+  },
+  {
+    "id": "vi-5335",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ở Chi tiết quỹ, ngày cuối khoảng xem đúng ngày chốt thì vì sao có Tồn quỹ nhưng Đã thu và Đã chi đều bằng 0?",
+    "answerVi": "Khi ngày chốt đúng ngày cuối kỳ và sau ngày đầu kỳ, quỹ đang xem chỉ đưa số dư khai báo lúc chốt vào phần trong kỳ, chưa cộng giao dịch. Phát sinh của riêng quỹ chỉ được tính từ ngày sau ngày chốt. Nếu xem quỹ cha, Tồn quỹ vẫn có thể bao gồm số liệu của các quỹ trong nhánh được tính theo ngày chốt riêng.",
+    "tags": [
+      "quỹ",
+      "ngày chốt",
+      "thống kê"
+    ],
+    "alternativeQuestionsVi": [
+      "Kỳ xem kết thúc ngay ngày chốt quỹ, có thấy số dư chốt dù chưa có thu chi được tính không?",
+      "Chọn từ 1/6 đến đúng ngày chốt 30/6 thì số mở quỹ và các cột thu chi được tính ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5336",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao một dòng mang tên quỹ con trong Thống kê theo thời gian hiện 0 dù mở riêng quỹ đó thấy còn tiền?",
+    "answerVi": "Trong Thống kê theo thời gian của Chi tiết quỹ, dòng tên từng quỹ là phần của quỹ đó được tính trong kỳ, không phải số dư cuối kỳ riêng hay số đang có hôm nay. Chẳng hạn quỹ con đã có 2 triệu trước kỳ và không phát sinh trong kỳ: phần trong kỳ của quỹ con là 0, còn 2 triệu nằm trong Tồn đầu quỹ của nhánh. Dòng Tồn quỹ tổng cộng phần đầu kỳ và phần trong kỳ.",
+    "tags": [
+      "quỹ",
+      "đối soát",
+      "tồn đầu quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng tên quỹ con bên dưới Tồn đầu quỹ là số dư cuối kỳ hay phần trong kỳ?",
+      "Quỹ con có tiền chuyển từ kỳ trước và tháng này không thu chi; tại sao dòng riêng trong thống kê hiện 0?"
+    ]
+  },
+  {
+    "id": "vi-5337",
+    "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu Phát sinh Nợ hoặc Có của báo cáo tài chính tự thiết lập có tính cả bút toán ghi trực tiếp vào tài khoản cha không?",
+    "answerVi": "Có. Công thức Phát sinh Nợ hoặc Có của báo cáo tự thiết lập xét mã đã chọn và toàn bộ tài khoản con còn hợp lệ của mã đó. Nó cộng phát sinh đúng vế, trong kỳ, từ dòng nhật ký còn hiệu lực. Ví dụ ghi Nợ hợp lệ 100.000 đồng vào tài khoản cha và 200.000 đồng vào tài khoản con thì công thức Phát sinh Nợ theo mã cha cho 300.000 đồng; không lấy quy tắc gộp dòng của Bảng cân đối tài khoản để suy ra kết quả này.",
+    "tags": [
+      "báo cáo tài chính",
+      "phát sinh nợ có",
+      "tài khoản cha con"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong công thức báo cáo tài chính tự tạo, phát sinh ghi vào chính mã cha có được cộng cùng các mã con không?",
+      "Cha có bút toán Nợ 100.000, con có 200.000 thì Phát sinh Nợ dùng mã cha trên báo cáo tự thiết lập ra mấy?"
+    ]
+  },
+  {
+    "id": "vi-5338",
+    "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
+    "questionType": "Công thức tính",
+    "questionVi": "Đổi chỗ hai mã tài khoản trong Phát sinh đối ứng của báo cáo tài chính tự thiết lập có giữ nguyên số không?",
+    "answerVi": "Không nhất thiết. Công thức xét vai trò của hai nhóm tài khoản trong từng loại bút toán và chỉ cộng các khoản thỏa đúng chiều. Ví dụ bút toán kết chuyển Nợ dùng A ở tài khoản chính, B ở tài khoản đối ứng thì cặp A/B có thể lấy dòng đó; cặp B/A không lấy cùng dòng chỉ vì chứng từ có đủ cả A và B. Khi đối soát, kiểm tra thứ tự cặp mã, loại bút toán và kỳ hạch toán.",
+    "tags": [
+      "báo cáo tài chính",
+      "phát sinh đối ứng",
+      "thứ tự tài khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Cặp Phát sinh đối ứng A/B và B/A có phải luôn giống nhau trong chỉ tiêu báo cáo tùy chỉnh không?",
+      "Có cả tài khoản A và B trên bút toán nhưng đảo mã trong công thức đối ứng lại về 0, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5339",
+    "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
+    "questionType": "Công thức tính",
+    "questionVi": "Thêm một hằng số vào công thức báo cáo tài chính tự thiết lập có áp dụng cả cột năm trước không?",
+    "answerVi": "Có. Hằng số giống nhau ở hai cột, còn phát sinh hoặc giá trị chỉ tiêu đi kèm được tính riêng theo kỳ của mỗi năm. Ví dụ công thức là phát sinh + 100; phát sinh cột năm trước là 1.000 và năm nay là 1.200 thì kết quả là 1.100 và 1.300.",
+    "tags": [
+      "báo cáo tài chính",
+      "hằng số",
+      "so sánh"
+    ],
+    "alternativeQuestionsVi": [
+      "Cộng 100 vào công thức chỉ tiêu báo cáo thì cộng cả hai năm hay chỉ năm đang xem?",
+      "Tạo báo cáo so sánh hai năm, một số cố định trong công thức có cần khai báo riêng cho năm trước không?"
+    ]
+  },
+  {
+    "id": "vi-5340",
+    "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi tên một chỉ tiêu mà giữ nguyên mã trong báo cáo tài chính tự thiết lập có bị báo trùng với chính nó không?",
+    "answerVi": "Không. Khi kiểm tra trùng, hệ thống bỏ qua chính dòng đang sửa và chỉ so mã với các chỉ tiêu còn hiệu lực khác trong cùng báo cáo. Nếu đổi sang một mã đang được dùng ở dòng khác của cùng báo cáo thì mới bị chặn bởi kiểm tra này.",
+    "tags": [
+      "báo cáo tài chính",
+      "mã chỉ tiêu",
+      "trùng mã"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa tên chỉ tiêu báo cáo giữ nguyên mã cũ, Getfly có coi đó là mã lặp không?",
+      "Mã chỉ tiêu đã dùng ở dòng khác của cùng một báo cáo có được gán lại khi sửa dòng này không?"
+    ]
+  },
+  {
+    "id": "vi-5341",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong đơn nghỉ việc, “Tổng số ngày làm việc còn lại” có bỏ ngày cuối tuần không?",
+    "answerVi": "Không. Chỉ số gợi ý này lấy chênh lệch giữa đầu ngày hiện tại và đầu ngày nghỉ theo cùng múi giờ, không trừ cuối tuần hoặc ngày lễ. Ví dụ hôm nay thứ Sáu, ngày nghỉ thứ Hai kế tiếp thì chênh lệch là 3 ngày theo lịch.",
+    "tags": [
+      "đơn nghỉ việc",
+      "ngày còn lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Con số ngày còn lại trên đơn thôi việc tính theo lịch hay ca làm?",
+      "Chọn ngày nghỉ thứ Hai khi đang là thứ Sáu, vì sao còn 3 ngày?"
+    ]
+  },
+  {
+    "id": "vi-5342",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Trạng thái",
+    "questionVi": "Chọn ngày nghỉ việc là hôm nay thì phần ngày còn lại có hiện số âm không?",
+    "answerVi": "Không. Với ngày nghỉ bằng hoặc trước ngày hiện tại, luồng tính số ngày còn lại trả về 0. Đây là giá trị hiển thị, không thay kết quả kiểm tra ngày nghỉ khi duyệt phiếu.",
+    "tags": [
+      "đơn nghỉ việc",
+      "ngày còn lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn thôi việc chọn ngày trước hôm nay thì dòng số ngày còn lại hiện bao nhiêu?",
+      "Nếu ngày nghỉ việc đã tới, bộ đếm trên biểu mẫu có xuống dưới 0 không?"
+    ]
+  },
+  {
+    "id": "vi-5343",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một đơn nghỉ kết thúc lúc 12:00, đơn cùng quy trình bắt đầu đúng 12:00 có bị báo trùng thời gian không?",
+    "answerVi": "Có thể bị chặn. Khi tạo đơn thông thường, phép kiểm tra trùng của cùng người và cùng quy trình tính cả hai đầu mốc, nên thời điểm 12:00 vẫn giao nhau. Kiểm tra đơn còn hiệu lực đã có trước khi lập tiếp.",
+    "tags": [
+      "đơn từ nhân sự",
+      "trùng thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai đơn liền giờ trong cùng quy trình dùng chung mốc 12 giờ có qua kiểm tra trùng không?",
+      "Tại sao phiếu sau bắt đầu đúng khi phiếu trước kết thúc mà hệ thống báo thời gian đã tồn tại?"
+    ]
+  },
+  {
+    "id": "vi-5344",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn cũ đã bị từ chối nhưng còn hiệu lực có thể vẫn chặn một đơn trùng giờ không?",
+    "answerVi": "Có thể. Phép kiểm tra trùng khi tạo đơn thường xét đơn cùng người, cùng quy trình và còn hiệu lực, không loại riêng trạng thái Đã từ chối. Nếu bị chặn, xem cả các đơn từ chối trong khung thời gian đó.",
+    "tags": [
+      "đơn từ nhân sự",
+      "trùng thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã bị từ chối thì tạo đơn cùng quy trình cùng giờ luôn được không?",
+      "Một đơn bị từ chối chưa bị xóa có còn nằm trong kiểm tra trùng khoảng thời gian không?"
+    ]
+  },
+  {
+    "id": "vi-5345",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai đơn cùng giờ nhưng khác quy trình có bị coi là trùng bởi bước kiểm tra khoảng giờ không?",
+    "answerVi": "Bước kiểm tra trùng khi tạo đơn thường đối chiếu cùng người và cùng quy trình được chọn. Khác quy trình thì không bị coi là trùng bởi riêng bước này, nhưng vẫn có thể bị chặn bởi quy tắc của loại đơn hoặc hạn mức khác.",
+    "tags": [
+      "đơn từ nhân sự",
+      "trùng thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo đơn cùng khung giờ ở hai quy trình khác nhau có dùng chung bộ lọc trùng giờ không?",
+      "Trùng giờ với một mẫu quy trình khác có chắc là nguyên nhân không lưu được đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5346",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi duyệt làm thêm ngày lễ qua nhiều ngày, điền hai dòng kết quả cho cùng một ngày có được không?",
+    "answerVi": "Không. Ở bước duyệt cuối, kết quả làm thêm ngày lễ cần đúng một dòng cho mỗi ngày thực sự nằm trong khoảng làm thêm. Dòng ngày bị lặp, nằm ngoài khoảng hoặc thiếu một ngày đều có thể làm phiếu không lưu được.",
+    "tags": [
+      "đơn làm thêm",
+      "ngày lễ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu làm thêm ngày lễ nhiều ngày có thể khai cùng một ngày hai lần trong kết quả không?",
+      "Vì sao điền đủ số dòng mà duyệt OT lễ vẫn lỗi khi một ngày xuất hiện hai lần?"
+    ]
+  },
+  {
+    "id": "vi-5347",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Cài đặt",
+    "questionVi": "Lịch nghỉ lễ lặp hằng năm từ cuối tháng 12 đến đầu tháng 1 có được nhận ra khi duyệt làm thêm lễ không?",
+    "answerVi": "Có. Với kỳ nghỉ lặp hằng năm, hệ thống xét theo tháng và ngày, hỗ trợ khoảng bắc qua giao thừa. Ví dụ lịch áp dụng cho người tạo phiếu từ 31/12 đến 02/01 có thể bao gồm cả 01/01 khi xác minh kết quả làm thêm lễ.",
+    "tags": [
+      "đơn làm thêm",
+      "ngày lễ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày 1 tháng 1 có thuộc đợt lễ lặp bắt đầu tháng 12 để duyệt OT không?",
+      "Đợt lễ hằng năm đi qua hai năm được đối chiếu thế nào khi duyệt làm thêm?"
+    ]
+  },
+  {
+    "id": "vi-5348",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Công thức tính",
+    "questionVi": "Ở bảng gợi ý công theo ngày khi duyệt, đơn nghỉ không lương có hiện công từng ngày không?",
+    "answerVi": "Không. Bảng gợi ý trả tổng 0 và không trả các dòng công theo ngày đối với nghỉ không lương; nhóm xin đi muộn, về sớm và làm thêm cũng đi theo nhánh này. Đây là bảng gợi ý công, không phải bảng tính giờ hoặc tiền làm thêm.",
+    "tags": [
+      "đơn từ nhân sự",
+      "công theo ca"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chọn loại nghỉ không lương thì dự tính công ở bước duyệt trống?",
+      "Bảng gợi ý công nghỉ không lương bằng 0 có nghĩa phiếu chưa được duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-5349",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi duyệt đơn tính công gặp ca 08:00–17:00 nghỉ trưa 12:00–13:00, khoảng 11:00–14:00 được gợi ý bao nhiêu công nếu ca quy đổi một công?",
+    "answerVi": "Hệ thống chỉ lấy phần giao với ca và bỏ giờ nghỉ trưa ở cả tử số lẫn mẫu số. Ví dụ khoảng 11:00–14:00 còn 2 giờ tính công, ca còn 8 giờ làm việc, nên gợi ý 2 ÷ 8 × 1 = 0,25 công. Quy đổi từng ngày làm tròn đến 4 chữ số thập phân.",
+    "tags": [
+      "đơn từ nhân sự",
+      "công theo ca"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn có giờ nằm một phần trong nghỉ trưa thì gợi ý công trừ thế nào?",
+      "Khoảng 11 giờ đến 14 giờ qua một giờ nghỉ trưa tính mấy công trên ca chuẩn tám giờ?"
+    ]
+  },
+  {
+    "id": "vi-5350",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu ca đặt một ngày đủ ca bằng 1,5 công, gợi ý duyệt phiếu có mặc định đúng một công không?",
+    "answerVi": "Không. Với loại nghỉ được tính công, phần gợi ý lấy số giây giao với giờ làm thực tế chia số giây làm việc của ca, nhân số công thiết lập của ca. Ví dụ ca làm đủ 8 giờ được 1,5 công thì phần được tính 4 giờ cho 0,75 công.",
+    "tags": [
+      "đơn từ nhân sự",
+      "công theo ca"
+    ],
+    "alternativeQuestionsVi": [
+      "Gợi ý công trên phiếu duyệt có nhân số công cấu hình ca hay mặc định một ngày là một công?",
+      "Ca một ngày quy đổi 1,5 công thì nửa ca trên phiếu được gợi ý bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-5351",
+    "moduleNameVi": "Đơn từ và công theo ca",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu nghỉ có một ngày nằm ngoài lịch làm của ca thì gợi ý bỏ ngày hay vẫn hiện một dòng?",
+    "answerVi": "Nếu đã chọn ca và loại nghỉ hợp lệ để tính, bảng gợi ý vẫn ghi một dòng 0 công cho ngày không có lịch làm theo ca. Khác với trường hợp không tìm được ca hợp lệ, khi đó không có danh sách công theo ngày.",
+    "tags": [
+      "đơn từ nhân sự",
+      "công theo ca"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn kéo qua Chủ nhật không làm theo ca, bảng gợi ý số công có một dòng Chủ nhật không?",
+      "Tại sao ngày không làm vẫn hiện trong kết quả gợi ý công nhưng bằng 0?"
+    ]
+  },
+  {
+    "id": "vi-5352",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Cài đặt",
+    "questionVi": "Ca 08:00–17:00 có được nhập giờ nghỉ trưa bắt đầu đúng 08:00 không?",
+    "answerVi": "Có về mặt kiểm tra biên giờ lưu ca, nếu giờ nghỉ kết thúc sau giờ bắt đầu và không vượt giờ hết ca. Hệ thống cấm bắt đầu trước ca hoặc kết thúc sau ca, không cấm bằng đúng mép ca.",
+    "tags": [
+      "ca làm việc",
+      "cấu hình chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Giờ nghỉ trưa được trùng đúng mép giờ bắt đầu ca hay phải nằm lọt hẳn bên trong?",
+      "Ca bắt đầu 08:00, đặt nghỉ từ 08:00 đến 08:30 có bị lỗi ngoài ca không?"
+    ]
+  },
+  {
+    "id": "vi-5353",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt Cho phép xác nhận đi muộn, về sớm trong ca rồi bật lại, hai số phút cũ có tự khôi phục không?",
+    "answerVi": "Không theo luồng lưu hiện tại. Khi lưu ở trạng thái tắt, hệ thống đặt cả số phút xác nhận đi muộn và về sớm về 0. Sau khi bật lại, kiểm tra và nhập lại ngưỡng nếu có nhu cầu.",
+    "tags": [
+      "ca làm việc",
+      "cấu hình chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt rồi mở lại xác nhận đi muộn trên ca có lấy lại số phút xác nhận từng nhập không?",
+      "Hai ngưỡng xác nhận về sớm và đi muộn được giữ hay xóa khi lưu ca ở chế độ tắt?"
+    ]
+  },
+  {
+    "id": "vi-5354",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể lưu Số công tối đa nhỏ hơn Số công của ca để tự giảm công chuẩn không?",
+    "answerVi": "Không. Số công của ca phải lớn hơn 0; nếu nhập giới hạn công tối đa có giá trị, giới hạn không được nhỏ hơn số công đã đặt của ca. Muốn đổi công quy đổi của cả ca cần xem lại chính trường Số công.",
+    "tags": [
+      "ca làm việc",
+      "cấu hình chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Ca đặt 1 công mà nhập trần 0,5 có hợp lệ không?",
+      "Tại sao đổi công tối đa xuống dưới số công của ca thì không lưu được?"
+    ]
+  },
+  {
+    "id": "vi-5355",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Cài đặt",
+    "questionVi": "Ca cấu hình tính công chuẩn theo số nhập tay nhưng không điền số công chuẩn có lưu được không?",
+    "answerVi": "Không. Khi bật lấy công chuẩn theo thiết lập, số công chuẩn phải có giá trị và lớn hơn 0; nếu không bật chế độ này thì không dùng trường đó thay cho công chuẩn theo ca.",
+    "tags": [
+      "ca làm việc",
+      "cấu hình chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật công chuẩn theo thiết lập rồi điền 0 công có qua kiểm tra không?",
+      "Vì sao đổi cách tính công chuẩn của ca lại yêu cầu điền một số dương?"
+    ]
+  },
+  {
+    "id": "vi-5356",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Công thức tính",
+    "questionVi": "Đạt mốc phép tặng theo thâm niên tháng 8 thì xem số phép đến tháng 7 đã có phần tặng chưa?",
+    "answerVi": "Chưa đối với mốc vừa đạt trong năm đang xem. Khi tra một tháng cụ thể, phép tặng của mốc đó chỉ tham gia từ tháng đạt trở đi. Nếu mốc đã đạt từ năm trước, nó có thể được xét từ đầu năm đang xem, tùy cấu hình và điều kiện còn lại.",
+    "tags": [
+      "phép năm",
+      "phép tặng thâm niên"
+    ],
+    "alternativeQuestionsVi": [
+      "Đủ thâm niên ngày 20 tháng 8 thì nhìn số phép tháng 7 có tính khoản đó không?",
+      "Phép thâm niên vào tháng đạt hay toàn bộ các tháng trước trong năm?"
+    ]
+  },
+  {
+    "id": "vi-5357",
+    "moduleNameVi": "Cấu hình chấm công và phép năm",
+    "questionType": "Công thức tính",
+    "questionVi": "Hợp đồng cũ hết ngày 30/6, hợp đồng mới bắt đầu 1/7 có bị tính đứt quãng thâm niên tính phép tặng không?",
+    "answerVi": "Không nếu cả hai là hợp đồng được xét. Hệ thống gộp các hợp đồng chồng nhau hoặc nối tiếp chậm nhất ngày liền sau ngày kết thúc. Vì vậy 30/6 nối 1/7 là liên tục; nếu bắt đầu 2/7 thì khoảng trống ngày 1/7 không được tính.",
+    "tags": [
+      "phép năm",
+      "phép tặng thâm niên"
+    ],
+    "alternativeQuestionsVi": [
+      "Gia hạn hợp đồng bắt đầu ngay ngày kế tiếp có làm mất liên tục để tính phép thâm niên không?",
+      "Hai hợp đồng chính thức sát ngày được tính thành một hay hai quãng đối với phép tặng?"
+    ]
+  },
+  {
+    "id": "vi-5358",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "Tháng chỉ có hợp đồng thử việc thì bảng lương Getfly có để lại tiền bảo hiểm đã tính sơ bộ không?",
+    "answerVi": "Không theo nhánh tính này. Khi hệ thống không ghi nhận hợp đồng chính thức trong kỳ, cả phần bảo hiểm doanh nghiệp và phần người lao động được đặt về 0, kể cả khi bước tính trước đó đã gán số. Đây là hành vi của phần mềm, không phải hướng dẫn về nghĩa vụ bảo hiểm.",
+    "tags": [
+      "bảng lương",
+      "khấu trừ và thực lĩnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng lương tháng không có hợp đồng chính thức đặt hai phần bảo hiểm ra sao?",
+      "Chỉ có hợp đồng thử việc, vì sao số bảo hiểm trên kết quả lương về 0?"
+    ]
+  },
+  {
+    "id": "vi-5359",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "Hợp đồng chính thức nghỉ sau kỳ lương dùng khấu trừ vãng lai thì tiền bảo hiểm còn trừ vào thực lĩnh không?",
+    "answerVi": "Có nếu tháng đó có khoản bảo hiểm người lao động được tính. Phần mềm không dùng khoản này để giảm thu nhập tính thuế của nhánh vãng lai, nhưng vẫn giữ để trừ khi tính thực lĩnh. Hai bước dùng số bảo hiểm khác nhau về mục đích.",
+    "tags": [
+      "bảng lương",
+      "khấu trừ và thực lĩnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Dùng thuế vãng lai ở kỳ nghỉ việc có đồng nghĩa bỏ khoản bảo hiểm khỏi thực lĩnh không?",
+      "Vì sao bảo hiểm còn trừ tiền nhận dù không được trừ vào thu nhập tính thuế vãng lai?"
+    ]
+  },
+  {
+    "id": "vi-5360",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Tổng thu nhập khi xuất bảng lương có lấy nguyên số thực lĩnh sau thuế không?",
+    "answerVi": "Không nhất thiết. Cột xuất lấy thu nhập sau thuế rồi cộng khoản thưởng P3 tích lũy trả vào tháng cuối quý và khoản hoàn tiền phạt hợp đồng đầu năm nếu có. Không cộng lại thưởng, khoản hoàn trả hoặc trừ lại quỹ nội bộ đã nằm trong thu nhập sau thuế.",
+    "tags": [
+      "bảng lương",
+      "khấu trừ và thực lĩnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng thu nhập trên Excel lương lệch thu nhập sau thuế vì còn cộng hai khoản nào?",
+      "Cột Tổng thu nhập của tệp bảng lương lấy thực lĩnh hay thực lĩnh cộng khoản thưởng P3 cuối quý?"
+    ]
+  },
+  {
+    "id": "vi-5361",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI số báo giá mặc định ghi về người tạo hay người phụ trách báo giá?",
+    "answerVi": "Mặc định ghi theo người phụ trách, hoặc phòng ban của người phụ trách nếu đối tượng tính là phòng ban, trừ khi đã có điều kiện tương ứng. Chỉ xét báo giá còn hiệu lực và ngày báo giá nằm trong kỳ, không mặc định theo ngày tạo.",
+    "tags": [
+      "KPI",
+      "đối soát số liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "A tạo báo giá nhưng B phụ trách, KPI số báo giá mặc định tính về ai?",
+      "KPI báo giá theo phòng ban dùng phòng của người lập hay phòng của người phụ trách?"
+    ]
+  },
+  {
+    "id": "vi-5362",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI hợp đồng mặc định xét ngày ký hay ngày tạo, và tính theo ai?",
+    "answerVi": "Nhánh chỉ tiêu hợp đồng mặc định xét thời điểm tạo của hợp đồng còn hiệu lực. Khi chưa đặt điều kiện người hoặc phòng tương ứng, dùng người tạo hoặc phòng ban của người tạo theo đối tượng KPI, không dùng mặc định ngày ký hay người phụ trách.",
+    "tags": [
+      "KPI",
+      "đối soát số liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng tạo cuối tháng 6 nhưng ký tháng 7, KPI hợp đồng mặc định xếp theo mốc nào?",
+      "KPI hợp đồng theo phòng mặc định căn vào phòng của người tạo hay người phụ trách?"
+    ]
+  },
+  {
+    "id": "vi-5363",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI công việc lọc “Hoàn thành chậm” có tính việc hoàn thành đúng giờ hạn không?",
+    "answerVi": "Không. Với điều kiện thuộc nhóm trạng thái Hoàn thành chậm, một việc phải đã hoàn thành và thời điểm hoàn thành phải sau hạn. Ví dụ đến đúng 17:00 và hoàn thành lúc 17:00 thì không được coi là chậm bởi bộ lọc này.",
+    "tags": [
+      "KPI công việc",
+      "hoàn thành chậm"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc vừa xong đúng hạn có lọt vào KPI chỉ lấy hoàn thành chậm không?",
+      "KPI xác định Hoàn thành chậm theo trạng thái và so thời điểm nào?"
+    ]
+  },
+  {
+    "id": "vi-5364",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn cả “Hoàn thành chậm” và một trạng thái khác trong bộ lọc KPI công việc thì hai điều kiện kết hợp thế nào?",
+    "answerVi": "Ở điều kiện chọn một trong các trạng thái, hệ thống lấy việc hoàn thành sau hạn hoặc việc có một trong các trạng thái khác đã chọn. Không đòi một việc vừa hoàn thành chậm vừa thuộc trạng thái còn lại. Các điều kiện khác của chỉ tiêu vẫn được áp dụng.",
+    "tags": [
+      "KPI công việc",
+      "hoàn thành chậm"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI chọn Hoàn thành chậm cùng Đang thực hiện có lấy hợp hai nhóm việc không?",
+      "Khi chọn nhiều trạng thái KPI có Hoàn thành chậm thì dùng hoặc hay và giữa nhóm đó với nhóm còn lại?"
+    ]
+  },
+  {
+    "id": "vi-5365",
+    "moduleNameVi": "Lương và kết quả hiệu suất",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tạo phiếu KPI, đã chọn chỉ tiêu “Tốt theo chiều hướng giảm” thì hệ thống có tự đổi thành tăng không?",
+    "answerVi": "Không trong phiên bản đã đối chiếu. Chiều hướng giảm được giữ khi đã chọn rõ; chiều hướng tăng là giá trị mặc định nếu không thiết lập chiều hướng. Nên kiểm tra chiều hướng trên từng chỉ tiêu khi đối chiếu cách tính.",
+    "tags": [
+      "phiếu KPI",
+      "chỉ tiêu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn chiều giảm trên phiếu KPI mới có bị coi là bỏ trống không?",
+      "Phiếu KPI vừa tạo có mặc định tăng ngay cả khi tôi đã chỉ định chiều giảm không?"
+    ]
+  },
+  {
+    "id": "vi-5366",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đã gửi thành công một đợt email, sao chức năng tạo cơ hội bỏ qua người chưa được ghi nhận đọc?",
+    "answerVi": "Luồng tạo cơ hội từ đợt email chỉ xét các thư còn hiệu lực đã được ghi nhận đọc và có hồ sơ khách hàng còn hiệu lực. Trạng thái gửi thành công một mình không đưa thư vào danh sách tạo cơ hội. Hãy so trạng thái đọc của từng thư, đừng chỉ lấy số thư đã gửi.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn chuyển email tiếp thị thành cơ hội, người nhận phải được ghi nhận đọc chưa?",
+      "Tổng thư gửi thành công có bằng tổng số thư được lấy để tạo cơ hội không?"
+    ]
+  },
+  {
+    "id": "vi-5367",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi tạo cơ hội từ email, liên hệ nhận thư không còn hiệu lực thì lấy liên hệ nào?",
+    "answerVi": "Getfly tìm liên hệ của đúng khách hàng gắn trên email trước. Nếu liên hệ đó không còn hợp lệ, hệ thống thử lấy liên hệ còn hiệu lực đầu tiên của khách. Nếu khách không còn liên hệ hợp lệ nào thì thư được tính vào nhóm lỗi, không chuyển sang liên hệ của khách khác.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Email có mã liên hệ cũ đã xóa thì cơ hội mới sẽ gắn ai?",
+      "Tạo cơ hội hàng loạt từ thư đã đọc báo không tìm thấy liên hệ thì kiểm tra ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-5368",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách đã có cơ hội trong chiến dịch A, chuyển từ thư đã đọc vào chiến dịch B có bị coi là trùng không?",
+    "answerVi": "Điều kiện chống trùng của luồng này kiểm tra cơ hội còn hiệu lực của cùng khách trong chiến dịch đích, nếu chiến dịch đó không cho trùng. Có cơ hội ở chiến dịch A không tự chặn việc tạo ở chiến dịch B. Kiểm tra lại đúng chiến dịch đang chọn và cấu hình của nó.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Chống trùng khi tạo cơ hội từ email xét theo toàn hệ thống hay chiến dịch được chọn?",
+      "Khách có cơ hội ở chiến dịch khác có đương nhiên bị loại khỏi lượt kéo từ email không?"
+    ]
+  },
+  {
+    "id": "vi-5369",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đang tạo cơ hội từ thư đã đọc mà chạm hạn mức, các cơ hội đã tạo có mất không?",
+    "answerVi": "Hệ thống kiểm tra hạn mức trước lượt xử lý và kiểm tra lại khi duyệt từng thư. Nếu chạm hạn mức giữa lượt, các thư còn lại bị ghi lỗi theo từng dòng; cơ hội đã tạo trước đó không bị hủy theo nhánh này. Xem kết quả theo từng thư trước khi thử lại.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Hạn mức cơ hội sắp hết có làm lượt chuyển email thất bại một phần không?",
+      "Sau khi báo vượt giới hạn khi chuyển thư sang cơ hội, cần kiểm tra những mã nào đã được tạo?"
+    ]
+  },
+  {
+    "id": "vi-5370",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cơ hội được chuyển từ danh sách email lấy tên, doanh thu dự kiến và xác suất ban đầu thế nào?",
+    "answerVi": "Luồng dựng tên ban đầu từ tên liên hệ kèm tên khách hàng, và gửi giá trị ban đầu bằng 0 cho số tiền và xác suất. Đợt gửi thư không tự cung cấp giá trị mua hàng hay tỷ lệ chốt của cơ hội; chi tiết hiển thị sau khi tạo còn theo quy tắc của chiến dịch.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển thư đã đọc sang cơ hội có mang doanh thu của khách vào cơ hội không?",
+      "Vì sao cơ hội tạo từ email có tên liên hệ kèm khách hàng nhưng số tiền khởi tạo là 0?"
+    ]
+  },
+  {
+    "id": "vi-5371",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Phân quyền",
+    "questionVi": "Người xem được đợt email có tự động được dùng chức năng tạo nhiều cơ hội từ đợt đó không?",
+    "answerVi": "Không. Ngoài việc lấy được đợt email trong phạm vi của người dùng, luồng còn kiểm tra quyền tạo cơ hội và yêu cầu chiến dịch đích hợp lệ. Nếu xem thư được nhưng thao tác bị từ chối, kiểm tra quyền tạo cơ hội và khả năng chọn đúng chiến dịch.",
+    "tags": [
+      "email tiếp thị",
+      "tạo cơ hội từ email"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem chiến dịch thư rồi dùng Tạo cơ hội vẫn báo không có quyền, cần quyền nào?",
+      "Muốn chuyển nhóm thư đã đọc thành cơ hội phải được phân quyền những phần nào?"
+    ]
+  },
+  {
+    "id": "vi-5372",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Gửi lại một đợt SMS báo nhận 12 tin, có phải 12 tin đã tới thuê bao chưa?",
+    "answerVi": "Chưa. Con số đó là lượng tin thuộc đợt được tìm thấy ở trạng thái đủ điều kiện để đưa vào xử lý gửi lại. Hệ thống giao việc gửi cho lượt chạy nền rồi trả số lượng, không đợi kết quả gửi xong. Kiểm tra lại trạng thái từng tin sau khi xử lý.",
+    "tags": [
+      "SMS",
+      "gửi lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Số lượng trả về ngay khi bấm Gửi lại đợt SMS đếm tin chờ hay tin đã gửi xong?",
+      "Thông báo đã nhận yêu cầu gửi lại SMS có xác nhận người nhận đã nhận được hết không?"
+    ]
+  },
+  {
+    "id": "vi-5373",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Phân quyền",
+    "questionVi": "Chiến dịch đã bị xóa thì người có quyền báo cáo còn mở được báo cáo của chiến dịch đó không?",
+    "answerVi": "Luồng xem báo cáo riêng cho phép tra chiến dịch đã xóa nếu bản ghi vẫn tồn tại và người dùng có quyền truy cập Báo cáo chiến dịch. Đây không phải quyền khôi phục hoặc chỉnh sửa bản ghi đã xóa.",
+    "tags": [
+      "chiến dịch",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Chiến dịch bị xóa mềm vẫn xem được số liệu cũ không?",
+      "Có quyền báo cáo nhưng chiến dịch không còn trên danh sách thường, dữ liệu báo cáo có thể còn không?"
+    ]
+  },
+  {
+    "id": "vi-5374",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Trạng thái",
+    "questionVi": "Số Cơ hội có thể phân chia trong chiến dịch gồm cả những cơ hội đang có người nhận không?",
+    "answerVi": "Không. Số này chỉ đếm cơ hội còn hiệu lực thuộc chiến dịch và chưa có người nhận. Việc phân chia ngẫu nhiên cũng chọn cùng phạm vi, không phân lại cơ hội đã có người nhận.",
+    "tags": [
+      "chiến dịch",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Cơ hội đã giao nhân viên có được tính vào số chờ chia của chiến dịch không?",
+      "Tổng số được phép chia khác tổng cơ hội của chiến dịch ở điểm nào?"
+    ]
+  },
+  {
+    "id": "vi-5375",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Công thức tính",
+    "questionVi": "Yêu cầu chia 30 cơ hội nhưng chiến dịch còn 18 cơ hội đủ điều kiện, có lấy thêm từ danh sách đã nhận không?",
+    "answerVi": "Không. Lượng thực tế dùng để tính phân chia là số nhỏ hơn giữa lượng đủ điều kiện còn lại và số yêu cầu. Nếu chỉ có 18 cơ hội còn hiệu lực chưa có người nhận, lượt này xét tối đa 18, không lấy bù cơ hội đã giao.",
+    "tags": [
+      "chiến dịch",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập số lượng chia cao hơn số chưa nhận có làm ghi đè người nhận cũ không?",
+      "Chia vượt số cơ hội còn chờ, Getfly tính theo lượng nhập hay lượng thực tế?"
+    ]
+  },
+  {
+    "id": "vi-5376",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Cài đặt",
+    "questionVi": "Xóa chiến dịch có mặc định xóa luôn chủ đề trao đổi đã gắn không?",
+    "answerVi": "Không mặc định. Xóa chủ đề trao đổi là lựa chọn riêng khi xóa chiến dịch. Nếu không chọn, nhánh xóa chiến dịch không xóa chủ đề; nếu chọn và tìm thấy chủ đề liên kết, hệ thống xử lý xóa cả chủ đề đó.",
+    "tags": [
+      "chiến dịch",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn giữ phần trao đổi thì khi xóa chiến dịch cần kiểm tra tùy chọn nào?",
+      "Vì sao hai chiến dịch đều đã xóa nhưng chỉ một chủ đề thảo luận biến mất?"
+    ]
+  },
+  {
+    "id": "vi-5377",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Trạng thái",
+    "questionVi": "Biểu mẫu quảng cáo đã xóa có khôi phục như biểu mẫu Getfly nội bộ được không?",
+    "answerVi": "Không theo chức năng khôi phục này. Biểu mẫu Getfly có nhánh khôi phục; biểu mẫu của các nhà cung cấp quảng cáo xã hội sau khi xóa được yêu cầu tạo biểu mẫu mới. Đừng dựa vào liên kết cũ để tiếp tục nhận đăng ký khi chưa xác nhận bản mới.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa nhầm form TikTok trong Getfly có bấm khôi phục lại chính form đã xóa không?",
+      "Tại sao biểu mẫu Facebook đã xóa phải tạo lại nhưng biểu mẫu Getfly có thể phục hồi?"
+    ]
+  },
+  {
+    "id": "vi-5378",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được thay danh sách người liên quan của tài khoản kết nối biểu mẫu mạng xã hội?",
+    "answerVi": "Ngoài quyền truy cập Biểu mẫu đăng ký, người thao tác phải là chủ tài khoản kết nối hoặc có quyền Xem tất cả biểu mẫu. Danh sách lưu bỏ các mục lặp và không lặp chủ kết nối trong nhóm người liên quan.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Được thêm làm người liên quan của một kết nối form xã hội có đủ quyền chia lại cho đồng nghiệp không?",
+      "Sửa danh sách người được chia sẻ kết nối form quảng cáo thì kiểm tra quyền nào?"
+    ]
+  },
+  {
+    "id": "vi-5379",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Biểu mẫu mạng xã hội nhận được dữ liệu khách nhưng chưa chọn chiến dịch, có tự tạo cơ hội không?",
+    "answerVi": "Không trong luồng tiếp nhận đã đối chiếu. Xử lý hồ sơ khách diễn ra trước; tạo cơ hội chỉ được thực hiện khi biểu mẫu có chiến dịch và đã xác định được hồ sơ khách hợp lệ. Nếu đã thấy hồ sơ nhưng không có cơ hội, kiểm tra chiến dịch đích của biểu mẫu.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Form quảng cáo chưa gắn chiến dịch có thể chỉ tạo khách hàng mà không có cơ hội không?",
+      "Lead từ biểu mẫu xã hội đã có hồ sơ, vì sao chưa xuất hiện trong danh sách cơ hội?"
+    ]
+  },
+  {
+    "id": "vi-5380",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Biểu mẫu mạng xã hội khớp một khách cũ, có ghi đè địa chỉ khách bằng thông tin vừa gửi không?",
+    "answerVi": "Ở nhánh dùng lại hồ sơ, dữ liệu mới của các trường chuẩn như địa chỉ chỉ được dùng để điền chỗ còn trống, không ghi đè giá trị đã có. Nếu muốn biết vì sao địa chỉ không đổi, đối chiếu cấu hình ghép trường và thông tin đang lưu; trường tùy chỉnh đi theo nhánh riêng.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách cũ điền địa chỉ mới qua form quảng cáo mà hồ sơ không đổi thì kiểm tra gì?",
+      "Thông tin từ lead mạng xã hội có được ưu tiên hơn địa chỉ khách cũ đã điền sẵn không?"
+    ]
+  },
+  {
+    "id": "vi-5381",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Trạng thái",
+    "questionVi": "Một lượt đồng bộ Zalo Ads có vài lead lỗi, mốc đồng bộ gần nhất có vẫn thay đổi không?",
+    "answerVi": "Có thể. Lượt kéo phân loại từng lead vào nhóm nhập, bỏ qua hoặc lỗi. Khi chạy ở chế độ cập nhật mốc, hệ thống lưu mốc cuối khoảng đã kéo sau khi duyệt xong các lead, kể cả khi số lỗi lớn hơn 0. Đừng coi mốc mới là xác nhận từng lead đã vào CRM; đối chiếu số lỗi và khoảng giờ đã lấy.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Zalo Ads hiện mốc vừa đồng bộ nhưng vẫn còn lead thiếu, có phải đã xử lý hết không?",
+      "Lead Zalo Ads lỗi riêng có ngăn cập nhật thời điểm đồng bộ của cả lượt không?"
+    ]
+  },
+  {
+    "id": "vi-5382",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Cài đặt",
+    "questionVi": "Lần đầu kéo form Zalo Ads mà không chọn ngày, Getfly mặc định lấy bao xa?",
+    "answerVi": "Nếu không đưa mốc bắt đầu và biểu mẫu chưa có mốc đồng bộ, luồng mặc định lấy từ 7 ngày trước đến mốc kết thúc; mốc kết thúc mặc định là thời điểm chạy. Khi đã có mốc lưu, lượt không chỉ định ngày lấy từ mốc đó thay vì mặc định 7 ngày.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa có lần đồng bộ trước, bỏ trống khoảng thời gian Zalo Ads có lấy hết lịch sử không?",
+      "Zalo Ads lấy ngày bắt đầu từ mốc cũ hay lùi bảy ngày khi tôi không nhập khoảng lọc?"
+    ]
+  },
+  {
+    "id": "vi-5383",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kéo lại cùng khoảng ngày form Zalo Ads có nhập lần nữa lead đã được ghi nhận xử lý không?",
+    "answerVi": "Lead có mã nguồn và đã được lưu dấu là xử lý sẽ bị bỏ qua khi gặp lại. Thao tác kéo lại có thể giúp đối soát khoảng ngày nhưng không tự tạo lại từng lead đã có dấu xử lý. Với mã còn thiếu, kiểm tra nhóm Lỗi và Bỏ qua riêng trước khi quyết định thao tác tiếp.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ lại form Zalo Ads vì sao cùng lead vẫn nằm trong nhóm bỏ qua?",
+      "Lấy lại lịch sử Zalo Ads có tự tạo bản sao cho những lượt khách đã được xử lý không?"
+    ]
+  },
+  {
+    "id": "vi-5384",
+    "moduleNameVi": "Biểu mẫu quảng cáo đa kênh",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tắt biểu mẫu Zalo Ads trong Getfly có dừng lượt kéo định kỳ của riêng biểu mẫu không?",
+    "answerVi": "Có. Tắt biểu mẫu đồng thời tắt cờ lấy dữ liệu theo lịch. Bộ lập lịch chỉ chọn biểu mẫu Zalo Ads còn hiệu lực, đang bật và được bật lịch tự động. Điều này không phải thao tác xóa các hồ sơ đã nhận trước đó.",
+    "tags": [
+      "biểu mẫu quảng cáo",
+      "đồng bộ lead"
+    ],
+    "alternativeQuestionsVi": [
+      "Form Zalo Ads đã tắt mà tài khoản quảng cáo vẫn kết nối, lịch lấy lead của form có còn chạy không?",
+      "Điều kiện nào để một form Zalo Ads đi vào đợt đồng bộ tự động?"
+    ]
+  },
+  {
+    "id": "vi-5385",
+    "moduleNameVi": "Autofly",
+    "questionType": "Cài đặt",
+    "questionVi": "Đánh dấu mặc định khi chạy một mẫu Autofly hệ thống có đổi mẫu chung cho đồng nghiệp không?",
+    "answerVi": "Không. Luồng đánh dấu trong lần chạy tạo hoặc cập nhật bản cá nhân của người dùng cho đúng mẫu và loại hồ sơ. Bản gốc của hệ thống vẫn được giữ lại và không bị thay nội dung của người chạy.",
+    "tags": [
+      "Autofly",
+      "mẫu cá nhân"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu lựa chọn mặc định trong lần chạy kỹ năng Autofly có ảnh hưởng tài khoản khác không?",
+      "Tùy chỉnh và lưu mặc định mẫu Autofly là ghi vào bản riêng hay mẫu chung?"
+    ]
+  },
+  {
+    "id": "vi-5386",
+    "moduleNameVi": "Autofly",
+    "questionType": "Cài đặt",
+    "questionVi": "Đưa mẫu Autofly đang cá nhân hóa về mặc định có giữ nguyên nội dung đã chỉnh làm bản đang dùng không?",
+    "answerVi": "Không. Hệ thống bỏ bản cá nhân đang dùng và hiển thị lại bản hệ thống tương ứng. Nếu sau đó cá nhân hóa lại cùng mẫu, hệ thống có thể dùng lại bản cá nhân cũ để lưu thay đổi mới, chứ không đổi nội dung bản hệ thống.",
+    "tags": [
+      "Autofly",
+      "mẫu cá nhân"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút Khôi phục mặc định lấy nội dung hiện tại hay trả về bản gốc Autofly?",
+      "Sau khi đặt lại kỹ năng Autofly, vì sao danh sách chỉ còn thấy mẫu hệ thống?"
+    ]
+  },
+  {
+    "id": "vi-5387",
+    "moduleNameVi": "Autofly",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mẫu Autofly tự tạo từ đầu không có mẫu gốc hệ thống, bấm Khôi phục mặc định được không?",
+    "answerVi": "Không. Việc khôi phục mặc định cần bản cá nhân do chính người đang thao tác tạo và có một bản hệ thống tương ứng. Mẫu người dùng tự tạo độc lập mà không có bản gốc không có nội dung mặc định để trả về.",
+    "tags": [
+      "Autofly",
+      "mẫu cá nhân"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chỉ một kỹ năng cá nhân có thể đặt lại, còn kỹ năng Autofly tự tạo thì báo không tìm thấy mẫu gốc?",
+      "Có thể khôi phục một kỹ năng tự soạn về bản mặc định dù chưa từng có mẫu hệ thống không?"
+    ]
+  },
+  {
+    "id": "vi-5388",
+    "moduleNameVi": "Autofly",
+    "questionType": "Phân quyền",
+    "questionVi": "Có được dùng Khôi phục mặc định trên bản Autofly cá nhân của người khác không?",
+    "answerVi": "Không. Thao tác chỉ xử lý bản cá nhân do người đang đăng nhập tạo. Bản mặc định của hệ thống cũng không phải đối tượng để đặt lại theo cách này; nút đó dùng cho bản cá nhân hóa có mẫu gốc tương ứng.",
+    "tags": [
+      "Autofly",
+      "mẫu cá nhân"
+    ],
+    "alternativeQuestionsVi": [
+      "Ai được đặt lại nội dung của bản cá nhân Autofly đã chỉnh từ mẫu chung?",
+      "Là người xem được mẫu Autofly, tôi có thể đặt lại bản cá nhân của đồng nghiệp không?"
+    ]
+  },
+  {
+    "id": "vi-5389",
+    "moduleNameVi": "Trang đích",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt cho Google lập chỉ mục trang đích có làm trang ngừng mở với người có liên kết không?",
+    "answerVi": "Không theo chức năng này. Tùy chọn lập chỉ mục chỉ thay tín hiệu gửi cho công cụ tìm kiếm. Trang vẫn được dựng khi liên kết trỏ đến trang hợp lệ; không dùng tùy chọn lập chỉ mục như cách đóng hoặc giới hạn người xem trang.",
+    "tags": [
+      "trang đích",
+      "lập chỉ mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt Google Index trên trang đích có phải là cách khóa đường dẫn không?",
+      "Trang đích không cho lập chỉ mục vẫn mở trực tiếp từ liên kết được không?"
+    ]
+  },
+  {
+    "id": "vi-5390",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Tính phí GHTK cho đơn có quà tặng thì trọng lượng quà có được cộng không?",
+    "answerVi": "Có. Màn tính phí cộng trọng lượng từng dòng hàng nhân số lượng, gồm cả hàng bán và quà tặng. Ví dụ 2 sản phẩm nặng 0,5 kg mỗi món và 1 quà nặng 0,2 kg thì tổng trọng lượng đưa đi tính phí là 1,2 kg. Kiểm tra trọng lượng kiện thực tế trước khi gửi.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "trọng lượng",
+      "quà tặng",
+      "phí vận chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Giao Hàng Tiết Kiệm tính cân nặng cả hàng tặng kèm không?",
+      "Tổng cân nặng tính phí GHTK khi đơn có nhiều món và quà tặng tính ra sao?"
+    ]
+  },
+  {
+    "id": "vi-5391",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Nguồn tạo",
+    "questionVi": "GHTK lấy trọng lượng mặc định của sản phẩm bán ở đâu khi mở khung tạo vận đơn?",
+    "answerVi": "Khung tạo vận đơn đọc trọng lượng từ danh mục sản phẩm theo từng mã trên đơn. Nếu không có dữ liệu trọng lượng, dòng được điền 0. Đây là giá trị gợi ý, không chứng minh kiện hàng nhẹ hoặc không có trọng lượng. Cần cập nhật số thực tế trước khi tính phí và tạo vận đơn.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "trọng lượng",
+      "danh mục sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao trọng lượng hàng trên vận đơn GHTK ban đầu bằng 0?",
+      "Mở tạo đơn GHTK tự điền cân nặng từ dòng bán hay từ danh mục hàng hóa?"
+    ]
+  },
+  {
+    "id": "vi-5392",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu địa chỉ trên đơn bán khác địa chỉ hồ sơ khách hàng, GHTK ưu tiên địa chỉ nào?",
+    "answerVi": "Màn hình điền địa chỉ giao từ đơn bán nếu đơn có địa chỉ; nếu trống thì lấy địa chỉ khách hàng. Tên và điện thoại nhận hàng ban đầu lấy từ hồ sơ khách. Đối chiếu lại tỉnh, huyện, xã và số nhà của địa chỉ giao thực tế trước khi xác nhận.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "địa chỉ giao",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi địa chỉ giao trên đơn thì mở vận đơn GHTK lấy địa chỉ nào?",
+      "Tạo vận đơn GHTK có ưu tiên địa chỉ đã nhập trên đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5393",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao bấm tính phí GHTK mà chưa nhận được giá phí khi chưa chọn huyện nơi nhận?",
+    "answerVi": "Màn tính phí chỉ gửi yêu cầu khi có tỉnh và huyện của cả nơi lấy lẫn nơi nhận, đồng thời có địa chỉ giao. Nếu thiếu huyện nơi nhận thì chưa chạy bước hỏi phí. Điền lại thông tin địa chỉ và kiểm tra trọng lượng, giá trị hàng rồi tính phí lại.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "phí giao hàng",
+      "địa chỉ"
+    ],
+    "alternativeQuestionsVi": [
+      "GHTK có cần cả tỉnh huyện đi và đến mới tính cước được không?",
+      "Thiếu địa chỉ người nhận thì tại sao tính phí GHTK chưa hiện kết quả?"
+    ]
+  },
+  {
+    "id": "vi-5394",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo vận đơn GHTK có thể bỏ trống đường phố nếu đã có tên xã phường không?",
+    "answerVi": "Không theo quy tắc kiểm tra dữ liệu tạo vận đơn đang đối chiếu. Thông tin nhận hàng cần tên, điện thoại, địa chỉ, tỉnh, huyện, xã và đường phố. Có xã phường không thay được dữ liệu đường phố. Ghi chú vận đơn giới hạn 250 ký tự ở luồng này.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "địa chỉ",
+      "ghi chú"
+    ],
+    "alternativeQuestionsVi": [
+      "Vận đơn GHTK báo thiếu đường dù đã chọn phường thì xử lý thế nào?",
+      "GHTK yêu cầu những thành phần địa chỉ giao hàng nào?"
+    ]
+  },
+  {
+    "id": "vi-5395",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Giá trị hàng và tiền thu hộ trong khung GHTK có phải tự trừ tiền khách đã thanh toán không?",
+    "answerVi": "Khi mở khung, cả hai ô được điền bằng số tiền đơn. Chúng là thông tin riêng: giá trị khai báo của hàng và số tiền cần hãng thu hộ. Không có bước trừ tiền đã trả trong phép điền mặc định này. Nếu khách đã ứng trước hoặc trả toàn bộ, kiểm tra và sửa tiền thu hộ theo số còn cần thu.",
+    "tags": [
+      "GHTK",
+      "Giao Hàng Tiết Kiệm",
+      "thu hộ",
+      "COD",
+      "giá trị hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn đã trả một phần thì GHTK tự giảm COD khi mở tạo vận đơn không?",
+      "Tiền khách cần trả và giá trị khai báo trên GHTK khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5396",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao tổng trọng lượng gửi sang GHN có thể thấp hơn khi một dòng sản phẩm có số lượng lớn hơn một?",
+    "answerVi": "Ở màn tạo và tính phí GHN đã đối chiếu, tổng trọng lượng gửi đi được cộng từ ô trọng lượng của từng dòng, không nhân lại với số lượng; danh sách hàng vẫn mang số lượng riêng. Vì vậy một dòng có số lượng 3, trọng lượng 500 g có thể góp 500 g vào tổng gửi đi, không phải 1.500 g. Đây là cách màn hình tính ở phiên bản đang xét, chưa xác minh cách hãng tính phí cuối. Kiểm tra cân kiện thật và báo CSKH khi bất nhất.",
+    "tags": [
+      "GHN",
+      "Giao Hàng Nhanh",
+      "trọng lượng",
+      "số lượng",
+      "phí vận chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Giao Hàng Nhanh có nhân cân nặng dòng hàng với số lượng khi tính phí không?",
+      "Đơn GHN nhiều món cùng mã nhưng cân nặng tổng nhìn thấp bất thường?"
+    ]
+  },
+  {
+    "id": "vi-5397",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi kho gửi hoặc phường nhận hàng trên khung GHN có cần chọn lại dịch vụ vận chuyển không?",
+    "answerVi": "Có. Màn hình lấy danh sách dịch vụ theo kho gửi và địa chỉ nhận; khi đổi kho hoặc phường, danh sách được truy vấn lại và lựa chọn dịch vụ cũ được đặt lại. Chọn dịch vụ phù hợp mới rồi tính phí, không mặc định cước lần trước vẫn đúng.",
+    "tags": [
+      "GHN",
+      "Giao Hàng Nhanh",
+      "kho gửi",
+      "dịch vụ vận chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đổi kho GHN làm mất lựa chọn dịch vụ giao hàng?",
+      "Thay phường nhận trên GHN có phải tính lại dịch vụ và phí không?"
+    ]
+  },
+  {
+    "id": "vi-5398",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo vận đơn GHN thành công nhưng ngày dự kiến giao chưa điền vào đơn Getfly có phải bất thường không?",
+    "answerVi": "Bước tự lưu ngày dự kiến phụ thuộc vào việc hãng trả ngày giao kèm mã đơn nguồn khớp đơn còn hiệu lực. Khung tạo GHN đã đối chiếu không gửi sẵn mã đơn nguồn, nên không thể khẳng định ngày đó luôn được lưu tự động sau tạo vận đơn. Kiểm tra ngày dự kiến trên chứng từ và phía hãng riêng; đây không phải ngày giao thực tế.",
+    "tags": [
+      "GHN",
+      "Giao Hàng Nhanh",
+      "ngày dự kiến",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao GHN trả ngày giao dự kiến mà đơn vẫn chưa có ngày?",
+      "Ngày hẹn giao GHN tự ghi vào Getfly với điều kiện nào?"
+    ]
+  },
+  {
+    "id": "vi-5399",
+    "moduleNameVi": "Lịch đi tuyến và điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong danh sách khách cần chăm sóc trên một tuyến, số lượt đã chăm sóc có cộng lượt đang thực hiện không?",
+    "answerVi": "Không. Chỉ số lượt đã chăm sóc trong danh sách điểm khách của tuyến đếm lượt đã Hoàn thành của điểm đó trong khoảng xét. Trường hợp mới đến và đang thực hiện, dù đã ghi nhận đến điểm, chưa được tính vào số lượt đã chăm sóc. Đừng nhầm với cột Check-in của báo cáo.",
+    "tags": [
+      "đi tuyến",
+      "điểm bán",
+      "lượt hoàn thành",
+      "chăm sóc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lượt check-in nhưng chưa kết thúc có làm tăng số đã chăm sóc của điểm khách không?",
+      "Lịch đi tuyến đếm lượt đã hoàn thành riêng với lượt đã đến điểm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5400",
+    "moduleNameVi": "Khảo sát và trao đổi nội bộ",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ từng phương án của khảo sát nhiều lựa chọn lấy tổng người tham gia hay tổng lượt chọn?",
+    "answerVi": "Màn chi tiết bài tính số lượt của phương án chia tổng lượt chọn của tất cả phương án nhân 100, không loại trùng người giữa các phương án. Ví dụ A được 2 lượt, B được 1 lượt thì hiển thị 66,67% và 33,33%, dù chỉ có 2 người và một người chọn cả hai. Đây không phải tỷ lệ trên số người tham gia.",
+    "tags": [
+      "khảo sát",
+      "bình chọn",
+      "nhiều lựa chọn",
+      "tỷ lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khảo sát cho phép chọn nhiều, tỷ lệ phần trăm tính trên người hay phiếu?",
+      "Hai người mà tổng ba lượt chọn thì biểu đồ bình chọn tính tỷ lệ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5401",
+    "moduleNameVi": "Khảo sát và trao đổi nội bộ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khảo sát chưa ai bình chọn thì tỷ lệ từng phương án là bao nhiêu?",
+    "answerVi": "Màn chi tiết bài hiển thị 0% khi chưa có lượt nào. Khi đã có lượt, tỷ lệ nguyên giữ số nguyên và phần thập phân làm tròn hai chữ số, nên tổng các tỷ lệ hiển thị sau làm tròn có thể không đúng 100% tuyệt đối.",
+    "tags": [
+      "khảo sát",
+      "bình chọn",
+      "làm tròn",
+      "tỷ lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bài khảo sát chưa có phiếu thì cột phần trăm hiển thị thế nào?",
+      "Vì sao tỷ lệ các phương án khảo sát có thể cộng ra 99,99%?"
+    ]
+  },
+  {
+    "id": "vi-5402",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bấm tạo vận đơn Lalamove sau khi đã tính phí trước đó có dùng kết quả báo giá cũ không?",
+    "answerVi": "Màn tạo vận đơn Lalamove gọi lấy báo giá trước rồi dùng kết quả vừa nhận để tạo vận đơn với người gửi và người nhận tương ứng. Vì vậy giá ở lần tính trước có thể khác giá khi thực hiện yêu cầu mới; kiểm tra số tiền hãng xác nhận.",
+    "tags": [
+      "Lalamove",
+      "báo giá",
+      "phí vận chuyển",
+      "tạo vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove khi tạo đơn có xin báo giá lại không?",
+      "Đã tính cước Lalamove từ trước thì lúc tạo vận đơn có dùng lại giá đó chắc chắn không?"
+    ]
+  },
+  {
+    "id": "vi-5403",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Số lượng hàng gửi Lalamove có cộng cả quà tặng không?",
+    "answerVi": "Có. Số lượng gợi ý là tổng số lượng các dòng bán và các dòng quà tặng, không đếm số mã sản phẩm. Ví dụ bán 4 món và tặng 2 món, màn hình gợi ý số lượng 6. Đối chiếu số kiện thực tế trước khi đặt giao.",
+    "tags": [
+      "Lalamove",
+      "quà tặng",
+      "số lượng",
+      "giao hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove có đưa quà vào tổng số món giao không?",
+      "Một mã bán nhiều sản phẩm thì số lượng hàng Lalamove tính từng món hay từng dòng?"
+    ]
+  },
+  {
+    "id": "vi-5404",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Cài đặt",
+    "questionVi": "Thay tỉnh thành giao hàng trên khung Lalamove vì sao cần chọn lại loại xe?",
+    "answerVi": "Danh sách dịch vụ lấy theo tỉnh thành đang chọn; mỗi khi danh sách thay đổi, loại dịch vụ đang chọn được đặt lại. Chọn lại phương tiện phù hợp với khu vực, rồi kiểm tra giới hạn tải và kích thước được hiển thị.",
+    "tags": [
+      "Lalamove",
+      "loại xe",
+      "tỉnh thành",
+      "dịch vụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove đổi thành phố có giữ dịch vụ giao hàng cũ không?",
+      "Thay khu vực trên Lalamove làm trống phương tiện vận chuyển vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5405",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "SPX tính khối lượng kiện gợi ý theo gam hay kilôgam khi có nhiều dòng hàng?",
+    "answerVi": "Màn tạo kiện SPX nhân trọng lượng từng đơn vị tính bằng gam với số lượng của dòng, cộng cả hàng bán và quà, rồi chia 1.000 để đổi ra kg và làm tròn ba chữ số thập phân. Ví dụ 3 món × 200 g và 1 quà × 150 g cho 0,75 kg.",
+    "tags": [
+      "SPX",
+      "Shopee Express",
+      "khối lượng",
+      "quà tặng",
+      "kilôgam"
+    ],
+    "alternativeQuestionsVi": [
+      "Cách đổi tổng trọng lượng sản phẩm sang kg của SPX?",
+      "Đơn SPX bán nhiều sản phẩm và quà thì khối lượng kiện gợi ý tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5406",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao danh sách hàng của SPX hiện tên sản phẩm có hậu tố số dù danh mục Getfly không có hậu tố?",
+    "answerVi": "Khi dựng danh sách hàng gửi SPX, màn hình thêm hậu tố (2), (3) và tiếp theo để tên từng dòng không trùng nhau, kể cả tên chỉ khác chữ hoa chữ thường. Đây là tên trên dữ liệu kiện hàng; không có bước đổi tên danh mục sản phẩm trong phép dựng này.",
+    "tags": [
+      "SPX",
+      "Shopee Express",
+      "tên sản phẩm",
+      "dòng hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tên hàng gửi SPX tự thêm (2) có đổi tên sản phẩm gốc không?",
+      "Hai dòng cùng tên khi gửi SPX được phân biệt như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-5407",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Trạng thái",
+    "questionVi": "Tắt thu hộ trên vận đơn SPX mà ô tiền vẫn còn số thì dữ liệu gửi đi có thu tiền không?",
+    "answerVi": "Khi xây thông tin vận đơn, nếu không bật thu hộ, số tiền thu hộ gửi sang hãng là 0. Nếu bật, hệ thống lấy số đã nhập. Kiểm tra trạng thái tùy chọn thu hộ và giá trị trên vận đơn đã lưu; việc tắt thu hộ không tự thay đổi số tiền khách đã thanh toán trong hệ thống bán hàng.",
+    "tags": [
+      "SPX",
+      "Shopee Express",
+      "COD",
+      "thu hộ",
+      "tiền"
+    ],
+    "alternativeQuestionsVi": [
+      "SPX chọn không COD thì tiền thu hộ gửi đi là bao nhiêu?",
+      "Chưa xóa giá trị COD trên màn hình nhưng tắt thu hộ SPX có ảnh hưởng số gửi không?"
+    ]
+  },
+  {
+    "id": "vi-5408",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm tính phí Nhất Tín khi chưa khai số kiện hoặc trọng lượng có gửi yêu cầu tính cước không?",
+    "answerVi": "Không ở màn hình đã đối chiếu. Số kiện và trọng lượng phải lớn hơn 0; cần chọn dịch vụ giao, phương thức thanh toán và đủ tỉnh huyện nơi gửi, nơi nhận. Khi một trường chưa đạt, màn hình báo lỗi trước khi yêu cầu phí.",
+    "tags": [
+      "Nhất Tín",
+      "vận chuyển",
+      "phí",
+      "số kiện",
+      "trọng lượng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhất Tín báo kiểm tra lại số kiện lúc tính phí thì phải điền gì?",
+      "Tính cước Nhất Tín cần chọn cả dịch vụ giao hàng và phương thức thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-5409",
+    "moduleNameVi": "Tích hợp vận chuyển và đối soát đơn bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Ship60 gợi ý trọng lượng thế nào nếu danh mục sản phẩm chưa nhập cân nặng?",
+    "answerVi": "Màn đơn Ship60 lấy trọng lượng trong danh mục; dòng không có giá trị dùng 1 cho mỗi đơn vị rồi nhân với số lượng. Tổng cộng cả hàng bán và quà. Đây là số gợi ý, nên cân và điền đúng kiện thực tế trước khi tạo giao hàng.",
+    "tags": [
+      "Ship60",
+      "trọng lượng",
+      "số lượng",
+      "quà tặng"
+    ],
+    "alternativeQuestionsVi": [
+      "Ship60 có tính quà và sản phẩm thiếu trọng lượng vào tổng không?",
+      "Mở vận đơn Ship60 thấy khối lượng tự điền dù danh mục chưa nhập cân nặng vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5410",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn bán có cùng mặt hàng khóa ở hai dòng, đổi từ 2 + 3 thành 1 + 4 có bị coi là tăng không?",
+    "answerVi": "Không ở bước kiểm tra khóa sản phẩm: hệ thống cộng số lượng của cùng một mặt hàng trên các dòng, và 5 vẫn bằng 5. Đơn vẫn phải qua các kiểm tra khác, chẳng hạn số lượng đã xuất kho.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chia lại số lượng giữa hai dòng hàng khóa trên đơn bán có được coi là tăng tổng không?",
+      "Getfly kiểm tra tổng số lượng hay từng dòng riêng khi sửa mặt hàng khóa trên đơn bán?"
+    ]
+  },
+  {
+    "id": "vi-5411",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Giảm một món hàng bán và tăng một món quà cùng mã đang khóa trên đơn thì có bù trừ cho nhau không?",
+    "answerVi": "Không. Khi sửa đơn bán, Getfly so số lượng dòng bán và dòng quà tặng với hai danh sách cũ riêng. Giảm dòng bán không bù được việc tăng hoặc thêm mã hàng khóa ở danh sách quà.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển một sản phẩm khóa từ hàng bán sang quà tặng có được tính là giữ nguyên số lượng không?",
+      "Cùng mã trên đơn, giảm hàng mua có bù cho tăng quà tặng bị khóa không?"
+    ]
+  },
+  {
+    "id": "vi-5412",
+    "moduleNameVi": "Báo giá, hợp đồng và ký điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo giá có sản phẩm đã khóa chia nhiều cấp hạng mục, Getfly so số lượng nào khi sửa?",
+    "answerVi": "Với dòng có hạng mục, Getfly cộng số lượng ở các hạng mục cuối, không cộng lặp dòng cha hoặc hạng mục trung gian. Ví dụ hai hạng mục cuối có 2 và 3 món thì mốc so là 5, kể cả số lượng hiển thị ở dòng cha khác.",
+    "tags": [
+      "báo giá",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi lưu báo giá có hàng khóa, số lượng cha hay các hạng mục cuối được dùng để so tăng?",
+      "Báo giá nhiều tầng có cộng cả hạng mục trung gian khi kiểm tra tăng hàng đã khóa không?"
+    ]
+  },
+  {
+    "id": "vi-5413",
+    "moduleNameVi": "Báo giá, hợp đồng và ký điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hợp đồng đã có mặt hàng khóa trước đó, khi sửa có phải gỡ mặt hàng mới lưu được không?",
+    "answerVi": "Không bắt buộc chỉ vì trạng thái khóa. Ở bước kiểm tra này, hợp đồng bán và hợp đồng mua cho giữ nguyên hoặc giảm tổng lượng của mặt hàng đã có; thêm mã hàng khóa hoặc tăng tổng lượng thì không qua. Các điều kiện sửa hợp đồng khác vẫn áp dụng.",
+    "tags": [
+      "báo giá",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng mua hoặc bán có phải bỏ sản phẩm cũ ngay sau khi sản phẩm bị khóa không?",
+      "Sửa ghi chú hợp đồng nhưng giữ lượng sản phẩm đã khóa có bị chặn chỉ vì hàng khóa không?"
+    ]
+  },
+  {
+    "id": "vi-5414",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sao chép đơn mua đã nhập một phần có mang số đã nhập và số đã trả hàng sang bản mới không?",
+    "answerVi": "Không. Bản sao giữ số lượng đặt của dòng hàng nhưng khởi tạo lại lượng chờ nhập theo lượng đặt và số đã nhập, đã trả về 0; với biến thể cũng tính lại từng biến thể. Không dùng đơn sao chép để ghi nhận lại lịch sử kho của đơn gốc.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bản sao đơn mua có kế thừa tình trạng nhập kho của đơn cũ không?",
+      "Nhân bản đơn mua đã trả hàng bên kho thì các số lượng nhập và trả có được chép không?"
+    ]
+  },
+  {
+    "id": "vi-5415",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn mua từ hợp đồng còn 4 chiếc màu đỏ và 8 chiếc màu xanh, mua 5 đỏ có lấy phần xanh bù được không?",
+    "answerVi": "Không trong phép kiểm tra hạn mức số lượng theo hợp đồng đang bật. Getfly so theo mặt hàng và biến thể tương ứng; phần còn lại của màu xanh không bù cho màu đỏ. Nên so cùng biến thể trên hợp đồng và các đơn mua liên quan đã được tính.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hạn số lượng trên hợp đồng mua xét riêng màu cỡ hay chỉ cộng tổng mã sản phẩm?",
+      "Hợp đồng còn đủ tổng lượng nhưng thiếu biến thể đỏ thì đơn mua đỏ có vượt lượng không?"
+    ]
+  },
+  {
+    "id": "vi-5416",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi tính số lượng đã dùng của hợp đồng mua, có cộng lại chính đơn đang sửa không?",
+    "answerVi": "Không. Getfly dùng các đơn mua khác còn hiệu lực cùng hợp đồng ở Đã duyệt, Đang nhập kho hoặc Hoàn thành, rồi cộng lượng của đơn hiện tại để kiểm tra. Chính đơn đang sửa không bị tính hai lần; đơn khác chỉ đang Chờ duyệt không nằm trong nhóm đã dùng này.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa đơn mua từ hợp đồng có trừ hạn mức hai lần cho chính đơn đó không?",
+      "Tính lượng còn được mua theo hợp đồng có cộng đơn mua đang sửa vào phần đã dùng trước không?"
+    ]
+  },
+  {
+    "id": "vi-5417",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sửa đơn bán mà không đổi khách, vì sao địa chỉ giao hàng cũ không tự chạy theo hồ sơ khách mới sửa?",
+    "answerVi": "Địa chỉ giao trên đơn là thông tin đã lưu riêng. Khi vẫn giữ khách cũ và màn sửa gửi lại đúng địa chỉ hiện tại của hồ sơ khách, Getfly giữ địa chỉ đã lưu của đơn nếu hai giá trị khác nhau. Kiểm tra địa chỉ trên chính đơn trước khi giao hoặc in.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách cập nhật địa chỉ hồ sơ, mở lưu lại đơn đang có thì địa chỉ giao có tự đổi theo không?",
+      "Tại sao địa chỉ giao trên đơn bán vẫn khác địa chỉ hiện giờ của cùng khách?"
+    ]
+  },
+  {
+    "id": "vi-5418",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao chọn khách có địa chỉ thanh toán nhưng đơn bán mới không tự điền địa chỉ giao hàng?",
+    "answerVi": "Việc tự điền áp dụng khi tạo đơn hoặc đổi khách và ô địa chỉ giao đang trống. Nếu địa chỉ thanh toán của khách được đánh dấu nhạy cảm trong tính năng đang bật, người thao tác còn cần quyền xem dữ liệu đó hoặc thuộc trường hợp người phụ trách được phép xem. Không nên coi địa chỉ không tự điền là hồ sơ không có dữ liệu.",
+    "tags": [
+      "đơn hàng",
+      "bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Người phụ trách khách có luôn được Getfly tự điền địa chỉ nhạy cảm sang đơn không?",
+      "Đổi khách trên đơn bán mà ô giao hàng để trống, khi nào Getfly không lấy địa chỉ hồ sơ?"
+    ]
+  },
+  {
+    "id": "vi-5419",
+    "moduleNameVi": "Báo giá, hợp đồng và ký điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Báo giá có áp dụng chính sách giá, tôi đổi số lượng dòng hàng khi tạo đơn thì có lưu được không?",
+    "answerVi": "Luồng tạo đơn từ báo giá kiểm tra số dòng. Nếu báo giá có dòng áp dụng chính sách giá, Getfly còn đối chiếu từng dòng với báo giá gốc: mặt hàng, số lượng, đơn giá, VAT và mức giảm. Sửa số lượng làm lệch đối chiếu, dù tổng tiền mới tình cờ không đổi.",
+    "tags": [
+      "báo giá",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lên đơn từ báo giá đã áp chính sách giá có đổi số lượng mà giữ nguyên tổng được không?",
+      "Vì sao lập đơn từ báo giá ưu đãi bị báo đơn giá hoặc giảm giá không khớp báo giá gốc?"
+    ]
+  },
+  {
+    "id": "vi-5420",
+    "moduleNameVi": "Báo giá, hợp đồng và ký điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Cùng chính sách không cho sửa giá, VAT trên báo giá và trên đơn bán lấy giống nhau không?",
+    "answerVi": "Không nhất thiết. Trên dòng báo giá không có hạng mục con, khi chính sách không cho thay đổi giá, phép tính lấy tỷ lệ VAT của sản phẩm. Phép tính chính sách ở dòng đơn bán vẫn đọc VAT của dòng đơn. Nếu hai chứng từ ra số thuế khác, kiểm tra nguồn VAT ở từng dòng thay vì chỉ so tên chính sách.",
+    "tags": [
+      "báo giá",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khóa sửa giá vì sao dòng báo giá tính VAT theo danh mục nhưng đơn bán giữ VAT đã nhập?",
+      "Chính sách cố định giá có ép VAT trên báo giá và đơn hàng theo cùng một trường không?"
+    ]
+  },
+  {
+    "id": "vi-5421",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn rõ một chính sách giá nhưng chính sách đó không khớp, hệ thống có tự thử chính sách khác không?",
+    "answerVi": "Trong lượt tính có chọn đích danh chính sách, cả nhánh giá theo sản phẩm và nhánh giảm chung đều giới hạn theo chính sách đã chọn và vẫn kiểm tra hiệu lực, đối tượng, điều kiện. Nếu chính sách ấy không khớp thì lượt tính không tự lấy một chính sách khác; xem lại lựa chọn và điều kiện trước khi lưu.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chọn đích danh chính sách giá hết hiệu lực không tự nhảy sang chương trình khác?",
+      "Chọn riêng một chính sách giá, Getfly có bỏ qua giới hạn khách hàng của chính sách đó không?"
+    ]
+  },
+  {
+    "id": "vi-5422",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Cài đặt",
+    "questionVi": "Chính sách giảm chung đặt cho nhóm sản phẩm cha có tự áp cho sản phẩm ở nhóm con không?",
+    "answerVi": "Ở nhánh giảm giá chung đã đối chiếu, nhóm lưu trực tiếp trên sản phẩm phải khớp nhóm được chọn trong chính sách; truy vấn không tự đi xuống cây nhóm. Nếu muốn áp cho hàng thuộc nhóm con, hãy kiểm tra nhóm thực tế của hàng và các nhóm đã chọn cho chính sách.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Hàng nằm trong danh mục con sao không nhận giảm chung đã chọn nhóm cha?",
+      "Chọn nhóm cha trong chính sách giá có áp cả các danh mục con không?"
+    ]
+  },
+  {
+    "id": "vi-5423",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Công thức tính",
+    "questionVi": "Chính sách giá đặt khoảng 10 đến 20 món, mua đúng 10 hoặc 20 có đạt mốc không?",
+    "answerVi": "Có nếu đây là điều kiện nằm trong khoảng và các điều kiện khác đều đạt. Cả hai đầu của khoảng đều được tính: từ 10 trở lên và đến 20 trở xuống. Điều kiện Lớn hơn 10 là lựa chọn khác và không nhận đúng 10.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Khoảng số lượng của chính sách giá có bao gồm mốc đầu và mốc cuối không?",
+      "Áp giá cho lượng từ 10 tới 20 món có tính đủ 10 và đủ 20 không?"
+    ]
+  },
+  {
+    "id": "vi-5424",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Cài đặt",
+    "questionVi": "Nếu lúc tính giá chưa có nhân viên áp dụng thì có xét chính sách riêng cho một người không?",
+    "answerVi": "Không ở bước lọc nhân viên của lượt tính. Khi chưa có nhân viên để đối chiếu, Getfly chỉ xét chính sách dành cho toàn bộ nhân viên. Khi đã có nhân viên, chính sách giới hạn người dùng phải khớp người đó và vẫn cần đạt các điều kiện khác.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Chính sách giá riêng cho một nhân viên có tự dùng khi chưa chọn người phụ trách không?",
+      "Để trống nhân viên lúc lấy giá có thể nhận chính sách dành riêng người bán nào đó không?"
+    ]
+  },
+  {
+    "id": "vi-5425",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Cài đặt",
+    "questionVi": "Đặt ngày đơn lùi về thời gian còn ưu đãi có làm giá đã hết hạn được xét lại không?",
+    "answerVi": "Bước chọn giá đang hiệu lực dùng ngày hệ thống đang tính, không lấy ngày ghi trên đơn để quay lại chương trình trước đó. Nếu hôm nay đã quá ngày kết thúc, tự lùi ngày chứng từ không làm chính sách trở lại đủ điều kiện.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Lùi ngày bán có giữ được chương trình giá chỉ còn hiệu lực tháng trước không?",
+      "Getfly kiểm tra hiệu lực giá theo ngày lập đơn được nhập hay ngày đang tính?"
+    ]
+  },
+  {
+    "id": "vi-5426",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một dòng hàng bán đi kèm quà đã xuất kho, sao không xóa được dòng hàng dù tôi không xóa quà?",
+    "answerVi": "Trong luồng sửa đơn bán, Getfly kiểm tra liên kết giữa dòng hàng và quà. Nếu quà liên kết đã có phát sinh kho thì việc xóa dòng hàng tương ứng cũng có thể bị chặn. Cần đối chiếu chứng từ của quà, không chỉ kiểm tra tồn của hàng bán chính.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa sản phẩm chính khỏi đơn có quà đã xuất thì vì sao báo lỗi liên quan quà?",
+      "Dòng hàng chưa xuất nhưng quà đi kèm đã có chứng từ kho, sao không bỏ được dòng hàng?"
+    ]
+  },
+  {
+    "id": "vi-5427",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hai dòng hàng bán dùng cùng một liên kết quà thì có lưu được không?",
+    "answerVi": "Không. Khi kiểm tra các dòng hàng của đơn bán, một liên kết quà không được khai lặp cho hai dòng. Đây là kiểm tra liên kết giữa quà với dòng hàng, không phải quy tắc cấm cùng một mã sản phẩm được dùng làm quà ở mọi chương trình.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Gộp cùng một lượt quà cho hai dòng bán, Getfly báo trùng liên kết nghĩa là gì?",
+      "Một liên kết quà tặng có thể xuất hiện trên nhiều dòng hàng trong cùng đơn không?"
+    ]
+  },
+  {
+    "id": "vi-5428",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn tích điểm theo khoảng số lượng sản phẩm nhưng chỉ nhập mốc đầu thì đã đủ chưa?",
+    "answerVi": "Chưa. Khi điều kiện là Trong khoảng, phải có cả số lượng bắt đầu và kết thúc. Hồ sơ của dòng còn cần sản phẩm áp dụng, đối tượng nhận điểm và số điểm thưởng. Nếu chỉ cần một mốc tối thiểu, hãy chọn điều kiện một mốc phù hợp với chương trình.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng tích điểm dùng khoảng lượng có cần điền số lượng đến không?",
+      "Chọn điều kiện Trong khoảng trên chính sách điểm thì ô cận trên có bắt buộc không?"
+    ]
+  },
+  {
+    "id": "vi-5429",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chính sách điểm cũ đã có hàng vừa bị khóa, vì sao giữ hàng đó được nhưng thêm hàng khóa khác lại không?",
+    "answerVi": "Lúc sửa chính sách tích điểm, Getfly đối chiếu các mặt hàng đã có trên chính sách và kiểm tra trạng thái khóa của các mặt hàng mới được đưa vào. Vì vậy hàng khóa đã thuộc chính sách không tự chặn riêng bước giữ lại; thêm mã hàng khóa khác hoặc tạo chính sách mới có hàng khóa thì bị kiểm tra.",
+    "tags": [
+      "chính sách bán hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Giữ một sản phẩm khóa trong chương trình điểm hiện có khác gì chọn nó vào chương trình mới?",
+      "Thay danh sách tích điểm mà giữ hàng khóa cũ nhưng thêm mã khóa mới có qua bước lưu không?"
+    ]
+  },
+  {
+    "id": "vi-5430",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sản phẩm từng có phát sinh nhưng đã xóa, vì sao không còn thấy ở bảng xuất nhập tồn của tháng cũ?",
+    "answerVi": "Bảng xuất nhập tồn theo sản phẩm mặc định loại mặt hàng đã xóa, kể cả đang tra kỳ cũ. Nếu khôi phục được sản phẩm thì mặt hàng có thể hiện lại theo kỳ và bộ lọc. Tệp xuất của bảng dùng cùng điều kiện lọc; việc không thấy dòng không tự chứng minh lịch sử nhập xuất bị xóa.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất Excel tồn kho tháng cũ không thấy mặt hàng đã xóa thì chứng từ lịch sử có bị xóa luôn không?",
+      "Khôi phục mặt hàng đã xóa có làm nó trở lại bảng xuất nhập tồn mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-5431",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn một kho nhưng không xác định tháng và năm thì bảng xuất nhập tồn tính kỳ nào?",
+    "answerVi": "Tra bảng xuất nhập tồn cần một kỳ gồm cả tháng và năm; quy tắc tra cứu không tự gộp nhiều tháng chỉ từ lựa chọn kho. Khi đối soát, chốt rõ kỳ, kho và mặt hàng rồi mới so giữa danh sách và tệp xuất.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn kho thôi có lấy báo cáo xuất nhập tồn của mọi tháng không?",
+      "Muốn so xuất nhập tồn phải xác định cả tháng lẫn năm hay chỉ cần lọc kho?"
+    ]
+  },
+  {
+    "id": "vi-5432",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu chuyển kho có chấp nhận mặt hàng khai là dịch vụ nếu vẫn nhập số lượng không?",
+    "answerVi": "Không. Bước kiểm tra phiếu chuyển loại mặt hàng được khai là dịch vụ, dù đã điền số lượng. Đây là điều kiện theo loại mặt hàng; đổi kho hay nhập một số dương không làm dịch vụ trở thành hàng chuyển kho.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể lập phiếu chuyển kho để chuyển một mã dịch vụ giữa hai cửa hàng không?",
+      "Dòng số lượng hợp lệ vẫn báo lỗi khi chuyển mặt hàng loại dịch vụ, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-5433",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân quyền",
+    "questionVi": "Khi lập phiếu chuyển kho, quyền ở kho xuất và điều kiện của kho nhận được kiểm tra giống nhau không?",
+    "answerVi": "Không ở bước lập phiếu. Kho đi phải còn hiệu lực và người lập phải có phạm vi liên quan và quyền yêu cầu xuất ở kho đó; kho đến cũng phải còn hiệu lực. Điều này không trao quyền duyệt nhập tại kho đến; quyền duyệt là bước riêng.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền yêu cầu ở kho nhận nhưng không có quyền xuất ở kho đi thì lập phiếu chuyển được không?",
+      "Lập phiếu chuyển kho cần kiểm quyền yêu cầu xuất ở bên gửi hay chỉ cần kho nhận đang hoạt động?"
+    ]
+  },
+  {
+    "id": "vi-5434",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mặt hàng đã xuất hiện trên báo giá nhưng chưa bán, sao không đổi bộ thuộc tính phân loại được?",
+    "answerVi": "Kiểm tra sử dụng của sản phẩm không chỉ xét đơn bán: còn xét liên kết trên báo giá, hợp đồng, kho, kiểm kê hoặc bảng giá. Khi đã có sử dụng và bạn đổi sang bộ thuộc tính khác, Getfly có thể chặn đổi; cần kiểm tra cả các chứng từ không phải đơn bán.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Sản phẩm chưa có đơn hàng nhưng đã nằm trong báo giá, có chắc đổi bộ màu cỡ được không?",
+      "Getfly xét dấu hiệu sản phẩm đã dùng ở đâu trước khi cho đổi nhóm thuộc tính biến thể?"
+    ]
+  },
+  {
+    "id": "vi-5435",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thêm một màu mới trong cùng nhóm Màu có giống đổi bộ thuộc tính từ Màu sang Kích cỡ không?",
+    "answerVi": "Không ở bước kiểm tra sản phẩm đã sử dụng. Getfly đối chiếu tập nhóm thuộc tính trước và sau, không chỉ số lượng giá trị màu. Thêm giá trị mà vẫn giữ cùng tập nhóm không kích hoạt riêng bước chặn đổi bộ thuộc tính; những ràng buộc khác khi sửa sản phẩm vẫn áp dụng.",
+    "tags": [
+      "kho hàng",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm giá trị Xanh vào nhóm Màu đang dùng có bị coi như thay cả nhóm thuộc tính biến thể không?",
+      "Quy tắc không đổi nhóm biến thể sau khi có chứng từ có áp cho mọi thay đổi giá trị cùng nhóm không?"
+    ]
+  },
+  {
+    "id": "vi-5436",
+    "moduleNameVi": "Báo giá, hợp đồng và ký điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao báo giá đang soạn hiện ưu đãi theo giá trị hiện tại, nhưng sau lưu không còn ghi nhận chính sách đó?",
+    "answerVi": "Bước lấy giá trên màn báo giá và bước tính lại khi lưu không dùng cùng dữ liệu. Màn soạn gửi tổng đang hiển thị để xét điều kiện giá trị hiện tại; còn luồng lưu đã rà không chuyển tổng đã tính vào bước chọn giá từng dòng. Do đó không nên coi ưu đãi hiển thị trước lưu là chính sách đã áp dụng: hãy mở báo giá đã lưu để kiểm tra lại dòng giá và chính sách.",
+    "tags": [
+      "báo giá",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem trước giá trên báo giá đạt ngưỡng nhưng lưu xong không thấy tên chính sách, vì sao?",
+      "Báo giá tạm đủ mức tổng hiện tại, giá ưu đãi trên màn nhập có chắc được ghi vào báo giá đã lưu không?"
+    ]
+  },
+  {
+    "id": "vi-5437",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Cài đặt",
+    "questionVi": "Sau khi kết nối Google Calendar, cần bật thêm công tắc đồng bộ công việc lần đầu không?",
+    "answerVi": "Lượt kết nối thành công lưu cấu hình theo tài khoản Getfly đang thao tác và bật đồng bộ mặc định. Bạn có thể kiểm tra lại công tắc trong phần Google Calendar trên Lịch công việc. Việc bật công tắc không đồng nghĩa đã đưa toàn bộ công việc cũ lên lịch.",
+    "tags": [
+      "Google Calendar",
+      "cài đặt cá nhân"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết nối Lịch Google thành công thì Đồng bộ đã tự bật hay còn phải bật tay?",
+      "Lần đầu liên kết lịch Google của tài khoản Getfly, công tắc đồng bộ mặc định ở trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-5438",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chỉ tắt đồng bộ Google Calendar có ngắt kết nối tài khoản Google luôn không?",
+    "answerVi": "Không. Công tắc chỉ thay đổi việc đồng bộ trên cấu hình liên kết hiện có. Ngắt kết nối là thao tác riêng, xóa cấu hình liên kết của tài khoản đang dùng. Tắt công tắc không phải thao tác dọn những lịch hẹn đã xuất trước đó.",
+    "tags": [
+      "Google Calendar",
+      "ngắt kết nối"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi muốn dừng đẩy công việc lên Lịch Google nhưng giữ tài khoản đã kết nối, có làm được không?",
+      "Tắt công tắc Đồng bộ khác gì với Ngắt kết nối Google Calendar?"
+    ]
+  },
+  {
+    "id": "vi-5439",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã kết nối Google Calendar hôm nay nhưng các công việc cũ không tự xuất hiện, vì sao?",
+    "answerVi": "Thao tác kết nối lưu cấu hình và bật đồng bộ, không có bước lấy toàn bộ công việc cũ. Nhánh tự động được gọi khi phát sinh tạo, sửa hoặc xóa công việc. Luồng đồng bộ theo danh sách đã đối chiếu xử lý riêng những công việc được chọn và đủ điều kiện.",
+    "tags": [
+      "Google Calendar",
+      "dữ liệu cũ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vừa liên kết Lịch Google mà các việc đã lập từ tháng trước không hiện, có phải kết nối lỗi không?",
+      "Nối lại Google Calendar có tự đẩy lại lịch công việc cũ không?"
+    ]
+  },
+  {
+    "id": "vi-5440",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Người giao và người nhận dùng hai tài khoản Google, công việc tự tạo sự kiện trên lịch của ai?",
+    "answerVi": "Sự kiện tự động được tạo bằng liên kết Google Calendar của người nhận việc. Người giao đã kết nối không thay được cấu hình còn thiếu của người nhận. Người giao có thể xuất hiện trong danh sách người tham dự nếu được tính là người liên quan và đáp ứng điều kiện tham dự.",
+    "tags": [
+      "Google Calendar",
+      "người nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Sếp đã kết nối Lịch Google nhưng nhân viên nhận việc chưa kết nối thì lịch của ai được dùng?",
+      "Google Calendar lấy tài khoản của người tạo hay người được giao để tạo sự kiện công việc?"
+    ]
+  },
+  {
+    "id": "vi-5441",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Công việc chưa có người nhận có tự xuất sang Google Calendar dù có đầy đủ ngày giờ không?",
+    "answerVi": "Không ở nhánh tạo hoặc cập nhật tự động. Công việc phải có người nhận và đủ cả mốc bắt đầu, kết thúc; sau đó hệ thống mới xét cấu hình đồng bộ và kết nối của chính người nhận.",
+    "tags": [
+      "Google Calendar",
+      "người nhận",
+      "thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc không giao ai có lên Lịch Google của người tạo nếu đã điền đủ giờ không?",
+      "Đã ghi ngày bắt đầu và ngày kết thúc nhưng còn trống người nhận, Google Calendar có tạo lịch không?"
+    ]
+  },
+  {
+    "id": "vi-5442",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao một số người liên quan không thành người tham dự trên sự kiện Google Calendar của công việc?",
+    "answerVi": "Danh sách tự động lấy người liên quan của công việc. Mỗi người cần có tên hiển thị và email trong hồ sơ, có liên kết Google Calendar và bật đồng bộ; địa chỉ gửi mời là địa chỉ Google kết nối của họ. Được thêm vào danh sách liên quan không tự động đủ mọi điều kiện này.",
+    "tags": [
+      "Google Calendar",
+      "người liên quan",
+      "lời mời"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng nghiệp có tên trong công việc nhưng không nhận lời mời Lịch Google thì kiểm tra gì?",
+      "Danh sách liên quan trong CRM và danh sách người dự trên Google Calendar vì sao không giống nhau?"
+    ]
+  },
+  {
+    "id": "vi-5443",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sự kiện công việc trên Google Calendar lấy ngày kết thúc hay ngày dự kiến hoàn thành?",
+    "answerVi": "Sự kiện tự động dùng mốc bắt đầu và mốc kết thúc của lịch công việc. Ngày dự kiến hoàn thành không phải mốc được dùng thay cho ngày kết thúc trong nhánh này. Nếu giờ trên Google khác điều bạn dự kiến, hãy so hai mốc lịch công việc trước.",
+    "tags": [
+      "Google Calendar",
+      "ngày kết thúc",
+      "ngày dự kiến"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chỉnh ngày dự kiến hoàn thành nhưng Lịch Google vẫn giữ giờ cũ, nó dùng trường nào?",
+      "Lịch Google của công việc ghi giờ kết thúc theo hạn dự kiến hay giờ kết thúc đã đặt?"
+    ]
+  },
+  {
+    "id": "vi-5444",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Lịch Google hiện tên công việc có thêm chữ trong ngoặc vuông, đó có phải phần tiêu đề tôi nhập không?",
+    "answerVi": "Nhánh tự động thêm tên nhận diện trang Getfly vào trước tiêu đề sự kiện, rồi ghép với tên công việc. Phần tiền tố có thể chỉ xuất hiện trên Google Calendar. Luồng đồng bộ theo danh sách đang dùng tên công việc trực tiếp, nên hai nhánh có thể hiện tiêu đề khác nhau.",
+    "tags": [
+      "Google Calendar",
+      "tiêu đề sự kiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cùng việc đó nhưng Google Calendar hiện thêm tên trang trước tên việc?",
+      "Phần giữa dấu ngoặc vuông của sự kiện Lịch Google do ai đặt?"
+    ]
+  },
+  {
+    "id": "vi-5445",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa công việc khỏi Getfly và ngắt Google Calendar có cùng xóa sự kiện trên lịch Google không?",
+    "answerVi": "Không. Sau khi xóa công việc thành công, hệ thống có nhánh yêu cầu xóa sự kiện tương ứng nếu người nhận còn kết nối và bật đồng bộ. Ngắt liên kết chỉ xóa thiết lập kết nối, không có bước duyệt qua và dọn các sự kiện đã ghi. Kiểm tra trực tiếp trên Lịch Google nếu sự kiện vẫn còn.",
+    "tags": [
+      "Google Calendar",
+      "xóa công việc",
+      "ngắt kết nối"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi gỡ kết nối Google rồi vì sao cuộc hẹn của công việc vẫn nằm trên lịch?",
+      "Xóa việc ở CRM khác gì với bấm ngắt liên kết Google về sự kiện đã tạo?"
+    ]
+  },
+  {
+    "id": "vi-5446",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân quyền",
+    "questionVi": "Đồng bộ theo danh sách có đưa được mọi công việc tôi xem thấy vào Google Calendar cá nhân không?",
+    "answerVi": "Không. Luồng đồng bộ danh sách đã đối chiếu chỉ lấy công việc còn hiệu lực trong danh sách gửi đi và có người nhận là chính tài khoản đang đồng bộ. Quyền xem một việc của người khác không thay điều kiện người nhận trong thao tác này.",
+    "tags": [
+      "Google Calendar",
+      "đồng bộ danh sách",
+      "người nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy việc người khác trong Getfly thì chọn đưa cùng các việc của tôi sang Lịch Google được không?",
+      "Đồng bộ nhiều việc sang Google Calendar lọc theo người xem hay người nhận?"
+    ]
+  },
+  {
+    "id": "vi-5447",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đồng bộ lại cùng công việc qua luồng danh sách có tạo thêm một sự kiện Google Calendar không?",
+    "answerVi": "Luồng này tra sự kiện tương ứng của từng công việc trong lịch được kết nối. Nếu tìm thấy, nó cập nhật; nếu chưa thấy, nó tạo. Không mặc định tạo thêm sự kiện mới cho cùng công việc mỗi lần gửi lại.",
+    "tags": [
+      "Google Calendar",
+      "đồng bộ danh sách",
+      "cập nhật sự kiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi lại danh sách việc đã có trên Lịch Google thì nó ghi đè sự kiện hay sinh bản thứ hai?",
+      "Chạy đồng bộ hàng loạt lần nữa có nhân đôi lịch hẹn đã nhận diện được không?"
+    ]
+  },
+  {
+    "id": "vi-5448",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đồng bộ công việc theo danh sách có gửi lời mời Lịch Google giống khi công việc tự đồng bộ không?",
+    "answerVi": "Không theo luồng đã đối chiếu. Đồng bộ theo danh sách đặt danh sách người tham dự rỗng khi tạo hoặc cập nhật sự kiện. Nhánh tự động khi tạo, sửa công việc có dựng người tham dự từ danh sách người liên quan đủ điều kiện. Không dùng kết quả một nhánh để suy cho nhánh kia.",
+    "tags": [
+      "Google Calendar",
+      "đồng bộ danh sách",
+      "lời mời"
+    ],
+    "alternativeQuestionsVi": [
+      "Đẩy công việc theo lô có kèm khách mời như lần tạo việc tự động không?",
+      "Tại sao sự kiện đồng bộ theo danh sách không có người dự như sự kiện tự đồng bộ?"
+    ]
+  },
+  {
+    "id": "vi-5449",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kéo lịch công việc sang hôm khác trên Getfly rồi thẻ nhảy về giờ cũ, có thể kiểm tra gì?",
+    "answerVi": "Kéo thẻ gửi thay đổi cả giờ bắt đầu và kết thúc vào công việc, không chỉ đổi chỗ hiển thị. Nếu lưu bị từ chối, màn lịch tải lại các công việc, nên có thể hiện lại giờ đã lưu trước đó. Kiểm tra quyền sửa, dự án có khóa hay không và các mốc thời gian hợp lệ.",
+    "tags": [
+      "lịch công việc",
+      "kéo thẻ",
+      "sửa công việc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi kéo thẻ lịch rồi nó trở về chỗ cũ, thao tác đó có thật sự lưu ngày giờ công việc không?",
+      "Kéo công việc ở tab Lịch mà đổi giờ thất bại thì vì sao lịch lại quay về dữ liệu cũ?"
+    ]
+  },
+  {
+    "id": "vi-5450",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhiều người liên quan cùng thấy việc mới chưa giao ai, người bấm Nhận việc sẽ được ghi ở đâu?",
+    "answerVi": "Khi chưa có người nhận, một người đang nằm trong danh sách liên quan hợp lệ có thể nhận việc mới, nếu công việc và dự án cho phép. Hệ thống ghi người bấm thành người nhận và lưu lúc tiếp nhận. Nếu công việc đã có người nhận, người liên quan khác không nhận thay qua nút này.",
+    "tags": [
+      "công việc",
+      "tiếp nhận",
+      "người thực hiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc mới để trống người nhận, đồng nghiệp theo dõi bấm nhận thì ai thành người thực hiện?",
+      "Việc có người liên quan nhưng chưa giao người nào, bấm Nhận việc có tự gán cho mình không?"
+    ]
+  },
+  {
+    "id": "vi-5451",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Đề nghị hoàn thành công việc có tự kéo thẻ sang cột Đã hoàn thành không?",
+    "answerVi": "Không. Đề nghị đưa công việc sang Chờ xác nhận hoàn thành và ghi nhật ký, nhưng không tự chuyển sang cột cuối. Khi xác nhận hoàn thành thành công, hệ thống mới chuyển thẻ sang bước cuối mặc định của dự án. Vì vậy hãy xem cả trạng thái và cột, không coi đã gửi đề nghị là đã đóng việc.",
+    "tags": [
+      "công việc",
+      "chờ xác nhận",
+      "cột dự án"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên bấm xong việc nhưng thẻ chưa sang cột cuối thì có thể đang chờ xác nhận không?",
+      "Khi nào thẻ công việc được hệ thống tự chuyển vào bước Đã hoàn thành?"
+    ]
+  },
+  {
+    "id": "vi-5452",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao hoàn thành công việc xong lại thấy 2 sao dù trước đó đã đánh giá trong lúc chờ xác nhận?",
+    "answerVi": "Trong luồng xác nhận hoàn thành chuẩn, hệ thống ghi 2 sao cùng lúc đưa tiến độ lên 100% và ghi thời điểm hoàn thành. Điểm đã chấm lúc chờ xác nhận có thể bị thay bằng giá trị đó; nếu cần điểm đánh giá cuối, kiểm tra lại sau khi việc đã hoàn thành.",
+    "tags": [
+      "công việc",
+      "đánh giá sao",
+      "hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc đang chờ xác nhận đã được chấm 5 sao, bấm xác nhận xong có giữ điểm trước không?",
+      "Người duyệt vừa chốt công việc mà điểm sao chuyển về 2, có phải đã có ai đánh giá lại?"
+    ]
+  },
+  {
+    "id": "vi-5453",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Hủy một thẻ còn ở Mới giao có làm nó rời cột đầu không?",
+    "answerVi": "Nếu hủy thành công khi thẻ đang ở bước đầu mặc định, hệ thống chuyển thẻ sang bước đích đã chỉ định, nếu không thì sang bước giữa còn hiệu lực đầu tiên. Nếu thẻ vốn ở bước khác, nhánh tự chuyển này không đổi cột. Trạng thái vẫn là Đã hủy, không phải Đang tiến hành chỉ vì thẻ nằm ở cột giữa.",
+    "tags": [
+      "công việc",
+      "hủy việc",
+      "cột dự án"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao việc đã hủy ở cột Mới giao chuyển sang một cột giữa dù không ai kéo?",
+      "Hủy việc đang ở bước giữa có đổi cột giống hủy ở bước đầu không?"
+    ]
+  },
+  {
+    "id": "vi-5454",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân quyền",
+    "questionVi": "Tôi là người nhận việc nhưng không có quyền xác nhận, kéo thẻ sang cột cuối có thay được nút xác nhận không?",
+    "answerVi": "Không. Khi thả sang bước cuối để chuyển thành hoàn thành, bảng dự án kiểm tra quyền xác nhận hoàn thành, không chỉ kiểm tra quyền kéo thẻ sang một bước giữa. Nếu chỉ được đề nghị hoàn thành, hãy gửi đề nghị cho người đủ quyền xác nhận.",
+    "tags": [
+      "công việc",
+      "xác nhận hoàn thành",
+      "bảng dự án"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền kéo thẻ công việc nhưng sao không kéo được vào cột Đã hoàn thành?",
+      "Người thực hiện chưa được xác nhận đóng việc có thể kéo thẻ sang bước cuối thay nút Xác nhận không?"
+    ]
+  },
+  {
+    "id": "vi-5455",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không kéo được cả cột tự tạo vào vị trí cột mặc định của dự án?",
+    "answerVi": "Khi sắp thứ tự các cột, hệ thống không cho kéo cột mặc định để đổi vị trí và cũng không nhận một cột mặc định làm vị trí đích. Hãy sắp xếp giữa các cột thường. Quy tắc này nói về kéo cả cột, không phải kéo từng thẻ công việc.",
+    "tags": [
+      "dự án",
+      "thứ tự cột",
+      "cột mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột tôi tự tạo kéo được qua cột thường nhưng không thả lên chỗ cột mặc định, vì sao?",
+      "Trong bảng dự án, cột Mới giao hay Đã hoàn thành có dùng làm mốc đích khi kéo đổi thứ tự cột không?"
+    ]
+  },
+  {
+    "id": "vi-5456",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bình luận công việc hơn hai giờ tuổi, vì sao chính tác giả vẫn không sửa được?",
+    "answerVi": "Bình luận hợp lệ chỉ được sửa trong tối đa hai giờ tính từ lúc tạo theo giới hạn nghiệp vụ của công việc. Điều kiện tác giả không bỏ giới hạn thời gian. Luồng xóa bình luận không dùng cùng kiểm tra thời gian, nhưng vẫn có điều kiện riêng về tác giả và loại bình luận.",
+    "tags": [
+      "công việc",
+      "bình luận",
+      "giới hạn thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi vừa quay lại công việc sau vài giờ, sao bình luận của mình không còn sửa được?",
+      "Sửa bình luận công việc cũ tính giới hạn từ giờ tạo hay lần sửa gần nhất?"
+    ]
+  },
+  {
+    "id": "vi-5457",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Tự động hóa",
+    "questionVi": "Xóa bình luận có nhắc đồng nghiệp thì thông báo gắn với chính bình luận đó được xử lý thế nào?",
+    "answerVi": "Sau khi xóa bình luận thành công, hệ thống xử lý xóa thông báo gắn với đúng bình luận công việc đó và xác nhận các mục nhắc tên còn liên quan đến bình luận. Đây không phải thao tác xóa thông báo của các bình luận khác hoặc xóa cả công việc.",
+    "tags": [
+      "công việc",
+      "bình luận",
+      "thông báo"
+    ],
+    "alternativeQuestionsVi": [
+      "Bình luận đã xóa thì những mục được nhắc tên trên chính bình luận đó còn phải xác nhận không?",
+      "Xóa một lời trao đổi trong công việc có dọn thông báo của riêng lời đó hay xóa mọi thông báo công việc?"
+    ]
   }
 ]

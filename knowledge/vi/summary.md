@@ -5,8 +5,8 @@
 - Cài đặt: 52 lựa chọn.
 - Vòng đời: 19 đối tượng.
 - Nguồn tạo và liên kết: 14 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 6 quy tắc tính toán, 35 cẩm nang.
-- Hỏi đáp: 3275 câu.
+- Kiểm tra dữ liệu và tính toán: 270 quy tắc kiểm tra, 6 quy tắc tính toán, 40 cẩm nang.
+- Hỏi đáp: 3432 câu.
 - Nhật ký đối chiếu: 2 mục.
 
 ## Danh mục phân hệ

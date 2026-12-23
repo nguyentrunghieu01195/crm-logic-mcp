@@ -233,6 +233,9 @@ function assertKnowledgeCoverage(): void {
   const erpQa = qa.filter((row) => Number(row.id.slice(3)) >= 5101 && Number(row.id.slice(3)) <= 5157);
   assert.equal(erpQa.length, 57, 'Thiếu câu hỏi của lô Ecount và hóa đơn điện tử.');
   assert.ok(erpQa.every((row) => row.alternativeQuestionsVi?.length === 2));
+  const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
+  assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
+  assert.ok(deepAuditQa.every(row => row.alternativeQuestionsVi?.length === 2));
   const additions = getNewQaGroups();
   assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
   for (const [module, rows] of additions) {
@@ -1068,6 +1071,257 @@ const bulkProbes: QuestionProbe[] = [
 // The semantic assertions above are independent expected business facts. The
 // probes below test a different property: two different *real* natural-language
 // phrasings per module must retrieve the intended answer as the first hit.
+const deepAuditProbes: QuestionProbe[] = [
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Tạo ticket đã nhập hạn SLA khi chọn ưu tiên có bị ghi đè không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chưa nhập thời gian dự kiến hoàn thành"
+      ],
+      [
+        "không thay hạn đó"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Tạo ticket đã nhập hạn SLA khi chọn ưu tiên có bị ghi đè không?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chưa nhập thời gian dự kiến hoàn thành"
+      ],
+      [
+        "không thay hạn đó"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Bản PDF chi tiết công nợ số dư đầu kỳ âm dẫn đến chênh cuối kỳ?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chỉ cộng dư đầu kỳ khi dương",
+        "chỉ cộng dư đầu kỳ nếu số đó dương"
+      ],
+      [
+        "3 triệu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Bản PDF chi tiết công nợ số dư đầu kỳ âm dẫn đến chênh cuối kỳ?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "chỉ cộng dư đầu kỳ khi dương",
+        "chỉ cộng dư đầu kỳ nếu số đó dương"
+      ],
+      [
+        "3 triệu"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Duyệt đơn giao ca trừ giờ nghỉ trưa thì cách tính công thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bỏ giờ nghỉ trưa",
+        "trừ giờ nghỉ"
+      ],
+      [
+        "0,25 công"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Duyệt đơn giao ca trừ giờ nghỉ trưa thì cách tính công thế nào?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "bỏ giờ nghỉ trưa",
+        "trừ giờ nghỉ"
+      ],
+      [
+        "0,25 công"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Zalo Ads có lead lỗi vẫn cập nhật mốc đồng bộ gần nhất?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "mốc cuối khoảng đã kéo"
+      ],
+      [
+        "số lỗi lớn hơn 0"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Zalo Ads có lead lỗi vẫn cập nhật mốc đồng bộ gần nhất?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "mốc cuối khoảng đã kéo"
+      ],
+      [
+        "số lỗi lớn hơn 0"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "GHN trọng lượng từng dòng không nhân số lượng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không nhân lại với số lượng"
+      ],
+      [
+        "500 g"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "GHN trọng lượng từng dòng không nhân số lượng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "không nhân lại với số lượng"
+      ],
+      [
+        "500 g"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Báo giá phân cấp sản phẩm khóa tính số lượng hạng mục cuối?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "hạng mục cuối"
+      ],
+      [
+        "không cộng lặp"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Báo giá phân cấp sản phẩm khóa tính số lượng hạng mục cuối?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "hạng mục cuối"
+      ],
+      [
+        "không cộng lặp"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Google Calendar đồng bộ công việc danh sách người tham dự rỗng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "người tham dự rỗng",
+        "khách mời rỗng"
+      ],
+      [
+        "nhánh tự động",
+        "Danh sách người tham dự tự động"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Google Calendar đồng bộ công việc danh sách người tham dự rỗng?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "người tham dự rỗng",
+        "khách mời rỗng"
+      ],
+      [
+        "nhánh tự động",
+        "Danh sách người tham dự tự động"
+      ]
+    ]
+  },
+  {
+    "tool": "search_qa",
+    "args": {
+      "query": "Bình chọn nhiều lựa chọn tỷ lệ phần trăm tính tổng lượt chọn?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tổng lượt chọn"
+      ],
+      [
+        "66,67%"
+      ]
+    ]
+  },
+  {
+    "tool": "search_logic",
+    "args": {
+      "query": "Bình chọn nhiều lựa chọn tỷ lệ phần trăm tính tổng lượt chọn?",
+      "limit": 1
+    },
+    "required": [
+      [
+        "tổng lượt chọn"
+      ],
+      [
+        "66,67%"
+      ]
+    ]
+  }
+];
+
 const phase2Probes: QuestionProbe[] = [
   {tool:'ask_business_permission',args:{question:'Ai được quản lý cấu hình gian hàng KiotViet?',limit:1},
     required:[['KiotViet'],['Truy cập quản trị']]},
@@ -2069,7 +2323,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
