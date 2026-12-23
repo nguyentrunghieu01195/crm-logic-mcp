@@ -5,6 +5,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -49,8 +50,9 @@ const FORBIDDEN = [
   /\bAclA(?:co|xo)::/,
   /\bpublic\s+function\b/,
   /\bnamespace\s+Getfly\b/i,
-  /\b(?:core\/Modules|app\/Http\/Controllers|src\/(?:components|services|routers))\//i,
-  new RegExp(String.fromCharCode(96).repeat(3) + '(?:php|ts|js|sql)\\b', 'i'),
+  /\b(?:core\/Modules|app\/Http|src\/(?:components|services|routers))\//i,
+  new RegExp(String.fromCharCode(96).repeat(3)),
+  /\b[\w.-]+\.(?:php|tsx?)\b/i,
   /\bSELECT\s+[^.\n]{1,120}\s+FROM\s+[a-z_][a-z0-9_]*\b/i,
   /\b(?:INSERT\s+INTO|UPDATE\s+[a-z_][a-z0-9_]*\s+SET|DELETE\s+FROM)\b/i,
 ];
@@ -119,8 +121,18 @@ function assertTypesAndPackaging(): void {
       validate(decoded);
     }
   }
-  assert.ok(bytes < 15_000_000, 'Kho vượt 15 MB (' + bytes + ' byte).');
+  assert.ok(bytes < 10_000_000, 'Kho đạt hoặc vượt 10 MB (' + bytes + ' byte).');
   console.log('[PASS] TypeScript, phạm vi Vercel và toàn bộ kho (' + files.length + ' tệp, ' + bytes + ' byte)');
+}
+
+function getNewQaGroups(): Map<string, ReturnType<typeof getQuestionAnswers>> {
+  const grouped = new Map<string, ReturnType<typeof getQuestionAnswers>>();
+  for (const row of getQuestionAnswers()) {
+    if (Number(row.id.replace(/^vi-/, '')) <= 121) continue;
+    const group = grouped.get(row.moduleNameVi);
+    if (group) group.push(row); else grouped.set(row.moduleNameVi, [row]);
+  }
+  return grouped;
 }
 
 function assertKnowledgeCoverage(): void {
@@ -133,11 +145,31 @@ function assertKnowledgeCoverage(): void {
   const playbooks = new Set(getPlaybookSections().map((p) => p.playbookTitleVi));
   assert.ok(playbooks.size >= 10, 'Cần ít nhất 10 cẩm nang có nội dung.');
   const qa = getQuestionAnswers();
-  assert.ok(qa.length >= 120, 'Cần ít nhất 120 cặp hỏi đáp.');
+  assert.ok(qa.length >= 500, 'Cần ít nhất 500 cặp hỏi đáp.');
+  const original = qa.filter((p) => /^vi-\d{3}$/.test(p.id) && Number(p.id.slice(3)) <= 121)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  assert.equal(original.length, 121, 'Phải giữ đủ các câu hỏi đã duyệt trước đợt mở rộng.');
+  const canonical = original.map((p) => [p.id, p.moduleNameVi, p.questionType, p.questionVi, p.answerVi, p.tags]);
+  // Only a deliberate editorial rebaseline should change previously accepted answers.
+  assert.equal(createHash('sha256').update(JSON.stringify(canonical)).digest('hex'),
+    'ee928a99a7596baf970d33244fa7a6ab0a2de23a149d2abd00f4727a71a6b7c1', 'Nội dung đã duyệt bị thay đổi.');
+  const additions = getNewQaGroups();
+  assert.ok(additions.size >= 14, 'Các câu mới chưa phủ đủ 14 cụm nghiệp vụ.');
+  for (const [module, rows] of additions) {
+    assert.ok(rows.length >= 30, 'Chưa đủ 30 tình huống mới ở cụm ' + module);
+    for (const row of rows) {
+      const aliases = row.alternativeQuestionsVi ?? [];
+      assert.ok(aliases.length >= 2 && aliases.length <= 3, 'Thiếu hoặc thừa cách hỏi tương đương: ' + row.id);
+      assert.ok(aliases.every((alias) => normalizeVi(alias).length >= 5), 'Cách hỏi quá ngắn: ' + row.id);
+      assert.equal(new Set([row.questionVi, ...aliases].map(normalizeVi)).size, aliases.length + 1,
+        'Trùng câu hỏi hoặc cách hỏi tương đương: ' + row.id);
+    }
+  }
   assert.equal(new Set(qa.map((p) => p.id)).size, qa.length, 'Có mã câu hỏi trùng lặp.');
   assert.equal(new Set(qa.map((p) => normalizeVi(p.questionVi))).size, qa.length, 'Có câu hỏi trùng lặp.');
   assert.ok(new Set(qa.map((p) => normalizeVi(p.moduleNameVi))).size >= 10, 'Cần đủ 10 nhóm phân hệ.');
   const questionTypes = new Set(qa.map((p) => normalizeVi(p.questionType)));
+  assert.equal(questionTypes.size, 8, 'Có thể loại câu hỏi ngoài tám thể loại đã thống nhất.');
   for (const category of ['Phân quyền', 'Xử lý lỗi', 'Nguồn tạo', 'Công thức tính', 'Cài đặt', 'Trạng thái', 'Tự động hóa', 'Phân biệt khái niệm']) {
     assert.ok(questionTypes.has(normalizeVi(category)), 'Thiếu thể loại câu hỏi: ' + category);
   }
@@ -205,9 +237,73 @@ const probes: QuestionProbe[] = [
     required: [['duyệt đơn hàng bán'], ['gửi thông báo', 'thông báo'], ['tự động']] },
   { tool: 'get_recent_changes', args: { days: 1, includeFullMarkdown: true },
     required: [['đợt cập nhật nghiệp vụ'], ['thay đổi logic nghiệp vụ chi tiết', 'thay đổi nghiệp vụ chi tiết', 'khởi tạo kho kiến thức']] },
+  { tool: 'search_qa', args: { query: 'Dải hấp thụ phân tử metan trong quang phổ của sao lùn nâu?' },
+    required: [['chưa có mục phù hợp trực tiếp']] },
+  { tool: 'search_logic', args: { query: 'Dải hấp thụ phân tử metan trong quang phổ của sao lùn nâu?' },
+    required: [['không tìm thấy thông tin nghiệp vụ phù hợp']] },
   { tool: 'ask_lifecycle', args: { query: 'quang phổ sao nơtron ngoài dải Ngân Hà' },
     required: [['chưa có mục phù hợp trực tiếp']] },
 ];
+
+// Editorially independent queries; assertions are specific to business behavior,
+// not generated from the matching answer, tags or alternativeQuestionsVi.
+const expansionProbes: QuestionProbe[] = [
+  { tool: 'search_qa', args: { query: 'Tat duyet thi don ban thuong moi lap tu duyet hay cho duyet?', limit: 1 },
+    required: [['duyệt tự động'], ['không sử dụng quy trình duyệt']] },
+  { tool: 'search_logic', args: { query: 'Có 2 chính sách giá thì lấy cái nào?', limit: 1 },
+    firstTitleIncludes: 'Thứ tự ưu tiên', required: [['chính sách giá'], ['còn hiệu lực']] },
+  { tool: 'search_qa', args: { query: 'Tại sao áp nhầm giá?', limit: 1 },
+    required: [['chính sách theo từng sản phẩm cụ thể'], ['giá bán và chiết khấu mặc định']] },
+  { tool: 'search_qa', args: { query: 'Chính sách giá nào được ưu tiên hơn?', limit: 1 },
+    required: [['còn hiệu lực'], ['dòng chi tiết chính sách tạo mới hơn']] },
+  { tool: 'search_logic', args: { query: 'Người nhận việc có xóa được bình luận của người giao không?', limit: 1 },
+    required: [['người thao tác là tác giả'], ['lịch sử tự sinh']] },
+  { tool: 'search_qa', args: { query: 'KPI khách có đơn lần đầu dùng ngày của đơn hay ngày khách được tạo?', limit: 1 },
+    required: [['ngày của đơn bán đầu tiên'], ['không dùng ngày tạo hồ sơ']] },
+  { tool: 'search_logic', args: { query: 'Đến đúng ngày hết hạn báo giá thì còn chuyển báo giá thành đơn bán được không?', limit: 1 },
+    required: [['chấp nhận ngày bằng ngày kết thúc'], ['chính sách giá trên dòng']] },
+  { tool: 'search_qa', args: { query: 'Thủ quỹ không kiêm quản lý quỹ có duyệt được phiếu thu đang chờ duyệt?', limit: 1 },
+    required: [['người quản lý quỹ'], ['xác nhận thu ở bước khác']] },
+  { tool: 'search_logic', args: { query: 'Bao cao tong dai dem chung hay tach rieng cuoc goi lo chieu den va chieu di?', limit: 1 },
+    required: [['đếm riêng gọi đến lỡ và gọi đi lỡ'], ['Đang gọi không được tính là lỡ']] },
+  { tool: 'search_qa', args: { query: 'Kho đã xóa: khôi phục cần quyền sửa hay quyền xóa kho?', limit: 1 },
+    required: [['quyền sửa kho'], ['hạn mức kho']] },
+  { tool: 'search_logic', args: { query: 'Tôi quản lý ngân sách nhưng không phải người tạo thì có xóa được không?', limit: 1 },
+    required: [['chính người tạo'], ['quyền xóa ngân sách']] },
+  { tool: 'search_qa', args: { query: 'Giới hạn làm thêm 10 giờ, đã làm 8 giờ, xin thêm đúng 2 giờ có vượt không?', limit: 1 },
+    required: [['8 cộng 2 đúng 10 giờ'], ['10,5 và bị chặn']] },
+  { tool: 'search_qa', args: { query: 'Xóa giao dịch trả bằng điểm, khách có được hoàn số điểm đã dùng?', limit: 1 },
+    required: [['cộng lại số điểm đã dùng'], ['thanh toán đủ thành thiếu']] },
+  { tool: 'search_logic', args: { query: 'Nhập khách hàng bằng tệp có hai trang tính, để trống trang thứ hai có được không?', limit: 1 },
+    required: [['tối đa một trang tính'], ['tệp nhập khách hàng']] },
+  { tool: 'search_qa', args: { query: 'Hai người phụ thuộc đủ điều kiện thì tính giảm trừ trong bảng lương ra sao?', limit: 1 },
+    required: [['số hồ sơ người phụ thuộc còn hiệu lực'], ['nhân'], ['mức giảm trừ']] },
+  { tool: 'search_logic', args: { query: 'Ưu tiên nghiêm trọng mặc định có mấy ngày xử lý yêu cầu hỗ trợ?', limit: 1 },
+    required: [['Nghiêm trọng 1 ngày'], ['Cao 3 ngày'], ['Thấp 7 ngày']] },
+  { tool: 'search_qa', args: { query: 'Tắt nhận cơ hội thì tỷ lệ chia phần trăm của nhân viên phải để bao nhiêu?', limit: 1 },
+    required: [['về 0%'], ['đủ 100%']] },
+];
+
+// The semantic assertions above are independent expected business facts. The
+// probes below test a different property: two different *real* natural-language
+// phrasings per module must retrieve the intended answer as the first hit.
+function aliasProbes(): QuestionProbe[] {
+  const out: QuestionProbe[] = [];
+  for (const rows of getNewQaGroups().values()) {
+    const sorted = [...rows].sort((a, b) => a.id.localeCompare(b.id));
+    const first = sorted[0]!;
+    const middle = sorted[Math.floor(sorted.length / 2)]!;
+    const colloquial = first.alternativeQuestionsVi![0]!;
+    const accentless = normalizeVi(middle.alternativeQuestionsVi![1]!);
+    out.push(
+      { tool: 'search_qa', args: { query: colloquial, limit: 1 },
+        required: [[first.questionVi], [first.answerVi.slice(0, 95)]] },
+      { tool: 'search_logic', args: { query: accentless, limit: 1 },
+        firstTitleIncludes: middle.questionVi, required: [[middle.answerVi.slice(0, 95)]] },
+    );
+  }
+  return out;
+}
 
 async function run(): Promise<void> {
   assertTypesAndPackaging();
@@ -265,7 +361,8 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    for (const [index, probe] of probes.entries()) {
+    const releaseProbes = [...probes, ...expansionProbes, ...aliasProbes()];
+    for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
         const response = await postMcp(port, {
@@ -296,7 +393,7 @@ async function run(): Promise<void> {
       }
     }
     assert.equal(failed.length, 0, 'Có ' + failed.length + ' câu hỏi không đạt.');
-    console.log('\nĐẠT: ' + probes.length + ' câu hỏi và kiểm tra toàn kho, không rò rỉ nội dung kỹ thuật.');
+    console.log('\nĐẠT: ' + releaseProbes.length + ' câu hỏi và kiểm tra toàn kho, không rò rỉ nội dung kỹ thuật.');
   } finally {
     srv.close();
   }

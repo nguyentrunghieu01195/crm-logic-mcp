@@ -277,6 +277,116 @@ function focusScore(
     + Math.round(18 * matched / wanted.size);
 }
 
+// Prepared once per server process, not per request. Separate question and alias
+// fields avoid phrases that accidentally span fields. Rarer terms, whole phrases
+// and exact canonical matches distinguish closely worded customer situations.
+interface QaField { normalized: string; words: Set<string> }
+interface QaEntry {
+  hit: Omit<SearchHitVi, 'score'>;
+  question: QaField;
+  aliases: QaField[];
+  tags: QaField;
+  category: QaField;
+  answer: QaField;
+}
+interface QaIndex { entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]> }
+let preparedQa: QaIndex | undefined;
+
+function qaField(text: string): QaField {
+  const normalized = rewriteFocusedQuery(normalizeVi(text)).trim();
+  const words = meaningfulTokenSet(normalized);
+  for (const word of normalized.split(' ')) if (/^\d$/.test(word)) words.add(word);
+  return { normalized, words };
+}
+function appendPosting(map: Map<string, number[]>, key: string, index: number): void {
+  if (!key) return;
+  const list = map.get(key);
+  if (list) list.push(index); else map.set(key, [index]);
+}
+function getQaIndex(): QaIndex {
+  if (preparedQa) return preparedQa;
+  const entries: QaEntry[] = [];
+  const postings = new Map<string, number[]>();
+  const exact = new Map<string, number[]>();
+  for (const item of getQuestionAnswers()) {
+    const question = qaField(item.questionVi);
+    const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
+    const tags = qaField(item.tags.join(' '));
+    const category = qaField(item.moduleNameVi + ' ' + item.questionType);
+    const answer = qaField(item.answerVi);
+    const entryIndex = entries.length;
+    for (const q of new Set([question, ...aliases].map((f) => f.normalized))) appendPosting(exact, q, entryIndex);
+    const words = new Set<string>();
+    for (const field of [question, ...aliases, tags, category, answer]) for (const word of field.words) words.add(word);
+    for (const word of words) appendPosting(postings, word, entryIndex);
+    entries.push({ question, aliases, tags, category, answer, hit: {
+      type: 'qa_bank', referenceId: item.id, titleVi: item.questionVi, summaryVi: item.answerVi,
+      categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
+    } });
+  }
+  preparedQa = { entries, postings, exact };
+  return preparedQa;
+}
+function searchQaIndex(query: string): SearchHitVi[] {
+  const ix = getQaIndex();
+  let q = qaField(query);
+  if (!q.normalized) return [];
+  const exact = ix.exact.get(q.normalized);
+  if (exact?.length) return exact.map((i) => {
+    const e = ix.entries[i]!;
+    return { ...e.hit, score: e.question.normalized === q.normalized ? 1000 : 950 };
+  });
+  // Multiple pricing policies + an explicit choice is a priority question, not
+  // a product quantity or a request to read a single price. Only reinterpret
+  // after exact editorial matches, and never turn a numerical example about
+  // products/gifts/percentages into a policy-priority query.
+  const severalPrices = /\b(?:hai|2|nhieu) (?:chinh sach gia|bang gia)\b/.test(q.normalized);
+  const asksChoice = /\b(?:(?:lay|chon|dung|ap dung) (?:cai|gia|bang|bang gia|chinh sach)(?: gia)? nao|uu tien)\b/.test(q.normalized);
+  // For the bare symptom, retrieve how prices are selected, not an invented
+  // cause. A query naming a more specific circumstance retains that evidence.
+  const bareWrongPrice = /^(?:(?:tai sao|vi sao|sao) )?(?:lai )?(?:ap|ap dung) (?:nham|sai) (?:chinh sach )?gia$/.test(q.normalized);
+  if ((severalPrices && asksChoice) || bareWrongPrice) {
+    q = qaField('thứ tự ưu tiên chính sách giá');
+  }
+  if (!q.words.size) return [];
+  const candidates = new Set<number>();
+  let allWeight = 0;
+  const weights = [...q.words].map((word) => {
+    const rows = ix.postings.get(word) ?? [];
+    for (const i of rows) candidates.add(i);
+    const weight = 1 + Math.log((ix.entries.length + 1) / (rows.length + 1));
+    allWeight += weight;
+    return { word, weight };
+  });
+  // For a close tie with a manual's broad headings, a question-shaped request
+  // prefers an editorial Q&A that passed the same evidence thresholds below.
+  const questionBonus = /[?？]/.test(query) || /\b(?:tai sao|vi sao|the nao|duoc khong)\b/.test(q.normalized) ? 6 : 0;
+  const result: SearchHitVi[] = [];
+  for (const index of candidates) {
+    const e = ix.entries[index]!;
+    let found = 0, covered = 0, fieldWeight = 0;
+    for (const { word, weight } of weights) {
+      const value = e.question.words.has(word) ? 1 : e.aliases.some((a) => a.words.has(word)) ? 0.94
+        : e.tags.words.has(word) ? 0.70 : e.answer.words.has(word) ? 0.45
+        : e.category.words.has(word) ? 0.22 : 0;
+      if (value) { found++; covered += weight; fieldWeight += weight * value; }
+    }
+    if (found / weights.length < 0.65 || covered / allWeight < 0.60) continue;
+    let close = 0, phrase = 0;
+    for (const f of [e.question, ...e.aliases]) {
+      if (!f.words.size) continue;
+      const matched = weights.reduce((sum, t) => sum + (f.words.has(t.word) ? t.weight : 0), 0);
+      const precision = weights.filter((t) => f.words.has(t.word)).length / f.words.size;
+      close = Math.max(close, (matched / allWeight) * (0.7 + 0.3 * precision));
+      if (q.normalized.length >= 6 && (' ' + f.normalized + ' ').includes(' ' + q.normalized + ' ')) phrase = 24;
+    }
+    if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
+    const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase);
+    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus });
+  }
+  return result;
+}
+
 function listLabel(label: string, values: string[]): string {
   return values.length ? label + ': ' + values.join('; ') + '.' : '';
 }
@@ -333,14 +443,7 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
           listLabel('Đối tượng có thể tạo hoặc liên kết', item.createsVi),
         ),
       }));
-    case 'qa_bank':
-      return getQuestionAnswers().map((item) => ({
-        id: item.id, type: scope, title: item.questionVi,
-        category: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
-        focus: [item.questionVi, item.moduleNameVi, ...item.tags].join(' '),
-        detail: item.answerVi,
-        answer: item.answerVi,
-      }));
+    case 'qa_bank': return []; // Queried by the prepared field index.
     case 'playbook':
       return getPlaybookSections().map((item) => ({
         id: item.id, type: scope, title: item.headingVi + ' — ' + item.playbookTitleVi,
@@ -361,6 +464,10 @@ export function searchKnowledgeScopes(
 ): SearchHitVi[] {
   const hits: SearchHitVi[] = [];
   for (const scope of scopes) {
+    if (scope === 'qa_bank') {
+      hits.push(...searchQaIndex(query));
+      continue;
+    }
     let records = knowledgeRecords(scope);
     let literalError = '';
     if (scope === 'troubleshooting') {
@@ -411,6 +518,11 @@ export function searchVietnameseLogic(
   const tokens = tokenizeVi(query);
   if (tokens.length === 0 && query.trim().length === 0) return [];
 
+  // No other scope can outrank a verified exact question/alias. Avoid scanning
+  // the full permission/rules catalogs when the caller wants only that answer.
+  if (scope === 'all' && limit === 1 && getQaIndex().exact.has(qaField(query).normalized)) {
+    return searchKnowledgeScopes(query, ['qa_bank'], 1);
+  }
   const activeKnowledge = KNOWLEDGE_SCOPES.filter((item) => scope === 'all' || scope === item);
   const hits = searchKnowledgeScopes(query, activeKnowledge, limit);
 

@@ -329,9 +329,9 @@ export function createCrmLogicMcpServer(): McpServer {
     {
       title: 'Tìm kiếm tổng hợp logic nghiệp vụ tiếng Việt',
       description:
-        'Tìm kiếm phân quyền, quy tắc tính toán, xử lý lỗi, cài đặt, vòng đời, nguồn tạo, hỏi đáp, cẩm nang và các tài liệu nghiệp vụ tiếng Việt.',
+        'Tìm theo câu hỏi gốc hoặc cách hỏi tương đương, có dấu hoặc không dấu. Tra cứu phân quyền, quy tắc tính toán, xử lý lỗi, cài đặt, vòng đời, nguồn tạo, hỏi đáp, cẩm nang và các tài liệu nghiệp vụ tiếng Việt.',
       inputSchema: {
-        query: z.string().min(1).describe('Từ khóa hoặc câu hỏi tiếng Việt'),
+        query: z.string().trim().min(1).max(600).describe('Từ khóa hoặc câu hỏi tiếng Việt'),
         scope: z
           .enum(SEARCH_SCOPES_VI)
           .optional(),
@@ -782,7 +782,7 @@ export function createCrmLogicMcpServer(): McpServer {
     {
       name: 'search_qa',
       title: 'Tìm câu hỏi đáp và cẩm nang nghiệp vụ',
-      description: 'Tìm câu trả lời đã kiểm chứng và mục cẩm nang liên quan đến nghiệp vụ Getfly CRM.',
+      description: 'Tìm trong câu hỏi, cách hỏi tương đương, chủ đề, câu trả lời đã kiểm chứng và các mục cẩm nang nghiệp vụ. Hỗ trợ tiếng Việt không dấu.',
       hint: 'Hãy thử lại với tên phân hệ, đối tượng và hành động cần hỏi.',
       scopes: ['qa_bank', 'playbook'],
     },

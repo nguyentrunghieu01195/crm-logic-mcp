@@ -169,8 +169,20 @@ export function getCreationFlows(): CreationFlowVi[] {
   return readJsonCached('flows/creation-flows.json', []);
 }
 
+let checkedQuestions: QuestionAnswerVi[] | undefined;
+
 export function getQuestionAnswers(): QuestionAnswerVi[] {
-  return readJsonCached('qa/qa-bank.json', []);
+  if (checkedQuestions) return checkedQuestions;
+  const rows = readJsonCached<QuestionAnswerVi[]>('qa/qa-bank.json', []);
+  for (const row of rows) {
+    const aliases = row.alternativeQuestionsVi;
+    if (aliases !== undefined && (!Array.isArray(aliases) || aliases.length < 2 || aliases.length > 3 ||
+        aliases.some((alias) => typeof alias !== 'string' || !alias.trim()))) {
+      throw new Error('Mỗi mục có cách hỏi tương đương phải có hai hoặc ba câu có nội dung.');
+    }
+  }
+  checkedQuestions = rows;
+  return rows;
 }
 
 let playbookSections: PlaybookSectionVi[] | undefined;

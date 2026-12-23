@@ -195,6 +195,7 @@ export interface QuestionAnswerVi {
   moduleNameVi: string;
   questionType: string;
   questionVi: string;
+  alternativeQuestionsVi?: string[];
   answerVi: string;
   tags: string[];
 }
