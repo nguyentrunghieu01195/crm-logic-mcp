@@ -64708,5 +64708,2702 @@
       "Làm sao kiểm thử mẫu PDF mới mà nút In hiện tại vẫn dùng mẫu cũ?",
       "Nên thử bản in mới trên mẫu riêng hay sửa thẳng mẫu mặc định để mọi người dùng ngay?"
     ]
+  },
+  {
+    "id": "vi-6301",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi thêm ngân sách muốn lấy sẵn cây hạng mục mẫu thì chọn mục nào?",
+    "answerVi": "Ở khung Thêm ngân sách, đánh dấu Tạo danh sách danh mục theo template trước khi lưu. Luồng tạo lấy các hạng mục mẫu còn hiệu lực, giữ tên, mã và cấu trúc cha con; số chi phí đề nghị ban đầu từ mẫu chung là 0. Kiểm tra chi tiết ngân sách sau khi tạo.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "template"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo ngân sách không cần gõ từng danh mục hạng mục phải bật tùy chọn gì?",
+      "Ô Tạo danh sách danh mục theo template trong ngân sách có tác dụng gì?"
+    ]
+  },
+  {
+    "id": "vi-6302",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tạo ngân sách mới không đánh dấu theo template có tự nạp danh mục mẫu không?",
+    "answerVi": "Không theo luồng tạo đã rà; mặc định ô này chưa bật. Có thể tạo ngân sách rồi mở chi tiết, dùng Đề nghị thay đổi để thêm các hạng mục cần thiết nếu có quyền. Không coi ngân sách chưa có hạng mục là lỗi mất mẫu.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "template",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Không tick template lúc tạo ngân sách thì hệ thống có tự dựng cây không?",
+      "Ngân sách mới chỉ có số tiền mà chưa thấy danh mục cần kiểm tra tùy chọn nào?"
+    ]
+  },
+  {
+    "id": "vi-6303",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao khi mở Chỉnh sửa ngân sách không thấy ô Tạo danh sách danh mục theo template?",
+    "answerVi": "Ô này chỉ hiển thị ở khung thêm mới thông thường, không hiện khi chỉnh thông tin hoặc sao chép từ ngân sách có sẵn. Nếu muốn thay cây hạng mục của ngân sách hiện hữu, mở phần chi tiết và thao tác Đề nghị thay đổi khi có quyền. Không mặc định đổi thông tin chung sẽ nạp lại mẫu.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "template",
+      "màn hình"
+    ],
+    "alternativeQuestionsVi": [
+      "Có bật lại template ngân sách khi sửa tên hoặc thời hạn không?",
+      "Mất ô chọn template khi vào sửa ngân sách có phải thiếu quyền không?"
+    ]
+  },
+  {
+    "id": "vi-6304",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Muốn lập ngân sách kỳ mới dựa vào cây hạng mục của ngân sách kỳ trước thì vào đâu?",
+    "answerVi": "Mở chi tiết ngân sách nguồn, bấm Sao chép nếu nút xuất hiện. Khung Sao chép ngân sách yêu cầu nhập thông tin kỳ mới; bấm Cập nhật để lập ngân sách mới lấy các hạng mục nguồn còn hiệu lực. Xem lại đúng mã, kỳ, ngân sách và cấu trúc sau khi hệ thống về danh sách.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "sao chép"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao chép cây danh mục từ ngân sách đã có bằng thao tác nào?",
+      "Dùng ngân sách năm cũ làm mẫu cho kỳ sau cần chọn nút nào?"
+    ]
+  },
+  {
+    "id": "vi-6305",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Cài đặt",
+    "questionVi": "Sao chép từ chi tiết ngân sách trên web có giữ sẵn tên, số tiền và kỳ của ngân sách gốc trong khung nhập không?",
+    "answerVi": "Ở khung Sao chép đã rà, thông tin chung được khởi tạo như biểu mẫu mới; người dùng nhập tên, số tiền, ngày đầu/cuối, người quản lý và các thông tin cần thiết. Cây hạng mục lấy từ ngân sách nguồn sau khi tạo. Đừng nhầm lối này với chỉnh sửa cùng một bản ghi.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "sao chép",
+      "trường"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Sao chép ngân sách xong sao vẫn phải nhập lại số tiền và thời hạn?",
+      "Khung Sao chép ngân sách có dùng sẵn kỳ của bản gốc không?"
+    ]
+  },
+  {
+    "id": "vi-6306",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngân sách cũ có hạng mục đã duyệt chi phí 20 triệu nhưng đang đề nghị 25 triệu, sao chép thì bản mới nhận số nào?",
+    "answerVi": "Trong thao tác Sao chép làm mẫu từ màn chi tiết, số chi phí thực hiện hiện tại 20 triệu của nguồn được chuyển thành chi phí đề nghị của hạng mục mới. Không lấy 25 triệu đang đề nghị của nguồn và không coi 20 triệu đã duyệt ở bản mới. Kiểm tra cột Hiện tại và Thay đổi trước khi duyệt ngân sách mới.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "sao chép",
+      "chi phí"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao chép ngân sách có mang giá dự kiến chưa duyệt sang kỳ mới không?",
+      "Tại sao chi phí cũ đã duyệt lại xuất hiện ở cột Thay đổi trên ngân sách sao chép?"
+    ]
+  },
+  {
+    "id": "vi-6307",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sao chép danh mục ngân sách có tự liên kết lại các phiếu thu chi và tài liệu của ngân sách trước không?",
+    "answerVi": "Luồng tạo theo mẫu từ chi tiết chỉ chuyển tên, mã, quan hệ cha con và mức chi phí đề nghị lấy từ nguồn; không có bước chuyển nhật ký thu chi, hợp đồng hay tệp đính kèm của bản cũ trong lối này. Đối chiếu riêng tài liệu, giá trị thực tế và phiếu của ngân sách mới.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "sao chép",
+      "liên kết"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngân sách năm sau sao chép năm trước có mang số thực chi của năm trước qua không?",
+      "Copy ngân sách từ nút Sao chép có phải sao chép mọi chứng từ và tệp cũ không?"
+    ]
+  },
+  {
+    "id": "vi-6308",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Cài đặt",
+    "questionVi": "Ở chế độ Đề nghị thay đổi ngân sách, thêm hạng mục cấp gốc khác thêm hạng mục con thế nào?",
+    "answerVi": "Thêm danh mục tạo dòng cấp gốc trong bảng. Nút dấu cộng ngay trên dòng tạo hạng mục con của dòng đó, mở cây con và khởi tạo tên/mã trống, các số tiền bằng 0. Điền tên mã và số đề nghị phù hợp, kiểm tra vị trí cấp bậc rồi Hoàn thành.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "cây danh mục"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn thêm mục nhỏ thuộc một danh mục chi ngân sách thì bấm dấu cộng ở đâu?",
+      "Thêm gốc và thêm con của ngân sách có gắn cùng cấp không?"
+    ]
+  },
+  {
+    "id": "vi-6309",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm Hoàn thành sửa hạng mục ngân sách báo Vui lòng nhập code hạng mục dù các dòng gốc đủ mã, kiểm tra gì?",
+    "answerVi": "Màn kiểm tra tên và mã của tất cả hạng mục trong cây, kể cả mục con đang thu gọn. Mở các nhánh vừa thêm, nhập tên và mã không bỏ trống (không chỉ khoảng trắng), sau đó lưu. Không chỉ kiểm tra dòng cấp gốc.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "kiểm tra",
+      "mã"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngân sách có tên mục mà vẫn báo nhập code hạng mục do đâu?",
+      "Hạng mục con chưa có mã dù đã thu gọn thì có lưu được cả bảng không?"
+    ]
+  },
+  {
+    "id": "vi-6310",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Trạng thái",
+    "questionVi": "Bỏ một hạng mục cha trong bảng Đề nghị thay đổi ngân sách thì các mục con ở bản đang sửa có còn hiện không?",
+    "answerVi": "Trong bản chỉnh sửa trên màn, bỏ hạng mục cha bỏ cả nhánh bên dưới khỏi cây đề nghị. Đây là thay đổi chưa được lưu cho đến khi bấm Hoàn thành. Nếu chỉ muốn gỡ một mục con, mở nhánh và chọn đúng dòng; trước khi lưu, đối soát chứng từ đã liên kết và tránh xóa nhầm cả nhóm.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "cây danh mục",
+      "xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa dòng ngân sách cấp gốc khỏi bản đề nghị có làm mất các dòng con trên bản sửa không?",
+      "Muốn xóa một hạng mục con mà giữ mục cha phải thao tác vào dòng nào?"
+    ]
+  },
+  {
+    "id": "vi-6311",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Hủy khi đang Đề nghị thay đổi chi tiết ngân sách có hủy luôn ngân sách đang sử dụng không?",
+    "answerVi": "Không. Nút Hủy của chế độ sửa chi tiết thoát chỉnh sửa và khôi phục cây đã tải vào màn; thay đổi chưa lưu bị bỏ. Không phải thao tác xóa/hủy ngân sách. Nếu đã bấm Hoàn thành và cập nhật thành công trước đó, nút này không tự hoàn tác bản đã lưu.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "hủy sửa"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy lúc đang sửa danh mục ngân sách có phải đặt lại trạng thái cả ngân sách không?",
+      "Sửa thử hạng mục ngân sách, chưa lưu thì làm thế nào quay về danh sách ban đầu?"
+    ]
+  },
+  {
+    "id": "vi-6312",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi bấm Đề nghị thay đổi, vì sao ô Thay đổi của hạng mục ngân sách tự lấy số hiện tại dù trước đó bằng 0?",
+    "answerVi": "Màn khởi tạo bản đề nghị dùng mức chi phí hiện tại cho dòng đang có giá trị hiện tại và đề nghị bằng 0. Nếu đang có mức đề nghị khác 0, màn giữ mức đó. Rà lại từng dòng trước khi hoàn thành; việc giá hiện tại được gợi ý chưa là lần duyệt mới.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "chi phí",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở đề nghị thay đổi ngân sách có tự điền lại số chi phí đã duyệt không?",
+      "Sao cột đề nghị vừa mở sửa đã giống hiện tại dù chưa nhập số?"
+    ]
+  },
+  {
+    "id": "vi-6313",
+    "moduleNameVi": "Ngân sách và hạng mục thực hiện",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong bản sửa ngân sách, chi phí đề nghị mục cha có được nhập thêm vào ngoài hai mục con không?",
+    "answerVi": "Ô chi phí Thay đổi của mục cha có con bị khóa. Phép tính khi rà lại cây cộng số chi phí đề nghị của các con trực tiếp; mỗi con có nhánh tiếp thì được tính từ cấp dưới trước. Ví dụ hai mục con đề nghị 3 triệu và 5 triệu thì mục cha gợi ý 8 triệu, không cộng thêm một khoản nhập riêng ở cha.",
+    "tags": [
+      "ngân sách",
+      "hạng mục",
+      "chi phí",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai mục con ngân sách có chi phí đề nghị 3 triệu và 5 triệu thì mục cha hiển thị bao nhiêu?",
+      "Vì sao ô Thay đổi ở dòng cha ngân sách không sửa được như dòng cuối?"
+    ]
+  },
+  {
+    "id": "vi-6314",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Không thấy Lịch chăm sóc trong menu Chăm sóc khách hàng thì có chắc là thiếu quyền không?",
+    "answerVi": "Không chắc. Giao diện CRM đã kiểm tra không hiển thị mục Lịch chăm sóc ở menu Chăm sóc khách hàng và cũng không hiển thị tab đó trong hồ sơ khách. Nếu doanh nghiệp dùng một giao diện khác, xác nhận phiên bản và quyền trước khi hướng dẫn thao tác.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã có quyền chăm sóc mà không thấy mục Lịch chăm sóc có thể do màn khác phiên bản không?",
+      "Có nên hướng dẫn mọi người vào tab Lịch chăm sóc trên hồ sơ khách khi bản hiện tại không có tab đó?"
+    ]
+  },
+  {
+    "id": "vi-6315",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lịch chăm sóc và Lịch sử Autofly có phải hai nơi xem cùng một bản ghi không?",
+    "answerVi": "Không. Lịch chăm sóc ghi lịch, người chăm và kết quả lần chăm; Lịch sử Autofly trên hồ sơ cho biết các lần Autofly đã chạy cho khách đó. Một dòng Autofly không thay cho lịch hẹn gọi hay chứng cứ đã chăm sóc.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy một task trong Lịch sử Autofly có nghĩa đã tạo lịch gọi cho khách không?",
+      "Tại sao không dùng lịch chạy AutoFly làm danh sách lịch hẹn chăm sóc?"
+    ]
+  },
+  {
+    "id": "vi-6316",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Sau khi một lịch chăm sóc được phân công thì có nghĩa khách đã được chăm sóc chưa?",
+    "answerVi": "Chưa. Trong luồng lịch chăm sóc, phân công chuyển chi tiết lịch sang Đang xử lý và ghi thời điểm phân công. Kết quả Thành công hoặc Thất bại được ghi ở bước hoàn tất riêng.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Phân công người chăm có phải nút xác nhận đã gọi khách không?",
+      "Lịch đã có người chăm nhưng chưa có kết quả, trạng thái nên hiểu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6317",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên có quyền tạo lịch chăm sóc thì có tự nhận và ghi hoàn tất lịch được không?",
+    "answerVi": "Không thể suy từ quyền tạo. Trong luồng lịch chăm sóc, đăng ký nhận và hoàn tất kiểm tra quyền xử lý lịch riêng. Lịch phải ở trạng thái Mới để tự đăng ký và Đang xử lý để ghi hoàn tất.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có nút lập lịch nghĩa là có quyền tự nhận lịch chăm sóc luôn không?",
+      "Vì sao người tạo lịch chưa chắc được ghi kết quả hoàn tất?"
+    ]
+  },
+  {
+    "id": "vi-6318",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi đổi người xử lý một lịch chăm sóc, có nhất thiết phải tạo lại lịch không?",
+    "answerVi": "Không nhất thiết. Luồng phân công nhận lịch ở trạng thái Mới hoặc Đang xử lý và cập nhật người chăm, thời điểm phân công. Với lịch đã kết thúc, không dùng phân công lại như một thao tác mở lại.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một lịch đang xử lý có đổi người chăm được không?",
+      "Nhận lại lịch đã kết thúc bằng phân công người chăm mới được không?"
+    ]
+  },
+  {
+    "id": "vi-6319",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao kết thúc lịch chăm sóc với trạng thái Thất bại bị yêu cầu thêm lý do?",
+    "answerVi": "Khi ghi hoàn tất, hệ thống cần trạng thái và kết quả về khách hàng. Với Thất bại, cần thêm loại kết quả chăm sóc như không nghe máy, bận hoặc không gọi được. Hai nhóm ghi nhận này không thay thế nhau.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Thất bại đã đủ để hoàn tất lần chăm sóc chưa?",
+      "Ghi đánh giá về khách rồi, tại sao lưu chăm sóc thất bại vẫn cần lý do cuộc gọi?"
+    ]
+  },
+  {
+    "id": "vi-6320",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chỉ có lịch nhắc quá hạn hoặc bấm Hủy lịch có làm phát sinh kịch bản gọi lại không?",
+    "answerVi": "Không theo luồng đã kiểm tra. Lịch gọi lại phát sinh từ thao tác hoàn tất chi tiết lịch với kết quả Thất bại và có số lần gọi lại theo kịch bản. Quá hạn, hủy hoặc ghi một trao đổi bình thường không phải điều kiện đó.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy một lịch cũ có tự lên lịch gọi lại cho khách không?",
+      "Để lịch quá hạn có giống ghi nhận gọi không thành công để tạo lịch khác không?"
+    ]
+  },
+  {
+    "id": "vi-6321",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Công thức tính",
+    "questionVi": "Kịch bản gọi lại sau một ngày ba giờ, lặp hai lần, sẽ lên các mốc nào?",
+    "answerVi": "Khoảng cách giữa các lần là số ngày × 24 giờ cộng số giờ. Nếu xử lý thất bại lúc 09:00 thứ Hai, hai lịch mới cách thời điểm đó 27 và 54 giờ, tức 12:00 thứ Ba và 15:00 thứ Tư. Phép tính này không tự dời theo giờ làm việc.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hẹn gọi lại hai lần thì cả hai có cùng mốc sau một ngày ba giờ không?",
+      "Cách tính mốc gọi lại thứ hai từ thời điểm đánh dấu thất bại là gì?"
+    ]
+  },
+  {
+    "id": "vi-6322",
+    "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có lịch gọi lại tự sinh nghĩa là CRM đã tự gọi cho khách chưa?",
+    "answerVi": "Chưa. Kịch bản đã kiểm tra tạo các chi tiết lịch chăm sóc tự động theo cấu hình và gắn cùng khách, cùng đối tượng liên quan của lịch gốc. Có mốc hẹn không chứng minh cuộc gọi đã xảy ra hoặc kết quả đã được ghi.",
+    "tags": [
+      "lịch chăm sóc",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch hẹn tự tạo sau thất bại có xác nhận thực hiện cuộc gọi tự động không?",
+      "Kịch bản gọi lại để lại bản ghi lịch hay xác nhận khách đã nghe máy?"
+    ]
+  },
+  {
+    "id": "vi-6323",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Giao việc AutoFly từ hồ sơ khách mở ở đâu và khác chế độ chạy quy trình thế nào?",
+    "answerVi": "Trong chi tiết hồ sơ khách có AutoFly, mở khối Autofly - đồng nghiệp số → Giao việc cho Autofly. Chọn mẫu và dùng bánh răng nếu cần chỉnh. Đây là thao tác tại một hồ sơ, không phải cấu hình nguồn kích hoạt cho một quy trình Marketing Automation.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm mẫu chạy ngay cho một hồ sơ trong phần nào của giao diện AutoFly?",
+      "Giao việc trong chi tiết khách có phải cài điều kiện để tự chạy cho mọi khách không?"
+    ]
+  },
+  {
+    "id": "vi-6324",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thấy danh sách mẫu AutoFly trong hồ sơ nhưng nút Chạy không dùng được, cần kiểm tra gì?",
+    "answerVi": "Chờ màn tải xong kết nối AI và hạn mức. Nút Chạy bị khóa khi chưa có AI, số action còn lại không đủ cho mẫu hoặc cùng mẫu đang được gửi. Nếu bật sửa thông tin khách, kiểm tra thêm quyền chỉnh sửa hồ sơ.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao hộp Giao việc cho Autofly mở được nhưng không thể bắt đầu một mẫu?",
+      "Màn Autofly báo Chưa cấu hình AI dù thấy mẫu, cần xử lý phần nào trước?"
+    ]
+  },
+  {
+    "id": "vi-6325",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền chỉnh hồ sơ khách có cho phép kết nối AI ngay từ khối AutoFly không?",
+    "answerVi": "Không. Quyền chỉnh hồ sơ là quyền trên bản ghi; cấu hình AI từ khối Autofly yêu cầu Truy cập quản trị. Người có quyền chỉnh khách không mặc nhiên có quyền cài AI.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi được sửa thông tin khách nhưng không cài được AI cho Autofly là sao?",
+      "Ai có thể thiết lập AI từ bên trong hồ sơ khách?"
+    ]
+  },
+  {
+    "id": "vi-6326",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "Chạy mẫu có bật Chỉnh sửa thông tin khách hàng khác gì chạy mẫu chỉ phân tích?",
+    "answerVi": "Nếu mẫu bật chỉnh sửa thông tin khách hàng, chương trình kiểm tra quyền chỉnh sửa hồ sơ trước khi chạy và khi lưu. Mẫu chỉ phân tích không bị chặn bởi riêng công tắc sửa hồ sơ, nhưng vẫn cần cấu hình AI, hạn mức và điều kiện khác của mẫu.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chạy mẫu chỉ phân tích được nhưng bật cập nhật CRM thì báo thiếu quyền?",
+      "Nếu một người chỉ được xem hồ sơ, khi nào kỹ năng Autofly sửa thông tin khách không chạy?"
+    ]
+  },
+  {
+    "id": "vi-6327",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Chỉnh sửa thông tin khách hàng mà Autofly báo chưa liên kết kết quả, sửa ở đâu?",
+    "answerVi": "Mở bánh răng của mẫu → Chốt chặn & Thực thi. Với kỹ năng sửa thông tin khách, cần ít nhất một dòng có cả kết quả trả về và trường CRM sẽ nhận. Chỉ bật công tắc hoặc điền một đầu không đủ.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly yêu cầu ánh xạ tối thiểu gì để đề xuất cập nhật hồ sơ?",
+      "Chỗ nào trong mẫu để nối kết quả AI với trường hồ sơ khách?"
+    ]
+  },
+  {
+    "id": "vi-6328",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Trao đổi khách hàng và trao đổi Circle có dùng chung một khoảng xem lại trong cấu hình mẫu AutoFly không?",
+    "answerVi": "Hai nguồn là lựa chọn đầu vào riêng. Khi thêm một trường trao đổi được hỗ trợ, màn yêu cầu chọn khoảng tương ứng, như 7 ngày hoặc 3 tháng. Đó là phạm vi dữ liệu đưa vào phân tích, không phải lịch nhắc hay thời gian chạy lại.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể lấy trao đổi khách và trao đổi Circle theo hai khoảng khác nhau không?",
+      "Khoảng 7 ngày trong trường Trao đổi của Autofly dùng để lấy dữ liệu hay lên lịch?"
+    ]
+  },
+  {
+    "id": "vi-6329",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao hai mẫu AutoFly trên cùng hồ sơ không có cùng công tắc kỹ năng?",
+    "answerVi": "Màn cấu hình chỉ hiện các kỹ năng mẫu đó hỗ trợ, có thể gồm cập nhật Timeline, phân nhóm, sửa hồ sơ, gắn thẻ hoặc duyệt. Không suy rằng mọi mẫu có đủ lựa chọn chỉ vì chạy trên cùng khách hàng.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao mẫu này có cập nhật Timeline mà mẫu kia không có?",
+      "Danh sách kỹ năng Autofly phụ thuộc loại mẫu hay chỉ phụ thuộc hồ sơ đang mở?"
+    ]
+  },
+  {
+    "id": "vi-6330",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Trạng thái",
+    "questionVi": "Thẻ kết quả mẫu AutoFly hiện Hoàn thành đã đồng nghĩa thông tin khách được sửa chưa?",
+    "answerVi": "Chưa. Hoàn thành có thể là lúc đã nhận được đề xuất. Nếu có trường đề xuất và cần xác nhận, xem lại, chọn trường phù hợp rồi bấm Lưu. Sau đó đối chiếu trạng thái Đã lưu và dữ liệu trên hồ sơ.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Autofly đã phân tích xong nhưng hồ sơ chưa đổi, tôi cần kiểm tra bước nào?",
+      "Phân biệt Hoàn thành và Đã lưu ở thẻ chạy AutoFly tại hồ sơ khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6331",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "Bấm Chọn tất cả ở kết quả AutoFly có chọn cả trường giao diện báo hạn chế chỉnh sửa không?",
+    "answerVi": "Không. Chọn tất cả chỉ lấy các trường đủ điều kiện, không bao gồm các trường đã được đánh dấu hạn chế chỉnh sửa. Màn lưu vẫn yêu cầu quyền chỉnh hồ sơ; không coi chọn tất cả là quyền áp dụng mọi đề xuất.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chọn tất cả mà một vài trường đề xuất vẫn không được chọn?",
+      "Trường bị hạn chế có được lưu cùng các trường chọn được khi duyệt đề xuất AutoFly không?"
+    ]
+  },
+  {
+    "id": "vi-6332",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Bỏ qua ở thẻ kết quả AutoFly có hoàn tác thay đổi CRM đã có từ trước không?",
+    "answerVi": "Không. Nút Bỏ qua tại thẻ đề xuất bỏ lựa chọn và giá trị đang chuẩn bị lưu trên màn đó. Nó không phải nút hoàn tác dữ liệu đã lưu và không chứng minh lần chạy bị hủy.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ qua kết quả tại hồ sơ có xóa lịch sử chạy hoặc lùi hồ sơ về cũ không?",
+      "Bỏ qua đề xuất AutoFly có tác dụng lên bản nháp hay dữ liệu đã lưu?"
+    ]
+  },
+  {
+    "id": "vi-6333",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Lịch sử Autofly trên hồ sơ cho biết lần chạy đến từ quy trình nào ở đâu?",
+    "answerVi": "Mở Lịch sử Autofly trên đúng hồ sơ. Dòng lịch sử hiển thị thời gian, mẫu và trạng thái; nếu có thông tin quy trình, cạnh thời gian có nhãn Từ kèm tên quy trình. Rê vào ảnh người chạy để xem tên khi có dữ liệu.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đọc tên quy trình và người chạy một lượt AutoFly của khách ở chỗ nào?",
+      "Nhìn dòng lịch sử Autofly để phân biệt có nguồn từ quy trình bằng dấu hiệu gì?"
+    ]
+  },
+  {
+    "id": "vi-6334",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mở chi tiết một dòng lịch sử AutoFly thấy Không có dữ liệu thì lượt đó chắc chắn thất bại không?",
+    "answerVi": "Không. Một lượt không có danh sách trường thay đổi vẫn có thể không hiển thị đề xuất. Với dòng lỗi, vùng chi tiết ưu tiên lý do lỗi nếu có. Xem nhãn trạng thái và mục cần đối soát thay vì suy kết quả từ chỗ trống.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng Lịch sử Autofly trống đề xuất có nghĩa thực thi lỗi không?",
+      "Nơi nào để phân biệt lý do thất bại với trường hợp không có trường cần đổi?"
+    ]
+  },
+  {
+    "id": "vi-6335",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm Chạy lại trên dòng lỗi trong Lịch sử Autofly và thấy báo thành công, có thể kết luận đã sửa hồ sơ không?",
+    "answerVi": "Chưa. Thông báo xác nhận thao tác Chạy lại đã được tiếp nhận, không phải kết quả chạy lại. Mở lại lịch sử, kiểm tra trạng thái và đối chiếu trường hoặc Timeline dự kiến thay đổi trước khi báo thành công.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy lại lượt lỗi AutoFly có bắt đầu xử lý hay xác nhận luôn kết quả?",
+      "Nhận thông báo sau bấm biểu tượng chạy lại, còn phải kiểm tra bản ghi nào?"
+    ]
+  },
+  {
+    "id": "vi-6336",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Ở đâu có nút Phân tích 5 Whys trên hồ sơ khách và có hiện ở mọi dòng Timeline không?",
+    "answerVi": "Trong tab Thảo luận của hồ sơ có AutoFly, nút Phân tích 5 Whys có trên các trao đổi thường còn hợp lệ, không phải mọi dòng nhật ký. Khi AI hoặc hạn mức đang tải, chờ tải xong; thao tác cũng cần AI đã cấu hình và ít nhất một action khả dụng.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao dòng trao đổi này có Phân tích 5 Whys còn dòng lịch sử khác không có?",
+      "Muốn phân tích nguyên nhân từ một bình luận trên hồ sơ, cần tìm nút 5 Whys ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6337",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Trạng thái",
+    "questionVi": "Kết quả 5 Whys đã hiện trong tab Thảo luận thì đồng nghiệp đã thấy chưa?",
+    "answerVi": "Chưa nếu còn nhãn Chỉ mình bạn thấy. Đây là bản xem trước, chưa phải bài đã đăng và có thể mất khỏi màn khi tải lại. Sau khi kiểm tra nội dung, bấm Đăng lên timeline nếu cần chia sẻ trong hồ sơ.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy phân tích 5 Whys trên Timeline cá nhân đã tính là đăng chưa?",
+      "Tải lại hồ sơ trước khi bấm Đăng lên timeline có giữ bản xem trước 5 Whys không?"
+    ]
+  },
+  {
+    "id": "vi-6338",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đăng kết quả 5 Whys lên Timeline có gửi email hay phản hồi Circle cho khách không?",
+    "answerVi": "Không. Thao tác đăng tạo nội dung trao đổi trong hồ sơ, không gửi phản hồi Circle hoặc email phản hồi cho khách. Ô Ý kiến không bắt buộc; nếu điền, nội dung sẽ kèm dưới phần phân tích được đăng.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đăng nhận định 5 Whys có tự báo kết quả cho khách qua Circle không?",
+      "Có phải nhập ý kiến mới đăng được phân tích 5 Whys, và ý kiến hiện ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6339",
+    "moduleNameVi": "Autofly và Marketing Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lỗi khi bấm Đăng lên timeline cho 5 Whys có đồng nghĩa phải chạy lại phân tích không?",
+    "answerVi": "Không nhất thiết. Nếu thẻ kết quả vẫn còn trên màn, thao tác đăng lỗi giữ bản xem trước và hiển thị thông báo. Kiểm tra lỗi rồi thử đăng lại bản đó khi phù hợp; chỉ kết luận bài đã đăng sau khi nhìn thấy nội dung thật trên Timeline.",
+    "tags": [
+      "Autofly",
+      "hồ sơ khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "5 Whys đã có kết quả nhưng đăng thất bại, có thể thử lại bước đăng thay vì tốn thêm lượt không?",
+      "Làm sao xử lý khi bước công bố phân tích lỗi còn bản xem trước vẫn đang mở?"
+    ]
+  },
+  {
+    "id": "vi-6340",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Cài đặt",
+    "questionVi": "Để lập kỳ lương đầu tiên trong Getfly, nên chuẩn bị nguồn dữ liệu nào và tạo bảng ở đâu?",
+    "answerVi": "Rà nhân viên đã gắn hồ sơ nhân sự và thuộc đúng phòng, hợp đồng có hiệu lực và bậc lương gắn trong hợp đồng, ca làm và số công kỳ, rồi mới kiểm tra các khoản phụ cấp và hoàn ứng. Vào Nhân sự → Lương thưởng → Bảng lương, chọn Thêm, điền tên, phòng ban và tháng/năm. Sau khi lưu, mở chi tiết và rà một dòng trước khi gửi hoặc chốt.",
+    "tags": [
+      "bang-luong",
+      "bat-dau",
+      "thiet-lap"
+    ],
+    "alternativeQuestionsVi": [
+      "Các bước mở Bảng lương và chuẩn bị dữ liệu trước khi tạo kỳ mới là gì?",
+      "Cần thiết lập gì ở hồ sơ, ca và hợp đồng trước khi thêm bảng lương Getfly?"
+    ]
+  },
+  {
+    "id": "vi-6341",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn Tất cả ở ô Phòng ban của bảng lương có áp dụng cho các phòng được tạo về sau không?",
+    "answerVi": "Ô Tất cả trên biểu mẫu mở rộng thành danh sách những phòng đang có trong bộ chọn tại lúc lưu. Đây là danh sách phòng cụ thể, không phải một quy tắc tự mở rộng khi có thêm phòng. Sau khi tổ chức tạo phòng mới, rà lại danh sách phòng của kỳ cần tính trước khi kết luận tất cả đã được đưa vào bảng.",
+    "tags": [
+      "bang-luong",
+      "phong-ban",
+      "pham-vi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn mọi phòng khi tạo bảng lương có tự kéo phòng mới vào các kỳ đã tạo không?",
+      "Nút Tất cả phòng ban lưu một lựa chọn động hay danh sách cụ thể?"
+    ]
+  },
+  {
+    "id": "vi-6342",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thêm một người ở mục Người tham gia của bảng lương có tạo dòng lương cho người đó không?",
+    "answerVi": "Không. Người tham gia là danh sách liên quan của bảng lương. Dòng lương khi lập bảng được lấy từ nhân viên đủ điều kiện trong các phòng ban đã chọn, không phải người được thêm ở ô Người tham gia. Muốn có dòng lương, kiểm tra phòng, hồ sơ nhân sự và quyền/điều kiện hiển thị của dòng.",
+    "tags": [
+      "bang-luong",
+      "nguoi-tham-gia",
+      "pham-vi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn kế toán làm Người tham gia có tự đưa lương của kế toán vào bảng không?",
+      "Người tham gia khác người được tính lương ở nguồn danh sách nào?"
+    ]
+  },
+  {
+    "id": "vi-6343",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi mới tạo bảng lương, mọi dòng nhân viên được tạo có hiện mặc định không?",
+    "answerVi": "Không. Với những người đủ điều kiện để tạo dòng, hồ sơ Đang làm việc hoặc Thử việc được bật hiển thị mặc định. Các trạng thái còn lại không mặc nhiên hiện, dù có thể đã có dòng. Trước khi thêm lại, kiểm tra Cài đặt hiển thị của đúng phòng và kỳ.",
+    "tags": [
+      "bang-luong",
+      "hien-thi",
+      "trang-thai-nhan-su"
+    ],
+    "alternativeQuestionsVi": [
+      "Có dòng lương nhưng vừa lập bảng không thấy nhân viên, trạng thái hồ sơ ảnh hưởng thế nào?",
+      "Nhân viên nào được bật Hiển thị mặc định ngay khi sinh dòng lương?"
+    ]
+  },
+  {
+    "id": "vi-6344",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa một bảng lương có chỉ xóa tên bảng hay cả chi tiết lương của các phòng trong kỳ?",
+    "answerVi": "Getfly đánh dấu bảng và các dòng lương thuộc phòng của bảng trong đúng tháng/năm không còn hiệu lực. Đây không phải thao tác chỉ đổi tên hay ẩn một người. Trước khi xóa, đối chiếu kỳ, phòng và xuất bản đối soát cần lưu; không mặc định rằng lập lại bảng sẽ giữ số đã nhập hoặc trạng thái chốt.",
+    "tags": [
+      "bang-luong",
+      "xoa",
+      "bang-luong"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa đầu bảng có làm các dòng lương của kỳ biến mất khỏi tra cứu thường không?",
+      "Cần kiểm tra phạm vi nào trước khi xóa bảng lương đã lập?"
+    ]
+  },
+  {
+    "id": "vi-6345",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Dòng ghi Nhân viên đã chốt trên bảng lương đã Hoàn thành chưa?",
+    "answerVi": "Hai nhãn là hai bước khác nhau. Nhân viên đã chốt là trạng thái người nhận đã xác nhận phiếu được gửi. Hoàn thành là kết quả chốt lương của người có thẩm quyền hoặc quy trình chốt áp dụng. Sau khi nhân viên xác nhận, mở đúng dòng và rà các số trước khi chốt; trạng thái xác nhận không đồng nghĩa đã thanh toán.",
+    "tags": [
+      "bang-luong",
+      "chot-luong",
+      "xac-nhan"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên bấm xác nhận có thay luôn bước chốt cuối của Nhân sự không?",
+      "Vì sao dòng đã có xác nhận của nhân viên vẫn chưa mang trạng thái Hoàn thành?"
+    ]
+  },
+  {
+    "id": "vi-6346",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao sau khi sửa phiếu lương đã gửi lại thấy nhãn Cần gửi lại thay vì Chưa gửi?",
+    "answerVi": "Luồng lưu sửa dòng đưa trạng thái về chờ gửi để có thể gửi phiên bản mới. Nếu dòng còn ghi nhận từng được gửi, giao diện hiển thị Cần gửi lại thay cho Chưa gửi. Kiểm tra số mới, sau đó dùng Gửi lại nếu cần gửi phiên bản đã chỉnh; bản cũ đã gửi không tự biến thành bản mới.",
+    "tags": [
+      "bang-luong",
+      "chot-luong",
+      "gui-lai"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa một khoản trên phiếu lương khiến trạng thái Đã gửi đổi thành Cần gửi lại là vì sao?",
+      "Cần gửi lại trên màn lương có phân biệt với phiếu chưa từng gửi không?"
+    ]
+  },
+  {
+    "id": "vi-6347",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền gửi bảng lương nhưng không thấy nút gửi theo một phòng, cần xem điều kiện nào?",
+    "answerVi": "Nút gửi theo phòng chỉ hiện khi màn xác định có quyền gửi và trong phòng đang hiển thị có ít nhất một dòng ở trạng thái chờ gửi. Nếu các dòng đang là Đã gửi, đã xác nhận hoặc Hoàn thành, hãy kiểm tra từng dòng; với dòng Đã gửi, màn chi tiết cá nhân có thể có Gửi lại. Đừng dựa riêng vào việc thiếu nút để kết luận bị mất quyền.",
+    "tags": [
+      "bang-luong",
+      "gui-luong",
+      "phan-quyen"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao có quyền gửi lương nhưng biểu tượng gửi chỉ xuất hiện ở một số phòng ban?",
+      "Khi nào mới thấy nút Gửi lương phòng ban trên chi tiết bảng lương?"
+    ]
+  },
+  {
+    "id": "vi-6348",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm Gửi lại một phiếu lương đang Đã gửi có chuyển thành trạng thái Nhân viên đã chốt không?",
+    "answerVi": "Không. Gửi lại gửi một phiếu đính kèm mới vào trao đổi của dòng và ghi nhận thao tác gửi. Nó không xác nhận thay người nhận; trạng thái ở bước Đã gửi không tự chuyển sang Nhân viên đã chốt. Nếu cần xác nhận, kiểm tra trạng thái và lịch sử của đúng nhân viên sau khi họ thao tác.",
+    "tags": [
+      "bang-luong",
+      "gui-luong",
+      "xac-nhan"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi lại bảng lương có đồng nghĩa người nhận đã xác nhận số mới không?",
+      "Đã gửi lần hai có tự lên bước xác nhận của nhân viên?"
+    ]
+  },
+  {
+    "id": "vi-6349",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Gửi phiếu lương trong Getfly có nghĩa một email đã phát tới hộp thư nhân viên không?",
+    "answerVi": "Không nên coi hai việc là một. Thao tác gửi phiếu trong màn lương tạo tệp của đúng nhân viên, đăng vào luồng trao đổi của dòng, gắn người nhận và ghi nhận đã gửi trong Getfly. Kiểm tra lịch sử gửi và tệp trong Getfly; trạng thái đó tự nó không chứng minh email đã được giao.",
+    "tags": [
+      "bang-luong",
+      "gui-luong",
+      "trao-doi"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xác nhận phiếu lương đã gửi thì xem trao đổi của dòng hay hộp email?",
+      "Nút Gửi bảng lương gửi tệp vào đâu và có xác nhận email phát thành công không?"
+    ]
+  },
+  {
+    "id": "vi-6350",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đã nhập Tự động chốt lương sau khi gửi, sao qua số giờ đó phiếu vẫn chưa Hoàn thành?",
+    "answerVi": "Ô này là cấu hình số giờ, không phải xác nhận việc chốt sẽ chạy. Trong bản đối chiếu, lịch mặc định của ứng dụng không gọi chức năng tự chốt này. Nếu môi trường có bật luồng tương ứng, nó xét kỳ tháng trước, bỏ dòng chờ gửi hoặc đã hoàn thành và tính từ lần gửi được ghi gần nhất. Dùng trạng thái Hoàn thành và lịch sử chốt để xác nhận thay vì chỉ nhìn số giờ đã nhập.",
+    "tags": [
+      "bang-luong",
+      "tu-chot",
+      "lich-chay"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài 24 giờ tự khóa lương có bảo đảm bảng sẽ được chốt đúng sau 24 giờ không?",
+      "Luồng tự chốt lương xét kỳ nào và dựa vào lần gửi nào?"
+    ]
+  },
+  {
+    "id": "vi-6351",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Cài đặt",
+    "questionVi": "Công chuẩn của người có hai hợp đồng trong tháng sửa theo tổng hay sửa từng hợp đồng?",
+    "answerVi": "Mở chi tiết dòng → Công chuẩn. Bảng sửa hiển thị theo từng hợp đồng: điền số công chuẩn cho đúng hợp đồng, số tổng tự cộng các dòng và giá trị âm không được giữ ở ô nhập. Ví dụ đặt 8 công cho hợp đồng đầu và 14 cho hợp đồng sau thì tổng hiển thị là 22. Kiểm tra lại phân bổ, không chỉ số tổng.",
+    "tags": [
+      "bang-luong",
+      "cong-chuan",
+      "hop-dong"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa Công chuẩn 22 ngày khi có hai hợp đồng thì điền ở một ô chung được không?",
+      "Bảng công chuẩn trên lương cộng số ngày của từng hợp đồng ra sao?"
+    ]
+  },
+  {
+    "id": "vi-6352",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi thêm hợp đồng mới, bấm Cập nhật giữ nguyên công mà hợp đồng ấy vẫn 0 công, vì sao?",
+    "answerVi": "Giữ nguyên công giữ dữ liệu chính thức, thử việc và công chuẩn đã lưu theo từng hợp đồng. Hợp đồng mới chưa có công tương ứng trong dòng cũ có thể bắt đầu ở 0. Nếu muốn lấy lại dữ liệu chấm công đúng kỳ, dùng Cập nhật làm mới công rồi kiểm tra từng hợp đồng; nếu có số chỉnh tay cần giữ, lưu lại để so trước khi làm mới.",
+    "tags": [
+      "bang-luong",
+      "cong-chuan",
+      "tinh-lai"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại lương giữ nguyên công có tự chia số cũ sang hợp đồng mới không?",
+      "Vì sao hợp đồng mới hiện giá trị 0 khi tôi chỉ cập nhật giữ nguyên công?"
+    ]
+  },
+  {
+    "id": "vi-6353",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Công chuẩn của một hợp đồng là 0 thì các ngày làm thực tế của hợp đồng đó có được nhân vào lương theo công không?",
+    "answerVi": "Không trong phép tính này. Getfly chỉ cộng phần lương theo công của hợp đồng nếu công chuẩn của chính hợp đồng đó lớn hơn 0. Có công thực tế nhưng ô chuẩn của hợp đồng bằng 0 thì trước hết đối chiếu phân bổ công theo hợp đồng, ca và kỳ. Không dùng số công chuẩn của hợp đồng khác để tự suy ra kết quả.",
+    "tags": [
+      "bang-luong",
+      "cong-chuan",
+      "luong-theo-cong"
+    ],
+    "alternativeQuestionsVi": [
+      "Có công thực tế nhưng lương theo công không tăng khi chuẩn hợp đồng bằng 0 là do đâu?",
+      "Lương theo công có bỏ qua đúng hợp đồng có công chuẩn bằng 0 không?"
+    ]
+  },
+  {
+    "id": "vi-6354",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Lương theo ngày công Getfly có đưa cả P3 vào mức lương nhân với công không?",
+    "answerVi": "Mức của từng hợp đồng dùng cho phép tính theo công là (P1 theo vị trí + P2 theo năng lực) × tỷ lệ hưởng trên hợp đồng. P3 được lưu riêng làm cơ sở cho khoản hiệu quả. Ví dụ P1 + P2 là 12 triệu, tỷ lệ hưởng 85%, thì mức dùng cho công của hợp đồng là 10,2 triệu trước bước quy đổi công; chưa cộng P3.",
+    "tags": [
+      "bang-luong",
+      "p1-p2",
+      "p3"
+    ],
+    "alternativeQuestionsVi": [
+      "P3 có nằm trong lương chuẩn dùng nhân số công của từng hợp đồng không?",
+      "Tỷ lệ hưởng hợp đồng nhân P1 và P2 ở bước nào khi tính lương theo công?"
+    ]
+  },
+  {
+    "id": "vi-6355",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bậc lương mới có giá trị nhưng P1/P2 của tháng vẫn bằng 0, cần kiểm tra ngày nào?",
+    "answerVi": "Kiểm tra đúng bảng/bậc lương được gắn vào hợp đồng và khoảng hiệu lực của bảng bậc lương. Luồng lấy P1, P2, P3 của kỳ yêu cầu bảng được gắn còn hiệu lực và phủ từ đầu đến hết tháng, sau đó mới đối chiếu bậc cụ thể. Nếu bảng mới bắt đầu giữa tháng hoặc không tìm thấy bậc khớp, nguồn này trả giá trị mặc định 0.",
+    "tags": [
+      "bang-luong",
+      "bac-luong",
+      "hieu-luc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao bậc lương bắt đầu ngày 15 không cấp P1 P2 cho bảng lương tháng đó?",
+      "Luồng lấy P1/P2 yêu cầu bậc trên hợp đồng và bảng hiệu lực đủ cả tháng thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6356",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Lương cơ bản lấy từ đâu khi một nhân viên có hai hợp đồng giao với tháng?",
+    "answerVi": "Trong nhánh này, Lương cơ bản lấy trên hợp đồng cuối theo thứ tự ngày hiệu lực của các hợp đồng còn hợp lệ giao với kỳ. Nó khác mức lương P1/P2 tổng hợp theo công chuẩn từng hợp đồng. Khi đối chiếu khoản lấy Lương cơ bản làm căn cứ, xem hợp đồng sau cùng thay vì lấy trung bình hai mức.",
+    "tags": [
+      "bang-luong",
+      "luong-co-ban",
+      "hop-dong"
+    ],
+    "alternativeQuestionsVi": [
+      "Có nhiều hợp đồng trong tháng thì Lương cơ bản là mức bình quân hay mức của hợp đồng sau?",
+      "Lương cơ bản trên dòng lương có cùng phép gộp như lương theo công không?"
+    ]
+  },
+  {
+    "id": "vi-6357",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Phụ cấp ăn trưa dùng đủ số công trên phiếu hay gạt ngày phép và công tác ra khỏi phép tính?",
+    "answerVi": "Phần ăn trưa tự tính chỉ xét hợp đồng có áp dụng khoản này. Getfly cộng công chính thức và thử việc, trừ công nghỉ phép năm và công tác của hợp đồng, chia tổng công chuẩn của tháng rồi giới hạn tỷ lệ từ 0 đến 100%. Ví dụ mức 1,2 triệu, 20 công gồm 1 phép và 1 công tác trên 24 công chuẩn thì số tính là 900.000 đồng. Đây là số phụ cấp trong phần mềm, không phải ngưỡng miễn thuế.",
+    "tags": [
+      "bang-luong",
+      "phu-cap",
+      "an-trua"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai công đi công tác và nghỉ phép có tính vào công ăn trưa trên bảng lương không?",
+      "Phụ cấp ăn trưa dựa trên số công nào và có vượt mức tháng không?"
+    ]
+  },
+  {
+    "id": "vi-6358",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Phụ cấp xăng xe và ăn trưa có cùng bị chặn ở đúng mức phụ cấp tháng không?",
+    "answerVi": "Không nên mặc định giống nhau. Cả hai đều lấy công thường sau khi bỏ phần nghỉ phép năm và công tác, chia công chuẩn của tháng theo hợp đồng áp dụng. Riêng ăn trưa chặn tỷ lệ từ 0 đến 100%; nhánh xăng xe trong bản đối chiếu không chặn ở 100%. Ví dụ 22 công hợp lệ trên 20 công chuẩn cho tỷ lệ xăng 110%, còn ăn trưa tối đa 100%.",
+    "tags": [
+      "bang-luong",
+      "phu-cap",
+      "xang-xe"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao xăng xe có thể cao hơn mức thiết lập khi công thực tế vượt công chuẩn?",
+      "Cùng tỷ lệ 22 trên 20 công, phụ cấp ăn trưa và xăng xe có thay thế cho nhau không?"
+    ]
+  },
+  {
+    "id": "vi-6359",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Cùng một phụ cấp cố định được gắn ở hai hợp đồng trong kỳ có hưởng hai lần không?",
+    "answerVi": "Không ở nhóm phụ cấp khác dạng cố định. Getfly tập hợp những khoản còn hiệu lực từ các hợp đồng và loại trùng cùng danh mục phụ cấp. Một khoản cố định khớp lấy mức cấu hình đúng một lần. Loại theo công thì tính phần công của từng hợp đồng có khoản đó, nên không thể lấy quy tắc của loại cố định để suy ra số theo công.",
+    "tags": [
+      "bang-luong",
+      "phu-cap",
+      "co-dinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai hợp đồng cùng mang một mã phụ cấp cố định thì bảng lương ghi một hay hai khoản?",
+      "Phụ cấp cố định được cộng theo số hợp đồng hay theo danh mục duy nhất?"
+    ]
+  },
+  {
+    "id": "vi-6360",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Phụ cấp khác nhập tay có mất khi bấm tính lại bảng lương không?",
+    "answerVi": "Khoản đúng loại Nhập tay lấy lại số đã lưu của cùng phụ cấp trên dòng, nếu khoản đó vẫn thuộc cấu hình áp dụng. Nếu mới xuất hiện và chưa có giá trị cũ, mặc định là 0. Khoản dạng Cố định và Theo công không dùng cơ chế giữ số nhập tay này.",
+    "tags": [
+      "bang-luong",
+      "phu-cap",
+      "nhap-tay"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật lại dòng lương có giữ số phụ cấp nhập tay đã điền ở lần trước không?",
+      "Phụ cấp thêm lần đầu kiểu nhập tay để trống sẽ khởi tạo bằng bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-6361",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Điểm KPI đã thấy trên bản tạm có thể dùng ngay để tính KPI tháng trong bảng lương không?",
+    "answerVi": "Không. Getfly lấy điểm của bản KPI đã chốt phù hợp với nhân viên và kỳ, không lấy số tạm. Với KPI v3, nguồn là tổng điểm theo trọng số của bản chốt. Nếu bản tạm đã có số còn dòng lương chưa khớp, đối chiếu tình trạng chốt KPI rồi tính lại dòng lương theo luồng được phép.",
+    "tags": [
+      "bang-luong",
+      "kpi",
+      "ban-chot"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột KPI tháng trên lương lấy bản KPI tạm hay phiên bản chốt?",
+      "Bảng lương Getfly lấy tổng tỷ lệ thô hay tổng điểm trọng số khi đọc KPI v3?"
+    ]
+  },
+  {
+    "id": "vi-6362",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột tổng tạm ứng của kỳ lương dùng số tiền gốc trên phiếu hay số hoàn của riêng kỳ đó?",
+    "answerVi": "Luồng tính cộng số hoàn ứng của các dòng đúng tháng/năm của người lập phiếu, ở trạng thái Đã duyệt hoặc Hoàn thành. Ví dụ ứng 3 triệu nhưng tháng này có một dòng hoàn đủ điều kiện 1 triệu, tháng sau hoàn 2 triệu, tổng tạm ứng tháng này lấy 1 triệu. Rà tháng hoàn và trạng thái từng dòng, không rà riêng ngày lập phiếu gốc.",
+    "tags": [
+      "bang-luong",
+      "tam-ung",
+      "hoan-ung"
+    ],
+    "alternativeQuestionsVi": [
+      "Ứng một lần rồi trả nhiều kỳ, bảng lương tháng này trừ khoản nào?",
+      "Thấy tổng tạm ứng thấp hơn số đã nhận lúc đầu, Getfly cộng theo các dòng nào?"
+    ]
+  },
+  {
+    "id": "vi-6363",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Tự động hóa",
+    "questionVi": "Sửa một dòng lương có thể làm dòng hoàn ứng của người khác trong cùng bảng chuyển Hoàn thành không?",
+    "answerVi": "Có thể. Khi cập nhật bảng thành công, luồng hoàn ứng rà các nhân viên có dòng còn hiệu lực trong các phòng của bảng và đúng kỳ, không chỉ người vừa sửa. Chỉ các dòng hoàn ứng Đã duyệt đúng kỳ và có người duyệt được xét chuyển. Trước khi cập nhật kỳ đang xử lý hoàn ứng, đối chiếu cả danh sách của bảng chứ không chỉ dòng đang mở.",
+    "tags": [
+      "bang-luong",
+      "hoan-ung",
+      "cap-nhat"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu sửa bảng lương có chốt hoàn ứng theo toàn kỳ hay chỉ theo người vừa cập nhật?",
+      "Sửa lương một người nhưng khoản hoàn ứng của đồng nghiệp cùng bảng đổi trạng thái, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6364",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Thu nhập sau thuế và Tổng tiền thanh toán trên dòng lương có luôn bằng nhau không?",
+    "answerVi": "Không. Trong phép tính của Getfly, Tổng tiền thanh toán lấy Thu nhập sau thuế trừ tổng tiền phạt đã tính của dòng. Ví dụ Thu nhập sau thuế 10 triệu và Tổng tiền phạt 200.000 đồng thì Tổng tiền thanh toán là 9,8 triệu. Khi đối soát, không trừ tiền phạt lần nữa trên số tổng cuối.",
+    "tags": [
+      "bang-luong",
+      "tong-thanh-toan",
+      "tien-phat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã biết thu nhập sau thuế, tính Tổng tiền thanh toán còn trừ khoản nào?",
+      "Vì sao tổng chi trả cuối dòng lương khác thu nhập sau thuế?"
+    ]
+  },
+  {
+    "id": "vi-6365",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hợp đồng chính thức hết hạn tháng trước, chưa thấy hợp đồng mới và chưa ghi nghỉ việc, vì sao báo cáo bảo hiểm chỉ hiện cảnh báo?",
+    "answerVi": "Ở mẫu mới, nếu có hợp đồng phù hợp ở cuối tháng trước nhưng không tìm được hợp đồng phù hợp trong tháng đang xem, bộ gợi ý đưa nhân sự vào cảnh báo hết hạn chưa gia hạn, không tự xếp Báo giảm. Kiểm tra hồ sơ hợp đồng và trạng thái làm việc rồi mới quyết định nhóm của người đó.",
+    "tags": [
+      "bảo hiểm",
+      "mẫu mới",
+      "cảnh báo hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hết hạn hợp đồng nhưng chưa xác nhận nghỉ việc, Getfly có đưa thẳng vào Báo giảm không?",
+      "Cảnh báo hết hợp đồng chưa gia hạn khác với một dòng tự gợi ý Báo giảm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6366",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhân viên đi làm lại trong tháng, hợp đồng cũ còn hiệu lực, vì sao mẫu bảo hiểm vẫn gợi ý Báo tăng?",
+    "answerVi": "Nếu hồ sơ được xác định đi làm lại và có hợp đồng phù hợp trong tháng, mẫu mới gợi ý Báo tăng với lý do Đi làm lại, dù hợp đồng cũ vẫn còn hiệu lực. Ngày gợi ý không sớm hơn đầu tháng báo cáo. Hãy đối chiếu ngày trở lại và hồ sơ hợp đồng trước khi lưu.",
+    "tags": [
+      "bảo hiểm",
+      "báo tăng",
+      "đi làm lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã báo giảm rồi đi làm lại, có cần hợp đồng mới thì Getfly mới gợi ý Báo tăng không?",
+      "Mẫu bảo hiểm xếp người trở lại làm vào Không đổi hay Báo tăng nếu hợp đồng cũ còn hiệu lực?"
+    ]
+  },
+  {
+    "id": "vi-6367",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo báo cáo bảo hiểm mẫu mới mà không chọn Người duyệt thì Getfly chọn ai?",
+    "answerVi": "Mẫu mới mặc định người lập báo cáo là Người duyệt nếu chưa chọn ai khác. Nếu doanh nghiệp muốn một người khác duyệt, chọn người đó trên biểu mẫu trước khi lưu và kiểm tra lại thông tin ở chi tiết báo cáo.",
+    "tags": [
+      "bảo hiểm",
+      "người duyệt",
+      "mặc định"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu bảo hiểm mới có bắt buộc chọn một người khác để duyệt không?",
+      "Tôi bỏ trống Người duyệt trên báo cáo bảo hiểm, hệ thống tự gán ai?"
+    ]
+  },
+  {
+    "id": "vi-6368",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao tôi không thêm được cùng một nhân viên vào cả Không đổi và Thay đổi lương trong một báo cáo bảo hiểm mẫu mới?",
+    "answerVi": "Mỗi hồ sơ nhân sự chỉ được xuất hiện một lần trong bốn nhóm của báo cáo mẫu mới. Getfly kiểm tra cả các dòng đã có ở nhóm khác. Muốn chuyển người sang Thay đổi lương, hãy bỏ dòng người đó khỏi Không đổi rồi thêm vào nhóm đúng.",
+    "tags": [
+      "bảo hiểm",
+      "trùng nhân sự",
+      "chuyển nhóm"
+    ],
+    "alternativeQuestionsVi": [
+      "Một người có thể nằm ở hai nhóm báo cáo bảo hiểm cùng tháng không?",
+      "Muốn chuyển nhân viên từ Không đổi sang Thay đổi lương có phải xóa dòng cũ trước không?"
+    ]
+  },
+  {
+    "id": "vi-6369",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Cấu hình tỷ lệ đóng chỉ bắt đầu giữa tháng thì báo cáo bảo hiểm mẫu mới có tính phần tỷ lệ cho nửa tháng không?",
+    "answerVi": "Không trong phần tiền đóng gợi ý. Getfly tìm cấu hình bao phủ trọn tháng báo cáo, riêng cho người lao động và doanh nghiệp. Nếu thiếu cấu hình hợp lệ cho một bên, tỷ lệ gợi ý bên đó là 0; bên còn lại vẫn được xét độc lập. Đây là cách tính gợi ý của phần mềm, không khẳng định nghĩa vụ đóng thực tế.",
+    "tags": [
+      "bảo hiểm",
+      "tỷ lệ cấu hình",
+      "gợi ý theo tháng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ doanh nghiệp bắt đầu từ giữa tháng, vì sao tiền đóng gợi ý cho doanh nghiệp có thể bằng 0?",
+      "Báo cáo mẫu mới có chia tỷ lệ đóng theo số ngày của từng cấu hình trong tháng không?"
+    ]
+  },
+  {
+    "id": "vi-6370",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Tiền đóng gợi ý làm tròn theo từng khoản bảo hiểm hay sau khi cộng tỷ lệ?",
+    "answerVi": "Getfly cộng các tỷ lệ đã khai cho từng bên, nhân tổng tỷ lệ đó với mức lương đóng, rồi làm tròn số tiền của bên đó đến đơn vị đồng. Không làm tròn từng khoản rồi cộng. Ví dụ minh họa: lương đóng 10.000.005 đồng, tổng tỷ lệ minh họa 8% thì gợi ý 800.000 đồng. Đây không phải tỷ lệ đóng theo quy định.",
+    "tags": [
+      "bảo hiểm",
+      "công thức gợi ý",
+      "làm tròn"
+    ],
+    "alternativeQuestionsVi": [
+      "Công thức gợi ý tiền bảo hiểm có cộng mức đã làm tròn của từng loại trước không?",
+      "Một bên có nhiều tỷ lệ cấu hình, Getfly cộng tỷ lệ trước hay tính tròn mỗi phần tiền trước?"
+    ]
+  },
+  {
+    "id": "vi-6371",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Đổi mức lương đóng nhưng tiền tôi nhập tay không đổi khi một bên chưa có tỷ lệ cấu hình, có đúng không?",
+    "answerVi": "Có. Trong lúc chỉnh dòng ở mẫu mới, nếu tỷ lệ của một bên được trả về là 0 thì giao diện giữ nguyên số tiền của bên đó, không tự ghi đè thành 0. Bên có tỷ lệ khác 0 được tính lại. Phân biệt với dòng gợi ý mới, nơi thiếu cấu hình có thể cho số tiền ban đầu bằng 0.",
+    "tags": [
+      "bảo hiểm",
+      "chỉnh dòng",
+      "giữ tiền nhập tay"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa lương đóng khi tỷ lệ doanh nghiệp là 0 có xóa tiền doanh nghiệp đã nhập không?",
+      "Tại sao đổi mức lương đóng chỉ làm thay đổi số của người lao động mà không đổi số doanh nghiệp?"
+    ]
+  },
+  {
+    "id": "vi-6372",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao số Tham gia bảo hiểm tháng này lớn hơn số Đang làm việc ở đầu báo cáo mẫu mới?",
+    "answerVi": "Hai ô lấy từ các nhóm trong báo cáo, không phải tổng nhân sự toàn doanh nghiệp. Tham gia tháng này = Không đổi + Báo tăng + Thay đổi lương. Đang làm việc trên màn này = Không đổi + Thay đổi lương, không cộng Báo tăng. Ví dụ 8 Không đổi, 2 Báo tăng và 1 Thay đổi lương thì hai ô lần lượt là 11 và 9.",
+    "tags": [
+      "bảo hiểm",
+      "tổng quan",
+      "chỉ tiêu nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Đầu báo cáo bảo hiểm có 11 người tham gia nhưng chỉ 9 đang làm việc, nhóm nào làm lệch?",
+      "Chỉ số Đang làm việc trên báo cáo có cộng nhân sự mới Báo tăng hay không?"
+    ]
+  },
+  {
+    "id": "vi-6373",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Gõ tên một nhân viên ở chi tiết báo cáo bảo hiểm mẫu mới có tính lại số tổng ở đầu báo cáo không?",
+    "answerVi": "Không. Ô tìm kiếm chỉ thu hẹp dòng nhân sự đang hiển thị trong tab. Các số tổng ở đầu trang và số cạnh tên nhóm vẫn phản ánh cả báo cáo đã lưu. Muốn đối chiếu riêng một người, đọc dòng của họ; đừng dùng số tổng ở đầu trang như kết quả đã lọc.",
+    "tags": [
+      "bảo hiểm",
+      "tìm kiếm",
+      "phạm vi tổng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao tôi lọc còn một người mà tổng đóng trên đầu báo cáo bảo hiểm không đổi?",
+      "Tìm kiếm trong chi tiết bảo hiểm có đổi số đếm của các tab không?"
+    ]
+  },
+  {
+    "id": "vi-6374",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Có thể đổi báo cáo bảo hiểm mẫu cũ sang mẫu mới bằng cách mở sửa rồi lưu lại không?",
+    "answerVi": "Không. Phiên bản được giữ theo báo cáo đã tạo; thao tác sửa không chuyển mẫu cũ thành mẫu mới. Hai mẫu dùng các nhóm dữ liệu khác nhau. Trước khi lập bản khác, kiểm tra tháng/năm đã có báo cáo hay chưa, vì lập mẫu mới vẫn kiểm tra trùng kỳ.",
+    "tags": [
+      "bảo hiểm",
+      "mẫu cũ",
+      "mẫu mới"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa báo cáo bảo hiểm cũ có tự chuyển từ các bảng BHXH, BHYT, BHTN sang bốn nhóm mới không?",
+      "Mở lại một hồ sơ bảo hiểm phiên bản cũ rồi bấm lưu có nâng lên mẫu mới không?"
+    ]
+  },
+  {
+    "id": "vi-6375",
+    "moduleNameVi": "Quản lý phúc lợi nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi thêm một bản ghi Phúc lợi, Getfly cần nhập thông tin gì trước khi lưu?",
+    "answerVi": "Biểu mẫu yêu cầu tên phúc lợi, phòng ban, chức vụ, thời gian thực hiện từ ngày đến ngày và tổng chi phí thực tế. Ngày kết thúc thực hiện không được trước ngày bắt đầu. Đây là dữ liệu cho một bản ghi quản lý phúc lợi, không phải thao tác lập bảng lương.",
+    "tags": [
+      "phúc lợi",
+      "trường bắt buộc",
+      "thời gian thực hiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Mới tạo phúc lợi mà chỉ điền tên và ghi chú thì thiếu các trường nào?",
+      "Muốn lập phúc lợi, ngày dự kiến có thay cho hai ngày thực hiện bắt buộc không?"
+    ]
+  },
+  {
+    "id": "vi-6376",
+    "moduleNameVi": "Quản lý phúc lợi nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tổng chi phí thực tế của chương trình Phúc lợi là chi phí từng người hay tổng số nhập cho cả chương trình?",
+    "answerVi": "Đây là một số tiền nhập cho cả bản ghi Phúc lợi. Biểu mẫu lấy đúng số bạn nhập ở Tổng chi phí thực tế; không tự chia cho nhân viên hoặc nhân thêm theo số người trong phòng ban. Nếu muốn theo dõi suất hỗ trợ, đừng dùng riêng ô tổng chi phí để suy ra số tiền mỗi người nhận.",
+    "tags": [
+      "phúc lợi",
+      "tổng chi phí",
+      "phạm vi"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô chi phí thực tế của Phúc lợi có tự nhân theo số người trong phòng ban không?",
+      "Điền 1 triệu cho chương trình phúc lợi có phải đang khai mỗi người 1 triệu không?"
+    ]
+  },
+  {
+    "id": "vi-6377",
+    "moduleNameVi": "Quản lý phúc lợi nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Chuyển phúc lợi từ Đang thực hiện sang Tạm dừng có xóa hồ sơ và chi phí đã nhập không?",
+    "answerVi": "Không. Tạm dừng là một trạng thái của bản ghi. Thao tác đổi trạng thái riêng chỉ đổi trường trạng thái, không xóa hồ sơ hay số tiền đã nhập. Xóa là thao tác khác. Có thể kiểm tra lại chi tiết sau khi cập nhật để xác nhận trạng thái mới.",
+    "tags": [
+      "phúc lợi",
+      "trạng thái",
+      "tạm dừng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạm dừng Phúc lợi có làm mất thông tin kỳ và tổng chi phí không?",
+      "Chọn Tạm dừng và Xóa ở Phúc lợi có phải cùng một kết quả không?"
+    ]
+  },
+  {
+    "id": "vi-6378",
+    "moduleNameVi": "Quản lý phúc lợi nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tìm nội dung ghi chú trong danh sách Phúc lợi không hiện kết quả, ô tìm kiếm tra theo trường nào?",
+    "answerVi": "Tìm kiếm mặc định của danh sách Phúc lợi tra theo tên bản ghi, không tra toàn văn ghi chú. Hãy gõ một phần tên chương trình, sau đó mở chi tiết để xem ghi chú, thời gian thực hiện và chi phí.",
+    "tags": [
+      "phúc lợi",
+      "tìm kiếm",
+      "tên chương trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao gõ chữ trong ghi chú phúc lợi vào ô tìm không thấy chương trình?",
+      "Danh sách Phúc lợi tìm theo tên hay theo mô tả của bản ghi?"
+    ]
+  },
+  {
+    "id": "vi-6379",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Tại sao chia đều 1 triệu tiền khen thưởng cho 3 người có thể báo không chia được dù màn hình hiện số làm tròn?",
+    "answerVi": "Mẫu khen thưởng mới kiểm tra phần chia bằng phép chia chính xác tới tối đa 6 chữ số thập phân, không tự dồn phần lẻ cho người cuối. 1.000.000 chia 3 không biểu diễn chính xác trong giới hạn đó. Nếu cần giữ nguyên tổng, chọn chia tùy chỉnh và nhập từng phần sao cho cộng đúng 1.000.000 đồng.",
+    "tags": [
+      "khen thưởng",
+      "chia đều",
+      "độ chính xác"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly có tự làm tròn phần chia đều 1.000.000 cho 3 người rồi bù phần lẻ không?",
+      "Chia đều khen thưởng báo lỗi số tiền lẻ, xử lý thế nào mà không thay đổi tổng?"
+    ]
+  },
+  {
+    "id": "vi-6380",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Khen thưởng Tập thể chọn Chia đều thì Getfly chia tổng cho số phòng hay chia tiền của từng phòng cho người trong phòng?",
+    "answerVi": "Bạn khai quỹ thưởng của từng phòng; hệ thống kiểm tra tổng các phòng bằng tổng phiếu. Chia đều áp dụng bên trong mỗi phòng theo số người hợp lệ được chọn. Ví dụ phòng A có 600.000 đồng cho 2 người và phòng B có 400.000 đồng cho 4 người, mỗi người nhận lần lượt 300.000 hoặc 100.000 theo phòng, không chia 1 triệu đều cho 6 người.",
+    "tags": [
+      "khen thưởng",
+      "tập thể",
+      "quỹ từng phòng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chia đều tập thể có cho hai phòng ngân sách khác nhau không?",
+      "Mỗi người trong phiếu khen thưởng theo phòng nhận bình quân cả công ty hay theo số tiền của phòng mình?"
+    ]
+  },
+  {
+    "id": "vi-6381",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Chia tùy chỉnh khen thưởng tập thể, tổng toàn phiếu đã đúng nhưng từng phòng chưa khớp thì lưu được không?",
+    "answerVi": "Không. Getfly kiểm tra tổng tiền từng người trong mỗi phòng phải đúng tiền của phòng đó, và tổng tiền các phòng phải bằng tổng phiếu. Ví dụ chuyển thừa 100.000 ở A sang bù thiếu 100.000 ở B có thể làm tổng phiếu đúng nhưng vẫn không vượt qua kiểm tra từng phòng.",
+    "tags": [
+      "khen thưởng",
+      "tập thể",
+      "chia tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tiền thưởng phòng A dư và phòng B thiếu cùng số, Getfly có chỉ so tổng cuối không?",
+      "Vì sao chi tùy chỉnh khớp tổng phiếu nhưng vẫn báo lệch tiền thưởng của phòng?"
+    ]
+  },
+  {
+    "id": "vi-6382",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn phòng ban cha để khen thưởng tập thể có tự thêm nhân viên phòng ban con không?",
+    "answerVi": "Không. Danh sách thêm sẵn chỉ lấy nhân viên đang làm việc trực thuộc đúng phòng đã chọn, không lấy phòng con. Muốn thưởng cho người ở phòng con, chọn phòng con làm đối tượng riêng rồi kiểm tra danh sách người nhận. Khi sửa, một người đã có sẵn trên phiếu có thể giữ tại phòng đã lưu dù nay đã chuyển phòng.",
+    "tags": [
+      "khen thưởng",
+      "tập thể",
+      "phòng ban con"
+    ],
+    "alternativeQuestionsVi": [
+      "Khen thưởng tập thể cho phòng cấp trên có bao gồm người ở phòng con không?",
+      "Sao chọn phòng ban cha mà không thấy nhân viên của bộ phận bên dưới trong danh sách thưởng?"
+    ]
+  },
+  {
+    "id": "vi-6383",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hai tài khoản khác nhau gắn cùng một hồ sơ nhân sự có được nhận thưởng hai dòng trong một phiếu không?",
+    "answerVi": "Không. Kiểm tra trùng dựa trên hồ sơ nhân sự, không chỉ tên đăng nhập. Nếu hai tài khoản cùng liên kết một người, chỉ giữ một dòng nhận cho hồ sơ đó. Với phiếu tập thể, quy tắc kiểm tra cũng chạy qua danh sách nhân sự của các phòng.",
+    "tags": [
+      "khen thưởng",
+      "trùng nhân sự",
+      "tài khoản"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai tên tài khoản khác nhau vẫn báo trùng người nhận thưởng vì sao?",
+      "Một nhân sự xuất hiện qua hai tài khoản có được ghi hai dòng thưởng trong một phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-6384",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi phiếu khen thưởng từ Cá nhân sang Tập thể có giữ danh sách người vừa chọn không?",
+    "answerVi": "Không. Giao diện xóa danh sách cá nhân và danh sách phòng ban cũ khi đổi loại đối tượng. Bạn cần chọn lại đối tượng theo hình thức mới. Nếu còn cần danh sách cũ để đối chiếu, lưu lại trước khi đổi; thay đổi này đang ở biểu mẫu, chỉ có hiệu lực sau khi lưu.",
+    "tags": [
+      "khen thưởng",
+      "đổi đối tượng",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển loại đối tượng trên phiếu thưởng có tự chuyển các cá nhân đã chọn sang phòng ban của họ không?",
+      "Vì sao đổi sang Tập thể thì danh sách người nhận thưởng vừa nhập bị mất?"
+    ]
+  },
+  {
+    "id": "vi-6385",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nếu kỳ chi thưởng đổi ở bước Ban hành, Getfly có để lại dấu vết của kỳ cũ không?",
+    "answerVi": "Có. Khi lần phê duyệt cuối thay kỳ lương hoặc ngày chi so với phiếu, nhật ký hoạt động ghi cả mốc trước và mốc sau. Nếu cần giải thích vì sao khoản thưởng chuyển kỳ, xem lịch sử Ban hành thay vì chỉ đọc kỳ hiện tại của phiếu.",
+    "tags": [
+      "khen thưởng",
+      "ban hành",
+      "nhật ký"
+    ],
+    "alternativeQuestionsVi": [
+      "Tôi có xem được ngày chi thưởng trước và sau khi người duyệt cuối đổi lúc Ban hành không?",
+      "Kỳ lương trên phiếu khen thưởng bị dời ở bước cuối, kiểm tra dấu vết thay đổi ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-6386",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi lập phiếu tạm ứng lương theo phần trăm, Getfly lấy lương chính thức từ tháng nào?",
+    "answerVi": "Getfly dùng tháng của Ngày tạm ứng để tìm hợp đồng phù hợp bao phủ trọn tháng và tính lương chính thức theo P1 + P2 trong luồng này. Không lấy tháng của từng dòng hoàn ứng. Nếu không tìm được hợp đồng bao phủ tháng, số gợi ý có thể là 0. Kiểm tra ngày tạm ứng và hồ sơ hợp đồng trước.",
+    "tags": [
+      "tạm ứng lương",
+      "lương chính thức",
+      "ngày tạm ứng"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày tạm ứng tháng 7, hoàn ứng từ tháng 8 thì số lương làm nền lấy tháng 7 hay 8?",
+      "Vì sao đổi Ngày tạm ứng làm lương chính thức gợi ý trên phiếu thay đổi?"
+    ]
+  },
+  {
+    "id": "vi-6387",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Công thức tính",
+    "questionVi": "Tạm ứng 3 triệu, lương chính thức 10 triệu, điền hoàn ứng 10% thì một kỳ phải nhập 300.000 hay 1 triệu?",
+    "answerVi": "Nếu dùng phần trăm trên dòng hoàn ứng, Getfly đối chiếu theo lương chính thức, không theo số tiền được ứng. Với 10% của 10 triệu, số tiền dòng phải là 1 triệu. Sau đó cộng các dòng để bảo đảm tổng hoàn ứng bằng 3 triệu đã xin ứng.",
+    "tags": [
+      "tạm ứng lương",
+      "tỷ lệ hoàn ứng",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ hoàn ứng tính trên khoản đã ứng hay trên lương chính thức của phiếu?",
+      "Điền hoàn ứng 10% kèm số tiền 300.000 trên phiếu ứng 3 triệu nhưng lương 10 triệu, vì sao báo lệch?"
+    ]
+  },
+  {
+    "id": "vi-6388",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng lịch hoàn ứng 2,9 triệu có lưu với phiếu tạm ứng 3 triệu không?",
+    "answerVi": "Không. Tổng tiền của các dòng hoàn ứng phải bằng tiền tạm ứng. Với phiếu ứng 3 triệu, lịch 2,9 triệu thiếu 100.000 đồng nên Getfly không cho lưu. Chỉnh số tiền hoặc số kỳ cho khớp; không để thiếu rồi chờ phần mềm tự bổ sung.",
+    "tags": [
+      "tạm ứng lương",
+      "tổng hoàn ứng",
+      "kiểm tra số tiền"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch hoàn ứng ít hơn số tiền ứng một phần có được lưu tạm không?",
+      "Getfly tự thêm phần còn thiếu vào kỳ cuối hay bắt tổng hoàn ứng bằng số tiền ứng?"
+    ]
+  },
+  {
+    "id": "vi-6389",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thể lên hai dòng hoàn ứng vào hai ngày khác nhau trong cùng một tháng không?",
+    "answerVi": "Không trên cùng một phiếu. Phiếu xét kỳ hoàn ứng theo tháng và năm, không coi hai ngày khác nhau trong tháng là hai kỳ riêng. Gộp tiền hoàn ứng vào một dòng tháng đó hoặc chuyển một dòng sang tháng khác phù hợp.",
+    "tags": [
+      "tạm ứng lương",
+      "trùng tháng",
+      "hoàn ứng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai kỳ hoàn ứng cùng tháng nhưng khác ngày có bị coi là trùng không?",
+      "Vì sao không thêm được dòng hoàn ứng thứ hai vào tháng đã có trên phiếu?"
+    ]
+  },
+  {
+    "id": "vi-6390",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Phân quyền",
+    "questionVi": "Người có quyền sửa phiếu của người khác có tự xem được lương chính thức dùng để tính tạm ứng không?",
+    "answerVi": "Khi yêu cầu lấy lương chính thức của người khác từ chức năng tạm ứng, Getfly kiểm tra đồng thời quyền sửa phiếu và quyền xem tất cả phiếu tạm ứng. Chỉ một quyền chưa đủ. Người dùng tra số của mình không gặp điều kiện bổ sung này.",
+    "tags": [
+      "tạm ứng lương",
+      "phân quyền",
+      "lương người khác"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem lương làm nền tạm ứng của nhân viên khác có cần cả sửa và xem tất cả phiếu không?",
+      "Có quyền xem tất cả phiếu nhưng sao không lấy được số lương chính thức của người khác khi sửa tạm ứng?"
+    ]
+  },
+  {
+    "id": "vi-6391",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Trạng thái",
+    "questionVi": "Một kỳ hoàn ứng vừa được duyệt sao vẫn nằm trong phần Còn lại trên phiếu tạm ứng?",
+    "answerVi": "Duyệt kỳ hoàn ứng chỉ đổi dòng sang Đã duyệt, chưa phải Hoàn thành. Ô tổng đã hoàn ở màn chi tiết chỉ cộng các dòng Hoàn thành; dòng Đã duyệt nhưng chưa Hoàn thành vẫn nằm trong Còn lại. Vì vậy duyệt không tự chứng minh khoản tiền đã được hoàn.",
+    "tags": [
+      "tạm ứng lương",
+      "hoàn ứng",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã duyệt kỳ hoàn ứng có được cộng ngay vào số đã hoàn trên phiếu tạm ứng không?",
+      "Phần Còn lại có bao gồm các kỳ đã duyệt nhưng chưa hoàn thành không?"
+    ]
+  },
+  {
+    "id": "vi-6392",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao không sửa được tháng của dòng hoàn ứng đã Hoàn thành dù vẫn có quyền sửa phiếu tạm ứng?",
+    "answerVi": "Quyền sửa không bỏ được trạng thái chặn trên dòng hoàn ứng. Dòng Hoàn thành không cho sửa tháng; phiếu cha bị Hủy hoặc Từ chối cũng chặn thao tác này. Với dòng còn được phép đổi tháng, hệ thống tiếp tục kiểm tra không chọn tháng đã qua và không trùng tháng khác của cùng phiếu.",
+    "tags": [
+      "tạm ứng lương",
+      "đổi tháng",
+      "hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền sửa tạm ứng nhưng dòng hoàn ứng xong không còn nút chọn tháng, vì sao?",
+      "Có thể sửa lại tháng hoàn ứng của dòng hoàn thành hoặc của phiếu đã bị từ chối không?"
+    ]
+  },
+  {
+    "id": "vi-6393",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao ô Mã đơn vị tính bị khóa nhưng lại đổi khi tôi sửa tên đơn vị?",
+    "answerVi": "Màn Đơn vị tính tạo gợi ý mã từ tên đang nhập; ô mã không sửa trực tiếp trên màn này. Khi đổi tên, kiểm tra lại mã mới trước khi lưu, vì mã trùng với một đơn vị khác đang dùng vẫn bị từ chối.",
+    "tags": [
+      "danh-muc-san-pham",
+      "don-vi-tinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tên đơn vị trên giao diện có tự điền lại mã đơn vị không?",
+      "Không gõ được mã đơn vị tính thì mã ở ô đó được lấy từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-6394",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tệp danh mục ghi mã đơn vị THUNG nhưng tên ở Getfly là Thùng, cột Đơn vị tính cần nhập gì?",
+    "answerVi": "Nhập tên Thùng đang có hiệu lực, không nhập mã THUNG nếu đó không phải tên hiển thị. Bộ nhập đối chiếu theo tên của đơn vị hợp lệ, rồi lấy đơn vị tương ứng cho sản phẩm.",
+    "tags": [
+      "danh-muc-san-pham",
+      "don-vi-tinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Trong file sản phẩm, cột đơn vị dùng tên hiển thị hay mã cài đặt?",
+      "Đơn vị Thùng đã tạo mà ghi mã THUNG vẫn báo không tìm thấy, sửa ô nào?"
+    ]
+  },
+  {
+    "id": "vi-6395",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi tên đơn vị từ Hộp sang Hộp nhỏ, vì sao tệp nhập sản phẩm cũ có thể báo không tìm thấy?",
+    "answerVi": "Tệp dùng tên để đối chiếu với danh mục hiện hành. Nếu tên Hộp không còn là một đơn vị hợp lệ, thay bằng tên Hộp nhỏ đang dùng trong tệp. Không dùng bản tải xuống trước lúc đổi tên làm bảng đối chiếu mới.",
+    "tags": [
+      "danh-muc-san-pham",
+      "don-vi-tinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Sau khi đổi tên đơn vị thì có thể nhập tệp cũ ghi tên trước đó không?",
+      "Nhập cùng mã sản phẩm nhưng báo lỗi đơn vị sau khi sửa nhãn, cần cập nhật gì trong Excel?"
+    ]
+  },
+  {
+    "id": "vi-6396",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trên thông tin mặt hàng của đơn bán cũ, đơn vị tính có thể theo danh mục hiện tại không?",
+    "answerVi": "Có ở phần chi tiết đã kiểm tra. Tên đơn vị lấy theo đơn vị đang gắn trên hồ sơ sản phẩm, trong khi số lượng và đơn giá lấy từ dòng đơn đã lưu. Nếu nhãn đổi sau khi sửa danh mục, đừng suy rằng lượng đã bán bị viết lại.",
+    "tags": [
+      "danh-muc-san-pham",
+      "don-vi-tinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Thông tin tồn và đơn vị của một dòng đơn bán lấy tên đơn vị từ hồ sơ hiện tại hay sao lưu cũ?",
+      "Cùng một đơn cũ, đơn vị hiển thị khác trước nhưng số lượng vẫn giữ nguyên là vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6397",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn cũ lưu 3 hộp giá 120.000 đồng một hộp, đổi đơn vị danh mục thành cái thì đơn tự ra 36 cái không?",
+    "answerVi": "Không. Việc đổi đơn vị trong danh mục có thể đổi nhãn hiển thị, nhưng dòng đơn vẫn lấy số lượng 3 và đơn giá 120.000 đồng đã lưu. Nếu quy cách thực tế là 12 cái/hộp, 3 hộp tương đương 36 cái khi đối chiếu thủ công, không phải lượng hệ thống tự đổi trên đơn cũ.",
+    "tags": [
+      "danh-muc-san-pham",
+      "don-vi-tinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi đơn vị sau khi lập đơn có tự nhân số lượng và chia giá theo quy cách không?",
+      "Sửa nhãn Hộp thành Cái có tính lại một dòng đã ghi 3 hộp trên đơn bán không?"
+    ]
+  },
+  {
+    "id": "vi-6398",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo Nhóm sản phẩm mới mà không chọn nhóm cha thì nó nằm ở cấp nào?",
+    "answerVi": "Nhóm được tạo ở cấp đầu dưới gốc danh mục. Nếu muốn nằm trong một nhánh có sẵn, chọn đúng nhóm cha trước khi lưu. Kiểm tra cây nhóm sau khi tạo để tránh nhầm với một sản phẩm không gán nhóm.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhom-san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ trống Nhóm cha khi thêm nhóm hàng có tạo nhóm cấp đầu không?",
+      "Nhóm mới chưa chọn cha sẽ về đầu cây hay nằm ngoài cây danh mục?"
+    ]
+  },
+  {
+    "id": "vi-6399",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khôi phục nhóm đã xóa nhưng có một nhóm mới đang dùng lại mã cũ, có phục hồi được không?",
+    "answerVi": "Không khi mã đó đang có nhóm khác còn hiệu lực. Khôi phục kiểm tra xung đột mã của nhóm, không dựa vào hai nhóm có khác tên hay ở khác nhánh. Kiểm tra nhóm đang dùng mã trước khi xử lý.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhom-san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã nhóm còn trùng với nhóm đang dùng thì khôi phục bản cũ có bị chặn không?",
+      "Hai nhóm khác tên nhưng chung mã có thể cùng tồn tại sau khi khôi phục không?"
+    ]
+  },
+  {
+    "id": "vi-6400",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa một nhóm sản phẩm có xóa luôn các mã hàng nằm trong nhóm đó không?",
+    "answerVi": "Không qua thao tác xóa nhóm đã kiểm tra. Luồng này xử lý nhóm và nhánh nhóm bên dưới, không phải thao tác xóa hồ sơ sản phẩm. Nếu khó tìm lại mã sau khi xóa nhóm, bỏ bộ lọc nhóm cũ và tìm theo mã hàng để kiểm tra.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhom-san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm hàng bị xóa có kéo các sản phẩm vào mục Đã xóa không?",
+      "Không thấy hàng sau khi xóa nhóm, nên bỏ lọc nhóm hay mặc định mặt hàng đã mất?"
+    ]
+  },
+  {
+    "id": "vi-6401",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thể nhập hai nhóm trùng tên ở hai nhánh bằng cách ghi đường dẫn Cha > Con vào mẫu sản phẩm không?",
+    "answerVi": "Mẫu chuẩn tra nhóm theo tên hiện hữu, không tách đường dẫn nhóm cha–con. Nếu hai nhánh trùng tên, xác nhận nhóm bằng thao tác chọn nhóm trong hồ sơ hoặc thống nhất tên dễ phân biệt trước khi tải tệp hàng loạt.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhom-san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột Nhóm sản phẩm có hiểu đường dẫn phân cấp như Thiết bị > Phụ kiện không?",
+      "Hai nhánh cùng có nhóm Phụ kiện thì ghi kèm cha trong ô nhập có chọn chính xác được không?"
+    ]
+  },
+  {
+    "id": "vi-6402",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chuyển mặt hàng từ nhóm A sang nhóm B có thể làm báo cáo sản phẩm của tháng trước đổi nhóm không?",
+    "answerVi": "Có thể ở bảng Sản phẩm bán trong kỳ, vì nhóm được lấy từ hồ sơ sản phẩm hiện tại. Ngày, số lượng và doanh thu vẫn lấy từ dòng đơn của kỳ đã chọn. Khi so theo cơ cấu cũ, hãy đối chiếu với bản báo cáo đã chốt trước khi chuyển nhóm.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhom-san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao doanh thu sản phẩm kỳ trước vẫn như cũ nhưng đổi sang nhóm khác sau khi chuyển danh mục?",
+      "Báo cáo Sản phẩm bán trong kỳ dùng nhóm lúc bán hay nhóm hiện tại của mặt hàng?"
+    ]
+  },
+  {
+    "id": "vi-6403",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Muốn đổi tên giá trị Màu xanh nhưng ô tên bị khóa trong hồ sơ sản phẩm, sửa ở đâu?",
+    "answerVi": "Vào phần cài đặt Sản phẩm, mở Thuộc tính sản phẩm và chọn giá trị của thuộc tính Màu nếu có quyền sửa. Trong hồ sơ sản phẩm, tên giá trị là nhãn đã chọn; màn này cho đổi lựa chọn hoặc phụ giá, không cho gõ lại tên của giá trị.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi cách gọi Xanh dương phải sửa ở danh mục thuộc tính hay ngay trong một mặt hàng?",
+      "Tại sao nhập được phụ giá nhưng tên giá trị phân loại lại chỉ đọc?"
+    ]
+  },
+  {
+    "id": "vi-6404",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tắt rồi bật lại Sử dụng thuộc tính sản phẩm trong lúc sửa, các giá trị vừa chọn trên form có tự quay lại không?",
+    "answerVi": "Không ngay trên form đang sửa: mỗi lần đổi công tắc, màn hình xóa danh sách thuộc tính đang chọn. Nếu chưa lưu, mở lại hồ sơ để lấy cấu hình đã lưu trước đó. Nếu đã có chứng từ, hệ thống vẫn có thể chặn đổi cả bộ nhóm thuộc tính khi lưu.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt rồi bật lại biến thể trước khi lưu có giữ màu và cỡ đang nhập không?",
+      "Vì sao công tắc dùng thuộc tính bật lại nhưng bảng giá trị ở màn sửa trống?"
+    ]
+  },
+  {
+    "id": "vi-6405",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm một giá trị Màu mới trong cài đặt có khiến mọi sản phẩm dùng Màu tự bán được màu đó không?",
+    "answerVi": "Không mặc định. Giá trị mới trong danh mục là lựa chọn dùng lại; từng sản phẩm lưu danh sách giá trị riêng đã chọn. Mở đúng sản phẩm, kiểm xem đã chọn màu mới và đã có tồn phù hợp trước khi dùng trên chứng từ.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo Màu tím ở danh mục thì các mã áo đã có Màu có tự thêm phân loại tím không?",
+      "Khai báo một giá trị thuộc tính toàn hệ thống và gắn nó vào mặt hàng khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-6406",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa cả một thuộc tính biến thể không còn được sản phẩm dùng có giữ các giá trị con ở trạng thái đang dùng không?",
+    "answerVi": "Không qua nhánh xóa thuộc tính. Khi việc xóa được phép, các giá trị dưới thuộc tính đó cũng được xử lý xóa. Nếu còn sản phẩm hợp lệ dùng thuộc tính thì thao tác xóa cả thuộc tính có thể bị chặn trước.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa thuộc tính Chất liệu có giữ danh sách Bông, Len đang dùng không?",
+      "Khi thuộc tính đã bị xóa, vì sao các giá trị thuộc tính của nó không còn dùng được?"
+    ]
+  },
+  {
+    "id": "vi-6407",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Một sản phẩm có giá niêm yết 100.000 và phụ giá 15.000 cho phân loại đang chọn, sao dòng đơn cũ không tự đổi khi nâng phụ giá lên 25.000?",
+    "answerVi": "Phụ giá là dữ liệu gợi ý khi tính giá mới; một dòng đã lưu có đơn giá riêng. Nếu dòng cũ lưu 115.000 đồng thì việc chỉnh phụ giá không tự đổi dòng đó thành 125.000 đồng. Khi chỉnh lại đơn hoặc lập đơn mới, kiểm tra giá được tính theo cấu hình hiện hành.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa phụ giá cho màu trên danh mục có viết lại đơn giá đã lưu lúc bán không?",
+      "Phụ giá tăng 10.000 ở hồ sơ sản phẩm thì có tự sửa giá trên dòng đơn cũ không?"
+    ]
+  },
+  {
+    "id": "vi-6408",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thấy ô biến thể trong file xuất có Màu (Đỏ, Xanh) và Cỡ (M, L), có dùng ô đó để nhập lại biến thể được không?",
+    "answerVi": "Không dùng ô đó để nhập cấu hình. File xuất diễn giải giá trị theo từng thuộc tính; mẫu nhập danh mục chuẩn không có trường nhập lại danh sách thuộc tính biến thể. Tạo hoặc điều chỉnh giá trị trên hồ sơ sản phẩm tương ứng.",
+    "tags": [
+      "danh-muc-san-pham",
+      "bien-the"
+    ],
+    "alternativeQuestionsVi": [
+      "Dán nguyên ô thuộc tính từ file tải về vào mẫu nhập có gắn lại các phân loại không?",
+      "Có thể dùng Excel xuất danh mục làm bản sao để khôi phục cấu hình biến thể không?"
+    ]
+  },
+  {
+    "id": "vi-6409",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xuất danh mục đã đánh dấu 4 dòng trên một trang có chỉ nhận 4 mã đó không?",
+    "answerVi": "Nút Tải danh sách sản phẩm ở màn này dùng từ khóa và bộ lọc, không dùng các ô đánh dấu dòng hay giới hạn trang đang nhìn. Nếu muốn tệp chỉ gồm nhóm mã cụ thể, thu hẹp bộ lọc và kiểm đếm kết quả trước khi tải.",
+    "tags": [
+      "danh-muc-san-pham",
+      "xuat-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải danh sách sản phẩm có lấy theo ô chọn từng mã hay toàn tập lọc?",
+      "Đánh dấu vài sản phẩm và bấm tải xuống thì các dòng còn lại có tự bị loại khỏi tệp không?"
+    ]
+  },
+  {
+    "id": "vi-6410",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Tải danh mục khi đang ở tab Khóa có lẫn sản phẩm chưa khóa không?",
+    "answerVi": "Màn gửi kèm điều kiện trạng thái khóa ở tab này, cùng các bộ lọc đang chọn. Kiểm tra tab trước khi tải: tệp của tab Khóa khác tệp ở tab Tất cả dù cùng nhập một từ khóa.",
+    "tags": [
+      "danh-muc-san-pham",
+      "xuat-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể xuất danh sách riêng mã sản phẩm đang khóa qua tab Khóa không?",
+      "Hai file tải từ tab Khóa và Tất cả dùng cùng điều kiện trạng thái không?"
+    ]
+  },
+  {
+    "id": "vi-6411",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên xem được danh mục sản phẩm nhưng không có nút Tải danh sách, cần kiểm tra quyền gì?",
+    "answerVi": "Kiểm tra quyền tải xuống danh sách sản phẩm. Màn danh mục hiển thị nút tải theo quyền riêng, không chỉ dựa vào quyền xem hoặc quyền thêm sản phẩm.",
+    "tags": [
+      "danh-muc-san-pham",
+      "xuat-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể xem danh mục mà không được xuất danh sách sản phẩm không?",
+      "Quyền thêm sản phẩm có tự làm nút tải Excel xuất hiện không?"
+    ]
+  },
+  {
+    "id": "vi-6412",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trong tệp xuất danh mục, cột đơn vị, nhóm, xuất xứ và hãng ghi tên hay mã nội bộ?",
+    "answerVi": "Các cột này xuất tên của mục liên quan, không xuất mã nội bộ ở các cột tương ứng. Khi so file với tệp nhập, dùng đúng tên hiện hành của các danh mục đang có hiệu lực; mã sản phẩm vẫn là một cột riêng.",
+    "tags": [
+      "danh-muc-san-pham",
+      "xuat-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel tải danh mục có dùng mã đơn vị và mã nhóm thay cho tên không?",
+      "Cột Hãng sản xuất và Xuất xứ trên file xuất là nhãn danh mục hay khóa nhận diện?"
+    ]
+  },
+  {
+    "id": "vi-6413",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xuất danh sách sản phẩm rồi muốn sao lưu toàn bộ ảnh đại diện, tệp đó có đủ không?",
+    "answerVi": "Không. Tệp danh mục bỏ trường ảnh đại diện; đây là tệp dữ liệu, không phải gói sao lưu ảnh. Nếu cần lưu ảnh gốc, làm việc với ảnh trên từng hồ sơ theo quyền và quy trình của đơn vị.",
+    "tags": [
+      "danh-muc-san-pham",
+      "xuat-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh mục Excel tải về có chứa ảnh đại diện của từng mặt hàng không?",
+      "Có thể dùng file xuất sản phẩm làm bản sao lưu ảnh danh mục không?"
+    ]
+  },
+  {
+    "id": "vi-6414",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cột Hãng sản xuất hoặc Xuất xứ ghi tên chưa có thì bộ nhập sản phẩm có tự mở danh mục mới không?",
+    "answerVi": "Không trong mẫu chuẩn. Giá trị có điền được đối chiếu với tên hãng hoặc xuất xứ còn hiệu lực; tên không tìm thấy bị báo lỗi. Khai danh mục đó trước hoặc sửa tên trong tệp theo mục đang có.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập file hàng có tự tạo hãng hoặc nước xuất xứ khi gặp nhãn mới không?",
+      "Tệp đúng mã sản phẩm mà thiếu hãng trong danh mục thì cần khai ở đâu trước?"
+    ]
+  },
+  {
+    "id": "vi-6415",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Cài đặt",
+    "questionVi": "Cột Dịch vụ trong Excel sản phẩm nhận 1/0 hay dùng chữ Có/Không?",
+    "answerVi": "Dùng Có/Không, hoặc Yes/No. Mẫu kiểm tra cột này theo dạng chữ nhận diện Có hoặc Không; không dùng số 1/0 thay cho giá trị được hỗ trợ. Tên hàng có chữ dịch vụ không thay cột phân loại.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập sản phẩm dịch vụ mà gõ số 1 có được hiểu như Có không?",
+      "Cần ghi gì trong cột Dịch vụ để bộ kiểm tra nhập danh mục chấp nhận?"
+    ]
+  },
+  {
+    "id": "vi-6416",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Trạng thái",
+    "questionVi": "Tệp sản phẩm đã qua bước kiểm tra, làm sao biết các dòng đã thực sự vào danh mục?",
+    "answerVi": "Kiểm tra kết quả ở bước nhập, không dựa vào kết quả kiểm tra mẫu. Bước kiểm tra chỉ đọc và xác thực dữ liệu; bước nhập mới báo số tạo, cập nhật và bỏ qua. Sau đó tìm lại những mã chính để xác nhận.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "File nhập danh mục báo hợp lệ có đồng nghĩa đã lưu hết sản phẩm chưa?",
+      "Muốn biết một mặt hàng được tạo hay cập nhật, xem bước kiểm tra hay bước hoàn tất nhập?"
+    ]
+  },
+  {
+    "id": "vi-6417",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Phân quyền",
+    "questionVi": "Một tệp vừa có mã mới vừa có mã hiện có, quyền nhập kèm tạo sản phẩm có đủ để ghi đè tất cả không?",
+    "answerVi": "Không. Dòng mới kiểm quyền tạo; dòng đã có kiểm quyền xem và quyền sửa sản phẩm tương ứng, ngoài lựa chọn cho phép ghi đè. Một dòng vẫn có thể bị bỏ qua vì thiếu quyền dù tệp đã qua kiểm tra định dạng.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền nhập và thêm sản phẩm có đồng nghĩa sửa được mọi mặt hàng cũ trong file không?",
+      "Người chỉ tạo được sản phẩm có thể dùng ghi đè theo mã trong Excel để cập nhật mặt hàng không?"
+    ]
+  },
+  {
+    "id": "vi-6418",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Ghi đè sản phẩm, để ô đơn giá trống có giống bỏ hẳn cột giá khỏi tệp không?",
+    "answerVi": "Không nên coi là giống. Với một số cột số như giá niêm yết, mẫu chuyển ô có mặt trong tệp sang giá trị số; ô trống có thể thành 0. Nếu không muốn chỉnh trường không bắt buộc, dùng tệp không có cột đó và kiểm tra trên số ít mã trước.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ muốn cập nhật tên sản phẩm thì để cột giá rỗng hay loại cột đó khỏi tệp ghi đè?",
+      "Ô trống của cột giá có được hiểu là giữ nguyên đơn giá hiện tại khi nhập đè không?"
+    ]
+  },
+  {
+    "id": "vi-6419",
+    "moduleNameVi": "Danh mục sản phẩm, biến thể và đơn vị tính",
+    "questionType": "Công thức tính",
+    "questionVi": "Tệp có 3 mã đã có và 2 mã mới khác nhau thì kiểm tra hạn mức sản phẩm dự trù thêm bao nhiêu?",
+    "answerVi": "Dự trù thêm 2 mã trong bước kiểm tra nếu ba mã kia đều là sản phẩm hợp lệ đã có. Việc qua hạn mức không miễn các kiểm tra khác như cho phép ghi đè hay quyền sửa mã hiện hữu.",
+    "tags": [
+      "danh-muc-san-pham",
+      "nhap-danh-muc"
+    ],
+    "alternativeQuestionsVi": [
+      "Đếm hạn mức nhập danh mục lấy toàn bộ 5 dòng hay chỉ hai mã mới?",
+      "Ba dòng cập nhật có ăn vào hạn mức tạo khi cùng tệp có hai mã mới không?"
+    ]
+  },
+  {
+    "id": "vi-6420",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Cài đặt",
+    "questionVi": "Hai hợp đồng cùng được tạo hôm nay, vì sao một cái có luồng duyệt theo bước còn cái kia duyệt trực tiếp?",
+    "answerVi": "Khi lập hợp đồng, kiểm tra tùy chọn Sử dụng quy trình duyệt trên chính chứng từ. Hợp đồng dùng theo bước còn cần quy trình chung đang bật và có bước được cấu hình. Nếu chứng từ không dùng quy trình, thao tác duyệt trực tiếp xét quyền duyệt của đúng loại hợp đồng.",
+    "tags": [
+      "quy trình duyệt",
+      "tùy chọn chứng từ",
+      "duyệt trực tiếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sử dụng quy trình duyệt được quyết định ở từng hợp đồng hay toàn bộ cùng giống nhau?",
+      "Tại sao Hợp đồng bán này có các cấp duyệt nhưng hợp đồng khác chỉ hiện Duyệt?"
+    ]
+  },
+  {
+    "id": "vi-6421",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền duyệt Hợp đồng bán nhưng không thấy nút Duyệt ở bước hiện tại thì kiểm tra ai được phân công?",
+    "answerVi": "Nếu hợp đồng dùng quy trình duyệt, người bấm phải thuộc danh sách được phép duyệt của bước đang đến lượt. Quyền duyệt chung không thay danh sách này. Mở chi tiết, xem bước tiếp theo và người duyệt được phân công; dùng quy trình nội bộ để điều chỉnh người phân công nếu cần.",
+    "tags": [
+      "người duyệt",
+      "bước hiện tại",
+      "quyền duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Quản lý có quyền duyệt nhưng không phải người ở cấp duyệt hiện tại có duyệt được không?",
+      "Không đến lượt duyệt hợp đồng thì có thấy nút Duyệt theo quy trình không?"
+    ]
+  },
+  {
+    "id": "vi-6422",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Duyệt bước đầu thành công nhưng Hợp đồng mua vẫn Chờ duyệt, có phải lỗi không?",
+    "answerVi": "Không, nếu vẫn còn bước tiếp theo. Mỗi lần duyệt chỉ ghi nhận bước tới lượt; hợp đồng chỉ chuyển trạng thái Đã duyệt khi lượt phê duyệt cuối cùng hoàn tất thành công. Xem phần quy trình để xác nhận bước đã duyệt, người duyệt và bước còn chờ.",
+    "tags": [
+      "chờ duyệt",
+      "bước cuối",
+      "hợp đồng mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao người duyệt cấp 1 bấm thành công mà hợp đồng chưa thành Đã duyệt?",
+      "Bước cuối hay từng bước đổi trạng thái chung của hợp đồng?"
+    ]
+  },
+  {
+    "id": "vi-6423",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Màn hợp đồng để mở lâu rồi bấm Duyệt báo không đúng lượt thì làm gì?",
+    "answerVi": "Tải lại chi tiết để đối chiếu bước đã được ghi nhận và bước đang chờ. Mỗi thao tác chỉ thực hiện đối với bước đang tới lượt; cửa sổ cũ có thể vẫn giữ lựa chọn đã được người khác duyệt. Không bấm tiếp bằng thông tin cũ và không chọn bước sau bằng tay.",
+    "tags": [
+      "đồng thời",
+      "bước duyệt",
+      "bước đã xử lý"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai người cùng mở một bước duyệt hợp đồng, người sau bấm không được thì nên làm gì?",
+      "Duyệt một bước đã được xử lý trên cửa sổ cũ có qua không?"
+    ]
+  },
+  {
+    "id": "vi-6424",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hợp đồng đủ hồ sơ chính nhưng bước duyệt báo thiếu thông tin hoặc tệp, vì sao?",
+    "answerVi": "Từng bước có thể cài trường văn bản hoặc tệp bắt buộc. Đủ phần thông tin chính của hợp đồng không thay thế các ô bắt buộc trong bước tới lượt. Kiểm tra đúng tên trường, loại dữ liệu và phần tệp của chính bước này rồi mới bấm duyệt lại.",
+    "tags": [
+      "trường bắt buộc",
+      "tệp",
+      "bước duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã đính kèm tài liệu ở hợp đồng mà bước duyệt vẫn yêu cầu file riêng là do đâu?",
+      "Người duyệt phải điền ghi chú bắt buộc ở hợp đồng hay ở bước cụ thể?"
+    ]
+  },
+  {
+    "id": "vi-6425",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn dùng quy trình mà chi tiết hợp đồng không có bước duyệt nào, cần xem gì trước?",
+    "answerVi": "Kiểm tra xem quy trình Hợp đồng có đang bật và đã có bước hợp lệ hay chưa, rồi đối chiếu tùy chọn của chứng từ. Hệ thống chỉ gắn các bước khi có cả hai điều kiện về thiết lập chung. Không nhầm số bước trống với hợp đồng đã duyệt; nhờ quản trị viên kiểm tra cấu hình.",
+    "tags": [
+      "thiếu bước",
+      "quy trình",
+      "thiết lập chung"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng đang chờ nhưng chưa được phân người duyệt nào, có thể chưa cấu hình bước không?",
+      "Bật Sử dụng quy trình duyệt trên hợp đồng mà mục các cấp trống là vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6426",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Đi đến ngày hiệu lực có tự chuyển hợp đồng từ Chờ duyệt sang Đã duyệt không?",
+    "answerVi": "Không suy từ mốc ngày ra trạng thái. Ngày hiệu lực là thông tin của hợp đồng; trạng thái Đã duyệt đến từ việc duyệt hợp lệ, trực tiếp hoặc hoàn tất quy trình. Một hợp đồng ghi bắt đầu hôm nay vẫn có thể Chờ duyệt nếu chưa xử lý xong.",
+    "tags": [
+      "ngày hiệu lực",
+      "trạng thái",
+      "duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng đến ngày bắt đầu mà còn Chờ duyệt có nghĩa hiệu lực tự chạy qua chưa?",
+      "Chỉ cần đặt ngày hiệu lực là Getfly tự duyệt hợp đồng không?"
+    ]
+  },
+  {
+    "id": "vi-6427",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Hợp đồng đã duyệt hôm nay nhưng ngày hiệu lực tuần sau, hai thông tin này có mâu thuẫn không?",
+    "answerVi": "Không. Thao tác duyệt ghi người và thời điểm duyệt, không đổi Ngày hiệu lực đã nhập. Khi theo dõi hợp đồng, xem ba thông tin riêng: trạng thái duyệt, ngày hiệu lực, ngày hết hiệu lực; không coi Đã duyệt là đã bắt đầu thực hiện.",
+    "tags": [
+      "duyệt trước",
+      "ngày bắt đầu",
+      "ngày hiệu lực"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm Duyệt có cập nhật Ngày hiệu lực thành ngày hiện tại không?",
+      "Duyệt trước ngày bắt đầu có làm sai khoảng hiệu lực hợp đồng không?"
+    ]
+  },
+  {
+    "id": "vi-6428",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền sửa hợp đồng mà nút Sao chép không hiện, cần kiểm tra quyền nào?",
+    "answerVi": "Sao chép mở form thêm hợp đồng mới, nên cần quyền tạo của đúng loại Hợp đồng bán hoặc Hợp đồng mua. Quyền sửa hợp đồng gốc không thay quyền thêm mới. Nếu bản sao lỗi lưu, tiếp tục kiểm tra các điều kiện của chứng từ mới.",
+    "tags": [
+      "sao chép",
+      "quyền tạo",
+      "hợp đồng mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Người chỉ sửa Hợp đồng mua nhưng không được thêm mới có bấm Sao chép không?",
+      "Quyền sao chép hợp đồng lấy theo quyền tạo hay quyền chỉnh hợp đồng gốc?"
+    ]
+  },
+  {
+    "id": "vi-6429",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sao chép hợp đồng có mang nguyên mã hợp đồng và tệp đính kèm sang bản mới không?",
+    "answerVi": "Không. Form sao chép bỏ mã chứng từ cũ để lập bản mới, không giữ tệp đính kèm cũ; các tệp từ phần thiết lập tự động cũng không mang theo trong bản sao. Rà tên, nội dung, bên liên quan và tải lại chỉ những tệp được phép dùng cho hợp đồng mới.",
+    "tags": [
+      "sao chép",
+      "mã mới",
+      "tệp đính kèm"
+    ],
+    "alternativeQuestionsVi": [
+      "Copy Hợp đồng bán thì mã tự sinh mới hay trùng mã gốc?",
+      "Nhân bản hợp đồng, tài liệu đính kèm và tệp nhắc tự động đi theo hết không?"
+    ]
+  },
+  {
+    "id": "vi-6430",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sao chép hợp đồng để làm bản mới có tự đổi ngày hiệu lực, điều khoản và các kỳ thanh toán không?",
+    "answerVi": "Không tự đổi các ngày hiệu lực/hết hiệu lực trong form sao chép. Điều khoản và lịch dự kiến được nạp từ hợp đồng gốc thành các dòng của bản mới, không dùng lại mã từng dòng. Trước khi lưu, sửa lịch, phụ lục hoặc kỳ cọc nếu bộ dữ liệu mới khác cũ.",
+    "tags": [
+      "sao chép",
+      "ngày hiệu lực",
+      "điều khoản",
+      "kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao chép hợp đồng cũ có tự chuyển ngày bắt đầu sang hôm nay không?",
+      "Bản sao hợp đồng giữ điều khoản và lịch cọc cũ hay để trống?"
+    ]
+  },
+  {
+    "id": "vi-6431",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Sao chép Hợp đồng bán đã duyệt thì bản mới có được duyệt theo hợp đồng gốc không?",
+    "answerVi": "Không. Đây là thao tác thêm hợp đồng mới; trạng thái duyệt của bản gốc không chuyển sang bản sao. Kiểm tra tùy chọn quy trình và người duyệt của bản mới, cả các thiết lập tự động đã được điền lại, trước khi xác nhận.",
+    "tags": [
+      "bản sao",
+      "chờ duyệt",
+      "duyệt lại"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng sao chép từ bản Đã duyệt có cần duyệt lần nữa không?",
+      "Nhân bản Hợp đồng mua có giữ người duyệt và lịch sử duyệt của chứng từ gốc không?"
+    ]
+  },
+  {
+    "id": "vi-6432",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hợp đồng gốc và Hợp đồng liên quan trong form hợp đồng có cùng ý nghĩa không?",
+    "answerVi": "Không. Hợp đồng gốc dùng khi lập theo quan hệ gốc như gia hạn/phụ lục theo loại nghiệp vụ; ô Hợp đồng liên quan là một liên kết riêng. Gắn vào ô liên quan không thay yêu cầu chọn đúng gốc cho nghiệp vụ gia hạn. Hợp đồng cũng không được chọn chính nó làm gốc.",
+    "tags": [
+      "hợp đồng gốc",
+      "liên quan",
+      "phụ lục"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Hợp đồng liên quan có thay cho việc nhập Hợp đồng gốc khi lập phụ lục không?",
+      "Vì sao form vừa có Hợp đồng gốc vừa có Hợp đồng liên quan?"
+    ]
+  },
+  {
+    "id": "vi-6433",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bấm Tạo hợp đồng trên chi tiết Báo giá là mở Hợp đồng bán hay Hợp đồng mua?",
+    "answerVi": "Nút Tạo hợp đồng trên báo giá mở form Hợp đồng bán và truyền liên kết báo giá. Đây chỉ là bước mở form; phải kiểm tra bên mua/bán, sản phẩm, phí và các kỳ rồi bấm lưu mới có hợp đồng mới. Không dùng nút này để tạo hợp đồng mua.",
+    "tags": [
+      "nguồn tạo",
+      "báo giá",
+      "hợp đồng bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể chuyển một Báo giá bán thẳng sang Hợp đồng mua qua nút Tạo hợp đồng không?",
+      "Tạo hợp đồng trên báo giá đã tạo mã hợp đồng ngay khi mở cửa sổ chưa?"
+    ]
+  },
+  {
+    "id": "vi-6434",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Từ báo giá sang hợp đồng bán có mang theo chiết khấu, vận chuyển và lắp đặt không?",
+    "answerVi": "Màn tạo hợp đồng bán từ báo giá điền trước các khoản thuế, chiết khấu, vận chuyển và lắp đặt cùng cách tính của chúng trong dữ liệu nguồn. Kiểm tra các ô đó trước khi lưu, nhất là khi thay hàng hoặc thay điều khoản. Bản báo giá nguồn không tự sửa theo hợp đồng mới.",
+    "tags": [
+      "phí vận chuyển",
+      "lắp đặt",
+      "chiết khấu",
+      "chuyển đổi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển báo giá thành hợp đồng phải gõ lại phí vận chuyển và chiết khấu hay đã gợi ý?",
+      "Hợp đồng bán lấy sang cả mức phí lắp đặt và mốc trước/sau chiết khấu không?"
+    ]
+  },
+  {
+    "id": "vi-6435",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Từ Báo giá sang Hợp đồng bán, kỳ cọc có giữ nguyên ID và ngày dự kiến không?",
+    "answerVi": "Các kỳ từ Báo giá được nạp thành dòng mới của hợp đồng: mang tên, mô tả, tỷ lệ, tiền dự kiến và ngày trả nếu có nhưng không dùng lại mã kỳ của báo giá. Đối chiếu lại ngày cọc nếu thời điểm hiệu lực thay đổi; việc nạp lịch không tạo giao dịch thu tiền.",
+    "tags": [
+      "lịch cọc",
+      "ngày trả",
+      "kế thừa"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày thanh toán trong báo giá có sang hợp đồng hay phải nhập lại?",
+      "Kỳ cọc từ báo giá sang hợp đồng tham chiếu kỳ cũ hay tạo dòng lịch mới?"
+    ]
+  },
+  {
+    "id": "vi-6436",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Cài đặt",
+    "questionVi": "Nên ghi đặt cọc ở đâu nếu mới lập hợp đồng hoặc lên lịch cho đơn bán?",
+    "answerVi": "Ở hợp đồng, tạo một dòng Kỳ thanh toán với tiêu đề ví dụ Đặt cọc, tỷ lệ và ngày dự kiến nếu cần. Trên đơn bán, Kỳ thanh toán cũng dùng cho khoản cọc hoặc các lần thu theo tiến độ. Đặt tên một kỳ là Đặt cọc không làm phát sinh chứng từ đã thu hay xác nhận tiền đã đến.",
+    "tags": [
+      "đặt cọc",
+      "kỳ thanh toán",
+      "lịch dự kiến"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể đặt tên đợt đầu là Đặt cọc trên hợp đồng không?",
+      "Đặt cọc được theo dõi ở Kỳ thanh toán hay tạo một hợp đồng cọc riêng trong luồng này?"
+    ]
+  },
+  {
+    "id": "vi-6437",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn chỉ nhập mức cọc cố định trên hợp đồng, sao không gõ được trực tiếp ô Thành tiền của kỳ?",
+    "answerVi": "Trong màn hợp đồng đã rà, số tiền mỗi kỳ là ô khóa tính từ Tổng thanh toán nhân tỷ lệ kỳ chia 100. Để biểu diễn số dự kiến, chọn tỷ lệ tương ứng và kiểm tra làm tròn; khoản tiền thực tế cần đối chiếu ở chứng từ thanh toán riêng, không ép sửa ô kết quả.",
+    "tags": [
+      "đặt cọc",
+      "tiền kỳ",
+      "ô khóa",
+      "tỷ lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô số tiền kỳ cọc bị xám là lỗi hay vì tiền lấy theo phần trăm?",
+      "Chỉnh số tiền riêng ở dòng kỳ thanh toán hợp đồng cần thay trường nào?"
+    ]
+  },
+  {
+    "id": "vi-6438",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Cài đặt",
+    "questionVi": "Bắt buộc kỳ thanh toán ở Hợp đồng bán và Hợp đồng mua được bật ở đâu?",
+    "answerVi": "Vào Cài đặt → Cấu hình hệ thống → Cấu hình CRM → Hợp đồng → Kỳ thanh toán. Tùy chọn Bắt buộc sử dụng Kỳ thanh toán trong Hợp đồng là cấu hình chung cho cả mua và bán. Bật lên yêu cầu có kỳ khi lập theo luồng đã rà; không tự tạo kỳ hay tự ghi nhận đã thanh toán.",
+    "tags": [
+      "thiết lập kỳ thanh toán",
+      "cấu hình hợp đồng",
+      "bắt buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể áp yêu cầu kỳ thanh toán cho cả hợp đồng bán/mua ở cấu hình nào?",
+      "Bật yêu cầu kỳ thanh toán có tự thêm một đợt cọc mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-6439",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hợp đồng có thêm dòng kỳ cọc mà vẫn báo thiếu Kỳ thanh toán thì cần điền ô nào?",
+    "answerVi": "Với mỗi dòng kỳ đã thêm, điền Tiêu đề và Tỷ lệ theo yêu cầu của màn rồi kiểm tra lại. Một hàng rỗng mới chèn không thay dữ liệu hợp lệ. Ngày, mô tả có mục riêng; điền theo thỏa thuận và cấu hình nghiệp vụ thay vì nhập vào ô tiền đang tự tính.",
+    "tags": [
+      "kỳ cọc",
+      "tiêu đề",
+      "tỷ lệ",
+      "kiểm tra dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ bấm Thêm dòng mà không đặt tên kỳ đặt cọc thì lưu hợp đồng được không?",
+      "Lịch cọc hợp đồng có tên nhưng không có tỷ lệ, kiểm tra gì khi lưu bị báo?"
+    ]
+  },
+  {
+    "id": "vi-6440",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đã đặt ngày cọc trong hợp đồng, có thể coi đến ngày đó Getfly tự ghi nhận đã thu không?",
+    "answerVi": "Không. Ngày của kỳ là lịch dự kiến; việc đánh dấu đã thu là thao tác riêng trên chứng từ thanh toán của đơn. Kiểm tra số đã thu và chứng từ liên kết theo quy trình quỹ áp dụng, không suy tiền đến từ tên kỳ, ngày hẹn hoặc trạng thái duyệt hợp đồng.",
+    "tags": [
+      "ngày dự kiến",
+      "đặt cọc",
+      "đã thu",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày cọc qua rồi có đồng nghĩa khoản cọc đã vào quỹ không?",
+      "Khách đã thanh toán trước thì có thể xác nhận chỉ bằng cách nhập ngày cọc ở hợp đồng không?"
+    ]
+  },
+  {
+    "id": "vi-6441",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chuyển ký duyệt hợp đồng từ bước một sang bước hai có kích hoạt tạo đơn tự động theo sự kiện Đã duyệt chưa?",
+    "answerVi": "Chưa ở thời điểm đó. Duyệt một bước chỉ cập nhật lịch sử bước. Phần xử lý theo duyệt hợp đồng chỉ nhận trạng thái duyệt cuối sau khi không còn bước chờ và hợp đồng được chuyển Đã duyệt, còn tạo đơn cũng phụ thuộc cấu hình nghiệp vụ riêng.",
+    "tags": [
+      "tạo đơn tự động",
+      "bước cuối",
+      "sự kiện duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt cấp 1 có sinh đơn từ hợp đồng ngay khi chưa qua cấp cuối không?",
+      "Tại sao chưa có đơn tự động sau khi mới duyệt xong một cấp của hợp đồng?"
+    ]
+  },
+  {
+    "id": "vi-6442",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Hợp đồng hủy khi còn một bước chờ có tiếp tục duyệt bước đó được không?",
+    "answerVi": "Luồng duyệt không tiếp tục cập nhật bước của hợp đồng đã hủy. Nếu thấy thông tin cũ của bước trong cửa sổ đang mở, tải lại và kiểm tra trạng thái hợp đồng. Đừng xử lý trên ảnh hoặc thông báo cũ.",
+    "tags": [
+      "hủy hợp đồng",
+      "bước chờ",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy hợp đồng rồi người duyệt cuối vẫn bấm Duyệt từ màn mở trước thì có ghi nhận không?",
+      "Điều gì xảy ra với thao tác duyệt đang chờ khi hợp đồng bị Hủy?"
+    ]
+  },
+  {
+    "id": "vi-6443",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi chuyển hợp đồng thành đơn, xem lại danh sách đơn liên quan ở đâu để tránh tạo lặp?",
+    "answerVi": "Mở chi tiết hợp đồng và kiểm tra vùng đơn hàng liên quan. Hợp đồng bán xem đơn bán, hợp đồng mua xem đơn mua. Đối chiếu mã chứng từ, trạng thái và từng dòng trước khi bấm Tạo thêm; việc form được điền sẵn không chứng minh đã có một đơn được lưu.",
+    "tags": [
+      "đơn liên quan",
+      "hợp đồng bán/mua",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tra các đơn mua đã liên kết một hợp đồng mua tại đâu?",
+      "Bấm tạo đơn từ hợp đồng rồi đóng form, kiểm tra đã sinh mã đơn ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-6444",
+    "moduleNameVi": "Báo giá, hợp đồng và đặt cọc",
+    "questionType": "Trạng thái",
+    "questionVi": "Một bước duyệt hiển thị bị từ chối, các bước sau có tự chuyển tới người kế tiếp không?",
+    "answerVi": "Không. Khi đã ghi nhận một bước bị từ chối, hệ thống không chọn bước duyệt tiếp theo. Kiểm tra lịch sử quy trình và trao đổi với người phụ trách về cách xử lý hợp đồng; không coi luồng dừng này là Đã duyệt.",
+    "tags": [
+      "từ chối",
+      "bước tiếp theo",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Quy trình hợp đồng có tự bỏ qua bước bị từ chối rồi đi bước sau không?",
+      "Màn hợp đồng có bước từ chối và không có người lượt kế tiếp là vì sao?"
+    ]
+  },
+  {
+    "id": "vi-6445",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang tạo phiếu nhập theo đơn mua, tại sao không thấy nút Tải sản phẩm Excel như ở phiếu khác?",
+    "answerVi": "Nút Tải lên sản phẩm trên phiếu nhập đang được hiển thị ở lựa chọn Nhập theo sản phẩm. Nhập theo đơn lấy dòng cần nhận từ chứng từ nguồn. Nếu hàng phải vào đúng đơn mua, giữ luồng theo đơn; đừng đổi loại chỉ để thấy nút tải. Phiếu đã lưu không cho đổi loại trực tiếp trên màn sửa.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu nhập theo đơn có nút đưa danh sách hàng từ Excel vào không?",
+      "Muốn lấy dòng hàng từ Excel thì chọn phương thức nào trên phiếu nhập mới?"
+    ]
+  },
+  {
+    "id": "vi-6446",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Tải sản phẩm Excel báo thành công nhưng chưa bấm Cập nhật, tồn kho đã được cộng chưa?",
+    "answerVi": "Chưa. Khi tải thành công, các dòng đọc được chỉ lên biểu mẫu phiếu nhập. Kiểm tra hàng, kho, số lượng và đơn giá rồi bấm lưu phiếu. Sau đó đối chiếu trạng thái chứng từ; tải dòng và hoàn thành nhập kho là hai việc khác nhau.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel nhập hàng đã được đọc xong có đồng nghĩa phiếu nhập đã hình thành không?",
+      "Chỉ bấm tải sản phẩm mà chưa lưu phiếu nhập thì có ghi tồn không?"
+    ]
+  },
+  {
+    "id": "vi-6447",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Phiếu nhập đang có mười dòng gõ tay; nạp thêm Excel hai dòng thì còn mười hai dòng không?",
+    "answerVi": "Không. Màn phiếu nhập thay danh sách đang có bằng các dòng tải thành công từ Excel. Nếu cần giữ cả hai nhóm, chuẩn bị một tệp đầy đủ trước hoặc thêm các dòng còn thiếu thủ công sau khi tải. Đối chiếu danh sách trước khi lưu.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải tệp Excel mới có nối đuôi các mặt hàng đã nhập ở phiếu nhập kho không?",
+      "Tại sao những dòng gõ sẵn biến mất sau khi tải danh sách hàng nhập?"
+    ]
+  },
+  {
+    "id": "vi-6448",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "File phiếu nhập đã có bốn cột bắt buộc nhưng thêm cột Kho hay Đơn vị thì bị lỗi, nên làm gì?",
+    "answerVi": "Giữ các tiêu đề từ mẫu của màn Tải sản phẩm. Kho chọn trên phiếu; đơn vị được lấy theo mã hàng đang có trong CRM. Không thêm cột Kho hoặc Đơn vị vào mẫu này, vì tiêu đề ngoài danh sách hỗ trợ sẽ bị báo lỗi.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể đặt kho nhận của từng dòng bằng một cột Excel trên phiếu nhập không?",
+      "Mẫu nhập sản phẩm báo không hỗ trợ cột Đơn vị thì thông tin đơn vị lấy từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-6449",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Báo trùng tiêu đề trong mẫu phiếu nhập dù hai ô SỐ LƯỢNG chỉ khác viết hoa hoặc viết thường, xử lý thế nào?",
+    "answerVi": "Giữ duy nhất một tiêu đề cho mỗi trường. Getfly chuẩn hóa tiêu đề khi đọc, nên khác chữ hoa/chữ thường không biến chúng thành hai cột khác nhau. Dùng cặp tên lỗi và mô tả có vị trí cột để sửa đúng chỗ.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi hoa thường cho hai cột Excel giống nhau có làm mẫu phiếu nhập nhận cả hai không?",
+      "Getfly báo cột trùng khi nạp phiếu nhập thì sửa theo vị trí nào?"
+    ]
+  },
+  {
+    "id": "vi-6450",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tên mặt hàng trong tệp là Bánh đỏ nhưng mã đó ở CRM tên khác, tải lên phiếu sẽ dùng tên nào?",
+    "answerVi": "Với mã hàng tìm thấy, phiếu dùng tên và đơn vị đang lưu trong CRM; nội dung ô Tên trong tệp không đổi tên mặt hàng. Nếu tên lên phiếu không như dự kiến, kiểm tra mã trước, không đổi nhãn Excel rồi giả định đã chuyển sang hàng khác.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập Excel vào phiếu có ưu tiên tên trong ô hay tên thật theo mã hàng?",
+      "Sửa tên cũ trong mẫu phiếu nhập có làm phiếu đổi sang sản phẩm mới không?"
+    ]
+  },
+  {
+    "id": "vi-6451",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Excel nhận số 2,5 ở cột Số lượng, tôi có thể kỳ vọng phiếu giữ nguyên phần lẻ như Đơn giá không?",
+    "answerVi": "Không nên. Ở luồng nhập dòng hàng đã rà, số lượng dạng số được chuyển thành số nguyên, còn đơn giá giữ phần thập phân. Nếu dữ liệu nguồn có lượng lẻ, đối chiếu đơn vị đã được duyệt và giá trị lên biểu mẫu trước khi lưu; không dùng cách làm tròn tùy ý.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Giá có phần lẻ được giữ, số lượng lẻ tải từ Excel phiếu nhập có giống vậy không?",
+      "Vì sao số lượng trên phiếu sau khi tải Excel không khớp phần thập phân?"
+    ]
+  },
+  {
+    "id": "vi-6452",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Muốn lưu lời giải thích riêng trên hai dòng của tệp nhập thì dùng Ghi chú hay ghi vào diễn giải chung của phiếu?",
+    "answerVi": "Điền cột Ghi chú trong mẫu nếu nội dung chỉ áp dụng cho một dòng. Getfly đưa ghi chú vào dòng hàng tương ứng; mô tả của toàn phiếu là trường riêng trong biểu mẫu. Không ghép ghi chú của nhiều dòng vào một cột tự đặt tên.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột Ghi chú trong Excel hàng nhập có ghi vào từng sản phẩm hay vào nội dung toàn phiếu?",
+      "Có thể đưa lý do riêng từng dòng vào mẫu phiếu nhập mà không đổi diễn giải chính không?"
+    ]
+  },
+  {
+    "id": "vi-6453",
+    "moduleNameVi": "Excel phiếu nhập kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Cột tồn ở các dòng Excel vừa nạp hiện 0, có đủ căn cứ kết luận kho đó đã hết hàng không?",
+    "answerVi": "Không. Biểu mẫu phiếu nhập có thể hiện 0 khi chưa gán được số tồn vào dòng mới tải. Giữ đúng kho, đối chiếu tồn theo mã và đúng biến thể trong màn tra tồn hoặc dùng thao tác chọn lại kho để tải lại số tồn; không sửa lượng nhập chỉ dựa vào số 0 đang hiển thị.",
+    "tags": [
+      "Excel phiếu nhập kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ ô tồn về 0 sau tải Excel phiếu nhập, có nghĩa là kho hết hàng không?",
+      "Số tồn Excel phiếu nhập nhìn không khớp, kiểm tra lại bằng cách nào trước khi lưu?"
+    ]
+  },
+  {
+    "id": "vi-6454",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Nhập biên bản từ Excel rồi bấm tải khi chưa chọn kho, vì sao file chưa được xử lý?",
+    "answerVi": "Màn yêu cầu chọn kho trước khi gửi file. Kho được dùng để lấy tồn ghi sổ cho đúng các mã trong tệp. Chọn kho đích trong biên bản, rồi mới tải và đối chiếu cột tồn ghi sổ với số lượng kiểm.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể nhập file kiểm kho trước rồi chọn kho sau không?",
+      "Tại sao file kiểm kê hợp lệ nhưng màn báo cần chọn kho?"
+    ]
+  },
+  {
+    "id": "vi-6455",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cột Số lượng trong Excel kiểm kho ánh xạ vào hàng tốt hay tổng số đếm gồm hàng lỗi và hàng mẫu?",
+    "answerVi": "Số lượng từ Excel vào ô hàng tốt. Hàng mẫu và hàng lỗi là các ô riêng trên biên bản. Nếu kiểm thực tế có ba nhóm, ghi đúng số hàng tốt trong tệp rồi bổ sung hai nhóm còn lại trên biểu mẫu trước khi lưu, tránh cộng chúng hai lần.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "File kiểm kho ghi 8 ở Số lượng thì 8 đó hiện ở cột nào sau khi nạp?",
+      "Có nên cộng hàng lỗi và hàng mẫu vào cột Số lượng Excel rồi nhập lại hai ô trên phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-6456",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tôi thêm cột Hàng mẫu và Hàng lỗi vào Excel biên bản thì báo tên cột không hợp lệ, có hỗ trợ nhập như Số lượng không?",
+    "answerVi": "Mẫu Excel kiểm kho đã rà không đọc hai cột đó. Giữ mẫu được hỗ trợ, tải phần hàng tốt và nhập số hàng mẫu/hàng lỗi trong cột riêng trên biểu mẫu rồi kiểm tra tổng số đếm.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Kiểm kho có nhập ba cột tốt, mẫu, lỗi thẳng từ file Excel được không?",
+      "Hai cột hàng mẫu và hàng lỗi trong mẫu tự sửa báo lỗi, điền ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-6457",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đang nhập số đếm thủ công trên biên bản, nạp Excel sau có giữ những dòng đó không?",
+    "answerVi": "Không. Sau lần tải thành công, màn đặt danh sách của biên bản theo kết quả Excel. Lưu riêng dữ liệu đã đếm và chuẩn bị một danh sách đầy đủ; nếu cần bổ sung dòng thủ công thì làm sau khi tải, trước khi lưu biên bản.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải lại mẫu kiểm kê đã sửa có ghép vào bảng đang điền không?",
+      "Tôi vừa nạp Excel kiểm kho, vì sao số đếm đã gõ bằng tay biến mất?"
+    ]
+  },
+  {
+    "id": "vi-6458",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cùng một cột Đơn giá có trong mẫu phiếu nhập, sao dán sang tệp kiểm kho lại báo sai tiêu đề?",
+    "answerVi": "Đây là hai mẫu riêng. Tệp phiếu nhập dùng Đơn giá cho dòng nhập; tệp kiểm kho đọc mã, tên, đơn vị, danh mục và số lượng theo kiểu kiểm đếm, không nhận cột Đơn giá. Tải đúng mẫu của màn sẽ thao tác thay vì dùng mẫu của chứng từ khác.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Có dùng Excel nhập kho kèm đơn giá làm mẫu upload kiểm kê được không?",
+      "Vì sao cột Đơn giá hợp lệ ở phiếu nhập nhưng không hợp lệ ở biểu mẫu kiểm kho?"
+    ]
+  },
+  {
+    "id": "vi-6459",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn nhóm hàng cần kiểm kê rồi chưa thấy bảng sản phẩm thay đổi, có thiếu bước nào không?",
+    "answerVi": "Chọn kho trước, chọn nhóm hàng rồi bấm Nhập cạnh bộ lọc danh mục để nạp lại bảng. Đây là cách lấy hàng từ kho theo danh mục, khác với nút nhập từ Excel. Danh sách lấy mới sẽ thay danh sách hiện tại, nên giữ số đếm đang làm trước khi nạp lại.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn danh mục kiểm kho có tự cập nhật các dòng hay phải bấm Nhập?",
+      "Nút Nhập cạnh danh mục và nút Nhập biên bản từ Excel có giống nhau không?"
+    ]
+  },
+  {
+    "id": "vi-6460",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thấy mã có trong Excel nhưng khi lấy hàng kiểm kê theo danh mục lại không có, cần đối chiếu gì?",
+    "answerVi": "Luồng lấy theo danh mục chọn hàng có tồn dương trong kho, theo ngày kiểm và nhóm đã chọn, đồng thời không lấy dịch vụ. Luồng đọc Excel tra các mã được đưa vào tệp và lấy tồn ở kho đã chọn, không phải danh sách thay thế để đếm toàn kho. So lại kho, ngày, mã, danh mục và loại hàng trước khi thêm tay.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao nạp danh mục kiểm kho không tự liệt kê mọi mã có trong Excel?",
+      "Mã không hiện khi nhập hàng kiểm kê theo nhóm thì cần kiểm tra tồn mốc ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-6461",
+    "moduleNameVi": "Excel kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi kho trên phiếu kiểm trong lúc đã nhập số đếm, có cần lưu bảng đếm ra ngoài trước không?",
+    "answerVi": "Có, nếu bạn cần giữ lại để đối chiếu. Sau khi xác nhận chọn kho khác, màn xóa danh sách dòng và danh mục đã chọn rồi lấy hàng của kho mới. Không mang nguyên số đếm kho cũ sang kho mới nếu chưa xác minh lại.",
+    "tags": [
+      "Excel kiểm kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi kho trên biên bản có giữ bộ lọc danh mục và các ô đã nhập không?",
+      "Bấm đồng ý đổi kho kiểm kê lúc đang nhập đếm, dữ liệu bảng sẽ ra sao?"
+    ]
+  },
+  {
+    "id": "vi-6462",
+    "moduleNameVi": "Phiếu chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu chuyển đã chọn đủ hàng nhưng thêm một dòng trống rồi lưu lại báo có hàng không tồn, vì sao?",
+    "answerVi": "Màn kiểm tra tồn nguồn ở các dòng đang có. Một dòng mới chưa chọn hàng có số tồn nguồn trống hoặc bằng 0 và có thể làm bước kiểm tra không qua. Xóa dòng trống hoặc điền dòng hợp lệ, rồi rà đúng kho đi và từng biến thể trước khi lưu.",
+    "tags": [
+      "Phiếu chuyển kho",
+      "quản lý kho",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Để một dòng trống trên phiếu chuyển vì sao chặn cả phiếu có các hàng khác hợp lệ?",
+      "Lỗi hàng không có sẵn khi chuyển kho có thể đến từ dòng thêm nhầm chưa chọn mã không?"
+    ]
+  },
+  {
+    "id": "vi-6463",
+    "moduleNameVi": "Phiếu chuyển kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trên màn chuyển kho, ô tồn cạnh mặt hàng lấy từ kho đi hay lấy tổng của kho đi và kho đến?",
+    "answerVi": "Ô này lấy từ kho đi. Nếu mặt hàng có biến thể, kiểm theo đúng tổ hợp thuộc tính đang chọn; tồn của màu hoặc cỡ khác không cộng vào ô này. Số lượng chuyển là ô riêng và không thể coi tổng tồn hai kho là lượng đủ để chuyển.",
+    "tags": [
+      "Phiếu chuyển kho",
+      "quản lý kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Số tồn trên dòng chuyển hàng có bao gồm hàng đang nằm ở kho nhận không?",
+      "Tồn hiện trên phiếu chuyển có tính cả hai màu hay theo đúng màu đang chọn ở kho nguồn?"
+    ]
+  },
+  {
+    "id": "vi-6464",
+    "moduleNameVi": "Excel đối soát chuyển kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang ở trang 2 của danh sách Phiếu chuyển kho, bấm tải Excel có giới hạn trong trang đang xem không?",
+    "answerVi": "Không. Nút tải lấy kết quả theo bộ lọc hiện tại, không mang số trang đang mở vào tệp. Trước khi tải, rà mã tìm kiếm, khoảng ngày phiếu, trạng thái và bộ lọc hạch toán để tệp có đúng phạm vi cần đối soát.",
+    "tags": [
+      "Excel đối soát chuyển kho",
+      "quản lý kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải Excel chuyển kho khi đang ở một trang khác có bỏ các phiếu ở trang trước không?",
+      "Tệp chuyển kho dùng các điều kiện tìm kiếm hay chỉ xuất những dòng đang hiện?"
+    ]
+  },
+  {
+    "id": "vi-6465",
+    "moduleNameVi": "Excel đối soát chuyển kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "File phiếu chuyển có hai dòng hàng liền nhau nhưng dòng thứ hai bỏ trống mã phiếu, có phải mất dữ liệu?",
+    "answerVi": "Không nhất thiết. Mẫu xuất để thông tin đầu phiếu ở dòng đầu, sau đó có thể ghi thêm dòng sản phẩm bên dưới. Khi đối soát, gắn các dòng tiếp nối về đúng phiếu trước khi đếm, không coi mỗi dòng là một chứng từ hoặc bỏ dòng không lặp mã phiếu.",
+    "tags": [
+      "Excel đối soát chuyển kho",
+      "quản lý kho",
+      "phân biệt khái niệm"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel chuyển kho có mã phiếu ở dòng đầu thôi, dòng chi tiết tiếp theo thuộc phiếu nào?",
+      "Muốn đếm phiếu trong tệp chuyển kho có được đếm toàn bộ dòng sản phẩm không?"
+    ]
+  },
+  {
+    "id": "vi-6466",
+    "moduleNameVi": "Excel đối soát chuyển kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Phiếu chuyển lập hôm nay nhưng ngày yêu cầu là hôm qua; tải theo bộ lọc ngày nào mới tìm được?",
+    "answerVi": "Danh sách lọc theo ngày phiếu, tương ứng cột Ngày yêu cầu trên màn; ngày tạo là cột riêng. Với phiếu lập hôm nay nhưng ngày yêu cầu là hôm qua, đưa hôm qua vào khoảng lọc và đối chiếu thêm mã phiếu.",
+    "tags": [
+      "Excel đối soát chuyển kho",
+      "quản lý kho",
+      "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi ngày tạo khác ngày yêu cầu, bộ lọc Excel chuyển kho lấy mốc nào?",
+      "Phiếu chuyển tạo hôm nay không có trong tệp lọc hôm nay, cần kiểm tra cột ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-6467",
+    "moduleNameVi": "Excel đối soát chuyển kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Tệp chuyển kho có 7 ở một dòng mã có hai biến thể 3 và 4, làm sao đối chiếu từng biến thể?",
+    "answerVi": "Dòng sản phẩm trong mẫu xuất dùng số lượng của dòng chi tiết; khi dòng đó chứa nhiều biến thể thì số lượng dòng bằng tổng các biến thể. Mở chi tiết đúng mã phiếu để kiểm lại các dòng màu/cỡ, vì tệp danh sách không tách thành bảng lượng riêng từng biến thể.",
+    "tags": [
+      "Excel đối soát chuyển kho",
+      "quản lý kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng lượng Excel chuyển kho có thể là tổng các màu hoặc cỡ trên cùng một dòng phiếu không?",
+      "Chênh theo biến thể có kiểm qua một ô Số lượng của tệp chuyển được không?"
+    ]
+  },
+  {
+    "id": "vi-6468",
+    "moduleNameVi": "Cài đặt luồng kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đổi Thủ kho trong màn sửa kho, người hoàn thành ở ba quy trình được gợi ý lại thế nào?",
+    "answerVi": "Khi chọn thủ kho, biểu mẫu gợi ý người đó ở bước hoàn thành của nhập, xuất và kiểm kê. Đây là dữ liệu trên màn trước khi lưu; nếu ba quy trình cần người khác nhau, rà và điều chỉnh người hoàn thành ở từng quy trình rồi mới cập nhật.",
+    "tags": [
+      "Cài đặt luồng kho",
+      "quản lý kho",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn thủ kho mới có tự điền cả người hoàn thành nhập, xuất và kiểm kê trên biểu mẫu không?",
+      "Có cần rà cả ba ô người hoàn thành sau khi thay thủ kho không?"
+    ]
+  },
+  {
+    "id": "vi-6469",
+    "moduleNameVi": "Cài đặt luồng kho",
+    "questionType": "Phân quyền",
+    "questionVi": "Người liên quan của kho có mặc định là người được yêu cầu cả nhập, xuất và kiểm kê không?",
+    "answerVi": "Không nên hiểu như vậy. Màn kho có danh sách người liên quan để xác định phạm vi kho và mục người được yêu cầu riêng cho mỗi quy trình. Kiểm tra đúng quyền hệ thống và đối tượng được yêu cầu của nghiệp vụ đang làm, thay vì suy chung từ việc nhìn thấy kho.",
+    "tags": [
+      "Cài đặt luồng kho",
+      "quản lý kho",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã nhìn thấy kho thì có chắc được lập mọi chứng từ ở kho này không?",
+      "Người liên quan ở kho và người được yêu cầu nhập/xuất/kiểm kê là cùng một danh sách không?"
+    ]
+  },
+  {
+    "id": "vi-6470",
+    "moduleNameVi": "Phiếu xuất theo kiểm kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Biên bản kiểm kê có tồn sổ 12 và hàng tốt 9, mở phiếu xuất theo biên bản gợi ý số lượng nào?",
+    "answerVi": "Ở màn lấy dòng từ biên bản để lập phiếu xuất, lượng gợi ý của dòng đủ điều kiện lấy tồn ghi sổ trừ lượng hàng tốt trong dòng được chọn; ví dụ là 3. Với hàng có biến thể, màn tính trên dòng biến thể tương ứng. Đây là số gợi ý, chưa phải số đã xuất; đối chiếu với biên bản và chứng từ đã hoàn thành trước khi lưu. Nếu biên bản có hàng mẫu hoặc hàng lỗi, không dùng số gợi ý này để thay thế phép chênh lệch tổng của ba nhóm.",
+    "tags": [
+      "Phiếu xuất theo kiểm kho",
+      "quản lý kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Lập phiếu xuất từ biên bản kiểm kho, ô số lượng gợi ý lấy phép trừ nào?",
+      "Dòng kiểm kê có sổ 12 và hàng tốt 9, phiếu xuất lấy theo 12 hay lấy phần chênh?"
+    ]
+  },
+  {
+    "id": "vi-6471",
+    "moduleNameVi": "Phiếu nhập theo kiểm kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Biên bản có tồn sổ 4 và hàng tốt 7, khi chọn biên bản vào phiếu nhập thì gợi ý nhập bao nhiêu?",
+    "answerVi": "Ở màn phiếu nhập chọn biên bản, số gợi ý của dòng đủ điều kiện là hàng tốt trừ tồn ghi sổ; ví dụ là 3. Với biến thể, kiểm số của đúng biến thể. Đây không phải việc tự cộng tồn; vẫn phải kiểm và hoàn thành phiếu nhập theo quy trình. Nếu có hàng mẫu hoặc hàng lỗi, kiểm tra riêng tổng kiểm đếm và điều kiện lập phiếu.",
+    "tags": [
+      "Phiếu nhập theo kiểm kho",
+      "quản lý kho",
+      "công thức tính"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu nhập gắn kiểm kê gợi ý toàn bộ lượng đã đếm hay chỉ phần hàng tốt nhiều hơn sổ?",
+      "Sổ có 4 và đếm 7 hàng tốt, màn nhập theo biên bản đưa lên số lượng nào?"
+    ]
   }
 ]

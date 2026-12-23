@@ -214,6 +214,12 @@ function assertKnowledgeCoverage() {
     const phase7Qa = qa.filter(row => Number(row.id.slice(3)) >= 6101 && Number(row.id.slice(3)) <= 6276);
     assert.equal(phase7Qa.length, 176);
     assert.ok(phase7Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
+    const prePhase8 = qa.filter(row => Number(row.id.slice(3)) <= 6276);
+    assert.equal(prePhase8.length, 4149);
+    assert.equal(createHash('sha256').update(JSON.stringify(prePhase8)).digest('hex'), '539ba05a39c24cf0039bf0cdb264f078ef1286447115acacba045da00127cd9f', 'Giữ dữ liệu đến lượt 22h.');
+    const phase8Qa = qa.filter(row => Number(row.id.slice(3)) >= 6301 && Number(row.id.slice(3)) <= 6471);
+    assert.equal(phase8Qa.length, 171);
+    assert.ok(phase8Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
     const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
     assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
     assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3306,6 +3312,34 @@ function phase7Probes() {
     out.push({ tool: 'search_qa', args: { query: 'Hủy giao dịch trả bằng điểm có hoàn lại điểm đã dùng cho khách không?', limit: 1 }, firstTitleIncludes: 'Xóa khoản trả bằng điểm', required: [['cộng lại số điểm đã dùng']] }, { tool: 'search_logic', args: { query: 'Google sheet v2 thiếu quyền đọc tệp phải làm gì?', limit: 1 }, firstTitleIncludes: 'Tại sao file Google Sheets không hiện', required: [['Tải danh sách file lại']] }, { tool: 'search_qa', args: { query: 'Vì sao quầy không cho thanh toán nếu chọn 4 món nhưng tồn còn 3?', limit: 1 }, required: [['cảnh báo thiếu hàng'], ['chưa hoàn tất giao dịch']], forbiddenPhrases: ['đủ để dừng thanh toán'] }, { tool: 'ask_business_permission', args: { question: 'Quyền xem tất cả quy trình đơn từ', limit: 5 }, required: [['Xem tất cả (Quy trình)']] }, { tool: 'ask_creation_sources', args: { query: 'Kết quả duyệt cuối đơn từ', limit: 1 }, required: [['Lượt cuối'], ['Ca làm']] }, { tool: 'ask_lifecycle', args: { query: 'Mẫu quy trình đơn từ', limit: 1 }, required: [['Đang sử dụng'], ['Đã xóa'], ['khôi phục']] });
     return out;
 }
+const phase8GuideCases = [
+    ['hướng dẫn tạo bảng lương', 'Lập, đối soát, gửi và chốt bảng lương Getfly', [['Nhân sự'], ['Bảng lương']]],
+    ['hướng dẫn bảo hiểm', 'Getfly v6: bảo hiểm, phúc lợi, khen thưởng và tạm ứng lương', [['Báo tăng'], ['Báo giảm']]],
+    ['cách dùng lịch chăm sóc', 'Chăm sóc khách hàng và AutoFly: tra cứu theo đúng nghiệp vụ', [['Lịch chăm sóc'], ['phân công']]],
+    ['hướng dẫn quản lý sản phẩm', 'Danh mục sản phẩm: thiết lập, nhập/xuất và đối soát chứng từ', [['Cấu hình hệ thống'], ['Nhóm sản phẩm']]],
+    ['hướng dẫn hợp đồng bán', 'Từ Báo giá đến Hợp đồng, đơn hàng và kỳ đặt cọc', [['Hợp đồng bán'], ['duyệt']]],
+    ['hướng dẫn nhập excel phiếu nhập', 'Nhập Excel và đối soát chứng từ kho trong Getfly', [['Nhập theo sản phẩm'], ['Tải lên sản phẩm']]],
+    ['hướng dẫn thiết lập ngân sách', 'Dựng, sao chép và đề nghị thay đổi hạng mục ngân sách', [['Tạo danh sách danh mục theo template'], ['Sao chép']]],
+    ['cách cài đặt khen thưởng', 'Getfly v6: bảo hiểm, phúc lợi, khen thưởng và tạm ứng lương', [['Khen thưởng'], ['chia']]],
+    ['hướng dẫn AutoFly', 'Chăm sóc khách hàng và AutoFly: tra cứu theo đúng nghiệp vụ', [['AutoFly'], ['Giao việc']]],
+];
+function phase8Probes() {
+    const ranges = [[6301, 6313], [6314, 6339], [6340, 6364], [6365, 6392], [6393, 6419], [6420, 6444], [6445, 6471]];
+    const qa = getQuestionAnswers();
+    const out = [];
+    for (const [firstId, lastId] of ranges) {
+        const rows = qa.filter(row => Number(row.id.slice(3)) >= firstId && Number(row.id.slice(3)) <= lastId);
+        for (const row of [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]]) {
+            out.push({ tool: 'search_qa', args: { query: row.alternativeQuestionsVi[0], limit: 1 }, firstTitleIncludes: row.questionVi, required: [[row.answerVi.slice(0, 85)]] });
+            out.push({ tool: 'search_logic', args: { query: normalizeVi(row.alternativeQuestionsVi[1]), limit: 1 }, firstTitleIncludes: row.questionVi, required: [[row.answerVi.slice(0, 85)]] });
+        }
+    }
+    for (const [query, title, required] of phase8GuideCases)
+        for (const tool of ['search_qa', 'search_logic'])
+            out.push({ tool, args: { query, limit: 1 }, firstTitleIncludes: title, required: [...required, ['read_doc']] });
+    out.push({ tool: 'ask_business_rules', args: { topic: 'Cách tính chi phí đề nghị của hạng mục cha ngân sách', limit: 4 }, required: [['Tổng chi phí đề nghị các mục con trực tiếp']] }, { tool: 'search_data_fields', args: { query: 'Thông tin tạo ngân sách theo template và sao chép', limit: 1 }, required: [['Tạo danh sách danh mục theo template'], ['Sao chép']] }, { tool: 'ask_creation_sources', args: { query: 'Tạo ngân sách từ mẫu hoặc kỳ trước', limit: 1 }, required: [['Sao chép'], ['Cây hạng mục']] });
+    return out;
+}
 function aliasProbes() {
     const out = [];
     for (const rows of getNewQaGroups().values()) {
@@ -3386,7 +3420,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...aliasProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...aliasProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {

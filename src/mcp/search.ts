@@ -494,6 +494,8 @@ function googleSheetQuery(input: string): string {
 // matching. These are existing editorial questions, not inferred answers.
 function googleSheetIntentQuery(input: string): string | undefined {
   const q = googleSheetQuery(input);
+  if (/\b(?:moi|tung|cac|hai) tab\b/.test(q) && /\b(?:map|anh xa|ghep cot)\b/.test(q) && /\b(?:rieng|chung|cung)\b/.test(q) && !/\b(?:v1|ban cu|sau khi|da xep|doi|sua|ke thua|sao chep|tab moi)\b/.test(q))
+    return 'Các tab Google Sheets v2 có bắt buộc dùng cùng tên cột và chung ánh xạ không?';
   if(/\b(?:mat|thieu|khong co|chua co|khong duoc cap) (?:quyen|quyen doc)\b/.test(q) && /\b(?:file|tep|bang tinh)\b/.test(q) && !/\b(?:tab|v1|ban cu|apps script)\b/.test(q))
     return 'Tại sao file Google Sheets không hiện trong danh sách của tích hợp v2?';
   if (/\bv2\b/.test(q) && /\b(?:don hang|san pham|ton kho|co hoi)\b/.test(q) && /\b(?:nhap|dong bo|tao|lay|co)\b/.test(q))
@@ -578,6 +580,18 @@ const NAMED_OVERVIEWS: ReadonlyArray<{pattern:RegExp;doc:string;section?:RegExp}
   {pattern:/\b(?:pos|ban le tai quay|ban hang tai quay)\b/,doc:'huong-dan-pos-doi-soat-ban-le'},
   {pattern:/\b(?:chinh sach gia|bang gia|qua tang|tich diem)\b/,doc:'huong-dan-chinh-sach-gia-qua-diem'},
   {pattern:/\b(?:mau in|bien tron)\b/,doc:'huong-dan-mau-in-bien-tron-chung-tu'},
+  {pattern:/\b(?:bang luong|tinh luong)\b/,doc:'huong-dan-bang-luong-doi-soat'},
+  {pattern:/\bbao hiem\b/,doc:'huong-dan-bao-hiem-phuc-loi-tam-ung',section:/^bao hiem/},
+  {pattern:/\bphuc loi\b/,doc:'huong-dan-bao-hiem-phuc-loi-tam-ung',section:/^phuc loi/},
+  {pattern:/\bkhen thuong\b/,doc:'huong-dan-bao-hiem-phuc-loi-tam-ung',section:/^khen thuong/},
+  {pattern:/\btam ung luong\b/,doc:'huong-dan-bao-hiem-phuc-loi-tam-ung',section:/^tam ung/},
+  {pattern:/\b(?:lich cham soc|ke hoach cham soc)\b/,doc:'huong-dan-cham-soc-va-autofly',section:/^lich cham soc/},
+  {pattern:/\bautofly\b/,doc:'huong-dan-cham-soc-va-autofly',section:/autofly/},
+  {pattern:/\b(?:danh muc san pham|quan ly san pham|bien the san pham)\b/,doc:'huong-dan-danh-muc-san-pham'},
+  {pattern:/\b(?:bao gia|hop dong mua|hop dong ban|hop dong)\b/,doc:'huong-dan-bao-gia-hop-dong-va-duyet'},
+  {pattern:/\b(?:excel kho|nhap excel phieu nhap|nhap excel kiem kho|nhap excel chuyen kho)\b/,doc:'huong-dan-nhap-excel-va-doi-soat-kho'},
+  {pattern:/\b(?:ngan sach|hang muc ngan sach)\b/,doc:'huong-dan-ngan-sach-theo-mau'},
+
 
 ];
 const OVERVIEW_WORDS=new Set(['cach','tich','hop','ket','noi','cai','dat','huong','dan','tong','quan','bat','dau','su','dung','lam','the','nao','nhu','gi','la','vao','getfly','crm','dong','bo','khach','hang','tu','lay','du','lieu','ho','tro','chi','toi','minh','xin','cho','biet','thiet','lap','quy','trinh','cac','buoc','co','ban','muon','can','de','va','trien','khai','ve','phan','mem','tren','nhe','a','voi','ra','sao','hay','gioi','thieu','tao','moi','setup','config','cau','hinh','gui','don','van','chuyen','tong','dai','sms','email','v6','goi']);
