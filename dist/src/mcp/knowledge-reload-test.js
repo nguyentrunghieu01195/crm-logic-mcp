@@ -20,6 +20,10 @@ function writeFixture(n) {
     fs.renameSync(path.join(data, 'last.json'), path.join(data, 'manifest.json'));
 }
 function check(n) {
+    const hits = searchVietnameseLogic(q, 'all', 1);
+    assert.match(hits[0]?.summaryVi ?? '', new RegExp('hỏi đáp bản ' + n));
+    // Cache returns copies; changing caller text cannot contaminate next answer.
+    hits[0].summaryVi = 'Không được làm bẩn cache';
     assert.match(searchVietnameseLogic(q, 'all', 1)[0]?.summaryVi ?? '', new RegExp('hỏi đáp bản ' + n));
     assert.match(searchVietnameseLogic('Phiếu tồn cần kiểm tra', 'playbook', 1)[0]?.summaryVi ?? '', new RegExp('cẩm nang bản ' + n));
 }

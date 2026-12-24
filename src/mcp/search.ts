@@ -4,6 +4,7 @@
  *              matching and Vietnamese business synonym expansion.
  */
 
+import {createHash} from 'node:crypto';
 import {
   getAutomations,
   getBusinessRulesIndex,
@@ -309,6 +310,9 @@ interface QaEntry {
   hit: Omit<SearchHitVi, 'score'>;
   question: QaField;
   aliases: QaField[];
+  aliasWords:Set<string>;
+  aliasPhrases:Set<string>;
+  anchorFlags:Set<number>;
   tags: QaField;
   category: QaField;
   answer: QaField;
@@ -347,7 +351,7 @@ function getQaIndex(): QaIndex {
     const words = new Set<string>();
     for (const field of [question, ...aliases, tags, category, answer]) for (const word of field.words) words.add(word);
     for (const word of words) appendPosting(postings, word, entryIndex);
-    entries.push({ question, aliases, tags, category, answer, hit: {
+    entries.push({ question, aliases, aliasWords:new Set(aliases.flatMap(a=>[...a.words])),aliasPhrases:new Set(aliases.flatMap(a=>[...a.phrases])),anchorFlags:namedAnchorFlags(normalizeVi(item.questionVi)),tags, category, answer, hit: {
       type: 'qa_bank', referenceId: item.id, titleVi: item.questionVi, summaryVi: item.answerVi,
       categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
     } });
@@ -410,25 +414,26 @@ function searchQaIndex(query: string): SearchHitVi[] {
   const questionBonus = /[?？]/.test(query) || /\b(?:tai sao|vi sao|the nao|duoc khong)\b/.test(q.normalized) ? 6 : 0;
   const result: SearchHitVi[] = [];
   const related: SearchHitVi[] = [];
+  const queryAnchors=namedAnchorFlags(normalizeVi(query));
   for (const index of candidates) {
     const e = ix.entries[index]!;
     let found = 0, covered = 0, fieldWeight = 0;
     for (const { word, weight } of weights) {
-      const value = e.question.words.has(word) ? 1 : e.aliases.some((a) => a.words.has(word)) ? 0.94
+      const value = e.question.words.has(word) ? 1 : e.aliasWords.has(word) ? 0.94
         : e.tags.words.has(word) ? 0.70 : e.answer.words.has(word) ? 0.45
         : e.category.words.has(word) ? 0.22 : 0;
       if (value) { found++; covered += weight; fieldWeight += weight * value; }
     }
-    const primaryPhrase=phraseWeights.reduce((sum,t)=>sum+t.weight*(e.question.phrases.has(t.p)?1:e.aliases.some(a=>a.phrases.has(t.p))?.94:e.answer.phrases.has(t.p)?.70:0),0);
+    const primaryPhrase=phraseWeights.reduce((sum,t)=>sum+t.weight*(e.question.phrases.has(t.p)?1:e.aliasPhrases.has(t.p)?.94:e.answer.phrases.has(t.p)?.70:0),0);
     const phraseEvidence=primaryPhrase/phraseTotal;
-    const rarePhrase=phraseWeights.some(t=>t.df<ix.entries.length*.08&&(e.question.phrases.has(t.p)||e.aliases.some(a=>a.phrases.has(t.p))||e.answer.phrases.has(t.p)));
+    const rarePhrase=phraseWeights.some(t=>t.df<ix.entries.length*.08&&(e.question.phrases.has(t.p)||e.aliasPhrases.has(t.p)||e.answer.phrases.has(t.p)));
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
     // Long incidents often contain two different business conditions. Offer lower-confidence
     // evidence on one condition only when there are multiple distinctive question/tag terms.
     // Do not present this as an exact answer or relax the short-query / exact-answer threshold.
     if (!strongCoverage) {
       if (q.words.size < 6 || found < 3 || covered / allWeight < .27) continue;
-      const primary = weights.filter(({word}) => e.question.words.has(word) || e.aliases.some(a=>a.words.has(word)));
+      const primary = weights.filter(({word}) => e.question.words.has(word) || e.aliasWords.has(word));
       const distinct = primary.filter(({word}) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * .32);
       if (primary.length < 2 || (distinct.length < 2 && (primary.length < 3 || distinct.length < 1))) continue;
       const rareWeight = distinct.reduce((sum,t)=>sum+t.weight,0);
@@ -450,7 +455,7 @@ function searchQaIndex(query: string): SearchHitVi[] {
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
     const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase+22*phraseEvidence);
-    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(query,e.hit.titleVi) });
+    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors,e.anchorFlags) });
   }
   return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
 }
@@ -745,9 +750,12 @@ const FEATURE_ANCHORS:RegExp[]=[
  /\bc3s\b|\bcong khach hang\b/,/\bkiotviet\b/,/\bgoogle sheets?\b|\bbang tinh google\b/,
  /\bticket\b|\bphieu ho tro\b/,/\bzalo oa\b/
 ];
-function specificityPenalty(query:string,title:string):number{
- const q=normalizeVi(query),t=normalizeVi(title);
- const extras=[...BRAND_ANCHORS,...FEATURE_ANCHORS].filter(p=>p.test(t)&&!p.test(q)).length;
+const ALL_ANCHORS=[...BRAND_ANCHORS,...FEATURE_ANCHORS];
+function namedAnchorFlags(normalized:string):Set<number>{
+ const flags=new Set<number>();for(let i=0;i<ALL_ANCHORS.length;i++)if(ALL_ANCHORS[i]!.test(normalized))flags.add(i);return flags;
+}
+function specificityPenalty(query:Set<number>,title:Set<number>):number{
+ let extras=0;for(const n of title)if(!query.has(n))extras++;
  return Math.min(24,extras*15);
 }
 function filterNamedIntegration(query: string, hits: SearchHitVi[]): SearchHitVi[] {
@@ -916,7 +924,7 @@ function joinIncidentEvidence(query:string,whole:SearchHitVi[],parts:SearchHitVi
  for(const hit of whole)put(hit);
  return [...seen.values()];
 }
-export function searchKnowledgeScopes(
+function searchKnowledgeScopesInternal(
   query: string, scopes: readonly KnowledgeScopeVi[], limit: number, split=true,
 ): SearchHitVi[] {
   const clauses=split?incidentClauses(query,limit):[];
@@ -1010,6 +1018,27 @@ export function searchKnowledgeScopes(
   return limit>=4?ranked.map(h=>focusEvidenceExcerpt(query,h,1500)):ranked;
 }
 
+// Version-bound cache of public knowledge results only. Hashed query keys avoid
+// retaining raw query text. Same search functions and ranking on a cache miss.
+const resultCache=new Map<string,{time:number;hits:SearchHitVi[]}>();
+let resultCacheVersion:ReturnType<typeof getQuestionAnswers>|undefined;
+function cachedSearch(key:string,compute:()=>SearchHitVi[]):SearchHitVi[]{
+ const version=getQuestionAnswers();
+ if(resultCacheVersion!==version){resultCache.clear();resultCacheVersion=version;}
+ const hashed=createHash('sha256').update(key).digest('hex');
+ const found=resultCache.get(hashed),now=Date.now();
+ if(found&&now-found.time<120000){resultCache.delete(hashed);resultCache.set(hashed,found);return found.hits.map(h=>({...h}));}
+ const hits=compute();
+ resultCache.delete(hashed);
+ resultCache.set(hashed,{time:now,hits:hits.map(h=>({...h}))});
+ while(resultCache.size>128)resultCache.delete(resultCache.keys().next().value!);
+ return hits;
+}
+export function searchKnowledgeScopes(query:string,scopes:readonly KnowledgeScopeVi[],limit:number,split=true):SearchHitVi[]{
+ if(!split)return searchKnowledgeScopesInternal(query,scopes,limit,split);
+ return cachedSearch(JSON.stringify(['knowledge',query,scopes,limit]),()=>searchKnowledgeScopesInternal(query,scopes,limit,true));
+}
+
 /** Selected permissions and business rules already have a safe complete detail record.
  * Do not make the caller rely on the compact index preview alone. */
 function enrichStructuredHit(hit:SearchHitVi):SearchHitVi{
@@ -1025,7 +1054,7 @@ function enrichStructuredHit(hit:SearchHitVi):SearchHitVi{
  }
  return hit;
 }
-export function searchVietnameseLogic(
+function searchVietnameseLogicInternal(
   query: string,
   scope: SearchScopeVi = 'all',
   limit = 15,
@@ -1214,4 +1243,8 @@ export function searchVietnameseLogic(
   const clauses=scope==='all'?incidentClauses(query,limit):[];
   const final=clauses.length?joinIncidentEvidence(query,sorted,clauses.map(q=>searchKnowledgeScopes(q,activeKnowledge,Math.min(limit,6),false)),limit):sorted;
   return final.map(enrichStructuredHit);
+}
+
+export function searchVietnameseLogic(query:string,scope:SearchScopeVi='all',limit=15):SearchHitVi[]{
+ return cachedSearch(JSON.stringify(['all',query,scope,limit]),()=>searchVietnameseLogicInternal(query,scope,limit));
 }
