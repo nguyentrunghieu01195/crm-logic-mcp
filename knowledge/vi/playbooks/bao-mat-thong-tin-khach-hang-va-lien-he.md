@@ -68,3 +68,10 @@ Nếu phát hiện thông tin đáng lẽ được bảo vệ xuất hiện đ�
 ## 6. Giới hạn
 
 Đã đối chiếu cơ chế khách hàng và liên hệ từ FE/BE, kiểm chứng phép che trên dữ liệu giả lập. Chưa kiểm thử đầu cuối môi trường phát triển có đủ bộ tài khoản quyền, chưa xác minh nhất quán xuất từng loại file, API/mobile/báo cáo/mẫu in, gửi tin/gọi điện, ảnh hưởng bộ nhớ tạm hay các tác vụ nền đang chạy. Không suy diễn quyền quản trị, mã hóa lưu trữ, cách tổng hợp nhiều nhóm quyền hoặc bảo mật liên phân hệ nếu chưa có căn cứ. Bằng chứng nhạy cảm được lưu riêng nội bộ.
+
+
+## Đọc đúng biểu diễn dữ liệu bị che
+
+- Khi trường được đánh dấu nhạy cảm, cơ chế bảo mật áp dụng và người xem thiếu quyền đọc, điện thoại/email của hồ sơ khách hoặc liên hệ chính có thể được che một phần. Dấu sao và phần cuối là biểu diễn hiển thị, không phản ánh độ dài hay toàn bộ định dạng giá trị gốc; không nhập lại chuỗi che để cập nhật.
+- Các trường khác trong nhánh che toàn phần dùng biểu diễn dấu sao cố định. Không suy số tiền, ngày tháng, số lựa chọn, số 0 hay giá trị trống từ dấu sao. Chưa xác nhận mọi loại trường tùy chỉnh, màn hình và kênh dùng cùng biểu diễn; nếu cần đối chiếu nhờ người có quyền và dùng dữ liệu thử được phép.
+- Quyền đọc và quyền sửa là hai điều kiện độc lập. Để kiểm thử bảo mật trường, dùng dữ liệu giả lập, so sánh cùng hồ sơ/cấu hình/phạm vi quyền và kiểm tra kết quả thực tế sau thao tác; không dùng dữ liệu khách thật làm thử nghiệm.

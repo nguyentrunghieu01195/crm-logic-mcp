@@ -30,3 +30,10 @@
 - Tách yêu cầu đọc, sửa và xuất dữ liệu để quản trị viên xét đúng quyền tối thiểu cần thiết.
 - Kiểm tra đầu ra trước khi chia sẻ đến người khác; nếu nghi ngờ có khác biệt quyền, báo quản trị viên xử lý và thử nghiệm bằng dữ liệu giả trong môi trường được phép.
 - Không coi việc che trên giao diện là bằng chứng đã mã hóa dữ liệu lưu trữ hoặc đã xác minh tất cả định dạng và tích hợp. Các điều kiện nêu ở trên là kết quả đối chiếu nghiệp vụ; chưa có kiểm thử runtime trên dữ liệu thật hay kết luận toàn hệ thống.
+
+
+## Bản in, xuất dữ liệu và số tiền hiển thị
+
+- Các dạng xuất đơn bán đã rà gồm danh sách, kèm sản phẩm, đầy đủ, mẫu nhập và dạng MISA; vẫn cần quyền xuất và phạm vi dữ liệu phù hợp. In danh sách khác quyền xuất; biểu mẫu và biến trộn không tự cấp quyền đọc trường. Không suy từ một loại xuất hoặc mẫu in rằng tất cả cột đều che giống màn hình.
+- Một số luồng trả PDF bản in cho thiết bị di động (đơn bán, đơn mua, phiếu kho) dùng cùng nghiệp vụ in đã đối chiếu. Không xem đây là xác nhận ứng dụng Mobile có đầy đủ quyền và bảo mật trường như Web. Tạo PDF không đồng nghĩa đã gửi tệp cho người nhận.
+- Ở phép tính tổng tại giao diện danh sách đơn bán đã rà, ô tiền đã che không được cộng như số. Tổng hiển thị không mặc định là tổng đầy đủ mọi chứng từ; báo cáo, quyền đọc và phạm vi lọc cần đối chiếu riêng. Không dùng tổng hoặc dấu sao để suy giá trị bị bảo vệ.

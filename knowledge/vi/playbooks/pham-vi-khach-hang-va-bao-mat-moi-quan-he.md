@@ -40,3 +40,8 @@ Quyền xuất khách hàng, điều kiện lọc/phạm vi hồ sơ, lựa ch�
 3. Kiểm tra quyền xem, sửa, xóa, thay phụ trách, chia sẻ và xuất riêng từng loại; phân quyền đọc/sửa dữ liệu nhạy cảm là lớp bổ sung.
 4. Đối chiếu dữ liệu gốc qua người được phép, không dùng dấu sao hay bản xuất không rõ quyền làm cơ sở thay dữ liệu.
 5. Nếu vừa bàn giao, kiểm tra mẫu hồ sơ có quyền hợp lệ và thông tin người nhận; không suy thành công của một thao tác là mọi phân hệ đã cập nhật.
+
+
+## Lưu danh sách người được xem và hiệu lực quyền
+
+Thao tác thêm và gỡ người được xem mối quan hệ kiểm tra quyền tương ứng, không suy quyền thêm tự cấp quyền gỡ. Chọn thêm ở biểu mẫu nhưng chưa lưu không phải xác nhận quyền đã cập nhật. Khi đổi người phụ trách, nhóm quyền hoặc cơ cấu tổ chức, đối chiếu lại phạm vi hồ sơ và quyền trường; chưa xác minh hiệu lực tức thời trên mọi phiên hoặc tác vụ nền. Bản sao Excel đã xuất nằm ngoài CRM, cần quản lý theo quy trình bảo mật của doanh nghiệp; không mặc định thu hồi quyền CRM tự thu hồi tệp đã tải.

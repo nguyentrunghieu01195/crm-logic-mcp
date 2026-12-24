@@ -718,6 +718,19 @@ function specificityPenalty(query, title) {
 }
 function filterNamedIntegration(query, hits) {
     const kiot = isKiotVietTopic(query), sheet = isGoogleSheetTopic(query);
+    const q = normalizeVi(query);
+    // Explicitly named login protection is a separate feature from payroll
+    // verification, private records and field security. Scope only queries
+    // that name login 2FA without a second explicit security topic.
+    const login2fa = /\b(?:2fa|(?:xac thuc|bao mat) hai lop)\b/;
+    if (login2fa.test(q) && !/\b(?:bang luong|du lieu nhay cam|bao mat moi quan he|khach hang rieng tu)\b/.test(q) && !getQaIndex().exact.has(qaField(query).normalized)) {
+        const explicit = hits.filter(h => login2fa.test(normalizeVi(h.titleVi + ' ' + h.categoryVi)));
+        if (explicit.length)
+            return explicit;
+        const supported = hits.filter(h => login2fa.test(normalizeVi(h.summaryVi)));
+        if (supported.length)
+            return supported;
+    }
     if (isKiotVietComparison(query) && !sheet)
         return hits.filter(h => matchesKiotVietScope(query, h.titleVi + ' ' + h.categoryVi));
     if (isKiotVietSalonTopic(query) && !sheet)
@@ -764,6 +777,13 @@ function naturalQueryVariant(query) {
         .replace(/\bma (?:mat hang|hang)\b/g, 'ma san pham')
         .replace(/\blink don\b/g, 'lien ket don hang')
         .replace(/\blich su tra tien\b/g, 'lich su thanh toan');
+    // The corpus uses both the Vietnamese name and the acronym 2FA. This
+    // search-only alias preserves the original query and distinguishes login
+    // protection from the separate payroll verification mechanism.
+    if (/\b2fa\b/.test(variant))
+        variant = variant.replace(/\b2fa\b/g, 'xac thuc hai lop');
+    else if (/\b(?:xac thuc|bao mat) hai lop\b/.test(variant))
+        variant = variant.replace(/\b(?:xac thuc|bao mat) hai lop\b/g, '2fa');
     if (/\b(?:phieu chuyen kho|dieu chuyen kho|kho xuat|kho nhap)\b/.test(variant)) {
         variant = variant.replace(/\bkho (?:nguon|gui)\b/g, 'kho xuat').replace(/\bkho (?:nhan|dich)\b/g, 'kho nhap');
     }

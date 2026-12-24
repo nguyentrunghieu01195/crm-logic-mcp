@@ -8,8 +8,8 @@
 | MCP cá nhân | PARTIAL | Hồ sơ → MCP; quản lý phạm vi, thời hạn, trạng thái, thu hồi; không chia sẻ mã truy cập | Hỗ trợ mọi ứng dụng AI, mọi gói |
 | Lịch sử MCP | PARTIAL | Tra riêng thay đổi cài đặt/lượt công cụ, lọc và mở chi tiết; không hiện giá trị tham số hoặc kết quả | Nhật ký của ứng dụng AI bên ngoài, thời hạn lưu của hệ thống khác |
 | Webhook | PARTIAL | Kiểm tra kết nối khác lưu cấu hình; lịch sử nhận diện lỗi, chờ, thành công | Bảo mật truyền tải và toàn bộ điều kiện nhận ở hệ thống bên kia |
-| Public API khác | UNVERIFIED | Không suy từ menu MCP/Webhook rằng đã có kiểm soát tương đương cho mọi API | Danh mục, quyền và nhật ký từng kênh ngoài phạm vi |
-| Mobile | UNVERIFIED | Không suy kiểm soát của giao diện web áp dụng tương tự trong app mobile | Quản lý thiết bị, phiên, nhật ký và cơ chế của từng bản app |
+| Public API khác | PARTIAL | Tài liệu mô tả v6/v6.1 và các nhóm khách hàng, chứng từ, người dùng và quỹ; không suy danh mục cho phép đọc mọi bản ghi, trường hoặc đồng bộ mọi dữ liệu | Phạm vi quyền thực tế, tính nhất quán trường/đầu ra và nhật ký từng kênh |
+| Mobile | PARTIAL | Có đối chiếu một số luồng trả tệp PDF chứng từ và Excel công nợ/chấm công cho thiết bị di động; bố cục web nhỏ khác ứng dụng Mobile | Phạm vi quyền trường, phiên, nhật ký và tính nhất quán từng bản app |
 | Kết nối nhà cung cấp ngoài | PARTIAL | Cấu hình tích hợp khác quyền nghiệp vụ, quản trị kiểm tra trạng thái từng đối tác (các cẩm nang riêng) | Phạm vi quyền thực tế trên dịch vụ đối tác |
 
 ## Thực hành an toàn

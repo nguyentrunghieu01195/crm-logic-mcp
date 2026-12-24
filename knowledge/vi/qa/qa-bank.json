@@ -46114,7 +46114,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Nếu tắt “Bật bảo mật 2 lớp 2FA” thì hệ thống xử lý thế nào?",
-    "answerVi": "Không ép xác thực hai lớp qua công tắc hệ thống; việc tắt là thao tác quản trị cần xác nhận mật khẩu hiện tại.",
+    "answerVi": "Không ép xác thực hai lớp qua công tắc hệ thống; việc tắt là thao tác quản trị cần xác nhận mật khẩu hiện tại. Thay đổi chính sách toàn công ty có thể yêu cầu tài khoản thiết lập lại bảo mật hai lớp theo quy trình chính thức; kiểm tra trạng thái cá nhân sau khi cập nhật. Không tắt chính sách chung chỉ để xử lý lỗi của một tài khoản. Chưa xác minh ảnh hưởng trên mọi phiên đang mở hoặc ứng dụng Mobile.",
     "tags": [
       "Bảo mật tài khoản",
       "cấu hình"
@@ -47854,7 +47854,7 @@
     "moduleNameVi": "Tra cứu lỗi theo thông báo",
     "questionType": "Xử lý lỗi",
     "questionVi": "CRM báo “Mã xác thực đã tồn tại, không được phép khởi tạo” thì kiểm tra và xử lý ra sao?",
-    "answerVi": "Điều kiện mà hệ thống kiểm tra không đạt: Mã xác thực đã tồn tại, không được phép khởi tạo. Tra cứu bản ghi đã có trước khi tạo lại. Đối chiếu trường thông tin bị trùng thay vì tạo thêm một bản giống hệt.",
+    "answerVi": "Thông báo này thuộc mã xác thực bảng lương cá nhân: tài khoản đã có mã, nên không khởi tạo lần đầu thêm một mã mới. Hãy nhập mã bảng lương đã đặt hoặc dùng chức năng quên/đổi mã chính thức của bảng lương nếu cần. Không phải thông báo trùng mã phiếu hoặc yêu cầu tạo thêm bản ghi.",
     "tags": [
       "Người dùng / Nhân viên",
       "kiểm tra nguyên nhân"
@@ -47989,7 +47989,7 @@
     "moduleNameVi": "Tra cứu lỗi theo thông báo",
     "questionType": "Xử lý lỗi",
     "questionVi": "CRM báo “Phiên xác thực bảng lương đã hết hạn, vui lòng nhập lại mã xác thực” thì kiểm tra và xử lý ra sao?",
-    "answerVi": "Điều kiện mà hệ thống kiểm tra không đạt: Phiên xác thực bảng lương đã hết hạn, vui lòng nhập lại mã xác thực. Kiểm tra hiệu lực hoặc trạng thái của bản ghi đang chọn. Dùng bản ghi còn hiệu lực hoặc nhờ người có quyền xác nhận cách xử lý.",
+    "answerVi": "Phiên xác thực riêng của bảng lương cá nhân không còn được hệ thống chấp nhận. Mở lại chức năng bảng lương và nhập mã xác thực bảng lương của chính mình theo yêu cầu. Nếu quên mã, dùng quy trình đổi mã bằng email đã xác minh. Lỗi này không tự xác nhận tài khoản đăng nhập đã hết hạn hoặc mất quyền lương.",
     "tags": [
       "Người dùng / Nhân viên",
       "kiểm tra nguyên nhân"
@@ -84970,7 +84970,7 @@
     "moduleNameVi": "Bảo mật thông tin khách hàng",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Bảo mật số điện thoại trong Getfly hiển thị dấu sao nhưng vẫn còn một phần số có phải dữ liệu đã bị mất không?",
-    "answerVi": "Không. Với trường số điện thoại khách hoặc liên hệ được đánh dấu nhạy cảm và người xem không có quyền đọc, giá trị trả để hiển thị có thể được che bằng dấu sao, chỉ còn phần cuối. Đây là biểu diễn bảo vệ chứ không làm mất dữ liệu gốc. Không dùng giá trị đang che để sửa hoặc điền lại dữ liệu.",
+    "answerVi": "Không. Với trường điện thoại hồ sơ khách hoặc liên hệ chính đã đánh dấu nhạy cảm, khi người xem không có quyền đọc trường và cơ chế che một phần áp dụng, giao diện có thể hiển thị chuỗi dấu sao cùng phần cuối giá trị. Độ dài hiển thị không đại diện độ dài số gốc. Đây không phải xóa dữ liệu; không dùng chuỗi đã che làm giá trị cập nhật hoặc suy ra giá trị gốc.",
     "tags": [
       "bảo mật thông tin",
       "khách hàng",
@@ -84988,7 +84988,7 @@
     "moduleNameVi": "Bảo mật thông tin khách hàng",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Bảo mật email khách hàng và bảo mật số điện thoại có cùng cách hiển thị không?",
-    "answerVi": "Trong xử lý dữ liệu nhạy cảm của khách hàng, cả email và số điện thoại của hồ sơ hoặc người liên hệ có cơ chế che một phần bằng dấu sao. Các trường nhạy cảm khác thường được che toàn bộ. Không phải mọi trường tự động bị che; phải đối chiếu đánh dấu trường và quyền đọc thực tế.",
+    "answerVi": "Trong cơ chế đã xác minh, khi trường điện thoại/email của hồ sơ khách hoặc liên hệ chính được đánh dấu nhạy cảm và người xem thiếu quyền đọc, cả hai có thể che một phần bằng dấu sao và phần cuối. Biểu diễn che email không bảo đảm giữ dấu @ hoặc tên miền đầy đủ, không phải thông báo email sai định dạng. Trường khác trong nhánh che toàn phần dùng dấu sao. Không mặc định tất cả trường hoặc màn hình cùng biểu diễn.",
     "tags": [
       "bảo mật thông tin",
       "khách hàng",
@@ -85552,7 +85552,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Có nên coi quy tắc che dữ liệu nhạy cảm của đơn bán là bảo đảm tương tự cho báo giá, hợp đồng và mẫu in không?",
-    "answerVi": "Không. Báo giá, hợp đồng, đơn bán và đầu ra in/xuất có luồng phân quyền riêng. Việc che được một trường trên một màn chưa xác nhận tự động mọi đầu ra khác cũng giống vậy. Chỉ chia sẻ tài liệu khi người nhận được phép; nếu thấy khác biệt, báo quản trị viên để kiểm tra trong môi trường được phép.",
+    "answerVi": "Không. Báo giá, hợp đồng, đơn bán và đầu ra in/xuất có luồng phân quyền riêng. Việc che được một trường trên một màn chưa xác nhận tự động mọi đầu ra khác cũng giống vậy. Chỉ chia sẻ tài liệu khi người nhận được phép; nếu thấy khác biệt, báo quản trị viên để kiểm tra trong môi trường được phép. Danh sách biến trộn của mẫu in chỉ giúp bố trí nội dung theo loại chứng từ, không thay cho kiểm tra quyền đọc các giá trị thực tế.",
     "alternativeQuestionsVi": [
       "Bảo mật đơn hàng có tự áp dụng giống hệt ở báo giá và hợp đồng không?",
       "Ẩn tiền tại màn đơn có đủ để kết luận cả file và bản in được bảo vệ không?"
@@ -87223,7 +87223,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Open API có chắc áp dụng bảo mật trường như mọi màn hình CRM không?",
-    "answerVi": "Chưa đủ bằng chứng cho toàn bộ Open API và tích hợp bên ngoài. Các quyền hồ sơ và quyền trường trên luồng người dùng đã rà không chứng minh mọi kênh trả dữ liệu giống nhau. Cần xác định phạm vi API đã cấp và kiểm thử bằng tài khoản, dữ liệu giả được phép; không dùng kênh khác để lấy dữ liệu bị bảo vệ.",
+    "answerVi": "Chưa đủ bằng chứng cho toàn bộ Open API và tích hợp bên ngoài. Tài liệu mô tả các phiên bản v6, v6.1 cùng các nhóm nghiệp vụ khách hàng, chứng từ, người dùng và quỹ; danh mục chức năng không chứng minh quyền xem mọi bản ghi, mọi trường, hay đồng bộ mọi chứng từ. Quyền hồ sơ và quyền trường đã rà trên Web không bảo đảm toàn bộ API dùng giống nhau. Cần đối chiếu phiên bản và phạm vi được cấp trong môi trường thử được phép, không dùng kênh khác để lấy dữ liệu bị bảo vệ.",
     "tags": [
       "bảo mật thông tin",
       "dữ liệu nhạy cảm",
@@ -87255,7 +87255,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Nếu nhân viên thuộc nhiều nhóm quyền bảo mật khác nhau, hệ thống luôn ưu tiên từ chối hay cho phép?",
-    "answerVi": "Chưa đủ bằng chứng kết luận quy tắc ưu tiên chung cho mọi tổ hợp nhóm quyền. Quyền vào hồ sơ, chức năng và quyền đọc hoặc cập nhật trường vẫn cần được kiểm tra đúng đối tượng; riêng tư, bảo mật mối quan hệ và dữ liệu nhạy cảm là các lớp khác nhau. Quản trị viên đối chiếu quyền hiệu dụng trong cấu hình của nhân viên bằng môi trường thử được phép, không giả định một nhóm tự động vượt qua tất cả hạn chế.",
+    "answerVi": "Trong Quản lý người dùng đã rà, tài khoản chọn một nhóm quyền, không cộng dồn nhiều nhóm để áp dụng quy tắc ưu tiên cho phép hoặc từ chối. Quyền hiện tại của tài khoản có thể thay đổi khi cấu hình nhóm hoặc tài khoản được quản trị cập nhật. Phạm vi hồ sơ, quyền thao tác, riêng tư, bảo mật mối quan hệ và quyền đọc hoặc sửa trường nhạy cảm vẫn cần kiểm tra riêng. Chưa có căn cứ áp dụng một quy tắc ưu tiên bao quát mọi cơ chế hoặc tích hợp. Quản trị viên đối chiếu nhóm đã gán và bảng quyền hiện tại của nhân viên trong môi trường được phép.",
     "tags": [
       "bảo mật thông tin",
       "dữ liệu nhạy cảm",
@@ -87264,6 +87264,783 @@
     "alternativeQuestionsVi": [
       "Nhiều nhóm quyền có cấu hình trái nhau thì quyền bảo mật nào được ưu tiên?",
       "Có thể mặc định nhóm cho phép luôn thắng nhóm hạn chế dữ liệu nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8901",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tài liệu Open API của Getfly có nhắc tới cả v6 và v6.1 không, có nên dùng chung hướng dẫn một cách mặc định?",
+    "answerVi": "Có hai phiên bản được mô tả, v6 và v6.1. Tài liệu ghi nhận nhóm tính năng tương ứng nhưng cách định danh bản ghi có khác. Người triển khai cần chọn hướng dẫn phù hợp phiên bản đã được doanh nghiệp cấp; không suy từ tương đồng nghiệp vụ rằng mọi quyền hồ sơ, trường nhạy cảm và cấu hình kết nối đều giống nhau.",
+    "tags": [
+      "Open API",
+      "phiên bản",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Tài liệu tích hợp API v6 có áp nguyên cho v6.1 không?",
+      "Khi đối soát kết nối API cần xác định phiên bản nào?"
+    ]
+  },
+  {
+    "id": "vi-8902",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mở chi tiết công việc trên trình duyệt điện thoại thấy bố cục khác máy tính, có phải là ứng dụng Mobile độc lập và quyền đã đổi không?",
+    "answerVi": "Giao diện CRM có bố cục tổng quan công việc dành cho màn hình nhỏ. Khác bố cục không đủ để xác định đã chuyển sang ứng dụng Mobile độc lập hay thay đổi quyền. Đối chiếu đúng tài khoản, công việc và phiên bản đang sử dụng; chưa xác minh mọi màn của ứng dụng cài trên điện thoại có hành vi giống trình duyệt.",
+    "tags": [
+      "mobile",
+      "công việc",
+      "giao diện"
+    ],
+    "alternativeQuestionsVi": [
+      "Giao diện việc trên web điện thoại khác PC có tự đổi quyền không?",
+      "Bố cục công việc dạng điện thoại có chứng minh đang dùng app riêng không?"
+    ]
+  },
+  {
+    "id": "vi-8903",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "In PDF đơn bán trên thiết bị di động dùng quyền khác in đơn bán trên web không?",
+    "answerVi": "Luồng hỗ trợ trả bản PDF cho thiết bị di động của đơn bán dùng cùng nghiệp vụ tạo bản in, bước in kiểm tra quyền truy cập Đơn bán. Việc nhận tệp theo cách phù hợp thiết bị không tự cấp quyền in bản ghi ngoài phạm vi được phép. Chưa xác minh vị trí nút và toàn bộ trường dữ liệu trên mọi phiên bản ứng dụng di động.",
+    "tags": [
+      "mobile",
+      "PDF",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhận PDF đơn bán trên điện thoại có làm đổi quyền truy cập đơn không?",
+      "Bản in đơn bán cho thiết bị di động khác quyền in trên máy tính không?"
+    ]
+  },
+  {
+    "id": "vi-8904",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Các chức năng nhận bản in trên thiết bị di động đã thấy ở đơn mua và phiếu kho nào?",
+    "answerVi": "Nguồn đã đối chiếu có hỗ trợ trả PDF cho in đơn mua, phiếu nhập kho, phiếu xuất kho và phiếu chuyển kho. Đây là hỗ trợ định dạng nhận bản in của từng nghiệp vụ, không phải xác nhận mọi ứng dụng di động có nút in hoặc tất cả phiếu đều đủ điều kiện in. Kiểm tra quyền và trạng thái chứng từ theo phân hệ tương ứng.",
+    "tags": [
+      "mobile",
+      "phiếu kho",
+      "PDF"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn mua và phiếu chuyển kho có hỗ trợ nhận bản PDF cho thiết bị di động không?",
+      "Có thể khẳng định app điện thoại hiển thị nút in mọi phiếu kho chỉ vì có hỗ trợ PDF không?"
+    ]
+  },
+  {
+    "id": "vi-8905",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hỗ trợ tải báo cáo công nợ và chấm công trên thiết bị di động có đồng nghĩa là tải PDF như hóa đơn không?",
+    "answerVi": "Không. Luồng đã rà có hỗ trợ nhận tệp Excel cho các thao tác xuất công nợ và chấm công trên thiết bị di động, còn một số thao tác in chứng từ dùng PDF. Định dạng tệp không xác nhận quyền xuất, đọc trường nhạy cảm hay chức năng trên mọi phiên bản ứng dụng; kiểm tra đúng báo cáo và quyền xuất tương ứng.",
+    "tags": [
+      "mobile",
+      "Excel",
+      "công nợ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Trên điện thoại tải công nợ hay bảng công luôn là PDF à?",
+      "Định dạng tệp xuất công nợ và chấm công có giống in hóa đơn trên thiết bị di động?"
+    ]
+  },
+  {
+    "id": "vi-8906",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tải bản in lương trên điện thoại có xác nhận phiếu lương được gửi cho nhân viên chưa?",
+    "answerVi": "Không. Nghiệp vụ in lương có hỗ trợ trả PDF cho thiết bị di động; đây là khâu tạo và nhận tệp, không phải tự động gửi hoặc xác nhận đã nhận lương. Kiểm tra đúng dòng lương, quyền truy cập, lịch sử gửi và trạng thái xác nhận riêng; chưa xác minh giao diện ứng dụng di động ở mọi phiên bản.",
+    "tags": [
+      "mobile",
+      "lương",
+      "PDF"
+    ],
+    "alternativeQuestionsVi": [
+      "Có bản PDF lương trên điện thoại nghĩa là đã gửi phiếu cho nhân viên?",
+      "In lương thiết bị di động có đổi trạng thái xác nhận lương không?"
+    ]
+  },
+  {
+    "id": "vi-8907",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong Cài đặt Tích hợp, vì sao mục Tổng đài và ZNS có lúc không xuất hiện dù Email và SMS vẫn hiện?",
+    "answerVi": "Danh sách nhóm tích hợp trên giao diện đã rà còn xét công tắc phân hệ Tổng đài và ZNS; Email Marketing và SMS Marketing là nhóm khác. Thấy một mục không chứng minh mục còn lại đang bật hoặc đã được cấp quyền nghiệp vụ. Quản trị kiểm tra tính năng và cấu hình phù hợp với gói, phiên bản đang dùng.",
+    "tags": [
+      "tích hợp",
+      "tổng đài",
+      "ZNS"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy tích hợp tổng đài trong lúc SMS vẫn có phải lỗi quyền không?",
+      "Menu tích hợp ZNS có phụ thuộc phân hệ đang dùng không?"
+    ]
+  },
+  {
+    "id": "vi-8908",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thấy nhóm tích hợp hóa đơn điện tử, hợp đồng điện tử, vận chuyển và AI trong Cài đặt thì đã kết nối các dịch vụ đó chưa?",
+    "answerVi": "Không. Đây là các nhóm hiển thị trong danh sách Tích hợp cùng Tích hợp phần mềm khác, không phải trạng thái kết nối cụ thể của từng nhà cung cấp. Người quản trị cần mở đúng nhóm, kiểm tra cấu hình, tính năng đang sử dụng và kết quả nghiệp vụ được phép trước khi kết luận kết nối thành công.",
+    "tags": [
+      "tích hợp",
+      "hóa đơn",
+      "AI",
+      "vận chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Thấy nhóm tích hợp AI và hóa đơn điện tử có nghĩa dịch vụ đã hoạt động?",
+      "Danh sách nhóm tích hợp có xác nhận nhà cung cấp đã kết nối không?"
+    ]
+  },
+  {
+    "id": "vi-8909",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem mẫu in, muốn thay thứ tự hiển thị mẫu của công ty, quyền xem này có đủ không?",
+    "answerVi": "Không. Sắp xếp thứ tự các mẫu in trong loại chứng từ là thao tác cấu hình cần quyền Truy cập quản trị. Danh sách mẫu gửi sắp xếp phải khớp đầy đủ các mẫu còn hiệu lực của đúng loại. Không lấy quyền mở mẫu hoặc in một chứng từ làm quyền thay thứ tự cấu hình chung.",
+    "tags": [
+      "mẫu in",
+      "phân quyền",
+      "sắp xếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên chỉ xem mẫu in có đổi thứ tự mẫu được không?",
+      "Đổi vị trí các mẫu in cần quyền quản trị hay quyền truy cập mẫu?"
+    ]
+  },
+  {
+    "id": "vi-8910",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "Xuất dữ liệu đơn bán dạng MISA hoặc mẫu nhập lại có phải thao tác khác quyền xuất danh sách đơn bán không?",
+    "answerVi": "Trong luồng xuất đơn bán đã rà, các lựa chọn dạng đơn giản, kèm sản phẩm, đầy đủ, mẫu nhập và dạng MISA đều kiểm tra quyền xuất Đơn bán và áp phạm vi dữ liệu của tài khoản trước khi tạo tệp theo định dạng. Chọn định dạng khác không mở rộng quyền truy xuất. Chưa xác minh sự tương đồng của mọi trường nhạy cảm giữa tất cả mẫu.",
+    "tags": [
+      "xuất Excel",
+      "đơn bán",
+      "MISA"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất mẫu nhập đơn bán cần quyền xuất đơn hàng hay quyền nhập?",
+      "Đổi định dạng xuất đơn sang MISA có làm rộng quyền xem đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8911",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân quyền",
+    "questionVi": "In hàng loạt đơn bán từ danh sách có lấy hết đơn của công ty kể cả ngoài phạm vi đang xem không?",
+    "answerVi": "Luồng in danh sách đơn bán kiểm tra quyền truy cập Đơn bán, dùng người đang thao tác và điều kiện phạm vi của danh sách khi lấy chứng từ in. Không suy rằng in hàng loạt lấy hết đơn toàn công ty chỉ vì có quyền truy cập. Kiểm tra bộ lọc, quyền hồ sơ và nội dung thực tế của PDF trước khi chia sẻ. Chưa xác minh mọi biến in và mọi trường nhạy cảm giữa các mẫu.",
+    "tags": [
+      "in hàng loạt",
+      "đơn bán",
+      "phạm vi hồ sơ"
+    ],
+    "alternativeQuestionsVi": [
+      "In danh sách đơn bán có vượt phạm vi xem của tôi không?",
+      "Bấm in tất cả đơn ở danh sách có lấy các đơn ngoài quyền không?"
+    ]
+  },
+  {
+    "id": "vi-8912",
+    "moduleNameVi": "Bảo mật khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Trong danh sách Người được xem mối quan hệ, có thể tích thêm nhưng không bỏ tích người đã có quyền, cần kiểm tra gì?",
+    "answerVi": "Quyền thêm người xem và gỡ người xem là các thao tác riêng. Màn chỉnh sửa kiểm tra quyền tương ứng với trạng thái đã chọn của từng người. Nhờ quản trị cấp đúng quyền cần thiết; không tự mở rộng quyền toàn bộ danh mục chỉ để sửa một người.",
+    "tags": [
+      "mối quan hệ",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao ô người được xem mối quan hệ đã tích lại không bỏ được?",
+      "Có quyền thêm người xem có tự được thu hồi quyền xem không?"
+    ]
+  },
+  {
+    "id": "vi-8913",
+    "moduleNameVi": "Bảo mật khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Chọn thêm người được xem mối quan hệ rồi đóng biểu mẫu mà chưa Cập nhật thì đã cấp quyền chưa?",
+    "answerVi": "Chưa theo luồng chỉnh sửa đã rà. Lựa chọn trong biểu mẫu cần được lưu bằng Cập nhật, rồi kiểm tra danh sách đã lưu. Đóng biểu mẫu bỏ thay đổi chưa lưu; không dùng danh sách đang soạn như bằng chứng quyền đã được cấp.",
+    "tags": [
+      "mối quan hệ",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đóng ngăn chỉnh sửa người xem quan hệ có lưu tự động không?",
+      "Chọn người xem chưa bấm cập nhật thì trạng thái phân quyền thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8914",
+    "moduleNameVi": "Bảo mật khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Không tìm được nhân viên đã bị xóa trong danh sách chọn Người được xem mối quan hệ, cần kiểm tra ở đâu?",
+    "answerVi": "Danh sách chọn người xem được nạp từ danh sách tài khoản còn hiệu lực. Kiểm tra trạng thái người dùng tại Quản lý người dùng trước; nếu tài khoản không còn hiệu lực, làm theo quy trình nhân sự và bàn giao được phê duyệt. Không dùng việc chọn quyền mối quan hệ để khôi phục tài khoản.",
+    "tags": [
+      "mối quan hệ",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách người xem quan hệ có hiện tài khoản đã xóa không?",
+      "Muốn chọn người xem quan hệ nhưng không thấy tên thì rà trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-8915",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi phân hệ trong ô thêm dữ liệu đầu vào AutoFly thì trường CRM và phạm vi thời gian cũ có giữ nguyên không?",
+    "answerVi": "Không trên bảng cấu hình đang sửa. Khi đổi phân hệ, màn xóa hai lựa chọn trường CRM và phạm vi thời gian trước đó. Chọn lại thông tin cần thiết, thuộc phạm vi dữ liệu được tổ chức cho phép rồi kiểm tra trước khi chạy.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển nguồn dữ liệu AutoFly sang phân hệ khác cần chọn lại gì?",
+      "Đổi phân hệ đầu vào sao mất trường CRM đã chọn?"
+    ]
+  },
+  {
+    "id": "vi-8916",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đóng ngăn cấu hình AutoFly sau khi chỉnh dữ liệu đầu vào có nghĩa đã thực thi hay lưu mặc định toàn hệ thống không?",
+    "answerVi": "Không. Màn lưu bản nháp cấu hình đang soạn khi đóng; thao tác Chạy là bước riêng. Thiết lập cá nhân mặc định cũng là lựa chọn riêng. Đọc lại bản nháp trước khi chạy, nhất là trường dữ liệu và lựa chọn đồng ý gửi dữ liệu lên AI; không coi đóng ngăn là xác nhận đã thực thi.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đóng cấu hình AI có tự chạy mẫu trên khách hàng không?",
+      "Bản nháp AutoFly khi đóng có phải đã thay cấu hình chung không?"
+    ]
+  },
+  {
+    "id": "vi-8917",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Cài đặt",
+    "questionVi": "Gỡ một trường kết quả AutoFly mà đang được liên kết để cập nhật hồ sơ khách thì cần rà lại gì?",
+    "answerVi": "Khi xóa trường kết quả, trình cấu hình cũng bỏ liên kết cập nhật khách sử dụng trường đó. Nếu trường dùng cho kỹ năng phân nhóm, thiết lập liên quan cũng cần kiểm tra lại. Rà các liên kết còn lại và phạm vi cập nhật dự kiến trước khi chạy; không coi xóa trường kết quả là xóa dữ liệu khách đã lưu.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa đầu ra AutoFly có còn liên kết cũ sang trường CRM không?",
+      "Bỏ một kết quả AI ảnh hưởng kỹ năng phân nhóm hay sửa khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8918",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bật kỹ năng sửa thông tin khách hàng trong AutoFly nhưng chưa liên kết trường kết quả với trường CRM thì có chạy được không?",
+    "answerVi": "Màn cấu hình yêu cầu ít nhất một liên kết đầy đủ giữa trường kết quả và trường CRM nếu bật kỹ năng sửa khách hàng. Khi thiếu, màn báo và đưa về phần thực thi để hoàn thiện cấu hình. Chỉ liên kết trường được phép cập nhật; quyền sửa vẫn cần được đáp ứng.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly báo cần ánh xạ cập nhật khách hàng phải chỉnh mục nào?",
+      "Khai đầu ra AI rồi có cần chọn trường nhận kết quả trong CRM không?"
+    ]
+  },
+  {
+    "id": "vi-8919",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tắt hết các kỹ năng trong mẫu AutoFly thì tại sao nút chạy báo phải bật ít nhất một kỹ năng?",
+    "answerVi": "Màn cấu hình yêu cầu ít nhất một kỹ năng hệ thống được bật khi chạy mẫu đang xét. Chọn đúng kỹ năng cần thiết theo mục đích được phê duyệt; không bật sửa hồ sơ hoặc gửi dữ liệu nhạy cảm chỉ để vượt cảnh báo. Các quyền cho kỹ năng vẫn kiểm tra riêng.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly không có hành động nào được chọn có chạy được không?",
+      "Mẫu AI báo cần bật một kỹ năng hệ thống nghĩa là gì?"
+    ]
+  },
+  {
+    "id": "vi-8920",
+    "moduleNameVi": "Automation và Autofly",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi tên hiển thị của một trường kết quả AutoFly đã có có mặc nhiên đổi trường CRM đích không?",
+    "answerVi": "Không. Tên hiển thị kết quả và lựa chọn trường CRM nhận kết quả là hai thiết lập khác nhau. Màn chỉnh tên của trường kết quả giữ liên kết hiện có theo cấu hình; hãy rà lại trường CRM đích trước khi chạy để tránh cập nhật nhầm.",
+    "tags": [
+      "autofly",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt lại tên đầu ra AI có tự đổi nơi lưu dữ liệu không?",
+      "Tên kết quả và trường CRM nhận đề xuất có giống nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8921",
+    "moduleNameVi": "Bảo mật khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã thu hồi quyền xem hồ sơ khách, người dùng còn bản Excel đã tải trước đó thì cần xử lý thế nào?",
+    "answerVi": "Không nên coi việc thu hồi quyền trong CRM là đã thu hồi bản sao nằm ngoài CRM. Quản trị cần xử lý các bản đã tải theo quy định quản lý dữ liệu của tổ chức, hạn chế chia sẻ và yêu cầu người có trách nhiệm kiểm tra, thu hồi hoặc xóa bản sao khi phù hợp. Chưa xác minh khả năng thu hồi tự động đối với tệp đã tải.",
+    "tags": [
+      "quản lý dữ liệu",
+      "bảo mật dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi quyền CRM có làm file xuất trước đó tự mất không?",
+      "Thu hồi quyền dữ liệu nhạy cảm có thay việc quản lý bản sao Excel không?"
+    ]
+  },
+  {
+    "id": "vi-8922",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân quyền",
+    "questionVi": "Quản trị viên nên đối chiếu quyền mẫu của nhóm hay quyền hiện tại của nhân viên khi tiếp nhận báo lỗi phân quyền?",
+    "answerVi": "Đối chiếu cả hai, ưu tiên bảng quyền hiện tại của đúng nhân viên khi xác minh sự cố. Phân quyền theo nhóm hiển thị thiết lập nhóm; bảng quyền nhân viên hiển thị các quyền đang áp dụng cho tài khoản đó. Cùng tên nhóm không đủ để kết luận hai người luôn có cùng quyền ở thời điểm kiểm tra. Sau đó đối chiếu phạm vi hồ sơ và điều kiện thao tác.",
+    "tags": [
+      "bảng quyền",
+      "quyền hiệu dụng",
+      "nhóm quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Nên xem quyền nhóm hay quyền thực tế người dùng khi hỗ trợ thiếu quyền?",
+      "Rà quyền nhân viên và quyền nhóm khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8923",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi mở một nhân viên trong danh sách Phân quyền, bảng bên dưới là thiết lập nhóm hay quyền riêng của nhân viên đang chọn?",
+    "answerVi": "Bảng quyền của nhân viên lấy quyền theo đúng nhân viên đang được chọn, còn màn theo nhóm lấy quyền theo nhóm. Hai màn phục vụ hai mục đích khác nhau: xác minh quyền hiện tại và cấu hình quyền nhóm. Giao diện danh sách nhân viên đã rà hiển thị bảng quyền để đối chiếu; không mặc định bảng đó cho phép chỉnh từng quyền cá nhân.",
+    "tags": [
+      "phân quyền",
+      "danh sách nhân viên",
+      "nhóm quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng Phân quyền tại danh sách nhân viên đang lấy quyền của đối tượng nào?",
+      "Chọn một người tại Phân quyền theo nhân viên để xem quyền hiện tại phải không?"
+    ]
+  },
+  {
+    "id": "vi-8924",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân quyền",
+    "questionVi": "Sau khi thay đổi quyền của nhóm, có nên kiểm tra lại quyền thực tế của các nhân viên đang thuộc nhóm đó không?",
+    "answerVi": "Có. Luồng cập nhật quyền nhóm đồng thời có bước cấp lại quyền liên quan cho các tài khoản thuộc nhóm. Trước khi thay đổi, xác định nhóm và nhân viên bị ảnh hưởng; sau khi lưu, xem lại quyền hiện tại của người cần kiểm tra. Không coi việc lưu thay đổi nhóm là xác nhận toàn bộ thao tác hoặc mọi phiên đang mở đã áp dụng ngay.",
+    "tags": [
+      "nhóm quyền",
+      "thay đổi quyền",
+      "rà soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉnh quyền nhóm xong có cần kiểm tra các tài khoản thuộc nhóm không?",
+      "Sửa quyền của nhóm ảnh hưởng quyền hiện tại của các thành viên thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8925",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân quyền",
+    "questionVi": "Khi chuyển một nhân viên sang nhóm quyền khác, các quyền đã điều chỉnh riêng trước đó có chắc chắn còn nguyên không?",
+    "answerVi": "Không nên mặc định còn nguyên. Luồng đổi nhóm quyền cấp lại quyền của tài khoản theo nhóm mới thay vì cộng bộ quyền cũ. Vì vậy nếu nhân viên trước đó có thiết lập riêng, phải đối chiếu danh sách quyền cần thiết sau khi đổi nhóm và chỉ khôi phục quyền phù hợp qua quản trị viên. Không suy phạm vi khách hàng hoặc quyền duyệt cũng tự đổi giống cấu hình nhóm.",
+    "tags": [
+      "chuyển nhóm",
+      "quyền nhân viên",
+      "quyền hiệu dụng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi nhóm quyền có giữ các điều chỉnh riêng của tài khoản không?",
+      "Chuyển nhóm nhân viên xong có cần kiểm tra các quyền cá nhân cũ?"
+    ]
+  },
+  {
+    "id": "vi-8926",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thao tác cập nhật quyền cho nhiều nhóm cùng lúc có làm nhân viên thuộc tất cả các nhóm được chọn không?",
+    "answerVi": "Không. Ở chức năng cập nhật quyền hàng loạt theo nhóm, các nhóm được chọn là các cấu hình cần cập nhật; chúng không phải danh sách nhóm quyền được gán cho một nhân viên. Quản lý người dùng vẫn chọn một nhóm quyền cho một tài khoản. Sau khi cập nhật hàng loạt, đối chiếu phạm vi các nhóm và quyền thực tế của nhân viên.",
+    "tags": [
+      "nhóm quyền",
+      "cập nhật hàng loạt",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật đồng thời nhiều cấu hình nhóm có gán nhiều nhóm cho nhân viên không?",
+      "Chọn nhiều nhóm lúc sửa quyền hàng loạt khác chọn nhóm tài khoản thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8927",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền Truy cập quản trị để kiểm tra bảng quyền của nhân viên có đồng nghĩa được xem dữ liệu nhạy cảm của khách hàng và đơn hàng không?",
+    "answerVi": "Không đồng nghĩa. Xem bảng quyền của một nhân viên là thao tác quản trị. Quyền đọc trường nhạy cảm được xét theo phân hệ và điều kiện của hồ sơ đang xem; quyền chỉnh sửa trường cũng xét riêng. Quản trị viên cần kiểm tra các quyền được cấp và phạm vi bản ghi, không suy chức danh quản trị tự động xác nhận quyền xem mọi giá trị.",
+    "tags": [
+      "quyền quản trị",
+      "dữ liệu nhạy cảm",
+      "quyền hiệu dụng"
+    ],
+    "alternativeQuestionsVi": [
+      "Được quản trị phân quyền có đương nhiên đọc mọi trường nhạy cảm không?",
+      "Quyền xem quyền của nhân viên có thay thế quyền đọc nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8928",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền đọc dữ liệu nhạy cảm trên bảng phân quyền đã bật nhưng một hồ sơ vẫn không mở được, nên kiểm tra lớp nào trước?",
+    "answerVi": "Kiểm tra quyền truy cập phân hệ và phạm vi xem đúng hồ sơ trước, rồi mới kiểm tra quyền trường nhạy cảm. Quyền đọc dữ liệu nhạy cảm không tự tạo quyền mở một hồ sơ ngoài phạm vi. Khi hồ sơ hợp lệ và được phép truy cập, rà trường có đánh dấu nhạy cảm, quyền đọc/sửa tương ứng và trạng thái nghiệp vụ hiện tại.",
+    "tags": [
+      "dữ liệu nhạy cảm",
+      "phạm vi hồ sơ",
+      "quyền hiệu dụng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã có quyền nhạy cảm nhưng hồ sơ bị từ chối truy cập thì rà gì?",
+      "Quyền đọc trường có mở được hồ sơ ngoài phạm vi không?"
+    ]
+  },
+  {
+    "id": "vi-8929",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Quản trị viên cấp quyền đọc và sửa dữ liệu nhạy cảm cho đúng nhóm, có đủ để nhân viên sửa một hợp đồng hoặc đơn đã khóa trạng thái không?",
+    "answerVi": "Không. Quyền trường và quyền thao tác trên hồ sơ là các lớp khác nhau. Đối với đơn bán, ngay cả khi có quyền nhạy cảm, thao tác sửa vẫn chịu điều kiện trạng thái và quyền sửa đơn; đối với hợp đồng, kiểm tra quy tắc quyền và trạng thái của hợp đồng riêng. Không cấp thêm quyền nhạy cảm để xử lý việc hồ sơ đã bị khóa bởi nghiệp vụ.",
+    "tags": [
+      "dữ liệu nhạy cảm",
+      "trạng thái chứng từ",
+      "quyền thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Có đủ quyền nhạy cảm có sửa được đơn bán đã khóa nghiệp vụ không?",
+      "Trạng thái chứng từ ngăn sửa dù có quyền nhạy cảm thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8930",
+    "moduleNameVi": "Nhóm quyền và phòng ban",
+    "questionType": "Phân quyền",
+    "questionVi": "Khi quản trị viên bật một quyền cấp dưới trong cây quyền, có cần kiểm tra trạng thái quyền cấp trên sau khi lưu không?",
+    "answerVi": "Có. Trong cây quyền thao tác đã rà, việc cập nhật một quyền có thể đồng thời cập nhật quyền cấp trên liên quan. Sau khi lưu, đọc lại cấu hình của nhóm và quyền thực tế của nhân viên thay vì dựa vào ảnh chụp trước đó. Không suy rằng bật một quyền thao tác sẽ cấp quyền cho tất cả thao tác khác cùng phân hệ. Khi tắt một quyền cấp trên, quyền cấp dưới liên quan cũng có thể bị thay đổi; không mặc định các quyền ngang cấp được bật hoặc tắt cùng nhau.",
+    "tags": [
+      "cây quyền",
+      "quyền thao tác",
+      "cấp quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật một quyền con thì có cần rà quyền cấp trên liên quan không?",
+      "Cập nhật quyền trong cây có ảnh hưởng quyền cha không?"
+    ]
+  },
+  {
+    "id": "vi-8931",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật dữ liệu nhân sự nghỉ việc có phải cùng tính năng đánh dấu dữ liệu nhạy cảm khách hàng CRM không?",
+    "answerVi": "Không. Getfly có luồng bảo vệ dữ liệu nhân sự gắn với yêu cầu nghỉ việc và lựa chọn bảo vệ thông tin của nhân sự; quyền xem dữ liệu nhạy cảm nhân sự cũng được kiểm tra riêng. Quyền CRM đọc trường khách hàng hoặc đơn bán không thay quyền nhân sự. Không đồng nhất hai cơ chế này với xác thực đăng nhập hai lớp.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "nghỉ việc",
+      "quyền nhạy cảm"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền xem dữ liệu nhạy cảm CRM thì có được xem toàn bộ hồ sơ nhân viên nghỉ việc?",
+      "Bảo mật thông tin HRM khác che điện thoại khách hàng thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8932",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu xin nghỉ việc được duyệt hôm nay thì mọi thông tin nhân sự có bị che ngay không?",
+    "answerVi": "Không nên hiểu như vậy. Luồng hồ sơ nhân sự xét tình trạng nghỉ việc của hồ sơ, phiếu nghỉ việc được duyệt và đến ngày nghỉ, cùng danh sách dữ liệu đã lựa chọn bảo vệ. Các nhóm gia đình, hợp đồng và lương còn có điều kiện thời điểm riêng. Kiểm tra trạng thái và yêu cầu bảo vệ đã ghi; không suy mọi trường bị che chỉ vì đơn được duyệt. Các nhóm dữ liệu và thời điểm được bảo vệ cần xét riêng; chưa xác minh mọi nhóm thực hiện cùng một thời điểm.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "ngày nghỉ",
+      "yêu cầu nghỉ việc"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt đơn nghỉ việc có đồng thời che toàn bộ thông tin nhân sự không?",
+      "Nhân viên chưa đến ngày nghỉ mà có yêu cầu bảo vệ thì dữ liệu đã bị ẩn hết chưa?"
+    ]
+  },
+  {
+    "id": "vi-8933",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Nhân sự nghỉ việc có thể chọn nhóm thông tin nào để yêu cầu bảo vệ trong Getfly?",
+    "answerVi": "Luồng xác nhận có các nhóm căn cước, ngày sinh, email, số điện thoại, hồ sơ ứng tuyển, thông tin tài khoản ngân hàng, tiền lương, gia đình/người phụ thuộc và sinh trắc học. Ảnh đại diện được bổ sung khi chọn bảo vệ. Đây là các lựa chọn nghiệp vụ; phạm vi xử lý thực tế từng nhóm khác nhau, không khẳng định mọi tệp hoặc dữ liệu sinh trắc học ở mọi hệ thống kết nối đều đã mã hóa.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "phạm vi dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhóm dữ liệu nhạy cảm dành cho nhân viên nghỉ việc gồm gì?",
+      "Yêu cầu bảo mật thông tin HRM có những lựa chọn nào?"
+    ]
+  },
+  {
+    "id": "vi-8934",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhân viên đã được duyệt nghỉ việc nhưng không thấy email mời xác nhận bảo vệ dữ liệu, cần kiểm tra gì?",
+    "answerVi": "Thư mời xác nhận được gửi qua email của nhân viên trong luồng tương ứng; nếu hồ sơ người dùng thiếu email thì nhánh gửi này không gửi. Kiểm tra email hồ sơ, hộp thư và trạng thái phiếu nghỉ việc. Liên hệ HR/quản trị viên để được hỗ trợ gửi lại qua quy trình chính thức; không chuyển tiếp liên kết hay cung cấp dữ liệu cá nhân nhạy cảm cho người không có thẩm quyền.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "email xác nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao không nhận email mời xác nhận bảo mật lúc nghỉ việc?",
+      "Đã duyệt nghỉ nhưng thiếu thư bảo vệ thông tin nhân sự?"
+    ]
+  },
+  {
+    "id": "vi-8935",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Hồ sơ nhân viên nghỉ việc có số điện thoại hoặc email bị che, sao người xem không thấy biểu tượng con mắt?",
+    "answerVi": "Khi một trường thuộc nhóm đang được bảo vệ, giao diện chỉ mở lựa chọn xem dữ liệu nếu người dùng có quyền xem dữ liệu nhạy cảm nhân sự. Có quyền truy cập hồ sơ thông thường không đủ. Nhờ người quản trị kiểm tra phạm vi hồ sơ và quyền cần thiết; nếu không có thẩm quyền thì không yêu cầu đồng nghiệp cung cấp dữ liệu gốc.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "con mắt",
+      "quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Màn hồ sơ HRM có giá trị bị che nhưng không thấy nút xem dữ liệu?",
+      "Có quyền xem nhân sự vẫn không hiện con mắt đọc email nhạy cảm?"
+    ]
+  },
+  {
+    "id": "vi-8936",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Yêu cầu bảo vệ dữ liệu của nhân sự nghỉ việc có xóa ngay dữ liệu khỏi hệ thống hay chỉ che khi xem?",
+    "answerVi": "Phải phân biệt giai đoạn che dữ liệu theo quyền với giai đoạn xóa dữ liệu sau thời gian lưu giữ. Luồng xem hồ sơ có thể trả giá trị được che và người có quyền được phép xem theo chính sách. Việc này không tự chứng minh mã hóa dữ liệu lưu trữ hay đã xóa dữ liệu gốc; luồng xóa có điều kiện và lịch xử lý riêng.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "che dữ liệu",
+      "lưu giữ"
+    ],
+    "alternativeQuestionsVi": [
+      "Hồ sơ HRM bị che có nghĩa dữ liệu đã bị xóa vĩnh viễn?",
+      "Mã hóa thông tin nhân viên trong màn nghỉ việc khác xóa dữ liệu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8937",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Thời gian giữ dữ liệu cần bảo vệ của nhân sự nghỉ việc có thể đặt dưới 5 năm không?",
+    "answerVi": "Không qua cài đặt xóa dữ liệu nhân sự đã rà. Giá trị mặc định là 5 năm, yêu cầu số nguyên tối thiểu 5 năm. Người có quyền vào cấu hình nhân sự có thể rà thời hạn lưu giữ phù hợp với doanh nghiệp. Đây là cấu hình thời điểm xử lý xóa, không phải thời hạn của phiên đăng nhập.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "lưu giữ",
+      "xóa dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể cấu hình tự xóa dữ liệu người nghỉ việc sau 3 năm không?",
+      "Cài đặt xóa dữ liệu nhân sự tối thiểu bao nhiêu năm?"
+    ]
+  },
+  {
+    "id": "vi-8938",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Trạng thái",
+    "questionVi": "Mốc thời hạn lưu giữ dữ liệu nhân sự nghỉ việc tính từ ngày duyệt đơn hay ngày bắt đầu nghỉ?",
+    "answerVi": "Luồng xóa dữ liệu xét ngày bắt đầu nghỉ được ghi trên phiếu nghỉ việc đã duyệt rồi cộng số năm lưu giữ đã cấu hình. Khi tới mốc, tác vụ nền mới xử lý những nhóm dữ liệu đã yêu cầu bảo vệ đủ điều kiện và ghi nhận sự kiện. Không suy doanh nghiệp đã xóa toàn bộ hồ sơ vào một giờ cụ thể; cần đối soát kết quả xử lý.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "thời gian lưu giữ",
+      "ngày bắt đầu nghỉ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính 5 năm xóa dữ liệu nhân sự từ ngày nào?",
+      "Ngày hết thời hạn bảo vệ dữ liệu nghỉ việc lấy ngày duyệt đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8939",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân sự đã nhập mã xác thực bảng lương của chính mình có tự được xem lương của nhân viên khác không?",
+    "answerVi": "Không. Mã xác thực bảng lương xác nhận truy cập bảng lương cá nhân, không cấp thêm quyền xem lương của người khác. Muốn xem bảng lương của người khác cần quyền và phạm vi nghiệp vụ tương ứng. Với dữ liệu lương nhạy cảm còn phải có quyền riêng.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "bảng lương",
+      "passcode"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập passcode lương có mở dữ liệu tiền lương toàn công ty không?",
+      "Mã xác thực lương có thay quyền truy cập bảng lương người khác?"
+    ]
+  },
+  {
+    "id": "vi-8940",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền truy cập dữ liệu nhạy cảm nhân sự thì có mặc nhiên xem được tất cả tiền lương bảo vệ của người khác không?",
+    "answerVi": "Không. Các luồng xem thông tin lương nhạy cảm được rà yêu cầu quyền dữ liệu nhạy cảm nhân sự và điều kiện truy cập lương của người được xem. Quyền này không tự cấp toàn bộ dữ liệu lương, cũng không thay kiểm tra đúng kỳ bảng lương; hãy để quản trị viên cấp quyền tối thiểu theo nhiệm vụ.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "lương nhạy cảm",
+      "phạm vi"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền xem dữ liệu nhạy cảm HRM thay quyền bảng lương không?",
+      "Có quyền nhạy cảm nhân sự xem được tiền lương mọi người mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-8941",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Quên mã xác thực bảng lương của chính mình nhưng email tài khoản chưa xác minh, cần xử lý thế nào?",
+    "answerVi": "Luồng yêu cầu đổi mã xác thực bảng lương kiểm tra email đã xác minh. Nếu chưa có email hợp lệ hoặc chưa xác minh, thực hiện cập nhật hoặc xác minh email qua màn hình tài khoản chính thức, sau đó tiếp tục quy trình đổi mã bảng lương. Không cung cấp mã nhận được cho người khác.",
+    "tags": [
+      "bảo mật thông tin",
+      "HRM",
+      "passcode",
+      "email"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa xác minh email nên không đặt lại passcode bảng lương được?",
+      "Quên mã lương, cần xác minh email trước không?"
+    ]
+  },
+  {
+    "id": "vi-8942",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xác thực hai lớp đăng nhập bằng email có phải cùng mã xác thực bảng lương cá nhân không?",
+    "answerVi": "Không. Xác thực hai lớp kiểm tra đăng nhập/tài khoản qua phương thức được phép; mã bảng lương là bước xác thực riêng khi xem lương cá nhân. Hoàn tất xác thực đăng nhập không tự thay mã bảng lương. Dùng đúng giao diện và tài khoản của mình, không chia sẻ mật khẩu hoặc mã xác thực.",
+    "tags": [
+      "bảo mật thông tin",
+      "bảo mật tài khoản",
+      "2FA",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã nhập OTP đăng nhập còn phải nhập passcode lương không?",
+      "Mã xác thực bảng lương và bảo mật 2FA có giống nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8943",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Trong màn cài đặt bảo mật hai lớp Getfly đã rà có phương thức xác thực nào được hiển thị?",
+    "answerVi": "Giao diện cài đặt hệ thống và cài đặt cá nhân đã đối chiếu hiển thị phương thức Email. Người dùng xác nhận theo quy trình nhận mã qua email tài khoản. Chưa đủ bằng chứng các phương thức SMS hoặc ứng dụng xác thực khác được hỗ trợ trên giao diện này; không mặc định có lựa chọn đó.",
+    "tags": [
+      "bảo mật thông tin",
+      "bảo mật tài khoản",
+      "2FA",
+      "email"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly 2FA hiện hỗ trợ email hay SMS?",
+      "Có thể chọn ứng dụng Authenticator trong màn bảo mật hai lớp không?"
+    ]
+  },
+  {
+    "id": "vi-8944",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm gửi mã xác thực email ở màn thiết lập 2FA có nghĩa cài đặt cá nhân đã bật thành công không?",
+    "answerVi": "Không. Màn thiết lập có bước chọn phương thức và bước xác nhận mã. Chỉ sau khi xác nhận thành công mới kiểm tra trạng thái Đã bật của cài đặt cá nhân. Nếu chưa thấy trạng thái bật, tiếp tục quy trình chính thức hoặc liên hệ quản trị viên; không gửi lại mã cho người khác.",
+    "tags": [
+      "bảo mật thông tin",
+      "bảo mật tài khoản",
+      "2FA",
+      "thiết lập"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã nhận OTP email lúc bật 2FA có nghĩa xác thực đã kích hoạt chưa?",
+      "Thiết lập bảo mật hai lớp phải hoàn tất bước nào mới bật?"
+    ]
+  },
+  {
+    "id": "vi-8945",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nút gửi lại mã ở màn xác nhận 2FA chờ đếm ngược có cho biết mã cũ hết hạn lúc nào không?",
+    "answerVi": "Không. Đồng hồ đếm ngược trên giao diện thiết lập kiểm soát việc bấm gửi lại, không dùng để suy ra thời hạn hiệu lực của mã hoặc toàn bộ phiên đăng nhập. Nếu không xác nhận được, sử dụng mã theo chỉ dẫn của màn hình hoặc chức năng gửi lại khi được phép. Chưa xác minh thời hạn đồng nhất giữa web và Mobile.",
+    "tags": [
+      "bảo mật thông tin",
+      "bảo mật tài khoản",
+      "2FA",
+      "OTP"
+    ],
+    "alternativeQuestionsVi": [
+      "Đếm ngược gửi lại OTP có đồng nghĩa mã xác thực hết hạn không?",
+      "Thời gian chờ gửi lại mã xác thực có phải thời hạn phiên đăng nhập?"
+    ]
+  },
+  {
+    "id": "vi-8946",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Các ô tiền nhạy cảm đều hiện 10 dấu sao thì giá có phải 10 chữ số hoặc giống nhau không?",
+    "answerVi": "Không. Khi cơ chế che toàn phần áp dụng cho trường tiền đã đánh dấu nhạy cảm và người xem thiếu quyền đọc, chuỗi dấu sao có độ dài cố định, không phản ánh số chữ số, giá trị gốc hoặc số tiền bằng 0. Không phân biệt số 0 và trống từ dấu sao. Ở màn đơn bán đã rà, trình định dạng giữ biểu diễn che thay vì biến thành số; đây không phải phép tính mới.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "giá",
+      "đơn hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Cùng chuỗi ********** có nghĩa hai đơn có giá bằng nhau không?",
+      "Ẩn đơn giá thành 10 dấu sao có phải giá trị 10 số?"
+    ]
+  },
+  {
+    "id": "vi-8947",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngày sinh hoặc trường ngày nhạy cảm hiện dấu sao thì có phải lỗi định dạng ngày tháng không?",
+    "answerVi": "Không mặc nhiên. Khi trường ngày hoặc trường lựa chọn được đánh dấu nhạy cảm và cơ chế che toàn phần áp dụng cho người thiếu quyền đọc, biểu diễn có thể là dấu sao thay vì dạng dữ liệu ban đầu. Không suy số lượng mục đã chọn, ngày gốc hay tình trạng trống từ dấu sao; chưa xác nhận mọi màn hình đều xử lý như nhau.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "ngày",
+      "trường tùy chỉnh"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày nhạy cảm nhìn không giống ngày tháng xử lý thế nào?",
+      "Trường ngày bảo mật hiển thị chuỗi thay vì lịch có phải hỏng dữ liệu?"
+    ]
+  },
+  {
+    "id": "vi-8948",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tổng cộng ở cuối danh sách đơn hàng có cộng cả các ô số tiền đang hiển thị dấu sao không?",
+    "answerVi": "Trong phép cộng tại giao diện danh sách đã đối chiếu, giá trị đã che không được cộng như một số; phần tổng đang hiển thị không thể mặc định là tổng đầy đủ của mọi chứng từ. Báo cáo hoặc tổng phía hệ thống có quy tắc riêng. Khi đối soát cần sử dụng báo cáo được phép và đúng phạm vi.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "tổng cuối bảng",
+      "đơn hàng",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô tiền bảo mật có được tính vào tổng tại cuối bảng đang xem không?",
+      "Có nên đối soát toàn bộ doanh số bằng tổng các dòng còn nhìn thấy?"
     ]
   }
 ]

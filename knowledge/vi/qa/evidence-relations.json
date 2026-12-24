@@ -503,5 +503,180 @@
     "playbookSlugs": [
       "bao-mat-thong-tin-va-kenh-ket-noi"
     ]
+  },
+  {
+    "id": "phase4-quyen-hieu-luc",
+    "titleVi": "Quyền nhóm, quyền hiện tại và phạm vi hồ sơ",
+    "topicTermsVi": [
+      "nhóm quyền",
+      "quyền hiệu lực",
+      "quyền hiện tại",
+      "phạm vi hồ sơ",
+      "đổi nhóm"
+    ],
+    "qaIds": [
+      "vi-1785",
+      "vi-8827",
+      "vi-8922",
+      "vi-8923",
+      "vi-8924",
+      "vi-8925",
+      "vi-8926",
+      "vi-8927",
+      "vi-8928",
+      "vi-8929",
+      "vi-8930"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-cau-hinh"
+    ]
+  },
+  {
+    "id": "phase4-che-du-lieu",
+    "titleVi": "Biểu diễn dữ liệu nhạy cảm và tổng tiền hiển thị",
+    "topicTermsVi": [
+      "dấu sao",
+      "trường nhạy cảm",
+      "email",
+      "điện thoại",
+      "tổng tiền",
+      "đọc dữ liệu"
+    ],
+    "qaIds": [
+      "vi-8528",
+      "vi-8529",
+      "vi-8946",
+      "vi-8947",
+      "vi-8948",
+      "vi-8552"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-khach-hang-va-lien-he",
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "phase4-nhan-su-nghi-viec",
+    "titleVi": "Bảo vệ dữ liệu HRM khi nghỉ việc",
+    "topicTermsVi": [
+      "nhân sự nghỉ việc",
+      "bảo vệ dữ liệu nhân sự",
+      "thời hạn lưu giữ",
+      "bảng lương"
+    ],
+    "qaIds": [
+      "vi-8931",
+      "vi-8932",
+      "vi-8933",
+      "vi-8934",
+      "vi-8935",
+      "vi-8936",
+      "vi-8937",
+      "vi-8938",
+      "vi-8939",
+      "vi-8940",
+      "vi-8941",
+      "vi-4834",
+      "vi-4843"
+    ],
+    "playbookSlugs": [
+      "bao-mat-hrm-va-tai-khoan"
+    ]
+  },
+  {
+    "id": "phase4-hai-lop-tai-khoan",
+    "titleVi": "Xác thực hai lớp đăng nhập và mã bảng lương riêng",
+    "topicTermsVi": [
+      "bảo mật hai lớp",
+      "2fa",
+      "xác thực email",
+      "mã xác thực bảng lương"
+    ],
+    "qaIds": [
+      "vi-4718",
+      "vi-8942",
+      "vi-8943",
+      "vi-8944",
+      "vi-8945",
+      "vi-4834",
+      "vi-4843"
+    ],
+    "playbookSlugs": [
+      "bao-mat-hrm-va-tai-khoan"
+    ]
+  },
+  {
+    "id": "phase4-kenh-mobile-api",
+    "titleVi": "Phạm vi kênh Mobile và Open API",
+    "topicTermsVi": [
+      "mobile",
+      "open api",
+      "phiên bản v6",
+      "bản in pdf",
+      "xuất excel"
+    ],
+    "qaIds": [
+      "vi-8824",
+      "vi-8825",
+      "vi-8901",
+      "vi-8902",
+      "vi-8903",
+      "vi-8904",
+      "vi-8905",
+      "vi-8906"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-kenh-ket-noi"
+    ]
+  },
+  {
+    "id": "phase4-in-va-xuat",
+    "titleVi": "In danh sách, định dạng xuất, mẫu in và quyền đọc",
+    "topicTermsVi": [
+      "mẫu in",
+      "in hàng loạt",
+      "xuất đơn bán",
+      "misa",
+      "biến trộn"
+    ],
+    "qaIds": [
+      "vi-8561",
+      "vi-8909",
+      "vi-8910",
+      "vi-8911",
+      "vi-8556",
+      "vi-8557"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "phase4-quan-he-va-autofly",
+    "titleVi": "Cấu hình người xem mối quan hệ và ánh xạ dữ liệu AutoFly",
+    "topicTermsVi": [
+      "người được xem mối quan hệ",
+      "autofly",
+      "ánh xạ trường",
+      "kỹ năng cập nhật",
+      "thu hồi quyền"
+    ],
+    "qaIds": [
+      "vi-8518",
+      "vi-8912",
+      "vi-8913",
+      "vi-8914",
+      "vi-8915",
+      "vi-8916",
+      "vi-8917",
+      "vi-8918",
+      "vi-8919",
+      "vi-8920",
+      "vi-8921"
+    ],
+    "playbookSlugs": [
+      "pham-vi-khach-hang-va-bao-mat-moi-quan-he",
+      "bao-mat-thong-tin-marketing-autofly-tong-dai"
+    ]
   }
 ]

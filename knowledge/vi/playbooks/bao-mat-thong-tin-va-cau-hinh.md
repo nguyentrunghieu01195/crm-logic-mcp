@@ -56,3 +56,11 @@ Các cạnh đã xác minh: Cấu hình CRM → tùy chọn cho phép người p
 Kiểm tra đúng hồ sơ, người phụ trách và trạng thái riêng tư, module đã kích hoạt, quyền xem bản ghi, đánh dấu trường nhạy cảm và quyền xem/sửa của đúng phân hệ, công tắc cho người phụ trách, danh sách người được xem mối quan hệ, và nếu đang ở cơ hội thì cấu hình chiến dịch. Không coi quyền quản trị cấu hình là bằng chứng luôn được xem mọi giá trị. Nếu khác nhau giữa hai màn hình hoặc kênh đã được cấp quyền hợp lệ, báo quản trị/hỗ trợ kiểm tra, không tìm cách vượt qua hạn chế hay chia sẻ giá trị nhạy cảm trong yêu cầu trợ giúp.
 
 Mức xác minh: các nhãn màn hình, điều kiện cấu hình và phép tính quyền nêu trên là xác minh qua đối chiếu nghiệp vụ, không phải test tương tác người dùng thực tế. Những kênh chưa rà và trạng thái cấu hình của từng khách hàng cụ thể chưa được xác minh.
+
+
+## Đối chiếu quyền hiệu lực của nhân viên
+
+- Trong Quản lý người dùng đã đối chiếu, một tài khoản chọn một nhóm quyền. Đổi sang nhóm mới là thay quyền theo nhóm mới, không mặc định cộng hai nhóm. Màn cập nhật hàng loạt cho nhiều nhóm là chỉnh các nhóm được chọn, không phải gán nhiều nhóm cho một người.
+- Kiểm tra cả cấu hình nhóm và bảng quyền hiện tại của đúng nhân viên. Thay đổi nhóm có thể cấp lại quyền của các tài khoản thuộc nhóm; chuyển nhóm có thể làm thay đổi quyền đã điều chỉnh riêng. Đọc lại từng quyền cần thiết; không suy từ tên nhóm hoặc quyền cấp trên sang mọi quyền ngang cấp.
+- Với một thao tác, xác minh theo thứ tự: quyền trong phân hệ → phạm vi hồ sơ → điều kiện trạng thái/nghiệp vụ → quyền đọc hoặc sửa trường nhạy cảm. Có quyền trường không thay thế quyền sửa hồ sơ; có quyền xem hồ sơ không tự cấp quyền đọc trường. Riêng tư, bảo mật mối quan hệ và dữ liệu nhạy cảm là các lớp cần kiểm tra riêng.
+- Chưa xác nhận một quy tắc ưu tiên cho phép/từ chối chung cho mọi cơ chế hoặc tích hợp, cũng chưa bảo đảm tất cả phiên đang mở áp dụng thay đổi quyền cùng thời điểm. Kiểm tra bằng tài khoản và dữ liệu giả lập trong phạm vi được phép nếu cần xác minh hiệu lực.

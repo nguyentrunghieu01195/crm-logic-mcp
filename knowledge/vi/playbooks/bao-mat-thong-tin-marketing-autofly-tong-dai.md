@@ -47,3 +47,8 @@ Cơ hội đang bị ẩn thông tin đối với người xem bị chặn sao c
 - Báo cáo/KPI → quyền truy cập + tập dữ liệu và công thức → nguồn chỉ tiêu; đánh giá quyền xem trường riêng, không mặc định đồng nhất với hồ sơ.
 
 Nếu lịch sử gửi/gọi thành công nhưng số hay email xuất hiện dưới dạng dấu sao, trước hết kiểm tra bảo mật hiển thị; không tự thay giá trị trên hồ sơ hay gửi/gọi lại chỉ để lấy số thật. Nếu thấy một màn hoặc tệp không nhất quán với chính sách đã cấu hình, báo quản trị hoặc bộ phận hỗ trợ, giữ dữ liệu riêng và dùng môi trường giả lập được phép để kiểm tra. Không chia sẻ thông tin nhạy cảm cho bên khác khi chưa được phép.
+
+
+## Kiểm tra cấu hình AutoFly trước khi chạy và lưu
+
+Đổi phân hệ đầu vào, bỏ trường kết quả, đổi tên hiển thị hoặc ánh xạ kết quả tới trường CRM là các thay đổi khác nhau. Kiểm tra lại trường dữ liệu, phạm vi thời gian, kỹ năng được bật và liên kết trường đích trước khi chạy. Khi bật kỹ năng cập nhật khách hàng cần có ánh xạ hợp lệ; đóng ngăn cấu hình không đồng nghĩa đã chạy hoặc ghi dữ liệu. Quyền xem kết quả, quyền sửa trường và quyền duyệt là các điều kiện riêng. Chưa xác minh mọi loại dữ liệu được chuyển tới AI, quyền của tác vụ khi người dùng đổi quyền sau khi kích hoạt, hay kết quả lịch sử ở tất cả kênh. Không thử với dữ liệu thật để xác minh quyền.
