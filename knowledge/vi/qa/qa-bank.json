@@ -55515,7 +55515,7 @@
     "moduleNameVi": "Email tiếp thị",
     "questionType": "Nguồn tạo",
     "questionVi": "Muốn đổi nội dung dùng lại nhiều lần trong Email Marketing thì nên tìm Mẫu email hay Danh sách Email?",
-    "answerVi": "Dùng Marketing → Email Marketing → Mẫu email để quản lý nội dung mẫu. Danh sách Email dành cho các thư riêng; Chiến dịch email và Thống kê phục vụ theo dõi theo nhóm hoặc kết quả. Các mục này là đường điều hướng khác nhau, sửa mẫu không phải thao tác sửa một thư đã được liệt kê.",
+    "answerVi": "Dùng Marketing → Email Marketing → Mẫu email để quản lý nội dung mẫu. Danh sách Email dành cho các thư riêng; Chiến dịch email theo dõi theo nhóm; Thống kê mở danh sách email gốc với tiêu đề, thời gian gửi, trạng thái và số liệu của bản gốc. Các mục này là đường điều hướng khác nhau, sửa mẫu không phải thao tác sửa một thư đã được liệt kê.",
     "tags": [
       "Email tiếp thị",
       "hướng dẫn thao tác"
@@ -96330,6 +96330,39 @@
       "mẫu KPI",
       "thư viện mẫu KPI",
       "dùng gần đây"
+    ]
+  },
+  {
+    "id": "vi-9710",
+    "moduleNameVi": "Thuế thu nhập cá nhân",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Danh sách bảng thuế thu nhập cá nhân trong phần nhân sự thể hiện những thông tin gì?",
+    "answerVi": "Mỗi dòng là một bảng thuế có tên, tháng/năm và phòng ban áp dụng được lưu trên bản ghi. Danh sách tải các trường này và hiển thị tên phòng ban tương ứng. Đây là thông tin kỳ của bảng thuế trong CRM, không phải chứng từ đã nộp thuế hoặc bằng chứng kỳ kê khai ngoài hệ thống.",
+    "tags": [
+      "Thuế thu nhập cá nhân",
+      "bảng thuế"
+    ]
+  },
+  {
+    "id": "vi-9711",
+    "moduleNameVi": "Trao đổi trên Quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Luồng trao đổi ở chi tiết một quỹ lấy dữ liệu theo phạm vi nào?",
+    "answerVi": "Mở chi tiết đúng quỹ trong Quản lý quỹ và xem khu vực trao đổi. Danh sách lấy dữ liệu của quỹ đang mở, không gộp tất cả quỹ. Khi còn dữ liệu, dùng Hiển thị thêm kết quả để tải các mục tiếp theo. Hệ thống kiểm tra cả quyền truy cập phân hệ Quỹ và phạm vi theo quỹ cụ thể; không chỉ dựa vào việc có nhìn thấy tên quỹ.",
+    "tags": [
+      "Trao đổi trên Quỹ",
+      "chi tiết quỹ"
+    ]
+  },
+  {
+    "id": "vi-9712",
+    "moduleNameVi": "Trao đổi trên Quỹ",
+    "questionType": "Phân quyền",
+    "questionVi": "Khi ghi trao đổi mới ở chi tiết quỹ, hệ thống kiểm tra những gì?",
+    "answerVi": "Nhập nội dung tại khu vực trao đổi của chi tiết đúng quỹ rồi bấm Gửi. Hệ thống kiểm tra quyền truy cập phân hệ Quỹ và phạm vi truy cập quỹ đó, kiểm tra quỹ hợp lệ và mô tả dạng văn bản. Khi lưu thành công, giao diện thêm trao đổi mới vào danh sách; chưa thấy kết quả thành công thì không kết luận đã lưu. Không đồng nhất trao đổi với tạo hoặc duyệt phiếu thu chi.",
+    "tags": [
+      "Trao đổi trên Quỹ",
+      "bình luận quỹ"
     ]
   }
 ]
