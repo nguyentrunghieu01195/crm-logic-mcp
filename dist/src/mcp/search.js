@@ -506,7 +506,7 @@ const NAMED_OVERVIEWS = [
     { pattern: /\b(?:lich cham soc|ke hoach cham soc)\b/, doc: 'huong-dan-cham-soc-va-autofly', section: /^lich cham soc/ },
     { pattern: /\bautofly\b/, doc: 'huong-dan-cham-soc-va-autofly', section: /autofly/ },
     { pattern: /\b(?:danh muc san pham|quan ly san pham|bien the san pham)\b/, doc: 'huong-dan-danh-muc-san-pham' },
-    { pattern: /\b(?:bao gia|hop dong mua|hop dong ban|hop dong)\b/, doc: 'huong-dan-bao-gia-hop-dong-va-duyet' },
+    { pattern: /\b(?:bao gia|(?<!danh sach )hop dong(?: mua| ban)?)\b/, doc: 'huong-dan-bao-gia-hop-dong-va-duyet' },
     { pattern: /\b(?:excel kho|nhap excel phieu nhap|nhap excel kiem kho|nhap excel chuyen kho)\b/, doc: 'huong-dan-nhap-excel-va-doi-soat-kho' },
     { pattern: /\b(?:ngan sach|hang muc ngan sach)\b/, doc: 'huong-dan-ngan-sach-theo-mau' },
     { pattern: /\bnhap excel khach hang\b/, doc: 'huong-dan-nhap-va-doi-soat-khach-hang' },
@@ -551,6 +551,12 @@ const NAMED_OVERVIEWS = [
     { pattern: /\bdashboard cong viec\b/, doc: 'huong-dan-dashboard-va-bo-loc-cong-viec' },
     { pattern: /\bloc phieu quy\b/, doc: 'huong-dan-loc-phieu-quy-va-trang-chu-tai-chinh' },
     { pattern: /\bthong ke ho tro\b/, doc: 'huong-dan-doi-soat-thong-ke-support-ticket' },
+    { pattern: /\bphu cap khac\b/, doc: 'huong-dan-phu-cap-giam-tru-va-phuc-loi' },
+    { pattern: /\bhtsoft\b/, doc: 'huong-dan-doi-soat-du-lieu-htsoft' },
+    { pattern: /\bdanh muc nguon\b/, doc: 'huong-dan-danh-muc-nguon-nhom-va-moi-quan-he' },
+    { pattern: /\blich su co hoi\b/, doc: 'huong-dan-lich-su-co-hoi-san-pham-va-don-khach' },
+    { pattern: /\bdanh sach hop dong\b/, doc: 'huong-dan-doi-soat-danh-sach-hop-dong-ban-mua' },
+    { pattern: /\bthong ke tong hop phong ban\b/, doc: 'huong-dan-thong-ke-tong-hop-phong-ban' },
 ];
 const OVERVIEW_WORDS = new Set(['cach', 'tich', 'hop', 'ket', 'noi', 'cai', 'dat', 'huong', 'dan', 'tong', 'quan', 'bat', 'dau', 'su', 'dung', 'lam', 'the', 'nao', 'nhu', 'gi', 'la', 'vao', 'getfly', 'crm', 'dong', 'bo', 'khach', 'hang', 'tu', 'lay', 'du', 'lieu', 'ho', 'tro', 'chi', 'toi', 'minh', 'xin', 'cho', 'biet', 'thiet', 'lap', 'quy', 'trinh', 'cac', 'buoc', 'co', 'ban', 'muon', 'can', 'de', 'va', 'trien', 'khai', 've', 'phan', 'mem', 'tren', 'nhe', 'a', 'voi', 'ra', 'sao', 'hay', 'gioi', 'thieu', 'tao', 'moi', 'setup', 'config', 'cau', 'hinh', 'gui', 'don', 'van', 'chuyen', 'tong', 'dai', 'sms', 'email', 'v6', 'goi']);
 function namedGuideOverview(query) {
