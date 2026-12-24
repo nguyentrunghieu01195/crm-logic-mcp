@@ -27,7 +27,7 @@
 - Khảo sát / Bình chọn nội bộ (Tiện ích nội bộ)
 - Cài đặt chung & Tích hợp (Tiện ích nội bộ)
 - Google Sheets (Cài đặt tích hợp)
-- Tiện ích chung (Tiện ích chung)
+- KiotViet (Tiện ích chung)
 - KiotViet Salon (Cài đặt tích hợp)
 - Phòng ban & Sơ đồ tổ chức (Tiện ích nội bộ)
 - Thảo luận & Bình luận (Tiện ích nội bộ)

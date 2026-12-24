@@ -453,7 +453,11 @@ export function createCrmLogicMcpServer(): McpServer {
         mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
         mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
 
-      if (!matched || isKiotVietTopic(keyword ?? '')) {
+      // This stable ordinary-KiotViet key used to fall through to its cẩm nang.
+      // Preserve that guide contract after correcting the catalog display name.
+      // Old 'Tiện ích chung' still resolves through the existing group alias.
+      const ordinaryKiotGuide = matched?.id === 'nhom-f4423145157c3648b2ff' && isKiotVietTopic(moduleName);
+      if (!matched || ordinaryKiotGuide || isKiotVietTopic(keyword ?? '')) {
         const term = keyword ? normalizeVi(keyword) : '';
         const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) =>
           matchesKiotVietScope(moduleName+' '+(keyword ?? ''),d.titleVi) &&
