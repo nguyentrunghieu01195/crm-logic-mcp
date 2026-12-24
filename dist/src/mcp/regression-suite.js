@@ -203,6 +203,138 @@ async function run() {
                 assert.equal(/Quỹ, thu chi|thư điện tử gốc/i.test(bug5Text), false, `Không được trả kết quả giả trên ${toolName}`);
             });
         }
+        // Semantic, accentless, abbreviation, negation & multi-condition variants of BUG-001..005
+        const bug1Var = await callToolText('ask_business_rules', { topic: 'luong thuc linh sau tam ung tinh nhu the nao' });
+        check('BUG-001 [Variant accentless]: luong thuc linh sau tam ung -> 0 KiotViet', () => {
+            assert.match(bug1Var.toLowerCase(), /tạm ứng|thực lĩnh|bảng lương/);
+            assert.equal(/kiotviet/i.test(bug1Var), false);
+        });
+        const bug2Var = await callToolText('ask_lifecycle', { query: 'phieu tam ung luong chua duyet bi tu choi hay da huy' });
+        check('BUG-002 [Variant negation+accentless]: phieu tam ung luong -> 0 Kho hang', () => {
+            assert.match(bug2Var, /Phiếu tạm ứng lương/);
+            assert.equal(/phiếu kiểm kho|phiếu chuyển kho/i.test(bug2Var), false);
+        });
+        const bug3Var = await callToolText('search_qa', { query: 'nhan vien da ung luong thi co bi tru vao luong thuc nhan khong', limit: 3 });
+        check('BUG-003 [Variant semantic]: ung luong co tru vao thuc nhan -> trả lời trực tiếp', () => {
+            assert.match(bug3Var, /CÓ trừ vào lương thực lĩnh|tạm ứng/i);
+        });
+        const bug4Var = await callToolText('ask_business_rules', { topic: 'tinh gia von xnt binh quan gia quyen ton kho' });
+        check('BUG-004 [Variant abbreviation XNT]: giá vốn XNT -> 0 KiotViet', () => {
+            assert.match(bug4Var, /Bảng xuất nhập tồn/);
+            assert.equal(/kiotviet/i.test(bug4Var), false);
+        });
+        // =========================================================================
+        // 6. Phase-2 New Production Bug Regressions (BUG-006 .. BUG-009) & 7-Class OOD
+        // =========================================================================
+        for (const [label, topic] of [
+            ['BUG-006 [Ubuntu GPU driver]', 'cách cài đặt driver card đồ họa ubuntu'],
+            ['BUG-006 [Hard-Neg printer driver]', 'cài đặt driver máy in trên windows'],
+            ['BUG-006 [Hard-Neg SSD capacity]', 'tính dung lượng ổ cứng ssd'],
+            ['BUG-006 [Hard-Neg stock fund]', 'quỹ đầu tư chứng khoán mở là gì'],
+            ['BUG-006 [Novel unseen OOD]', 'huong dan lap rap ban phim co switch linear'],
+        ]) {
+            const oodText = await callToolText('ask_business_rules', { topic });
+            check(`${label}: từ chối ngoài phạm vi (OUT_OF_DOMAIN), 0 kết quả giả`, () => {
+                assert.match(oodText, /OUT_OF_DOMAIN|Không tìm thấy|ngoài phạm vi/);
+                assert.equal(/Phạt đi muộn|Phép năm|Chiết khấu/i.test(oodText), false);
+            });
+        }
+        const hardPos1 = await callToolText('ask_business_rules', { topic: 'cài đặt thuế TNCN trong Getfly' });
+        check('Phase-3 [Hard-Pos]: cài đặt thuế TNCN trong Getfly -> IN_DOMAIN, trả đúng quy tắc thuế TNCN', () => {
+            assert.equal(analyzeBusinessQuery('cài đặt thuế TNCN trong Getfly').domainScope, 'IN_DOMAIN');
+            assert.match(hardPos1, /Thuế TNCN/);
+        });
+        const bug7Text = await callToolText('search_qa', { query: 'AutoFly khi hành động thất bại có chạy bước tiếp theo không', limit: 5 });
+        check('BUG-007 [search_qa]: AutoFly thất bại ưu tiên Top-1 sơ đồ AutoFly, không đưa Cơ hội bản sao lên đầu', () => {
+            const headings = bug7Text.split('\n').filter((l) => l.startsWith('## '));
+            assert.ok(headings.length >= 1, 'Phải trả về ít nhất 1 kết quả AutoFly');
+            assert.match(headings[0], /Autofly|AutoFly/i, `Top-1 phải là AutoFly, thực tế: ${headings[0]}`);
+            assert.equal(/Cơ hội bản sao/i.test(headings[0]), false, 'Không được để Cơ hội bản sao đứng Top-1');
+        });
+        const bug8Text = await callToolText('search_qa', { query: 'khách hàng bị ẩn số điện thoại xuất excel có xem được không', limit: 5 });
+        check('BUG-008 [search_qa]: ẩn SĐT khách hàng xuất Excel -> Top-1 xuất Excel nhạy cảm, 0 bảo mật HRM nghỉ việc', () => {
+            const headings = bug8Text.split('\n').filter((l) => l.startsWith('## '));
+            assert.ok(headings.length >= 1, 'Phải trả về ít nhất 1 kết quả bảo mật xuất Excel');
+            assert.match(headings[0], /xuất Excel.*dữ liệu nhạy cảm|dữ liệu nhạy cảm.*Excel/i, `Top-1 phải về xuất Excel dữ liệu nhạy cảm, thực tế: ${headings[0]}`);
+            assert.equal(/hồ sơ nhân sự đã nghỉ việc|nhân sự nghỉ việc/i.test(bug8Text), false, 'Không được lẫn bảo mật HRM nhân sự nghỉ việc');
+        });
+        const bug9Text = await callToolText('ask_lifecycle', { query: 'phiếu chuyển quỹ đã duyệt có hủy được không' });
+        check('BUG-009 [ask_lifecycle]: phiếu chuyển quỹ chỉ trả Phiếu chuyển quỹ, không mở rộng Phiếu thu / Phiếu chi', () => {
+            const headings = bug9Text.split('\n').filter((l) => l.startsWith('## '));
+            assert.deepEqual(headings, ['## Phiếu chuyển quỹ'], `Chỉ được trả đúng Phiếu chuyển quỹ, thực tế: ${headings.join(', ')}`);
+        });
+        check('Phase-3 [7-Class Domain Scope]: phân biệt IN_DOMAIN / RELATED_DOMAIN / MULTI_DOMAIN / AMBIGUOUS / OUT_OF_DOMAIN / UNSUPPORTED_VERSION', () => {
+            assert.equal(analyzeBusinessQuery('Cài đặt kết nối Google Sheets với Getfly CRM').domainScope, 'IN_DOMAIN');
+            assert.equal(analyzeBusinessQuery('Lỗi API Getfly CRM khi triển khai trên Ubuntu').domainScope, 'RELATED_DOMAIN');
+            assert.equal(analyzeBusinessQuery('Lỗi API Getfly CRM khi chạy trên Docker Nginx').domainScope, 'RELATED_DOMAIN');
+            assert.equal(analyzeBusinessQuery('Duyệt đơn hàng bán tạo phiếu xuất kho và bút toán hạch toán').domainScope, 'MULTI_DOMAIN');
+            assert.equal(analyzeBusinessQuery('bảo mật').domainScope, 'AMBIGUOUS');
+            assert.equal(analyzeBusinessQuery('Cài đặt driver NVIDIA trên Ubuntu').domainScope, 'OUT_OF_DOMAIN');
+            assert.equal(analyzeBusinessQuery('Hướng dẫn cài đặt Getfly CRM v4').domainScope, 'UNSUPPORTED_VERSION');
+        });
+        // =========================================================================
+        // 7. Phase-6 Unassigned Task & Systemic FE->BE Field Trace Regressions
+        // =========================================================================
+        for (const [label, q] of [
+            ['Task Unassigned [Gốc]', 'Công việc trên Getfly CRM có thể chọn không có người thực hiện được không?'],
+            ['Task Unassigned [Đồng nghĩa 1]', 'Công việc không có người phụ trách'],
+            ['Task Unassigned [Đồng nghĩa 2]', 'Công việc chưa giao'],
+            ['Task Unassigned [Đồng nghĩa 3]', 'Công việc chưa phân công'],
+            ['Task Unassigned [Đồng nghĩa 4]', 'Công việc chưa có người nhận'],
+            ['Task Unassigned [Đồng nghĩa 5]', 'Tạo việc không chọn nhân viên'],
+            ['Task Unassigned [Đồng nghĩa 6]', 'Bỏ trống người nhận việc'],
+            ['Task Unassigned [Đồng nghĩa 7]', 'Không giao việc cho ai'],
+            ['Task Unassigned [Đồng nghĩa 8]', 'Có bắt buộc chọn người thực hiện không?'],
+            ['Task Unassigned [Đồng nghĩa 9]', 'Có thể tạo công việc rồi giao sau không?'],
+        ]) {
+            const ans = await callToolText('search_qa', { query: q, limit: 3 });
+            check(`${label}: ưu tiên Top-1 quy tắc tạo công việc Chưa có người thực hiện`, () => {
+                const headings = ans.split('\n').filter((l) => l.startsWith('## '));
+                assert.ok(headings.length >= 1, `Phải có kết quả cho "${q}"`);
+                assert.match(headings[0], /không có người thực hiện khi tạo mới/i, `Top-1 sai cho "${q}": ${headings[0]}`);
+                assert.match(ans, /Chưa có người thực hiện/);
+            });
+        }
+        const revertTask = await callToolText('search_qa', {
+            query: 'Công việc đã có người thực hiện có thể chuyển về chưa giao được không?',
+            limit: 3,
+        });
+        check('Task Unassigned [Edit/Clear]: chuyển công việc đã giao về chưa giao trả Top-1 đúng quy tắc sửa', () => {
+            const headings = revertTask.split('\n').filter((l) => l.startsWith('## '));
+            assert.match(headings[0] ?? '', /chuyển về chưa giao/i);
+            assert.match(revertTask, /KHÔNG tự động đặt lại trạng thái về Mới tạo/i);
+        });
+        const impactTask = await callToolText('search_qa', {
+            query: 'Công việc chưa có người thực hiện có tính vào KPI hay báo cáo không?',
+            limit: 3,
+        });
+        check('Task Unassigned [Report/KPI]: phân biệt báo cáo hiệu suất/KPI loại trừ vs báo cáo khối lượng', () => {
+            const headings = impactTask.split('\n').filter((l) => l.startsWith('## '));
+            assert.match(headings[0] ?? '', /ảnh hưởng thế nào đến thông báo, báo cáo, KPI/i);
+            assert.match(impactTask, /Chưa giao người thực hiện/);
+        });
+        const privateCustomer = await callToolText('search_qa', {
+            query: 'Khách hàng cá nhân riêng tư có để trống người phụ trách được không?',
+            limit: 3,
+        });
+        check('Field Matrix [Customer]: khách hàng riêng tư bắt buộc có người phụ trách, khách thường cho phép bỏ trống', () => {
+            assert.match(privateCustomer, /khách hàng riêng tư/i);
+            assert.match(privateCustomer, /Không chọn người phụ trách/);
+        });
+        const projectMgr = await callToolText('search_qa', {
+            query: 'Tạo dự án có bỏ trống người quản lý dự án được không?',
+            limit: 3,
+        });
+        check('Field Matrix [Project]: người quản lý dự án bắt buộc cả khi tạo và khi sửa', () => {
+            assert.match(projectMgr, /BẮT BUỘC/);
+        });
+        const orderOwner = await callToolText('search_qa', {
+            query: 'Đơn hàng bán trên web có bỏ trống nhân viên bán hàng được không?',
+            limit: 3,
+        });
+        check('Field Matrix [SaleOrder]: phân biệt đơn web/POS bắt buộc vs API/C3S/Shopee cho phép chưa có người phụ trách', () => {
+            assert.match(orderOwner, /C3S|Shopee|API công khai/);
+        });
         // Verify all 18 MCP tools are registered and intact
         const listed = await client.listTools();
         check('MCP Tools Contract: giữ nguyên tương thích đủ 18 MCP Tools', () => {
@@ -213,7 +345,7 @@ async function run() {
         await client.close();
         await server.close();
     }
-    console.log(`\nĐẠT 100%: Hoàn thành ${passed} kiểm thử hồi quy tự động (Intent + Module Routing + Entity Pipeline + BUG-001..005 + 18 Tools).`);
+    console.log(`\nĐẠT 100%: Hoàn thành ${passed} kiểm thử hồi quy tự động (Intent + Module Routing + 7-Class OOD + BUG-001..009 + 18 Tools).`);
 }
 void run().catch((err) => {
     console.error('[REGRESSION FAIL]', err);

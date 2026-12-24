@@ -19,6 +19,13 @@ import {
   type ModuleRouteResult,
   type QueryIntentProfile,
 } from './intent-router.js';
+import {
+  classifyDomainScope,
+  type DomainClassificationResult,
+  type DomainScope,
+} from './domain-classifier.js';
+
+export type { DomainClassificationResult, DomainScope };
 
 export type ExtendedIntentType =
   | 'formula'
@@ -58,6 +65,37 @@ export interface NormalizedBusinessQuery {
   conditions: string[];
 }
 
+export type ChannelType =
+  | 'export_excel'
+  | 'import_excel'
+  | 'pdf_print'
+  | 'open_api'
+  | 'mobile'
+  | 'autofly'
+  | 'report'
+  | 'dashboard'
+  | 'webhook'
+  | 'email_channel';
+
+export type QuestionFormType =
+  | 'yes_no'
+  | 'formula'
+  | 'permission'
+  | 'troubleshooting'
+  | 'lifecycle'
+  | 'where_config'
+  | 'comparison'
+  | 'general';
+
+export type OperationFacet =
+  | 'create'
+  | 'edit_clear'
+  | 'filter_search'
+  | 'report_kpi'
+  | 'self_claim'
+  | 'template'
+  | 'field_constraint';
+
 export interface ExtractedBusinessContext {
   query: NormalizedBusinessQuery;
   baseIntent: QueryIntentProfile;
@@ -68,12 +106,18 @@ export interface ExtractedBusinessContext {
   entities: string[];
   actions: string[];
   statuses: string[];
+  channels: ChannelType[];
+  operationFacets: OperationFacet[];
+  questionForm: QuestionFormType;
+  domain: DomainClassificationResult;
+  domainScope: DomainScope;
   isOutOfScope: boolean;
   outOfScopeReason: string | null;
 }
 
 export type AbstentionReason =
   | 'out_of_scope'
+  | 'unsupported_version'
   | 'missing_knowledge'
   | 'ambiguous';
 
@@ -88,21 +132,60 @@ const BUSINESS_EN_VI_ALIASES: ReadonlyArray<[RegExp, string]> = [
   [/\bsalary\s+advance\s+ticket\s+lifecycle\b/g, 'phieu tam ung luong vong doi'],
   [/\bsalary\s+advance\s+ticket\b/g, 'phieu tam ung luong'],
   [/\bsalary\s+advance\b/g, 'tam ung luong'],
-  [/\blifecycle\b/g, 'vong doi trang thai'],
   [/\bopening\s+balance\b/g, 'so du dau ky'],
   [/\baccounts?\s+receivable\b/g, 'cong no phai thu'],
   [/\baccounts?\s+payable\b/g, 'cong no phai tra'],
-  [/\bstock\s+transfer\b/g, 'phieu chuyen kho'],
+  [/\bstock\s+transfer(?:\s+voucher)?\b/g, 'phieu chuyen kho'],
+  [/\bstock\s+in(?:\s+voucher)?\b/g, 'phieu nhap kho'],
+  [/\bstock\s+out(?:\s+voucher)?\b/g, 'phieu xuat kho'],
+  [/\bstocktake\b/g, 'phieu kiem kho'],
+  [/\bfund\s+transfer(?:\s+voucher)?\b/g, 'phieu chuyen quy'],
+  [/\bfund\s+receipt(?:\s+voucher)?\b/g, 'phieu thu quy'],
+  [/\bfund\s+payment(?:\s+voucher)?\b/g, 'phieu chi quy'],
+  [/\bcost\s+request\b/g, 'yeu cau chi phi'],
   [/\bsales?\s+order\b/g, 'don hang ban'],
   [/\bpurchase\s+order\b/g, 'don hang mua'],
+  [/\bsupport\s+ticket\b/g, 'yeu cau ho tro'],
+  [/\bwarranty(?:\s+ticket)?\b/g, 'bao hanh'],
+  [/\bresignation(?:\s+ticket)?\b/g, 'don nghi viec'],
+  [/\bwithholding\s+tax\b/g, 'thue khau tru vang lai'],
   [/\bcustom\s+fields?\b/g, 'truong tuy chinh'],
+  [/\bcross\s+module\b/g, 'lien phan he'],
+  [/\blifecycle\b/g, 'vong doi trang thai'],
+  [/\b(?:states?|stages?)\b/g, 'trang thai'],
   [/\bpayroll\b/g, 'bang luong'],
   [/\binventory\b/g, 'kho hang ton kho'],
+  [/\bquote\b/g, 'bao gia'],
+  [/\bcontract\b/g, 'hop dong'],
+  [/\btask\b/g, 'cong viec'],
+  [/\bproject\b/g, 'du an'],
+  [/\bcampaign\b/g, 'chien dich'],
+  [/\bopportunity\b/g, 'co hoi'],
+  [/\bcustomer\b/g, 'khach hang'],
+  [/\bdeduction\b/g, 'khau tru'],
+  [/\bapproval\b/g, 'duyet'],
+  [/\btroubleshooting\b/g, 'xu ly loi'],
+  [/\bpermission\b/g, 'phan quyen'],
   [/\bhrm\b/g, 'nhan su'],
   [/\bauto\s?fly\b/g, 'autofly'],
   [/\bkiot\s+viet\b/g, 'kiotviet'],
+  [/\bgg\s+sheets?\b/g, 'google sheet'],
+  [/\bsdt\b/g, 'so dien thoai'],
+  [/\bmst\b/g, 'ma so thue'],
+  [/\bcskh\b/g, 'cham soc khach hang'],
+  [/\bxnt\b/g, 'xuat nhap ton'],
+  [/\bnv\b/g, 'nhan vien'],
+  [/\bkh\b/g, 'khach hang'],
   [/\bgia von\b/g, 'gia von binh quan gia quyen xuat nhap ton'],
   [/\bthuc linh\b/g, 'thuc linh thu nhap sau thue tong thanh toan'],
+  [/\btao viec\b/g, 'tao cong viec'],
+  [/\bnguoi nhan viec\b/g, 'nguoi thuc hien cong viec'],
+  [/\bchua phan cong\b/g, 'chua co nguoi thuc hien chua giao'],
+  [/\bchua co nguoi nhan\b/g, 'chua co nguoi thuc hien chua giao'],
+  [/\bkhong giao viec cho ai\b/g, 'chua co nguoi thuc hien tao cong viec'],
+  [/\bbo trong nguoi nhan viec\b/g, 'chua co nguoi thuc hien tao cong viec'],
+  [/\bkhong chon nhan vien\b/g, 'chua co nguoi thuc hien khong chon nguoi'],
+  [/\bkhong co nguoi phu trach\b(?=(?:.*cong viec)|$)/g, 'khong co nguoi phu trach chua co nguoi thuc hien'],
 ];
 
 const NEGATION_PATTERNS: ReadonlyArray<{ label: string; re: RegExp }> = [
@@ -194,8 +277,185 @@ const BUSINESS_ENTITIES: ReadonlyArray<BusinessEntityMatch> = [
   { canonicalVi: 'Google Sheets', module: 'integration_omnichannel', strongRe: /\b(?:google sheets?|bang tinh google|dong sheet)\b/ },
   { canonicalVi: 'Vận chuyển & Kế toán tích hợp', module: 'integration_omnichannel', strongRe: /\b(?:misa|safebooks|hilo|easyinvoice|ghn|ghtk|vnpost|viettel post|lalamove|shopee|haravan|nhanh vn|pancake|vietqr|sepay|vnpay|tong dai|cloudfone|stringee|zalo zns|google calendar|lich google|tai khoan google|van don|giao hang that bai|hoan hang|doi soat don giao hang)\b/ },
   { canonicalVi: 'Đi tuyến DMS & Tổ chức', module: 'dms_org_system', strongRe: /\b(?:di tuyen|dms|2fa|xac thuc hai lop|tai lieu noi bo|phong ban|phong kinh doanh|so do to chuc|cap chuc vu|truong tuy chinh|khao sat|tep dinh kem|file dinh kem|dinh kem chung tu|cau hinh he thong)\b/ },
-  { canonicalVi: 'Khách hàng & Bảo mật', module: 'crm_account', strongRe: /\b(?:khach hang|khach rieng tu|nguoi lien he|moi quan he|du lieu nhay cam|bao mat thong tin|che dau sao|che so dien thoai)\b/ },
+  { canonicalVi: 'Khách hàng & Bảo mật', module: 'crm_account', strongRe: /\b(?:khach hang|khach rieng tu|nguoi lien he|moi quan he|du lieu nhay cam|bao mat thong tin|che dau sao|che so dien thoai|an so dien thoai|bi an so dien thoai|an email|che email)\b/ },
 ];
+
+const CHANNEL_PATTERNS: ReadonlyArray<{ type: ChannelType; re: RegExp }> = [
+  { type: 'export_excel', re: /\b(?:xuat excel|export excel|tai file excel|xuat file excel|xuat tep excel|file excel xuat)\b/ },
+  { type: 'import_excel', re: /\b(?:nhap excel|import excel|nhap tep excel|upload.*excel|tai len.*excel)\b/ },
+  { type: 'pdf_print', re: /\b(?:mau in|in pdf|xuat pdf|bien tron|in phieu|in don)\b/ },
+  { type: 'open_api', re: /\b(?:open api|api getfly|rest api|goi api|api key)\b/ },
+  { type: 'mobile', re: /\b(?:app mobile|ung dung di dong|dien thoai di dong|mobile app)\b/ },
+  { type: 'autofly', re: /\b(?:autofly)\b/ },
+  { type: 'report', re: /\b(?:bao cao|thong ke)\b/ },
+  { type: 'dashboard', re: /\b(?:dashboard|bang dieu khien)\b/ },
+  { type: 'webhook', re: /\b(?:webhook)\b/ },
+  { type: 'email_channel', re: /\b(?:email marketing|email tiep thi|chien dich email)\b/ },
+];
+
+/**
+ * 16 Confusable Entity Disambiguation Groups (Section 11).
+ * Used by Direct Answer Ranking to boost the requested entity and penalize
+ * confusable sibling entities when the user is NOT comparing them.
+ */
+export interface ConfusableEntitySide {
+  labelVi: string;
+  queryRe: RegExp;
+  hitRe: RegExp;
+}
+
+export interface ConfusableEntityGroup {
+  id: string;
+  exclusiveSibling?: boolean;
+  sides: ReadonlyArray<ConfusableEntitySide>;
+}
+
+export const CONFUSABLE_ENTITY_GROUPS: ReadonlyArray<ConfusableEntityGroup> = [
+  {
+    id: 'fund_transfer_vs_stock_transfer',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'Phiếu chuyển quỹ', queryRe: /\b(?:phieu chuyen quy|chuyen quy|chuyen tien tu quy)\b/, hitRe: /\b(?:phieu chuyen quy|chuyen quy)\b/ },
+      { labelVi: 'Phiếu chuyển kho', queryRe: /\b(?:phieu chuyen kho|chuyen kho|dieu chuyen kho)\b/, hitRe: /\b(?:phieu chuyen kho|chuyen kho)\b/ },
+    ],
+  },
+  {
+    id: 'receipt_vs_stock_in',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'Phiếu thu', queryRe: /\bphieu thu\b/, hitRe: /\bphieu thu\b/ },
+      { labelVi: 'Phiếu nhập kho', queryRe: /\b(?:phieu nhap kho|nhap kho)\b/, hitRe: /\b(?:phieu nhap kho|nhap kho)\b/ },
+    ],
+  },
+  {
+    id: 'payment_vs_stock_out',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'Phiếu chi', queryRe: /\bphieu chi\b/, hitRe: /\bphieu chi\b/ },
+      { labelVi: 'Phiếu xuất kho', queryRe: /\b(?:phieu xuat kho|xuat kho)\b/, hitRe: /\b(?:phieu xuat kho|xuat kho)\b/ },
+    ],
+  },
+  {
+    id: 'purchase_order_vs_sale_order',
+    sides: [
+      { labelVi: 'Đơn hàng mua', queryRe: /\b(?:don hang mua|don mua)\b/, hitRe: /\b(?:don hang mua|don mua)\b/ },
+      { labelVi: 'Đơn hàng bán', queryRe: /\b(?:don hang ban|don ban)\b/, hitRe: /\b(?:don hang ban|don ban)\b/ },
+    ],
+  },
+  {
+    id: 'quote_vs_contract',
+    sides: [
+      { labelVi: 'Báo giá', queryRe: /\bbao gia\b/, hitRe: /\bbao gia\b/ },
+      { labelVi: 'Hợp đồng', queryRe: /\bhop dong(?! lao dong| thu viec)\b/, hitRe: /\bhop dong(?! lao dong| thu viec)\b/ },
+    ],
+  },
+  {
+    id: 'customer_vs_contact',
+    sides: [
+      { labelVi: 'Khách hàng', queryRe: /\b(?:ho so khach hang|khach hang|khach moi|khach cu)\b/, hitRe: /\bkhach hang\b/ },
+      { labelVi: 'Người liên hệ', queryRe: /\b(?:nguoi lien he|lien he chinh|lien he dau tien)\b/, hitRe: /\b(?:nguoi lien he|lien he)\b/ },
+    ],
+  },
+  {
+    id: 'crm_security_vs_hrm_security_vs_2fa',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'Bảo mật CRM khách hàng', queryRe: /\b(?:khach hang.*(?:an so|che so|nhay cam|bao mat|rieng tu)|(?:an so|che so|du lieu nhay cam|khach rieng tu))\b/, hitRe: /\b(?:khach hang|du lieu nhay cam|che so|so dien thoai|khach rieng tu)\b/ },
+      { labelVi: 'Bảo mật HRM nhân sự nghỉ việc', queryRe: /\b(?:nhan su.*(?:nghi viec|bao mat)|bao mat.*nhan su|ho so nhan su.*bao mat|hrm.*bao mat)\b/, hitRe: /\b(?:nhan su.*nghi viec|ho so nhan su|bao mat.*nhan su|hrm)\b/ },
+      { labelVi: 'Bảo mật đăng nhập 2FA', queryRe: /\b(?:2fa|hai lop|xac thuc hai lop|bao mat dang nhap)\b/, hitRe: /\b(?:2fa|hai lop|xac thuc hai lop)\b/ },
+    ],
+  },
+  {
+    id: 'autofly_vs_campaign_action',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'AutoFly workflow', queryRe: /\bautofly\b/, hitRe: /\bautofly\b/ },
+      { labelVi: 'Hành động chiến dịch / cơ hội', queryRe: /\b(?:chien dich dich|co hoi ban sao|hanh dong khi that bai.*chien dich|chien dich)\b/, hitRe: /\b(?:chien dich|co hoi ban sao|hanh dong khi that bai|hanh dong khi thanh cong)\b/ },
+    ],
+  },
+  {
+    id: 'kiotviet_retail_vs_salon',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'KiotViet bán lẻ', queryRe: /\bkiotviet\b(?!\s*salon)/, hitRe: /\bkiotviet\b(?!\s*salon)/ },
+      { labelVi: 'KiotViet Salon', queryRe: /\b(?:kiotvietsalon|kiotviet\s+salon)\b/, hitRe: /\b(?:kiotvietsalon|kiotviet\s+salon|salon)\b/ },
+    ],
+  },
+  {
+    id: 'net_income_vs_total_payment',
+    sides: [
+      { labelVi: 'Thu nhập sau thuế / tổng thu nhập', queryRe: /\b(?:thu nhap sau thue|tong thu nhap xuat)\b/, hitRe: /\b(?:thu nhap sau thue|tong thu nhap)\b/ },
+      { labelVi: 'Tổng thanh toán', queryRe: /\b(?:tong thanh toan|tong luong thanh toan)\b/, hitRe: /\b(?:tong thanh toan)\b/ },
+    ],
+  },
+  {
+    id: 'opening_balance_vs_closing_balance',
+    sides: [
+      { labelVi: 'Số dư đầu kỳ', queryRe: /\b(?:so du dau ky|ton dau ky)\b/, hitRe: /\b(?:so du dau ky|ton dau ky)\b/ },
+      { labelVi: 'Tồn cuối kỳ', queryRe: /\b(?:ton cuoi ky|so du cuoi ky)\b/, hitRe: /\b(?:ton cuoi ky|so du cuoi ky)\b/ },
+    ],
+  },
+  {
+    id: 'ar_vs_ap',
+    sides: [
+      { labelVi: 'Công nợ phải thu', queryRe: /\b(?:cong no phai thu|phai thu)\b/, hitRe: /\b(?:phai thu)\b/ },
+      { labelVi: 'Công nợ phải trả', queryRe: /\b(?:cong no phai tra|phai tra)\b/, hitRe: /\b(?:phai tra)\b/ },
+    ],
+  },
+  {
+    id: 'revenue_vs_profit',
+    sides: [
+      { labelVi: 'Doanh thu', queryRe: /\b(?:doanh thu|doanh so)\b/, hitRe: /\b(?:doanh thu|doanh so)\b/ },
+      { labelVi: 'Lợi nhuận', queryRe: /\bloi nhuan\b/, hitRe: /\bloi nhuan\b/ },
+    ],
+  },
+  {
+    id: 'cogs_vs_selling_price',
+    exclusiveSibling: true,
+    sides: [
+      { labelVi: 'Giá vốn', queryRe: /\b(?:gia von|don gia binh quan)\b/, hitRe: /\b(?:gia von|don gia binh quan|xuat nhap ton)\b/ },
+      { labelVi: 'Giá bán / Chính sách giá', queryRe: /\b(?:gia ban|chinh sach gia|bang gia)\b/, hitRe: /\b(?:gia ban|chinh sach gia|bang gia)\b/ },
+    ],
+  },
+  {
+    id: 'kpi_legacy_vs_kpi_v3',
+    sides: [
+      { labelVi: 'KPI phiên bản cũ', queryRe: /\bkpi\s*(?:phien ban cu|v2|cu)\b/, hitRe: /\bkpi\s*(?:phien ban cu|v2|cu)\b/ },
+      { labelVi: 'KPI v3', queryRe: /\bkpi\s*(?:v3|phien ban moi)\b/, hitRe: /\bkpi\s*(?:v3|phien ban moi)\b/ },
+    ],
+  },
+  {
+    id: 'record_privacy_vs_field_masking',
+    sides: [
+      { labelVi: 'Quyền bản ghi (Khách hàng riêng tư)', queryRe: /\b(?:khach hang rieng tu|khach rieng tu)\b/, hitRe: /\b(?:khach hang rieng tu|khach rieng tu)\b/ },
+      { labelVi: 'Quyền trường dữ liệu nhạy cảm', queryRe: /\b(?:du lieu nhay cam|che so|an so|che dau sao|quyen doc truong)\b/, hitRe: /\b(?:du lieu nhay cam|che so|so dien thoai|nhay cam|quyen doc truong)\b/ },
+    ],
+  },
+];
+
+export function computeEntityDisambiguationDelta(
+  queryNorm: string,
+  isComparisonQuery: boolean,
+  hitTitleAndCategoryNorm: string,
+): number {
+  if (isComparisonQuery) return 0;
+  let delta = 0;
+  for (const group of CONFUSABLE_ENTITY_GROUPS) {
+    const matchedSides = group.sides.filter((s) => s.queryRe.test(queryNorm));
+    if (matchedSides.length !== 1) continue;
+    const target = matchedSides[0]!;
+    const hitMatchesTarget = target.hitRe.test(hitTitleAndCategoryNorm);
+    const hitMatchesSibling = group.sides.some((s) => s !== target && s.hitRe.test(hitTitleAndCategoryNorm));
+    if (hitMatchesTarget && !hitMatchesSibling) {
+      delta += 24;
+    } else if (group.exclusiveSibling && hitMatchesSibling) {
+      delta -= hitMatchesTarget ? 38 : 42;
+    } else if (!hitMatchesTarget && hitMatchesSibling) {
+      delta -= 20;
+    }
+  }
+  return Math.max(-60, Math.min(40, delta));
+}
 
 /**
  * Controlled cross-module neighborhood graph: ONLY semantically connected domains.
@@ -294,18 +554,53 @@ export function detectOutOfScope(rawQuery: string, normalized: string): { isOutO
   return { isOutOfScope: false, reason: null };
 }
 
+const OPERATION_FACET_PATTERNS: ReadonlyArray<{ facet: OperationFacet; re: RegExp }> = [
+  { facet: 'create', re: /\b(?:tao moi|tao cong viec|tao viec|them moi|lap phieu|tao don|tao khach|tao co hoi|tao du an|tao bao gia|tao hop dong|tao quy|tao kho|tao phieu|man hinh tao|khi tao|luc tao|roi giao sau)\b/ },
+  { facet: 'edit_clear', re: /\b(?:chinh sua|sua cong viec|sua don|sua du an|chuyen ve chua giao|chuyen ve khong co|go nguoi|xoa nguoi|xoa gia tri|bo chon|da co nguoi thuc hien|da giao)\b/ },
+  { facet: 'filter_search', re: /\b(?:bo loc|loc danh sach|loc theo|tim kiem|o loc)\b/ },
+  { facet: 'report_kpi', re: /\b(?:bao cao|thong ke|khoi luong|hieu suat|kpi|thong bao)\b/ },
+  { facet: 'self_claim', re: /\b(?:chu dong nhan|bam nhan viec|duoc nhan viec)\b|(?<!nguoi )\bnhan viec\b/ },
+  { facet: 'template', re: /\b(?:mau quy trinh|tu mau|cong viec mau|danh sach mau)\b/ },
+  { facet: 'field_constraint', re: /\b(?:bat buoc|bo trong|de trong|khong chon|khong co nguoi|chua co nguoi|chua giao|chua phan cong|gia tri mac dinh|tuy chon|lua chon)\b/ },
+];
+
 export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext {
   const query = normalizeBusinessQuery(rawQuery);
-  const oos = detectOutOfScope(query.nfc, query.normalized);
   const baseIntent = detectQueryIntent(query.expandedForSearch);
   const route = detectTargetModules(query.expandedForSearch);
 
   const entities = BUSINESS_ENTITIES.filter((e) => e.strongRe.test(query.expandedForSearch)).map((e) => e.canonicalVi);
   const actions = ACTION_PATTERNS.filter((a) => a.re.test(query.normalized)).map((a) => a.label);
   const statuses = STATUS_PATTERNS.filter((s) => s.re.test(query.normalized)).map((s) => s.label);
+  const channels = CHANNEL_PATTERNS.filter((c) => c.re.test(query.normalized)).map((c) => c.type);
+  const operationFacets = OPERATION_FACET_PATTERNS.filter((f) => f.re.test(query.expandedForSearch) || f.re.test(query.normalized)).map((f) => f.facet);
+
+  // Unified OOD classification: classifyDomainScope evaluates product anchors (RELATED_DOMAIN)
+  // before external tech/life topics so queries like "Lỗi API Getfly trên Docker/Ubuntu" are NOT short-circuited.
+  const domain = classifyDomainScope(query.nfc, query.normalized, query.expandedForSearch, route, entities);
+
+  const isOutOfScope = domain.scope === 'OUT_OF_DOMAIN' || domain.scope === 'UNSUPPORTED_VERSION';
+  const outOfScopeReason = isOutOfScope ? domain.reasonVi : null;
+
+  let questionForm: QuestionFormType = 'general';
+  if (baseIntent.has('comparison')) {
+    questionForm = 'comparison';
+  } else if (/\b(?:co .* khong|duoc khong|hay khong|phai khong|co phai|co the .* khong)\b/.test(query.normalized)) {
+    questionForm = 'yes_no';
+  } else if (baseIntent.has('formula')) {
+    questionForm = 'formula';
+  } else if (baseIntent.has('permission')) {
+    questionForm = 'permission';
+  } else if (baseIntent.has('troubleshooting')) {
+    questionForm = 'troubleshooting';
+  } else if (baseIntent.has('lifecycle')) {
+    questionForm = 'lifecycle';
+  } else if (/\b(?:cau hinh o dau|cai dat o dau|bat o dau|xem o dau)\b/.test(query.normalized)) {
+    questionForm = 'where_config';
+  }
 
   const intents = new Set<ExtendedIntentType>();
-  if (oos.isOutOfScope) {
+  if (isOutOfScope) {
     intents.add('out_of_scope');
   } else {
     if (baseIntent.has('formula')) intents.add('formula');
@@ -373,7 +668,7 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
   }
 
   let primaryIntent: ExtendedIntentType = 'concept';
-  if (oos.isOutOfScope) {
+  if (isOutOfScope) {
     primaryIntent = 'out_of_scope';
   } else if (baseIntent.primary) {
     primaryIntent = baseIntent.primary;
@@ -403,8 +698,13 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
     entities,
     actions,
     statuses,
-    isOutOfScope: oos.isOutOfScope,
-    outOfScopeReason: oos.reason,
+    channels,
+    operationFacets,
+    questionForm,
+    domain,
+    domainScope: domain.scope,
+    isOutOfScope,
+    outOfScopeReason,
   };
 }
 
@@ -461,6 +761,7 @@ const EXCLUSIVE_THIRD_PARTY_BRANDS: ReadonlyArray<RegExp> = [
   /\bkiotvietsalon\b/,
   /\bkiotviet\b/,
   /\bgoogle\s+sheets?\b|\bbang tinh google\b/,
+  /\bgoogle\s+calendar\b|\blich\s+google\b/,
   /\bshopee\b/,
   /\blala\s?move\b/,
   /\bhtsoft\b/,
@@ -499,20 +800,34 @@ export function isUnrequestedThirdPartyHit(rawQuery: string, titleVi: string, ca
 }
 
 export function buildAbstentionMessage(context: ExtractedBusinessContext, domainLabelVi: string): AbstentionMessage {
+  if (context.domainScope === 'UNSUPPORTED_VERSION') {
+    return {
+      reason: 'unsupported_version',
+      messageVi:
+        `Không tìm thấy thông tin phù hợp cho phiên bản được hỏi: "${context.query.raw}" thuộc trạng thái **UNSUPPORTED_VERSION** (${context.domain.reasonVi}).`,
+    };
+  }
   if (context.isOutOfScope) {
     return {
       reason: 'out_of_scope',
       messageVi:
-        `Không tìm thấy thông tin phù hợp: câu hỏi "${context.query.raw}" nằm ngoài phạm vi kiến thức nghiệp vụ Getfly CRM v6` +
-        (context.outOfScopeReason ? ` (${context.outOfScopeReason})` : '') +
-        '. Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ.',
+        `Không tìm thấy thông tin phù hợp: câu hỏi "${context.query.raw}" nằm ngoài phạm vi kiến thức nghiệp vụ Getfly CRM v6 (**OUT_OF_DOMAIN**` +
+        (context.outOfScopeReason ? ` — ${context.outOfScopeReason}` : '') +
+        '). Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ.',
+    };
+  }
+  if (context.domainScope === 'AMBIGUOUS' && context.domain.disambiguationHintVi) {
+    return {
+      reason: 'ambiguous',
+      messageVi:
+        `Câu hỏi "${context.query.raw}" đang ở mức **AMBIGUOUS** (mơ hồ). ${context.domain.disambiguationHintVi}`,
     };
   }
   const entityHint = context.entities.length > 0 ? ` cho đối tượng **${context.entities.join(', ')}**` : '';
   return {
     reason: 'missing_knowledge',
     messageVi:
-      `Kho kiến thức hiện chưa ghi nhận dữ liệu ${domainLabelVi} phù hợp trực tiếp${entityHint} cho "${context.query.raw}". ` +
+      `Kho kiến thức hiện chưa ghi nhận dữ liệu ${domainLabelVi} phù hợp trực tiếp${entityHint} cho "${context.query.raw}" (**KNOWLEDGE_GAP**). ` +
       'Hệ thống không thay thế bằng đối tượng thuộc phân hệ khác; hãy thử tra cứu bổ sung bằng `search_logic` hoặc `search_qa` để đối chiếu ngữ cảnh liên quan.',
   };
 }

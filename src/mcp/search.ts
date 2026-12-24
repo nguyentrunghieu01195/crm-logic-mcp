@@ -12,10 +12,14 @@ import {
 } from './intent-router.js';
 import {
   analyzeBusinessQuery,
+  computeEntityDisambiguationDelta,
   hasSevereDiacriticCollision,
   isForeignModuleHit,
   isUnrequestedThirdPartyHit,
+  type ChannelType,
+  type ExtractedBusinessContext,
 } from './query-pipeline.js';
+import { GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
 import {
   getAutomations,
   getBusinessRulesIndex,
@@ -99,6 +103,13 @@ const VI_SYNONYMS: Array<[string, string[]]> = [
   ['export excel', ['xuat excel']],
   ['hoa don dien tu', ['hddt']],
   ['cuoc goi nho', ['cuoc goi lo', 'goi den lo', 'goi di lo']],
+  ['chua phan cong', ['chua co nguoi thuc hien', 'chua giao']],
+  ['chua co nguoi nhan', ['chua co nguoi thuc hien', 'chua giao']],
+  ['chua giao', ['chua co nguoi thuc hien', 'khong co nguoi thuc hien']],
+  ['khong co nguoi thuc hien', ['chua co nguoi thuc hien', 'chua giao']],
+  ['bo trong', ['khong chon', 'chua co', 'de trong']],
+  ['nguoi nhan viec', ['nguoi thuc hien']],
+  ['tao viec', ['tao cong viec']],
 ];
 
 const STOP_WORDS = new Set([
@@ -165,6 +176,11 @@ export function tokenizeVi(query: string): string[] {
   return Array.from(new Set(norm.split(' ').filter((t) => t.length >= 2 && !STOP_WORDS.has(t))));
 }
 
+const SCORE_FILLER_TOKENS = new Set([
+  'getfly', 'crm', 'v6', 'cai', 'dat', 'cau', 'hinh', 'cach', 'huong', 'dan',
+  'he', 'thong', 'phan', 'mem', 'tinh', 'toan', 'quy', 'trinh', 'xu', 'ly',
+]);
+
 export function scoreViMatch(
   rawQuery: string,
   tokens: string[],
@@ -175,9 +191,9 @@ export function scoreViMatch(
   const sNorm = normalizeVi(secondaryText);
   const qNorm = normalizeVi(rawQuery);
 
-  const pWords = new Set(pNorm.split(' ')), sWords=new Set(sNorm.split(' '));
-  const inPrimary=(term:string)=>(' '+pNorm+' ').includes(' '+term+' ');
-  const inSecondary=(term:string)=>(' '+sNorm+' ').includes(' '+term+' ');
+  const pWords = new Set(pNorm.split(' ')), sWords = new Set(sNorm.split(' '));
+  const inPrimary = (term: string) => (' ' + pNorm + ' ').includes(' ' + term + ' ');
+  const inSecondary = (term: string) => (' ' + sNorm + ' ').includes(' ' + term + ' ');
   let score = 0;
   if (qNorm.length >= 3) {
     if (pNorm === qNorm) score += 100;
@@ -185,24 +201,39 @@ export function scoreViMatch(
     else if (inSecondary(qNorm)) score += 35;
   }
   let matched = 0;
+  let specificMatched = 0;
   for (const tok of tokens) {
-    if (pWords.has(tok)) { score += 18; matched += 1; }
-    else if (sWords.has(tok)) { score += 8; matched += 1; }
+    const isGeneric = SCORE_FILLER_TOKENS.has(tok) || GENERIC_NON_DOMAIN_WORDS.has(tok);
+    const pW = isGeneric ? 5 : 18;
+    const sW = isGeneric ? 2 : 8;
+    if (pWords.has(tok)) {
+      score += pW;
+      matched += 1;
+      if (!isGeneric) specificMatched += 1;
+    } else if (sWords.has(tok)) {
+      score += sW;
+      matched += 1;
+      if (!isGeneric) specificMatched += 1;
+    }
   }
-  const raw=Array.from(meaningfulTokenSet(qNorm));
+  const allRaw = Array.from(meaningfulTokenSet(qNorm));
+  const specificRaw = allRaw.filter((w) => !SCORE_FILLER_TOKENS.has(w));
+  const raw = specificRaw.length > 0 ? specificRaw : allRaw;
+  // Require at least one non-generic domain term when the query contains specific words.
+  if (specificRaw.length > 0 && specificMatched === 0 && !inPrimary(qNorm)) return 0;
   // Generic whole-word coverage, rather than substring matching one syllable
   // across unrelated Vietnamese terms such as documents, reports or insurance.
-  const rawMatched=raw.filter(w=>pWords.has(w)||sWords.has(w)).length;
-  if(raw.length>=2&&rawMatched<Math.min(2,raw.length)&&matched<2)return 0;
-  if(raw.length>=3&&raw.length<=5&&rawMatched<Math.ceil(raw.length*.55)&&!inPrimary(qNorm)&&!inSecondary(qNorm))return 0;
-  let primaryPairs=0,secondaryPairs=0;
-  for(let i=0;i+1<raw.length;i++){
-    const phrase=raw[i]+' '+raw[i+1];
-    if(inPrimary(phrase))primaryPairs++;
-    else if(inSecondary(phrase))secondaryPairs++;
+  const rawMatched = raw.filter((w) => pWords.has(w) || sWords.has(w)).length;
+  if (raw.length >= 2 && rawMatched < Math.min(2, raw.length) && matched < 2) return 0;
+  if (raw.length >= 3 && raw.length <= 5 && rawMatched < Math.ceil(raw.length * 0.55) && !inPrimary(qNorm) && !inSecondary(qNorm)) return 0;
+  let primaryPairs = 0, secondaryPairs = 0;
+  for (let i = 0; i + 1 < raw.length; i++) {
+    const phrase = raw[i] + ' ' + raw[i + 1];
+    if (inPrimary(phrase)) primaryPairs++;
+    else if (inSecondary(phrase)) secondaryPairs++;
   }
-  score+=Math.min(72,primaryPairs*20)+Math.min(24,secondaryPairs*7);
-  if(tokens.length>1&&matched>=Math.min(tokens.length,3))score+=22;
+  score += Math.min(72, primaryPairs * 20) + Math.min(24, secondaryPairs * 7);
+  if (tokens.length > 1 && matched >= Math.min(tokens.length, 3) && (specificRaw.length === 0 || specificMatched >= 1)) score += 22;
 
   return score;
 }
@@ -278,7 +309,15 @@ function rewriteFocusedQuery(normalized: string, type?: KnowledgeScopeVi): strin
   const common = normalized
     .replace(/\bdon ban\b/g, 'don hang ban')
     .replace(/\bdon mua\b/g, 'don hang mua')
-    .replace(/\bphieu bao ho tro\b/g, 'phieu ho tro');
+    .replace(/\bphieu bao ho tro\b/g, 'phieu ho tro')
+    .replace(/\btao viec\b/g, 'tao cong viec')
+    .replace(/\bnguoi nhan viec\b/g, 'nguoi thuc hien cong viec')
+    .replace(/\bcong viec khong co nguoi phu trach\b/g, 'cong viec khong co nguoi thuc hien')
+    .replace(/\bcong viec chua co nguoi nhan\b/g, 'cong viec chua co nguoi thuc hien')
+    .replace(/\bcong viec chua phan cong\b/g, 'cong viec chua co nguoi thuc hien')
+    .replace(/\bkhong giao viec cho ai\b/g, 'tao cong viec khong co nguoi thuc hien')
+    .replace(/\bkhong chon nhan vien\b/g, 'khong co nguoi thuc hien')
+    .replace(/\bbo trong nguoi thuc hien cong viec\b/g, 'tao cong viec khong co nguoi thuc hien');
   switch (type) {
     case 'creation_flow':
       return common.replace(/\b(?:co the|tao tu|lap tu|nguon tao|duoc tao|khoi tao|nhung noi|noi nao|nhung dau|dau ra|lien ket)\b/g, ' ');
@@ -660,6 +699,88 @@ function operationalTopicScorer(query:string):(title:string,category:string,alia
   return Math.min(34,bonus);
  };
 }
+const CHANNEL_HIT_RES: Readonly<Record<ChannelType, RegExp>> = {
+  export_excel: /\b(?:xuat excel|export excel|xuat file|file excel|xuat du lieu|xuat danh sach)\b/,
+  import_excel: /\b(?:nhap excel|import excel|nhap tep|upload|tai len|hai trang tinh)\b/,
+  pdf_print: /\b(?:mau in|in pdf|xuat pdf|bien tron|in phieu|in don)\b/,
+  open_api: /\b(?:open api|api|rest api)\b/,
+  mobile: /\b(?:mobile|app di dong|ung dung)\b/,
+  autofly: /\bautofly\b/,
+  report: /\b(?:bao cao|thong ke)\b/,
+  dashboard: /\b(?:dashboard|bang dieu khien)\b/,
+  webhook: /\bwebhook\b/,
+  email_channel: /\b(?:email marketing|email tiep thi|chien dich email)\b/,
+};
+
+/**
+ * Phase 4 — Direct Answer Alignment & Entity Disambiguation Scorer.
+ * Evaluates how directly a candidate answers the user's actual entity, channel,
+ * and question form (e.g. Yes/No execution vs indirect config/location question).
+ */
+function directAnswerScoreDelta(
+  ctx: ExtractedBusinessContext,
+  titleAndAliasNorm: string,
+  categoryNorm: string,
+  answerNorm: string,
+): number {
+  const isComparison = ctx.intents.includes('comparison');
+  let delta = computeEntityDisambiguationDelta(
+    ctx.query.expandedForSearch,
+    isComparison,
+    `${titleAndAliasNorm} ${categoryNorm}`,
+  );
+
+  // Channel facet alignment (e.g., Export Excel, Import Excel, AutoFly, PDF Print, Open API)
+  for (const ch of ctx.channels) {
+    const re = CHANNEL_HIT_RES[ch];
+    if (re.test(titleAndAliasNorm) || re.test(categoryNorm)) {
+      delta += ch === 'autofly' ? 26 : 34;
+    } else if (re.test(answerNorm)) {
+      delta += 14;
+    } else if (ch === 'export_excel' || ch === 'import_excel' || ch === 'autofly' || ch === 'open_api' || ch === 'pdf_print') {
+      delta -= 16;
+    }
+  }
+
+  // Operation-Facet Alignment (Phase 6): distinguish create vs edit/clear vs filter vs report vs template vs self-claim
+  // so asking about creating/editing an unassigned task or required field does not surface filter/template/report noise.
+  const facets = ctx.operationFacets;
+  const hitIsFilter = /\b(?:bo loc|loc danh sach|loc .* nguoi thuc hien)\b/.test(titleAndAliasNorm);
+  const hitIsTemplate = /\b(?:mau quy trinh|tu mau|danh sach mau)\b/.test(titleAndAliasNorm);
+  const hitIsReport = /\b(?:bao cao|bang khoi luong|cong so cac the|hoat dong nhan vien)\b/.test(titleAndAliasNorm);
+  const hitIsSelfClaim = /\b(?:bam nhan viec|duoc phep bam nhan viec|lich su nhan viec|nhan viec vao dung luc)\b/.test(titleAndAliasNorm);
+  const hitIsEditClear = /\b(?:chuyen ve chua giao|go nguoi thuc hien|xoa bo hoac bo trong|da co nguoi thuc hien)\b/.test(titleAndAliasNorm);
+  const hitIsCreateField = /\b(?:khi tao moi|tao cong viec|tao moi|co the chon khong co nguoi|bat buoc chon|gia tri mac dinh|bo trong .* khi tao)\b/.test(titleAndAliasNorm);
+  const hitIsAutoConsequence = /\b(?:kich hoat nhung he qua|he qua nao)\b/.test(titleAndAliasNorm);
+
+  if (facets.includes('edit_clear')) {
+    if (hitIsEditClear) delta += 30;
+    else if (hitIsFilter || hitIsTemplate || hitIsReport) delta -= 22;
+  } else if (facets.includes('create') || (facets.includes('field_constraint') && !facets.includes('filter_search') && !facets.includes('report_kpi') && !facets.includes('self_claim') && !facets.includes('template'))) {
+    if (hitIsCreateField) delta += 24;
+    if (hitIsFilter && !facets.includes('filter_search')) delta -= 24;
+    if (hitIsTemplate && !facets.includes('template')) delta -= 22;
+    if (hitIsReport && !facets.includes('report_kpi')) delta -= 20;
+    if (hitIsSelfClaim && !facets.includes('self_claim')) delta -= 16;
+    if (hitIsAutoConsequence && !ctx.intents.includes('automation')) delta -= 22;
+  }
+  if (facets.includes('report_kpi') && hitIsReport) delta += 22;
+  if (facets.includes('filter_search') && hitIsFilter) delta += 22;
+  if (facets.includes('template') && hitIsTemplate) delta += 22;
+  if (facets.includes('self_claim') && hitIsSelfClaim) delta += 22;
+
+  // Question-form directness: Yes/No behavior/capability questions prefer direct
+  // Yes/No/rule-answering entries over "ở đâu" / "bắt đầu ở bước nào" / "lọc thế nào".
+  if (ctx.questionForm === 'yes_no') {
+    const asksLocationOrStep = /\b(?:o dau|bat dau o buoc nao|man nao|cau hinh o dau|loc .* nhu the nao)\b/.test(titleAndAliasNorm);
+    const answersDirectly = /^(?:co\b|khong\b|co the\b|khong duoc\b|khong mac nhien\b|co tru\b|dung\b)/.test(answerNorm);
+    if (asksLocationOrStep) delta -= 16;
+    else if (answersDirectly) delta += 10;
+  }
+
+  return Math.max(-80, Math.min(76, delta));
+}
+
 function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const ix = getQaIndex();
   let q = qaField(query);
@@ -772,6 +893,12 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     const trigramMatches = [...q.trigrams].filter(tg => e.question.trigrams.has(tg) || e.aliasTrigrams.has(tg)).length;
     const trigramBonus = Math.min(18, trigramMatches * 9);
     const routeScore = route.scoreHitByMask(e.moduleMask);
+    const directDelta = directAnswerScoreDelta(
+      bizCtx,
+      `${e.question.normalized} ${e.aliases.map((a) => a.normalized).join(' ')}`,
+      e.category.normalized,
+      e.answer.normalized.slice(0, 500),
+    );
     const extraSpecPenalty = unmatchedSpecificityPenalty(e);
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
     // Long incidents often contain two different business conditions. Offer lower-confidence
@@ -807,7 +934,8 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
       if (ungroundedQuery && baseRelatedScore < 105) continue;
       if (oovWords.length >= 1 && baseRelatedScore < 82 && !titleOrAliasPhrase) continue;
       if (baseRelatedScore < 74 && primaryPhrase === 0 && tagFit === 0) continue;
-      const relatedScore = Math.max(1, baseRelatedScore + routeScore - extraSpecPenalty - specificityPenalty(queryAnchors, e.anchorFlags));
+      if (directDelta <= -35) continue;
+      const relatedScore = Math.max(1, baseRelatedScore + routeScore + Math.round(directDelta * 0.7) - extraSpecPenalty - specificityPenalty(queryAnchors, e.anchorFlags));
       related.push({ ...e.hit, relatedOnly: true, score: relatedScore });
       continue;
     }
@@ -826,7 +954,9 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
     const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase + (refine ? 32 : 22) * phraseEvidence + 24 * tagFit + trigramBonus);
-    result.push({ ...e.hit, score: Math.max(1, score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus + routeScore - specificityPenalty(queryAnchors, e.anchorFlags) - extraSpecPenalty + payrollIntent(e)) });
+    const finalQaScore = score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus + routeScore + directDelta - specificityPenalty(queryAnchors, e.anchorFlags) - extraSpecPenalty + payrollIntent(e);
+    if (finalQaScore <= 20) continue;
+    result.push({ ...e.hit, score: Math.max(1, finalQaScore) });
   }
   return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
 }
@@ -1239,14 +1369,38 @@ function naturalQueryVariant(query:string):string|undefined {
    .replace(/\bsalary\s+advance\s+ticket\b/g,'phieu tam ung luong')
    .replace(/\bsalary\s+advance\b/g,'tam ung luong')
    .replace(/\blifecycle\b/g,'vong doi trang thai')
+   .replace(/\b(?:states?|stages?)\b/g,'trang thai')
    .replace(/\bopening\s+balance\b/g,'so du dau ky')
    .replace(/\baccounts?\s+receivable\b/g,'cong no phai thu')
    .replace(/\baccounts?\s+payable\b/g,'cong no phai tra')
-   .replace(/\bstock\s+transfer\b/g,'phieu chuyen kho')
+   .replace(/\bstock\s+transfer(?:\s+voucher)?\b/g,'phieu chuyen kho')
+   .replace(/\bstock\s+in(?:\s+voucher)?\b/g,'phieu nhap kho')
+   .replace(/\bstock\s+out(?:\s+voucher)?\b/g,'phieu xuat kho')
+   .replace(/\bstocktake\b/g,'phieu kiem kho')
+   .replace(/\bfund\s+transfer(?:\s+voucher)?\b/g,'phieu chuyen quy')
+   .replace(/\bfund\s+receipt(?:\s+voucher)?\b/g,'phieu thu quy')
+   .replace(/\bfund\s+payment(?:\s+voucher)?\b/g,'phieu chi quy')
+   .replace(/\bcost\s+request\b/g,'yeu cau chi phi')
    .replace(/\bsales?\s+order\b/g,'don hang ban')
    .replace(/\bpurchase\s+order\b/g,'don hang mua')
+   .replace(/\bsupport\s+ticket\b/g,'yeu cau ho tro')
+   .replace(/\bwarranty(?:\s+ticket)?\b/g,'bao hanh')
+   .replace(/\bresignation(?:\s+ticket)?\b/g,'don nghi viec')
+   .replace(/\bwithholding\s+tax\b/g,'thue khau tru vang lai')
+   .replace(/\bcross\s+module\b/g,'lien phan he')
    .replace(/\bpayroll\b/g,'bang luong')
    .replace(/\binventory\b/g,'kho hang ton kho')
+   .replace(/\bquote\b/g,'bao gia')
+   .replace(/\bcontract\b/g,'hop dong')
+   .replace(/\btask\b/g,'cong viec')
+   .replace(/\bproject\b/g,'du an')
+   .replace(/\bcampaign\b/g,'chien dich')
+   .replace(/\bopportunity\b/g,'co hoi')
+   .replace(/\bcustomer\b/g,'khach hang')
+   .replace(/\bdeduction\b/g,'khau tru')
+   .replace(/\bapproval\b/g,'duyet')
+   .replace(/\btroubleshooting\b/g,'xu ly loi')
+   .replace(/\bpermission\b/g,'phan quyen')
    .replace(/\bgia von\b/g,'don gia binh quan xuat nhap ton')
    .replace(/\bluong thuc linh\b/g,'thu nhap sau thue tong thanh toan')
    .replace(/\bvi sao\b/g,'tai sao')
@@ -1567,7 +1721,21 @@ function searchKnowledgeScopesInternal(
         const title = normalizeVi(record.title);
         return title === requested || title === focused;
       });
-      if (exact.length > 0) records = exact;
+      if (exact.length > 0) {
+        records = exact;
+      } else if (!scopedCtx.intents.includes('comparison')) {
+        // Exact entity substring pruning (BUG-009): when a single-entity query explicitly
+        // names a recorded entity (e.g., "phiếu chuyển quỹ"), return ONLY matching entity
+        // record(s) instead of padding with sibling entities from the same module.
+        const paddedReq = ` ${scopedCtx.query.expandedForSearch} `;
+        const entityMatches = records.filter((record) => {
+          const titleNorm = normalizeVi(record.title);
+          return titleNorm.length >= 6 && paddedReq.includes(` ${titleNorm} `);
+        });
+        if (entityMatches.length > 0) {
+          records = entityMatches;
+        }
+      }
     }
     const variant = naturalQueryVariant(query);
     const pqDirect = literalError ? null : prepareFocusQuery(query, scope);
@@ -1604,12 +1772,30 @@ function searchKnowledgeScopesInternal(
     const key=hit.type+'|'+hit.referenceId;
     if ((distinct.get(key)?.score ?? -1) < hit.score) distinct.set(key,hit);
   }
-  const sorted=[...distinct.values()]
+  const sorted = [...distinct.values()]
     .filter((h) => !hasSevereDiacriticCollision(query, `${h.titleVi} ${h.categoryVi} ${h.summaryVi.slice(0, 500)}`))
     .filter((h) => !(scopedRoute.isSingleModule && h.score < 800 && isForeignModuleHit(scopedRoute, h.titleVi, h.categoryVi)))
-    .sort((a,b)=>b.score-a.score||a.titleVi.localeCompare(b.titleVi,'vi')||a.referenceId.localeCompare(b.referenceId));
-  const ranked=rankEvidenceCandidates(query,sorted,limit);
-  return limit>=4?ranked.map(h=>focusEvidenceExcerpt(query,h,1500)):ranked;
+    .filter((h) => {
+      if (h.score >= 800 || scopedCtx.intents.includes('comparison')) return true;
+      const disambig = computeEntityDisambiguationDelta(
+        scopedCtx.query.expandedForSearch,
+        false,
+        normalizeVi(`${h.titleVi} ${h.categoryVi}`),
+      );
+      return disambig > -35;
+    })
+    .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));
+  // Adaptive Result Count (Phase 4): when we have a strong direct hit on a single-scope or
+  // QA search, prune trailing low-relevance / relatedOnly noise instead of padding to limit.
+  let adaptiveSorted = sorted;
+  if (sorted.length > 1 && limit > 1 && clauses.length === 0 && sorted[0]!.score >= 210 && !sorted[0]!.relatedOnly) {
+    const topScore = sorted[0]!.score;
+    const floor = Math.max(120, Math.round(topScore * 0.52));
+    const pruned = sorted.filter((h, idx) => idx === 0 || (!h.relatedOnly && h.score >= floor));
+    if (pruned.length > 0) adaptiveSorted = pruned;
+  }
+  const ranked = rankEvidenceCandidates(query, adaptiveSorted, limit);
+  return limit >= 4 ? ranked.map((h) => focusEvidenceExcerpt(query, h, 1500)) : ranked;
 }
 
 // Version-bound cache of public knowledge results only. Hashed query keys avoid

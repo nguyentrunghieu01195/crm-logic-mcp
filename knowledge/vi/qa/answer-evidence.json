@@ -242,5 +242,101 @@
     "exceptionsVi": "Tổng trọng số khi lưu/sang bước sau xét chính các dòng được chọn, không đồng nhất với gợi ý chia.",
     "scopeVi": "Gợi ý ba dòng: 33,33%; 33,33%; 33,34%.",
     "answerDigest": "efb48a51b26eabc897a7f7a3e1a2856f0955ea396f8ffd3b199cd087d19b1863"
+  },
+  {
+    "id": "vi-9515",
+    "conditionsVi": "Áp dụng cho màn hình tạo công việc đầy đủ, tạo nhanh ngăn kéo, mẫu công việc, tạo nhanh thu gọn Kanban/Lịch và hành động Tạo công việc trong tự động hóa.",
+    "formulaVi": "Mở form thường: mặc định chọn người đăng nhập (trừ khi mở từ ngữ cảnh lọc chưa giao). Truyền tường minh chưa giao: lưu chưa giao; không truyền trường qua API: tự gán người tạo.",
+    "exceptionsVi": "Tạo nhanh thu gọn trên Kanban/Lịch không có lựa chọn Chưa có người thực hiện; Automation tạo công việc bắt buộc chọn người thực hiện.",
+    "scopeVi": "Màn hình tạo công việc web, mẫu quy trình, tự động hóa và API tạo công việc.",
+    "answerDigest": "7dae94a9a91204a183d93a290a6bc228a4e01bc400f7af1fa56fc08298710654"
+  },
+  {
+    "id": "vi-9516",
+    "conditionsVi": "Người thao tác có quyền sửa công việc trong phạm vi hợp lệ và dự án chưa bị khóa.",
+    "formulaVi": "Cập nhật Người thực hiện sang Chưa có người thực hiện sẽ xóa gán nhân sự hiện tại mà không đặt lại trạng thái về Mới tạo.",
+    "exceptionsVi": "Dự án đã khóa bị chặn sửa; nút Nhận việc chủ động chỉ áp dụng khi công việc đang ở trạng thái Mới tạo.",
+    "scopeVi": "Thao tác sửa công việc đầy đủ và chỉnh sửa nhanh trên màn hình chi tiết công việc.",
+    "answerDigest": "175d3bba3aefd51e4dc8681c5e1d42aa54e7ebbd0a553964ae1822de95bf8912"
+  },
+  {
+    "id": "vi-9517",
+    "conditionsVi": "Áp dụng cho công việc đang ở trạng thái chưa gán người thực hiện.",
+    "formulaVi": "Thông báo giao việc bỏ qua; thông báo người liên quan vẫn gửi; báo cáo hiệu suất cá nhân và KPI loại trừ; báo cáo khối lượng gom vào nhóm Chưa giao người thực hiện.",
+    "exceptionsVi": "Người không nằm trong danh sách Người liên quan hoặc khi công việc không còn ở trạng thái Mới tạo sẽ không bấm Nhận việc được.",
+    "scopeVi": "Thông báo công việc, quyền nhận việc, báo cáo công việc và chỉ tiêu KPI công việc.",
+    "answerDigest": "7fc30ec8943b899c0b9b99d82bc0068f90069d1c74627ca05e4a6d3d7e4acb1c"
+  },
+  {
+    "id": "vi-9518",
+    "conditionsVi": "Phân biệt giữa khách hàng thông thường và khách hàng riêng tư (cá nhân).",
+    "formulaVi": "Khách hàng thường: cho phép không có người phụ trách; khách hàng riêng tư: bắt buộc có người phụ trách và không cho gỡ trống.",
+    "exceptionsVi": "Tạo mới trên web luôn điền sẵn người đang đăng nhập làm mặc định; muốn bỏ người phụ trách phải chủ động bỏ chọn hoặc chuyển về Không chọn người phụ trách.",
+    "scopeVi": "Tạo mới, chỉnh sửa, đổi người phụ trách khách hàng và tự động hóa cập nhật người phụ trách.",
+    "answerDigest": "59ce1349667015b89866473e90c12e232fe5b063a93696aef9775a6115409919"
+  },
+  {
+    "id": "vi-9519",
+    "conditionsVi": "Áp dụng cho cả tạo mới và chỉnh sửa dự án.",
+    "formulaVi": "Tên dự án và Người quản lý dự án đều bắt buộc khác rỗng khi tạo và khi sửa.",
+    "exceptionsVi": "Dự án ở trạng thái đã khóa bị chặn chỉnh sửa toàn bộ thông tin.",
+    "scopeVi": "Màn hình và dịch vụ tạo, sửa dự án.",
+    "answerDigest": "8bb2515de598699c5c1811b3dd67b8150a7e9b96e21aeea01f6a4a2edb53fcba"
+  },
+  {
+    "id": "vi-9520",
+    "conditionsVi": "Áp dụng khi tạo mới, chỉnh sửa, sao chép cơ hội và chạy tự động hóa chiến dịch.",
+    "formulaVi": "Cho phép không chọn người phụ trách; mặc định giá trị = 0, xác suất = 0, trạng thái = bước đầu chiến dịch nếu không chỉ định.",
+    "exceptionsVi": "Chiến dịch đã khóa chặn tạo cơ hội mới ngoại trừ luồng đăng ký từ biểu mẫu nhúng; các trường tùy chỉnh bắt buộc của riêng chiến dịch vẫn được kiểm tra.",
+    "scopeVi": "Tạo, sửa, sao chép cơ hội và tự động hóa chiến dịch.",
+    "answerDigest": "33ab70da0f16cbbfe86b98975b60432bbb5c525ef16a76e1af068bb4b58b663b"
+  },
+  {
+    "id": "vi-9521",
+    "conditionsVi": "Phân biệt giữa đơn bán thường trên web, đơn bán lẻ tại quầy, đơn từ hợp đồng với đơn từ cổng khách hàng, sàn TMĐT và API công khai.",
+    "formulaVi": "Đơn thường/POS/Hợp đồng: bắt buộc người phụ trách; POS bắt buộc thêm kho; API/C3S/Shopee cho phép chưa có người phụ trách và miễn bắt buộc đợt thanh toán.",
+    "exceptionsVi": "Ngày đơn hàng và danh sách sản phẩm luôn bắt buộc ở mọi kênh; khi sửa đơn hàng đã tạo không cho xóa trống người phụ trách.",
+    "scopeVi": "Tạo mới và chỉnh sửa đơn hàng bán trên tất cả các kênh.",
+    "answerDigest": "6590a341f03f53ebe9a2e688c595a49f8202bac84a18c619e3cea938281509f9"
+  },
+  {
+    "id": "vi-9522",
+    "conditionsVi": "Áp dụng cho luồng tạo mới báo giá và hợp đồng bán.",
+    "formulaVi": "Báo giá bắt buộc khách hàng, ngày báo giá, người phụ trách, sản phẩm; hợp đồng bán khởi tạo ở trạng thái Chờ duyệt.",
+    "exceptionsVi": "Sản phẩm bị khóa hoặc báo giá hết hạn/chính sách giá hết hiệu lực sẽ bị chặn khi chuyển sang đơn hàng.",
+    "scopeVi": "Tạo mới báo giá và hợp đồng bán.",
+    "answerDigest": "d081827f1098373c334358dbe43aa5bfe6b7a9186c40cff6596d8325e7c5ed60"
+  },
+  {
+    "id": "vi-9523",
+    "conditionsVi": "Áp dụng cho tạo/sửa phiếu tiếp nhận bảo hành và tạo mới yêu cầu hỗ trợ (Ticket).",
+    "formulaVi": "Bảo hành bắt buộc khách hàng, phòng tiếp nhận, sản phẩm; Ticket bắt buộc khách hàng, tiêu đề, trạng thái, danh mục, email; cả hai đều cho phép chưa gán người xử lý lúc tạo.",
+    "exceptionsVi": "Nếu có chọn người tiếp nhận bảo hành thì phải thuộc đúng phòng tiếp nhận; Ticket do khách hàng tạo từ cổng ngoài không áp dụng kiểm tra trường tùy chỉnh nội bộ.",
+    "scopeVi": "Phiếu tiếp nhận bảo hành và Yêu cầu hỗ trợ.",
+    "answerDigest": "42fdb995ef9ede27817995a19e72c7dc6979054b5d003a791ccf40dcd217ed5d"
+  },
+  {
+    "id": "vi-9524",
+    "conditionsVi": "Áp dụng khi khởi tạo quỹ tiền và lập/sửa phiếu thu, phiếu chi, phiếu chuyển quỹ.",
+    "formulaVi": "Quỹ bắt buộc người quản lý và thủ quỹ; tồn quỹ khởi tạo chỉ ghi nhận số dư đầu kỳ khi có ngày chốt hợp lệ; phiếu thu/chi nguồn đơn hàng bắt buộc mã đơn hàng.",
+    "exceptionsVi": "Mọi thao tác lập hoặc sửa chứng từ rơi vào kỳ kế toán đã khóa sẽ bị chặn.",
+    "scopeVi": "Danh mục quỹ tiền và các loại chứng từ thu, chi, chuyển quỹ.",
+    "answerDigest": "1980ea3882593de16fca8c80288228cebddbf94259e6824af1a76a1f91ca24f1"
+  },
+  {
+    "id": "vi-9525",
+    "conditionsVi": "Áp dụng khi tạo mới kho hàng không cấu hình quy trình duyệt riêng.",
+    "formulaVi": "Quy trình kiểm kho, nhập kho và xuất kho mặc định gán Thủ kho làm người duyệt cuối; người liên quan = người tạo + thủ kho + người duyệt các bước.",
+    "exceptionsVi": "Nếu doanh nghiệp có thiết lập quy trình nhiều bước theo giá trị hoặc phòng ban yêu cầu thì hệ thống kiểm tra theo quy trình đã cấu hình.",
+    "scopeVi": "Tạo mới và cấu hình kho hàng.",
+    "answerDigest": "e68bd9a7e59ee227450d73d17032a1c32c0148ba25cab69fda5c3c5dec8e36f3"
+  },
+  {
+    "id": "vi-9526",
+    "conditionsVi": "Áp dụng cho tạo/sửa phiếu tạm ứng lương và tạo/sửa bảng lương nhân sự.",
+    "formulaVi": "Phiếu tạm ứng bắt buộc số tiền > 0 và tối thiểu một kỳ hoàn ứng hợp lệ; bảng lương bắt buộc ngày kết thúc >= ngày bắt đầu.",
+    "exceptionsVi": "Bảng lương đã chốt hoặc phiếu tạm ứng đã qua bước duyệt không cho phép sửa tự do.",
+    "scopeVi": "Quản lý phiếu tạm ứng lương và bảng lương nhân sự.",
+    "answerDigest": "b3876244d58f30065981e7e5fbdc6e5c5f8eba5fd4cb8c2c430d942ba05d3ec1"
   }
 ]

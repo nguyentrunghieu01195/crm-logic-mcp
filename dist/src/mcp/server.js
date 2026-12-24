@@ -315,11 +315,18 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(30).optional(),
         },
     }, async ({ query, scope, limit }) => {
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}". ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`);
+        }
         const hits = searchVietnameseLogic(query, scope ?? 'all', limit ?? 12);
         if (hits.length === 0) {
-            return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}".`);
+            return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}". ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`);
         }
         const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
+        if (ctx.domainScope === 'AMBIGUOUS' && ctx.domain.disambiguationHintVi) {
+            lines.push('> **Lưu ý làm rõ phạm vi (AMBIGUOUS)**: ' + ctx.domain.disambiguationHintVi, '');
+        }
         if (hits.some(h => h.relatedOnly))
             lines.push('Đối chiếu từng ý trong câu hỏi với các điều kiện trong kết quả; mục liên quan một phần chỉ là bằng chứng cho phần đó, cần tra thêm nếu còn thiếu.', '');
         const evidenceById = new Map(getQaAnswerEvidence().map(row => [row.id, row]));
@@ -772,6 +779,9 @@ export function createCrmLogicMcpServer() {
                 return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi + ' ' + tool.hint);
             }
             const lines = ['# ' + tool.title, ''];
+            if (ctx.domainScope === 'AMBIGUOUS' && ctx.domain.disambiguationHintVi) {
+                lines.push('> **Lưu ý làm rõ phạm vi (AMBIGUOUS)**: ' + ctx.domain.disambiguationHintVi, '');
+            }
             if (hits.some(hit => hit.relatedOnly))
                 lines.push('Kiểm tra từng ý và điều kiện của câu hỏi; tra cứu tiếp phần chưa đủ bằng chứng trước khi kết luận.', '');
             if (tool.name === 'ask_troubleshooting' && hits.length > 1 &&

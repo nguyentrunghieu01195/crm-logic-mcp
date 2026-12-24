@@ -263,7 +263,7 @@ const MODULE_FAMILIES = [
     {
         id: 'crm_account',
         queryPatterns: [
-            { re: /\b(?:ho so khach hang|nhap excel khach hang|nhap tep excel khach hang|tep excel khach hang|nhap excel.*khach|nguoi lien he|lien he dau tien|moi quan he khach hang|nguon khach hang|du lieu nhay cam|che so dien thoai|che dau sao|trung sdt|trung so dien thoai|khach hang rieng tu|khach rieng tu|chuyen giao khach hang)\b/, weight: 3.1 },
+            { re: /\b(?:ho so khach hang|nhap excel khach hang|nhap tep excel khach hang|tep excel khach hang|nhap excel.*khach|xuat excel.*khach|nguoi lien he|lien he dau tien|moi quan he khach hang|nguon khach hang|du lieu nhay cam|che so dien thoai|an so dien thoai|bi an so dien thoai|che dau sao|an email|che email|trung sdt|trung so dien thoai|khach hang rieng tu|khach rieng tu|chuyen giao khach hang)\b/, weight: 3.2 },
             { re: /\b(?:khach hang|khach cu|khach moi)\b/, weight: 2.0 },
         ],
         hitMatchRe: /\b(?:khach hang|nguoi lien he|moi quan he|du lieu nhay cam|bao mat thong tin)\b/,

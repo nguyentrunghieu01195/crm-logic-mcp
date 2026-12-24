@@ -95723,13 +95723,253 @@
       "Khoản hoàn ứng tạm ứng lương tác động thế nào đến thu nhập sau thuế (thực lĩnh) và tổng thanh toán?",
       "Tạm ứng lương trừ trực tiếp ở bước nào trên dòng lương và khi nào kỳ hoàn ứng chuyển sang Hoàn thành?"
     ],
-    "answerVi": "CÓ trừ vào lương thực lĩnh. Hệ thống tổng hợp tất cả các kỳ hoàn ứng có tháng hoàn ứng trùng kỳ bảng lương ở trạng thái Đã duyệt hoặc Đã hoàn thành vào chỉ tiêu Tổng các khoản tạm ứng (kỳ chưa duyệt, bị từ chối hoặc đã hủy không tính). Khoản Tổng tạm ứng này được trừ ở bước tính Tổng thu nhập trước thuế (và trong hàm tính lại Tổng thưởng trước thuế), làm giảm trực tiếp Thu nhập sau thuế (lương thực lĩnh trước phạt) và Tổng thanh toán cuối cùng (= Thu nhập sau thuế − Tổng tiền phạt). Cần phân biệt rõ: (1) Tổng các khoản tạm ứng là số hoàn ứng đến hạn tháng; (2) Thu nhập sau thuế chặn tối thiểu 0; (3) Tổng thanh toán không chặn 0; (4) Trường Tiền thực lĩnh còn lại trên tab lương cũ và Số tiền còn lại sau thanh toán là các trường lưu riêng. Khi chốt hoàn tất bảng lương, các kỳ hoàn ứng Đã duyệt tự chuyển sang Đã hoàn thành.",
+    "answerVi": "CÓ trừ vào lương thực lĩnh (và chỉ trừ đúng 1 lần trong luồng tính thực thi, không bị trừ lặp 2 lần). Hệ thống tổng hợp tất cả các kỳ hoàn ứng có tháng hoàn ứng trùng kỳ bảng lương ở trạng thái Đã duyệt hoặc Đã hoàn thành vào chỉ tiêu Tổng các khoản tạm ứng (kỳ chưa duyệt, bị từ chối hoặc đã hủy không tính). Khoản Tổng tạm ứng này được trừ 1 lần ở bước tính Tổng thu nhập trước thuế, qua đó làm giảm trực tiếp Thu nhập tính thuế tạm tính (và Thuế TNCN), Thu nhập sau thuế (lương thực lĩnh trước phạt) và Tổng thanh toán cuối cùng (= Thu nhập sau thuế − Tổng tiền phạt). Cần phân biệt rõ: (1) Tổng các khoản tạm ứng là số hoàn ứng đến hạn tháng; (2) Thu nhập sau thuế chặn tối thiểu 0; (3) Tổng thanh toán không chặn 0; (4) Trường Tiền thực lĩnh còn lại trên tab lương cũ và Số tiền còn lại sau thanh toán là các trường lưu riêng. Khi tạo/cập nhật bảng lương thành công, các kỳ hoàn ứng Đã duyệt tự chuyển sang Đã hoàn thành và vẫn giữ nguyên giá trị nhất quán khi mở lại hoặc tính lại bảng lương.",
     "tags": [
       "tạm ứng lương",
       "hoàn ứng",
       "lương thực lĩnh",
       "tổng thanh toán",
       "bảng lương"
+    ]
+  },
+  {
+    "id": "vi-9515",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Cài đặt",
+    "questionVi": "Công việc trên Getfly CRM có thể chọn không có người thực hiện khi tạo mới không?",
+    "alternativeQuestionsVi": [
+      "Tạo công việc mới có bắt buộc chọn người thực hiện không?",
+      "Có thể tạo công việc chưa giao người thực hiện rồi giao sau không?",
+      "Màn hình tạo công việc có lựa chọn Chưa có người thực hiện không và giá trị mặc định là ai?"
+    ],
+    "answerVi": "CÓ thể tạo công việc không có người thực hiện trên màn hình tạo công việc thông thường, nhưng hành vi khác nhau rõ theo từng màn hình và cách gửi dữ liệu: (1) Trên màn hình Tạo/Sửa công việc đầy đủ, Tạo nhanh dạng ngăn kéo và Mẫu quy trình công việc: luôn có sẵn lựa chọn tên chính xác là \"Chưa có người thực hiện\" ngay đầu danh sách chọn Người thực hiện (không cần bật cấu hình riêng). (2) Trường Người thực hiện KHÔNG bắt buộc trên luồng tạo công việc thông thường. (3) Giá trị mặc định khi mở màn hình tạo mới là người đang đăng nhập — KHÔNG tự để trống; chỉ mặc định sẵn \"Chưa có người thực hiện\" nếu mở từ lối tắt/bộ lọc công việc chưa giao. (4) Khi người dùng chủ động chọn \"Chưa có người thực hiện\", giao diện gửi giá trị chưa giao tường minh và hệ thống lưu công việc ở trạng thái Mới tạo (Chờ thực hiện), ngày nhận việc để trống. Tuy nhiên, nếu tạo qua API/tích hợp mà không truyền trường Người thực hiện lên, hệ thống sẽ TỰ ĐỘNG GÁN người tạo làm người thực hiện. (5) Hai ngoại lệ KHÔNG chọn được chưa giao: màn hình tạo nhanh thu gọn trên bảng Kanban và Lịch hiện không hiển thị lựa chọn \"Chưa có người thực hiện\", còn hành động Tạo công việc trong tự động hóa (Automation) bắt buộc phải chọn người thực hiện.",
+    "tags": [
+      "công việc",
+      "người thực hiện",
+      "chưa có người thực hiện",
+      "chưa giao",
+      "tạo công việc",
+      "giá trị mặc định",
+      "bắt buộc"
+    ]
+  },
+  {
+    "id": "vi-9516",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Công việc đã có người thực hiện có thể sửa để chuyển về chưa giao (không có người thực hiện) được không?",
+    "alternativeQuestionsVi": [
+      "Có thể xóa bỏ hoặc bỏ trống người thực hiện của công việc đang có người làm không?",
+      "Chuyển công việc đã giao sang Chưa có người thực hiện cần quyền gì và trạng thái có đổi không?",
+      "Gỡ người thực hiện trên màn hình chi tiết công việc có được không?"
+    ],
+    "answerVi": "CÓ. Công việc đã có người thực hiện vẫn có thể chuyển về trạng thái chưa có người thực hiện trên cả màn hình Sửa công việc đầy đủ lẫn thanh thông tin chi tiết công việc (máy tính và di động) bằng cách chọn lại mục \"Chưa có người thực hiện\". Điều kiện áp dụng: người thao tác phải có quyền Sửa công việc kèm phạm vi hợp lệ (là người tạo, cấp trên của người tạo/người thực hiện hoặc có quyền Xem tất cả công việc) và dự án chứa công việc KHÔNG bị khóa. Ngoại lệ quan trọng về trạng thái: khi gỡ người thực hiện của công việc đã tạo, hệ thống KHÔNG tự động đặt lại trạng thái về Mới tạo (Chờ thực hiện); nếu công việc đang ở trạng thái Đang thực hiện hoặc Chậm tiến độ thì trạng thái vẫn giữ theo hạn hoàn thành, khi đó nút chủ động \"Nhận việc\" (vốn chỉ dùng được ở trạng thái Mới tạo) sẽ không hiển thị cho người liên quan tự nhận lại.",
+    "tags": [
+      "công việc",
+      "gỡ người thực hiện",
+      "chuyển về chưa giao",
+      "sửa công việc",
+      "chưa có người thực hiện",
+      "trạng thái"
+    ]
+  },
+  {
+    "id": "vi-9517",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Công việc chưa có người thực hiện ảnh hưởng thế nào đến thông báo, báo cáo, KPI và quyền nhận việc của người liên quan?",
+    "alternativeQuestionsVi": [
+      "Công việc không có người thực hiện có được tính vào KPI nhân viên hay báo cáo công việc không?",
+      "Tạo công việc chưa giao cho ai thì ai nhận được thông báo và ai được bấm Nhận việc?",
+      "Báo cáo hiệu suất và báo cáo khối lượng xử lý công việc chưa giao khác nhau như thế nào?"
+    ],
+    "answerVi": "Công việc chưa có người thực hiện tác động đồng thời đến 4 nhóm nghiệp vụ sau: (1) Thông báo: hệ thống KHÔNG gửi thông báo ưu tiên giao việc cho người thực hiện, nhưng vẫn gửi thông báo tạo mới công việc đến các người liên quan hợp lệ. (2) Quyền chủ động Nhận việc: khi công việc chưa có người thực hiện, đang ở trạng thái Mới tạo và dự án không bị khóa, bất kỳ ai nằm trong danh sách Người liên quan đều có thể bấm \"Nhận việc\"; ngay khi nhận, hệ thống gán họ làm Người thực hiện, ghi nhận thời điểm nhận việc và chuyển trạng thái sang Đang thực hiện (hoặc Chậm tiến độ nếu đã quá hạn). (3) Báo cáo công việc — cần phân biệt 2 nhóm: báo cáo tổng hợp hiệu suất theo từng nhân viên sẽ LOẠI TRỪ hoàn toàn công việc chưa có người thực hiện, còn báo cáo khối lượng/tỷ trọng công việc vẫn CÓ GHI NHẬN trong một nhóm riêng tên \"Chưa giao người thực hiện\"; ngoài ra danh sách, bảng Kanban, Lịch và Timeline đều hỗ trợ lọc theo \"Chưa có người thực hiện\". (4) KPI và theo dõi hiệu suất: các chỉ tiêu KPI công việc theo nhân viên hoặc phòng ban lọc theo Người thực hiện (và phòng ban của người thực hiện), nên công việc chưa giao KHÔNG được cộng vào KPI của cá nhân hay phòng ban cho đến khi có người nhận việc.",
+    "tags": [
+      "công việc",
+      "chưa có người thực hiện",
+      "thông báo",
+      "báo cáo",
+      "KPI",
+      "người liên quan",
+      "nhận việc"
+    ]
+  },
+  {
+    "id": "vi-9518",
+    "moduleNameVi": "Khách hàng & Bảo mật",
+    "questionType": "Cài đặt",
+    "questionVi": "Khách hàng trên Getfly CRM có thể tạo hoặc chuyển về không có người phụ trách được không?",
+    "alternativeQuestionsVi": [
+      "Người phụ trách khách hàng có bắt buộc chọn không?",
+      "Khách hàng cá nhân riêng tư có để trống người phụ trách được không?",
+      "Màn hình tạo khách hàng mặc định chọn ai làm người phụ trách?"
+    ],
+    "answerVi": "CÓ với khách hàng thường, nhưng KHÔNG với khách hàng riêng tư (cá nhân). Cụ thể: (1) Khi mở màn hình Tạo khách hàng mới, giao diện mặc định điền sẵn người đang đăng nhập làm Người phụ trách để thao tác nhanh, và mặc định là khách hàng thường (không riêng tư), mối quan hệ mặc định là Mới. (2) Với khách hàng thường: Người phụ trách KHÔNG bắt buộc; có thể tạo hoặc chuyển khách hàng về trạng thái chưa có người phụ trách thông qua lựa chọn \"Không chọn người phụ trách\" (trên thao tác đổi người phụ trách hoặc tự động hóa). (3) Ngoại lệ BẮT BUỘC: nếu đánh dấu là khách hàng riêng tư, hệ thống BẮT BUỘC phải có Người phụ trách — khi tạo mới nếu bỏ trống sẽ tự gán người tạo, còn khi sửa hoặc đổi người phụ trách sẽ bị chặn không cho xóa trống; đồng thời danh sách người liên quan của khách hàng riêng tư bị giới hạn chỉ gồm người phụ trách đó.",
+    "tags": [
+      "khách hàng",
+      "người phụ trách",
+      "không chọn người phụ trách",
+      "khách hàng riêng tư",
+      "giá trị mặc định",
+      "bắt buộc"
+    ]
+  },
+  {
+    "id": "vi-9519",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo hoặc sửa dự án trên Getfly CRM có thể bỏ trống người quản lý dự án không?",
+    "alternativeQuestionsVi": [
+      "Người quản lý dự án có phải trường bắt buộc không?",
+      "Có tùy chọn không có người quản lý khi tạo dự án không?"
+    ],
+    "answerVi": "KHÔNG. Người quản lý dự án là trường BẮT BUỘC ở cả bước tạo mới lẫn chỉnh sửa dự án và KHÔNG có lựa chọn bỏ trống. Khi tạo mới dự án, giao diện mặc định gợi ý người đang đăng nhập làm người quản lý; khi chỉnh sửa, hệ thống tiếp tục kiểm tra không cho phép xóa trống tên dự án hoặc người quản lý dự án (và chặn sửa hoàn toàn nếu dự án đã bị khóa). Người quản lý dự án cũng tự động được đưa vào danh sách thành viên liên quan của dự án.",
+    "tags": [
+      "dự án",
+      "người quản lý dự án",
+      "bắt buộc",
+      "bỏ trống",
+      "tạo dự án"
+    ]
+  },
+  {
+    "id": "vi-9520",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Cài đặt",
+    "questionVi": "Cơ hội trong chiến dịch có thể chọn không có người phụ trách không và các trường mặc định được gán thế nào?",
+    "alternativeQuestionsVi": [
+      "Tạo cơ hội mới có bắt buộc chọn người phụ trách không?",
+      "Khi sao chép cơ hội sang chiến dịch khác thì người phụ trách xử lý ra sao?",
+      "Nếu tạo cơ hội không chọn trạng thái thì hệ thống gán trạng thái nào?"
+    ],
+    "answerVi": "CÓ. Người phụ trách cơ hội KHÔNG bắt buộc: trên màn hình tạo nhanh cơ hội, sửa cơ hội, xem chi tiết, hành động hàng loạt và tự động hóa đều có sẵn lựa chọn \"Không chọn người phụ trách\". Khi không có người phụ trách, hệ thống không ghi nhận ngày nhận cơ hội; khi có người phụ trách mới ghi ngày nhận. Nếu sao chép cơ hội sang chiến dịch khác mà người phụ trách cũ không thuộc danh sách người liên quan của chiến dịch đích, hệ thống tự động đưa cơ hội bản sao về trạng thái chưa có người phụ trách. Các giá trị mặc định khác khi tạo cơ hội: giá trị dự kiến và xác suất mặc định bằng 0 nếu bỏ trống, liên hệ mặc định lấy liên hệ gần nhất của khách hàng, tên cơ hội tự ghép từ tên khách hàng và liên hệ nếu để trống, và trạng thái tự gán về trạng thái đầu tiên của chiến dịch nếu không chỉ định.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "người phụ trách",
+      "không chọn người phụ trách",
+      "giá trị mặc định",
+      "sao chép cơ hội"
+    ]
+  },
+  {
+    "id": "vi-9521",
+    "moduleNameVi": "Đơn hàng, Báo giá & Hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo đơn hàng bán trên Getfly CRM có thể bỏ trống nhân viên bán hàng (người phụ trách) hoặc kho hàng không?",
+    "alternativeQuestionsVi": [
+      "Nhân viên bán hàng trên đơn hàng có bắt buộc không vì sao bộ lọc danh sách có mục chưa có người phụ trách?",
+      "Khi nào tạo đơn hàng bắt buộc chọn kho hàng và đợt thanh toán?",
+      "Đơn hàng tạo từ web khác đơn từ API hoặc sàn thương mại điện tử ở trường người phụ trách thế nào?"
+    ],
+    "answerVi": "Phải phân biệt rõ theo KÊNH TẠO ĐƠN và LOẠI ĐƠN HÀNG: (1) Nhân viên bán hàng (Người phụ trách đơn hàng): với đơn hàng bán tạo thông thường trên web, đơn bán lẻ tại quầy và đơn tạo từ hợp đồng thì BẮT BUỘC phải chọn người phụ trách (cả khi tạo mới lẫn khi sửa, không cho xóa trống). Ngược lại, đơn tạo qua API công khai, cổng khách hàng C3S hoặc đồng bộ sàn thương mại điện tử (như Shopee) KHÔNG bắt buộc người phụ trách và có thể lưu ở trạng thái chưa có người phụ trách — đây chính là lý do bộ lọc danh sách đơn hàng có mục lọc đơn chưa có người phụ trách. (2) Kho hàng: đơn bán lẻ tại quầy BẮT BUỘC chọn kho; đơn bán thông thường không bắt buộc cố định (nếu tắt quản lý kho sẽ tự điền kho mặc định hoặc để trống). (3) Đợt thanh toán: khi doanh nghiệp bật cấu hình bắt buộc nhập đợt thanh toán, quy tắc bắt buộc chỉ áp dụng cho đơn bán thường, được miễn cho đơn bán lẻ, cổng khách hàng, sàn Shopee và API công khai.",
+    "tags": [
+      "đơn hàng bán",
+      "nhân viên bán hàng",
+      "người phụ trách",
+      "kho hàng",
+      "đợt thanh toán",
+      "bắt buộc",
+      "bán lẻ",
+      "API"
+    ]
+  },
+  {
+    "id": "vi-9522",
+    "moduleNameVi": "Đơn hàng, Báo giá & Hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo báo giá và hợp đồng bán bắt buộc những trường nào, có thể bỏ trống người phụ trách không?",
+    "alternativeQuestionsVi": [
+      "Báo giá có cho phép không chọn người phụ trách không?",
+      "Trạng thái mặc định khi mới tạo hợp đồng bán là gì?"
+    ],
+    "answerVi": "Khi tạo Báo giá, hệ thống BẮT BUỘC đủ 4 thông tin chính: Khách hàng, Ngày báo giá, Người phụ trách báo giá và Danh sách sản phẩm (mỗi dòng bắt buộc có sản phẩm, đơn giá, số lượng và thuộc tính biến thể nếu sản phẩm có biến thể) — KHÔNG cho phép bỏ trống người phụ trách báo giá. Khi tạo Hợp đồng bán, hệ thống tự gán trạng thái khởi tạo là Chờ duyệt, người tạo là nhân viên thao tác, mặc định không dùng quy trình duyệt nếu không bật, đồng thời kiểm tra tính duy nhất của mã hợp đồng, khóa sản phẩm và cấu hình hợp đồng.",
+    "tags": [
+      "báo giá",
+      "hợp đồng bán",
+      "người phụ trách",
+      "bắt buộc",
+      "giá trị mặc định"
+    ]
+  },
+  {
+    "id": "vi-9523",
+    "moduleNameVi": "CSKH, Ticket & Bảo hành",
+    "questionType": "Cài đặt",
+    "questionVi": "Phiếu tiếp nhận bảo hành và Yêu cầu hỗ trợ (Ticket) có thể tạo mà không chọn người tiếp nhận hoặc người xử lý không?",
+    "alternativeQuestionsVi": [
+      "Tạo phiếu tiếp nhận bảo hành có lựa chọn Không chọn người tiếp nhận không?",
+      "Tạo Ticket hỗ trợ khách hàng bắt buộc những trường nào, có bắt buộc chọn nhân viên xử lý ngay không?"
+    ],
+    "answerVi": "CÓ ở cả hai phân hệ: (1) Phiếu tiếp nhận bảo hành: trên màn hình tạo/sửa có sẵn lựa chọn tên \"Không chọn người tiếp nhận\". Hệ thống chỉ bắt buộc Khách hàng, Phòng tiếp nhận và Danh sách sản phẩm bảo hành. Nếu có chọn người tiếp nhận thì nhân viên đó bắt buộc phải thuộc Phòng tiếp nhận đã chọn; nếu bỏ trống hoặc gỡ người tiếp nhận, trạng thái phiếu sẽ giữ hoặc điều chỉnh về trạng thái chờ tiếp nhận. (2) Yêu cầu hỗ trợ (Ticket): khi tạo mới chỉ bắt buộc 5 trường chính là Khách hàng, Tiêu đề, Trạng thái, Danh mục và Email khách hàng (cộng thêm trường tùy chỉnh bắt buộc nếu do nhân viên nội bộ tạo); người xử lý KHÔNG bắt buộc ngay lúc tạo và có thể phân công sau.",
+    "tags": [
+      "bảo hành",
+      "phiếu tiếp nhận bảo hành",
+      "không chọn người tiếp nhận",
+      "ticket",
+      "yêu cầu hỗ trợ",
+      "bắt buộc"
+    ]
+  },
+  {
+    "id": "vi-9524",
+    "moduleNameVi": "Quỹ tiền & Thu chi",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo quỹ tiền và phiếu thu, phiếu chi, phiếu chuyển quỹ bắt buộc những trường nào? Số dư đầu kỳ liên hệ thế nào với ngày chốt quỹ?",
+    "alternativeQuestionsVi": [
+      "Tạo quỹ tiền có thể bỏ trống người quản lý quỹ hoặc thủ quỹ không?",
+      "Tại sao nhập số dư đầu kỳ nhưng không nhập ngày chốt quỹ thì tồn quỹ lại về 0?",
+      "Khi nào tạo phiếu thu hoặc phiếu chi bắt buộc phải chọn đơn hàng?"
+    ],
+    "answerVi": "Trong phân hệ Quỹ tiền & Thu chi: (1) Khi tạo Quỹ tiền: hệ thống BẮT BUỘC Tên quỹ, Người quản lý quỹ, Thủ quỹ, Quyền dùng quy trình duyệt và Quỹ cha (nếu bật quy trình duyệt thì bắt buộc có người duyệt ở từng bước) — KHÔNG cho bỏ trống người quản lý hay thủ quỹ. (2) Quan hệ giữa Số dư đầu kỳ và Ngày chốt quỹ: số dư đầu kỳ dùng làm mức tiền khởi tạo của quỹ, nhưng nếu Ngày chốt quỹ bị bỏ trống hoặc không được thiết lập hợp lệ trong bước tính tổng tiền, hệ thống sẽ đặt tổng tồn quỹ khởi tạo về 0; mọi phiếu có ngày chứng từ trước ngày chốt cũng không cộng trừ vào tồn quỹ hiện tại. (3) Khi tạo Phiếu thu / Phiếu chi: bắt buộc Ngày chứng từ, Tiêu đề phiếu, Nguồn phiếu, Quỹ tiền và Hình thức thanh toán; nếu chọn Nguồn phiếu là Đơn hàng thì BẮT BUỘC phải chọn Đơn hàng liên kết. (4) Phiếu chuyển quỹ: bắt buộc cả Quỹ chuyển, Quỹ nhận, Số tiền, Ngày chứng từ và Tiêu đề phiếu, và không cho xóa trống khi chỉnh sửa.",
+    "tags": [
+      "quỹ tiền",
+      "số dư đầu kỳ",
+      "ngày chốt quỹ",
+      "người quản lý quỹ",
+      "thủ quỹ",
+      "phiếu thu",
+      "phiếu chi",
+      "phiếu chuyển quỹ",
+      "bắt buộc"
+    ]
+  },
+  {
+    "id": "vi-9525",
+    "moduleNameVi": "Kho hàng & Xuất nhập tồn",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tạo kho hàng mới mà không thiết lập chi tiết quy trình duyệt kho thì hệ thống gán mặc định ai duyệt?",
+    "alternativeQuestionsVi": [
+      "Tạo kho hàng bắt buộc trường nào và thủ kho có tự động thành người duyệt cuối không?",
+      "Danh sách người liên quan của kho hàng được hệ thống tự động gom từ những ai?"
+    ],
+    "answerVi": "Khi tạo Kho hàng, Tên kho là trường bắt buộc. Nếu người quản trị không cấu hình chi tiết quy trình duyệt cho luồng kiểm kho, nhập kho hoặc xuất kho, hệ thống tự động khởi tạo quy trình mặc định lấy Thủ kho làm người duyệt cuối cùng cho cả 3 luồng. Đồng thời, danh sách người liên quan của kho tự động gộp Người tạo kho, Thủ kho và toàn bộ nhân sự được gán duyệt tại các bước quy trình.",
+    "tags": [
+      "kho hàng",
+      "thủ kho",
+      "quy trình duyệt kho",
+      "giá trị mặc định",
+      "người liên quan"
+    ]
+  },
+  {
+    "id": "vi-9526",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo phiếu tạm ứng lương và bảng lương nhân sự bắt buộc những trường nào, có cho phép để trống lịch hoàn ứng hoặc số tiền bằng 0 không?",
+    "alternativeQuestionsVi": [
+      "Phiếu tạm ứng lương có được nhập số tiền tạm ứng bằng 0 hoặc bỏ trống lịch hoàn ứng không?",
+      "Tạo bảng lương bắt buộc những thông tin gì và có ràng buộc ngày bắt đầu, kết thúc không?"
+    ],
+    "answerVi": "KHÔNG được bỏ trống lịch hoàn ứng hay nhập số tiền bằng 0. Cụ thể: (1) Phiếu tạm ứng lương (cả khi tạo mới lẫn khi chỉnh sửa trước duyệt): BẮT BUỘC Tiêu đề phiếu, Mô tả, Quy trình duyệt, Ngày tạm ứng, Tỷ lệ tạm ứng (>= 0), Số tiền tạm ứng (bắt buộc > 0) và Danh sách kỳ hoàn ứng theo tháng; mỗi kỳ hoàn ứng bắt buộc có Tháng hoàn ứng, Tỷ lệ hoàn ứng (0 đến 100%) và Số tiền hoàn ứng (> 0). (2) Bảng lương nhân sự: BẮT BUỘC Tên bảng lương, Ngày bắt đầu kỳ và Ngày kết thúc kỳ với điều kiện Ngày kết thúc phải lớn hơn hoặc bằng Ngày bắt đầu; sau khi bảng lương đã chốt/khóa sẽ bị chặn chỉnh sửa.",
+    "tags": [
+      "tạm ứng lương",
+      "hoàn ứng",
+      "bảng lương",
+      "bắt buộc",
+      "số tiền tạm ứng",
+      "ngày bắt đầu",
+      "ngày kết thúc"
     ]
   }
 ]
