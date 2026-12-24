@@ -148,27 +148,34 @@ export function scoreViMatch(
   const sNorm = normalizeVi(secondaryText);
   const qNorm = normalizeVi(rawQuery);
 
+  const pWords = new Set(pNorm.split(' ')), sWords=new Set(sNorm.split(' '));
+  const inPrimary=(term:string)=>(' '+pNorm+' ').includes(' '+term+' ');
+  const inSecondary=(term:string)=>(' '+sNorm+' ').includes(' '+term+' ');
   let score = 0;
   if (qNorm.length >= 3) {
     if (pNorm === qNorm) score += 100;
-    else if (pNorm.includes(qNorm)) score += 50;
-    else if (sNorm.includes(qNorm)) score += 22;
+    else if (inPrimary(qNorm)) score += 85;
+    else if (inSecondary(qNorm)) score += 35;
   }
-
   let matched = 0;
   for (const tok of tokens) {
-    if (pNorm.includes(tok)) {
-      score += 18;
-      matched += 1;
-    } else if (sNorm.includes(tok)) {
-      score += 8;
-      matched += 1;
-    }
+    if (pWords.has(tok)) { score += 18; matched += 1; }
+    else if (sWords.has(tok)) { score += 8; matched += 1; }
   }
-
-  if (tokens.length > 1 && matched >= Math.min(tokens.length, 3)) {
-    score += 22;
+  const raw=Array.from(meaningfulTokenSet(qNorm));
+  // Generic whole-word coverage, rather than substring matching one syllable
+  // across unrelated Vietnamese terms such as documents, reports or insurance.
+  const rawMatched=raw.filter(w=>pWords.has(w)||sWords.has(w)).length;
+  if(raw.length>=2&&rawMatched<Math.min(2,raw.length)&&matched<2)return 0;
+  if(raw.length>=3&&raw.length<=5&&rawMatched<Math.ceil(raw.length*.55)&&!inPrimary(qNorm)&&!inSecondary(qNorm))return 0;
+  let primaryPairs=0,secondaryPairs=0;
+  for(let i=0;i+1<raw.length;i++){
+    const phrase=raw[i]+' '+raw[i+1];
+    if(inPrimary(phrase))primaryPairs++;
+    else if(inSecondary(phrase))secondaryPairs++;
   }
+  score+=Math.min(72,primaryPairs*20)+Math.min(24,secondaryPairs*7);
+  if(tokens.length>1&&matched>=Math.min(tokens.length,3))score+=22;
 
   return score;
 }
@@ -186,7 +193,10 @@ export const PERMISSION_DIRECT_MATCH_FLOOR = 300;
 export function scorePermissionMatch(
   query: string, tokens: string[], title: string, action: string, entity: string, summary: string,
 ): number {
-  const base = Math.min(175, scoreViMatch(query, tokens, title + ' ' + action + ' ' + entity, summary));
+  const rawScore = scoreViMatch(query,tokens,title+' '+action+' '+entity,summary);
+  // Monotonic compression preserves ranking rather than tying all long matches at a hard cap.
+  // Exact action/object matches still retain their separate priority tier.
+  const base= 220*rawScore/(rawScore+100);
   const focus = normalizePermissionAction(query)
     .replace(/^.*?\b(?:ai co quyen|ai duoc phep|ai duoc|quyen)\b\s*/, '')
     .replace(/\b(?:cua nguoi khac|thi sao|nhu the nao)\b\s*$/, '')
@@ -416,7 +426,12 @@ function searchQaIndex(query: string): SearchHitVi[] {
       const matched = weights.reduce((sum, t) => sum + (f.words.has(t.word) ? t.weight : 0), 0);
       const precision = weights.filter((t) => f.words.has(t.word)).length / f.words.size;
       close = Math.max(close, (matched / allWeight) * (0.7 + 0.3 * precision));
-      if (q.normalized.length >= 6 && (' ' + f.normalized + ' ').includes(' ' + q.normalized + ' ')) phrase = 24;
+      if (q.normalized.length >= 6 && (' ' + f.normalized + ' ').includes(' ' + q.normalized + ' ')) phrase = 34;
+      else if(q.words.size<=6){
+        const parts=[...q.words];let pairs=0;
+        for(let i=0;i+1<parts.length;i++)if((' '+f.normalized+' ').includes(' '+parts[i]+' '+parts[i+1]+' '))pairs++;
+        phrase=Math.max(phrase,Math.min(28,pairs*12));
+      }
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
     const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase);

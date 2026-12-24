@@ -467,7 +467,7 @@
     "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
     "questionType": "Xử lý lỗi",
     "questionVi": "Vì sao có quyền xem tất cả mà vẫn không thấy hồ sơ khách hàng riêng tư?",
-    "answerVi": "Khi bật chế độ khách hàng riêng tư, hồ sơ riêng chỉ hiện cho người phụ trách hoặc người liên quan. Quyền xem tất cả ở danh sách thông thường không thay thế điều kiện này.",
+    "answerVi": "Khi bật tính năng khách hàng riêng tư, quyền xem tất cả không đủ để mở hồ sơ riêng tư nếu người dùng không là người phụ trách hoặc người liên quan hợp lệ. Vẫn cần quyền truy cập khách hàng và qua các kiểm tra phạm vi. Nếu mở được hồ sơ, dữ liệu được đánh dấu nhạy cảm còn có kiểm tra quyền đọc riêng. Không tự mở rộng người xem để lấy thông tin cần bảo vệ.",
     "tags": [
       "khách hàng",
       "cơ hội",
@@ -35854,7 +35854,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Vì sao có thông tin khách hoặc nội dung cơ hội bị che khi tôi mở chi tiết?",
-    "answerVi": "Chiến dịch có tùy chọn ẩn thông tin cơ hội; dữ liệu nhạy cảm của khách hoặc nội dung còn được kiểm tra quyền theo người đang xem. Việc mở được cơ hội không đồng nghĩa được xem toàn bộ thông tin. Kiểm tra vai trò và thiết lập chiến dịch với quản trị viên; không coi dữ liệu bị che là dữ liệu bị xóa.",
+    "answerVi": "Chiến dịch có tùy chọn Ẩn thông tin cơ hội. Khi bật, người không phải người phụ trách chiến dịch hoặc người nhận cơ hội bị che email, số điện thoại và ảnh thu nhỏ khách trong các trường đã đối chiếu. Ngoài ra, bảo mật thông tin của hồ sơ khách và trường nhạy cảm vẫn được kiểm tra theo quyền đọc của người đang xem. Hai lớp khác nhau: xem được cơ hội hoặc được giao nhận cơ hội không tự cấp quyền đọc toàn bộ hồ sơ. Kiểm tra cấu hình chiến dịch, quyền và người được giao.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
@@ -45799,7 +45799,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Bật “Đánh dấu là dữ liệu nhạy cảm” thì hệ thống thay đổi gì?",
-    "answerVi": "Khi phân hệ bảo vệ dữ liệu tương ứng đang dùng, trường đi qua kiểm tra quyền đọc hay chỉnh sửa dữ liệu nhạy cảm tương ứng.",
+    "answerVi": "Khi phân hệ bảo vệ tương ứng đang áp dụng, trường được đánh dấu nhạy cảm đi qua kiểm tra quyền đọc và sửa riêng. Số điện thoại và email khách hoặc liên hệ có thể bị che một phần; các trường khác có thể bị che toàn bộ. Đây là cơ chế bảo vệ hiển thị và cập nhật, không phải lệnh xóa hoặc mã hóa dữ liệu gốc.",
     "tags": [
       "Định nghĩa dữ liệu",
       "cấu hình"
@@ -45814,7 +45814,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Nếu tắt “Đánh dấu là dữ liệu nhạy cảm” thì hệ thống xử lý thế nào?",
-    "answerVi": "Không áp dụng kiểm tra riêng do cờ nhạy cảm của trường, nhưng người dùng vẫn phải có quyền xem hồ sơ hoặc chứng từ.",
+    "answerVi": "Không còn áp dụng riêng cờ nhạy cảm của trường trong nhánh xử lý tương ứng. Các quyền truy cập hồ sơ/chứng từ, phạm vi riêng tư và bảo mật khác vẫn được xét. Thay đổi đánh dấu không phải lệnh xóa hay phục hồi giá trị gốc; chưa xác minh thời điểm mọi phiên đang mở nhận cấu hình mới.",
     "tags": [
       "Định nghĩa dữ liệu",
       "cấu hình"
@@ -45844,7 +45844,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Bật “Cho phép người phụ trách khách hàng xem dữ liệu nhạy cảm” thì hệ thống thay đổi gì?",
-    "answerVi": "Khi tính năng dữ liệu nhạy cảm đang áp dụng, người phụ trách của đúng hồ sơ được tính vào điều kiện đọc trường nhạy cảm trên hồ sơ đó.",
+    "answerVi": "Khi tính năng đang áp dụng, người phụ trách đúng hồ sơ được tính vào điều kiện xem trường nhạy cảm nếu bật cài đặt này. Không đồng nghĩa mọi người liên quan hoặc trưởng phòng được đọc. Quyền sửa nhạy cảm được xét riêng, kể cả điều kiện cấu hình khách hàng riêng tư đối với ngoại lệ dành cho người phụ trách.",
     "tags": [
       "Khách hàng",
       "cấu hình"
@@ -65187,7 +65187,7 @@
     "moduleNameVi": "Autofly và Marketing Automation",
     "questionType": "Phân quyền",
     "questionVi": "Bấm Chọn tất cả ở kết quả AutoFly có chọn cả trường giao diện báo hạn chế chỉnh sửa không?",
-    "answerVi": "Không. Chọn tất cả chỉ lấy các trường đủ điều kiện, không bao gồm các trường đã được đánh dấu hạn chế chỉnh sửa. Màn lưu vẫn yêu cầu quyền chỉnh hồ sơ; không coi chọn tất cả là quyền áp dụng mọi đề xuất.",
+    "answerVi": "Không. Nút Chọn tất cả ở thẻ kết quả AutoFly trên hồ sơ khách chỉ chọn các trường không bị đánh dấu hạn chế. Phần xem trước đánh giá quyền đọc trường dữ liệu nhạy cảm theo người xem, và che cả giá trị cũ/mới khi không đủ quyền. Màn lưu vẫn cần quyền sửa hồ sơ và loại những dòng hạn chế; quyền sửa không tự trao quyền đọc trường.",
     "tags": [
       "Autofly",
       "hồ sơ khách hàng"
@@ -84517,6 +84517,1760 @@
     "alternativeQuestionsVi": [
       "VNPT EContract đang hoạt động sao không chỉnh được thông tin cấu hình?",
       "Đổi thông tin VNPT hợp đồng điện tử khi đã kết nối phải lưu như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8501",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Getfly có bao nhiêu loại bảo mật thông tin?",
+    "answerVi": "Chưa xác minh có một danh mục tổng hợp mang tên Bảo mật thông tin liệt kê số loại cố định cho toàn Getfly v6. Trong phạm vi CRM đã rà có ít nhất ba cơ chế khác nhau có cấu hình thực tế: bảo mật khách hàng theo hồ sơ riêng tư; Dữ liệu nhạy cảm theo trường và quyền Khách hàng/Đơn hàng; Bảo mật mối quan hệ (ẩn/hiện trạng thái khách hàng theo người được xem). Còn có ẩn thông tin cơ hội ở chiến dịch và cơ chế riêng của HRM; Bảo mật 2 lớp là bảo vệ đăng nhập, không phải một loại che trường CRM. Không cộng các mục này thành con số chính thức khi chưa có danh mục chức năng tổng hợp.",
+    "alternativeQuestionsVi": [
+      "Các loại bảo mật thông tin trong Getfly CRM là gì?",
+      "Getfly CRM v6 có những hình thức bảo mật dữ liệu nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8502",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Cấu hình bảo mật thông tin trong Getfly CRM ở đâu?",
+    "answerVi": "Vị trí tùy theo loại: khách hàng riêng tư đặt ở màn tạo/sửa khách mục thông tin bổ sung; dữ liệu nhạy cảm đặt dấu trên trường tại Cài đặt > Định nghĩa dữ liệu, công tắc cho người phụ trách tại Cài đặt > Cấu hình hệ thống > Cấu hình CRM > Khách hàng > Dữ liệu nhạy cảm khi có module; Mối quan hệ ở cùng cấu hình Khách hàng, tab Mối quan hệ > Bảo mật mối quan hệ. Kiểm tra quyền và module để thấy các lựa chọn. Mục Bảo mật trong Cấu hình hệ thống là bảo mật đăng nhập 2 lớp, khác các mục trên.",
+    "alternativeQuestionsVi": [
+      "Muốn bật bảo mật thông tin khách hàng thì vào menu nào?",
+      "Các tùy chọn bảo mật CRM nằm trong Cài đặt hay chi tiết khách hàng?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8503",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Hai lựa chọn ở mục Bạn có muốn bảo mật thông tin khách hàng khác nhau thế nào?",
+    "answerVi": "Khi tính năng được bật, màn tạo/sửa có hai lựa chọn đúng tên: “Chỉ người phụ trách được xem, sửa khách hàng này” và “Cho phép cấp trên và những người có quyền xem, sửa khách hàng này”. Đây là cấu hình riêng tư của hồ sơ khách, không phải chọn che số điện thoại hoặc email từng trường. Lựa chọn thứ hai vẫn yêu cầu quyền xem/sửa thích hợp; lựa chọn thứ nhất không tự cấp thêm quyền thao tác ngoài quy tắc nghiệp vụ.",
+    "alternativeQuestionsVi": [
+      "Bảo mật khách hàng có hai lựa chọn chỉ người phụ trách và cho phép cấp trên khác nhau ra sao?",
+      "Câu hỏi bảo mật khách hàng khi tạo hồ sơ gồm những lựa chọn nào?",
+      "Tùy chọn Bảo mật thông tin khách hàng trên màn tạo hoặc sửa hồ sơ có những lựa chọn nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8504",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi thêm khách hàng mới Getfly có chọn bảo mật riêng tư sẵn không?",
+    "answerVi": "Không theo trạng thái khởi tạo của màn tạo khách đã rà. Mặc định chọn “Cho phép cấp trên và những người có quyền xem, sửa khách hàng này” khi mục bảo mật xuất hiện; người phụ trách ban đầu là người đang thao tác. Bạn có thể đổi sang lựa chọn riêng tư nếu được cung cấp tùy chọn. Mở sửa khách đang tồn tại cần xem lựa chọn đã lưu của chính hồ sơ, không lấy mặc định tạo mới áp lên mọi khách.",
+    "alternativeQuestionsVi": [
+      "Mặc định tạo khách là riêng tư hay cho cấp trên xem?",
+      "Thêm khách hàng có tự đánh dấu chỉ người phụ trách được xem không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8505",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao trên màn tạo khách hàng không thấy câu hỏi bảo mật thông tin khách hàng?",
+    "answerVi": "Khối lựa chọn riêng tư chỉ hiện khi hệ thống đã kích hoạt tùy chọn khách hàng riêng tư. Nếu chưa thấy, kiểm tra cấu hình/tính năng được cung cấp và quyền truy cập màn tạo/sửa với quản trị. Không mặc định bật Dữ liệu nhạy cảm sẽ làm khối này xuất hiện: đó là cơ chế độc lập. Chưa xác minh có nút quản trị tự kích hoạt tùy chọn riêng tư ngay tại màn tạo khách.",
+    "alternativeQuestionsVi": [
+      "Không thấy mục chỉ người phụ trách được xem khách hàng phải kiểm tra gì?",
+      "Vì sao bản CRM này có nút bảo mật khách mà bản khác không có?",
+      "Vì sao tôi tạo khách hàng nhưng không thấy lựa chọn “Bạn có muốn bảo mật thông tin khách hàng?”"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8506",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Upload khách hàng có lựa chọn bảo mật thông tin riêng cho cả đợt không?",
+    "answerVi": "Có khi tùy chọn khách hàng riêng tư được kích hoạt: trong Cài đặt nâng cao ở màn upload có lựa chọn “Chỉ người phụ trách khách hàng được nhìn thấy, sửa, xóa những khách hàng này” hoặc “Cho phép cấp trên và những người có quyền xem, sửa những khách hàng này”. Mặc định không chọn riêng tư. Phạm vi áp dụng là luồng import khách thực tế, không phải cấu hình ẩn các cột Excel hay che trường dữ liệu nhạy cảm.",
+    "alternativeQuestionsVi": [
+      "Import hàng loạt khách CRM có đánh dấu khách riêng tư ngay được không?",
+      "Khi upload danh sách Getfly có tùy chọn chỉ người phụ trách xem sửa xóa không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8507",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Upload khách riêng tư nhưng chưa chỉ định người phụ trách thì Getfly gán cho ai?",
+    "answerVi": "Khi chọn riêng tư trong luồng upload, nếu chưa có người phụ trách sau các bước phân bổ người phụ trách, hệ thống dùng người đang thực hiện upload. Nếu đã có người được gán, không mặc định thay họ bằng người upload. Chỉ lưu đánh dấu riêng tư trong nhánh kích hoạt tùy chọn riêng tư. Kiểm tra người phụ trách thật của từng hồ sơ sau khi upload.",
+    "alternativeQuestionsVi": [
+      "Import khách hàng bảo mật mà bỏ trống người phụ trách có lấy người upload không?",
+      "Upload khách riêng tư gán luân phiên thì người thực hiện có được tự đổi thành phụ trách hết không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8508",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Tab Dữ liệu nhạy cảm trong cấu hình CRM của Getfly có tác dụng gì?",
+    "answerVi": "Tab này có công tắc “Cho phép người phụ trách khách hàng xem dữ liệu nhạy cảm”. Đây là thiết lập cấp hệ thống bổ sung khả năng xem trường nhạy cảm cho người phụ trách, không phải nút đánh dấu toàn bộ khách hàng là riêng tư hoặc từng trường thành nhạy cảm. Nó hiển thị theo module Dữ liệu nhạy cảm; danh sách trường cần đánh dấu được cấu hình riêng ở Định nghĩa dữ liệu.",
+    "alternativeQuestionsVi": [
+      "Dữ liệu nhạy cảm trong cấu hình khách Getfly dùng để làm gì?",
+      "Công tắc cho phép người phụ trách xem dữ liệu nhạy cảm có phải bật bảo mật khách hàng không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8509",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai có quyền cấu hình cho phép người phụ trách khách hàng xem dữ liệu nhạy cảm?",
+    "answerVi": "Thiết lập nằm trong Cấu hình CRM, giao diện vào Cấu hình CRM yêu cầu quyền truy cập CRM và quyền cấu hình CRM; khi lưu, hệ thống kiểm tra quyền cấu hình CRM. Quyền xem dữ liệu nhạy cảm hoặc quyền sửa bản ghi khách hàng không thay thế quyền cấu hình này. Công tắc hiển thị nếu module tương ứng được cung cấp.",
+    "alternativeQuestionsVi": [
+      "Ai có quyền cấu hình bảo mật dữ liệu nhạy cảm khách hàng Getfly?",
+      "Nhân viên có quyền xem thông tin nhạy cảm có tự bật công tắc người phụ trách xem được không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8510",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Công tắc cho phép người phụ trách xem dữ liệu nhạy cảm mặc định bật hay tắt, và có cần bấm lưu không?",
+    "answerVi": "Giao diện khởi tạo tắt và dùng tắt nếu chưa có giá trị được trả về. Khi nhấn công tắc, màn gửi cập nhật ngay, sau khi thành công đọc lại cấu hình và thông báo cập nhật thành công; không có nút lưu riêng trong tab này. Cấu hình chỉ chấp nhận hai trạng thái bật/tắt. Không suy ra hệ thống đang sử dụng luôn tắt: phải đọc giá trị đã lưu.",
+    "alternativeQuestionsVi": [
+      "Bật cho người phụ trách xem dữ liệu nhạy cảm có tự lưu ngay không?",
+      "Nếu chưa cấu hình Dữ liệu nhạy cảm thì công tắc người phụ trách hiện thế nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8511",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Bật cho phép người phụ trách xem dữ liệu nhạy cảm có đồng thời cấp quyền sửa trường nhạy cảm không?",
+    "answerVi": "Không đồng nhất. Trong phép tính quyền khách hàng đã rà, khi cơ chế dữ liệu nhạy cảm khách đang hoạt động, người phụ trách có thể xem nhờ công tắc cho phép; quyền sửa có thêm điều kiện riêng: quyền sửa dữ liệu nhạy cảm hoặc thuộc trường hợp người phụ trách, đồng thời bật tính năng khách riêng tư và bật cho phép xem. Vẫn phải có quyền thao tác hồ sơ. Không hiểu quyền xem trường là quyền sửa trường.",
+    "alternativeQuestionsVi": [
+      "Bật cho người phụ trách xem thông tin nhạy cảm có làm họ sửa được thông tin luôn không?",
+      "Quyền xem và chỉnh sửa trường bảo mật khách hàng có dùng cùng điều kiện không?",
+      "Cho phép người phụ trách khách xem dữ liệu nhạy cảm có đồng nghĩa người đó được sửa số điện thoại không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8512",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Đánh dấu số điện thoại hoặc email là dữ liệu nhạy cảm cấu hình ở đâu?",
+    "answerVi": "Vào Cài đặt > Định nghĩa dữ liệu, chọn nhóm Khách hàng và mở trường số điện thoại hoặc email tương ứng. Nếu trường có tùy chọn “Đánh dấu là dữ liệu nhạy cảm”, đó là lựa chọn để phân loại trường theo bảo mật dữ liệu. Cần kiểm tra quyền quản trị và module tương ứng; không có căn cứ nói mọi trường hoặc mọi loại liên hệ đều có cùng tùy chọn. Cài đặt này khác bật riêng tư toàn bộ hồ sơ khách.",
+    "alternativeQuestionsVi": [
+      "Ẩn số điện thoại và email khách hàng trong Getfly cấu hình thế nào?",
+      "Đánh dấu email hoặc điện thoại là thông tin nhạy cảm trong CRM ở mục nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8513",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Ai được đánh dấu một trường Getfly là dữ liệu nhạy cảm?",
+    "answerVi": "Tạo hoặc sửa Định nghĩa dữ liệu chung yêu cầu quyền truy cập quản trị; ngoài quyền đó, trường phải được phép chỉnh thuộc tính nhạy cảm và module phù hợp đã kích hoạt. Quyền nhập dữ liệu vào trường của hồ sơ khách hoặc đơn không đủ để đổi định nghĩa của trường. Đối với trường riêng của phân hệ có quy trình khác, cần đối chiếu màn cấu hình đó.",
+    "alternativeQuestionsVi": [
+      "Có quyền sửa khách hoặc sửa đơn thì được đánh dấu trường nhạy cảm trong Định nghĩa dữ liệu không?",
+      "Quyền quản trị và quyền sửa nội dung dữ liệu nhạy cảm khác nhau thế nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8514",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Phân hệ nào Getfly có thể đánh dấu trường dữ liệu nhạy cảm trong Định nghĩa dữ liệu đã rà?",
+    "answerVi": "Danh sách cho phép sửa thuộc tính này đã xác nhận gồm Khách hàng, Đơn hàng và chi tiết đơn hàng khi có module Dữ liệu nhạy cảm tương ứng hoặc module tổng đáp ứng điều kiện. Không phải mọi trường trong ba nhóm đều được bật; có danh sách ngoại lệ. Không áp chung cho Báo giá, Hợp đồng, HRM, Công việc hoặc mọi trường tùy chỉnh vì mỗi nhóm có thể sử dụng cơ chế riêng.",
+    "alternativeQuestionsVi": [
+      "Đánh dấu là dữ liệu nhạy cảm có dùng được cho mọi phân hệ trong CRM không?",
+      "Bảo mật trường dữ liệu Getfly có áp dụng cấu hình cho dòng hàng hay chỉ hồ sơ khách?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8515",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao có trường khách hàng không hiển thị tùy chọn Đánh dấu là dữ liệu nhạy cảm?",
+    "answerVi": "Ngoài điều kiện module và quyền cấu hình, một số trường hệ thống của Khách hàng được loại khỏi việc sửa đánh dấu nhạy cảm trong Định nghĩa dữ liệu. Ví dụ mã khách hàng, mối quan hệ, mã số thuế, tên liên hệ cuối cùng, nguồn khách, ngành nghề, nhóm khách. Điều đó không có nghĩa trường này được xem bởi mọi người; kiểm tra quyền hồ sơ, bảo mật mối quan hệ và các cơ chế khác theo phạm vi.",
+    "alternativeQuestionsVi": [
+      "Có thể đánh dấu mã khách hàng, nhóm khách hoặc mã số thuế là dữ liệu nhạy cảm không?",
+      "Getfly không cho đánh dấu một số trường thông tin khách là nhạy cảm vì sao?",
+      "Có phải mọi trường thông tin khách hàng đều có thể bật Đánh dấu là dữ liệu nhạy cảm không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8516",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Quyền dữ liệu nhạy cảm của Khách hàng và Đơn hàng trong Getfly có phải cùng một nhóm quyền không?",
+    "answerVi": "Không nên đồng nhất. Danh mục module Dữ liệu nhạy cảm đã có hai nhóm Khách hàng và Đơn hàng; quy tắc truy cập và chỉnh sửa trường nhạy cảm dùng quyền của đúng nhóm tương ứng. Không lấy quyền dữ liệu nhạy cảm Khách hàng làm bằng chứng có quyền xem hoặc sửa dữ liệu nhạy cảm Đơn hàng và dòng hàng. Cần kiểm tra quyền thực tế theo từng đối tượng.",
+    "alternativeQuestionsVi": [
+      "Đã có quyền xem dữ liệu nhạy cảm khách hàng thì có quyền xem thông tin nhạy cảm của đơn không?",
+      "Phân quyền dữ liệu nhạy cảm Getfly có tách Khách hàng với Đơn hàng không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8517",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Bảo mật mối quan hệ của Getfly nằm ở đâu và công tắc có nghĩa gì?",
+    "answerVi": "Vào Cài đặt > Cấu hình hệ thống > Cấu hình CRM > Khách hàng > Mối quan hệ, nút “Bảo mật mối quan hệ”. Màn “Cài đặt ẩn / hiện mối quan hệ” có công tắc “Ẩn / hiện mối quan hệ”, chú thích ẩn mối quan hệ khi người dùng không được phân quyền xem mối quan hệ. Cần nhấn Cập nhật để lưu. Đây là cơ chế phân quyền theo trạng thái/mối quan hệ khách, không phải che email, điện thoại của mọi khách.",
+    "alternativeQuestionsVi": [
+      "Cấu hình ẩn hiện mối quan hệ khách hàng ở đâu trong CRM?",
+      "Bật bảo mật mối quan hệ thì có mục cài đặt nào, cần lưu ở đâu?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8518",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao vào Mối quan hệ Getfly mà không thấy nút Bảo mật mối quan hệ?",
+    "answerVi": "Nút chỉ hiển thị khi phân hệ Bảo mật mối quan hệ được kích hoạt và người dùng có quyền Thêm của phân hệ này. Khi lưu cài đặt chung, còn phải có quyền cấu hình CRM. Có quyền mở danh mục mối quan hệ hoặc xem hồ sơ khách hàng không đồng nghĩa có quyền cấu hình bảo mật mối quan hệ.",
+    "alternativeQuestionsVi": [
+      "Muốn thấy nút bảo mật mối quan hệ phải được cấp quyền nào?",
+      "Module mối quan hệ đã có nhưng không thấy cài đặt ẩn hiện là do gì?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8519",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Người được xem mối quan hệ có thể chọn theo từng phòng ban không?",
+    "answerVi": "Màn sửa mối quan hệ có phần “Người được xem mối quan hệ” khi có module và quyền truy cập tương ứng; có thể chọn từng nhân viên hoặc dùng ô nhóm phòng ban để chọn nhiều nhân viên đang hiện. Cấu hình ghi danh sách người dùng được chọn, không phải một quy tắc tự động bao gồm mọi người được chuyển vào phòng ban sau đó. Hãy kiểm tra và cập nhật danh sách khi cơ cấu nhân sự đổi.",
+    "alternativeQuestionsVi": [
+      "Chọn phòng ban xem mối quan hệ có tự thêm nhân viên mới chuyển phòng ban không?",
+      "Cấu hình danh sách xem mối quan hệ Getfly lưu theo phòng ban hay từng nhân viên?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8520",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật thông tin và chống trùng dữ liệu trong Định nghĩa dữ liệu Getfly có phải cùng một chức năng không?",
+    "answerVi": "Không. “Đánh dấu là dữ liệu nhạy cảm” phân loại trường phục vụ quyền truy cập và chỉnh sửa dữ liệu. Các lựa chọn cho phép trùng hay kiểm tra trùng là các thuộc tính riêng nhằm kiểm tra dữ liệu khi nhập. Một trường có thể cần cả hai nhưng không suy ra bật bảo mật sẽ ngăn trùng hoặc tắt chống trùng sẽ bỏ bảo mật.",
+    "alternativeQuestionsVi": [
+      "Bảo mật dữ liệu nhạy cảm khác kiểm tra dữ liệu trùng như thế nào?",
+      "Đánh dấu trường nhạy cảm có đồng nghĩa bật kiểm tra trùng số điện thoại không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8521",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật thông tin khác ẩn cột hiển thị hoặc thiết lập cơ chế lưu số điện thoại thế nào?",
+    "answerVi": "Ẩn cột là tùy chỉnh giao diện danh sách, không phải quyền truy cập dữ liệu. Cơ chế lưu số điện thoại có tùy chọn tự thêm số 0 khi thêm số điện thoại mới, không phải che số điện thoại. Muốn kiểm soát người được xem dữ liệu nhạy cảm cần dùng đúng Định nghĩa dữ liệu và nhóm quyền; muốn giới hạn hồ sơ khách cần xem tính năng riêng tư và quyền hồ sơ.",
+    "alternativeQuestionsVi": [
+      "Bỏ cột số điện thoại hoặc dùng Cơ chế lưu số điện thoại có phải bật bảo mật thông tin không?",
+      "Thiết lập lưu điện thoại tự thêm 0 khác ẩn số điện thoại bảo mật thế nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8522",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mục Bảo mật trong Cấu hình hệ thống có dùng để ẩn thông tin khách hàng không?",
+    "answerVi": "Không. Mục có tiêu đề “Bảo mật” tại Cấu hình hệ thống đã rà dẫn đến thiết lập Bảo mật 2 lớp dành cho xác thực đăng nhập. Bảo mật khách hàng riêng tư, Dữ liệu nhạy cảm và bảo mật mối quan hệ có vị trí và phạm vi khác; bật 2FA không phải thao tác che điện thoại hoặc email trên hồ sơ CRM.",
+    "alternativeQuestionsVi": [
+      "Cấu hình Bảo mật 2 lớp và bảo mật thông tin CRM khác nhau như thế nào?",
+      "Vào mục Bảo mật hệ thống không thấy ẩn email khách hàng có đúng không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-8523",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật thông tin khách hàng theo hồ sơ riêng tư khác đánh dấu dữ liệu nhạy cảm ở một trường như thế nào?",
+    "answerVi": "Bảo mật hồ sơ riêng tư giới hạn ai được xem hồ sơ; đánh dấu dữ liệu nhạy cảm giới hạn ai được đọc hoặc sửa giá trị trường được chọn. Bảo mật mối quan hệ còn là điều kiện phạm vi riêng nếu doanh nghiệp sử dụng chức năng đó. Có thể mở được hồ sơ nhưng số điện thoại bị che; cũng có thể không mở được hồ sơ khiến cả dữ liệu không truy cập được. Không đồng nhất ba cơ chế.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "riêng tư",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Che trường nhạy cảm và bảo mật toàn bộ khách hàng có cùng ý nghĩa không?",
+      "Bảo mật khách hàng, phạm vi hồ sơ và bảo mật theo trường có gì khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-8524",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem tất cả hồ sơ khách hàng thì có quyền xem số điện thoại được đánh dấu nhạy cảm không?",
+    "answerVi": "Không mặc nhiên. Quyền xem tất cả liên quan đến phạm vi hồ sơ; nếu số điện thoại được đánh dấu nhạy cảm và tính năng bảo vệ đang áp dụng, hệ thống còn kiểm tra quyền đọc dữ liệu nhạy cảm của khách hàng hoặc điều kiện được xem của người phụ trách đúng hồ sơ. Cần kiểm tra hai lớp quyền riêng.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "số điện thoại",
+      "quyền xem tất cả"
+    ],
+    "alternativeQuestionsVi": [
+      "Được xem toàn bộ khách nhưng SĐT bị che thì thiếu quyền gì?",
+      "Quyền xem tất cả khách hàng có đồng nghĩa xem email nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8525",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Người liên quan hoặc được chia sẻ khách hàng có mặc nhiên xem được email và điện thoại bị bảo mật không?",
+    "answerVi": "Không. Việc là người liên quan hoặc được chia sẻ có thể giúp đáp ứng phạm vi xem hồ sơ, nhưng quyền đọc dữ liệu nhạy cảm có điều kiện riêng. Ngoại lệ người phụ trách chỉ xét người phụ trách thực tế của đúng hồ sơ theo cấu hình, không áp dụng cho mọi người liên quan. Kiểm tra quyền đọc trường nhạy cảm của người được chia sẻ.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "chia sẻ",
+      "người liên quan"
+    ],
+    "alternativeQuestionsVi": [
+      "Chia sẻ khách hàng xong mà số điện thoại vẫn có dấu sao có phải sai quyền không?",
+      "Người liên quan khách có mặc định được xem toàn bộ dữ liệu nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8526",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Trưởng phòng hoặc quản lý cấp trên có tự được đọc số điện thoại và email nhạy cảm của mọi khách cấp dưới không?",
+    "answerVi": "Không mặc định. Quyền cấp trên hoặc phòng ban có thể ảnh hưởng phạm vi hồ sơ, nhưng không thay quyền đọc dữ liệu nhạy cảm. Cài đặt cho người phụ trách xem chỉ áp dụng khi chính người đang xem là người phụ trách của hồ sơ. Nếu mở được khách mà trường bị che, cần đối chiếu quyền đọc và người phụ trách thực tế.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "phòng ban",
+      "cấp trên"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật SĐT khách có ngoại lệ trưởng phòng được xem luôn không?",
+      "Quản lý xem được hồ sơ của cấp dưới sao không xem được email khách?"
+    ]
+  },
+  {
+    "id": "vi-8527",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Tôi có quyền sửa hồ sơ và quyền đọc dữ liệu nhạy cảm nhưng không sửa được email khách hàng, tại sao?",
+    "answerVi": "Quyền sửa khách hàng là điều kiện ở cấp hồ sơ, còn quyền chỉnh sửa trường nhạy cảm là điều kiện riêng. Có thể đọc giá trị nhưng không được sửa nếu chỉ được cấp quyền đọc trường. Với hồ sơ đã có, màn hình có thể khóa ô nhạy cảm và bước lưu vẫn kiểm tra quyền; nhờ quản trị đối chiếu quyền sửa trường thay vì đổi qua cách khác.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "email",
+      "quyền sửa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao email bảo mật nhìn được nhưng ô sửa bị khóa?",
+      "Có quyền xem dữ liệu nhạy cảm có đủ sửa trường dữ liệu nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8528",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật số điện thoại trong Getfly hiển thị dấu sao nhưng vẫn còn một phần số có phải dữ liệu đã bị mất không?",
+    "answerVi": "Không. Với trường số điện thoại khách hoặc liên hệ được đánh dấu nhạy cảm và người xem không có quyền đọc, giá trị trả để hiển thị có thể được che bằng dấu sao, chỉ còn phần cuối. Đây là biểu diễn bảo vệ chứ không làm mất dữ liệu gốc. Không dùng giá trị đang che để sửa hoặc điền lại dữ liệu.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "điện thoại",
+      "che dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn số điện thoại khách mà vẫn còn vài chữ số cuối là gì?",
+      "Điện thoại thành dấu sao trong danh sách khách hàng có bị xóa số thật không?"
+    ]
+  },
+  {
+    "id": "vi-8529",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật email khách hàng và bảo mật số điện thoại có cùng cách hiển thị không?",
+    "answerVi": "Trong xử lý dữ liệu nhạy cảm của khách hàng, cả email và số điện thoại của hồ sơ hoặc người liên hệ có cơ chế che một phần bằng dấu sao. Các trường nhạy cảm khác thường được che toàn bộ. Không phải mọi trường tự động bị che; phải đối chiếu đánh dấu trường và quyền đọc thực tế.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "email",
+      "che dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Email bị dấu sao còn phần cuối khác gì SĐT bị ẩn trong CRM?",
+      "Getfly che email nhạy cảm hay bỏ hẳn cột email?"
+    ]
+  },
+  {
+    "id": "vi-8530",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể bảo mật dữ liệu tùy chỉnh của khách hàng chứ không chỉ số điện thoại và email không?",
+    "answerVi": "Có thể với trường tùy chỉnh thuộc phân hệ Khách hàng được phép cấu hình nhạy cảm khi tính năng bảo vệ tương ứng đang dùng. Hệ thống còn xử lý quyền đọc cả giá trị trường bổ sung và quyền cập nhật khi sửa hồ sơ. Tùy loại trường, giá trị bị che có thể không hiện dạng thông thường; không mặc định mọi mô-đun đều hỗ trợ.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "trường tùy chỉnh",
+      "dữ liệu bổ sung"
+    ],
+    "alternativeQuestionsVi": [
+      "Trường bổ sung do doanh nghiệp tạo có ẩn dữ liệu nhạy cảm được không?",
+      "Đánh dấu nhạy cảm một thuộc tính tự thêm trong khách hàng có tác dụng không?"
+    ]
+  },
+  {
+    "id": "vi-8531",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn che số điện thoại liên hệ, đánh dấu nhạy cảm điện thoại khách hàng có đủ không?",
+    "answerVi": "Điện thoại của hồ sơ khách và điện thoại người liên hệ là các trường khác nhau. Kiểm tra định nghĩa trường điện thoại liên hệ và đánh dấu nhạy cảm tương ứng, cũng như trường điện thoại của khách hàng nếu cần bảo vệ cả hai. Các thông tin email liên hệ, chức danh, xưng hô, ngày sinh và giới tính cũng có quy tắc trường liên hệ riêng trong hồ sơ.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "liên hệ",
+      "điện thoại"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật điện thoại công ty nhưng số của người liên hệ vẫn hiện, phải kiểm tra cấu hình nào?",
+      "Ẩn số điện thoại người liên hệ có dùng đúng trường điện thoại khách hàng không?"
+    ]
+  },
+  {
+    "id": "vi-8532",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Có thể sửa thông tin không nhạy cảm trên một hồ sơ có điện thoại đang bị che mà không ghi đè số điện thoại gốc không?",
+    "answerVi": "Có thể nếu có quyền sửa hồ sơ và trường cần sửa. Trong luồng cập nhật thông thường đã rà, các giá trị nhạy cảm không được phép sửa bị bỏ khỏi phần cập nhật, còn trường hợp lệ khác vẫn tiếp tục kiểm tra và lưu. Không tự nhập lại dấu sao vào trường điện thoại để thay dữ liệu; nếu phát hiện dữ liệu gốc đổi bất thường hãy chuyển hỗ trợ đối soát.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "cập nhật",
+      "dữ liệu gốc"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu địa chỉ trong hồ sơ có SĐT bị che liệu có làm mất số gốc?",
+      "Sửa trường thường khi không có quyền sửa trường nhạy cảm có làm dấu sao ghi vào dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-8533",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu nhập cập nhật dữ liệu khách hàng mà điện thoại và email liên hệ đã được đánh dấu nhạy cảm thì trường liên hệ cũ có được bảo toàn không?",
+    "answerVi": "Luồng nhập cập nhật có kiểm tra quyền sửa nhạy cảm theo hồ sơ trước khi thay đổi. Với thông tin nhạy cảm đã có của liên hệ, hệ thống chuẩn bị bỏ dữ liệu không được phép ghi đè; các thông tin được phép của cùng bản ghi vẫn có thể được cập nhật khi đạt các kiểm tra khác. Đối soát cảnh báo nhập và dữ liệu với người có quyền; không dùng nhập tệp để thay thế quyền cập nhật.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "import",
+      "liên hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Tệp Excel có liên hệ đã che số và email thì nhập lại có ghi đè dữ liệu cũ không?",
+      "Import thông tin thường của liên hệ có phải bỏ cả dòng đang bảo mật không?"
+    ]
+  },
+  {
+    "id": "vi-8534",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tìm kiếm khách hàng có trường thông tin bảo mật được và đọc giá trị đầy đủ có phải cùng một quyền không?",
+    "answerVi": "Không. Tìm kiếm danh sách khách hàng thông thường kiểm tra quyền truy cập và phạm vi bản ghi; bước đưa giá trị ra màn hình còn kiểm tra quyền đọc dữ liệu nhạy cảm. Vì vậy kết quả tìm có thể hiện hồ sơ được phép xem nhưng vẫn che thông tin. Không dùng tìm kiếm hay bộ lọc để tái dựng thông tin bị che. Hành vi tìm theo từng trường và các kênh khác cần kiểm thử có quyền hợp lệ.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "tìm kiếm",
+      "lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Không xem được số điện thoại thì tìm khách có làm hiện luôn số thật không?",
+      "Quyền dùng bộ lọc khách và quyền đọc dữ liệu nhạy cảm khác nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8535",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Kiểm tra trùng khách hàng có cấp quyền xem dữ liệu đang bị bảo mật không?",
+    "answerVi": "Không mặc nhiên. Chống trùng là kiểm tra tính nhất quán dữ liệu khi tạo, sửa hoặc nhập hồ sơ; bảo mật là kiểm soát người dùng được truy cập và xem/sửa thông tin. Có cảnh báo trùng không phải bằng chứng người dùng có quyền đọc giá trị gốc hoặc mở mọi hồ sơ liên quan. Không dùng chức năng chống trùng để tra thông tin bị hạn chế.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "chống trùng",
+      "quyền xem"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo trùng SĐT khách có nghĩa được xem số bảo mật không?",
+      "Bảo mật thông tin và kiểm tra dữ liệu trùng có cùng quyền không?"
+    ]
+  },
+  {
+    "id": "vi-8536",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao chuyển khách thông thường sang riêng tư có thể làm một số người liên quan trước đây không còn xem được?",
+    "answerVi": "Khi hồ sơ chuyển sang riêng tư, luồng cập nhật được rà thiết lập lại danh sách liên quan, ưu tiên người phụ trách; người tạo chỉ được giữ nếu cấu hình cho người tạo xem đang áp dụng. Các người liên quan trước đó không mặc định giữ quyền. Người quản trị có thẩm quyền cần kiểm tra lại danh sách và mục đích chia sẻ sau chuyển.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "riêng tư",
+      "người liên quan"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật bảo mật khách hàng trên hồ sơ đang chia sẻ có giữ tất cả người xem cũ không?",
+      "Chuyển sang khách riêng tư làm người xem cũ không mở được hồ sơ vì sao?"
+    ]
+  },
+  {
+    "id": "vi-8537",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Người tạo khách hàng riêng tư khác người phụ trách thì có mặc định được xem khách đó không?",
+    "answerVi": "Không mặc định chỉ vì đã tạo. Danh sách liên quan khi tạo khách riêng tư có người phụ trách; người tạo được bổ sung nếu cấu hình cho phép người tạo xem khách hàng đang bật. Nếu có quyền vào hồ sơ, quyền đọc và sửa trường nhạy cảm vẫn được xét riêng. Không coi người tạo là người phụ trách.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "người tạo",
+      "riêng tư"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo hồ sơ bảo mật giao người khác phụ trách thì người tạo còn xem được không?",
+      "Người tạo khách riêng tư có luôn nằm trong danh sách người liên quan không?"
+    ]
+  },
+  {
+    "id": "vi-8538",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Chuyển người phụ trách khách có làm thay đổi quyền đọc dữ liệu nhạy cảm không?",
+    "answerVi": "Có thể. Điều kiện cho người phụ trách đọc được xét theo người phụ trách hiện tại của đúng hồ sơ nếu cài đặt tương ứng đang bật. Người cũ không mặc nhiên giữ ngoại lệ qua vai trò; quyền đọc được cấp trực tiếp vẫn phải kiểm tra riêng. Với khách riêng tư, phạm vi người liên quan còn thay đổi khi chuyển phụ trách. Kiểm tra hai lớp quyền sau khi bàn giao.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "chuyển phụ trách",
+      "người phụ trách"
+    ],
+    "alternativeQuestionsVi": [
+      "Bàn giao khách rồi sao nhân viên cũ không còn được xem email bảo mật?",
+      "Đổi người phụ trách có cập nhật điều kiện đọc SĐT nhạy cảm của khách không?"
+    ]
+  },
+  {
+    "id": "vi-8539",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Có phải quyền xuất Excel khách hàng đồng nghĩa quyền đọc toàn bộ dữ liệu nhạy cảm trong file không?",
+    "answerVi": "Không. Xuất khách hàng kiểm tra quyền xuất riêng và phạm vi hồ sơ; phần đọc trường trên hồ sơ có quy tắc che nhạy cảm của người dùng. Chưa xác minh tất cả mẫu xuất, dòng liên hệ và phiên bản vận hành áp dụng nhất quán. Không coi file xuất là cách lấy thông tin bị che. Nếu phát hiện file hiện giá trị đã bị bảo vệ, ngừng chia sẻ file và nhờ quản trị kiểm tra.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "export",
+      "Excel"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật số điện thoại có cần kiểm tra thêm khi xuất Excel khách hàng không?",
+      "Có quyền tải khách hàng thì quyền đọc trường bảo mật có được mở hết không?"
+    ]
+  },
+  {
+    "id": "vi-8540",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bật hoặc tắt đánh dấu nhạy cảm có phải là mã hóa và giải mã dữ liệu khách hàng không?",
+    "answerVi": "Không. Luồng được xác minh đánh dấu trường, kiểm tra quyền và tạo giá trị che khi đọc; khi người thiếu quyền cập nhật, bước lưu có kiểm tra hoặc bỏ qua trường đó. Điều này khác mã hóa dữ liệu lưu trữ. Không có bằng chứng ở nhánh nghiệp vụ này rằng bật/tắt đánh dấu thực hiện chuyển đổi hoặc xóa toàn bộ dữ liệu gốc.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "mã hóa",
+      "dữ liệu gốc"
+    ],
+    "alternativeQuestionsVi": [
+      "Che dữ liệu khách bằng dấu sao có phải mã hóa toàn bộ số điện thoại trong cơ sở dữ liệu?",
+      "Tắt bảo mật một trường có phải khôi phục dữ liệu đã xóa không?"
+    ]
+  },
+  {
+    "id": "vi-8541",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu quyền nhạy cảm bị thu hồi hoặc thay đổi ngay khi người dùng đang mở hồ sơ thì có đảm bảo lập tức biến mất trên mọi màn hình không?",
+    "answerVi": "Chưa đủ bằng chứng để cam kết hiệu lực tức thì ở mọi phiên hoặc bộ nhớ tạm. Các thao tác đọc và cập nhật hồ sơ thường qua kiểm tra quyền, nhưng phải kiểm thử việc cấu hình thay đổi trong khi màn hình đang mở. Quản trị cần kiểm tra bằng tài khoản thử được cấp quyền phù hợp, yêu cầu người dùng ngừng sử dụng bản dữ liệu cũ và báo hỗ trợ nếu còn hiển thị ngoài quyền.",
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "dữ liệu nhạy cảm",
+      "thu hồi quyền",
+      "phiên làm việc"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu hồi quyền xem số điện thoại có chắc chắn che ngay ở tab đã mở trước đó không?",
+      "Đổi cấu hình bảo mật khách hàng có tác dụng lập tức ở phiên cũ không?"
+    ]
+  },
+  {
+    "id": "vi-8542",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền truy cập đơn hàng bán thì có mặc nhiên được đọc các trường đơn bán đã đánh dấu nhạy cảm không?",
+    "answerVi": "Không. Quyền truy cập chứng từ, phạm vi xem bản ghi và quyền đọc dữ liệu nhạy cảm của đơn bán là các điều kiện riêng. Khi chế độ bảo mật đang áp dụng, trường được đánh dấu có thể bị che nếu người xem không thuộc nhóm được phép đọc. Nhờ quản trị viên kiểm tra quyền và cấu hình của chính đơn.",
+    "alternativeQuestionsVi": [
+      "Xem được đơn mà không thấy tiền nhạy cảm có phải lỗi quyền truy cập đơn?",
+      "Quyền truy cập đơn hàng có thay quyền xem dữ liệu nhạy cảm không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "đơn bán",
+      "phạm vi"
+    ]
+  },
+  {
+    "id": "vi-8543",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền bảo mật thông tin khách hàng thì được xem mọi dữ liệu nhạy cảm trên đơn bán không?",
+    "answerVi": "Không suy ra. Quyền đọc dữ liệu nhạy cảm của khách hàng và của đơn bán được kiểm tra theo đối tượng tương ứng. Người dùng còn phải được phép truy cập chính chứng từ. Rà riêng quyền dữ liệu nhạy cảm Đơn hàng và quyền Khách hàng; không cấp rộng chỉ để xử lý một trường bị che.",
+    "alternativeQuestionsVi": [
+      "Quyền xem thông tin khách có mở số tiền nhạy cảm của đơn không?",
+      "Có cần kiểm tra riêng quyền nhạy cảm đơn bán với khách hàng?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "đơn bán",
+      "khách hàng"
+    ]
+  },
+  {
+    "id": "vi-8544",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Người được giao thực hiện đơn bán có tự được đọc thông tin nhạy cảm trên đơn do mình phụ trách không?",
+    "answerVi": "Không mặc nhiên. Ngoại lệ từ cài đặt người phụ trách khách hàng xét người quản lý của hồ sơ khách gắn đơn, chứ không phải chỉ ai được giao thực hiện đơn. Kiểm tra quyền đọc dữ liệu nhạy cảm Đơn hàng và phân công khách hàng.",
+    "alternativeQuestionsVi": [
+      "Người thực hiện đơn khác người phụ trách khách có đọc tiền nhạy cảm được không?",
+      "Được giao thực hiện đơn có thay quyền xem dữ liệu nhạy cảm không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "người phụ trách",
+      "người thực hiện đơn"
+    ]
+  },
+  {
+    "id": "vi-8545",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Tại sao nhân viên được phép sửa đơn bán nhưng có ô tiền nhìn được mà vẫn bị khóa không cho nhập?",
+    "answerVi": "Màn sửa phân biệt quyền đọc và cập nhật dữ liệu nhạy cảm. Với trường được đánh dấu, người có quyền đọc nhưng chưa có quyền cập nhật sẽ xem được giá trị nhưng ô bị vô hiệu hóa. Quyền sửa đơn thông thường không tự thay quyền cập nhật trường nhạy cảm.",
+    "alternativeQuestionsVi": [
+      "Đọc được chiết khấu nhưng không chỉnh vì bảo mật đơn bán?",
+      "Xem được dữ liệu nhạy cảm mà ô nhập bị khóa khi sửa đơn?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "sửa đơn",
+      "chỉ đọc"
+    ]
+  },
+  {
+    "id": "vi-8546",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi sửa đơn bán, trường nhạy cảm bị che và ô không cho nhập thì có nên điền số 0 hoặc xóa giá trị cũ không?",
+    "answerVi": "Không. Đó là trạng thái hạn chế quyền đọc của ô được bảo vệ; màn sửa hiển thị dấu che và khóa nhập, không phải giá trị gốc bằng 0 hay bị xóa. Nhờ người được cấp quyền kiểm tra trực tiếp hoặc yêu cầu quản trị viên điều chỉnh quyền phù hợp.",
+    "alternativeQuestionsVi": [
+      "Ô tiền đơn bán có sao và không chỉnh được thì có phải giá trị rỗng?",
+      "Làm gì khi màn chỉnh sửa hiện giá nhạy cảm bị che?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "sửa đơn",
+      "dấu sao"
+    ]
+  },
+  {
+    "id": "vi-8547",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Bảo mật thông tin đơn bán có thể áp dụng riêng dòng sản phẩm chứ không chỉ tổng tiền đơn không?",
+    "answerVi": "Có phần bảo vệ riêng cho Chi tiết đơn bán. Trường được đánh dấu của dòng hàng được xét theo quyền bảo mật đơn hàng; một trường đầu chứng từ không thay cấu hình của tất cả trường dòng hàng. Quản trị viên cần rà cả hai phần Đơn bán và Chi tiết đơn bán.",
+    "alternativeQuestionsVi": [
+      "Có thể bảo vệ dữ liệu nhạy cảm ở dòng sản phẩm trên đơn bán không?",
+      "Đánh dấu trường đơn bán có áp dụng cả chi tiết hàng không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "chi tiết đơn bán",
+      "dòng hàng"
+    ]
+  },
+  {
+    "id": "vi-8548",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Những trường nào trên màn sửa dòng hàng của đơn bán có trạng thái chỉ đọc hoặc bị che khi bảo mật được bật?",
+    "answerVi": "Màn sửa có xử lý cho đơn giá, mã và tên sản phẩm, tỷ lệ giảm giá, tiền chiết khấu, VAT và thành tiền ở dòng hàng khi trường tương ứng được đánh dấu nhạy cảm và quyền không đủ. Không mặc định mọi trường đều đang được đánh dấu tại doanh nghiệp.",
+    "alternativeQuestionsVi": [
+      "Bảo mật đơn bán có áp dụng mã sản phẩm và tên hàng không?",
+      "Các ô giá bán và chiết khấu dòng hàng có hỗ trợ dữ liệu nhạy cảm không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "đơn giá",
+      "mã sản phẩm",
+      "chiết khấu"
+    ]
+  },
+  {
+    "id": "vi-8549",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Phí vận chuyển, phí lắp đặt, chiết khấu và VAT cấp đơn có thể có trạng thái bị khóa vì bảo mật không?",
+    "answerVi": "Có. Màn sửa đơn có xử lý bảo mật cho nhóm phí vận chuyển, chiết khấu, thuế và phí lắp đặt, gồm trường tỷ lệ hoặc số tiền tương ứng. Nếu chúng được đánh dấu nhạy cảm và thiếu quyền, giao diện có thể che hoặc khóa chỉnh sửa. Kiểm tra cấu hình trường cụ thể thay vì suy từ tên trường.",
+    "alternativeQuestionsVi": [
+      "Các ô phí giao hàng và thuế cấp đơn bán có cơ chế che tiền không?",
+      "Bảo mật thông tin có khóa khoản lắp đặt hoặc chiết khấu cuối đơn không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "phí giao hàng",
+      "VAT",
+      "chiết khấu"
+    ]
+  },
+  {
+    "id": "vi-8550",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Đơn bán dùng nhiều biến thể cùng sản phẩm, thông tin nhạy cảm của từng biến thể có cần xét không?",
+    "answerVi": "Có. Dữ liệu chi tiết biến thể của dòng hàng cũng được rà theo cấu hình trường nhạy cảm của Chi tiết đơn bán khi người xem thiếu điều kiện đọc. Quản trị viên nên kiểm tra phạm vi của cả dòng sản phẩm và các biến thể, không chỉ tổng đơn.",
+    "alternativeQuestionsVi": [
+      "Bảo mật giá ở dòng biến thể được xét riêng không?",
+      "Đơn bán có màu và kích cỡ thì dữ liệu nhạy cảm chi tiết vẫn áp dụng chứ?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "biến thể",
+      "chi tiết đơn bán"
+    ]
+  },
+  {
+    "id": "vi-8551",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Cài đặt",
+    "questionVi": "Trường bổ sung của đơn bán có tham gia cơ chế bảo mật thông tin không?",
+    "answerVi": "Có thể, nếu trường hợp lệ thuộc nhóm dữ liệu nhạy cảm được cấu hình cho đơn bán. Khi người xem thiếu quyền đọc, trường bổ sung được đánh dấu sẽ đi qua cơ chế bảo vệ. Không kết luận tất cả trường tự tạo đều nhạy cảm theo mặc định.",
+    "alternativeQuestionsVi": [
+      "Bảo mật thông tin có mở rộng sang custom field trên đơn bán không?",
+      "Tạo trường bổ sung đơn hàng có tự che không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "trường bổ sung",
+      "custom field"
+    ]
+  },
+  {
+    "id": "vi-8552",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tab Đơn hàng ở chi tiết khách hàng chỉ còn tổng số đơn, vì sao mất các ô tổng số tiền?",
+    "answerVi": "Khi bảo mật thông tin áp dụng cho tổng tiền khách được bảo vệ, CRM có thể chỉ giữ số lượng đơn nếu người mở thiếu quyền đọc dữ liệu nhạy cảm tương ứng. Không suy ra doanh số bằng 0. Kiểm tra cấu hình trường tổng tiền trên hồ sơ khách, quyền đơn hàng và người phụ trách khách với quản trị viên.",
+    "alternativeQuestionsVi": [
+      "Chi tiết khách chỉ hiện số đơn không hiện tổng doanh số do bảo mật?",
+      "Tổng đã thanh toán và còn lại trong tab Đơn hàng biến mất vì sao?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "chi tiết khách hàng",
+      "tổng tiền"
+    ]
+  },
+  {
+    "id": "vi-8553",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao cột tổng chiết khấu hoặc tổng VAT của danh sách đơn bán hiển thị dấu sao dù vẫn xem được danh sách?",
+    "answerVi": "Các tổng chiết khấu và thuế có thể đi qua quyền đọc dữ liệu nhạy cảm Đơn hàng nếu trường tương ứng được đánh dấu. Phạm vi xem danh sách không tự cấp quyền xem chỉ số được che; không nhập số 0 để thay cho kết quả bị giới hạn. Nhờ quản trị viên đối chiếu quyền đọc tổng hợp.",
+    "alternativeQuestionsVi": [
+      "Tổng giảm giá cuối bảng đơn bị che nhưng vẫn có các dòng đơn?",
+      "Bảo mật thông tin có áp dụng tổng VAT trên danh sách đơn bán không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "tổng hợp",
+      "VAT",
+      "chiết khấu"
+    ]
+  },
+  {
+    "id": "vi-8554",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Lợi nhuận trên đơn bán và lợi nhuận của từng dòng hàng không hiển thị dù có quyền xem doanh thu, phải kiểm tra gì?",
+    "answerVi": "Getfly xét quyền xem lợi nhuận đơn bán riêng, gồm chỉ số lợi nhuận ở đơn và dòng hàng. Giá trị không hiển thị do quyền không đủ không có nghĩa lợi nhuận bằng 0. Yêu cầu quản trị viên kiểm tra quyền xem lợi nhuận và bảo mật trường phù hợp.",
+    "alternativeQuestionsVi": [
+      "Quyền xem tổng tiền đơn có mặc nhiên cho xem lợi nhuận sản phẩm?",
+      "Lợi nhuận đơn và dòng hàng bị ẩn thì kiểm tra quyền nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "lợi nhuận",
+      "doanh thu"
+    ]
+  },
+  {
+    "id": "vi-8555",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem lợi nhuận đơn bán thì có tự được chỉnh phân bổ doanh thu trên đơn không?",
+    "answerVi": "Không suy ra. Thao tác cập nhật phân bổ doanh thu có quyền riêng và điều kiện đối với đơn, trong khi xem lợi nhuận dùng quyền xem chỉ số. Người quản trị cần cấp đúng chức năng cần dùng, không đổi quyền xem để thay cho quyền cập nhật phân bổ.",
+    "alternativeQuestionsVi": [
+      "Xem lợi nhuận có cho phép sửa người nhận phân bổ doanh thu không?",
+      "Quyền xem lợi nhuận và quyền phân bổ doanh thu có khác nhau?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "lợi nhuận",
+      "phân bổ doanh thu"
+    ]
+  },
+  {
+    "id": "vi-8556",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xuất báo giá thì có thể xuất kèm hợp đồng bán hoặc đơn bán phát sinh từ báo giá đó không?",
+    "answerVi": "Không mặc nhiên. Xuất báo giá, xuất hợp đồng bán và xuất đơn bán được kiểm tra quyền xuất riêng của từng loại chứng từ; quan hệ nguồn không chuyển quyền. Kiểm tra phạm vi và quyền của đối tượng đích trước khi xử lý dữ liệu.",
+    "alternativeQuestionsVi": [
+      "Quyền xuất báo giá có dùng chung cho hợp đồng và đơn hàng không?",
+      "Báo giá thành đơn thì nhân viên có tự được xuất đơn không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "xuất dữ liệu",
+      "báo giá",
+      "hợp đồng"
+    ]
+  },
+  {
+    "id": "vi-8557",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Một nhân viên được xuất hợp đồng bán nhưng không được xuất hợp đồng mua, hai chức năng có quyền tách nhau không?",
+    "answerVi": "Có. Hợp đồng bán và hợp đồng mua có quyền xuất riêng. Công việc với một loại hợp đồng không tự cấp quyền tải loại khác. Quản trị viên nên rà quyền theo từng nguồn chứng từ cùng phạm vi dữ liệu thực tế.",
+    "alternativeQuestionsVi": [
+      "Xuất hợp đồng mua và bán dùng chung quyền tải dữ liệu không?",
+      "Quyền xuất hợp đồng bán có mở xuất hợp đồng mua không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "hợp đồng bán",
+      "hợp đồng mua",
+      "xuất dữ liệu"
+    ]
+  },
+  {
+    "id": "vi-8558",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Đã xem được lịch sử thanh toán đơn bán nhưng không tải được Excel lịch sử, phải cấp quyền nào?",
+    "answerVi": "Mở lịch sử dùng quyền truy cập đơn bán; xuất danh sách lịch sử kiểm tra quyền xuất/tải dữ liệu đơn bán riêng. Việc xuất vẫn cần tuân thủ phạm vi dữ liệu và chính sách bảo mật của doanh nghiệp. Không xem quyền tải là quyền đọc các trường được bảo vệ.",
+    "alternativeQuestionsVi": [
+      "Xem được danh sách thu tiền không tải được excel phải rà quyền gì?",
+      "Quyền xem lịch sử thanh toán có thay quyền xuất lịch sử không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "lịch sử thanh toán",
+      "Excel",
+      "xuất dữ liệu"
+    ]
+  },
+  {
+    "id": "vi-8559",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên được quyền xem lịch sử thu tiền có mặc nhiên được quyền nhập file ghi nhận thanh toán không?",
+    "answerVi": "Không. Kiểm tra tệp nhập khoản thu đơn bán yêu cầu quyền thanh toán đơn bán, khác với quyền truy cập lịch sử. Ngay cả khi qua bước kiểm tra tệp, vẫn phải đảm bảo chứng từ và các điều kiện ghi nhận khoản thu đúng.",
+    "alternativeQuestionsVi": [
+      "Chỉ có quyền xem lịch sử thu tiền thì nhập khoản thu từ Excel được không?",
+      "Quyền kiểm tra tệp nhập thanh toán có giống quyền xem lịch sử không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "import",
+      "thanh toán",
+      "lịch sử"
+    ]
+  },
+  {
+    "id": "vi-8560",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền xem hợp đồng nhưng không có quyền xuất danh sách hợp đồng có phải cấu hình sai không?",
+    "answerVi": "Không nhất thiết. Quyền truy cập và quyền xuất được phân biệt trên cả hợp đồng mua và bán. Thiết lập theo trách nhiệm công việc để người chỉ cần đọc không mặc nhiên được tải hàng loạt. Nếu cần xuất, đề nghị cấp đúng quyền loại hợp đồng và đúng phạm vi.",
+    "alternativeQuestionsVi": [
+      "Quyền đọc hợp đồng khác quyền tải hàng loạt như thế nào?",
+      "Vào được danh sách hợp đồng nhưng không xuất Excel có phải lỗi không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "hợp đồng",
+      "quyền xuất"
+    ]
+  },
+  {
+    "id": "vi-8561",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có nên coi quy tắc che dữ liệu nhạy cảm của đơn bán là bảo đảm tương tự cho báo giá, hợp đồng và mẫu in không?",
+    "answerVi": "Không. Báo giá, hợp đồng, đơn bán và đầu ra in/xuất có luồng phân quyền riêng. Việc che được một trường trên một màn chưa xác nhận tự động mọi đầu ra khác cũng giống vậy. Chỉ chia sẻ tài liệu khi người nhận được phép; nếu thấy khác biệt, báo quản trị viên để kiểm tra trong môi trường được phép.",
+    "alternativeQuestionsVi": [
+      "Bảo mật đơn hàng có tự áp dụng giống hệt ở báo giá và hợp đồng không?",
+      "Ẩn tiền tại màn đơn có đủ để kết luận cả file và bản in được bảo vệ không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "báo giá",
+      "hợp đồng",
+      "mẫu in",
+      "xuất dữ liệu"
+    ]
+  },
+  {
+    "id": "vi-8562",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Phân quyền",
+    "questionVi": "Chiến dịch bật Ẩn thông tin cơ hội, người có quyền Xem tất cả cơ hội có được nhìn đầy đủ số điện thoại và email không?",
+    "answerVi": "Không chỉ nhờ quyền Xem tất cả. Thiết lập riêng của chiến dịch che email, số điện thoại và ảnh thu nhỏ khách đối với người không phải người phụ trách chiến dịch hoặc người nhận chính cơ hội. Nếu thuộc hai vai trò đó, vẫn cần xét bảo mật trường dữ liệu của hồ sơ khách. Quyền xem danh sách và quyền xem giá trị đầy đủ là hai lớp khác nhau.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Chiến dịch và cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật thông tin cơ hội với người được quyền xem tất cả",
+      "Được xem mọi cơ hội nhưng điện thoại email khách vẫn bị che vì sao?"
+    ]
+  },
+  {
+    "id": "vi-8563",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chuyển người nhận cơ hội trong chiến dịch có Ẩn thông tin cơ hội thì quyền xem thông tin có thay đổi không?",
+    "answerVi": "Có thể thay đổi theo vai trò trên bản ghi đang xem. Thiết lập Ẩn thông tin cơ hội đối chiếu người phụ trách chiến dịch và người nhận cơ hội hiện tại. Khi đổi người nhận, đánh giá lại lớp ẩn của chiến dịch; quyền xem trường nhạy cảm của khách hàng vẫn là lớp riêng. Không tự suy người nhận cũ hay người mới được xem toàn bộ thông tin.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Chiến dịch và cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi người nhận cơ hội làm bảo mật điện thoại email đổi theo ai",
+      "Chiến dịch ẩn thông tin, phân công lại cơ hội ảnh hưởng quyền xem thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8564",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Phân quyền",
+    "questionVi": "Đã được xem cơ hội nhưng đang bị Ẩn thông tin cơ hội, có được sao chép cơ hội không?",
+    "answerVi": "Luồng sao chép cơ hội có kiểm tra điều kiện ẩn riêng: nếu thông tin cơ hội bị ẩn đối với người đang xem, sao chép không được phép. Điều kiện truy cập chiến dịch và các kiểm tra sao chép khác vẫn áp dụng. Nhờ quản trị kiểm tra vai trò được giao và thiết lập chiến dịch thay vì dùng sao chép để lấy dữ liệu.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Chiến dịch và cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền xem nhưng không sao chép được cơ hội vì bảo mật",
+      "Bảo mật ẩn thông tin chiến dịch có chặn nhân bản opportunity?"
+    ]
+  },
+  {
+    "id": "vi-8565",
+    "moduleNameVi": "Chiến dịch và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ẩn thông tin cơ hội và đánh dấu trường dữ liệu nhạy cảm của khách có thay thế nhau không?",
+    "answerVi": "Không. Ẩn thông tin cơ hội là thiết lập của từng chiến dịch. Bảo mật trường khách hàng theo cấu hình trường và quyền đọc của người xem; nó vẫn được kiểm tra kể cả khi lớp ẩn của chiến dịch không áp dụng. Vì vậy tắt Ẩn thông tin cơ hội không phải cấp lại quyền xem đầy đủ dữ liệu nhạy cảm.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Chiến dịch và cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt ẩn thông tin cơ hội có bỏ bảo mật số điện thoại khách không",
+      "Bảo mật theo chiến dịch và bảo mật dữ liệu nhạy cảm khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8566",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền sửa trường nhạy cảm của khách nhưng không có quyền xem trường đó, kết quả AutoFly có hiển thị giá trị cũ và mới không?",
+    "answerVi": "Không mặc định. Trong bản xem trước đề xuất sửa khách, hệ thống đánh giá quyền đọc trường nhạy cảm riêng với quyền sửa. Nếu trường bị hạn chế đọc, cả giá trị cũ và giá trị mới được che; không chỉ che giá trị đang có trên hồ sơ. Kiểm tra quyền đọc dữ liệu và quyết định của quản trị trước khi duyệt.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly người có quyền sửa chưa chắc được xem dữ liệu cũ mới nhạy cảm",
+      "Kết quả đề xuất tự động hóa bị che cả trước sau dù được chỉnh sửa hồ sơ?"
+    ]
+  },
+  {
+    "id": "vi-8567",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "AutoFly có che cả nhãn lựa chọn của trường tùy chỉnh nhạy cảm trong bản xem trước không?",
+    "answerVi": "Có thể. Với trường lựa chọn thuộc hồ sơ khách được đánh dấu nhạy cảm, phần xem trước dùng quyết định quyền đọc của trường; các giá trị cũ và mới bị che khi người xem bị hạn chế, thay vì hiển thị nhãn lựa chọn đầy đủ. Không coi danh sách lựa chọn là dữ liệu công khai chỉ vì không phải số điện thoại.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật trường dropdown của khách trên AutoFly có che nhãn không?",
+      "AutoFly trường kiểu chọn dữ liệu nhạy cảm có hiển thị nhãn giá trị?"
+    ]
+  },
+  {
+    "id": "vi-8568",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bật Đồng ý gửi dữ liệu lên AI trong AutoFly có cấp quyền cho nhân viên đọc thông tin khách hàng nhạy cảm không?",
+    "answerVi": "Không. Ô Đồng ý gửi dữ liệu lên AI là cấu hình về dữ liệu đầu vào cho bước AI; quyền xem các trường nhạy cảm của khách trong CRM và bản xem trước vẫn đánh giá riêng. Không xem sự đồng ý đó là cấp quyền đọc, sửa hoặc sao chép hồ sơ. Chỉ chọn những trường cần thiết và được tổ chức cho phép sử dụng.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng ý gửi dữ liệu lên AI không đồng nghĩa được xem số điện thoại bảo mật",
+      "Consent AI của AutoFly có bỏ phân quyền dữ liệu nhạy cảm không?"
+    ]
+  },
+  {
+    "id": "vi-8569",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Cài đặt",
+    "questionVi": "Không tích Đồng ý gửi dữ liệu lên AI thì màn chạy xem trước AutoFly cảnh báo gì?",
+    "answerVi": "Màn chạy xem trước có cảnh báo rằng chưa đồng ý gửi dữ liệu hệ thống lên AI, kết quả có thể không chính xác hoặc không có dữ liệu. Đây là cảnh báo của giao diện cùng lựa chọn được lưu trong cấu hình. Chưa có kiểm thử luồng truyền dữ liệu thực tế để kết luận toàn bộ thông tin ở mọi loại AutoFly đều được xử lý giống nhau. Không tích đồng ý chỉ để thử xem dữ liệu có lộ hay không.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly chưa đồng ý chuyển dữ liệu hệ thống lên AI có cảnh báo khi chạy thử?",
+      "Chế độ bảo mật dữ liệu AI không tích gửi thì kết quả preview thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8570",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Phân quyền",
+    "questionVi": "Cùng một đề xuất AutoFly, vì sao hai người duyệt có thể thấy thông tin khác nhau?",
+    "answerVi": "Phần xem trước dữ liệu nhạy cảm của hồ sơ khách đánh giá quyền đọc theo chính người đang xem và người phụ trách khách. Do đó hai người có vai trò quyền khác nhau có thể thấy mức che khác nhau, dù cùng đề xuất. Quyền được duyệt hành động không tự động cấp quyền xem dữ liệu nhạy cảm.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "Quản lý và nhân viên xem một kết quả AutoFly khác nội dung do bảo mật?",
+      "Cùng ai duyệt được nhưng một người không thấy dữ liệu cũ mới nhạy cảm?"
+    ]
+  },
+  {
+    "id": "vi-8571",
+    "moduleNameVi": "AutoFly trong Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kết quả AutoFly bị hạn chế ở một số trường khách hàng thì có phải hủy toàn bộ đề xuất không?",
+    "answerVi": "Không nhất thiết. Trong thẻ kết quả AutoFly trên hồ sơ khách, lựa chọn và lưu loại những dòng được đánh dấu hạn chế, còn dòng hợp lệ có thể được chọn riêng. Người thực hiện vẫn phải có quyền sửa hồ sơ và đáp ứng kiểm tra của thao tác lưu; việc nhìn thấy phần không hạn chế không trao quyền cho phần bị che.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "AutoFly trong Automation"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly một vài trường dữ liệu nhạy cảm bị khóa còn trường khác có lưu được?",
+      "Bảo mật tiết mục đề xuất sửa khách có làm toàn bộ kết quả không dùng được?"
+    ]
+  },
+  {
+    "id": "vi-8572",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Phân quyền",
+    "questionVi": "Không được xem số điện thoại khách hàng vì bảo mật thông tin thì còn gọi điện từ CRM được không?",
+    "answerVi": "Quyền thực hiện cuộc gọi và quyền nhìn thấy số đầy đủ là hai việc khác nhau. Giao diện gọi từ thông tin liên hệ đã rà có kiểm tra phân hệ Tổng đài và quyền thao tác gọi; không tự yêu cầu hiển thị số rõ. Một cuộc gọi được cấp phép có thể dùng thông tin liên hệ đã chọn mà không cấp quyền xem số. Còn phụ thuộc cấu hình tổng đài, tài khoản máy nhánh và phạm vi dữ liệu; không đảm bảo mọi nhà cung cấp có hành vi giống nhau.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tổng đài"
+    ],
+    "alternativeQuestionsVi": [
+      "Số điện thoại bị che vẫn gọi được không trong Getfly CRM",
+      "Ẩn điện thoại bảo mật có đồng nghĩa cấm nhân viên gọi khách?"
+    ]
+  },
+  {
+    "id": "vi-8573",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tổng đài đã bật nhưng bấm gọi khách báo không có quyền, có phải phải cấp quyền xem số điện thoại bị che không?",
+    "answerVi": "Không nên cấp quyền đọc dữ liệu nhạy cảm chỉ để xử lý lỗi gọi. Kiểm tra riêng quyền dùng/thêm cuộc gọi, trạng thái phân hệ Tổng đài, thiết lập máy nhánh và đối tượng được phép gọi. Bảo mật hiển thị không tự cấp quyền gọi, quyền gọi cũng không tự cấp quyền xem số đầy đủ.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tổng đài"
+    ],
+    "alternativeQuestionsVi": [
+      "Không có quyền gọi tổng đài dù xem được số điện thoại",
+      "Có số khách bị che, muốn gọi cần cấp quyền xem dữ liệu hay quyền tổng đài?"
+    ]
+  },
+  {
+    "id": "vi-8574",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao số điện thoại trên lịch sử cuộc gọi gắn khách hàng cũng bị che giống hồ sơ?",
+    "answerVi": "Thông tin số gọi của lượt gắn hồ sơ khách được tra theo quy tắc bảo mật trường điện thoại khách khi hiển thị, và các thông tin khách liên kết cũng được xử lý theo quyền của người xem. Mở được lịch sử cuộc gọi không đồng nghĩa được xem đầy đủ số khách. Kiểm tra cấu hình bảo mật của khách và quyền đọc trường thay vì sửa nhật ký.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tổng đài"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật số khách áp dụng cho nhật ký tổng đài không",
+      "Lịch sử cuộc gọi có che số khách theo quyền đọc dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-8575",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Phân quyền",
+    "questionVi": "Xuất Excel Danh sách cuộc gọi có được coi là cách bỏ bảo mật số điện thoại khách không?",
+    "answerVi": "Không. Luồng xuất danh sách cuộc gọi đã rà kiểm tra quyền Tổng đài, lấy thông tin theo người thực hiện và dùng các giá trị hiển thị được xử lý qua quy tắc dữ liệu. Cần bảo vệ tệp xuất và nhờ quản trị kiểm tra quyền đọc trường. Không dùng tệp xuất để cố lấy giá trị bị hạn chế; chưa kiểm thử tất cả trường và mọi cấu hình thực tế.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tổng đài"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất file tổng đài có bỏ che số điện thoại bảo mật không?",
+      "Excel lịch sử cuộc gọi có cần giữ quy tắc bảo mật tên và điện thoại khách?"
+    ]
+  },
+  {
+    "id": "vi-8576",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã gửi SMS Marketing thành công nhưng số người nhận trên nhật ký vẫn bị che có phải gửi sai số không?",
+    "answerVi": "Không thể kết luận sai số chỉ vì cột người nhận bị che. Với dòng SMS gắn hồ sơ khách, số hiển thị đánh giá bảo mật trường điện thoại khách. Trạng thái gửi và quyền xem điện thoại đầy đủ là riêng. Kiểm tra trạng thái gửi đã lưu; nếu cần xác nhận người nhận, nhờ người có quyền thực hiện đối soát theo quy trình.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tiếp thị qua tin nhắn"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật điện thoại có hiển thị dấu sao trong lịch sử SMS?",
+      "SMS đã gửi nhưng số nhận bị che có phải số đã bị thay bằng dấu sao?"
+    ]
+  },
+  {
+    "id": "vi-8577",
+    "moduleNameVi": "Tiếp thị qua tin nhắn",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên được tạo chiến dịch SMS nhưng không được xem số điện thoại đầy đủ, quyền nào quyết định việc tạo chiến dịch?",
+    "answerVi": "Thao tác tạo SMS Marketing kiểm tra quyền thêm SMS Marketing, dữ liệu hợp lệ và cấu hình nhà cung cấp đang hoạt động/được hỗ trợ. Đây là điều kiện riêng với quyền đọc trường điện thoại. Bị che số không tự chứng minh mất quyền tạo chiến dịch; đồng thời quyền tạo không tự trao quyền đọc số và không bảo đảm mọi lượt gửi thành công.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tiếp thị qua tin nhắn"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn số điện thoại khách hàng có tự tắt quyền tạo SMS Marketing?",
+      "Quyền gửi SMS và quyền đọc trường dữ liệu khách có khác nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8578",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao Email Marketing đã gửi thành công mà địa chỉ người nhận trong lịch sử Email bị che?",
+    "answerVi": "Địa chỉ người nhận gắn hồ sơ khách được hiển thị qua quy tắc bảo mật trường email của khách. Một bản ghi gửi thành công vẫn có thể bị che khi người xem không có quyền đọc đầy đủ trường này; không có nghĩa địa chỉ trên hồ sơ đã bị xóa. Nhờ người có quyền rà kết quả gửi khi cần, không dựa vào giá trị bị che để gửi lại.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Email tiếp thị"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhật ký email marketing che địa chỉ email khách dù đã gửi",
+      "Email người nhận trong lịch sử có áp dụng bảo mật thông tin khách hàng không?"
+    ]
+  },
+  {
+    "id": "vi-8579",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Phân quyền",
+    "questionVi": "Không được xem địa chỉ email khách đầy đủ vì bảo mật, có mặc nhiên bị cấm tạo Email Marketing không?",
+    "answerVi": "Không mặc nhiên. Tạo Email Marketing kiểm tra quyền thêm Email Marketing và dữ liệu chiến dịch hợp lệ riêng. Hệ thống còn xử lý danh sách người nhận theo nghiệp vụ gửi; không có quyền xem email đầy đủ không tự đồng nghĩa không có quyền tạo. Chỉ gửi đúng tập khách được phép; không suy việc gửi thành công hay toàn bộ trường email được mở cho người gửi chỉ từ quyền tạo.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Email tiếp thị"
+    ],
+    "alternativeQuestionsVi": [
+      "Che email khách hàng vẫn có quyền soạn chiến dịch email không",
+      "Bảo mật email khác quyền tạo Email Marketing thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8580",
+    "moduleNameVi": "ZNS",
+    "questionType": "Phân quyền",
+    "questionVi": "Số nhận tin ZNS trên lịch sử có phải luôn hiện đầy đủ vì là tin Zalo không?",
+    "answerVi": "Không. Trong lịch sử ZNS, số người nhận gắn khách hàng được xử lý theo bảo mật điện thoại khách, còn thông tin người liên hệ có quy tắc tương ứng. Quyền mở lịch sử ZNS không mặc định là quyền xem số điện thoại đầy đủ. Phân biệt loại đối tượng được gắn, quyền dữ liệu và trạng thái gửi.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "ZNS"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật số điện thoại có áp dụng trên lịch sử ZNS?",
+      "Nhật ký gửi Zalo ZNS bị che số người nhận phải kiểm tra đâu?"
+    ]
+  },
+  {
+    "id": "vi-8581",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhân viên được tiếp nhận ticket nhưng Số điện thoại khẩn cấp hoặc email liên hệ bị che, có phải lỗi tiếp nhận không?",
+    "answerVi": "Không mặc nhiên. Tên, thông tin liên hệ và số khẩn cấp của ticket có quy tắc bảo mật liên kết với khách/người liên hệ. Quyền làm nghiệp vụ tiếp nhận ticket không tự cấp quyền đọc các trường nhạy cảm. Kiểm tra quyền đọc trường liên hệ, người đang xem và khách được gắn trước khi kết luận lỗi hoặc thay đổi thông tin.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Yêu cầu hỗ trợ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket tiếp nhận xong nhưng che điện thoại khẩn cấp vì bảo mật",
+      "Bảo mật thông tin khách có áp dụng điện thoại email liên hệ trên yêu cầu hỗ trợ không?"
+    ]
+  },
+  {
+    "id": "vi-8582",
+    "moduleNameVi": "Tiếp nhận bảo hành",
+    "questionType": "Phân quyền",
+    "questionVi": "Thông tin tên, địa chỉ, điện thoại hay email của khách trên phiếu tiếp nhận bảo hành có nằm trong bảo mật dữ liệu khách hàng không?",
+    "answerVi": "Có ở các trường thông tin khách được liên kết trong phiếu tiếp nhận đã rà. Tên khách, địa chỉ, email và điện thoại khi hiển thị được đối chiếu quy tắc của trường khách tương ứng theo người xem. Quyền mở phiếu bảo hành không tự cấp quyền xem đầy đủ những trường nhạy cảm; không suy toàn bộ nội dung phiếu đều bị che.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Tiếp nhận bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật điện thoại email khách trên phiếu tiếp nhận bảo hành",
+      "Bảo mật khách hàng áp dụng cho địa chỉ tên trên phiếu bảo hành không?"
+    ]
+  },
+  {
+    "id": "vi-8583",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Phân quyền",
+    "questionVi": "Được xem điểm KPI v3 có đồng nghĩa được cấp quyền xem tất cả dữ liệu khách hàng nhạy cảm trong chứng từ nguồn không?",
+    "answerVi": "Không nên coi hai quyền là tương đương. Truy cập số liệu và mở chi tiết nguồn KPI có kiểm tra quyền truy cập kết quả của người đang được tính và loại chỉ tiêu có hỗ trợ xem nguồn. Chưa đủ bằng chứng về việc áp dụng bảo mật từng trường đồng nhất trên mọi nguồn KPI. Nếu có dữ liệu bất thường, nhờ quản trị kiểm tra trên môi trường được phép; không dùng báo cáo để xem giá trị bị hạn chế.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "KPI v3"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật dữ liệu ở KPI v3 có bị bỏ qua khi xem chi tiết kết quả không",
+      "Cấp quyền xem KPI có đồng nghĩa cấp quyền xem số điện thoại khách hàng?"
+    ]
+  },
+  {
+    "id": "vi-8584",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tự động ẩn bình luận có số điện thoại trên Facebook có phải chính là bảo mật trường điện thoại của khách hàng trong CRM không?",
+    "answerVi": "Không. Tùy chọn trên cấu hình Facebook dùng để xử lý bình luận mới trên Fanpage khi nội dung có số điện thoại, khác việc che giá trị trường trên hồ sơ CRM theo quyền người xem. Nó không tự thay đổi quyền xem điện thoại của khách, không đảm bảo xóa nội dung đã có và không dùng cho mọi loại tương tác Facebook.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Social CRM"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn comment Facebook có số điện thoại khác che trường khách hàng thế nào?",
+      "Cấu hình ẩn số comment Facebook có tự bật bảo mật dữ liệu CRM không?"
+    ]
+  },
+  {
+    "id": "vi-8585",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Có thể bật đồng thời Tự động ẩn mọi bình luận và Tự động ẩn bình luận có số điện thoại trong cùng cấu hình Facebook không?",
+    "answerVi": "Ở màn cấu hình đã rà, hai công tắc này loại trừ nhau: thay đổi một công tắc sẽ đưa công tắc còn lại về tắt. Chọn phạm vi bình luận cần ẩn theo chính sách quản lý Fanpage. Đây là thiết lập xử lý bình luận, không phải nhóm quyền được đọc số khách CRM.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "Social CRM"
+    ],
+    "alternativeQuestionsVi": [
+      "Facebook bật ẩn tất cả comment và ẩn comment có điện thoại cùng lúc?",
+      "Hai lựa chọn ẩn bình luận Fanpage có độc lập nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8586",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Quản trị viên tìm mục quản lý quyền và nhật ký trợ lý AI kết nối MCP của Getfly ở đâu?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp AI → MCP (kết nối AI client) nếu công ty đã được mở tính năng. Màn này có Cài đặt chung, Người được dùng, Công cụ được dùng và Lịch sử sử dụng. Khác với ngăn chọn mô hình Gemini hoặc Google Translate. Nếu không thấy, nhờ quản trị/Getfly kiểm tra tính năng và quyền.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở menu MCP cho công ty ở đâu trong Getfly?",
+      "Có phải cài đặt quyền MCP và cấu hình Gemini cùng một ngăn không?"
+    ]
+  },
+  {
+    "id": "vi-8587",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật MCP trong Cài đặt chung nhưng chưa lưu thì người dùng đã có thể kết nối chưa?",
+    "answerVi": "Công tắc ở màn Cài đặt chung thay đổi giá trị đang sửa. Phải bấm Lưu và nhận thông báo thành công để cập nhật cấu hình. Còn cần quyền cho người dùng và công cụ tương ứng; không coi bật công tắc là cấp tất cả quyền nghiệp vụ.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP gạt on nhưng chưa lưu đã áp dụng chưa?",
+      "Cài đặt MCP cho cả công ty có cần lưu và kiểm tra quyền riêng không?"
+    ]
+  },
+  {
+    "id": "vi-8588",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Danh sách Người được dùng MCP có tác dụng trong cả hai chế độ Tất cả người dùng và Chỉ người được chọn không?",
+    "answerVi": "Danh sách áp dụng khi Cài đặt chung đặt chế độ Chỉ người được chọn. Đây là một lớp kiểm soát việc sử dụng MCP; không thay thế quyền dữ liệu nghiệp vụ của từng người. Quản trị cần kiểm tra cả chế độ đang lưu và danh sách đã lưu.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã thêm danh sách MCP thì có nghĩa chỉ những người đó được dùng không?",
+      "Danh sách người được dùng MCP liên quan gì tới chế độ chọn người?"
+    ]
+  },
+  {
+    "id": "vi-8589",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Ở Người được dùng MCP, tìm tên một nhân viên có làm thay đổi danh sách được phép hay chỉ lọc hiển thị?",
+    "answerVi": "Ô tìm kiếm lọc các dòng của danh sách đang xem theo tên. Chỉ thao tác thêm hoặc bỏ người rồi Lưu mới cập nhật danh sách. Kiểm tra tổng số người của danh sách và trạng thái đã lưu trước khi kết luận ai được cấp.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm tên ở tab người được dùng MCP có bỏ các dòng không khớp khỏi quyền không?",
+      "Số người được phép MCP có tự đổi khi gõ tìm kiếm tên không?"
+    ]
+  },
+  {
+    "id": "vi-8590",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Bật một công cụ MCP cho công ty có cấp luôn quyền xem hoặc sửa mọi bản ghi CRM qua công cụ đó không?",
+    "answerVi": "Không. Công cụ được dùng là cấu hình thêm của MCP; trợ lý được cấp quyền phải vẫn làm việc theo quyền CRM của người sử dụng. Chọn công cụ phù hợp nhiệm vụ, tránh bật quyền ghi nếu chỉ cần tra cứu. Nếu không thấy dữ liệu, đối chiếu quyền nghiệp vụ thông thường trước.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP bật công cụ khách hàng có tự xem mọi khách không?",
+      "Cấp quyền công cụ AI có thay thế quyền CRM của nhân viên không?"
+    ]
+  },
+  {
+    "id": "vi-8591",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Getfly bổ sung công cụ MCP mới thì doanh nghiệp đã dùng MCP có tự được bật công cụ đó không?",
+    "answerVi": "Không theo hướng dẫn của màn Công cụ được dùng. Công cụ mới mặc định tắt để quản trị viên xem xét. Mục Đã xem, giữ tắt dùng để ghi nhận đã xem mà không bật công cụ. Chỉ cấp những công cụ cần thiết sau khi đánh giá.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP cập nhật thêm tool có tự được quyền sử dụng không?",
+      "Nút Đã xem giữ tắt của công cụ MCP có bật công cụ mới không?"
+    ]
+  },
+  {
+    "id": "vi-8592",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Màn Công cụ được dùng MCP có phân biệt công cụ đọc và công cụ ghi để thu hẹp phạm vi không?",
+    "answerVi": "Có. Màn phân nhóm công cụ, hiển thị loại đọc/ghi, có bộ lọc và thao tác tắt nhóm công cụ ghi. Khi chỉ cần hỏi đáp dữ liệu, ưu tiên phạm vi đọc phù hợp rồi lưu và kiểm tra danh sách đang bật. Không cần cấp ghi để phục vụ tra cứu.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn trợ lý MCP chỉ đọc thay vì sửa dữ liệu thì kiểm tra nhóm công cụ nào?",
+      "Danh sách công cụ MCP phân biệt thao tác ghi và đọc ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-8593",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Chuyển giữa các thẻ Cài đặt chung, Người được dùng và Công cụ MCP có tự lưu phần đang sửa không?",
+    "answerVi": "Không. Màn giữ nguyên phần chỉnh sửa khi chuyển thẻ để có thể quay lại; mỗi phần có thao tác Lưu riêng. Khi đã lưu, dữ liệu phần đó được nạp lại. Kiểm tra và lưu từng thay đổi được phép, tránh nhầm việc chuyển màn là đã áp dụng.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP đổi tab có mất hoặc tự lưu cấu hình đang sửa không?",
+      "Thay người dùng và công cụ trong hai tab thì lưu chung hay mỗi nơi riêng?"
+    ]
+  },
+  {
+    "id": "vi-8594",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao nút Lưu Cài đặt chung MCP bị vô hiệu khi chỉnh hạn mức hoặc thời gian giữ lịch sử?",
+    "answerVi": "Các ô số được kiểm tra định dạng và khoảng giá trị theo màn cài đặt. Nếu một ô trống hoặc không hợp lệ, nút Lưu bị vô hiệu; sửa theo thông báo của ô rồi lưu. Không cố vượt giới hạn công ty hoặc thay quyền để tránh hạn mức.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP sửa hạn mức nhưng nút Lưu không bấm được thì kiểm tra gì?",
+      "Nhập số sai ở cấu hình MCP có giữ giá trị cũ và tự lưu không?"
+    ]
+  },
+  {
+    "id": "vi-8595",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Trong Hồ sơ cá nhân không thấy tab MCP, có phải ứng dụng không hỗ trợ kết nối AI nữa không?",
+    "answerVi": "Không thể kết luận như vậy. Tab phụ thuộc công ty đã được mở tính năng hoặc người dùng còn kết nối cũ cần quản lý; có thể không xuất hiện khi chưa được mở hoặc không tải được thông tin. Nhờ quản trị xác minh quyền và trạng thái tính năng bằng giao diện chính thức.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao đồng nghiệp có tab MCP trong hồ sơ mà tôi không có?",
+      "Hồ sơ cá nhân mất tab MCP cần kiểm tra quyền hay tính năng gì?"
+    ]
+  },
+  {
+    "id": "vi-8596",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Ở hồ sơ MCP, chọn phạm vi Chỉ đọc khác quyền Ghi như thế nào?",
+    "answerVi": "Phạm vi đọc dùng tìm và xem dữ liệu; phạm vi ghi bổ sung khả năng tạo hoặc sửa trong các chức năng được hỗ trợ. Cả hai vẫn phụ thuộc quyền người dùng và công cụ quản trị cho phép. Chỉ cấp phạm vi tối thiểu phù hợp mục đích, không tạo kết nối dùng chung.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Token MCP đọc có làm thay đổi dữ liệu CRM được không?",
+      "Khi cấp kết nối MCP để tra cứu, nên chọn phạm vi nào?"
+    ]
+  },
+  {
+    "id": "vi-8597",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu quên thông tin truy cập MCP đã tạo, có xem lại nội dung bí mật trong danh sách kết nối không?",
+    "answerVi": "Giao diện ghi rõ thông tin này chỉ hiện một lần khi tạo. Nếu thất lạc, thu hồi kết nối cũ và tạo kết nối mới theo quyền được cấp; không gửi thông tin truy cập qua tin nhắn, email hoặc tài liệu chung. Danh sách chỉ dùng để quản lý trạng thái và thời hạn.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Mất mã truy cập MCP có lấy lại từ hồ sơ cá nhân không?",
+      "Quên token MCP thì xử lý an toàn như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8598",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Thu hồi một kết nối MCP có xóa lịch sử đã sử dụng trước đây không?",
+    "answerVi": "Không. Xác nhận thu hồi cảnh báo ứng dụng đang dùng thông tin truy cập đó mất kết nối và không thể hoàn tác; lịch sử sử dụng vẫn được giữ theo chính sách lưu giữ. Nên đối chiếu tên kết nối và thời điểm sử dụng trước khi thu hồi.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu hồi token MCP có mất nhật ký không?",
+      "Một kết nối AI không còn dùng, thu hồi có thể bật lại nguyên trạng không?"
+    ]
+  },
+  {
+    "id": "vi-8599",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Danh sách MCP hiện kết nối Còn hiệu lực nhưng trợ lý không dùng được thì kiểm tra gì?",
+    "answerVi": "Trạng thái dòng kết nối phản ánh tình trạng thu hồi và thời hạn. Còn hiệu lực không tự xác nhận MCP đang được bật cho công ty hoặc người dùng còn được phép. Kiểm tra thông báo quyền ở Hồ sơ và nhờ quản trị đối chiếu cài đặt; không tạo vòng kết nối mới để tránh hạn chế.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Token MCP còn hạn mà trợ lý báo không được dùng là sao?",
+      "Nhãn còn hiệu lực trong hồ sơ có chứng minh công ty đang bật MCP không?"
+    ]
+  },
+  {
+    "id": "vi-8600",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Nhật ký MCP có thể tra riêng thay đổi cấu hình và lượt công cụ hoạt động không?",
+    "answerVi": "Có. Trong Lịch sử sử dụng của quản trị, bộ lọc loại phân biệt lượt công cụ và thay đổi cài đặt; còn có bộ lọc người, công cụ, loại truy cập, kết quả và khoảng ngày. Nhấn Tìm kiếm để áp bộ lọc, rồi mở chi tiết đúng dòng.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn tra ai đổi cấu hình MCP thay vì lịch sử AI gọi tool thì lọc gì?",
+      "Lịch sử MCP có tách nhật ký quản trị và nhật ký sử dụng không?"
+    ]
+  },
+  {
+    "id": "vi-8601",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhật ký MCP có lưu và hiển thị nguyên nội dung khách hàng mà AI đọc được không?",
+    "answerVi": "Thông báo của màn Lịch sử nêu chỉ ghi những thông tin phục vụ đối soát như tên công cụ, tên tham số, mã bản ghi và số lượng; chi tiết không hiện giá trị tham số và kết quả trả về. Đây là phạm vi nhật ký này, không phải cam kết rằng mọi kênh hoặc dịch vụ AI không lưu dữ liệu. Chỉ người có thẩm quyền xem lịch sử.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP lịch sử có xem lại nguyên câu hỏi và toàn bộ nội dung trả về không?",
+      "Có thể lấy chi tiết hồ sơ khách từ nhật ký MCP hay chỉ xem thông tin đối soát?"
+    ]
+  },
+  {
+    "id": "vi-8602",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi bộ lọc Lịch sử MCP rồi chuyển trang mà không nhấn Tìm kiếm, danh sách dùng điều kiện mới chưa?",
+    "answerVi": "Chưa. Màn phân biệt điều kiện đang chọn và điều kiện đã áp dụng; phân trang vẫn dùng điều kiện được áp khi bấm Tìm kiếm. Sau khi chỉnh lọc, nhấn Tìm kiếm rồi rà lại kết quả. Không kết luận thiếu log khi mới sửa ô lọc.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "MCP chỉnh bộ lọc nhưng sang trang vẫn như cũ là sao?",
+      "Lịch sử MCP có tự áp dụng bộ lọc ngay khi chọn không?"
+    ]
+  },
+  {
+    "id": "vi-8603",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Lịch sử Webhook chỉ hiện Gửi lại cho trạng thái nào?",
+    "answerVi": "Màn quản lý lịch sử hiển thị thao tác Gửi lại ở dòng thất bại. Các dòng chờ gửi và thành công có trạng thái riêng. Trước khi gửi lại, đối chiếu sự kiện, kết quả bên nhận và quyền thao tác, tránh tạo tác động trùng. Không có bằng chứng rằng gửi lại chắc chắn thành công.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Webhook Getfly trường hợp nào hiện nút Gửi lại?",
+      "Tại sao lịch sử Webhook thành công không có nút gửi lại như dòng lỗi?"
+    ]
+  },
+  {
+    "id": "vi-8604",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Kiểm tra kết nối Webhook có đồng nghĩa danh sách sự kiện đã lưu và được truyền thật không?",
+    "answerVi": "Nút Kiểm tra kết nối mở ngăn kiểm tra riêng; nút Lưu cấu hình là thao tác khác. Một lần kiểm tra không thay cho xác nhận đã lưu sự kiện và dữ liệu bên nhận. Đối chiếu cấu hình, địa chỉ đích được phê duyệt và Lịch sử Webhook; không chia sẻ thông tin xác thực hoặc dữ liệu khách trong ảnh chụp hỗ trợ.",
+    "tags": [
+      "bảo mật",
+      "MCP",
+      "quản lý kết nối",
+      "bảo mật thông tin"
+    ],
+    "alternativeQuestionsVi": [
+      "Webhook bấm kiểm tra kết nối có tự lưu cấu hình sự kiện chưa?",
+      "Thấy nút kiểm tra webhook rồi có chắc sự kiện đăng ký đã áp dụng không?"
     ]
   }
 ]

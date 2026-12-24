@@ -155,12 +155,12 @@ function assertKnowledgeCoverage(): void {
   // Only a deliberate editorial rebaseline should change previously accepted answers.
   // Phase 7 corrects vi-152: POS raises a stock warning on the initial payment action, not a guarantee of final rejection.
   assert.equal(createHash('sha256').update(JSON.stringify(canonical)).digest('hex'),
-    'ee928a99a7596baf970d33244fa7a6ab0a2de23a149d2abd00f4727a71a6b7c1', 'Nội dung đã duyệt bị thay đổi.');
+    'bbcf9a46fdc7dd4ed2f50637dc798cc040689e7af6e34eb8495da63029867078', 'Nội dung đã duyệt bị thay đổi.');
   const matrixBaseline = qa.filter((row) => Number(row.id.slice(3)) <= 958)
     .map((row) => [row.id, row.moduleNameVi, row.questionType, row.questionVi, row.answerVi, row.tags]);
   assert.equal(matrixBaseline.length, 843, 'Phải giữ đủ 843 câu trước đợt ma trận.');
   assert.equal(createHash('sha256').update(JSON.stringify(matrixBaseline)).digest('hex'),
-    'e5b4db07ac5d8ea788f6d8ea224dccc7003bcd225fc9ca44c9033d3c25ea8aa9',
+    'f5554346469683be7d353bf8d0cf5f96451b1e3db0310a57fdaa8ea5a746493d',
     'Các nội dung hỏi đáp đã duyệt phải giữ nguyên; chỉ bổ sung cách hỏi tương đương.');
   const matrixQa = qa.filter((row) => Number(row.id.slice(3)) >= 961 && Number(row.id.slice(3)) <= 1477);
   assert.ok(matrixQa.length >= 300, 'Phải có ít nhất 300 câu ma trận mới.');
@@ -171,7 +171,7 @@ function assertKnowledgeCoverage(): void {
   const preNiche = qa.filter((row) => Number(row.id.slice(3)) <= 1477);
   assert.equal(preNiche.length, 1210, 'Phải giữ đủ câu hỏi trước đợt bổ sung ngách.');
   assert.equal(createHash('sha256').update(JSON.stringify(preNiche)).digest('hex'),
-    '0080db8ad202211945d9e6af0a4ca2f30375c78656385113c402fe22d6d67595',
+    '046bc55dbed2f4f66445757084fec780f5418eaf14a27b4da178cfe6b14e9ac5',
     'Không thay đổi câu hỏi, đáp án hoặc biến thể đã nghiệm thu.');
   const nicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1501 && Number(row.id.slice(3)) <= 1652);
   assert.ok(nicheQa.length >= 120, 'Cần tối thiểu 120 câu hỏi cho các ngách mới.');
@@ -180,7 +180,7 @@ function assertKnowledgeCoverage(): void {
   const stableReleaseQa = qa.filter((row) => Number(row.id.slice(3)) <= 1652);
   assert.equal(stableReleaseQa.length, 1344, 'Phải giữ đủ 1.344 câu đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(stableReleaseQa)).digest('hex'),
-    '0ffa55aac8ebc5c5c93d5caaa56386f50ab8b1f3946288de0ebcc9d3176eb231',
+    '2fe350acacbbc565cb662e97a16c8cf352c64576d83d237bc9c42a7fd697d419',
     'Nội dung đã nghiệm thu trước sáu ngách phải được giữ nguyên.');
   const finalNicheQa = qa.filter((row) => Number(row.id.slice(3)) >= 1701 && Number(row.id.slice(3)) <= 2092);
   assert.ok(finalNicheQa.length >= 250, 'Cần ít nhất 250 tình huống mới.');
@@ -199,7 +199,7 @@ function assertKnowledgeCoverage(): void {
   const preOperational = qa.filter((row) => Number(row.id.slice(3)) <= 2092);
   assert.equal(preOperational.length, 1618, 'Cần giữ đủ hồ sơ hỏi đáp đã nghiệm thu.');
   assert.equal(createHash('sha256').update(JSON.stringify(preOperational)).digest('hex'),
-    '14a73527d9d4da84920426299b50ce7d1678536d584063c9645adee758e8e277',
+    '22d3678f0c6cbb750e98213cb78947bd263867ff5117df9138be427e4f0367f9',
     'Nội dung 1.618 câu đã duyệt phải nguyên vẹn.');
   const operational = qa.filter((row) => Number(row.id.slice(3)) >= 2121 && Number(row.id.slice(3)) <= 2280);
   assert.ok(operational.length >= 120, 'Cần ít nhất 120 câu hỏi thao tác mới.');
@@ -208,7 +208,7 @@ function assertKnowledgeCoverage(): void {
   const beforeBulk = qa.filter((row) => Number(row.id.slice(3)) <= 2272);
   assert.equal(beforeBulk.length, 1760, 'Cần giữ đủ câu hỏi trước đợt mở rộng theo lô.');
   assert.equal(createHash('sha256').update(JSON.stringify(beforeBulk)).digest('hex'),
-    '49de4e1d80a42b9added2a1ef5ba204d2d18775a9612dffd618b4d93fa9f1630',
+    'c015b16a6343554992ab7fb777ce0864b75a89c7fb0c39ba8be3fc2e684ac363',
     'Nội dung 1.760 câu đã nghiệm thu phải giữ nguyên.');
   const bulkQa = qa.filter((row) => Number(row.id.slice(3)) >= 2301 && Number(row.id.slice(3)) <= 3299);
   assert.ok(bulkQa.length >= 150, 'Lô mở rộng thiếu câu hỏi đã xác minh.');
@@ -222,7 +222,7 @@ function assertKnowledgeCoverage(): void {
   const preCatalog = qa.filter((row) => Number(row.id.slice(3)) <= 3330);
   assert.equal(preCatalog.length, 2237, 'Thiếu câu hỏi của các lô trước.');
   assert.equal(createHash('sha256').update(JSON.stringify(preCatalog)).digest('hex'),
-    'a81bb1b28bfa7b9b621881fbea4eb2f4c17b13c636224eaeb16903df738a8c45', 'Nội dung của các lô trước phải giữ nguyên.');
+    '4ba5cb1e8f181a34c6c942b4044afc1b49faed11a48a7e7426334efc9633faf8', 'Nội dung của các lô trước phải giữ nguyên.');
   const catalogQa = qa.filter((row) => Number(row.id.slice(3)) >= 4001 && Number(row.id.slice(3)) <= 4882);
   assert.equal(catalogQa.length, 882, 'Chưa đủ câu hỏi tham chiếu đã đối chiếu.');
   assert.equal(new Set(catalogQa.map((row) => row.moduleNameVi)).size, 5);
@@ -230,7 +230,7 @@ function assertKnowledgeCoverage(): void {
   const beforeErp = qa.filter((row) => Number(row.id.slice(3)) <= 5063);
   assert.equal(beforeErp.length, 3182);
   assert.equal(createHash('sha256').update(JSON.stringify(beforeErp)).digest('hex'),
-    '3afcaedbcb71fde4868683e377d66fc4016b30f4f28870ab91b4936fd79591b9', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
+    '68f1d85e8eb09134be00a91695ae54489b972b76a5d649187a024889be2bc0d4', 'Cần giữ nguyên cả lô KiotViet và dữ liệu trước đó.');
   const erpQa = qa.filter((row) => Number(row.id.slice(3)) >= 5101 && Number(row.id.slice(3)) <= 5157);
   assert.equal(erpQa.length, 57, 'Thiếu câu hỏi của lô Ecount và hóa đơn điện tử.');
   assert.ok(erpQa.every((row) => row.alternativeQuestionsVi?.length === 2));
@@ -240,95 +240,101 @@ function assertKnowledgeCoverage(): void {
   assert.ok(phase4Qa.every(row => row.alternativeQuestionsVi?.length === 2));
   const prePhase5 = qa.filter(row => Number(row.id.slice(3)) <= 5687);
   assert.equal(prePhase5.length, 3618);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase5)).digest('hex'), 'cc6722d626f915d8f2ea84159716555410ff95d0fee34b5dcb84357be4cbf3ae', 'Không thay đổi nội dung đã nghiệm thu đến đợt 4.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase5)).digest('hex'), 'c2b8af861e5d5d199bc9f637b296985752cb3f073f72f6ae098dbb71bc64ea69', 'Không thay đổi nội dung đã nghiệm thu đến đợt 4.');
   const phase5Qa = qa.filter(row => Number(row.id.slice(3)) >= 5701 && Number(row.id.slice(3)) <= 5885);
   assert.equal(phase5Qa.length, 185);
   assert.ok(phase5Qa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
   const prePhase6=qa.filter(row=>Number(row.id.slice(3)) <= 5885);
   assert.equal(prePhase6.length,3803);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase6)).digest('hex'),'77ebffd8b108fad7ca4c3534963d37cd59ee7d36f1d197784a553a9e3142292c','Giữ nguyên nội dung đã nghiệm thu đến lượt 20h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase6)).digest('hex'),'c15a8711909c4fc3bb8035b81f94c5f1c57f4df869fc11c334dc96a403c221fa','Giữ nguyên nội dung đã nghiệm thu đến lượt 20h.');
   const phase6Qa=qa.filter(row=>Number(row.id.slice(3))>=5901&&Number(row.id.slice(3))<=6070);
   assert.equal(phase6Qa.length,170);
   assert.ok(phase6Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase7=qa.filter(row=>Number(row.id.slice(3)) <= 6070);
   assert.equal(prePhase7.length,3973);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase7)).digest('hex'),'56e0e742279d8651def8877237263be73514ba28609e9a7c2219b19861553e28','Giữ dữ liệu đến 21h, ngoại trừ hiệu chỉnh vi-152 đã đối chiếu.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase7)).digest('hex'),'9ad16785af937ed2f1954ac7b81aa28ce0ec642a08d706c4ae38c5005d92a5e5','Giữ dữ liệu đến 21h, ngoại trừ hiệu chỉnh vi-152 đã đối chiếu.');
   const phase7Qa=qa.filter(row=>Number(row.id.slice(3))>=6101&&Number(row.id.slice(3))<=6276);
   assert.equal(phase7Qa.length,176);
   assert.ok(phase7Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase8=qa.filter(row=>Number(row.id.slice(3)) <= 6276);
   assert.equal(prePhase8.length,4149);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase8)).digest('hex'),'e14d4daea75ec56e4e4328be574d707dbe91dd7601b1202cddcc054783e4d5e7','Giữ dữ liệu đến lượt 22h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase8)).digest('hex'),'dcaeb78bf2691e1c6f679c52674720d5ef2af62d33ecc2fc12832ec5d2d344d2','Giữ dữ liệu đến lượt 22h.');
   const phase8Qa=qa.filter(row=>Number(row.id.slice(3))>=6301&&Number(row.id.slice(3))<=6471);
   assert.equal(phase8Qa.length,171);
   assert.ok(phase8Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase9=qa.filter(row=>Number(row.id.slice(3))<=6471);
   assert.equal(prePhase9.length,4320);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase9)).digest('hex'),'934de8375cf9e7c84536e08eaf47655ffa567afbd9afb9c67f38feb2ce5de8af','Giữ nguyên dữ liệu đến lượt 23h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase9)).digest('hex'),'5b7af21bff1770e09b25c3acf18917b09ea3b6caa723b3be78a89e533e451470','Giữ nguyên dữ liệu đến lượt 23h.');
   const phase9Qa=qa.filter(row=>Number(row.id.slice(3))>=6501&&Number(row.id.slice(3))<=6655);
   assert.equal(phase9Qa.length,155);
   assert.ok(phase9Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase10=qa.filter(row=>Number(row.id.slice(3))<=6655);
   assert.equal(prePhase10.length,4475);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase10)).digest('hex'),'2b70510b076847aa23f69e3e3f312c36c90e21c82b5450ec13e29b5eb89edc5a','Giữ nguyên dữ liệu đến lượt 00h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase10)).digest('hex'),'28acf4afeb301a23c23fa5900d7f47b7d5659207e216235130fb5683f294acb9','Giữ nguyên dữ liệu đến lượt 00h.');
   const phase10Qa=qa.filter(row=>Number(row.id.slice(3))>=6701&&Number(row.id.slice(3))<=6825);
   assert.equal(phase10Qa.length,125);
   assert.ok(phase10Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase11=qa.filter(row=>Number(row.id.slice(3))<=6825);
   assert.equal(prePhase11.length,4600);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase11)).digest('hex'),'13ebaa9400f09f51b9d2074f3a50dd1db658003b39dbee60fadaea9cbb4d5300','Giữ nguyên dữ liệu đến lượt 01h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase11)).digest('hex'),'2df354d3c3eb9e224fdfbb36a1dfd023b33cbd0fc40304e2e50ecd35077db9dd','Giữ nguyên dữ liệu đến lượt 01h.');
   const phase11Qa=qa.filter(row=>Number(row.id.slice(3))>=6901&&Number(row.id.slice(3))<=7021);
   assert.equal(phase11Qa.length,121);
   assert.ok(phase11Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase12=qa.filter(row=>Number(row.id.slice(3))<=7021);
   assert.equal(prePhase12.length,4721);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase12)).digest('hex'),'81d5b01014fefaa128138224de068c8eae9e6d5f73576495dd4ac8597bc81768','Giữ nguyên dữ liệu đến lượt 02h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase12)).digest('hex'),'853893fbc04c9fc919a92cada9de63579fd203fabad45eb894af2da6c698de77','Giữ nguyên dữ liệu đến lượt 02h.');
   const phase12Qa=qa.filter(row=>Number(row.id.slice(3))>=7101&&Number(row.id.slice(3))<=7203);
   assert.equal(phase12Qa.length,103);
   assert.ok(phase12Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase13=qa.filter(row=>Number(row.id.slice(3))<=7203);
   assert.equal(prePhase13.length,4824);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase13)).digest('hex'),'d781954f08f63fa661f6efd224bf18b226179f3b8cd02a2948db57dc9e30071b','Giữ nguyên dữ liệu đến lượt 03h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase13)).digest('hex'),'c4a5d793ed3937d2c609d8121fdf1afd5f78b2c80ebd53bb02cd4ef5921578b9','Giữ nguyên dữ liệu đến lượt 03h.');
   // Daily 24/12: intentional source-backed corrections vi-1332, vi-1797, vi-5929, vi-5930, vi-5932.
   const phase13Qa=qa.filter(row=>Number(row.id.slice(3))>=7301&&Number(row.id.slice(3))<=7407);
   assert.equal(phase13Qa.length,107);
   assert.ok(phase13Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase14=qa.filter(row=>Number(row.id.slice(3))<=7506);
   assert.equal(prePhase14.length,4937);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase14)).digest('hex'),'7c224710744f89020a6dec2b6a23b0a15e5bf5ccd9ce17859f60c7ce42bebd80','Giữ nguyên dữ liệu đến lượt 05h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase14)).digest('hex'),'4e9ab8ce6dde9d5295eb0160c916817c7c1b414bd082c669f2c5b3c4ebcdfb60','Giữ nguyên dữ liệu đến lượt 05h.');
   const phase14Qa=qa.filter(row=>Number(row.id.slice(3))>=7601&&Number(row.id.slice(3))<=7686);
   assert.equal(phase14Qa.length,86);
   assert.ok(phase14Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase15=qa.filter(row=>Number(row.id.slice(3))<=7686);
   assert.equal(prePhase15.length,5023);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase15)).digest('hex'),'6be3cc409491065bcd6c3b04a759ef62ef870b40c74709a448383b56062374fb','Giữ nguyên dữ liệu đến lượt 06h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase15)).digest('hex'),'f66454047b3e0fb8ae0781750a774a85cf2966bf56b40c6de37347a37447ba46','Giữ nguyên dữ liệu đến lượt 06h.');
   const phase15Qa=qa.filter(row=>Number(row.id.slice(3))>=7801&&Number(row.id.slice(3))<=7885);
   // Duplicate vi-7875 was consolidated into vi-580, retaining its canonical text as a search alias.
   assert.equal(phase15Qa.length,84);
   assert.ok(phase15Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const prePhase16=qa.filter(row=>Number(row.id.slice(3))<=7885);
   assert.equal(prePhase16.length,5107);
-  assert.equal(createHash('sha256').update(JSON.stringify(prePhase16)).digest('hex'),'37cc2d3a0cc88057020a8e7fd8334b6a0dfb26812b4966180223c739e92a9765','Giữ nguyên dữ liệu đến lượt 07h.');
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase16)).digest('hex'),'5a84c7fe351cab5a772bc97919553363a0fb3648f3ed51a2a3c5733627202dbb','Giữ nguyên dữ liệu đến lượt 07h.');
   const phase16Qa=qa.filter(row=>Number(row.id.slice(3))>=8001&&Number(row.id.slice(3))<=8085);
   assert.equal(phase16Qa.length,85);
   assert.ok(phase16Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   // Editorial audit 24/12: intentionally deepen 10 generic rows against FE/BE and remove technical field labels.
   const afterAudit=qa.filter(row=>Number(row.id.slice(3))<=8085);
   assert.equal(afterAudit.length,5192);
-  assert.equal(createHash('sha256').update(JSON.stringify(afterAudit)).digest('hex'),'999bdec33f62e0b51ff90c6b2c293e588ebd0d5299aadace33049098b5972644','Giữ bản hậu kiểm và hiệu chỉnh có chứng cứ.');
+  assert.equal(createHash('sha256').update(JSON.stringify(afterAudit)).digest('hex'),'2a1ffc39c3b603b7049d78c74b482ee1efc1fb3606b9adac36d0cb86500937d9','Giữ bản hậu kiểm và hiệu chỉnh có chứng cứ.');
   const freshDeep=qa.filter(row=>Number(row.id.slice(3))>=8201&&Number(row.id.slice(3))<=8213);
   assert.equal(freshDeep.length,13);
   assert.ok(freshDeep.every(row=>row.alternativeQuestionsVi?.length===2));
   // 24/12: source-verified editorial upgrade, exactly 30 existing opportunity/campaign rows. No new rows.
   const campaignAudit=qa.filter(row=>Number(row.id.slice(3))<=8213);
   assert.equal(campaignAudit.length,5205);
-  assert.equal(createHash('sha256').update(JSON.stringify(campaignAudit)).digest('hex'),'6b431a557e7edbd37520b3ce24276af1cd99d3646e431c770a2c5c9cc37106ab','Giữ bản biên soạn nghiệp vụ đã đối chiếu.');
+  assert.equal(createHash('sha256').update(JSON.stringify(campaignAudit)).digest('hex'),'51785f62352c5591a259f1316b3c80915695dfbef8e2ddde7ff10cd8c5d0fab5','Giữ bản biên soạn nghiệp vụ đã đối chiếu.');
   // Phase 3: 195 new source-backed records plus 23 reviewed corrections (including 11 editorial quality rows).
   const phase3New=qa.filter(row=>Number(row.id.slice(3))>=8301 && Number(row.id.slice(3))<=8495);
   assert.equal(phase3New.length,195);
   const phase3Baseline=qa.filter(row=>Number(row.id.slice(3))<=8495);
   assert.equal(phase3Baseline.length,5400);
-  assert.equal(createHash('sha256').update(JSON.stringify(phase3Baseline)).digest('hex'),'bc089a7f7d1b55c918a0f8a0357cb488babbed14448b358f557c4153130a94bd','Giữ kho Phase 3 đã đối chiếu.');
+  assert.equal(createHash('sha256').update(JSON.stringify(phase3Baseline)).digest('hex'),'5c1f01b9d4f4a1805f14c43bb67beed44c5d8ea5f023f0c20376af66f253cf00','Giữ kho Phase 3 đã đối chiếu.');
+  // Security audit: 104 new records, 6 corrections and 4 candidate intents consolidated.
+  const securityNew=qa.filter(row=>Number(row.id.slice(3))>=8501 && Number(row.id.slice(3))<=8604);
+  assert.equal(securityNew.length,104);
+  const securityBaseline=qa.filter(row=>Number(row.id.slice(3))<=8604);
+  assert.equal(securityBaseline.length,5504);
+  assert.equal(createHash('sha256').update(JSON.stringify(securityBaseline)).digest('hex'),'d2a25a94eeae3f30ffffd0f4ee8de06696f4368a5130f2192be3a8d3a256d2f1','Giữ kho bảo mật đã đối chiếu.');
   const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
   assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
   assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3667,7 +3673,7 @@ function deepReauditProbes():QuestionProbe[] {
 
 function campaignQualityProbes():QuestionProbe[] {
   const out:QuestionProbe[]=[];
-  for(const [number,...expected] of [[4012,"Chi tiết nguồn","UTM"],[4013,"Enter","chiến dịch chưa khóa"],[4014,"giá trị thực tế nếu lớn hơn 0","lịch sử thanh toán"],[4015,"sinh mã sau khi tạo thành công","tên cơ hội là thông tin riêng"],[4016,"hồ sơ khách liên kết","không nhất thiết"],[4017,"Nguồn và Chi tiết nguồn","không mặc nhiên thay"],[4018,"không còn Đang xử lý","đặt lại trống"],[4019,"số giây","từ lúc tạo"],[4020,"mô tả của chính cơ hội","thảo luận"],[4021,"người đang nhận cơ hội","chiến dịch chưa khóa"],[4022,"hoạt động gần nhất của khách","không lấy ngày tạo"],[4023,"tên khách trước","tên người liên hệ"],[4024,"hồ sơ khách được liên kết","tên cơ hội"],[4025,"hồ sơ khách liên kết","Bước tiếp cận"],[4026,"người liên hệ chính của khách","thuộc đúng khách"],[4027,"đang được gán","ngày nhận"],[4028,"người nhận cơ hội","người phụ trách chiến dịch"],[4029,"Tên bước tiếp cận","Thành công, Thất bại"],[4030,"tổng giá trị thực","không trừ giá vốn"],[4031,"hồ sơ khách liên kết","không đếm riêng"],[4032,"Chờ duyệt, Đã duyệt","Đang giao và Hoàn thành"],[4033,"20%, 40%, 60%, 80%","100%"],[4034,"ẩn thông tin cơ hội","kiểm tra quyền"],[4046,"ít nhất một mốc ngày","chưa có cơ hội trong chiến dịch"],[4047,"mã đã tồn tại","hai trường riêng"],[4048,"Mô tả","Bộ lọc khách"],[4049,"từ đầu tháng hiện tại","bước tiếp cận còn hợp lệ"],[4050,"hồ sơ khách còn hiệu lực","không giới hạn ngày tạo trong tháng"],[4051,"trang tổng quan","khôi phục"],[4052,"Cài đặt chiến dịch","Ẩn thông tin cơ hội"]]) {
+  for(const [number,...expected] of [[4012,"Chi tiết nguồn","UTM"],[4013,"Enter","chiến dịch chưa khóa"],[4014,"giá trị thực tế nếu lớn hơn 0","lịch sử thanh toán"],[4015,"sinh mã sau khi tạo thành công","tên cơ hội là thông tin riêng"],[4016,"hồ sơ khách liên kết","không nhất thiết"],[4017,"Nguồn và Chi tiết nguồn","không mặc nhiên thay"],[4018,"không còn Đang xử lý","đặt lại trống"],[4019,"số giây","từ lúc tạo"],[4020,"mô tả của chính cơ hội","thảo luận"],[4021,"người đang nhận cơ hội","chiến dịch chưa khóa"],[4022,"hoạt động gần nhất của khách","không lấy ngày tạo"],[4023,"tên khách trước","tên người liên hệ"],[4024,"hồ sơ khách được liên kết","tên cơ hội"],[4025,"hồ sơ khách liên kết","Bước tiếp cận"],[4026,"người liên hệ chính của khách","thuộc đúng khách"],[4027,"đang được gán","ngày nhận"],[4028,"người nhận cơ hội","người phụ trách chiến dịch"],[4029,"Tên bước tiếp cận","Thành công, Thất bại"],[4030,"tổng giá trị thực","không trừ giá vốn"],[4031,"hồ sơ khách liên kết","không đếm riêng"],[4032,"Chờ duyệt, Đã duyệt","Đang giao và Hoàn thành"],[4033,"20%, 40%, 60%, 80%","100%"],[4034,"ẩn thông tin cơ hội","quyền đọc của người đang xem"],[4046,"ít nhất một mốc ngày","chưa có cơ hội trong chiến dịch"],[4047,"mã đã tồn tại","hai trường riêng"],[4048,"Mô tả","Bộ lọc khách"],[4049,"từ đầu tháng hiện tại","bước tiếp cận còn hợp lệ"],[4050,"hồ sơ khách còn hiệu lực","không giới hạn ngày tạo trong tháng"],[4051,"trang tổng quan","khôi phục"],[4052,"Cài đặt chiến dịch","Ẩn thông tin cơ hội"]]) {
     const row=getQuestionAnswers().find(r=>r.id===`vi-${number}`)!;assert.ok(row);const required=expected.map(x=>[String(x)]);
     out.push({tool:'search_qa',args:{query:row.questionVi,limit:1},firstTitleIncludes:row.questionVi,required});
     out.push({tool:'search_logic',args:{query:normalizeVi(row.alternativeQuestionsVi![0]!),limit:1},firstTitleIncludes:row.questionVi,required});
@@ -3684,6 +3690,52 @@ function phase3DeepProbes():QuestionProbe[]{
  }
  out.push({tool:'search_qa',args:{query:'So sánh KiotViet bán lẻ và KiotViet Salon về thanh toán',limit:5},firstTitleIncludes:'So sánh KiotViet bán lẻ và KiotViet Salon',required:[['không ánh xạ'],['read_doc']]});
  out.push({tool:'search_docs',args:{query:'KiotViet',limit:1,offset:1},required:[['Tài liệu nghiệp vụ liên quan'],['offset=2']]});
+ return out;
+}
+function securityRegressionProbes():QuestionProbe[]{
+ const out:QuestionProbe[]=[];
+ const short:[string,string[][]][]=[
+  ['Các loại bảo mật thông tin',[['ba cơ chế'],['Dữ liệu nhạy cảm'],['Bảo mật mối quan hệ'],['không có','Chưa xác minh']]],
+  ['Bảo mật thông tin khách hàng',[['riêng tư'],['Định nghĩa dữ liệu']]],
+  ['Ẩn số điện thoại',[['đánh dấu nhạy cảm'],['dấu sao']]],
+  ['Ẩn email',[['email'],['dấu sao']]],
+  ['Phân quyền bảo mật',[['quyền đọc','quyền xem'],['quyền sửa']]],
+  ['Cấu hình bảo mật',[['Cấu hình hệ thống'],['Định nghĩa dữ liệu']]]
+ ];
+ for(const [query,required] of short){
+  out.push({tool:'search_qa',args:{query,limit:5},required});
+  out.push({tool:'search_logic',args:{query:normalizeVi(query),limit:5},required});
+ }
+ const probes:[string,string[]][]=[
+ ['8501',['ít nhất ba cơ chế','không cộng']],
+ ['8502',['Định nghĩa dữ liệu','Mối quan hệ']],
+ ['8511',['quyền sửa','khách riêng tư']],
+ ['8528',['dấu sao','không làm mất dữ liệu gốc']],
+ ['8529',['che một phần','không phải mọi trường']],
+ ['8531',['liên hệ','nhạy cảm']],
+ ['8543',['đơn bán','truy cập chính chứng từ']],
+ ['8562',['người phụ trách chiến dịch','người nhận']],
+ ['8572',['hai việc khác nhau','quyền thao tác gọi']],
+ ['8579',['quyền thêm Email Marketing','dữ liệu chiến dịch hợp lệ']],
+ ['4697',['đọc và sửa riêng','không phải lệnh xóa']],
+ ['4700',['người phụ trách đúng hồ sơ','Quyền sửa nhạy cảm được xét riêng']],
+ ['4034',['Ẩn thông tin cơ hội','Hai lớp khác nhau']],
+ ['6331',['không bị đánh dấu hạn chế','giá trị cũ/mới']]
+ ];
+ for(const [id,markers] of probes){
+  const row=getQuestionAnswers().find(r=>r.id==='vi-'+id)!;assert.ok(row);
+  out.push({tool:'search_qa',args:{query:row.questionVi,limit:1},firstTitleIncludes:row.questionVi,required:markers.map(x=>[x])});
+  if(row.alternativeQuestionsVi?.length)out.push({tool:'search_logic',args:{query:normalizeVi(row.alternativeQuestionsVi[0]!),limit:1},firstTitleIncludes:row.questionVi,required:markers.map(x=>[x])});
+ }
+ out.push({tool:'ask_business_rules',args:{topic:'Các cơ chế bảo mật thông tin',limit:3},required:[['Bảo mật khách hàng riêng tư'],['Dữ liệu nhạy cảm']]});
+ out.push({tool:'ask_business_permission',args:{question:'Quyền xem dữ liệu nhạy cảm và bảo mật thông tin khách hàng',limit:3},required:[['người phụ trách'],['dữ liệu nhạy cảm']]});
+ out.push({tool:'ask_system_setting',args:{query:'Cho phép người phụ trách khách hàng xem dữ liệu nhạy cảm',limit:2},required:[['người phụ trách'],['Dữ liệu nhạy cảm']]});
+ out.push({tool:'search_data_fields',args:{query:'Bảo mật thông tin theo trường khách hàng và liên hệ',limit:2},required:[['Số điện thoại'],['email']]});
+ out.push({tool:'search_screens',args:{query:'Bảo mật thông tin khách hàng',limit:3},required:[['Bảo mật thông tin khách hàng']]});
+ out.push({tool:'get_module_guide',args:{moduleName:'Bảo mật thông tin khách hàng và dữ liệu nhạy cảm'},required:[['Dữ liệu nhạy cảm'],['Quyền xem']]});
+ out.push({tool:'search_docs',args:{query:'Bảo mật thông tin khách hàng',limit:5},required:[['cam-nang-bao-mat-thong-tin-khach-hang-va-lien-he']]});
+ out.push({tool:'read_doc',args:{docId:'cam-nang-bao-mat-thong-tin-va-cau-hinh'},required:[['Bảo mật khách hàng'],['Dữ liệu nhạy cảm'],['Bảo mật mối quan hệ']]});
+ out.push({tool:'ask_troubleshooting',args:{query:'Hai nhân viên nhìn thấy thông tin khách hàng khác nhau hoặc số điện thoại, email bị che',limit:2},required:[['Phạm vi hồ sơ'],['Quản trị viên']]});
  return out;
 }
 function aliasProbes(): QuestionProbe[] {
@@ -3780,7 +3832,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {
