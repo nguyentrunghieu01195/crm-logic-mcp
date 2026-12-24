@@ -179,6 +179,11 @@ const FORMULA_PROBES = [
         query: 'Công thức tính tổng tiền đơn hàng mua báo giá và hợp đồng chiết khấu thuế VAT vận chuyển',
         expectTokens: ['don hang mua', 'chiet khau', 'thue vat'],
     },
+    {
+        ruleId: 'quytac-d6e7f8091a2b3c4d5e6f',
+        query: 'Công thức tính lương thực lĩnh sau tạm ứng và khấu trừ hoàn ứng trên bảng lương',
+        expectTokens: ['tam ung', 'thu nhap sau thue', 'tong thanh toan'],
+    },
 ];
 function run() {
     const allCalcs = getBusinessRulesIndex().filter((r) => r.category === 'calculation');

@@ -3,10 +3,10 @@
 - Phân quyền: 857 quy tắc.
 - Xử lý lỗi: 192 trường hợp.
 - Cài đặt: 54 lựa chọn.
-- Vòng đời: 29 đối tượng.
-- Nguồn tạo và liên kết: 25 đối tượng.
-- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 34 quy tắc tính toán, 141 cẩm nang.
-- Hỏi đáp: 6074 câu.
+- Vòng đời: 30 đối tượng.
+- Nguồn tạo và liên kết: 26 đối tượng.
+- Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 35 quy tắc tính toán, 141 cẩm nang.
+- Hỏi đáp: 6075 câu.
 - Nhật ký đối chiếu: 3 mục.
 
 ## Danh mục phân hệ

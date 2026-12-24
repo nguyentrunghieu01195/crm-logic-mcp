@@ -95713,5 +95713,23 @@
       "thuế tncn",
       "bảng lương"
     ]
+  },
+  {
+    "id": "vi-9514",
+    "moduleNameVi": "Bảng lương nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Tạm ứng lương có trừ vào lương thực lĩnh hàng tháng trên bảng lương hay không?",
+    "alternativeQuestionsVi": [
+      "Khoản hoàn ứng tạm ứng lương tác động thế nào đến thu nhập sau thuế (thực lĩnh) và tổng thanh toán?",
+      "Tạm ứng lương trừ trực tiếp ở bước nào trên dòng lương và khi nào kỳ hoàn ứng chuyển sang Hoàn thành?"
+    ],
+    "answerVi": "CÓ trừ vào lương thực lĩnh. Hệ thống tổng hợp tất cả các kỳ hoàn ứng có tháng hoàn ứng trùng kỳ bảng lương ở trạng thái Đã duyệt hoặc Đã hoàn thành vào chỉ tiêu Tổng các khoản tạm ứng (kỳ chưa duyệt, bị từ chối hoặc đã hủy không tính). Khoản Tổng tạm ứng này được trừ ở bước tính Tổng thu nhập trước thuế (và trong hàm tính lại Tổng thưởng trước thuế), làm giảm trực tiếp Thu nhập sau thuế (lương thực lĩnh trước phạt) và Tổng thanh toán cuối cùng (= Thu nhập sau thuế − Tổng tiền phạt). Cần phân biệt rõ: (1) Tổng các khoản tạm ứng là số hoàn ứng đến hạn tháng; (2) Thu nhập sau thuế chặn tối thiểu 0; (3) Tổng thanh toán không chặn 0; (4) Trường Tiền thực lĩnh còn lại trên tab lương cũ và Số tiền còn lại sau thanh toán là các trường lưu riêng. Khi chốt hoàn tất bảng lương, các kỳ hoàn ứng Đã duyệt tự chuyển sang Đã hoàn thành.",
+    "tags": [
+      "tạm ứng lương",
+      "hoàn ứng",
+      "lương thực lĩnh",
+      "tổng thanh toán",
+      "bảng lương"
+    ]
   }
 ]

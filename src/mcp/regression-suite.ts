@@ -8,13 +8,17 @@
  */
 
 import assert from 'node:assert/strict';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import {
   detectQueryIntent,
   detectTargetModules,
   type ModuleFamilyId,
   type QueryIntentType,
 } from './intent-router.js';
+import { analyzeBusinessQuery } from './query-pipeline.js';
 import { searchVietnameseLogic } from './search.js';
+import { createCrmLogicMcpServer } from './server.js';
 
 let passed = 0;
 function check(label: string, fn: () => void): void {
@@ -23,7 +27,7 @@ function check(label: string, fn: () => void): void {
   console.log(`[PASS] ${label}`);
 }
 
-function run(): void {
+async function run(): Promise<void> {
   console.log('====================================================================');
   console.log('KIỂM THỬ HỒI QUY TỰ ĐỘNG — INTENT, MODULE ROUTING & SEARCH RANKING');
   console.log('====================================================================');
@@ -163,7 +167,93 @@ function run(): void {
     assert.deepEqual(first, second);
   });
 
-  console.log(`\nĐẠT 100%: Hoàn thành ${passed} kiểm thử hồi quy tự động (Intent + Module Routing + Search Ranking).`);
+  // =========================================================================
+  // 4. Unified Query Pipeline: Entity Extraction, Negation & EN/VI Aliases
+  // =========================================================================
+  check('Pipeline [Entity + Condition]: Phiếu chuyển quỹ trước ngày chốt', () => {
+    const ctx = analyzeBusinessQuery('Phiếu chuyển quỹ đã duyệt nhưng ngày chứng từ trước ngày chốt thì có cập nhật tồn quỹ không?');
+    assert.equal(ctx.route.primary, 'fund');
+    assert.ok(ctx.entities.includes('Phiếu chuyển quỹ'));
+    assert.ok(ctx.statuses.includes('Đã duyệt'));
+    assert.ok(ctx.query.conditions.includes('trước ngày chốt'));
+    assert.ok(ctx.query.negations.includes('không'));
+    assert.equal(ctx.isOutOfScope, false);
+  });
+
+  check('Pipeline [EN/VI Aliases]: payroll, salary advance, opening balance, stock transfer', () => {
+    assert.equal(analyzeBusinessQuery('payroll salary advance formula').route.primary, 'hrm_payroll');
+    assert.equal(analyzeBusinessQuery('opening balance quy tien').route.primary, 'fund');
+    assert.equal(analyzeBusinessQuery('stock transfer lifecycle').route.primary, 'inventory');
+    assert.equal(analyzeBusinessQuery('accounts receivable aging').route.primary, 'accounting_budget');
+  });
+
+  // =========================================================================
+  // 5. Critical Production Bug Regressions (BUG-001 .. BUG-005) over live MCP Tools
+  // =========================================================================
+  const server = createCrmLogicMcpServer();
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'regression-client', version: '1.0.0' });
+  await server.connect(serverTransport);
+  await client.connect(clientTransport);
+
+  const callToolText = async (name: string, args: Record<string, unknown>): Promise<string> => {
+    const res = await client.callTool({ name, arguments: args });
+    const content = res.content as Array<{ type: string; text?: string }>;
+    return content[0]?.text ?? '';
+  };
+
+  try {
+    const bug1Text = await callToolText('ask_business_rules', { topic: 'công thức tính lương thực lĩnh sau tạm ứng' });
+    check('BUG-001 [ask_business_rules]: lương thực lĩnh sau tạm ứng ưu tiên bảng lương/tạm ứng, 0 KiotViet', () => {
+      assert.match(bug1Text.toLowerCase(), /tạm ứng|thực lĩnh|bảng lương/);
+      assert.equal(/kiotviet/i.test(bug1Text), false, 'Không được xuất hiện KiotViet trong kết quả lương');
+    });
+
+    const bug2Text = await callToolText('ask_lifecycle', { query: 'phiếu tạm ứng lương duyệt hủy' });
+    check('BUG-002 [ask_lifecycle]: phiếu tạm ứng lương duyệt hủy trả đúng Phiếu tạm ứng lương, 0 Kho hàng', () => {
+      assert.match(bug2Text, /Phiếu tạm ứng lương/);
+      assert.equal(/phiếu kiểm kho|phiếu chuyển kho/i.test(bug2Text), false, 'Không được thay bằng phiếu kho');
+    });
+
+    const bug3Text = await callToolText('search_qa', { query: 'tạm ứng lương có trừ vào thực lĩnh hay không', limit: 3 });
+    check('BUG-003 [search_qa]: tạm ứng lương có trừ vào thực lĩnh trả lời trực tiếp', () => {
+      assert.match(bug3Text, /CÓ trừ vào lương thực lĩnh/);
+      assert.match(bug3Text, /Tổng thanh toán/);
+    });
+
+    const bug4Text = await callToolText('ask_business_rules', { topic: 'công thức tính giá vốn tồn kho' });
+    check('BUG-004 [ask_business_rules]: giá vốn tồn kho trả đúng XNT bình quân, không lẫn KiotViet/Đơn hàng', () => {
+      assert.match(bug4Text, /Bảng xuất nhập tồn/);
+      assert.equal(/kiotviet|đơn hàng mua/i.test(bug4Text), false, 'Không được trả thêm kết quả nhiễu khác phân hệ');
+    });
+
+    for (const [toolName, args] of [
+      ['ask_business_rules', { topic: 'benchmark kiểm thử hồi quy' }],
+      ['search_logic', { query: 'benchmark kiểm thử hồi quy', limit: 5 }],
+      ['search_qa', { query: 'benchmark kiểm thử hồi quy', limit: 5 }],
+      ['ask_lifecycle', { query: 'benchmark kiểm thử hồi quy' }],
+    ] as const) {
+      const bug5Text = await callToolText(toolName, args);
+      check(`BUG-005 [${toolName}]: từ chối câu ngoài phạm vi "benchmark kiểm thử hồi quy"`, () => {
+        assert.match(bug5Text, /Không tìm thấy|ngoài phạm vi|chưa có/);
+        assert.equal(/Quỹ, thu chi|thư điện tử gốc/i.test(bug5Text), false, `Không được trả kết quả giả trên ${toolName}`);
+      });
+    }
+
+    // Verify all 18 MCP tools are registered and intact
+    const listed = await client.listTools();
+    check('MCP Tools Contract: giữ nguyên tương thích đủ 18 MCP Tools', () => {
+      assert.equal(listed.tools.length, 18, `Kỳ vọng đủ 18 MCP tools, thực tế ${listed.tools.length}`);
+    });
+  } finally {
+    await client.close();
+    await server.close();
+  }
+
+  console.log(`\nĐẠT 100%: Hoàn thành ${passed} kiểm thử hồi quy tự động (Intent + Module Routing + Entity Pipeline + BUG-001..005 + 18 Tools).`);
 }
 
-run();
+void run().catch((err: unknown) => {
+  console.error('[REGRESSION FAIL]', err);
+  process.exit(1);
+});

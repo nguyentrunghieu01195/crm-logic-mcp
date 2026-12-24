@@ -7,6 +7,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, getQaAnswerEvidence, } from './loader.js';
 import { normalizeVi, isKiotVietTopic, isKiotVietSalonTopic, matchesKiotVietScope, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
+import { analyzeBusinessQuery, buildAbstentionMessage, hasSevereDiacriticCollision, isForeignModuleHit, } from './query-pipeline.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
     'QUY TẮC TRẢ LỜI:',
@@ -162,20 +163,34 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(12).optional(),
         },
     }, async ({ question, limit }) => {
+        const ctx = analyzeBusinessQuery(question);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'phân quyền').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || question;
         const index = getPermissionRulesIndex().filter(item => (!isGoogleSheetTopic(question) || isGoogleSheetTopic(item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)) && (!isKiotVietSalonTopic(question) || matchesKiotVietScope(question, item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)));
-        const tokens = tokenizeVi(question);
+        const tokens = tokenizeVi(searchText);
         const ranked = index
+            .filter((item) => !isForeignModuleHit(ctx.route, `${item.titleVi} ${item.entityVi}`, item.moduleNameVi))
             .map((item) => {
-            let score = scorePermissionMatch(question, tokens, item.titleVi, item.actionVi, item.entityVi, item.summaryVi);
-            if (score > 0 && item.actionVi.length <= 30) {
-                score += 12;
+            let score = scorePermissionMatch(searchText, tokens, item.titleVi, item.actionVi, item.entityVi, item.summaryVi);
+            if (score > 0) {
+                if (hasSevereDiacriticCollision(question, `${item.titleVi} ${item.actionVi} ${item.entityVi} ${item.summaryVi}`)) {
+                    return { item, score: 0 };
+                }
+                if (item.actionVi.length <= 30) {
+                    score += 12;
+                }
+                score += Math.round(ctx.route.scoreHit(normalizeVi(`${item.titleVi} ${item.entityVi}`), normalizeVi(item.moduleNameVi)) * 0.75);
             }
             return { item, score };
         })
-            .filter((x) => x.score > 0)
+            .filter((x) => x.score >= 30)
             .sort((a, b) => b.score - a.score);
-        const direct = (ranked[0]?.score ?? 0) >= PERMISSION_DIRECT_MATCH_FLOOR;
-        const scored = ranked.filter((row) => !direct || row.score >= PERMISSION_DIRECT_MATCH_FLOOR)
+        const topScore = ranked[0]?.score ?? 0;
+        const direct = topScore >= PERMISSION_DIRECT_MATCH_FLOOR;
+        const scored = ranked
+            .filter((row) => (direct ? row.score >= PERMISSION_DIRECT_MATCH_FLOOR : row.score >= topScore * 0.55))
             .slice(0, limit ?? 6);
         if (scored.length === 0) {
             return textResult(`Chưa tìm thấy quy tắc phân quyền trực tiếp cho "${question}". Hãy thử từ khóa ngắn hơn như tên đối tượng + hành động (VD: "sửa công việc", "tạo đơn hàng", "xóa quỹ").`);
@@ -237,21 +252,44 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(12).optional(),
         },
     }, async ({ topic, limit }) => {
-        const index = getBusinessRulesIndex().filter((r) => matchesKiotVietScope(topic, r.entityVi + ' ' + r.titleVi + ' ' + r.moduleNameVi) && (!isGoogleSheetTopic(topic) || isGoogleSheetTopic(r.entityVi + ' ' + r.titleVi + ' ' + r.moduleNameVi)));
-        const tokens = tokenizeVi(topic);
-        const scored = index
+        const ctx = analyzeBusinessQuery(topic);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'quy tắc tính toán hoặc kiểm tra dữ liệu').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || topic;
+        const index = getBusinessRulesIndex().filter((r) => matchesKiotVietScope(topic, `${r.entityVi} ${r.titleVi} ${r.moduleNameVi}`) &&
+            (!isGoogleSheetTopic(topic) || isGoogleSheetTopic(`${r.entityVi} ${r.titleVi} ${r.moduleNameVi}`)) &&
+            !isForeignModuleHit(ctx.route, `${r.titleVi} ${r.entityVi}`, r.moduleNameVi));
+        const tokens = tokenizeVi(searchText);
+        const isFormulaQuery = ctx.intents.includes('formula');
+        const isValidationQuery = ctx.intents.includes('validation') && !isFormulaQuery;
+        const ranked = index
             .map((item) => {
-            let score = scoreViMatch(topic, tokens, item.searchKeywordsVi, item.summaryVi);
-            if (score > 0 && item.category === 'calculation') {
-                score += 10;
+            const direct = scoreViMatch(topic, tokens, item.searchKeywordsVi, item.summaryVi);
+            const expanded = searchText !== topic ? scoreViMatch(searchText, tokens, item.searchKeywordsVi, item.summaryVi) : 0;
+            let score = Math.max(direct, expanded);
+            if (score <= 0)
+                return { item, score: 0 };
+            if (hasSevereDiacriticCollision(topic, `${item.titleVi} ${item.entityVi} ${item.moduleNameVi} ${item.summaryVi}`)) {
+                return { item, score: 0 };
             }
+            if (item.category === 'calculation')
+                score += isFormulaQuery ? 38 : 12;
+            else if (item.category === 'validation' && isValidationQuery)
+                score += 20;
+            else if (item.category === 'validation' && isFormulaQuery)
+                score -= 18;
+            score += Math.round(ctx.route.scoreHit(normalizeVi(`${item.titleVi} ${item.entityVi}`), normalizeVi(item.moduleNameVi)) * 0.9);
             return { item, score };
         })
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score)
+            .filter((x) => x.score >= 42)
+            .sort((a, b) => b.score - a.score);
+        const topScore = ranked[0]?.score ?? 0;
+        const scored = ranked
+            .filter((x) => x.score >= Math.max(42, topScore * 0.58))
             .slice(0, limit ?? 6);
         if (scored.length === 0) {
-            return textResult(`Chưa tìm thấy quy tắc tính toán hoặc kiểm tra dữ liệu cho "${topic}".`);
+            return textResult(buildAbstentionMessage(ctx, 'quy tắc tính toán hoặc kiểm tra dữ liệu').messageVi);
         }
         const lines = [`# Quy tắc nghiệp vụ liên quan đến: "${topic}"`, ''];
         for (const { item } of scored) {
@@ -404,15 +442,26 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(40).optional(),
         },
     }, async ({ query, limit }) => {
-        const tokens = tokenizeVi(query);
-        const matches = getStatuses()
-            .map((st) => ({
-            st,
-            score: scoreViMatch(query, tokens, `${st.groupVi} ${st.labelVi}`, st.value),
-        }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, limit ?? 25);
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'phân loại / trạng thái').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || query;
+        const tokens = tokenizeVi(searchText);
+        const ranked = getStatuses()
+            .filter((st) => !isForeignModuleHit(ctx.route, st.labelVi, st.groupVi))
+            .map((st) => {
+            const base = scoreViMatch(searchText, tokens, `${st.groupVi} ${st.labelVi}`, st.value);
+            if (base <= 0 || hasSevereDiacriticCollision(query, `${st.groupVi} ${st.labelVi}`)) {
+                return { st, score: 0 };
+            }
+            const routeDelta = Math.round(ctx.route.scoreHit(normalizeVi(st.labelVi), normalizeVi(st.groupVi)) * 0.5);
+            return { st, score: base + routeDelta };
+        })
+            .filter((x) => x.score >= 28)
+            .sort((a, b) => b.score - a.score);
+        const topScore = ranked[0]?.score ?? 0;
+        const matches = ranked.filter((x) => x.score >= Math.max(28, topScore * 0.5)).slice(0, limit ?? 25);
         if (matches.length === 0) {
             return textResult(`Không tìm thấy định nghĩa phân loại/trạng thái nào cho "${query}".`);
         }
@@ -433,16 +482,27 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(10).optional(),
         },
     }, async ({ query, limit }) => {
-        const tokens = tokenizeVi(query);
-        const matches = getDataFieldGroups()
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'trường dữ liệu').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || query;
+        const tokens = tokenizeVi(searchText);
+        const ranked = getDataFieldGroups()
             .filter(grp => (!isGoogleSheetTopic(query) || isGoogleSheetTopic(grp.moduleNameVi + ' ' + grp.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, grp.moduleNameVi + ' ' + grp.titleVi)))
-            .map((grp) => ({
-            grp,
-            score: scoreViMatch(query, tokens, `${grp.titleVi} ${grp.moduleNameVi}`, `${grp.descriptionVi} ${grp.fieldsVi.join(' ')}`),
-        }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, limit ?? 5);
+            .filter((grp) => !isForeignModuleHit(ctx.route, grp.titleVi, grp.moduleNameVi))
+            .map((grp) => {
+            const base = scoreViMatch(searchText, tokens, `${grp.titleVi} ${grp.moduleNameVi}`, `${grp.descriptionVi} ${grp.fieldsVi.join(' ')}`);
+            if (base <= 0 || hasSevereDiacriticCollision(query, `${grp.titleVi} ${grp.moduleNameVi} ${grp.descriptionVi}`)) {
+                return { grp, score: 0 };
+            }
+            const routeDelta = Math.round(ctx.route.scoreHit(normalizeVi(grp.titleVi), normalizeVi(grp.moduleNameVi)) * 0.75);
+            return { grp, score: base + routeDelta };
+        })
+            .filter((x) => x.score >= 34)
+            .sort((a, b) => b.score - a.score);
+        const topScore = ranked[0]?.score ?? 0;
+        const matches = ranked.filter((x) => x.score >= Math.max(34, topScore * 0.52)).slice(0, limit ?? 5);
         if (matches.length === 0) {
             return textResult(`Không tìm thấy mô tả trường dữ liệu phù hợp cho "${query}".`);
         }
@@ -469,17 +529,28 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(15).optional(),
         },
     }, async ({ query, limit }) => {
-        const tokens = tokenizeVi(query);
-        const matches = getAutomations()
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'tác động tự động').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || query;
+        const tokens = tokenizeVi(searchText);
+        const ranked = getAutomations()
             .filter(auto => !isGoogleSheetTopic(query) || isGoogleSheetTopic(auto.moduleNameVi + ' ' + auto.triggerEventVi))
             .filter((a) => matchesKiotVietScope(query, a.moduleNameVi + ' ' + a.triggerEventVi))
-            .map((auto) => ({
-            auto,
-            score: scoreViMatch(query, tokens, `${auto.triggerEventVi} ${auto.moduleNameVi}`, `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`),
-        }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, limit ?? 10);
+            .filter((a) => !isForeignModuleHit(ctx.route, a.triggerEventVi, a.moduleNameVi))
+            .map((auto) => {
+            const base = scoreViMatch(searchText, tokens, `${auto.triggerEventVi} ${auto.moduleNameVi}`, `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`);
+            if (base <= 0 || hasSevereDiacriticCollision(query, `${auto.triggerEventVi} ${auto.moduleNameVi} ${auto.descriptionVi}`)) {
+                return { auto, score: 0 };
+            }
+            const routeDelta = Math.round(ctx.route.scoreHit(normalizeVi(auto.triggerEventVi), normalizeVi(auto.moduleNameVi)) * 0.75);
+            return { auto, score: base + routeDelta };
+        })
+            .filter((x) => x.score >= 34)
+            .sort((a, b) => b.score - a.score);
+        const topScore = ranked[0]?.score ?? 0;
+        const matches = ranked.filter((x) => x.score >= Math.max(34, topScore * 0.52)).slice(0, limit ?? 10);
         if (matches.length === 0) {
             return textResult(`Không tìm thấy tác vụ xử lý tự động nào khớp "${query}".`);
         }
@@ -506,16 +577,27 @@ export function createCrmLogicMcpServer() {
             limit: z.number().int().min(1).max(20).optional(),
         },
     }, async ({ query, limit }) => {
-        const tokens = tokenizeVi(query);
-        const matches = getScreens()
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'màn hình truy cập').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || query;
+        const tokens = tokenizeVi(searchText);
+        const ranked = getScreens()
             .filter(sc => (!isGoogleSheetTopic(query) || isGoogleSheetTopic(sc.screenNameVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, sc.screenNameVi)))
-            .map((sc) => ({
-            sc,
-            score: scoreViMatch(query, tokens, `${sc.screenNameVi} ${sc.featureGroupVi}`, `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`),
-        }))
-            .filter((x) => x.score > 0)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, limit ?? 15);
+            .filter((sc) => !isForeignModuleHit(ctx.route, sc.screenNameVi, sc.featureGroupVi))
+            .map((sc) => {
+            const base = scoreViMatch(searchText, tokens, `${sc.screenNameVi} ${sc.featureGroupVi}`, `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`);
+            if (base <= 0 || hasSevereDiacriticCollision(query, `${sc.screenNameVi} ${sc.featureGroupVi}`)) {
+                return { sc, score: 0 };
+            }
+            const routeDelta = Math.round(ctx.route.scoreHit(normalizeVi(sc.screenNameVi), normalizeVi(sc.featureGroupVi)) * 0.6);
+            return { sc, score: base + routeDelta };
+        })
+            .filter((x) => x.score >= 30)
+            .sort((a, b) => b.score - a.score);
+        const topScore = ranked[0]?.score ?? 0;
+        const matches = ranked.filter((x) => x.score >= Math.max(30, topScore * 0.5)).slice(0, limit ?? 15);
         if (matches.length === 0) {
             return textResult(`Không tìm thấy màn hình nào khớp "${query}".`);
         }
@@ -554,13 +636,24 @@ export function createCrmLogicMcpServer() {
                 lines.push('Gọi lại search_docs với offset=' + String(start + (limit ?? docs.length)));
             return textResult(lines.join('\n'));
         }
-        const tokens = tokenizeVi(query);
+        const ctx = analyzeBusinessQuery(query);
+        if (ctx.isOutOfScope) {
+            return textResult(buildAbstentionMessage(ctx, 'tài liệu nghiệp vụ').messageVi);
+        }
+        const searchText = ctx.query.expandedForSearch || query;
+        const tokens = tokenizeVi(searchText);
         const matches = docs
-            .map((d) => ({
-            d,
-            score: isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi) ? 500 : scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`),
-        }))
-            .filter((x) => x.score > 0 && (!isGoogleSheetTopic(query) || isGoogleSheetTopic(x.d.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, x.d.titleVi)))
+            .filter((d) => !isForeignModuleHit(ctx.route, d.titleVi, d.categoryVi))
+            .map((d) => {
+            const base = isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi)
+                ? 500
+                : scoreViMatch(searchText, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
+            if (base <= 0 || (base < 500 && hasSevereDiacriticCollision(query, `${d.titleVi} ${d.summaryVi}`))) {
+                return { d, score: 0 };
+            }
+            return { d, score: base };
+        })
+            .filter((x) => x.score >= 34 && (!isGoogleSheetTopic(query) || isGoogleSheetTopic(x.d.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, x.d.titleVi)))
             .sort((a, b) => b.score - a.score || a.d.id.localeCompare(b.d.id));
         if (matches.length === 0 || start >= matches.length) {
             return textResult(`Không tìm thấy tài liệu nghiệp vụ phù hợp cho "${query}".`);
@@ -670,9 +763,13 @@ export function createCrmLogicMcpServer() {
                 limit: z.number().int().min(1).max(tool.name === 'search_qa' ? 30 : 10).optional(),
             },
         }, async ({ query, limit }) => {
+            const ctx = analyzeBusinessQuery(query);
+            if (ctx.isOutOfScope) {
+                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi);
+            }
             const hits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
             if (hits.length === 0) {
-                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + tool.hint);
+                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi + ' ' + tool.hint);
             }
             const lines = ['# ' + tool.title, ''];
             if (hits.some(hit => hit.relatedOnly))
