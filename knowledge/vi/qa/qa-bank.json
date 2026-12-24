@@ -36708,15 +36708,15 @@
     "id": "vi-4091",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin khả năng của người dùng đối với GiftSolution không?",
-    "answerVi": "Có. Thông tin “Khả năng của người dùng đối với GiftSolution” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Có quyền sửa chính sách quà tặng nhưng không thấy công tắc áp dụng trong trang chi tiết, vì sao?",
+    "answerVi": "Màn chi tiết chỉ hiện công tắc áp dụng khi chương trình đang trong thời gian hiệu lực; ngoài thời gian đó hiển thị nhãn tình trạng thời gian. Trong kỳ hiệu lực, đổi công tắc cần quyền sửa chính sách quà; nút xóa kiểm tra quyền xóa riêng. Trước khi kết luận lỗi quyền, kiểm tra thời gian hiệu lực và quyền sửa của người đang mở.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm khả năng của người dùng đối với GiftSolution thì có tra được trong dữ liệu chi tiết chính sách quà tặng không?",
-      "Dữ liệu chi tiết chính sách quà tặng có hỗ trợ đọc mục khả năng của người dùng đối với GiftSolution không?"
+      "Chương trình quà chưa tới hạn hoặc đã hết hạn có còn công tắc bật tắt không?",
+      "Tại sao mở quà tặng có nút sửa mà không hiện công tắc đang áp dụng?"
     ]
   },
   {
@@ -37458,15 +37458,15 @@
     "id": "vi-4141",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin khả năng của người dùng đối với OrderPayment không?",
-    "answerVi": "Có. Thông tin “Khả năng của người dùng đối với OrderPayment” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Có thể sửa hoặc xóa khoản tiền trực tiếp trên từng dòng tab Lịch sử thanh toán đơn mua không?",
+    "answerVi": "Tab Lịch sử thanh toán ở danh sách đơn mua dùng để tra khoản tiền, phương thức, ngày và người trả; dòng có liên kết mở đơn cùng biểu tượng xem nhanh, không có nút sửa hoặc xóa khoản tiền. Muốn kiểm tra thao tác điều chỉnh, mở đúng đơn và phần thanh toán, xem quyền và điều kiện chứng từ; không tạo khoản bù tùy tiện.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm khả năng của người dùng đối với OrderPayment thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục khả năng của người dùng đối với OrderPayment không?"
+      "Sao dòng lịch sử trả tiền đơn mua không có nút sửa xóa?",
+      "Muốn điều chỉnh một khoản đã trả nhà cung cấp thì có sửa thẳng bảng lịch sử được không?"
     ]
   },
   {
@@ -37489,7 +37489,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin ngày thanh toán không?",
-    "answerVi": "Có. Thông tin “Ngày thanh toán” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tab Lịch sử thanh toán đơn mua hiển thị Ngày thanh toán riêng với Ngày đơn. Lọc khoảng ngày tại tab này sử dụng ngày ghi nhận khoản thanh toán. Vì vậy đơn đặt tháng trước nhưng trả tiền trong tháng này có thể xuất hiện nếu khoản thanh toán khớp kỳ. Đối chiếu từng khoản trên đơn và phiếu quỹ nếu có.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
@@ -37519,7 +37519,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin phí thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí thanh toán” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Bảng Lịch sử thanh toán đơn mua có cột số tiền của từng khoản thanh toán, tức tiền ghi nhận trên chính dòng đó, không phải phí dịch vụ hay tổng giá trị hợp đồng. Một đơn có thể xuất hiện nhiều dòng do nhiều khoản thanh toán; không cộng giá trị đơn lặp lại khi tính tổng tiền đã ghi nhận.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
@@ -37564,7 +37564,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin tên phương thức thanh toán không?",
-    "answerVi": "Có. Thông tin “Tên phương thức thanh toán” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Cột phương thức thanh toán của dòng trong tab Lịch sử thanh toán đơn mua hiển thị tên phương thức nếu có, nếu trống thì hiển thị diễn giải khoản thanh toán. Một ô có nội dung không phải lúc nào cũng có nghĩa đã chọn phương thức; mở khoản liên quan để đối chiếu.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
@@ -37653,15 +37653,15 @@
     "id": "vi-4154",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin text Trạng thái phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Text Trạng thái phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Bộ lọc trạng thái trong danh sách Phiếu chuyển kho có lựa chọn Đã hủy riêng không?",
+    "answerVi": "Danh sách đang đối chiếu có bộ lọc Tất cả, Chờ duyệt, Đã xuất và Đã nhập, không có lựa chọn Đã hủy riêng. Cột trạng thái hiển thị nhãn của từng phiếu; cột hạch toán có bộ lọc riêng. Nếu cần đối soát một phiếu cụ thể, tìm theo mã và xem chi tiết, không suy rằng thiếu lựa chọn nghĩa là không có phiếu hủy.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm text Trạng thái phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục text Trạng thái phiếu chuyển kho không?"
+      "Tìm phiếu chuyển kho đã hủy mà dropdown không có trạng thái hủy thì sao?",
+      "Các lựa chọn trạng thái trên danh sách chuyển kho v6 gồm những gì?"
     ]
   },
   {
@@ -37908,15 +37908,15 @@
     "id": "vi-4171",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin khả năng của người dùng đối với OrderPayment không?",
-    "answerVi": "Có. Thông tin “Khả năng của người dùng đối với OrderPayment” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Lọc Người thực hiện ở tab Lịch sử thanh toán đơn bán là lọc người ghi khoản thu hay người được giao đơn?",
+    "answerVi": "Ở màn danh sách Lịch sử thanh toán, bộ lọc Người thực hiện đối chiếu người được giao đơn bán, còn cột Người thanh toán hiển thị người gắn với khoản thanh toán. Hai người có thể khác nhau. Khi cần tìm khoản do một người thu, đối chiếu cột Người thanh toán và mã đơn; không kết luận người giao đơn là người đã ghi tiền.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm khả năng của người dùng đối với OrderPayment thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục khả năng của người dùng đối với OrderPayment không?"
+      "Lọc nhân viên ở lịch sử thu tiền đơn bán tìm người thu tiền hay nhân viên phụ trách đơn?",
+      "Người thực hiện đơn và người thanh toán trong tab lịch sử có phải cùng bộ lọc không?"
     ]
   },
   {
@@ -37939,7 +37939,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin ngày thanh toán không?",
-    "answerVi": "Có. Thông tin “Ngày thanh toán” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Cột Ngày thanh toán là ngày của khoản thu, tách khỏi Ngày đơn. Trong tab Lịch sử thanh toán đơn bán, cả bộ lọc khoảng Ngày đơn và khoảng Ngày tạo, khi được áp dụng, đều được chuyển thành khoảng ngày thanh toán; nếu cả hai có giá trị, khoảng Ngày tạo được dùng sau. Để đối chiếu theo từng loại ngày, tách lượt lọc và mở đơn kiểm tra.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
@@ -37969,7 +37969,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin phí thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí thanh toán” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Cột Số tiền ở tab Lịch sử thanh toán đơn bán thể hiện số tiền của mỗi khoản thu được ghi nhận, không phải phí thu tiền hoặc giá trị toàn đơn. Một đơn có thể xuất hiện nhiều dòng. Tổng trên trang chỉ cộng số tiền của các khoản đang hiển thị, không tự xác nhận tổng thu toàn kỳ hay số dư quỹ.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
@@ -37999,7 +37999,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin tên người thực hiện đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tên người thực hiện đơn hàng” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trong tab Lịch sử thanh toán, tên người thực hiện đơn nằm dưới mã đơn; cột người thanh toán nằm riêng ở cuối dòng. Hai thông tin có thể khác nhau, vì một người được giao đơn không nhất thiết là người thực hiện khoản thanh toán. Mở đơn và lịch sử để đối chiếu.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
@@ -81116,6 +81116,214 @@
     "alternativeQuestionsVi": [
       "Có quyền thống kê phòng ban nhưng không chạy được phạm vi toàn công ty vì sao?",
       "Muốn xem Thống kê tổng hợp của mọi phòng có cần thêm quyền xem tất cả không?"
+    ]
+  },
+  {
+    "id": "vi-8201",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn thêm địa chỉ lấy hàng thường dùng của Lalamove thì phải sửa từng đơn bán hay cập nhật danh sách kho trong tích hợp?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp vận chuyển → Lalamove. Khi đã kết nối, danh sách kho cho thêm dòng gồm tên, điện thoại, địa chỉ; có nút Cập nhật kho riêng. Lưu và mở lại ngăn Lalamove của đơn để kiểm tra danh sách địa chỉ lấy hàng. Đây là thông tin gửi hàng của tích hợp, không phải tạo thêm tồn kho.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove muốn lưu sẵn nhiều nơi lấy hàng thì vào đâu?",
+      "Thêm điểm gửi Lalamove có cần lập kho hàng và nhập tồn không?"
+    ]
+  },
+  {
+    "id": "vi-8202",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên được lập vận đơn Lalamove có tự sửa danh sách kho gửi trong phần tích hợp không?",
+    "answerVi": "Không thể suy từ quyền lập vận đơn. Cập nhật danh sách kho của Lalamove kiểm tra quyền sửa tích hợp Lalamove riêng và yêu cầu tích hợp đã kết nối. Nhờ người có quyền quản trị cấu hình kiểm tra nếu danh sách kho chưa đúng.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove sửa danh sách địa chỉ kho gửi yêu cầu quyền gì?",
+      "Có tạo được vận đơn là đủ quyền cập nhật kho gửi Lalamove chưa?"
+    ]
+  },
+  {
+    "id": "vi-8203",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn một kho trong ngăn tạo vận đơn Lalamove có tự điền cả địa chỉ và người gửi không?",
+    "answerVi": "Có. Chọn kho lấy hàng sẽ điền tên, điện thoại và địa chỉ kho vào ba ô Người gửi. Các ô này vẫn có thể sửa trong ngăn vận đơn; thay đổi ở đó không mặc định là cập nhật cấu hình danh sách kho. So lại thông tin trước khi tính phí.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove chọn kho thì lấy thông tin liên hệ người gửi ở đâu?",
+      "Tại sao đổi lựa chọn kho gửi trên Lalamove đổi luôn tên điện thoại địa chỉ?"
+    ]
+  },
+  {
+    "id": "vi-8204",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi mở Lalamove từ đơn bán, địa chỉ nhận lấy trên đơn hay từ thông tin khách hàng?",
+    "answerVi": "Mặc định tên và số điện thoại người nhận lấy từ thông tin khách đang dùng ở ngăn. Địa chỉ ưu tiên địa chỉ đang có trên đơn khi không trống, nếu trống dùng địa chỉ khách. Khi sửa thông tin khách hoặc dữ liệu đơn, giao diện có thể điền lại theo quy tắc này; kiểm tra trước khi tính phí.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Địa chỉ nhận Lalamove khác hồ sơ khách vì đang ưu tiên địa chỉ đơn đúng không?",
+      "Đổi thông tin khách trong đơn thì địa chỉ mặc định ngăn Lalamove lấy ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-8205",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao tính phí Lalamove báo thiếu trọng lượng dù sản phẩm đã khai cân nặng trong danh mục Getfly?",
+    "answerVi": "Ngăn Lalamove dùng một lựa chọn nhóm trọng lượng riêng, mặc định chưa chọn, gồm dưới 10 kg, 10–30 kg và 30–50 kg. Yêu cầu báo giá cần có trọng lượng, số lượng, loại xe và địa chỉ các điểm. Chọn nhóm phù hợp với hàng thực gửi thay vì chỉ dựa vào cân nặng trong danh mục.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove phải chọn nhóm cân nặng thủ công khi tính cước à?",
+      "Sản phẩm có trọng lượng rồi nhưng tạo báo giá Lalamove vẫn báo thiếu cân nặng thì sao?"
+    ]
+  },
+  {
+    "id": "vi-8206",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tải trọng và kích thước hiển thị cạnh loại xe Lalamove có phải cân nặng và kích thước hàng trên đơn không?",
+    "answerVi": "Không. Tải trọng và kích thước được lấy từ thông tin dịch vụ/loại xe đang chọn, để tham chiếu khả năng tải. Ngăn còn có ô Trọng lượng hàng riêng. Hãy so thông số xe với hàng thực cần giao; không dùng thông số xe thay cho cân nặng hàng.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn xe Lalamove thấy chiều dài rộng cao là kích thước xe hay kiện hàng?",
+      "Tải trọng bên cạnh loại xe và trọng lượng hàng trong Lalamove có phải một trường không?"
+    ]
+  },
+  {
+    "id": "vi-8207",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi loại xe Lalamove sau khi đã chọn dịch vụ bổ sung, các lựa chọn phụ có giữ nguyên không?",
+    "answerVi": "Khi đổi loại xe, giao diện lấy lại danh sách dịch vụ bổ sung từ loại xe mới và xóa các dịch vụ bổ sung đã chọn; nhóm dịch vụ thu hộ được đưa sang ô lựa chọn riêng. Hãy chọn lại dịch vụ cần thiết trước khi tính phí.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove đổi xe làm mất dịch vụ bổ sung phải chọn lại không?",
+      "Dịch vụ phụ của xe cũ có tự áp dụng sang xe mới Lalamove không?"
+    ]
+  },
+  {
+    "id": "vi-8208",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tích Thu hộ trong ngăn Lalamove nhưng chưa chọn mức Số tiền thì báo giá đã tính dịch vụ thu hộ chưa?",
+    "answerVi": "Luồng chuẩn bị báo giá chỉ đưa lựa chọn thu hộ vào khi vừa bật Thu hộ vừa chọn một mức. Nếu chỉ tích ô mà chưa chọn mức, không có lựa chọn thu hộ trong yêu cầu báo giá của ngăn này. Kiểm tra cả hai mục và kết quả báo giá trước khi tạo vận đơn.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove bật COD nhưng bỏ mức tiền thì có cộng dịch vụ thu hộ không?",
+      "Tính phí Lalamove thu hộ cần chọn thêm cột số tiền hay chỉ tích ô?"
+    ]
+  },
+  {
+    "id": "vi-8209",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mức tiền thu hộ Lalamove có tự tính từ số tiền còn phải thu của đơn bán Getfly không?",
+    "answerVi": "Ngăn Lalamove hiện mức Số tiền dưới dạng danh sách lựa chọn khi bật Thu hộ, với nhãn nhóm mức thay đổi theo loại xe. Yêu cầu báo giá nhận lựa chọn mức này, không có bước tự lấy số còn phải thu của đơn trong đoạn chuẩn bị. Hãy đối chiếu tiền cần thu thực tế với dịch vụ phù hợp bên hãng.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove chọn mức thu hộ hay tự lấy tổng còn nợ đơn?",
+      "Thu hộ Lalamove đổi giữa xe máy và xe khác có cùng danh sách nhãn tiền không?"
+    ]
+  },
+  {
+    "id": "vi-8210",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Một đơn Lalamove có thể chọn đồng thời loại hàng và hướng dẫn bảo quản riêng không?",
+    "answerVi": "Có. Ngăn có hai ô nhiều lựa chọn độc lập: Loại vận chuyển (thực phẩm, bánh, hoa, tài liệu/sách) và Hướng dẫn vận chuyển (cẩn thận hàng dễ vỡ, nhạy cảm nhiệt độ, giữ khô, sầu riêng). Các lựa chọn được đưa riêng vào yêu cầu báo giá. Chọn theo hàng thực giao, không mặc định mọi loại hàng được hãng nhận.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove chọn thực phẩm và giữ khô có phải cùng nhóm lựa chọn không?",
+      "Có thể chọn nhiều hướng dẫn vận chuyển khi tính phí Lalamove không?"
+    ]
+  },
+  {
+    "id": "vi-8211",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "Số Tổng phí dịch vụ trong ngăn Lalamove là tiền thu hộ hay tiền báo giá của hãng?",
+    "answerVi": "Số này lấy tổng phí từ kết quả báo giá trả về và hiển thị ở ô không cho sửa. Nó không phải số tiền thu hộ hay xác nhận đã thanh toán cước. Nếu sai, kiểm tra địa chỉ, loại xe, hàng và dịch vụ bổ sung rồi tính lại trước khi đặt.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng phí Lalamove có sửa trực tiếp như cước đơn Getfly không?",
+      "Tổng phí dịch vụ trên ngăn Lalamove lấy từ kết quả tính phí hay từ COD?"
+    ]
+  },
+  {
+    "id": "vi-8212",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Trạng thái",
+    "questionVi": "Tài xế Lalamove nhận chuyến, nhận hàng, hoàn thành thì Getfly phân biệt các trạng thái vận đơn ra sao?",
+    "answerVi": "Luồng cập nhật nhận riêng các trạng thái đang tìm tài xế, đang thực hiện, đã lấy hàng, hoàn thành, từ chối, hết hạn và hủy. Các trạng thái này cập nhật tình trạng vận đơn trên đơn đã liên kết. Không dùng tình trạng hoàn thành của vận đơn để suy ra đơn bán đã duyệt, xuất kho hoặc thu tiền; kiểm tra từng mục nghiệp vụ riêng.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove có phân biệt đang tìm tài xế với đã lấy hàng trên CRM không?",
+      "Vận đơn Lalamove hết hạn khác hoàn thành hoặc hủy trên tình trạng giao thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8213",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo vận đơn Lalamove thành công nhưng cập nhật trạng thái từ hãng không xuất hiện trên đơn Getfly thì đối chiếu gì trước?",
+    "answerVi": "Đối chiếu mã vận đơn do Lalamove trả về với mã đã lưu trên đúng đơn Getfly còn hiệu lực. Luồng cập nhật tìm đơn theo mã vận đơn và tình trạng hiệu lực; không tìm thấy đơn phù hợp thì không thể cập nhật. Không tạo lại chuyến chỉ vì trạng thái chưa đổi, nhờ hỗ trợ kiểm tra liên kết và kết quả nhận.",
+    "tags": [
+      "Lalamove",
+      "vận chuyển",
+      "vận đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Lalamove có mã vận đơn rồi mà CRM chưa cập nhật trạng thái thì rà mã nào?",
+      "Đơn Getfly chưa lưu liên kết Lalamove có tự tìm theo tên khách khi hãng đổi trạng thái không?"
     ]
   }
 ]

@@ -640,6 +640,7 @@ const NAMED_OVERVIEWS: ReadonlyArray<{pattern:RegExp;doc:string;section?:RegExp}
   {pattern:/\blich su co hoi\b/,doc:'huong-dan-lich-su-co-hoi-san-pham-va-don-khach'},
   {pattern:/\bdanh sach hop dong\b/,doc:'huong-dan-doi-soat-danh-sach-hop-dong-ban-mua'},
   {pattern:/\bthong ke tong hop phong ban\b/,doc:'huong-dan-thong-ke-tong-hop-phong-ban'},
+  {pattern:/\blalamove\b/,doc:'huong-dan-doi-soat-lalamove'},
 
 ];
 const OVERVIEW_WORDS=new Set(['cach','tich','hop','ket','noi','cai','dat','huong','dan','tong','quan','bat','dau','su','dung','lam','the','nao','nhu','gi','la','vao','getfly','crm','dong','bo','khach','hang','tu','lay','du','lieu','ho','tro','chi','toi','minh','xin','cho','biet','thiet','lap','quy','trinh','cac','buoc','co','ban','muon','can','de','va','trien','khai','ve','phan','mem','tren','nhe','a','voi','ra','sao','hay','gioi','thieu','tao','moi','setup','config','cau','hinh','gui','don','van','chuyen','tong','dai','sms','email','v6','goi']);
