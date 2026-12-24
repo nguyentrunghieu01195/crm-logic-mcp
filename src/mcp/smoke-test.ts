@@ -299,6 +299,12 @@ function assertKnowledgeCoverage(): void {
   const phase14Qa=qa.filter(row=>Number(row.id.slice(3))>=7601&&Number(row.id.slice(3))<=7686);
   assert.equal(phase14Qa.length,86);
   assert.ok(phase14Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
+  const prePhase15=qa.filter(row=>Number(row.id.slice(3))<=7686);
+  assert.equal(prePhase15.length,5023);
+  assert.equal(createHash('sha256').update(JSON.stringify(prePhase15)).digest('hex'),'eb17807fe86918c8be147fcec939be6ba328163245374286f9796a21b01b5e95','Giữ nguyên dữ liệu đến lượt 06h.');
+  const phase15Qa=qa.filter(row=>Number(row.id.slice(3))>=7801&&Number(row.id.slice(3))<=7885);
+  assert.equal(phase15Qa.length,85);
+  assert.ok(phase15Qa.every(row=>(row.alternativeQuestionsVi?.length??0)>=2&&(row.alternativeQuestionsVi?.length??0)<=3));
   const deepAuditQa = qa.filter((row) => Number(row.id.slice(3)) >= 5301 && Number(row.id.slice(3)) <= 5457);
   assert.equal(deepAuditQa.length, 157, 'Thiếu nội dung rà soát chuyên sâu đợt 3.');
   assert.ok(deepAuditQa.every(row => (row.alternativeQuestionsVi?.length ?? 0) >= 2 && (row.alternativeQuestionsVi?.length ?? 0) <= 3));
@@ -3585,6 +3591,25 @@ function phase14Probes():QuestionProbe[] {
   return out;
 }
 
+function phase15Probes():QuestionProbe[] {
+  const ranges = [[7801, 7813], [7814, 7826], [7827, 7841], [7842, 7855], [7856, 7871], [7872, 7885]];
+  const qa=getQuestionAnswers();const out:QuestionProbe[]=[];
+  for(const [firstId,lastId] of ranges){
+    const rows=qa.filter(row=>Number(row.id.slice(3))>=firstId!&&Number(row.id.slice(3))<=lastId!);
+    for(const row of [rows[0]!,rows[Math.floor(rows.length/2)]!,rows[rows.length-1]!]){
+      out.push({tool:'search_qa',args:{query:row.alternativeQuestionsVi![0]!,limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,85)]]});
+      out.push({tool:'search_logic',args:{query:normalizeVi(row.alternativeQuestionsVi![1]!),limit:1},firstTitleIncludes:row.questionVi,required:[[row.answerVi.slice(0,85)]]});
+    }
+  }
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn thiết lập ca làm việc",limit:1},firstTitleIncludes:"Thiết lập ca làm việc và kiểm tra hình thức chấm công",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn Shopee",limit:1},firstTitleIncludes:"Đối soát đơn từ Shopee trong Social CRM",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn danh mục hỗ trợ",limit:1},firstTitleIncludes:"Quản lý danh mục hỗ trợ và bảo hành",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn Dashboard công việc",limit:1},firstTitleIncludes:"Dashboard Công việc và lọc danh sách: đối soát công việc của tôi",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn lọc phiếu quỹ",limit:1},firstTitleIncludes:"Đối chiếu danh sách Phiếu thu/Phiếu chi và hoạt động trên Trang chủ Tài chính",required:[["read_doc"]]});
+  for(const tool of ['search_qa','search_logic'])out.push({tool,args:{query:"hướng dẫn thống kê hỗ trợ",limit:1},firstTitleIncludes:"Đọc và đối soát thống kê Support Ticket",required:[["read_doc"]]});
+  return out;
+}
+
 function aliasProbes(): QuestionProbe[] {
   const out: QuestionProbe[] = [];
   for (const rows of getNewQaGroups().values()) {
@@ -3679,7 +3704,7 @@ async function run(): Promise<void> {
     console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
 
     const failed: string[] = [];
-    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...aliasProbes()];
+    const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...aliasProbes()];
     for (const [index, probe] of releaseProbes.entries()) {
       const label = probe.tool + ' ' + JSON.stringify(probe.args);
       try {

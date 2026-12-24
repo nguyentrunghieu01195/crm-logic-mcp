@@ -78426,5 +78426,1352 @@
       "Xuất file Xuất nhập tồn có tự dùng kỳ đang chọn dù bảng còn kỳ trước không?",
       "Sao bảng và Excel Xuất nhập tồn lệch sau khi mới đổi tháng?"
     ]
+  },
+  {
+    "id": "vi-7801",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo ca làm việc mới, Getfly điền sẵn loại ca và chế độ chấm công nào?",
+    "answerVi": "Màn tạo mới khởi tạo Full time, Chấm công tự do, công chuẩn theo ca; các giờ và ngày làm việc chưa được chọn. Ngưỡng đi muộn/về sớm bắt đầu bằng 0. Cần điền lịch, số công và người áp dụng theo thực tế rồi kiểm tra trạng thái sử dụng của ca sau lưu.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Loại ca mặc định khi bấm Thêm là gì?",
+      "Ca tạo từ đầu có sẵn khung giờ chấm công hay chưa?"
+    ]
+  },
+  {
+    "id": "vi-7802",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Trạng thái",
+    "questionVi": "Thêm ca làm việc thành công nhưng nhân viên chưa thấy ca đó trong danh sách chấm công, cần kiểm tra gì ngay sau khi tạo?",
+    "answerVi": "Màn thêm mới khởi tạo công tắc sử dụng ở trạng thái tắt. Sau khi tạo, quản trị kiểm tra ca ở danh sách Thiết lập ca làm việc, bật sử dụng nếu đã sẵn sàng và rà lại Đối tượng áp dụng. Màn chọn ca để chấm lấy ca còn hiệu lực, đang bật và được gán cho người đó.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao ca vừa tạo chưa xuất hiện khi chấm công?",
+      "Thêm mới ca xong có cần kiểm tra Bật/Tắt nữa không?"
+    ]
+  },
+  {
+    "id": "vi-7803",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi ca Full time sang Part time rồi đổi lại trước khi lưu, giờ nghỉ trưa cũ có tự hiện lại không?",
+    "answerVi": "Không ngay trên biểu mẫu đang sửa. Khi chọn Part time, màn bỏ giờ bắt đầu và kết thúc nghỉ trưa của mọi dòng, đồng thời ẩn các ô này. Chọn lại Full time sẽ hiện các ô nhưng cần nhập lại giờ nếu có nghỉ trưa. Nếu chưa lưu, mở lại ca đã lưu để đối chiếu.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển ca sang bán thời gian làm mất giờ nghỉ trưa vì sao?",
+      "Đổi Full time/Part time có giữ lịch nghỉ trưa cũ không?"
+    ]
+  },
+  {
+    "id": "vi-7804",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Một ca có thể bật cùng lúc Chấm công nghiêm ngặt và Chấm công tự do để hệ thống tự chọn không?",
+    "answerVi": "Không. Hai chế độ là các lựa chọn thay thế: khi bật một chế độ, màn bỏ chế độ kia. Bộ kiểm tra lưu cũng không chấp nhận bật cả hai. Chọn chế độ theo quy định của doanh nghiệp, không suy rằng CRM tự phối hợp hai công thức.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể tick cả nghiêm ngặt và tự do cho cùng ca không?",
+      "Vì sao bật chế độ chấm công này tự tắt chế độ kia?"
+    ]
+  },
+  {
+    "id": "vi-7805",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thiết lập một ca bắt đầu 22:00, kết thúc 06:00 sáng hôm sau có lưu được dưới dạng một dòng giờ làm không?",
+    "answerVi": "Trong luồng đã kiểm tra, giờ kết thúc của dòng phải lớn hơn giờ bắt đầu. Dòng 22:00–06:00 không biểu diễn được việc qua ngày theo điều kiện này. Nếu đơn vị có ca đêm, cần trao đổi với nhân sự hoặc hỗ trợ về phương án được hệ thống hỗ trợ, không tự đổi giờ thật để lưu qua.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Ca làm qua nửa đêm báo giờ kết thúc không hợp lệ vì sao?",
+      "Thiết lập ca 22 giờ đến 6 giờ sáng có được coi là hợp lệ không?"
+    ]
+  },
+  {
+    "id": "vi-7806",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo ca có khung giờ đầy đủ nhưng chưa chọn ngày nào trong tuần, bấm Thêm vẫn bị báo cần thông tin chấm công?",
+    "answerVi": "Mỗi dòng khung giờ phải có ít nhất một thứ được chọn ở phần Lặp lại. Màn chặn lưu nếu không có dòng giờ hoặc có dòng chưa chọn ngày. Khi thêm một dòng mới mà không sử dụng, xóa dòng đó nếu còn dòng khác hợp lệ.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đã điền giờ vào ra mà ca vẫn báo thiếu thứ làm việc?",
+      "Thêm dòng khung giờ nhưng chưa chọn thứ có lưu ca được không?"
+    ]
+  },
+  {
+    "id": "vi-7807",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi từ Công chuẩn theo thiết lập sang Công chuẩn theo ca rồi chọn trở lại, số công nhập tay có còn không?",
+    "answerVi": "Không trong màn đang chỉnh. Chọn Công chuẩn theo ca bỏ số công đã khai thủ công; chọn lại Công chuẩn theo thiết lập khởi tạo số bằng 0. Nhập lại con số hợp lệ trước khi lưu. Nếu chưa lưu và cần giá trị cũ, mở lại cấu hình đã lưu để đối chiếu.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Số công chuẩn nhập tay biến mất khi đổi chế độ vì sao?",
+      "Chuyển loại tính công chuẩn qua lại có tự giữ số cũ không?"
+    ]
+  },
+  {
+    "id": "vi-7808",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Danh sách Thiết lập ca làm việc bị nhiều trang, tìm theo tên ca có phải bấm tìm hay nhấn Enter?",
+    "answerVi": "Gõ từ khóa trong ô Tìm kiếm và nhấn Enter để tải lại từ trang đầu. Danh sách mặc định 20 dòng/trang; có thể đổi số dòng trên bộ phân trang. Nếu đang ở nhóm ca đã ngừng hiệu lực, chuyển về Hoạt động để tra các ca còn hiệu lực.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm lại tên ca ở trang đầu thế nào?",
+      "Danh sách ca có tự tìm lúc gõ chữ không?"
+    ]
+  },
+  {
+    "id": "vi-7809",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một ca đã tắt công tắc sử dụng vẫn được báo trùng giờ khi gán ca mới cho nhân viên, vì sao cần rà cả ca tắt?",
+    "answerVi": "Bước kiểm tra trùng giờ khi tạo và sửa ca xét các ca còn hiệu lực đã gán cho cùng người, rồi so các ngày làm và giờ giao nhau. Tắt công tắc không đưa ca vào danh sách đã xóa, nên cần rà cả các ca tắt chưa xóa. Chỉ điều chỉnh lịch hoặc người áp dụng khi đúng nghiệp vụ, không tự xóa ca cũ để bỏ cảnh báo.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt ca rồi tạo ca mới vẫn báo trùng giờ có cần kiểm tra ca cũ không?",
+      "Ca không bật nhưng còn hiệu lực có liên quan kiểm tra xung đột lịch không?"
+    ]
+  },
+  {
+    "id": "vi-7810",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Sử dụng giải pháp chấm công Getfly rồi chọn hình thức GPS hoặc mạng văn phòng, cần bấm Lưu không?",
+    "answerVi": "Có. Trong Thiết lập chấm công, bật công tắc và chọn hình thức mới mở phần nhập cấu hình. Sau khi điền dữ liệu đúng nơi làm việc, bấm Lưu và sử dụng và chờ thông báo thành công. Bật công tắc trên màn chưa chứng minh thiết lập mới đã được áp dụng.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật chấm công Getfly có tự lưu cấu hình GPS không?",
+      "Chọn hình thức chấm công mới phải bấm nút nào để áp dụng?"
+    ]
+  },
+  {
+    "id": "vi-7811",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Lấy tọa độ GPS trong Thiết lập chấm công có tự điền cả bán kính sai số và lưu thiết lập không?",
+    "answerVi": "Không. Nút lấy vị trí cập nhật kinh độ, vĩ độ vào biểu mẫu từ vị trí thiết bị hiện tại khi được cho phép. Bán kính là ô riêng do người quản trị xác định đúng khu vực làm việc. Kiểm tra bản đồ và bấm Lưu và sử dụng sau khi xác minh vị trí chính xác.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Lấy tọa độ vị trí có tự chọn bán kính chấm công không?",
+      "Bấm lấy GPS đã lưu cấu hình điểm chấm công chưa?"
+    ]
+  },
+  {
+    "id": "vi-7812",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao bản đồ địa điểm không hiện trong Thiết lập chấm công khi chọn hình thức mạng văn phòng?",
+    "answerVi": "Bản đồ chỉ được hiển thị khi đang bật giải pháp và chọn hình thức GPS. Khi chọn mạng văn phòng, màn hiển thị ô cấu hình địa chỉ mạng được phép. Đây là các hình thức ghi công riêng, không cần nhập vị trí GPS mới chỉ vì bản đồ bị ẩn.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn hình thức chấm công bằng mạng sao không có bản đồ?",
+      "Bản đồ thiết lập chấm công xuất hiện ở chế độ nào?"
+    ]
+  },
+  {
+    "id": "vi-7813",
+    "moduleNameVi": "Nhân sự và chấm công",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chấm công theo GPS mà trình duyệt chưa cấp quyền vị trí, cần kiểm tra gì?",
+    "answerVi": "Với ca dùng hình thức GPS, thao tác chấm vào và chấm ra lấy vị trí hiện tại của thiết bị. Hãy kiểm tra quyền vị trí của trang Getfly trong trình duyệt và cho phép nếu phù hợp quy định doanh nghiệp, đứng tại địa điểm làm việc đã được xác nhận rồi chấm lại. Nếu còn lỗi, báo nhân sự thời gian và nội dung thông báo, không tự chỉnh vị trí.",
+    "tags": [
+      "ca làm việc",
+      "thiết lập chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Không lấy được GPS khi chấm công bằng trình duyệt phải làm gì?",
+      "Chấm ra theo GPS có cần quyền vị trí không?"
+    ]
+  },
+  {
+    "id": "vi-7814",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Cấu hình từng Shop Shopee trên Getfly có phân biệt nhân viên tư vấn đơn và người nhận thông báo không?",
+    "answerVi": "Có. Social CRM → Shopee → Danh sách cửa hàng → Cài đặt của đúng shop có lựa chọn người tư vấn đơn từ shop và danh sách người nhận thông báo riêng. Người tư vấn là nguồn để giao đơn khi tạo mới; người nhận thông báo là nhóm được báo đơn mới. Không cần coi mọi người nhận thông báo đều là người thực hiện đơn.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Shopee cài người xử lý đơn và người báo tin ở cùng ô không?",
+      "Muốn người quản lý nhận báo đơn Shopee nhưng không giao đơn cho họ thì kiểm tra mục nào?"
+    ]
+  },
+  {
+    "id": "vi-7815",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Tự động hóa",
+    "questionVi": "Shop Shopee chưa chọn người nhận thông báo riêng thì đơn mới báo cho ai?",
+    "answerVi": "Luồng đơn mới lấy danh sách người nhận thông báo của shop. Nếu danh sách không có, dùng người tư vấn/quản lý shop đã cấu hình; danh sách được loại trùng. Hãy kiểm tra cấu hình đúng shop, không mặc định tất cả nhân viên nhận báo.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Không cài người nhận thông báo shop Shopee có báo người tư vấn đơn không?",
+      "Shopee lấy danh sách báo đơn mới từ cài đặt nào khi chưa chọn ai riêng?"
+    ]
+  },
+  {
+    "id": "vi-7816",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Cài đặt",
+    "questionVi": "Shop Shopee cho phép chọn nhiều nguồn khách và nhiều nhóm khách nhưng nguồn đơn cũng chọn nhiều được không?",
+    "answerVi": "Màn Cài đặt Shop có nguồn đơn là lựa chọn riêng; nguồn khách hàng và nhóm khách hàng cho phép chọn nhiều. Ba mục có mục đích khác nhau. Khi kiểm tra đơn hoặc khách mới, so nguồn đúng loại đã cấu hình của shop.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình Shopee có chọn nhiều nhóm khách nhưng chỉ một nguồn đơn không?",
+      "Nguồn khách của shop Shopee khác nguồn đơn ở chỗ nào trên màn thiết lập?"
+    ]
+  },
+  {
+    "id": "vi-7817",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Getfly nhận đơn Shopee, hồ sơ khách đã có được nhận diện theo tên tài khoản Shopee hay tên người nhận hàng?",
+    "answerVi": "Luồng tạo hồ sơ dò theo định danh xã hội lưu từ tên tài khoản người mua Shopee, không dò theo tên người nhận hàng trong địa chỉ giao. Khi chưa khớp, tạo hồ sơ và liên hệ chính theo tên tài khoản người mua. Kiểm tra đúng định danh bên Shopee nếu hồ sơ có tên khác tên nhận hàng.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách Shopee tên người nhận khác username thì Getfly nhận diện theo gì?",
+      "Đơn Shopee mới có dùng tên tài khoản mua làm tên hồ sơ khách không?"
+    ]
+  },
+  {
+    "id": "vi-7818",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu chưa chọn nguồn khách hàng trong cài đặt Shop Shopee, khách mới được ghi nguồn nào?",
+    "answerVi": "Luồng chuẩn bị khách ưu tiên danh sách nguồn khách đã cài riêng cho shop. Nếu không có, tìm nguồn Shopee hoặc tạo nguồn này nếu lưu hợp lệ. Đây là nguồn của hồ sơ khách mới, không tự khẳng định khách cũ đổi nguồn mỗi lần mua.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách mới từ Shopee bỏ trống nguồn khách thì Getfly dùng nguồn mặc định gì?",
+      "Shopee dùng nguồn khách tùy cấu hình hay luôn luôn Shopee?"
+    ]
+  },
+  {
+    "id": "vi-7819",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi Shopee chuyển đơn có sản phẩm đã tồn tại trong Getfly, luồng đối chiếu lấy mã SKU hay tên sản phẩm?",
+    "answerVi": "Luồng chuẩn bị sản phẩm tìm các sản phẩm có tên khớp với tên hàng Shopee, dùng sản phẩm đã tìm được; nếu chưa có, có thể tạo sản phẩm mới. Nếu thấy hai mẫu khác SKU nhưng tên giống, kiểm tra bản ghi hàng và dòng đơn liên kết; không coi SKU là khóa ghép duy nhất của luồng này.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Shopee đồng bộ hàng ghép theo item name hay SKU?",
+      "Sản phẩm Shopee khác mã nhưng trùng tên với Getfly cần đối chiếu thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7820",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Công thức tính",
+    "questionVi": "Giá niêm yết và giá đã giảm từ Shopee đều có, lúc tạo đơn Getfly lấy giá nào cho dòng hàng?",
+    "answerVi": "Luồng chuẩn bị giữ cả giá gốc và giá sau giảm của Shopee, nhưng bước lập dòng đơn Getfly sử dụng giá gốc và số lượng đã mua. Vì vậy không nên lấy giá giảm trên Shopee làm bằng chứng đơn CRM đã áp dụng đúng mức giảm. Đối chiếu chi tiết đơn và giá trị bên Shopee trước khi xác nhận.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Shopee giá gốc 100 nghìn giá sau giảm 80 nghìn, dòng Getfly nhận giá nào?",
+      "Getfly tạo dòng bán Shopee từ giá original hay discounted?"
+    ]
+  },
+  {
+    "id": "vi-7821",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày đơn bán được tạo từ Shopee trong Getfly có giống thời điểm đặt trên Shopee không?",
+    "answerVi": "Không nhất thiết. Bước tạo đơn CRM sử dụng thời điểm xử lý hiện tại làm ngày đơn. Danh sách đơn ở thống kê Shop hiển thị thời gian đặt theo dữ liệu Shopee. Đối chiếu hai ngày riêng khi tìm đơn nhập muộn.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn Shopee đặt hôm qua mà ngày đơn Getfly là hôm nay vì sao?",
+      "Ngày đặt trong thống kê Shop Shopee dựa vào nguồn hay ngày nhập CRM?"
+    ]
+  },
+  {
+    "id": "vi-7822",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhận một đơn Shopee mới đã ở trạng thái Sẵn sàng giao hoặc Hoàn thành thì đơn Getfly có được duyệt ngay không?",
+    "answerVi": "Luồng tạo mới có bước duyệt đơn khi trạng thái Shopee đã sẵn sàng giao hoặc hoàn thành. Nếu trạng thái hủy thì chạy bước hủy. Đây là bước nghiệp vụ có điều kiện, không bảo đảm thao tác luôn thành công; hãy xem trạng thái thực tế đơn CRM và kết quả nhận trước khi xử lý lại.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Shopee Ready to ship hoặc Completed lúc nhập lần đầu có tự duyệt đơn CRM không?",
+      "Đơn Shopee mới đã hủy thì Getfly xử lý theo trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-7823",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Công thức tính",
+    "questionVi": "Thẻ Doanh thu trong Thống kê Shop Shopee lấy tổng giá trị Shopee hay tổng đơn Getfly?",
+    "answerVi": "Thẻ này cộng tổng giá trị thực của các đơn Getfly đã liên kết với shop, loại đơn đã hủy. Không dùng trực tiếp tổng giá trị đơn bên Shopee và không phải tổng tiền đã thu. So số với danh sách đơn CRM trước khi kết luận thiếu doanh thu.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu Social CRM Shopee tính theo đơn Getfly hay tiền bên sàn?",
+      "Shop Shopee trong CRM có cộng đơn hủy vào doanh thu không?"
+    ]
+  },
+  {
+    "id": "vi-7824",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Công thức tính",
+    "questionVi": "Một khách Shopee mua nhiều đơn, số Khách hàng và Sản phẩm ở thống kê Shop có tăng theo mọi dòng đơn không?",
+    "answerVi": "Thống kê đếm các định danh khách, sản phẩm và đơn đã liên kết, mỗi định danh trong từng nhóm chỉ tính một lần. Một khách mua nhiều đơn vẫn là một khách trong phạm vi đó; một sản phẩm lặp ở nhiều đơn cũng không đếm nhiều lần. Các số không phải tổng lượt mua hay tổng số lượng hàng.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai đơn Shopee cùng một khách thì bộ đếm Khách hàng là một hay hai?",
+      "Thống kê số sản phẩm Shopee tính SKU liên kết hay số món bán ra?"
+    ]
+  },
+  {
+    "id": "vi-7825",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Màn danh sách đơn trong Thống kê Shop Shopee hiện giá trị và trạng thái từ cùng một bên không?",
+    "answerVi": "Không. Mã đơn Shopee, giá trị, thời điểm đặt và dấu COD lấy từ dữ liệu nguồn; mã đơn Getfly, trạng thái và người thực hiện lấy từ hồ sơ đơn CRM. Nhấp mã đơn Getfly để đối chiếu chi tiết. Dấu COD không xác nhận đã thu tiền.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng đơn Shopee sao giá trị bên sàn khác đơn Getfly mà trạng thái lấy CRM?",
+      "Cột người thực hiện và trạng thái ở thống kê Shopee là dữ liệu bên nào?"
+    ]
+  },
+  {
+    "id": "vi-7826",
+    "moduleNameVi": "Social CRM",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Muốn xem lý do một lần nhận đơn Shopee không khớp thì tra nhật ký ngay trong thống kê Shop ở đâu?",
+    "answerVi": "Mở Social CRM → Shopee → Chi tiết của shop muốn kiểm tra, chọn nhóm Đơn hàng. Ở phần Dữ liệu Shopee có nút Danh sách log để mở các dòng nhật ký. Đối chiếu mã đơn và mã CRM trên bảng; không có dòng log không đủ xác nhận đơn đã thành công.",
+    "tags": [
+      "Shopee",
+      "shop",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Nút danh sách log đơn Shopee nằm ở phần nào của thống kê?",
+      "Kiểm tra lịch sử nhận đơn Shopee theo shop mà chưa cần mở từng hồ sơ ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-7827",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Bỏ chọn danh mục cha khi sửa nhóm Support Ticket có biến nhóm thành cấp ngoài cùng không?",
+    "answerVi": "Có. Khi tháo lựa chọn danh mục cha và lưu, nhóm được đưa về cấp ngoài cùng của cây danh mục. Kiểm tra lại vị trí của nhóm trong danh sách sau khi lưu.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa lựa chọn cha của danh mục ticket có chuyển về cấp gốc?",
+      "Muốn chuyển nhóm hỗ trợ ra ngoài nhóm cha thì làm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7828",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Thay danh sách nhân viên liên quan của một danh mục ticket có giữ người đã bỏ chọn không?",
+    "answerVi": "Không. Khi danh sách thay đổi, hệ thống thay danh sách liên quan cũ bằng danh sách mới. Chọn đủ cả nhân viên cần giữ và người cần thêm trước khi cập nhật.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ tích một nhân viên liên quan rồi lưu nhóm hỗ trợ thì người đó còn trong nhóm không?",
+      "Cập nhật thành viên danh mục hỗ trợ là cộng thêm hay thay danh sách?"
+    ]
+  },
+  {
+    "id": "vi-7829",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Dấu gạch đứng trước tên danh mục hỗ trợ trong bảng thể hiện điều gì?",
+    "answerVi": "Đó là cách hiển thị cấp lồng nhau của danh mục, không phải một phần tên đã nhập. Mở sửa danh mục để xem tên và danh mục cha riêng.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tên nhóm ticket con có nhiều dấu gạch phía trước?",
+      "Dấu trừ trước danh mục yêu cầu có ý nghĩa gì?"
+    ]
+  },
+  {
+    "id": "vi-7830",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa danh mục hỗ trợ có đồng thời bỏ danh sách nhân viên liên quan của danh mục đó không?",
+    "answerVi": "Có. Danh mục được đánh dấu không còn hiệu lực và quan hệ với nhân viên liên quan của chính danh mục được bỏ. Không nên suy ra toàn bộ phiếu hỗ trợ cũ hoặc các danh mục con đều bị xóa; hãy đối soát riêng các phiếu đã sử dụng danh mục.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách nhân viên gắn danh mục ticket bị bỏ khi danh mục bị xóa?",
+      "Xóa nhóm hỗ trợ tác động thế nào đến nhân viên liên quan đã cấu hình?"
+    ]
+  },
+  {
+    "id": "vi-7831",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Có ô Đã xóa để tự khôi phục danh mục hỗ trợ giống danh mục lý do bảo hành không?",
+    "answerVi": "Màn danh mục hỗ trợ hiện được đối chiếu chỉ có thêm, sửa, xóa và phân trang; không có thẻ Đã xóa hoặc nút Khôi phục như màn lý do bảo hành. Không tự khẳng định rằng có thể khôi phục từ danh sách này.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm thùng rác danh mục ticket ở đâu?",
+      "Có nút restore nhóm hỗ trợ ngay trong cài đặt không?"
+    ]
+  },
+  {
+    "id": "vi-7832",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Nếu hai trạng thái Support Ticket cùng Vị trí cao nhất, hệ thống nhận trạng thái nào là bước cuối?",
+    "answerVi": "Nếu hai trạng thái còn hiệu lực cùng Vị trí cao nhất, hệ thống vẫn chọn một trạng thái theo thứ tự nội bộ, không dựa vào tên hoặc màu. Không dùng hai vị trí giống nhau để kỳ vọng cả hai là bước cuối. Đặt các vị trí khác nhau và đối chiếu trạng thái hoàn thành sau khi cập nhật.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket có hai bước trùng thứ tự cuối, bước nào được coi là hoàn tất?",
+      "Cài hai trạng thái ticket cùng vị trí lớn nhất thì xác định cuối ra sao?"
+    ]
+  },
+  {
+    "id": "vi-7833",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo trạng thái ticket lần đầu, màu và vị trí có giá trị điền sẵn không?",
+    "answerVi": "Có. Form thêm trạng thái điền sẵn màu xanh lam ngọc và vị trí 0; sau khi đóng form, giá trị khởi tạo được đặt lại. Người cấu hình cần chọn màu và vị trí phù hợp với luồng thật trước khi lưu.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở thêm trạng thái Support Ticket thì thứ tự mặc định là bao nhiêu?",
+      "Màu mặc định và vị trí ban đầu của trạng thái hỗ trợ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7834",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Màn trạng thái ticket có kéo thả để xếp vị trí như trạng thái bảo hành không?",
+    "answerVi": "Hai màn khác nhau. Màn trạng thái ticket hiển thị cột Vị trí và cho sửa trạng thái; màn bảo hành có thao tác kéo thả các dòng để thay thứ tự. Không dùng hướng dẫn kéo thả bảo hành để cấu hình ticket.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Có sắp xếp trạng thái Support Ticket bằng kéo thả như bảo hành không?",
+      "Đổi thứ tự ticket và bảo hành có cùng cách thao tác không?"
+    ]
+  },
+  {
+    "id": "vi-7835",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao form sửa trạng thái bảo hành không có ô nhập số thứ tự?",
+    "answerVi": "Form chỉnh trạng thái trên màn này chỉ hiển thị tên và màu. Muốn đổi thứ tự, dùng thao tác kéo thả ở danh sách trạng thái bảo hành rồi kiểm tra lại danh sách đã lưu.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn sửa vị trí trạng thái bảo hành thì vào ô nào?",
+      "Không thấy trường thứ tự khi chỉnh màu trạng thái bảo hành phải làm sao?"
+    ]
+  },
+  {
+    "id": "vi-7836",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Kéo thả trạng thái bảo hành xong có phải bấm Cập nhật ở một form khác không?",
+    "answerVi": "Không. Thả dòng vào vị trí hợp lệ sẽ gửi thao tác cập nhật thứ tự ngay và tải lại danh sách khi thành công. Nếu thả ngoài vùng hợp lệ thì không thực hiện cập nhật. Xem lại danh sách sau khi thao tác.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo xong trạng thái bảo hành có tự lưu thứ tự không?",
+      "Thả dòng bảo hành ngoài bảng thì cấu hình có thay đổi không?"
+    ]
+  },
+  {
+    "id": "vi-7837",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Danh mục trạng thái bảo hành nhiều trang, kéo ở một trang có sắp lại toàn bộ các trang không?",
+    "answerVi": "Không nên coi là sắp xếp toàn bộ. Thao tác kéo thả lấy các dòng của trang đang hiển thị và đánh thứ tự mới từ 1 cho các dòng được gửi trong lần thao tác. Chọn số dòng hiển thị phù hợp và đối soát tất cả trang sau khi đổi thứ tự.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo trạng thái ở trang 2 có cập nhật thứ tự các trang còn lại không?",
+      "Danh sách bảo hành phân trang thì sắp xếp kéo thả có áp dụng mọi dòng không?"
+    ]
+  },
+  {
+    "id": "vi-7838",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Sao có trạng thái bảo hành chỉ hiện nút sửa mà không hiện nút xóa?",
+    "answerVi": "Trong danh sách Đang dùng, trạng thái mặc định được hiển thị nút sửa nhưng không có nút xóa; trạng thái không mặc định có thêm nút xóa. Không suy ra hỏng quyền chỉ vì riêng trạng thái mặc định thiếu nút xóa.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Có xóa được trạng thái bảo hành mặc định từ màn danh sách không?",
+      "Sao trạng thái bảo hành hệ thống có bút sửa nhưng không có thùng rác?"
+    ]
+  },
+  {
+    "id": "vi-7839",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Lỡ xóa trạng thái bảo hành tự tạo có đưa lại vào danh sách sử dụng được không?",
+    "answerVi": "Có thao tác khôi phục riêng trong thẻ Đã xóa của trạng thái bảo hành. Chọn dòng và xác nhận khôi phục, sau đó xem lại thẻ Đang dùng. Đây là phục hồi danh mục trạng thái, không phải khôi phục phiếu bảo hành bị xóa.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Khôi phục trạng thái bảo hành đã ngừng dùng ở đâu?",
+      "Muốn đưa trạng thái bảo hành đã xóa trở lại danh sách thì làm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7840",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gõ tên lý do bảo hành vào ô tìm kiếm mà danh sách chưa đổi, cần bấm gì?",
+    "answerVi": "Nhập từ khóa rồi nhấn Enter để tải kết quả từ trang đầu. Kiểm tra lựa chọn Đang dùng hoặc Đã xóa, vì tìm ở nhóm khác có thể không thấy lý do mong muốn.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm lý do bảo hành có cần nhấn Enter không?",
+      "Tại sao nhập từ khóa danh mục bảo hành chưa thấy lọc kết quả?"
+    ]
+  },
+  {
+    "id": "vi-7841",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật chọn phòng ban tiếp nhận mặc định bảo hành có tự lưu ngay như khi tắt không?",
+    "answerVi": "Không giống nhau. Bật tùy chọn sẽ hiện ô chọn phòng ban và nút Cập nhật; chọn phòng ban hợp lệ rồi bấm Cập nhật. Tắt tùy chọn sẽ gửi thao tác bỏ mặc định ngay. Mở lại cấu hình để kiểm tra trạng thái thiết lập.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "bảo hành"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật công tắc phòng ban bảo hành rồi chọn phòng có cần bấm lưu?",
+      "Bật và tắt phòng tiếp nhận mặc định bảo hành có cùng cách lưu không?"
+    ]
+  },
+  {
+    "id": "vi-7842",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tôi giao việc cho đồng nghiệp nhưng không phải người nhận, Dashboard Công việc của tôi có mặc định đếm việc đó không?",
+    "answerVi": "Không. Bảng Công việc của tôi và bốn thẻ thống kê trên Dashboard lấy người đang xem là người nhận việc. Chỉ là người tạo hoặc người liên quan chưa đủ để vào tập này. Muốn xem việc do mình giao hãy dùng màn danh sách với bộ lọc Người tạo.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc tôi tạo nhưng giao người khác có nằm trong Công việc của tôi trên Dashboard?",
+      "Dashboard tính người giao hay người nhận khi thống kê việc cá nhân?"
+    ]
+  },
+  {
+    "id": "vi-7843",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tôi chuyển nhóm Hôm nay sang Sắp tới trong Dashboard, các việc quan trọng bên dưới có đổi theo không?",
+    "answerVi": "Không. Bảng Công việc của tôi dùng nhóm trạng thái đang chọn; bảng Công việc quan trọng tải riêng theo dấu quan trọng và dự án hợp lệ, không dùng nhóm ngày/trạng thái của bảng trên. Vì vậy có thể còn việc cũ hoặc đã hoàn thành trong bảng quan trọng.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng Công việc quan trọng có bị giới hạn bởi trạng thái Sắp tới của bảng trên không?",
+      "Đổi tab Công việc của tôi có lọc đồng thời danh sách quan trọng không?"
+    ]
+  },
+  {
+    "id": "vi-7844",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm số Chậm tiến độ trong thẻ thống kê Dashboard Công việc có mở báo cáo mới không?",
+    "answerVi": "Không. Khi bấm thẻ thống kê, Dashboard chuyển bảng Công việc của tôi sang nhóm tương ứng và về trang đầu. Đây là cách lọc ngay trên Dashboard, không phải chuyển đến Báo cáo Công việc toàn công ty.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhấp thẻ thống kê Dashboard có đưa tôi đến danh sách việc của nhóm đó không?",
+      "Bấm số lượng công việc trên Dashboard là đổi bộ lọc hay mở báo cáo?"
+    ]
+  },
+  {
+    "id": "vi-7845",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi thứ tự ưu tiên ở bảng Công việc của tôi có đổi thứ tự bảng Công việc quan trọng trên Dashboard không?",
+    "answerVi": "Không. Hai bảng có lựa chọn sắp xếp riêng. Mỗi khi đổi thứ tự ưu tiên ở một bảng, bảng đó quay về trang đầu. Bảng kia giữ cách sắp xếp đang chọn.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Dashboard có sắp xếp chung mức độ ưu tiên cho cả hai danh sách việc không?",
+      "Đổi sắp xếp việc quan trọng có làm danh sách việc của tôi đổi thứ tự?"
+    ]
+  },
+  {
+    "id": "vi-7846",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thẻ thống kê Dashboard báo 25 việc nhưng bảng Công việc của tôi chỉ hiện 10 việc, có mất 15 việc không?",
+    "answerVi": "Không thể kết luận mất. Hai bảng trên Dashboard tải 10 công việc một trang; số thẻ thống kê là tổng theo nhóm đang xét. Dùng chuyển trang và kiểm tra nhóm đang chọn trước khi đối soát.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Dashboard Công việc hiển thị tối đa mấy dòng một trang?",
+      "Tại sao số lượng ở thẻ thống kê không bằng số dòng bảng hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-7847",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm vào tên công việc trên Dashboard có chuyển sang màn dự án luôn không?",
+    "answerVi": "Không. Tên công việc mở cửa sổ xem nhanh chi tiết công việc ngay từ Dashboard. Khi muốn mở danh sách dự án, dùng menu dự án. Không nhầm thao tác mở xem với thay đổi trạng thái việc.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhấp tên việc ở Dashboard là xem nhanh hay mở dự án?",
+      "Xem chi tiết một việc trực tiếp từ Dashboard bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-7848",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Bấm số thông báo cạnh công việc trên Dashboard rồi xác nhận bỏ qua thì bộ đếm nào đổi?",
+    "answerVi": "Khi cập nhật đọc thành công, số thông báo của việc được đưa về 0 ở cả hai bảng Dashboard; số thông báo của dự án và bộ đếm Công việc chung cũng được giảm theo số đã đọc. Không phải thao tác xóa công việc hay xóa nội dung trao đổi.",
+    "tags": [
+      "cong-viec",
+      "thong-bao"
+    ],
+    "alternativeQuestionsVi": [
+      "Đánh dấu đã đọc công việc ở Dashboard có giảm chuông cả dự án không?",
+      "Bỏ thông báo trên dòng việc quan trọng có cập nhật dòng tương ứng ở Công việc của tôi?"
+    ]
+  },
+  {
+    "id": "vi-7849",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi tháng trên lịch nhỏ Dashboard thì ngày nào được chọn lại mặc định?",
+    "answerVi": "Chuyển tháng bằng ô chọn tháng đặt ngày được chọn về ngày đầu tháng mới. Nếu bấm trực tiếp một ngày ở tháng kề bên, lịch chuyển tháng theo ngày vừa chọn và giữ chính ngày đó. Đây chỉ là thay đổi màn xem lịch, không dời công việc.",
+    "tags": [
+      "cong-viec",
+      "lich"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn tháng mới trên Dashboard sao lịch nhảy về ngày mùng 1?",
+      "Bấm ngày ngoài tháng trên lịch Dashboard có tự chuyển tháng không?"
+    ]
+  },
+  {
+    "id": "vi-7850",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cuộc họp trong Dashboard bắt đầu và kết thúc cùng một ngày, tại sao dòng giờ chỉ hiện Bắt đầu?",
+    "answerVi": "Lịch nhỏ ưu tiên nhãn Bắt đầu khi ngày đang chọn là ngày bắt đầu của việc. Nếu ngày chọn chỉ là ngày kết thúc, hiển thị Kết thúc; nếu nằm giữa khoảng thì có thể hiển thị cả hai mốc. Cùng ngày có cả hai mốc vẫn ưu tiên Bắt đầu, không có nghĩa mất giờ kết thúc. Mở chi tiết để xem hai giờ đầy đủ.",
+    "tags": [
+      "cong-viec",
+      "lich"
+    ],
+    "alternativeQuestionsVi": [
+      "Lịch nhỏ Dashboard hiển thị thời gian bắt đầu hay kết thúc của cuộc họp?",
+      "Sao cuộc hẹn có giờ kết thúc nhưng Dashboard chỉ ghi Bắt đầu?"
+    ]
+  },
+  {
+    "id": "vi-7851",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm mũi tên Tuần sau trên lịch nhỏ Dashboard có dời ngày của cuộc họp không?",
+    "answerVi": "Không. Mũi tên chuyển ngày đang xem thêm hoặc bớt bảy ngày, đóng chế độ lịch mở rộng và cập nhật phần danh sách cuộc họp theo ngày được chọn. Không thay đổi lịch thực tế đã lưu của cuộc họp.",
+    "tags": [
+      "cong-viec",
+      "lich"
+    ],
+    "alternativeQuestionsVi": [
+      "Tuần trước và tuần sau ở Dashboard chỉ đổi lịch xem hay đổi lịch việc?",
+      "Chuyển tuần trên lịch nhỏ Công việc có sửa ngày bắt đầu công việc không?"
+    ]
+  },
+  {
+    "id": "vi-7852",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Màn Dashboard hiện Không thể tải danh sách công việc, có thể coi là không còn việc phải xử lý không?",
+    "answerVi": "Không. Màn phân biệt lỗi tải danh sách với trạng thái tải thành công nhưng không có việc. Nếu báo không thể tải, hãy tải lại hoặc kiểm tra quyền/kết nối và dùng danh sách công việc để đối soát; không kết luận bằng 0.",
+    "tags": [
+      "cong-viec",
+      "dashboard"
+    ],
+    "alternativeQuestionsVi": [
+      "Dashboard bị lỗi tải khác trạng thái Không có công việc thế nào?",
+      "Không tải được danh sách Dashboard có nghĩa công việc đã được hoàn thành hết không?"
+    ]
+  },
+  {
+    "id": "vi-7853",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bỏ trống bộ lọc Người thực hiện khác chọn Chưa giao người thực hiện trong danh sách công việc thế nào?",
+    "answerVi": "Bỏ trống không lọc theo người nhận; Chưa giao người thực hiện là lựa chọn có điều kiện riêng để tìm việc chưa có người nhận. Do đó hai thao tác cho phạm vi khác nhau. Chọn đúng mục chưa giao nếu cần tìm việc chờ phân công.",
+    "tags": [
+      "cong-viec",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa lọc người thực hiện có giống tìm công việc chưa giao không?",
+      "Muốn tìm việc chưa có người thực hiện có cần chọn mục riêng?"
+    ]
+  },
+  {
+    "id": "vi-7854",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lọc công việc theo nhiều nhãn có yêu cầu phải đồng thời có tất cả nhãn được chọn không?",
+    "answerVi": "Bộ lọc danh sách dùng điều kiện thuộc một trong các nhãn đã chọn: việc có ít nhất một nhãn khớp có thể vào kết quả. Nếu cần chỉ những việc đồng thời mang đủ nhãn, kiểm tra thêm nhãn trên kết quả, không mặc định là lọc giao nhau.",
+    "tags": [
+      "cong-viec",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn nhãn A và B để tìm việc có bắt buộc cả A lẫn B?",
+      "Lọc nhiều nhãn ở công việc kết hợp điều kiện hoặc hay và?"
+    ]
+  },
+  {
+    "id": "vi-7855",
+    "moduleNameVi": "Công việc và dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi sắp xếp công việc từ ưu tiên thấp lên cao, thứ tự có theo chữ cái tên mức độ không?",
+    "answerVi": "Không. Bộ sắp xếp dùng thứ bậc nghiệp vụ: Chưa xác định, Thấp, Trung bình, Cao, Khẩn cấp; chiều ngược lại đảo thứ tự. Không dựa thứ tự chữ cái của nhãn. Khi nhiều việc cùng mức, chế độ sắp xếp kết hợp dùng ngày bắt đầu mới hơn trước; không giả định mọi màn có cách phụ giống nhau.",
+    "tags": [
+      "cong-viec",
+      "bo-loc"
+    ],
+    "alternativeQuestionsVi": [
+      "Sắp xếp mức độ công việc theo tên chữ hay cấp độ ưu tiên?",
+      "Khẩn cấp đứng trước Cao khi sắp xếp ưu tiên giảm dần đúng không?"
+    ]
+  },
+  {
+    "id": "vi-7856",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn tìm một khoản thu chỉ nhớ một phần nội dung và một phần mã phiếu thì dùng ô nào?",
+    "answerVi": "Tại danh sách Phiếu thu hoặc Phiếu chi, có ô tìm nội dung và ô tìm mã riêng. Mỗi ô dò phần chữ chứa trong trường đó, nhấn Enter để áp dụng. Nếu nhập cả hai điều kiện, đối chiếu kết quả phải phù hợp cả nội dung và mã đã lọc.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Có tìm phiếu thu theo một phần tiêu đề hoặc mã không?",
+      "Nhập chữ vào ô nội dung phiếu chi rồi nhấn gì để lọc?"
+    ]
+  },
+  {
+    "id": "vi-7857",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tìm mã khách trong danh sách phiếu quỹ có luôn chỉ tìm khách đang hiện trong cột khách không?",
+    "answerVi": "Không. Ô Mã/Tên khách đối chiếu nhiều dữ liệu liên quan tới phiếu, gồm đối tượng nhận tiền, khách nguồn và mã/tên khách trên đơn liên kết. Vì vậy một kết quả có thể khớp theo nguồn khác với tên đang hiện ở cột khách. Mở phiếu và đơn nguồn để xác định.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm mã khách trên phiếu thu lại ra phiếu của đối tượng khác vì sao?",
+      "Ô tìm khách của danh sách phiếu chi có xét tên khách trên đơn gốc không?"
+    ]
+  },
+  {
+    "id": "vi-7858",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn xem phiếu từ hai quỹ khác nhau cùng một danh sách có phải xuất từng quỹ rồi gộp không?",
+    "answerVi": "Không nhất thiết. Bộ lọc Quỹ trong danh sách Phiếu thu hoặc Phiếu chi cho phép chọn nhiều quỹ. Chọn các quỹ cần đối chiếu, cùng kỳ và trạng thái; danh sách và tổng theo bộ lọc sẽ dùng phạm vi đã chọn.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Có chọn một lúc nhiều quỹ trong bộ lọc phiếu thu không?",
+      "Lọc phiếu chi của quỹ A và B trong cùng màn hình bằng cách nào?"
+    ]
+  },
+  {
+    "id": "vi-7859",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Ngày lọc phiếu quỹ và ngày người dùng lập phiếu có phải cùng ngày không?",
+    "answerVi": "Không. Khoảng ngày trên danh sách Phiếu thu/Phiếu chi dùng ngày chứng từ. Người dùng có thể lập phiếu vào một ngày khác ngày chứng từ. Khi đối chiếu một khoản được tạo tháng này nhưng chứng từ của tháng trước, lọc theo ngày trên phiếu.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách phiếu thu lọc theo ngày chứng từ hay ngày lập?",
+      "Tìm phiếu chi mới nhập nhưng ngày phiếu thuộc tháng cũ thì chọn kỳ nào?"
+    ]
+  },
+  {
+    "id": "vi-7860",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao Phiếu chi có bộ lọc Ngân sách và Hạng mục còn Phiếu thu không có ở cùng vị trí?",
+    "answerVi": "Màn danh sách Phiếu chi đang xét có hai bộ lọc đó, không hiển thị ở Phiếu thu. Khi chọn ngân sách, danh sách hạng mục gợi ý lấy từ ngân sách đã chọn. Dùng cả hai nếu cần tìm khoản chi thuộc một hạng mục cụ thể.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn xem phiếu chi gắn hạng mục X trong ngân sách A thì chọn gì?",
+      "Sao không tìm thấy ô chọn hạng mục ngân sách trên danh sách Phiếu thu?"
+    ]
+  },
+  {
+    "id": "vi-7861",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Trạng thái",
+    "questionVi": "Danh sách phiếu quỹ đang xem Đang sử dụng có bao gồm phiếu mới báo hủy không?",
+    "answerVi": "Có thể. Phạm vi Đang sử dụng loại trạng thái Đã hủy, còn Báo hủy là trạng thái riêng trong các lựa chọn. Khi cần tìm phiếu mới báo hủy nhưng chưa quyết định hủy, dùng Đang sử dụng và chọn Báo hủy. Không tìm ở nhóm Đã hủy.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu vừa gửi yêu cầu hủy nên tìm ở trạng thái nào trong danh sách quỹ?",
+      "Báo hủy và Đã hủy có cùng thuộc nhóm phiếu đã hủy trên bộ lọc không?"
+    ]
+  },
+  {
+    "id": "vi-7862",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã lọc đồng thời phiếu Chờ duyệt và Đã duyệt, tại sao không có nút Duyệt hàng loạt ở danh sách?",
+    "answerVi": "Màn hình chỉ mở thao tác duyệt hàng loạt khi bộ lọc trạng thái đang chọn riêng Chờ duyệt; xác nhận thu/chi hàng loạt khi chọn riêng Đã duyệt. Tách hai nhóm để xử lý đúng bước, chọn các phiếu đủ quyền và kiểm tra kết quả.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn hai trạng thái cùng lúc có duyệt hàng loạt được không?",
+      "Muốn thấy nút xác nhận đã thu hàng loạt thì chọn riêng trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-7863",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân quyền",
+    "questionVi": "Bấm chọn tất cả phiếu Chờ duyệt trên một trang có chọn cả phiếu tôi không được phép duyệt không?",
+    "answerVi": "Nút chọn tất cả ở trạng thái Chờ duyệt lấy các dòng đang hiển thị có khả năng duyệt được trả về. Tương tự với Đã duyệt, nút chọn kiểm tra khả năng xác nhận thu/chi. Kiểm tra số đã chọn, vì không phải mọi dòng trong bảng đều đủ điều kiện.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Có ô phiếu bị khóa khi chọn hàng loạt do quyền riêng trên phiếu không?",
+      "Chọn tất cả trong danh sách phiếu quỹ có tính cả phiếu không được phép xác nhận không?"
+    ]
+  },
+  {
+    "id": "vi-7864",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã chọn phiếu thu ở trang 1 rồi bấm sang trang 2, có giữ để duyệt chung cả hai trang không?",
+    "answerVi": "Luồng đổi trang của danh sách phiếu thu/chi gọi lại việc tải danh sách và xóa tập phiếu đã chọn. Không kỳ vọng giữ nguyên lựa chọn trang trước. Kiểm tra lại số và mã phiếu trước khi thao tác hàng loạt.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Sang trang khác mất dấu chọn phiếu chi có bình thường không?",
+      "Danh sách phiếu quỹ có giữ lựa chọn trang cũ khi chuyển trang không?"
+    ]
+  },
+  {
+    "id": "vi-7865",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một phiếu quỹ có nhiều mã đơn trên cùng dòng, có phải danh sách nhân bản phiếu không?",
+    "answerVi": "Không. Mã phiếu là chứng từ đang xem; cột đơn liên kết có thể hiển thị nhiều mã đơn nguồn riêng, mỗi mã mở đơn tương ứng. Nếu nguồn là yêu cầu chi phí, cột này hiển thị mã đơn liên quan mà phiếu có. Đối chiếu số tiền từng nguồn trong chi tiết phiếu, không coi mỗi mã đơn là một phiếu riêng.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao phiếu thu có nhiều link đơn hàng trong cùng một ô?",
+      "Mã phiếu quỹ và các mã đơn liên kết trên cùng dòng đọc thế nào?"
+    ]
+  },
+  {
+    "id": "vi-7866",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bấm Xem tất cả hạch toán ngay trên dòng phiếu quỹ có chỉ tìm chứng từ lập riêng cho đúng phiếu đó không?",
+    "answerVi": "Danh sách này tìm các hạch toán còn hợp lệ có liên quan đến phiếu, gồm nguồn một phiếu và nguồn nhiều phiếu cùng loại. Nếu một dòng hiện số lượng phiếu thay cho một mã, mở danh sách nguồn để đối chiếu. Không kết luận mỗi hạch toán chỉ gắn một phiếu.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Từ phiếu chi xem được hạch toán gom nhiều phiếu liên quan không?",
+      "Trong khung hạch toán của phiếu thấy số phiếu thay mã nghĩa là gì?"
+    ]
+  },
+  {
+    "id": "vi-7867",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Tải trên danh sách Phiếu thu đang ở trang 2 có phải chỉ xuất 20 dòng trang đó không?",
+    "answerVi": "Yêu cầu tải dùng bộ lọc của danh sách, không gửi giới hạn và vị trí trang đang xem. Đối chiếu file theo phạm vi lọc đã áp dụng, không cộng từng file chỉ vì bảng có nhiều trang. Giới hạn xuất tối đa không được xác nhận từ màn này.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất danh sách phiếu chi có cần tải từng trang không?",
+      "Tệp phiếu thu dùng bộ lọc hay vị trí trang đang mở?"
+    ]
+  },
+  {
+    "id": "vi-7868",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở chi tiết Phiếu thu muốn xem thử mẫu in trước khi in nhiều bản thì dùng thế nào?",
+    "answerVi": "Chọn mẫu in phiếu thu đang có hiệu lực và dùng xem trước. Luồng xem trước lấy một bản để kiểm tra nội dung; khi cần in chính thức, chọn số bản trong chức năng in. Phiếu chi dùng danh sách mẫu riêng của phiếu chi.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem trước mẫu phiếu quỹ có phải đặt số lượng bản in trước không?",
+      "Sau khi xem thử mẫu phiếu thu muốn in nhiều bản có cần chọn số bản lại không?"
+    ]
+  },
+  {
+    "id": "vi-7869",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao ở Trang chủ Tài chính, đổi kỳ Dòng tiền mà các biểu đồ tròn vẫn giữ kỳ trước?",
+    "answerVi": "Ba ô Dòng tiền, Cân đối thu chi và Cơ cấu doanh thu theo sản phẩm có bộ chọn kỳ độc lập. Mỗi ô mặc định Tháng này và đổi riêng khi cần. Đối chiếu ba ô theo cùng thời gian thì phải kiểm tra từng bộ chọn, không coi đổi một ô là lọc toàn trang.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Có một bộ lọc ngày chung cho mọi biểu đồ Trang chủ Tài chính không?",
+      "Đổi tháng ở Dòng tiền có tự đổi Cân đối thu chi và doanh thu sản phẩm không?"
+    ]
+  },
+  {
+    "id": "vi-7870",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đổi kỳ tháng của biểu đồ Dòng tiền, sao ô Hoạt động gần nhất vẫn có hoạt động hôm nay?",
+    "answerVi": "Ô Hoạt động gần nhất là danh sách nhật ký liên quan chứng từ quỹ, tải theo thời điểm ghi hoạt động giảm dần, không theo kỳ của Dòng tiền. Đọc thời gian hoạt động như thời điểm thao tác; ngày chứng từ là thông tin riêng cần kiểm tra trên phiếu.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Hoạt động gần nhất của Tài chính có dùng ngày lọc biểu đồ thu chi không?",
+      "Thời gian cách đây 5 phút trong Hoạt động gần nhất có phải ngày chứng từ không?"
+    ]
+  },
+  {
+    "id": "vi-7871",
+    "moduleNameVi": "Quỹ, thu chi và chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tại ô Hoạt động gần nhất, muốn mở chứng từ quỹ vừa được thao tác để kiểm tra thì bấm chỗ nào?",
+    "answerVi": "Bấm vào nhãn loại Phiếu thu, Phiếu chi hoặc Phiếu chuyển trong dòng hoạt động. Nhãn dẫn đến chi tiết đúng chứng từ liên quan; tên người tạo hoạt động và thời gian bên cạnh là dữ liệu của dòng hoạt động. Bấm Xem thêm để tải các hoạt động tiếp theo nếu còn.",
+    "tags": [
+      "phieu-quy",
+      "doi-soat",
+      "tai-chinh"
+    ],
+    "alternativeQuestionsVi": [
+      "Trang chủ Tài chính từ hoạt động gần nhất có mở trực tiếp phiếu gốc không?",
+      "Muốn xem thêm hoạt động quỹ cũ trên Trang chủ thì làm sao?"
+    ]
+  },
+  {
+    "id": "vi-7872",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhân viên chưa xử lý phiếu hỗ trợ nào trong kỳ có xuất hiện một dòng bằng 0 trên bảng thống kê Support Ticket không?",
+    "answerVi": "Không nhất thiết. Bảng hình thành các dòng từ tập phiếu có người xử lý trong kỳ, không từ toàn bộ danh sách nhân sự. Người không có phiếu khớp bộ lọc không có dòng riêng; kiểm tra bộ lọc và tên người xử lý trước khi kết luận về hoạt động của họ.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "nhân viên",
+      "thống kê"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng thống kê ticket có liệt kê tất cả nhân sự kể cả người chưa có phiếu không?",
+      "Vì sao người trong phòng ban không có dòng số 0 trên báo cáo hỗ trợ?"
+    ]
+  },
+  {
+    "id": "vi-7873",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Bảng thống kê nhân viên hỗ trợ xác định phiếu hoàn thành bằng tên trạng thái hay dấu hiệu bước cuối?",
+    "answerVi": "Bảng lấy dấu hiệu phiếu ở bước cuối để đếm hoàn thành; các phiếu không ở bước cuối thuộc phần đang xử lý. Không suy từ chữ trong tên trạng thái do doanh nghiệp đặt. Ví dụ trạng thái đặt tên Đã phản hồi nhưng chưa phải bước cuối thì chưa được tính hoàn thành.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "hoàn thành",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket tên trạng thái Đã phản hồi đã được tính hoàn thành trong thống kê chưa?",
+      "Chỉ số hoàn thành Support Ticket căn cứ bước cuối hay nhãn tên trạng thái?"
+    ]
+  },
+  {
+    "id": "vi-7874",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Điểm sao trung bình của báo cáo Support Ticket theo nhân viên có tính phiếu đóng chưa được khách đánh giá không?",
+    "answerVi": "Có. Với phiếu ở bước cuối mà chưa có điểm, báo cáo thay bằng 2 sao và vẫn tính phiếu vào mẫu số; phiếu chưa ở bước cuối không tham gia phép tính sao. Ví dụ hai phiếu hoàn thành có 5 sao và chưa đánh giá, chỉ số là 3,5 sao. Đây là quy ước báo cáo, không chứng minh khách đã đánh giá phiếu.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "sao",
+      "đánh giá"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu hoàn thành chưa có sao mặc định được tính mấy điểm trong thống kê nhân viên hỗ trợ?",
+      "Vì sao điểm sao trung bình báo cáo ticket thấp hơn trung bình các lượt khách đã đánh giá?"
+    ]
+  },
+  {
+    "id": "vi-7875",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Điểm sao tại dòng Tổng báo cáo Support Ticket có lấy trung bình ngang nhau giữa các nhân viên không?",
+    "answerVi": "Không. Dòng Tổng lấy tổng điểm của các phiếu hoàn thành có người xử lý chia cho tổng số phiếu hoàn thành đó, gồm điểm mặc định 2 sao nếu chưa có đánh giá. Ví dụ A có 1 phiếu 5 sao, B có 3 phiếu 3 sao thì tổng là 3,5 sao chứ không phải 4 sao.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "sao",
+      "dòng tổng"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao trung bình chung của nhân viên hỗ trợ có trọng số theo số phiếu đóng không?",
+      "Điểm đánh giá dòng Tổng Support Ticket tính theo từng phiếu hay từng người?"
+    ]
+  },
+  {
+    "id": "vi-7876",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi phòng ban trên báo cáo Support Ticket có giữ nhân viên đã chọn từ phòng cũ không?",
+    "answerVi": "Không. Khi thay phòng ban, màn đặt lại ô nhân viên và danh sách chọn nhân viên phụ thuộc phòng mới. Nếu cần tiếp tục đối chiếu theo người, chọn lại nhân viên sau khi đổi phòng; nếu để trống, báo cáo theo phạm vi phòng đã chọn.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "phòng ban",
+      "bộ lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao chọn phòng mới trong thống kê ticket thì ô người xử lý bị xóa?",
+      "Chuyển bộ lọc phòng ban báo cáo hỗ trợ có cần chọn lại người không?"
+    ]
+  },
+  {
+    "id": "vi-7877",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn khoảng ngày tùy chỉnh rồi bật so sánh trong báo cáo Support Ticket thì khoảng đối chiếu mặc định lấy kỳ nào?",
+    "answerVi": "Với khoảng tùy chỉnh, giao diện đặt ngày đầu và ngày cuối của kỳ đối chiếu lùi một năm so với từng ngày đã chọn. Ví dụ 10–20/06/2026 đối chiếu mặc định 10–20/06/2025, không phải 10 ngày liền trước. Có thể chỉnh kỳ đối chiếu trên màn.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "so sánh",
+      "khoảng ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "Kỳ so sánh tự động của khoảng ngày tự chọn Support Ticket là năm trước hay kỳ ngay trước?",
+      "Chọn ngày bất kỳ trên thống kê phiếu hỗ trợ thì kỳ so sánh tự lấy thời gian nào?"
+    ]
+  },
+  {
+    "id": "vi-7878",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo cáo Support Ticket so sánh kỳ này 12 và kỳ trước 8, số 150% có nghĩa tăng 150% không?",
+    "answerVi": "Không. Với hai số khác nhau và khác 0, chỉ số so sánh hiển thị kỳ này chia kỳ trước nhân 100%. Ví dụ 12/8 là 150%, nghĩa là kỳ này bằng 150% kỳ trước, mức tăng thực là 50%. Khi hai số bằng nhau giao diện thể hiện 0%.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "so sánh",
+      "tỷ lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Mũi tên tăng 150% trong bảng thống kê ticket có phải tăng thêm một lần rưỡi không?",
+      "Cách đọc tỷ lệ phần trăm so sánh giữa hai kỳ báo cáo hỗ trợ khi cả hai đều có số?"
+    ]
+  },
+  {
+    "id": "vi-7879",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Biểu tượng vô cực cạnh số so sánh kỳ trong thống kê Support Ticket có phải số lượng phiếu vô hạn không?",
+    "answerVi": "Không. Giao diện dùng biểu tượng này cho trường hợp không có số đối chiếu, hoặc kỳ trước bằng 0 và kỳ hiện tại lớn hơn 0; chiều giảm cũng dùng biểu tượng khi kỳ hiện tại bằng 0, kỳ trước dương. Đọc số lượng gốc ở hai kỳ trước khi nhận định tăng giảm, không coi biểu tượng là số phiếu.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "so sánh",
+      "vô cực"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo ticket có biểu tượng ∞ ở cột so sánh nghĩa là gì?",
+      "Vì sao so sánh phiếu hỗ trợ không ra tỷ lệ phần trăm mà hiện dấu vô cực?"
+    ]
+  },
+  {
+    "id": "vi-7880",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Danh mục hỗ trợ hợp lệ nhưng chưa phát sinh phiếu trong kỳ có bị ẩn khỏi bảng thống kê theo danh mục không?",
+    "answerVi": "Không tự động chỉ vì số lượng bằng 0. Báo cáo khởi tạo các danh mục hợp lệ ngoài nút gốc, áp phạm vi phòng/người đã chọn rồi gán số phiếu; những danh mục được đưa vào cây có thể mang giá trị 0. Nếu danh mục không xuất hiện, kiểm tra cấu hình danh mục và phạm vi lọc, thay vì chỉ kiểm tra phiếu.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "danh mục",
+      "số 0"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng theo danh mục ticket có hiển thị danh mục chưa có yêu cầu không?",
+      "Tại sao danh mục hỗ trợ có số lượng 0 vẫn hiện trong thống kê?"
+    ]
+  },
+  {
+    "id": "vi-7881",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao tổng tỷ lệ các danh mục cấp cao nhất của báo cáo ticket có thể nhỏ hơn 100% dù cùng kỳ với bảng nhân viên?",
+    "answerVi": "Báo cáo lấy mẫu số là toàn bộ phiếu khớp bộ lọc, nhưng chỉ cộng tử số vào danh mục nằm trong tập danh mục hợp lệ của báo cáo và các nhánh được đưa vào cây. Ví dụ 10 phiếu, 8 phiếu thuộc các nhánh hiển thị, tổng tỷ lệ có thể là 80%. Đối chiếu danh mục thực tế, cấu hình và bộ lọc trước khi kết luận thiếu phiếu.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "danh mục",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Cộng tỷ lệ các nhóm ticket cấp một chưa đủ 100% thì cần kiểm tra gì?",
+      "Tổng danh mục hỗ trợ không bằng tổng số phiếu của kỳ vì sao?"
+    ]
+  },
+  {
+    "id": "vi-7882",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Biểu đồ biến động ticket tự nhóm theo tháng khi chọn khoảng một năm tùy chỉnh không?",
+    "answerVi": "Không theo riêng độ dài của khoảng ngày. Màn báo cáo yêu cầu nhóm theo tháng khi chọn kỳ Năm nay hoặc Năm trước; các lựa chọn kỳ khác, kể cả khoảng tùy chỉnh, yêu cầu nhóm theo ngày. Vì vậy chọn cả năm bằng khoảng tùy chỉnh vẫn có thể nhận nhiều mốc ngày.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "biến động",
+      "nhóm thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn Tùy chỉnh đủ 12 tháng thì biểu đồ hỗ trợ tự gộp tháng như Năm nay không?",
+      "Biểu đồ biến động Support Ticket đổi cấp ngày/tháng dựa vào lựa chọn kỳ hay số ngày?"
+    ]
+  },
+  {
+    "id": "vi-7883",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Biểu đồ theo trường danh sách chọn của ticket có ẩn lựa chọn hiện hành chưa được dùng phiếu nào không?",
+    "answerVi": "Không tự ẩn theo số lượng. Các giá trị của danh sách hiện hành được khởi tạo thành nhóm có số 0 rồi mới đếm phiếu có giá trị tương ứng. Vì vậy cột không phát sinh vẫn có thể hiện nhãn với số 0; khác với phiếu để trống, vốn không được thêm vào một nhóm riêng.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "trường chọn",
+      "giá trị 0"
+    ],
+    "alternativeQuestionsVi": [
+      "Mức ưu tiên chưa có phiếu nào có được tạo sẵn cột số 0 trong báo cáo ticket không?",
+      "Biểu đồ theo trường tùy chỉnh ticket lấy nhãn từ phiếu hay danh sách lựa chọn hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-7884",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao mũi tên so sánh trong cột trạng thái của một nhân viên hỗ trợ có thể khác phép so sánh hai số phiếu ở cùng trạng thái?",
+    "answerVi": "Ở bản giao diện đang rà, phần số và tỷ lệ chính của ô là theo trạng thái; chỉ số so sánh bên cạnh lại lấy tổng phiếu kỳ hiện tại của người đó đối với số phiếu trạng thái tương ứng kỳ đối chiếu. Vì vậy không dùng riêng mũi tên để khẳng định trạng thái tăng/giảm. Hãy đối chiếu số ở trạng thái đó của hai kỳ riêng biệt.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "so sánh",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Số trạng thái bằng nhau nhưng mũi tên so sánh của nhân viên ticket vẫn tăng vì sao?",
+      "Đọc mũi tên so sánh ở ô trạng thái từng người trong báo cáo hỗ trợ có cần đối soát lại không?"
+    ]
+  },
+  {
+    "id": "vi-7885",
+    "moduleNameVi": "Chăm sóc khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mở danh mục con trong báo cáo hỗ trợ ở chế độ so sánh thấy biểu tượng vô cực dù kỳ trước đã có phiếu, cần kiểm tra gì?",
+    "answerVi": "Ở giao diện đang rà, số hiện tại của danh mục con hiển thị trong cây, nhưng việc tìm số kỳ đối chiếu chỉ thực hiện trong danh sách danh mục cấp đầu. Vì vậy một dòng con có thể báo không tìm thấy giá trị so sánh dù cây kỳ trước có số. Chuyển từng kỳ thành kỳ chính và mở đúng danh mục con để đối chiếu.",
+    "tags": [
+      "support ticket",
+      "báo cáo",
+      "danh mục",
+      "so sánh"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao kỳ đối chiếu có số ở nhánh con ticket nhưng mở so sánh vẫn hiện vô cực?",
+      "Có thể dùng mũi tên so sánh ở danh mục cấp con của Support Ticket làm kết luận ngay không?"
+    ]
   }
 ]
