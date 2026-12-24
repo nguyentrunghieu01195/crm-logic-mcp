@@ -877,6 +877,13 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const namedTopicScorer = softNamedTopicScorer(q.normalized);
   const operationalScorer = operationalTopicScorer(q.normalized);
   const payrollIntent = (entry: QaEntry) => payrollScorer(entry.question.normalized) + businessScorer(entry.question.normalized, entry.category.normalized) + namedTopicScorer(entry.question.normalized, entry.aliases) + operationalScorer(entry.question.normalized, entry.category.normalized, entry.aliases);
+  const candidateDirectDelta = (e: QaEntry): number => directAnswerScoreDelta(
+    bizCtx,
+    e.titleAndAliasNorm,
+    e.category.normalized,
+    e.answer.normalized.slice(0, 500),
+    scoreEntity,
+  );
   for (const index of candidates) {
     const e = ix.entries[index]!;
     // Mild BM25 length normalization on answer body so concise focused answers
@@ -897,15 +904,6 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     const rarePhrase = phraseWeights.some(t => t.df < ix.entries.length * 0.08 && (e.question.phrases.has(t.p) || e.aliasPhrases.has(t.p) || e.answer.phrases.has(t.p)));
     const trigramMatches = [...q.trigrams].filter(tg => e.question.trigrams.has(tg) || e.aliasTrigrams.has(tg)).length;
     const trigramBonus = Math.min(18, trigramMatches * 9);
-    const routeScore = route.scoreHitByMask(e.moduleMask);
-    const directDelta = directAnswerScoreDelta(
-      bizCtx,
-      e.titleAndAliasNorm,
-      e.category.normalized,
-      e.answer.normalized.slice(0, 500),
-      scoreEntity,
-    );
-    const extraSpecPenalty = unmatchedSpecificityPenalty(e);
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
     // Long incidents often contain two different business conditions. Offer lower-confidence
     // evidence on one condition only when there are multiple distinctive question/tag terms.
@@ -940,7 +938,10 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
       if (ungroundedQuery && baseRelatedScore < 105) continue;
       if (oovWords.length >= 1 && baseRelatedScore < 82 && !titleOrAliasPhrase) continue;
       if (baseRelatedScore < 74 && primaryPhrase === 0 && tagFit === 0) continue;
+      const directDelta = candidateDirectDelta(e);
       if (directDelta <= -35) continue;
+      const routeScore = route.scoreHitByMask(e.moduleMask);
+      const extraSpecPenalty = unmatchedSpecificityPenalty(e);
       const relatedScore = Math.max(1, baseRelatedScore + routeScore + Math.round(directDelta * 0.7) - extraSpecPenalty - specificityPenalty(queryAnchors, e.anchorFlags));
       related.push({ ...e.hit, relatedOnly: true, score: relatedScore });
       continue;
@@ -959,6 +960,9 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
       }
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
+    const routeScore = route.scoreHitByMask(e.moduleMask);
+    const directDelta = candidateDirectDelta(e);
+    const extraSpecPenalty = unmatchedSpecificityPenalty(e);
     // Domain acronym precision boost (e.g., P1/P2/P3, OT, 2FA, POS, KPI, SLA, C3S, DMS)
     let acronymDelta = 0;
     for (const acr of ['p1', 'p2', 'p3', 'ot', '2fa', 'pos', 'kpi', 'sla', 'c3s', 'dms']) {
