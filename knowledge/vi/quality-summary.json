@@ -1,6 +1,38 @@
 {
-  "version": "6.0.0",
-  "generatedAt": "2026-12-24T16:17:49.299Z",
+  "version": "6.1.0",
+  "generatedAt": "2026-12-24T16:38:12.860Z",
+  "sourceProvenance": {
+    "backendCommitShort": "f0517d573a",
+    "frontendCommitShort": "35fcb3ae8",
+    "evidenceDigestShort": "aabd1c252d36",
+    "verifiedAnchorFilesCount": 66,
+    "syncedAt": "2026-12-24T16:09:10.323Z"
+  },
+  "performanceSnapshot": {
+    "coldStartMs": 3479.24,
+    "warmP50Ms": 0.012,
+    "warmP95Ms": 299.25,
+    "warmP99Ms": 363.751,
+    "uncachedP50Ms": 146.508,
+    "uncachedP95Ms": 321.012,
+    "uncachedP99Ms": 529.163,
+    "throughputQps": 24.22,
+    "concurrent50Ms": 0.37,
+    "concurrent50Errors": 0,
+    "stressTestsPassed": "5/5 PASS (0 lỗi)",
+    "knowledgeBundleSizeMb": 7.87
+  },
+  "regressionSummary": {
+    "permanentRegression": "120/120 PASS",
+    "formulaTests": "35/35 PASS",
+    "financialPropertyTests": "15/15 PASS (+ 500 trials + PHP 8 Oracle)",
+    "mcpSecurityTests": "11/11 PASS",
+    "crossToolConsistency": "24/24 MCP tools (100%)",
+    "adversarialTests": "24/24 PASS (100%)",
+    "smokeTests": "1440/1440 PASS (0 rò rỉ mã nguồn)",
+    "multiModule100Benchmark": "90/90 (100.0% P@1, MRR 1.0000, 10/10 OOD)",
+    "ciGate550Benchmark": "PASS (98.6% P@1, 99.8% R@3, 100% OOD)"
+  },
   "knowledgeSnapshot": {
     "modulesCount": 52,
     "qaCount": 6106,
@@ -42,9 +74,9 @@
     "regressionPassRate": 100,
     "crossToolConsistencyRate": 100,
     "adversarialPassRate": 100,
-    "p50LatencyMs": 148.14,
-    "p95LatencyMs": 328.255,
-    "p99LatencyMs": 513.574,
+    "p50LatencyMs": 146.508,
+    "p95LatencyMs": 321.012,
+    "p99LatencyMs": 529.163,
     "avgResponseBytes": 1923
   },
   "weightedScore100": {
@@ -78,7 +110,7 @@
         "criterionVi": "Tính nhất quán dữ liệu",
         "maxPoints": 10,
         "earnedPoints": 9.99,
-        "basisVi": "0 mâu thuẫn thật, Duplicate Holdout=0.24%, Cross-Tool (20/20 tools)=100%"
+        "basisVi": "0 mâu thuẫn thật, Duplicate Holdout=0.24%, Cross-Tool (24/20 tools)=100%"
       },
       {
         "criterionVi": "Độ bao phủ nghiệp vụ",
@@ -102,7 +134,7 @@
         "criterionVi": "Hiệu năng và ổn định",
         "maxPoints": 5,
         "earnedPoints": 4.95,
-        "basisVi": "P50=148.14ms, P95=328.255ms, song song 0 lỗi"
+        "basisVi": "P50=146.508ms, P95=321.012ms, song song 0 lỗi"
       },
       {
         "criterionVi": "Nhận diện giới hạn kiến thức",
@@ -152,8 +184,8 @@
       },
       {
         "dimensionVi": "Nhất quán chéo MCP Tools & Kiểm thử đối kháng",
-        "coveredCount": 20,
-        "noteVi": "20/20 MCP tools đạt 100%, 24 ca đối kháng đạt 100%"
+        "coveredCount": 24,
+        "noteVi": "24/24 MCP tools đạt 100%, 24 ca đối kháng đạt 100%"
       }
     ]
   },
@@ -161,14 +193,22 @@
     "lastSyncedAt": "2026-12-24T16:09:10.323Z",
     "incrementalSyncStatusVi": "Đã kích hoạt bộ phát hiện thay đổi gia tăng tự động khoanh vùng phân hệ và quy tắc bị ảnh hưởng.",
     "outdatedRulesCount": 0,
-    "searchIndexStatusVi": "Sẵn sàng (chỉ mục hợp nhất 20 MCP Tools, khử trùng ngữ nghĩa và lọc phạm vi 7 lớp).",
-    "regressionStatusVi": "PASS 100% (bao gồm khóa regression cố định nhóm Công việc, Mẫu quy trình, Quỹ tiền, Tác động liên phân hệ và Đối kháng)."
+    "searchIndexStatusVi": "Sẵn sàng (chỉ mục hợp nhất 24 MCP Tools, khử trùng ngữ nghĩa, phân loại 8 lớp gồm MCP_QUALITY_META).",
+    "regressionStatusVi": "PASS 100% (120/120 permanent regression + 35 công thức + 15 bất biến tài chính + 24 đối kháng + 24/24 nhất quán chéo)."
   },
   "knowledgeGaps": {
-    "totalScanned": 17,
-    "trueKnowledgeGaps": 7,
-    "retrievalRankingErrors": 10,
+    "totalScanned": 16,
+    "trueKnowledgeGaps": 5,
+    "retrievalRankingErrors": 11,
     "topClusters": [
+      {
+        "moduleVi": "dms_org_system",
+        "gapType": "RETRIEVAL_RANKING_ERROR",
+        "count": 3,
+        "severity": "critical",
+        "priorityScore": 250,
+        "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
+      },
       {
         "moduleVi": "task_project",
         "gapType": "TRUE_KNOWLEDGE_GAP",
@@ -176,14 +216,6 @@
         "severity": "critical",
         "priorityScore": 240,
         "recommendedActionVi": "Đối chiếu trực tiếp source code BE/FE cho phân hệ này để bổ sung Canonical Rule + answer-evidence.json (không tự suy diễn)."
-      },
-      {
-        "moduleVi": "dms_org_system",
-        "gapType": "RETRIEVAL_RANKING_ERROR",
-        "count": 2,
-        "severity": "critical",
-        "priorityScore": 180,
-        "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
       },
       {
         "moduleVi": "accounting_budget",
@@ -202,14 +234,6 @@
         "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
       },
       {
-        "moduleVi": "dms_org_system",
-        "gapType": "TRUE_KNOWLEDGE_GAP",
-        "count": 1,
-        "severity": "high",
-        "priorityScore": 80,
-        "recommendedActionVi": "Đối chiếu trực tiếp source code BE/FE cho phân hệ này để bổ sung Canonical Rule + answer-evidence.json (không tự suy diễn)."
-      },
-      {
         "moduleVi": "hrm_payroll",
         "gapType": "TRUE_KNOWLEDGE_GAP",
         "count": 1,
@@ -224,14 +248,6 @@
         "severity": "medium",
         "priorityScore": 80,
         "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
-      },
-      {
-        "moduleVi": "order_pos",
-        "gapType": "TRUE_KNOWLEDGE_GAP",
-        "count": 1,
-        "severity": "high",
-        "priorityScore": 80,
-        "recommendedActionVi": "Đối chiếu trực tiếp source code BE/FE cho phân hệ này để bổ sung Canonical Rule + answer-evidence.json (không tự suy diễn)."
       },
       {
         "moduleVi": "fund",

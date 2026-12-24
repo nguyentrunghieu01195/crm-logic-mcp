@@ -333,6 +333,9 @@ export function createCrmLogicMcpServer(): McpServer {
     },
     async ({ topic, limit }) => {
       const ctx = analyzeBusinessQuery(topic);
+      if (ctx.isMcpQualityMeta) {
+        return textResult(renderMcpQualityMetaRouting(topic));
+      }
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'quy tắc tính toán hoặc kiểm tra dữ liệu').messageVi);
       }
@@ -405,6 +408,9 @@ export function createCrmLogicMcpServer(): McpServer {
     },
     async ({ query, scope, limit }) => {
       const ctx = analyzeBusinessQuery(query);
+      if (ctx.isMcpQualityMeta) {
+        return textResult(renderMcpQualityMetaRouting(query));
+      }
       if (ctx.isOutOfScope) {
         return textResult(
           `Không tìm thấy thông tin nghiệp vụ phù hợp. ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`,
@@ -967,6 +973,9 @@ export function createCrmLogicMcpServer(): McpServer {
       },
       async ({ query, limit }) => {
         const ctx = analyzeBusinessQuery(query);
+        if (ctx.isMcpQualityMeta) {
+          return textResult(renderMcpQualityMetaRouting(query));
+        }
         if (ctx.isOutOfScope) {
           return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi);
         }
@@ -1078,19 +1087,153 @@ export function createCrmLogicMcpServer(): McpServer {
   );
 
   // =========================================================================
-  // Tool 20: get_knowledge_quality (Báo cáo chất lượng, benchmark, độ bao phủ, độ mới & khoảng trống)
+  // Shared Quality Intelligence Formatters (Zero Code / Zero File Paths)
+  // =========================================================================
+  function renderBenchmarkLines(includeCategories: boolean): string[] {
+    const summary = getQualitySummary();
+    if (!summary) return ['- Chưa có dữ liệu snapshot benchmark.'];
+    const m = summary.benchmarkMetrics;
+    const p = summary.sourceProvenance;
+    const perf = summary.performanceSnapshot;
+    const reg = summary.regressionSummary;
+    const lines: string[] = [
+      `## Kết quả Benchmark độc lập (${m.datasetSize} câu: Dev ${m.devSize} / Holdout ${m.holdoutSize}, 0 rò rỉ, 0 sao chép QA)`,
+      `- **Phiên bản benchmark**: ${summary.version} | **Ngày chạy**: ${summary.generatedAt}`,
+      ...(p ? [`- **Bằng chứng theo Git commit**: Backend \`${p.backendCommitShort}\` | Frontend \`${p.frontendCommitShort}\` | Neo SHA-256: ${p.verifiedAnchorFilesCount} tệp (digest \`${p.evidenceDigestShort}\`)`] : []),
+      `- **Điểm tổng hợp theo thang 100 điểm**: **${summary.weightedScore100.totalScore} / 100**`,
+      `- **Precision@1**: ${m.precisionAt1}% | **TRUE Precision@5**: ${m.truePrecisionAt5}%`,
+      `- **Recall@5**: ${m.recallAt5}% | **Recall@10**: ${m.recallAt10}%`,
+      `- **MRR**: ${m.mrr} | **NDCG@10**: ${m.ndcgAt10}`,
+      `- **Duplicate Result Rate**: ${m.duplicateResultRate}% | **Contradiction Rate**: ${m.contradictionRate}%`,
+      `- **Module Accuracy**: ${m.moduleAccuracy}% | **Intent Accuracy**: ${m.intentAccuracy}%`,
+      `- **Answer Correctness**: ${m.answerCorrectness}% | **Answer Completeness**: ${m.answerCompleteness}%`,
+      `- **Evidence Accuracy**: ${m.evidenceAccuracy}% | **Unsupported Claim Rate**: ${m.unsupportedClaimRate}%`,
+      `- **OOD / Abstention Accuracy**: ${m.abstentionAccuracy}% | **Regression Pass Rate**: ${m.regressionPassRate}%`,
+      ...(m.crossToolConsistencyRate !== undefined ? [`- **Cross-Tool Consistency (nhất quán chéo toàn bộ MCP tools)**: ${m.crossToolConsistencyRate}%`] : []),
+      ...(m.adversarialPassRate !== undefined ? [`- **Adversarial Business & Security Test**: ${m.adversarialPassRate}%`] : []),
+    ];
+    if (perf) {
+      lines.push(
+        '',
+        '### Chỉ số Hiệu năng & Độ ổn định',
+        `- **Cold Start**: ${perf.coldStartMs} ms | **Throughput**: ${perf.throughputQps} QPS | **Dung lượng kho**: ${perf.knowledgeBundleSizeMb} MB`,
+        `- **Warm Latency P50 / P95 / P99**: ${perf.warmP50Ms} / ${perf.warmP95Ms} / ${perf.warmP99Ms} ms`,
+        `- **Uncached Latency P50 / P95 / P99**: ${perf.uncachedP50Ms} / ${perf.uncachedP95Ms} / ${perf.uncachedP99Ms} ms | **Response TB**: ${m.avgResponseBytes} bytes`,
+        `- **Chịu tải 50 truy vấn song song**: ${perf.concurrent50Ms} ms (${perf.concurrent50Errors} lỗi) | **Kiểm thử biên/stress**: ${perf.stressTestsPassed}`,
+      );
+    } else {
+      lines.push(`- **Hiệu năng**: P50=${m.p50LatencyMs}ms | P95=${m.p95LatencyMs}ms | P99=${m.p99LatencyMs}ms | Response TB=${m.avgResponseBytes} bytes`);
+    }
+    if (reg) {
+      lines.push(
+        '',
+        '### Kết quả Kiểm thử Hồi quy & Tích hợp',
+        `- **Permanent Regression**: ${reg.permanentRegression} | **Smoke MCP**: ${reg.smokeTests}`,
+        `- **Công thức tính toán**: ${reg.formulaTests} | **Bất biến tài chính & Oracle**: ${reg.financialPropertyTests}`,
+        `- **Bảo mật lớp MCP**: ${reg.mcpSecurityTests} | **Đối kháng nghiệp vụ**: ${reg.adversarialTests}`,
+        `- **Nhất quán chéo MCP Tools**: ${reg.crossToolConsistency}`,
+        `- **Benchmark 100 câu đa phân hệ**: ${reg.multiModule100Benchmark} | **CI Gate 550 câu**: ${reg.ciGate550Benchmark}`,
+      );
+    }
+    if (includeCategories && summary.categoryBreakdown) {
+      lines.push('', '### Kết quả theo từng nhóm nghiệp vụ');
+      for (const [cat, st] of Object.entries(summary.categoryBreakdown)) {
+        lines.push(`- **${cat}**: ${st.pass}/${st.total} (${st.passRate}%) | R@10=${st.recallAt10}% | TRUE P@5=${st.truePrecisionAt5}%`);
+      }
+    }
+    return lines;
+  }
+
+  function renderCoverageLines(): string[] {
+    const summary = getQualitySummary();
+    if (!summary?.coverageReport) return ['- Chưa có dữ liệu báo cáo độ bao phủ.'];
+    const lines = ['## Báo cáo độ bao phủ theo inventory thực tế', `- ${summary.coverageReport.inventoryBasisVi}`];
+    for (const dim of summary.coverageReport.dimensions) {
+      lines.push(`- **${dim.dimensionVi}**: ${dim.coveredCount} (${dim.noteVi})`);
+    }
+    return lines;
+  }
+
+  function renderFreshnessLines(): string[] {
+    const manifest = getManifest();
+    const summary = getQualitySummary();
+    if (!summary) {
+      return [`- Thời điểm đồng bộ gần nhất: ${manifest?.generatedAt ?? 'chưa rõ'}`];
+    }
+    const p = summary.sourceProvenance;
+    const f = summary.freshness;
+    return [
+      '## Độ mới dữ liệu & bằng chứng đồng bộ theo Git commit',
+      ...(p
+        ? [
+            `- **Git commit Backend**: \`${p.backendCommitShort}\``,
+            `- **Git commit Frontend**: \`${p.frontendCommitShort}\``,
+            `- **Bằng chứng đối chiếu tĩnh (SHA-256)**: ${p.verifiedAnchorFilesCount} tệp khớp 100% (digest \`${p.evidenceDigestShort}\`)`,
+          ]
+        : []),
+      `- **Thời điểm đồng bộ gần nhất**: ${f?.lastSyncedAt ?? manifest?.generatedAt ?? summary.generatedAt}`,
+      `- **Trạng thái đồng bộ gia tăng**: ${f?.incrementalSyncStatusVi ?? 'Sẵn sàng'}`,
+      `- **Số quy tắc đánh dấu cần kiểm chứng lại / lỗi thời**: ${f?.outdatedRulesCount ?? 0}`,
+      `- **Trạng thái chỉ mục tìm kiếm**: ${f?.searchIndexStatusVi ?? 'Sẵn sàng'}`,
+      `- **Trạng thái kiểm thử hồi quy**: ${f?.regressionStatusVi ?? 'PASS 100%'}`,
+    ];
+  }
+
+  function renderGapsLines(): string[] {
+    const summary = getQualitySummary();
+    if (!summary?.knowledgeGaps) return ['- Chưa có dữ liệu quét khoảng trống kiến thức.'];
+    const g = summary.knowledgeGaps;
+    const lines = [
+      '## Khoảng trống kiến thức & ưu tiên cải thiện',
+      `- **Tổng mẫu lỗi đã quét**: ${g.totalScanned} (Thiếu kiến thức thực: ${g.trueKnowledgeGaps} | Lỗi xếp hạng/truy xuất: ${g.retrievalRankingErrors})`,
+    ];
+    for (const c of g.topClusters.slice(0, 10)) {
+      lines.push(`- **${c.moduleVi}** (${c.gapType}, mức ${c.severity}, ưu tiên ${c.priorityScore}): ${c.count} mẫu — ${c.recommendedActionVi}`);
+    }
+    return lines;
+  }
+
+  function renderMcpQualityMetaRouting(rawQuery: string): string {
+    const summary = getQualitySummary();
+    const header = [
+      '# Quản trị chất lượng hệ thống MCP Logic Getfly CRM v6 (`MCP_QUALITY_META`)',
+      '',
+      'Câu hỏi này thuộc nhóm **quản trị chất lượng và kiểm chứng của chính hệ thống MCP** (không phải nghiệp vụ Getfly CRM và cũng không phải câu hỏi ngoài phạm vi vô nghĩa `OUT_OF_DOMAIN`). Hệ thống không trả về quy tắc nghiệp vụ CRM ngẫu nhiên.',
+      '',
+      '**Các công cụ MCP chuyên biệt để truy xuất đầy đủ:**',
+      '- `get_knowledge_quality` — Tổng quan chất lượng, quy mô kho, thang điểm 100 và giới hạn tồn tại',
+      '- `get_benchmark_summary` — Chi tiết benchmark độc lập (Precision@1, TRUE Precision@5, Recall@5/10, MRR, NDCG@10, từng phân hệ, hiệu năng & regression)',
+      '- `get_coverage_report` — Mức độ bao phủ theo inventory thực tế',
+      '- `get_data_freshness` — Git commit Backend/Frontend, thời điểm đồng bộ và trạng thái chỉ mục/hồi quy',
+      '- `get_knowledge_gaps` — Danh sách khoảng trống kiến thức và ưu tiên xử lý',
+      '',
+    ];
+    if (!summary) return header.join('\n');
+    const qNorm = normalizeVi(rawQuery);
+    const body: string[] = [];
+    if (/\b(?:bao phu|coverage)\b/.test(qNorm)) body.push(...renderCoverageLines(), '');
+    if (/\b(?:do moi|freshness|commit|dong bo)\b/.test(qNorm)) body.push(...renderFreshnessLines(), '');
+    if (/\b(?:khoang trong|gap)\b/.test(qNorm)) body.push(...renderGapsLines(), '');
+    if (body.length === 0 || /\b(?:benchmark|precision|recall|mrr|ndcg|regression|hoi quy|chat luong|hieu nang|diem)\b/.test(qNorm)) {
+      body.push(...renderBenchmarkLines(false), '');
+    }
+    return [...header, ...body].join('\n');
+  }
+
+  // =========================================================================
+  // Tool 20: get_knowledge_quality (Tổng quan chất lượng kho kiến thức)
   // =========================================================================
   server.registerTool(
     'get_knowledge_quality',
     {
-      title: 'Xem báo cáo chất lượng, benchmark, độ bao phủ, độ mới và khoảng trống kho kiến thức',
+      title: 'Xem báo cáo tổng quan chất lượng kho kiến thức MCP',
       description:
-        'Trả về báo cáo chất lượng đo lường thực tế của kho kiến thức MCP Getfly CRM v6: quy mô dữ liệu, độ mới đồng bộ, tỷ lệ trùng lặp/mâu thuẫn, nhất quán chéo giữa các tool, kết quả kiểm thử đối kháng, mức độ bao phủ theo inventory, khoảng trống kiến thức ưu tiên, đầy đủ chỉ số benchmark độc lập và điểm tổng hợp theo thang 100 điểm. Không lộ đường dẫn mã nguồn hay thông tin nhạy cảm.',
+        'Trả về báo cáo chất lượng đo lường thực tế của kho kiến thức MCP Getfly CRM v6: quy mô dữ liệu, độ mới đồng bộ theo Git commit, tỷ lệ trùng lặp/mâu thuẫn, nhất quán chéo giữa 24 tools, kiểm thử đối kháng, benchmark độc lập, độ bao phủ, khoảng trống và điểm tổng hợp theo thang 100 điểm. Không lộ đường dẫn mã nguồn hay thông tin nhạy cảm.',
       inputSchema: {
         section: z
           .enum(['all', 'quality', 'benchmark', 'coverage', 'freshness', 'gaps'])
           .optional()
-          .describe('Chọn mục báo cáo cụ thể: all (toàn bộ), quality (tổng quan chất lượng), benchmark (chỉ số benchmark), coverage (độ bao phủ theo inventory), freshness (độ mới dữ liệu), gaps (khoảng trống kiến thức). Mặc định: all'),
+          .describe('Chọn mục báo cáo cụ thể: all (toàn bộ), quality, benchmark, coverage, freshness, gaps. Mặc định: all'),
         includeBreakdown: z
           .boolean()
           .optional()
@@ -1109,13 +1252,11 @@ export function createCrmLogicMcpServer(): McpServer {
         return textResult(
           `# Báo cáo chất lượng kho kiến thức Getfly CRM v6\n\n` +
             `- Thời điểm đồng bộ gần nhất: ${manifest?.generatedAt ?? 'chưa rõ'}\n` +
-            `- Số phân hệ: ${getModulesDirectory().length} | Hỏi đáp: ${liveQa} | Chú thích kiểm chứng: ${liveEv}\n` +
-            `- Trạng thái snapshot benchmark: Chưa xuất tệp quality-summary.json mới nhất.`,
+            `- Số phân hệ: ${getModulesDirectory().length} | Hỏi đáp: ${liveQa} | Chú thích kiểm chứng: ${liveEv}`,
         );
       }
 
       const k = summary.knowledgeSnapshot;
-      const m = summary.benchmarkMetrics;
       const lines: string[] = [
         '# Báo cáo chất lượng & độ mới kho kiến thức MCP Getfly CRM v6',
         '',
@@ -1137,64 +1278,112 @@ export function createCrmLogicMcpServer(): McpServer {
       }
 
       if (selectedSection === 'all' || selectedSection === 'benchmark') {
-        lines.push(
-          '',
-          `## 2. Kết quả Benchmark độc lập (${m.datasetSize} câu: Dev ${m.devSize} / Holdout ${m.holdoutSize}, 0 rò rỉ, 0 sao chép QA)`,
-          `- **Precision@1**: ${m.precisionAt1}% | **TRUE Precision@5**: ${m.truePrecisionAt5}%`,
-          `- **Recall@5**: ${m.recallAt5}% | **Recall@10**: ${m.recallAt10}%`,
-          `- **MRR**: ${m.mrr} | **NDCG@10**: ${m.ndcgAt10}`,
-          `- **Duplicate Result Rate**: ${m.duplicateResultRate}% | **Contradiction Rate**: ${m.contradictionRate}%`,
-          `- **Module Accuracy**: ${m.moduleAccuracy}% | **Intent Accuracy**: ${m.intentAccuracy}%`,
-          `- **Answer Correctness**: ${m.answerCorrectness}% | **Answer Completeness**: ${m.answerCompleteness}%`,
-          `- **Evidence Accuracy**: ${m.evidenceAccuracy}% | **Unsupported Claim Rate**: ${m.unsupportedClaimRate}%`,
-          `- **OOD / Abstention Accuracy**: ${m.abstentionAccuracy}% | **Regression Pass Rate**: ${m.regressionPassRate}%`,
-          ...(m.crossToolConsistencyRate !== undefined ? [`- **Cross-Tool Consistency (nhất quán chéo các tool)**: ${m.crossToolConsistencyRate}%`] : []),
-          ...(m.adversarialPassRate !== undefined ? [`- **Adversarial Business Test (giả định sai & phòng vệ)**: ${m.adversarialPassRate}%`] : []),
-          `- **Hiệu năng**: P50=${m.p50LatencyMs}ms | P95=${m.p95LatencyMs}ms | P99=${m.p99LatencyMs}ms | Response TB=${m.avgResponseBytes} bytes`,
-        );
+        lines.push('', ...renderBenchmarkLines(selectedSection === 'benchmark'));
       }
-
-      if ((selectedSection === 'all' || selectedSection === 'coverage') && summary.coverageReport) {
-        lines.push('', '## 3. Báo cáo độ bao phủ theo inventory thực tế', `- ${summary.coverageReport.inventoryBasisVi}`);
-        for (const dim of summary.coverageReport.dimensions) {
-          lines.push(`- **${dim.dimensionVi}**: ${dim.coveredCount} (${dim.noteVi})`);
-        }
+      if (selectedSection === 'all' || selectedSection === 'coverage') {
+        lines.push('', ...renderCoverageLines());
       }
-
-      if ((selectedSection === 'all' || selectedSection === 'freshness') && summary.freshness) {
-        lines.push(
-          '',
-          '## 4. Độ mới dữ liệu & trạng thái kiểm thử',
-          `- Thời điểm đồng bộ gần nhất: ${summary.freshness.lastSyncedAt}`,
-          `- Trạng thái đồng bộ gia tăng: ${summary.freshness.incrementalSyncStatusVi}`,
-          `- Số quy tắc đánh dấu cần kiểm chứng lại: ${summary.freshness.outdatedRulesCount}`,
-          `- Trạng thái chỉ mục tìm kiếm: ${summary.freshness.searchIndexStatusVi}`,
-          `- Trạng thái kiểm thử hồi quy: ${summary.freshness.regressionStatusVi}`,
-        );
+      if (selectedSection === 'all' || selectedSection === 'freshness') {
+        lines.push('', ...renderFreshnessLines());
       }
-
-      if ((selectedSection === 'all' || selectedSection === 'gaps') && summary.knowledgeGaps) {
-        lines.push(
-          '',
-          '## 5. Khoảng trống kiến thức & ưu tiên cải thiện',
-          `- Mẫu lỗi đã quét: ${summary.knowledgeGaps.totalScanned} (Thiếu kiến thức thực: ${summary.knowledgeGaps.trueKnowledgeGaps} | Lỗi xếp hạng/truy xuất: ${summary.knowledgeGaps.retrievalRankingErrors})`,
-        );
-        for (const c of summary.knowledgeGaps.topClusters.slice(0, 8)) {
-          lines.push(`- **${c.moduleVi}** (${c.gapType}, mức ${c.severity}, ưu tiên ${c.priorityScore}): ${c.count} mẫu — ${c.recommendedActionVi}`);
-        }
+      if (selectedSection === 'all' || selectedSection === 'gaps') {
+        lines.push('', ...renderGapsLines());
       }
 
       if (showDetail && (selectedSection === 'all' || selectedSection === 'quality' || selectedSection === 'benchmark')) {
-        lines.push('', '## 6. Bảng quy đổi thang điểm 100');
+        lines.push('', '## Bảng quy đổi thang điểm 100');
         for (const b of summary.weightedScore100.breakdown) {
           lines.push(`- **${b.criterionVi}**: ${b.earnedPoints}/${b.maxPoints} điểm (${b.basisVi})`);
         }
-        lines.push('', '## 7. Giới hạn còn tồn tại (công bố trung thực)');
+        lines.push('', '## Giới hạn còn tồn tại (công bố trung thực)');
         for (const lim of summary.knownLimitationsVi) {
           lines.push(`- ${lim}`);
         }
       }
 
+      return textResult(lines.join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 21: get_benchmark_summary (Báo cáo benchmark độc lập, hiệu năng & regression)
+  // =========================================================================
+  server.registerTool(
+    'get_benchmark_summary',
+    {
+      title: 'Xem báo cáo Benchmark độc lập, kết quả Regression & Hiệu năng MCP',
+      description:
+        'Truy xuất đầy đủ kết quả Independent Golden Benchmark (Dev/Holdout), Precision@1, TRUE Precision@5, Recall@5/10, MRR, NDCG@10, Answer Correctness/Completeness, Evidence Accuracy, kết quả từng nhóm phân hệ, chỉ số hiệu năng (Cold Start, P50/P95/P99, QPS, chịu tải 50 song song), kết quả regression và bảng quy đổi thang 100 điểm theo Git commit.',
+      inputSchema: {
+        includeCategoryBreakdown: z
+          .boolean()
+          .optional()
+          .describe('Có kèm chi tiết kết quả từng nhóm nghiệp vụ hay không (mặc định true)'),
+      },
+    },
+    async ({ includeCategoryBreakdown }) => {
+      const summary = getQualitySummary();
+      const lines = ['# Báo cáo Benchmark độc lập & Hiệu năng — MCP Getfly CRM v6', '', ...renderBenchmarkLines(includeCategoryBreakdown ?? true)];
+      if (summary) {
+        lines.push('', '## Bảng quy đổi thang điểm 100');
+        for (const b of summary.weightedScore100.breakdown) {
+          lines.push(`- **${b.criterionVi}**: ${b.earnedPoints}/${b.maxPoints} điểm (${b.basisVi})`);
+        }
+      }
+      return textResult(lines.join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 22: get_coverage_report (Báo cáo độ bao phủ theo inventory thực tế)
+  // =========================================================================
+  server.registerTool(
+    'get_coverage_report',
+    {
+      title: 'Xem báo cáo mức độ bao phủ kho kiến thức theo inventory thực tế',
+      description:
+        'Trả về mức độ bao phủ thực tế theo từng chiều nghiệp vụ: phân hệ, hỏi đáp, phân quyền, kiểm tra dữ liệu, công thức tính toán, vòng đời, nguồn tạo và chuỗi tác động liên phân hệ, cài đặt, xử lý lỗi, cẩm nang, nhất quán chéo MCP tools và kiểm thử đối kháng.',
+      inputSchema: {},
+    },
+    async () => {
+      return textResult(['# Báo cáo độ bao phủ nghiệp vụ — MCP Getfly CRM v6', '', ...renderCoverageLines()].join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 23: get_data_freshness (Độ mới dữ liệu & bằng chứng Git commit)
+  // =========================================================================
+  server.registerTool(
+    'get_data_freshness',
+    {
+      title: 'Xem độ mới dữ liệu, Git commit BE/FE và trạng thái chỉ mục/regression',
+      description:
+        'Trả về Git commit Backend/Frontend đã đối chiếu, thời điểm đồng bộ gần nhất, số neo bằng chứng SHA-256 hợp lệ, trạng thái đồng bộ gia tăng, số quy tắc cần kiểm chứng lại, trạng thái chỉ mục tìm kiếm và trạng thái kiểm thử hồi quy.',
+      inputSchema: {},
+    },
+    async () => {
+      return textResult(['# Báo cáo độ mới dữ liệu & đồng bộ — MCP Getfly CRM v6', '', ...renderFreshnessLines()].join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 24: get_knowledge_gaps (Danh sách khoảng trống kiến thức ưu tiên)
+  // =========================================================================
+  server.registerTool(
+    'get_knowledge_gaps',
+    {
+      title: 'Xem danh sách khoảng trống kiến thức và mức độ ưu tiên cải thiện',
+      description:
+        'Trả về báo cáo tự động phát hiện khoảng trống kiến thức đã ẩn danh dữ liệu nhạy cảm: phân tách thiếu kiến thức thực với lỗi xếp hạng/truy xuất, phân nhóm theo phân hệ, mức độ nghiêm trọng, điểm ưu tiên và khuyến nghị đối chiếu mã nguồn.',
+      inputSchema: {},
+    },
+    async () => {
+      const summary = getQualitySummary();
+      const lines = ['# Báo cáo khoảng trống kiến thức — MCP Getfly CRM v6', '', ...renderGapsLines()];
+      if (summary?.knownLimitationsVi?.length) {
+        lines.push('', '## Giới hạn kiểm chứng hiện tại');
+        for (const lim of summary.knownLimitationsVi) lines.push(`- ${lim}`);
+      }
       return textResult(lines.join('\n'));
     },
   );

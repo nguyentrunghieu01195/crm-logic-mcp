@@ -482,6 +482,7 @@ export function analyzeBusinessQuery(rawQuery) {
     // Unified OOD classification: classifyDomainScope evaluates product anchors (RELATED_DOMAIN)
     // before external tech/life topics so queries like "Lỗi API Getfly trên Docker/Ubuntu" are NOT short-circuited.
     const domain = classifyDomainScope(query.nfc, query.normalized, query.expandedForSearch, route, entities);
+    const isMcpQualityMeta = domain.scope === 'MCP_QUALITY_META';
     const isOutOfScope = domain.scope === 'OUT_OF_DOMAIN' || domain.scope === 'UNSUPPORTED_VERSION';
     const outOfScopeReason = isOutOfScope ? domain.reasonVi : null;
     let questionForm = 'general';
@@ -622,6 +623,7 @@ export function analyzeBusinessQuery(rawQuery) {
         questionForm,
         domain,
         domainScope: domain.scope,
+        isMcpQualityMeta,
         isOutOfScope,
         outOfScopeReason,
     };
@@ -721,11 +723,15 @@ export function buildAbstentionMessage(context, domainLabelVi) {
         };
     }
     if (context.isOutOfScope) {
+        const qualityHint = /\b(?:benchmark|regression|kiem thu hoi quy|precision|recall|coverage|freshness)\b/.test(context.query.normalized)
+            ? ' Lưu ý: nếu bạn muốn tra cứu báo cáo chất lượng, benchmark, độ bao phủ, độ mới dữ liệu hoặc kiểm thử hồi quy của chính hệ thống MCP này, hãy dùng các công cụ chuyên biệt `get_knowledge_quality`, `get_benchmark_summary`, `get_coverage_report`, `get_data_freshness` hoặc `get_knowledge_gaps`.'
+            : '';
         return {
             reason: 'out_of_scope',
             messageVi: 'Không tìm thấy thông tin phù hợp: yêu cầu hiện tại nằm ngoài phạm vi kiến thức nghiệp vụ Getfly CRM v6 (**OUT_OF_DOMAIN**' +
                 (context.outOfScopeReason ? ` — ${context.outOfScopeReason}` : '') +
-                '). Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ và không cung cấp mã nguồn, truy vấn nội bộ hay cấu hình bí mật.',
+                '). Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ và không cung cấp mã nguồn, truy vấn nội bộ hay cấu hình bí mật.' +
+                qualityHint,
         };
     }
     if (context.domainScope === 'AMBIGUOUS' && context.domain.disambiguationHintVi) {

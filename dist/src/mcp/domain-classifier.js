@@ -129,6 +129,9 @@ const CRM_PRODUCT_ANCHOR_RE = /\b(?:getfly|autofly|c3s|circle|optin\s?form|kiotv
  * legitimate Getfly questions mentioning e.g. "API Getfly trên Ubuntu" become RELATED_DOMAIN.
  * All multi-word phrases are chosen carefully to avoid Vietnamese accentless homonyms.
  */
+const MCP_QUALITY_SUBJECT_RE = /\b(?:mcp|kho kien thuc|he thong nay|chinh mcp|bao cao chat luong|bao cao benchmark|chi so chat luong|get_knowledge_quality|get_benchmark_summary|get_coverage_report|get_data_freshness|get_knowledge_gaps)\b/;
+const MCP_QUALITY_METRIC_RE = /\b(?:benchmark|precision(?:\s*@\s*\d+)?|recall(?:\s*@\s*\d+)?|mrr|ndcg(?:\s*@\s*\d+)?|regression|kiem thu hoi quy|do bao phu|coverage|do moi du lieu|freshness|khoang trong kien thuc|knowledge gap|thang diem 100|ty le trung lap|nhat quan cheo|cross tool|adversarial|git commit|hieu nang|latency|p50|p95)\b/;
+const MCP_EXPLICIT_IR_METRIC_RE = /\b(?:precision\s*@\s*\d+|recall\s*@\s*\d+|precision.*recall|recall.*precision|ndcg(?:\s*@\s*\d+)?|\bmrr\b|get_knowledge_quality|get_benchmark_summary|get_coverage_report|get_data_freshness|get_knowledge_gaps)\b/;
 const EXTERNAL_TECH_OR_LIFE_RE = /\b(?:ubuntu|debian|centos|fedora|arch linux|linux|windows\s*(?:10|11|server)?|macos|driver|nvidia|amd radeon|gpu|cpu|ram ddr\d|dung luong ram|thanh ram|ssd|hdd|o cung (?:ssd|hdd|may tinh|laptop)|dung luong o cung|card do hoa|bios|uefi|docker|kubernetes|k8s|helm chart|terraform|ansible|nginx|apache|systemd|iptables|dnssec|cloudflare|webpack|vite config|nextjs|react hook|vue\s?js|angular|rust|tokio|golang|python|pandas|pytorch|tensorflow|java spring|kotlin|swift|flutter|git rebase|git merge|git cherry|sql server|mongodb|redis|kafka|rabbitmq|photoshop|illustrator|premiere|blender|autocad|figma|vlookup|xlookup|microsoft excel|power bi|google forms|n8n|telegram|san thuong mai dien tu amazon|amazon prime|ebay|alibaba|dong co hoi nuoc|cach mang cong nghiep|lich su phat minh|chung khoan|san chung khoan|co phieu chung khoan|trai phieu|quy dau tu|vn index|crypto|bitcoin|ethereum|bong da|world cup|lien minh huyen thoai|valorant|pubg|minecraft|du bao thoi tiet|thoi tiet|gia vang|nau an|cach nau|pho bo|bun bo|banh mi|espresso|visa du lich|du lich tu tuc|dang kiem xe|dong co dot trong|tap gym|tang co giam mo|nuoi meo|nuoi cho|trong hoa|tre so sinh|chua benh|thuoc khang sinh|xem tu vi|la so tu vi|chiem tinh|phuong trinh vi phan|laplace|benchmark|kiem thu hoi quy|regression test|unit test|integration test|end to end test|ci cd|github actions|bo lao dong|luat viec lam|bo tai chinh|thong tu \d+|etax|cuc thue|uy ban nhan dan|thu tuc hai quan|khai bao hai quan|vang mieng sjc)\b/;
 const AMBIGUOUS_SINGLE_CONCEPTS = {
     'bao mat': 'Câu hỏi "bảo mật" có thể thuộc 3 phạm vi khác nhau trong Getfly CRM v6: (1) Bảo mật đăng nhập 2FA, (2) Bảo mật thông tin / dữ liệu nhạy cảm khách hàng CRM (che SĐT/Email, khách hàng riêng tư), hoặc (3) Bảo mật dữ liệu hồ sơ nhân sự nghỉ việc HRM.',
@@ -203,6 +206,23 @@ export function classifyDomainScope(rawQuery, normalizedQuery, expandedQuery, ro
             confidence: 0.95,
             reasonVi: 'Kho kiến thức hiện chỉ kiểm chứng theo phiên bản Getfly CRM v6 hiện hành, chưa bao phủ phiên bản khác được hỏi',
             hasCrmProductAnchor,
+            contentTokens,
+            oovContentTokens,
+            crmBigramHits,
+            genericRatio,
+            disambiguationHintVi: null,
+        };
+    }
+    // 3b. MCP Self-Quality / Benchmark / Coverage / Freshness / Gaps Governance Queries -> MCP_QUALITY_META
+    //     Explicitly distinguished from OUT_OF_DOMAIN so governance queries about this MCP itself
+    //     return live quality/benchmark evidence & route to dedicated quality tools (0 fake CRM hits).
+    if (MCP_EXPLICIT_IR_METRIC_RE.test(normalizedQuery) ||
+        (MCP_QUALITY_SUBJECT_RE.test(normalizedQuery) && MCP_QUALITY_METRIC_RE.test(normalizedQuery))) {
+        return {
+            scope: 'MCP_QUALITY_META',
+            confidence: 0.97,
+            reasonVi: 'Câu hỏi thuộc nhóm quản trị chất lượng, benchmark, độ bao phủ, độ mới dữ liệu hoặc khoảng trống kiến thức của chính hệ thống MCP Getfly CRM v6',
+            hasCrmProductAnchor: true,
             contentTokens,
             oovContentTokens,
             crmBigramHits,

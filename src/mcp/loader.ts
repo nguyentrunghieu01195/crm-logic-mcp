@@ -425,6 +425,38 @@ export interface QualitySummaryVi {
     inventoryBasisVi: string;
     dimensions: Array<{ dimensionVi: string; coveredCount: number; noteVi: string }>;
   };
+  sourceProvenance?: {
+    backendCommitShort: string;
+    frontendCommitShort: string;
+    evidenceDigestShort: string;
+    verifiedAnchorFilesCount: number;
+    syncedAt: string;
+  };
+  performanceSnapshot?: {
+    coldStartMs: number;
+    warmP50Ms: number;
+    warmP95Ms: number;
+    warmP99Ms: number;
+    uncachedP50Ms: number;
+    uncachedP95Ms: number;
+    uncachedP99Ms: number;
+    throughputQps: number;
+    concurrent50Ms: number;
+    concurrent50Errors: number;
+    stressTestsPassed: string;
+    knowledgeBundleSizeMb: number;
+  };
+  regressionSummary?: {
+    permanentRegression: string;
+    formulaTests: string;
+    financialPropertyTests: string;
+    mcpSecurityTests: string;
+    crossToolConsistency: string;
+    adversarialTests: string;
+    smokeTests: string;
+    multiModule100Benchmark: string;
+    ciGate550Benchmark: string;
+  };
   freshness?: {
     lastSyncedAt: string;
     incrementalSyncStatusVi: string;

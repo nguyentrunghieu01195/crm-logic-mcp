@@ -534,20 +534,52 @@ async function run() {
             assert.match(qualitySections, /Precision@1/i);
             assert.equal(/\.php|\.tsx|crm-backend-master/i.test(qualitySections), false);
         });
-        // Verify all 18 legacy MCP tools remain intact + 2 new tools = 20 MCP Tools
+        const benchSummary = await callToolText('get_benchmark_summary', { includeCategoryBreakdown: true });
+        check('v6.1 Tool [get_benchmark_summary]: trả đủ Precision@1, TRUE P@5, Recall@10, MRR, NDCG, hiệu năng & regression', () => {
+            assert.match(benchSummary, /Precision@1/i);
+            assert.match(benchSummary, /Recall@10/i);
+            assert.match(benchSummary, /NDCG@10/i);
+            assert.equal(/\.php|\.tsx|crm-backend-master/i.test(benchSummary), false);
+        });
+        const covRep = await callToolText('get_coverage_report', {});
+        check('v6.1 Tool [get_coverage_report]: trả báo cáo độ bao phủ theo inventory thực tế', () => {
+            assert.match(covRep, /Phân hệ nghiệp vụ/i);
+            assert.match(covRep, /inventory/i);
+        });
+        const freshRep = await callToolText('get_data_freshness', {});
+        check('v6.1 Tool [get_data_freshness]: trả độ mới dữ liệu và trạng thái kiểm thử không lộ đường dẫn mã nguồn', () => {
+            assert.match(freshRep, /Thời điểm đồng bộ/i);
+            assert.equal(/\.php|\.tsx|crm-backend-master/i.test(freshRep), false);
+        });
+        const gapsRep = await callToolText('get_knowledge_gaps', {});
+        check('v6.1 Tool [get_knowledge_gaps]: trả danh sách khoảng trống kiến thức ưu tiên', () => {
+            assert.match(gapsRep, /Khoảng trống kiến thức/i);
+        });
+        const metaQueryRes = await callToolText('search_qa', {
+            query: 'Cho xem kết quả benchmark, Precision, Recall và regression test của chính MCP này',
+            limit: 3,
+        });
+        check('v6.1 Fix [MCP_QUALITY_META]: phân biệt câu hỏi quản trị chất lượng MCP với OUT_OF_DOMAIN & trả chỉ số thực', () => {
+            assert.match(metaQueryRes, /MCP_QUALITY_META/i);
+            assert.match(metaQueryRes, /get_benchmark_summary/i);
+            assert.match(metaQueryRes, /Precision@1/i);
+            assert.doesNotMatch(metaQueryRes, /nằm ngoài phạm vi kiến thức nghiệp vụ/i);
+        });
+        // Verify all 18 legacy MCP tools remain intact + 6 specialized tools = 24 MCP Tools
         const listed = await client.listTools();
-        check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 2 tool mới (tổng 20 MCP Tools)', () => {
+        check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 6 tool chuyên biệt (tổng 24 MCP Tools)', () => {
             const names = new Set(listed.tools.map((t) => t.name));
             for (const reqTool of [
                 'list_modules', 'get_module_guide', 'search_logic', 'get_system_overview', 'get_recent_changes',
                 'ask_business_permission', 'ask_business_rules', 'search_screens', 'search_data_fields',
                 'search_automations', 'search_statuses', 'search_docs', 'read_doc',
                 'ask_troubleshooting', 'ask_system_setting', 'ask_lifecycle', 'ask_creation_sources', 'search_qa',
-                'explain_business_impact', 'get_knowledge_quality',
+                'explain_business_impact',
+                'get_knowledge_quality', 'get_benchmark_summary', 'get_coverage_report', 'get_data_freshness', 'get_knowledge_gaps',
             ]) {
                 assert.ok(names.has(reqTool), `Thiếu MCP tool bắt buộc: ${reqTool}`);
             }
-            assert.equal(listed.tools.length, 20, `Kỳ vọng đủ 20 MCP tools, thực tế ${listed.tools.length}`);
+            assert.equal(listed.tools.length, 24, `Kỳ vọng đủ 24 MCP tools, thực tế ${listed.tools.length}`);
         });
     }
     finally {
