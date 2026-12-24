@@ -96406,5 +96406,29 @@
       "kỳ lương",
       "ngày chi"
     ]
+  },
+  {
+    "id": "vi-10060",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Bảo hiểm người lao động trả mà chưa có dữ liệu cấu hình, vì sao màn hiện hai ô ngày trống và các tỷ lệ bằng 0? Như vậy đã lưu cấu hình chưa?",
+    "answerVi": "Khi tải dữ liệu thành công nhưng không có dòng cấu hình trả về, màn Bảo hiểm người lao động trả khởi tạo ngày bắt đầu và ngày kết thúc trống; năm tỷ lệ hưu trí, ốm đau-thai sản, tai nạn lao động-bệnh nghề nghiệp, thất nghiệp và y tế đều bằng 0, cột Tổng bằng 0. Đây là giá trị trên biểu mẫu, không tự tạo cấu hình đã lưu. Nếu có dữ liệu, màn nạp dòng trả về đầu tiên. Nếu tải bị lỗi, không kết luận công ty chưa có cấu hình. Việc cập nhật là thao tác riêng, cần quyền truy cập bảo hiểm trong HRM, khai hai mốc ngày và các tỷ lệ theo thông tin thực tế; ngày bắt đầu không được sau ngày kết thúc. Kiểm tra phản hồi và mở lại. Không coi số 0 gợi ý là mức đóng phải áp dụng hoặc tiền bảo hiểm đã tính trên bảng lương.",
+    "tags": [
+      "Bảo hiểm",
+      "người lao động",
+      "cài đặt"
+    ]
+  },
+  {
+    "id": "vi-10061",
+    "moduleNameVi": "Tài liệu, trao đổi nội bộ và khảo sát",
+    "questionType": "Phân quyền",
+    "questionVi": "Bài trao đổi lưu nháp hoặc hẹn giờ đăng đã chọn danh sách người nhận, người nhận có xem được bài trước khi đăng không?",
+    "answerVi": "Trong luồng đọc bài trao đổi theo phạm vi người dùng thông thường, bài lưu nháp hoặc đang chờ giờ đăng chỉ tác giả qua điều kiện phạm vi xem ở bước này, kể cả đã chọn Công khai, phòng ban hoặc người nhận. Khi bài đã đăng, tác giả vẫn qua điều kiện phạm vi này; đối với người khác, hệ thống xét phạm vi công khai hoặc danh sách người được xem theo cấu hình bài (có thể loại một số người khỏi phạm vi công khai). Vẫn cần điều kiện quyền và hiệu lực của bản ghi phù hợp; không coi đã chọn người nhận là đã công bố hoặc họ đã nhận thông báo. Nếu chưa thấy bài, đối chiếu trạng thái đăng với tác giả trong phạm vi được phép.",
+    "tags": [
+      "Trao đổi",
+      "bản nháp",
+      "hẹn giờ"
+    ]
   }
 ]
