@@ -96364,5 +96364,47 @@
       "Trao đổi trên Quỹ",
       "bình luận quỹ"
     ]
+  },
+  {
+    "id": "vi-9740",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Phân quyền",
+    "questionVi": "Phiếu khen thưởng mẫu mới ở Chờ duyệt, Bị từ chối hoặc Đã duyệt thì ai có thể sửa hoặc xóa?",
+    "answerVi": "Trên màn phiếu khen thưởng mẫu mới, với phiếu còn hiệu lực mà người thao tác được phép mở, Sửa yêu cầu quyền Chỉnh sửa khen thưởng và người thao tác là người tạo phiếu hoặc có quyền Xem tất cả khen thưởng; trạng thái cho sửa là Chờ duyệt hoặc Bị từ chối. Xóa yêu cầu quyền Xóa khen thưởng và cùng điều kiện phạm vi người thao tác, nhưng chỉ phiếu Chờ duyệt đủ điều kiện trạng thái. Phiếu Đã duyệt không sửa hay xóa trực tiếp theo luồng này; phiếu Bị từ chối có thể sửa nhưng không xóa trực tiếp. Giao diện xét khả năng thao tác trên đúng phiếu; vẫn cần dữ liệu hợp lệ và kết quả lưu/xóa thành công.",
+    "tags": [
+      "phiếu khen thưởng",
+      "sửa phiếu",
+      "xóa phiếu",
+      "trạng thái",
+      "phân quyền"
+    ]
+  },
+  {
+    "id": "vi-9741",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu khen thưởng mẫu mới vẫn Chờ duyệt nhưng đã qua một bước; sửa và lưu lại thì lượt duyệt trước có được giữ không?",
+    "answerVi": "Trên màn sửa phiếu khen thưởng mẫu mới còn hiệu lực mà người thao tác được phép mở và sửa, khi phiếu Chờ duyệt có thay đổi cần ghi và lưu thành công, hệ thống dựng lại các bước theo quy trình áp dụng cho phiếu; các xác nhận ở lượt duyệt trước không còn được dùng như bước đã xử lý của lượt mới. Với duyệt tuần tự, bắt đầu lại từ bước mở đầu tiên. Việc chỉ mở màn hoặc không có dữ liệu thay đổi cần ghi không đủ để kết luận quy trình đã đặt lại. Cần đối chiếu các bước của đúng phiếu sau lưu; không suy toàn bộ lịch sử hoạt động bị xóa.",
+    "tags": [
+      "phiếu khen thưởng",
+      "chờ duyệt",
+      "sửa phiếu",
+      "duyệt lại",
+      "quy trình duyệt"
+    ]
+  },
+  {
+    "id": "vi-9742",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Quy trình phiếu khen thưởng mẫu mới chọn Một người duyệt thì có phải chờ tất cả các bước cùng duyệt mới ban hành không?",
+    "answerVi": "Không. Trên màn phiếu khen thưởng mẫu mới được phép mở, với kiểu Một người duyệt, các bước còn mở đều có thể là lượt hiện tại. Phiếu vẫn phải còn hiệu lực và Chờ duyệt, người thao tác phải là người duyệt hợp lệ của bước được xử lý. Một lần chấp thuận hợp lệ được coi là lượt cuối: kiểm tra kỳ lương từ kỳ hiện tại trở đi nếu chi qua lương, hoặc ngày chi từ hôm nay trở đi nếu chi riêng; có thể dùng lại mốc trên phiếu hoặc nhập mốc hợp lệ. Khi lưu thành công phiếu chuyển Đã duyệt. Khác kiểu duyệt đồng thời cần hoàn tất các bước còn lại; ban hành không đồng nghĩa tiền đã chi.",
+    "tags": [
+      "phiếu khen thưởng",
+      "một người duyệt",
+      "ban hành",
+      "kỳ lương",
+      "ngày chi"
+    ]
   }
 ]
