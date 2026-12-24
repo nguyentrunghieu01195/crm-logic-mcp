@@ -35523,345 +35523,345 @@
     "id": "vi-4012",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin chi tiết nguồn không?",
-    "answerVi": "Có. Thông tin “Chi tiết nguồn” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết nguồn của cơ hội khác trường Nguồn như thế nào?",
+    "answerVi": "Trong chi tiết cơ hội, Nguồn là loại nguồn ghi cho cơ hội; Chi tiết nguồn là diễn giải riêng về nguồn đó. Các trường theo dõi UTM cũng được hiển thị riêng. Khi cần biết khách đến từ đâu, kiểm tra cả ba nhóm dữ liệu, không suy chi tiết nguồn từ tên chiến dịch.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm chi tiết nguồn thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục chi tiết nguồn không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin chi tiết nguồn không?",
+      "Tìm chi tiết nguồn thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4013",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin doanh thu dự kiến không?",
-    "answerVi": "Có. Thông tin “Doanh thu dự kiến” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Có thể cập nhật doanh thu dự kiến ngay ở trang chi tiết cơ hội không?",
+    "answerVi": "Có. Nhấp vào số Doanh thu dự kiến, nhập giá trị và nhấn Enter để lưu nếu có quyền sửa cơ hội và chiến dịch chưa khóa. Nếu bấm ra ngoài hoặc Escape trước khi lưu, màn đặt lại giá trị cũ. Đây là giá trị ước tính trên cơ hội; không xác nhận đã có đơn hoặc đã thu tiền.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm doanh thu dự kiến thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục doanh thu dự kiến không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin doanh thu dự kiến không?",
+      "Tìm doanh thu dự kiến thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4014",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin doanh thu thực tế không?",
-    "answerVi": "Có. Thông tin “Doanh thu thực tế” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Doanh thu thực tế ở cơ hội có phải tổng tiền khách đã thanh toán không?",
+    "answerVi": "Không mặc nhiên. Giá trị thắng hoặc doanh thu thực tế là thông tin riêng lưu khi cập nhật kết quả cơ hội; màn Kanban hiển thị nó cạnh doanh thu dự kiến. Tổng giá trị theo bước chiến dịch dùng giá trị thực tế nếu lớn hơn 0, ngược lại lấy dự kiến. Muốn xác nhận tiền đã thu, mở các đơn và lịch sử thanh toán liên quan; không dùng chỉ số cơ hội thay chứng từ.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm doanh thu thực tế thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục doanh thu thực tế không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin doanh thu thực tế không?",
+      "Tìm doanh thu thực tế thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4015",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin mã cơ hội không?",
-    "answerVi": "Có. Thông tin “Mã cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã cơ hội được tạo ở Getfly hay phải nhập từ tên cơ hội?",
+    "answerVi": "Luồng tạo cơ hội sinh mã sau khi tạo thành công và kiểm tra tránh trùng với cơ hội còn hiệu lực; tên cơ hội là thông tin riêng. Dùng mã để đối chiếu bản ghi cùng chiến dịch; không dựa vào tên khách để suy chỉ có một cơ hội.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục mã cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin mã cơ hội không?",
+      "Tìm mã cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4016",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin mô tả liên hệ lần cuối không?",
-    "answerVi": "Có. Thông tin “Mô tả liên hệ lần cuối” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mô tả lần liên hệ cuối xuất hiện trong dữ liệu cơ hội là của chiến dịch này hay của hồ sơ khách?",
+    "answerVi": "Đó là thông tin hoạt động gần nhất của hồ sơ khách liên kết được đọc sang cơ hội, không nhất thiết là lần chăm sóc riêng của cơ hội hiện tại. Nếu cần xác định đúng một lần trao đổi theo chiến dịch, mở lịch sử cơ hội và đối chiếu ngày, người thực hiện.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mô tả liên hệ lần cuối thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục mô tả liên hệ lần cuối không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin mô tả liên hệ lần cuối không?",
+      "Tìm mô tả liên hệ lần cuối thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4017",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin nguồn cơ hội không?",
-    "answerVi": "Có. Thông tin “Nguồn cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Sao chép cơ hội sang chiến dịch khác có giữ thông tin Nguồn của cơ hội cũ không?",
+    "answerVi": "Luồng sao chép cơ hội lấy lại cả Nguồn và Chi tiết nguồn từ cơ hội gốc cùng thông tin khách và liên hệ. Đổi chiến dịch đích không mặc nhiên thay hai trường nguồn này bằng tên chiến dịch mới. Khi phân tích nguồn, kiểm tra bản ghi sao chép và chiến dịch đích riêng.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm nguồn cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục nguồn cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin nguồn cơ hội không?",
+      "Tìm nguồn cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4018",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin ngày kết thúc cơ hội không?",
-    "answerVi": "Có. Thông tin “Ngày kết thúc cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi nào ngày kết thúc thực tế của cơ hội được ghi và khi nào bị xóa?",
+    "answerVi": "Luồng lưu kết quả ghi thời điểm hiện tại vào ngày kết thúc nếu kết quả cơ hội không còn Đang xử lý. Nếu đưa kết quả về Đang xử lý trong luồng được phép thì ngày kết thúc được đặt lại trống. Đổi bước trong hành trình không đồng nghĩa đã chốt kết quả; xem cả trạng thái và mốc thực tế.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày kết thúc cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục ngày kết thúc cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin ngày kết thúc cơ hội không?",
+      "Tìm ngày kết thúc cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4019",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin ngày đăng ký cơ hội không?",
-    "answerVi": "Có. Thông tin “Ngày đăng ký cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đồng hồ chờ đăng ký trên cơ hội được tính từ mốc nào?",
+    "answerVi": "Thời gian chờ đăng ký là số giây cấu hình của chiến dịch, không phải một ngày đăng ký. Với cơ hội chưa có người nhận, số giây còn lại bằng thời gian chờ trừ thời gian đã qua từ lúc tạo, tối thiểu 0; màn chi tiết hiện đếm ngược khi còn chờ. Hết đếm ngược không tự giao cơ hội, vẫn phải đáp ứng điều kiện đăng ký.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày đăng ký cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục ngày đăng ký cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin ngày đăng ký cơ hội không?",
+      "Tìm ngày đăng ký cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4020",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin nội dung cơ hội không?",
-    "answerVi": "Có. Thông tin “Nội dung cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Nội dung ghi trên cơ hội có phải toàn bộ lịch sử trao đổi của khách không?",
+    "answerVi": "Không. Nội dung ở phần Thông tin cơ hội là mô tả của chính cơ hội. Danh sách đơn liên quan và thảo luận là các phần khác, còn lịch sử hồ sơ khách có phạm vi rộng hơn. Trường nội dung cũng có thể được hiển thị giới hạn theo quyền; nhờ người phụ trách có quyền phù hợp kiểm tra khi thiếu thông tin.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm nội dung cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục nội dung cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin nội dung cơ hội không?",
+      "Tìm nội dung cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4021",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin thời gian kết thúc cơ hội dự kiến không?",
-    "answerVi": "Có. Thông tin “Thời gian kết thúc cơ hội dự kiến” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ai có ô chỉnh thời gian kết thúc dự kiến trực tiếp trên chi tiết cơ hội?",
+    "answerVi": "Ở màn chi tiết đã đối chiếu, trường ngày kết thúc dự kiến có ô chỉnh trực tiếp cho người đang nhận cơ hội; người khác thấy giá trị hiển thị. Cập nhật còn xét chiến dịch chưa khóa và điều kiện nghiệp vụ. Đây là kế hoạch, khác ngày kết thúc khi lưu kết quả.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian kết thúc cơ hội dự kiến thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục thời gian kết thúc cơ hội dự kiến không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin thời gian kết thúc cơ hội dự kiến không?",
+      "Tìm thời gian kết thúc cơ hội dự kiến thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4022",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin thời gian liên hệ lần cuối không?",
-    "answerVi": "Có. Thông tin “Thời gian liên hệ lần cuối” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời điểm liên hệ cuối ở dữ liệu cơ hội có luôn là ngày tạo cơ hội không?",
+    "answerVi": "Không. Thời điểm liên hệ cuối được đọc từ hoạt động gần nhất của khách liên kết, không lấy ngày tạo cơ hội làm mốc thay thế. Vì vậy khách được chăm sóc sau khi cơ hội được tạo có thể có thời điểm liên hệ mới hơn. Đối chiếu nhật ký của đúng khách và cơ hội trước khi nhận định tiến độ.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian liên hệ lần cuối thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục thời gian liên hệ lần cuối không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin thời gian liên hệ lần cuối không?",
+      "Tìm thời gian liên hệ lần cuối thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4023",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên cơ hội không?",
-    "answerVi": "Có. Thông tin “Tên cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tạo cơ hội thông thường nhưng bỏ trống tên, Getfly dùng tên nào?",
+    "answerVi": "Trong luồng tạo cơ hội thông thường, nếu không nhập tên, hệ thống ghép tên khách trước với tên người liên hệ, ngăn cách bằng dấu gạch ngang khi cả hai có dữ liệu. Nếu không có người liên hệ thì dùng phần tên khách. Một số nguồn tích hợp có cách dựng riêng; kiểm tra tên đã lưu, không tự suy từ tên khách.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên cơ hội không?",
+      "Tìm tên cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4024",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách hàng hiển thị ở chi tiết cơ hội lấy từ khách liên kết hay từ tên cơ hội?",
+    "answerVi": "Tên khách lấy từ hồ sơ khách được liên kết, còn tên cơ hội nằm ở phần thông tin cơ hội. Hai tên có thể khác nhau; màn có liên kết để xác định hồ sơ khách tương ứng. Nếu thông tin khách không hiện hoặc bị che, kiểm tra quyền xem phù hợp, không kết luận cơ hội mất liên kết chỉ vì nhãn trống.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4025",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên mối quan hệ không?",
-    "answerVi": "Có. Thông tin “Tên mối quan hệ” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mối quan hệ khách hàng ở dữ liệu cơ hội có phải bước tiếp cận trong chiến dịch không?",
+    "answerVi": "Không. Tên mối quan hệ được đọc từ hồ sơ khách liên kết. Bước tiếp cận thuộc cấu hình hành trình của chiến dịch và được lưu riêng trên cơ hội. Một khách có quan hệ hiện tại giống nhau nhưng các cơ hội có thể ở các bước khác nhau; cần xem hai thông tin riêng.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên mối quan hệ thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên mối quan hệ không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên mối quan hệ không?",
+      "Tìm tên mối quan hệ thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4026",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên người liên hệ không?",
-    "answerVi": "Có. Thông tin “Tên người liên hệ” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tạo cơ hội không chọn người liên hệ riêng thì mặc định lấy ai?",
+    "answerVi": "Trong luồng tạo cơ hội thông thường, nếu chưa chọn người liên hệ, hệ thống lấy người liên hệ chính của khách; sau đó kiểm tra liên hệ thuộc đúng khách. Tên, điện thoại và email người liên hệ theo bản ghi gắn trên cơ hội, không tự đồng nhất với mọi thông tin liên hệ trên hồ sơ khách.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người liên hệ thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên người liên hệ không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên người liên hệ không?",
+      "Tìm tên người liên hệ thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4027",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên người nhận cơ hội không?",
-    "answerVi": "Có. Thông tin “Tên người nhận cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người nhận cơ hội và ngày nhận phản ánh phân công hiện tại hay người tạo?",
+    "answerVi": "Tên người nhận là nhân viên đang được gán cơ hội, không nhất thiết là người tạo. Khi luồng tạo/gán thay đổi người nhận sang người hợp lệ, ngày nhận được ghi tại thời điểm đó. Trường người tạo lưu riêng; đối chiếu cả hai thay vì lấy người đang nhận làm người đã tạo cơ hội.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người nhận cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên người nhận cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên người nhận cơ hội không?",
+      "Tìm tên người nhận cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4028",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên người phụ trách không?",
-    "answerVi": "Có. Thông tin “Tên người phụ trách” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người phụ trách khách đi kèm dữ liệu cơ hội có phải người nhận cơ hội không?",
+    "answerVi": "Không mặc nhiên. Người phụ trách khách lấy từ hồ sơ khách liên kết; người nhận cơ hội là người đang được giao xử lý cơ hội; người phụ trách chiến dịch cũng là vai trò riêng. Có thể là ba nhân viên khác nhau. Khi đổi người nhận, kiểm tra riêng hồ sơ khách thay vì suy người phụ trách khách chắc chắn thay đổi.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người phụ trách thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên người phụ trách không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên người phụ trách không?",
+      "Tìm tên người phụ trách thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4029",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tên trạng thái cơ hội không?",
-    "answerVi": "Có. Thông tin “Tên trạng thái cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên bước tiếp cận và nhãn trạng thái kết quả trong chi tiết cơ hội khác nhau thế nào?",
+    "answerVi": "Tên bước tiếp cận lấy từ danh mục bước trong chiến dịch. Nhãn trạng thái kết quả là Đang xử lý, Thành công, Thất bại hoặc Hủy theo kết quả của cơ hội. Trang chi tiết có ô Tiếp cận để chuyển bước và nút Thành công/Thất bại riêng khi đủ điều kiện. Không coi tới bước cuối là đã chốt.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên trạng thái cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tên trạng thái cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tên trạng thái cơ hội không?",
+      "Tìm tên trạng thái cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4030",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tổng lợi nhuận không?",
-    "answerVi": "Có. Thông tin “Tổng lợi nhuận” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chỉ số tổng doanh thu khách đi kèm dữ liệu cơ hội có phải lợi nhuận của cơ hội không?",
+    "answerVi": "Không. Dữ liệu được lấy từ tổng giá trị thực của các đơn bán đủ điều kiện của hồ sơ khách liên kết, không phải lợi nhuận riêng cơ hội hoặc doanh thu đã thực thu. Luồng tổng hợp khách không trừ giá vốn ở chỉ số này. Muốn biết lợi nhuận, dùng báo cáo có công thức lợi nhuận; đọc đúng hồ sơ và phạm vi đơn.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tổng lợi nhuận thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tổng lợi nhuận không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tổng lợi nhuận không?",
+      "Tìm tổng lợi nhuận thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4031",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tổng số hoạt động không?",
-    "answerVi": "Có. Thông tin “Tổng số hoạt động” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tổng số hoạt động trên dữ liệu cơ hội đếm việc của riêng cơ hội hay của khách hàng?",
+    "answerVi": "Thông tin tổng số hoạt động lấy từ hồ sơ khách liên kết, không đếm riêng các việc của cơ hội đang mở. Nếu cần đo hoạt động trong chiến dịch cụ thể, dùng danh sách thảo luận, việc và báo cáo chiến dịch với bộ lọc thích hợp; không dùng số toàn hồ sơ làm số của một cơ hội.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tổng số hoạt động thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tổng số hoạt động không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tổng số hoạt động không?",
+      "Tìm tổng số hoạt động thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4032",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin tổng số đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tổng số đơn hàng” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tổng số đơn hàng của khách đi kèm cơ hội có chỉ tính đơn thành công của cơ hội đó không?",
+    "answerVi": "Không. Chỉ số này lấy tổng đơn bán hợp lệ của khách liên kết, không chỉ các đơn gắn với một cơ hội. Bộ đếm tổng hợp khách xét đơn còn hiệu lực thuộc các trạng thái Chờ duyệt, Đã duyệt, Đang giao và Hoàn thành; không phải chỉ đơn hoàn thành. Để rà đơn riêng cơ hội, mở tab Đơn hàng liên quan.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tổng số đơn hàng thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục tổng số đơn hàng không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin tổng số đơn hàng không?",
+      "Tìm tổng số đơn hàng thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4033",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin xác suất cơ hội không?",
-    "answerVi": "Có. Thông tin “Xác suất cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Xác suất trên trang chi tiết cơ hội có thể chọn mức nào và khi chốt thành công thì sao?",
+    "answerVi": "Màn chỉnh trực tiếp đã đối chiếu có các mức 20%, 40%, 60%, 80% khi người dùng có quyền sửa. Luồng tạo thông thường khởi tạo 0 nếu không nhập; khi lưu kết quả Thành công, hệ thống đặt xác suất 100%. Đây là xác suất lưu trên cơ hội, không phải phần trăm số tiền đã thanh toán.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm xác suất cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục xác suất cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin xác suất cơ hội không?",
+      "Tìm xác suất cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
     "id": "vi-4034",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết cơ hội có thông tin ẩn thông tin cơ hội không?",
-    "answerVi": "Có. Thông tin “Ẩn thông tin cơ hội” thuộc dữ liệu chi tiết cơ hội. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Vì sao có thông tin khách hoặc nội dung cơ hội bị che khi tôi mở chi tiết?",
+    "answerVi": "Chiến dịch có tùy chọn ẩn thông tin cơ hội; dữ liệu nhạy cảm của khách hoặc nội dung còn được kiểm tra quyền theo người đang xem. Việc mở được cơ hội không đồng nghĩa được xem toàn bộ thông tin. Kiểm tra vai trò và thiết lập chiến dịch với quản trị viên; không coi dữ liệu bị che là dữ liệu bị xóa.",
     "tags": [
       "cơ hội",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ẩn thông tin cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?",
-      "Dữ liệu chi tiết cơ hội có hỗ trợ đọc mục ẩn thông tin cơ hội không?"
+      "Tra dữ liệu chi tiết cơ hội có thông tin ẩn thông tin cơ hội không?",
+      "Tìm ẩn thông tin cơ hội thì có tra được trong dữ liệu chi tiết cơ hội không?"
     ]
   },
   {
@@ -36033,105 +36033,105 @@
     "id": "vi-4046",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin filter tự động thêm cơ hội theo đơn hàng không?",
-    "answerVi": "Có. Thông tin “Filter tự động thêm cơ hội theo đơn hàng” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tự động thêm cơ hội theo đơn hàng trong chiến dịch dùng những điều kiện nào?",
+    "answerVi": "Trong cấu hình chiến dịch có lựa chọn thêm theo đơn hàng. Luồng có bộ lọc ngày đơn, khoảng giá trị thực và sản phẩm kèm mức giá nếu khai. Bước xử lý theo đơn cần ít nhất một mốc ngày; nhóm khách phù hợp được xét tạo cơ hội nếu chưa có cơ hội trong chiến dịch đó. Không suy rằng mọi đơn mới sẽ lập thêm một cơ hội hoặc đây là lịch đồng bộ định kỳ.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm filter tự động thêm cơ hội theo đơn hàng thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục filter tự động thêm cơ hội theo đơn hàng không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin filter tự động thêm cơ hội theo đơn hàng không?",
+      "Tìm filter tự động thêm cơ hội theo đơn hàng thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4047",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin mã chiến dịch không?",
-    "answerVi": "Có. Thông tin “Mã chiến dịch” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã và tên chiến dịch có phải cùng một trường để nhận diện chiến dịch không?",
+    "answerVi": "Không. Màn danh sách hiển thị ghép mã và tên chiến dịch, trong khi form cấu hình có hai trường riêng. Khi lưu mã có giá trị, hệ thống kiểm tra mã đã tồn tại. Dùng mã và chiến dịch cụ thể để đối chiếu cơ hội; không lấy tên giống nhau làm căn cứ gộp chiến dịch.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục mã chiến dịch không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin mã chiến dịch không?",
+      "Tìm mã chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4048",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin mô tả chiến dịch không?",
-    "answerVi": "Có. Thông tin “Mô tả chiến dịch” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Sửa mô tả chiến dịch có phải đã sửa bộ lọc tự thêm cơ hội không?",
+    "answerVi": "Không. Mô tả là thông tin diễn giải của chiến dịch, hiển thị ở danh sách. Bộ lọc khách, nhóm, đơn hàng và quy tắc phân công là các phần cấu hình riêng; chỉ đổi mô tả không đồng nghĩa điều kiện tiếp nhận đã thay đổi. Kiểm tra đúng thẻ cấu hình rồi lưu khi thực sự muốn đổi quy tắc.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mô tả chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục mô tả chiến dịch không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin mô tả chiến dịch không?",
+      "Tìm mô tả chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4049",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin thông tin thống kê số cơ hội trong tháng của campaign không?",
-    "answerVi": "Có. Thông tin “Thông tin thống kê số cơ hội trong tháng của campaign” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Số cơ hội trong tháng trên danh sách Chiến dịch dùng thời điểm nào để đếm?",
+    "answerVi": "Chỉ số lấy cơ hội còn hiệu lực có ngày tạo từ đầu tháng hiện tại và bước tiếp cận còn hợp lệ thuộc chính chiến dịch; không đếm theo ngày chốt hay chỉ những cơ hội thành công. Bấm số đăng ký mới để xem biểu đồ tăng trưởng cơ hội, cũng dùng kỳ tháng này mặc định.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thông tin thống kê số cơ hội trong tháng của campaign thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục thông tin thống kê số cơ hội trong tháng của campaign không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin thông tin thống kê số cơ hội trong tháng của campaign không?",
+      "Tìm thông tin thống kê số cơ hội trong tháng của campaign thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4050",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin thông tin thống kê tổng số khách hàng của campaign không?",
-    "answerVi": "Có. Thông tin “Thông tin thống kê tổng số khách hàng của campaign” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tổng số khách hàng trên danh sách Chiến dịch khác số cơ hội trong tháng thế nào?",
+    "answerVi": "Tổng khách hàng lấy số hồ sơ khách còn hiệu lực có liên kết với chiến dịch qua cơ hội, không giới hạn ngày tạo trong tháng như chỉ số cơ hội mới. Bấm ô này mở biểu đồ tăng trưởng khách trong tháng hiện tại, nên biểu đồ và số tổng không cùng phạm vi. Không dùng tổng khách để suy số cơ hội phát sinh trong tháng.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thông tin thống kê tổng số khách hàng của campaign thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục thông tin thống kê tổng số khách hàng của campaign không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin thông tin thống kê tổng số khách hàng của campaign không?",
+      "Tìm thông tin thống kê tổng số khách hàng của campaign thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4051",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin tên chiến dịch không?",
-    "answerVi": "Có. Thông tin “Tên chiến dịch” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên chiến dịch ở danh sách mở tới đâu khi cần xem cơ hội đang thuộc chiến dịch nào?",
+    "answerVi": "Mỗi dòng hiển thị mã và tên chiến dịch; bấm tên chiến dịch đang sử dụng để mở trang tổng quan của chiến dịch, từ đó tra các cơ hội. Dòng đã xóa có thao tác khôi phục thì tên không còn liên kết mở như dòng đang dùng. Trong chi tiết cơ hội cũng có liên kết chiến dịch. Kiểm tra đúng chiến dịch trước khi phân công hoặc đổi bước.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục tên chiến dịch không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin tên chiến dịch không?",
+      "Tìm tên chiến dịch thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
     "id": "vi-4052",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chiến dịch có thông tin ẩn thông tin cơ hội không?",
-    "answerVi": "Có. Thông tin “Ẩn thông tin cơ hội” thuộc dữ liệu chi tiết chiến dịch. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Muốn cấu hình ẩn thông tin cơ hội của một chiến dịch thì chỉnh ở đâu?",
+    "answerVi": "Mở sửa chiến dịch, bước Cài đặt chiến dịch có nhóm Ẩn thông tin cơ hội và tùy chọn Ẩn thông tin. Lưu qua thao tác cập nhật chiến dịch có quyền phù hợp. Đây là thiết lập của chiến dịch, không phải một ô ẩn riêng của từng cơ hội; quyền truy cập dữ liệu của người xem vẫn cần được kiểm tra.",
     "tags": [
       "chiến dịch",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ẩn thông tin cơ hội thì có tra được trong dữ liệu chi tiết chiến dịch không?",
-      "Dữ liệu chi tiết chiến dịch có hỗ trợ đọc mục ẩn thông tin cơ hội không?"
+      "Tra dữ liệu chi tiết chiến dịch có thông tin ẩn thông tin cơ hội không?",
+      "Tìm ẩn thông tin cơ hội thì có tra được trong dữ liệu chi tiết chiến dịch không?"
     ]
   },
   {
