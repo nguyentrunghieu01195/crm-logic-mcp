@@ -95147,7 +95147,7 @@
       "Quyền xem hồ sơ khách hàng riêng tư và quyền xem trường dữ liệu nhạy cảm trên đơn hàng có tách rời nhau không?",
       "Nhân viên kinh doanh mở đơn hàng nhưng thấy số điện thoại khách bị che dấu sao là do thiếu quyền nào?"
     ],
-    "answerVi": "Không mặc nhiên. Quyền quản lý/xem hồ sơ bảo mật thông tin khách hàng và quyền xem dữ liệu nhạy cảm được kiểm soát tách biệt; nếu tài khoản không được cấp quyền xem dữ liệu nhạy cảm thì các trường đã đánh dấu nhạy cảm (như điện thoại, email) vẫn bị che khi hiển thị trên màn hình đơn hàng, báo giá hay hợp đồng.",
+    "answerVi": "Không mặc nhiên. Quyền truy cập hồ sơ khách hàng và quyền đọc dữ liệu nhạy cảm của đơn bán được xét theo từng đối tượng, cùng với phạm vi hồ sơ/chứng từ và cấu hình bảo vệ trường đang áp dụng. Không suy từ quyền bảo mật thông tin khách hàng hoặc việc mở được đơn bán rằng có quyền xem mọi giá trị nhạy cảm trên đơn. Quyền đọc và quyền cập nhật trường là hai điều kiện riêng. Báo giá, hợp đồng và các đầu ra khác cần đối chiếu luồng tương ứng; không khẳng định cơ chế che của đơn bán giống nhau trên mọi loại chứng từ.",
     "tags": [
       "dữ liệu nhạy cảm",
       "đơn hàng bán",
