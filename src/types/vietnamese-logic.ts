@@ -32,6 +32,21 @@ export interface VietnameseKnowledgeStats {
   qaCount: number;
 }
 
+export interface ProvenanceSummaryVi {
+  ledgerVersion: string;
+  verifiedAt: string;
+  beShortSha: string;
+  beCommitDate: string;
+  feShortSha: string;
+  feCommitDate: string;
+  verifiedCalculationRulesCount: number;
+  verifiedLifecyclesCount: number;
+  verifiedCreationFlowsCount: number;
+  verifiedPermissionModulesCount: number;
+  verifiedSourceFilesCount: number;
+  evidenceDigestSha256: string;
+}
+
 export interface VietnameseManifest {
   version: string;
   language: 'vi';
@@ -42,6 +57,7 @@ export interface VietnameseManifest {
   fe: SyncVersionInfo;
   stats: VietnameseKnowledgeStats;
   authoredDigest?: string;
+  provenance?: ProvenanceSummaryVi;
 }
 
 export interface ModuleDirectoryItem {

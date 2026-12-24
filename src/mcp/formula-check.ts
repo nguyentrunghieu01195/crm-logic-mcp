@@ -159,6 +159,36 @@ const FORMULA_PROBES: ReadonlyArray<FormulaProbe> = [
     query: 'Công thức tính ngày tuổi công nợ và mốc chốt công nợ khách hàng',
     expectTokens: ['ngay tuoi cong no', 'moc chot'],
   },
+  {
+    ruleId: 'quytac-708192a3b4c5d6e7f809',
+    query: 'Công thức tính thuế TNCN biểu lũy tiến rút gọn và thuế khấu trừ vãng lai trên bảng lương',
+    expectTokens: ['thue tncn', 'luy tien', 'vang lai'],
+  },
+  {
+    ruleId: 'quytac-8192a3b4c5d6e7f8091a',
+    query: 'Công thức tính bảo hiểm bắt buộc doanh nghiệp đóng và người lao động đóng theo 5 chế độ',
+    expectTokens: ['bao hiem', 'luong co ban', 'huu tri'],
+  },
+  {
+    ruleId: 'quytac-92a3b4c5d6e7f8091a2b',
+    query: 'Công thức tính lương theo ngày công P1 P2 và hệ số ngày nghỉ tuần ngày lễ',
+    expectTokens: ['luong theo ngay cong', 'cong chuan', 'p1'],
+  },
+  {
+    ruleId: 'quytac-a3b4c5d6e7f8091a2b3c',
+    query: 'Công thức tính tiền làm thêm giờ OT và phần tiền OT chịu thuế vượt 40 giờ mỗi tháng',
+    expectTokens: ['40 gio', 'ot', 'cong chuan'],
+  },
+  {
+    ruleId: 'quytac-b4c5d6e7f8091a2b3c4d',
+    query: 'Công thức tính quỹ nội bộ nhân sự phạt đi muộn về sớm và tổng tiền phạt trên bảng lương',
+    expectTokens: ['quy noi bo', 'di muon', 'tong tien phat'],
+  },
+  {
+    ruleId: 'quytac-c5d6e7f8091a2b3c4d5e',
+    query: 'Công thức tính tổng tiền đơn hàng mua báo giá và hợp đồng chiết khấu thuế VAT vận chuyển',
+    expectTokens: ['don hang mua', 'chiet khau', 'thue vat'],
+  },
 ];
 
 function run(): void {

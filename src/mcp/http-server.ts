@@ -41,8 +41,32 @@ class PayloadTooLargeError extends Error {
   }
 }
 
-function setSecurityAndCorsHeaders(res: http.ServerResponse): void {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function getAllowedOrigins(): string[] {
+  const raw = (process.env.MCP_ALLOWED_ORIGINS ?? '').trim();
+  if (!raw || raw === '*') return [];
+  return raw
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
+function setSecurityAndCorsHeaders(req: http.IncomingMessage, res: http.ServerResponse): { corsAllowed: boolean } {
+  const allowlist = getAllowedOrigins();
+  const origin = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  let corsAllowed = true;
+
+  if (allowlist.length === 0) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (!origin) {
+    res.setHeader('Vary', 'Origin');
+  } else if (allowlist.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  } else {
+    res.setHeader('Vary', 'Origin');
+    corsAllowed = false;
+  }
+
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
@@ -53,6 +77,22 @@ function setSecurityAndCorsHeaders(res: http.ServerResponse): void {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  return { corsAllowed };
+}
+
+interface RateBucket {
+  count: number;
+  resetAt: number;
+}
+
+function extractClientIp(req: http.IncomingMessage): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0]!.trim();
+  }
+  return req.socket.remoteAddress ?? 'unknown';
 }
 
 function sanitizePublicError(err: unknown, fallback: string): string {
@@ -154,8 +194,42 @@ function serveLandingPage(res: http.ServerResponse): void {
 }
 
 export function createCrmLogicHttpServer(): http.Server {
+  const rateBuckets = new Map<string, RateBucket>();
+
+  const checkRateLimit = (req: http.IncomingMessage): { allowed: boolean; retryAfterSec: number } => {
+    const maxReq = Number(process.env.MCP_RATE_LIMIT_MAX ?? 120);
+    if (!Number.isFinite(maxReq) || maxReq <= 0) return { allowed: true, retryAfterSec: 0 };
+    const windowMs = Math.max(1_000, Number(process.env.MCP_RATE_LIMIT_WINDOW_MS ?? 60_000));
+    const now = Date.now();
+    const ip = extractClientIp(req);
+    const current = rateBuckets.get(ip);
+    if (!current || now >= current.resetAt) {
+      if (rateBuckets.size >= 4096) {
+        for (const [key, bucket] of rateBuckets) {
+          if (now >= bucket.resetAt) rateBuckets.delete(key);
+        }
+        if (rateBuckets.size >= 4096) {
+          const oldest = rateBuckets.keys().next().value;
+          if (oldest !== undefined) rateBuckets.delete(oldest);
+        }
+      }
+      rateBuckets.set(ip, { count: 1, resetAt: now + windowMs });
+      return { allowed: true, retryAfterSec: 0 };
+    }
+    current.count += 1;
+    if (current.count > maxReq) {
+      return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)) };
+    }
+    return { allowed: true, retryAfterSec: 0 };
+  };
+
   return http.createServer(async (req, res) => {
-    setSecurityAndCorsHeaders(res);
+    const { corsAllowed } = setSecurityAndCorsHeaders(req, res);
+
+    if (!corsAllowed) {
+      sendJson(res, 403, { error: 'Origin not allowed.' });
+      return;
+    }
 
     if (req.method === 'OPTIONS') {
       res.writeHead(204);
@@ -172,17 +246,36 @@ export function createCrmLogicHttpServer(): http.Server {
 
     if (url.pathname === '/health' || url.pathname === '/api/health') {
       const manifest = getManifest();
+      const allowlist = getAllowedOrigins();
+      const rateMax = Number(process.env.MCP_RATE_LIMIT_MAX ?? 120);
       sendJson(res, 200, {
         ok: manifest !== null,
         service: 'getfly-crm-logic-mcp',
         authConfigured: Boolean(process.env.MCP_API_KEY),
+        securityControls: {
+          authConfigured: Boolean(process.env.MCP_API_KEY),
+          corsAllowlistEnabled: allowlist.length > 0,
+          rateLimitPerWindow: Number.isFinite(rateMax) && rateMax > 0 ? rateMax : 0,
+        },
         manifest: manifest
           ? {
               version: manifest.version,
               lastSyncAt: manifest.lastSyncAt,
+              provenance: manifest.provenance ?? null,
               stats: manifest.stats,
             }
           : null,
+      });
+      return;
+    }
+
+    const rate = checkRateLimit(req);
+    if (!rate.allowed) {
+      res.setHeader('Retry-After', String(rate.retryAfterSec));
+      sendJson(res, 429, {
+        jsonrpc: '2.0',
+        error: { code: -32029, message: 'Too many requests. Please retry later.' },
+        id: null,
       });
       return;
     }

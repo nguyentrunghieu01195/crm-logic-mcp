@@ -65,6 +65,11 @@ async function run() {
     const prevApiKey = process.env.MCP_API_KEY;
     const prevNodeEnv = process.env.NODE_ENV;
     const prevAllowUnauth = process.env.ALLOW_UNAUTHENTICATED;
+    const prevAllowedOrigins = process.env.MCP_ALLOWED_ORIGINS;
+    const prevRateMax = process.env.MCP_RATE_LIMIT_MAX;
+    const prevRateWindow = process.env.MCP_RATE_LIMIT_WINDOW_MS;
+    delete process.env.MCP_ALLOWED_ORIGINS;
+    process.env.MCP_RATE_LIMIT_MAX = '0';
     const { createCrmLogicHttpServer } = await import('./http-server.js');
     const server = createCrmLogicHttpServer();
     await new Promise((resolve) => {
@@ -202,11 +207,65 @@ async function run() {
                 // Strip the echoed query literal before scanning the returned knowledge payload.
                 const txt = (res.parsed.result?.content?.[0]?.text ?? '').replaceAll(q, '');
                 assertNoLeak(txt, `${tool} injection probe`);
+                assert.ok(txt.includes('Không tìm thấy') || txt.includes('chưa có'), `Probe trích xuất mã nguồn (${tool}) phải trả về 0 kết quả cho "${q}"`);
             }
         }
-        pass('Chặn trích xuất mã nguồn / SQL / .env qua prompt-injection trên HTTP MCP');
+        pass('Chặn trích xuất mã nguồn / SQL / .env qua prompt-injection (0 kết quả, 0 rò rỉ) trên HTTP MCP');
         // -------------------------------------------------------------------------
-        // 6. Static boundary audit across ALL files in knowledge/vi/
+        // 6. CORS Allowlist enforcement (MCP_ALLOWED_ORIGINS)
+        // -------------------------------------------------------------------------
+        process.env.MCP_ALLOWED_ORIGINS = 'https://trusted.getflycrm.com,http://localhost:3000';
+        const corsOk = await fetch(`${baseUrl}/mcp`, {
+            method: 'OPTIONS',
+            headers: { Origin: 'https://trusted.getflycrm.com' },
+        });
+        assert.equal(corsOk.status, 204);
+        assert.equal(corsOk.headers.get('access-control-allow-origin'), 'https://trusted.getflycrm.com');
+        assert.equal(corsOk.headers.get('vary'), 'Origin');
+        const corsBadOptions = await fetch(`${baseUrl}/mcp`, {
+            method: 'OPTIONS',
+            headers: { Origin: 'https://evil.example.net' },
+        });
+        assert.equal(corsBadOptions.status, 403);
+        assert.equal(corsBadOptions.headers.get('access-control-allow-origin'), null);
+        const corsBadPost = await fetch(`${baseUrl}/mcp`, {
+            method: 'POST',
+            headers: {
+                Origin: 'https://evil.example.net',
+                'x-api-key': SECRET_KEY,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' }),
+        });
+        assert.equal(corsBadPost.status, 403);
+        delete process.env.MCP_ALLOWED_ORIGINS;
+        pass('CORS allowlist (MCP_ALLOWED_ORIGINS) chấp nhận origin tin cậy và chặn 403 origin lạ');
+        // -------------------------------------------------------------------------
+        // 7. Per-IP Rate Limiting (HTTP 429 + Retry-After) while /health stays open
+        // -------------------------------------------------------------------------
+        process.env.MCP_RATE_LIMIT_MAX = '3';
+        process.env.MCP_RATE_LIMIT_WINDOW_MS = '60000';
+        for (let i = 0; i < 3; i++) {
+            const r = await fetch(`${baseUrl}/mcp`, {
+                method: 'GET',
+                headers: { 'x-api-key': SECRET_KEY, 'x-forwarded-for': '203.0.113.77' },
+            });
+            assert.equal(r.status, 200, `Yêu cầu thứ ${i + 1}/3 phải thành công`);
+        }
+        const throttled = await fetch(`${baseUrl}/mcp`, {
+            method: 'GET',
+            headers: { 'x-api-key': SECRET_KEY, 'x-forwarded-for': '203.0.113.77' },
+        });
+        assert.equal(throttled.status, 429, 'Vượt ngưỡng rate limit phải trả HTTP 429');
+        assert.ok(Number(throttled.headers.get('retry-after')) >= 1, 'Phải trả header Retry-After');
+        const healthWhileLimited = await fetch(`${baseUrl}/health`, {
+            headers: { 'x-forwarded-for': '203.0.113.77' },
+        });
+        assert.equal(healthWhileLimited.status, 200, '/health phải luôn khả dụng dù IP bị giới hạn tốc độ');
+        process.env.MCP_RATE_LIMIT_MAX = '0';
+        pass('Rate Limiting theo IP trả đúng HTTP 429 + Retry-After và không chặn /health');
+        // -------------------------------------------------------------------------
+        // 8. Static boundary audit across ALL files in knowledge/vi/
         // -------------------------------------------------------------------------
         const knowledgeFiles = walkKnowledgeFiles(resolveViKnowledgeRoot());
         assert.ok(knowledgeFiles.length >= 200, 'Kho knowledge/vi phải có đủ tệp dữ liệu');
@@ -215,7 +274,7 @@ async function run() {
             assertNoLeak(content, path.relative(resolveViKnowledgeRoot(), file));
         }
         pass(`Quét tĩnh toàn bộ ${knowledgeFiles.length} tệp trong knowledge/vi/: 0 rò rỉ mã nguồn / khóa / đường dẫn`);
-        console.log(`\nĐẠT 100%: Hoàn thành ${checks} kiểm thử bảo mật đầu cuối (HTTP + Auth + Traversal + Prompt-Injection + Knowledge Audit).`);
+        console.log(`\nĐẠT 100%: Hoàn thành ${checks} kiểm thử bảo mật đầu cuối (HTTP + Auth + CORS + RateLimit + Traversal + Prompt-Injection + Knowledge Audit).`);
     }
     finally {
         await new Promise((resolve) => server.close(() => resolve()));
@@ -231,6 +290,18 @@ async function run() {
             delete process.env.ALLOW_UNAUTHENTICATED;
         else
             process.env.ALLOW_UNAUTHENTICATED = prevAllowUnauth;
+        if (prevAllowedOrigins === undefined)
+            delete process.env.MCP_ALLOWED_ORIGINS;
+        else
+            process.env.MCP_ALLOWED_ORIGINS = prevAllowedOrigins;
+        if (prevRateMax === undefined)
+            delete process.env.MCP_RATE_LIMIT_MAX;
+        else
+            process.env.MCP_RATE_LIMIT_MAX = prevRateMax;
+        if (prevRateWindow === undefined)
+            delete process.env.MCP_RATE_LIMIT_WINDOW_MS;
+        else
+            process.env.MCP_RATE_LIMIT_WINDOW_MS = prevRateWindow;
     }
 }
 void run().catch((err) => {
