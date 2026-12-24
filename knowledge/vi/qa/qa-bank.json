@@ -91259,7 +91259,7 @@
     "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
     "questionType": "Tự động hóa",
     "questionVi": "Khi duyệt phiếu nhập kho hoặc phiếu xuất kho thì hệ thống có tác động gì đến công nợ không?",
-    "answerVi": "Có. Khi duyệt phiếu nhập kho hoặc duyệt phiếu xuất kho, hệ thống tự động cập nhật công nợ khách hàng/đối tác liên quan và ghi lại phát sinh tương ứng.",
+    "answerVi": "Không phải cứ duyệt bất kỳ phiếu nhập/xuất kho nào là cộng công nợ. Trong luồng cập nhật trạng thái đơn được liên kết với phiếu kho đã rà, chỉ xử lý ở bước duyệt cuối; với đơn mua hoặc bán trước đó đang Chờ duyệt và có khách hàng/đối tác liên kết, hệ thống có bước cập nhật công nợ theo nghiệp vụ duyệt đơn. Khi đơn đã được duyệt từ trước, việc hoàn thành thêm một phiếu kho không tự phát sinh lại khoản công nợ theo điều kiện này. Phiếu kho không phải chứng từ thanh toán; đối chiếu nguồn đơn, trạng thái trước/sau, lịch sử công nợ và khoản thanh toán riêng.",
     "tags": [
       "phiếu nhập kho",
       "phiếu xuất kho",
