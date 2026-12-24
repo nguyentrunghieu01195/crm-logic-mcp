@@ -95971,5 +95971,119 @@
       "ngày bắt đầu",
       "ngày kết thúc"
     ]
+  },
+  {
+    "id": "vi-9527",
+    "moduleNameVi": "Quản lý sản phẩm & Báo giá",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo mới hoặc nhập Excel sản phẩm trên Getfly CRM bắt buộc những trường nào và xử lý trường tùy chỉnh ra sao?",
+    "alternativeQuestionsVi": [
+      "Tạo sản phẩm mới có bắt buộc nhập mã vạch hay danh mục không và độ dài mã vạch tối đa là bao nhiêu?",
+      "Nhập sản phẩm từ file Excel hoặc đồng bộ Nhanh.vn có kiểm tra trường tùy chỉnh bắt buộc giống tạo tay không?"
+    ],
+    "answerVi": "Khi tạo mới hoặc chỉnh sửa Sản phẩm, trường duy nhất bắt buộc cố định ở tầng dữ liệu lõi là Tên sản phẩm (không được để trống khi tạo và không cho xóa trống khi sửa); mã vạch nếu nhập có giới hạn tối đa 15 ký tự. Cần phân biệt sự khác nhau theo kênh tạo đối với Trường tùy chỉnh bắt buộc: khi tạo hoặc sửa thủ công trên giao diện web (và có bật trường tùy chỉnh sản phẩm), hệ thống kiểm tra đầy đủ các trường tùy chỉnh bắt buộc; ngược lại khi tạo sản phẩm qua luồng nhập Excel hoặc đồng bộ từ Nhanh.vn, bước kiểm tra trường tùy chỉnh bắt buộc ở dịch vụ khởi tạo sản phẩm được bỏ qua để xử lý riêng ở luồng nhập liệu.",
+    "tags": [
+      "sản phẩm",
+      "tạo sản phẩm",
+      "mã vạch",
+      "bắt buộc",
+      "trường tùy chỉnh",
+      "nhập excel"
+    ]
+  },
+  {
+    "id": "vi-9528",
+    "moduleNameVi": "Đơn hàng, Báo giá & Hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo hoặc sửa đơn hàng mua bắt buộc những trường nào và khác đơn hàng bán ở điểm nào?",
+    "alternativeQuestionsVi": [
+      "Đơn hàng mua tạo trên web có được bỏ trống người phụ trách không, còn qua API công khai thì sao?",
+      "Đơn hàng mua có thể gắn với báo giá bán hoặc nhập chiết khấu, thuế VAT âm được không?"
+    ],
+    "answerVi": "Khi tạo Đơn hàng mua trên web, hệ thống BẮT BUỘC 3 trường chính là Ngày đơn hàng, Người phụ trách và Danh sách sản phẩm; khi chỉnh sửa không cho xóa trống 3 trường này. Riêng khi tạo Đơn hàng mua qua API công khai, hệ thống miễn bắt buộc trường Người phụ trách (chỉ yêu cầu Ngày đơn hàng và Danh sách sản phẩm). Ngoài ra, mã đơn mua tối đa 50 ký tự, chiết khấu (theo phần trăm và theo số tiền) cùng thuế VAT (theo phần trăm và theo số tiền) bắt buộc lớn hơn hoặc bằng 0 (không được âm), và đơn hàng mua luôn loại bỏ liên kết báo giá bán.",
+    "tags": [
+      "đơn hàng mua",
+      "người phụ trách",
+      "bắt buộc",
+      "API công khai",
+      "chiết khấu",
+      "thuế VAT"
+    ]
+  },
+  {
+    "id": "vi-9529",
+    "moduleNameVi": "Kho hàng & Xuất nhập tồn",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo phiếu chuyển kho và yêu cầu hủy phiếu nhập xuất kho bắt buộc những thông tin gì?",
+    "alternativeQuestionsVi": [
+      "Lập phiếu chuyển kho bắt buộc những trường nào và người tạo có cần quyền ở kho nguồn không?",
+      "Khi gửi yêu cầu hủy phiếu nhập kho hoặc phiếu xuất kho có bắt buộc nhập lý do hủy không?"
+    ],
+    "answerVi": "Đối với Phiếu chuyển kho: hệ thống BẮT BUỘC đủ 4 nhóm thông tin là Ngày chứng từ, Kho xuất (kho nguồn), Kho nhận (kho đích) và Danh sách hàng hóa (mỗi dòng bắt buộc chọn Sản phẩm và nhập Số lượng nếu sản phẩm không dùng biến thể; nếu có biến thể thì bắt buộc nhập theo biến thể). Người lập phiếu chuyển kho đồng thời phải thuộc phạm vi được phép yêu cầu xuất kho tại kho nguồn. Đối với Phiếu nhập kho và Phiếu xuất kho: mã phiếu tối đa 50 ký tự, và khi gửi yêu cầu hủy phiếu nhập/xuất kho thì hệ thống BẮT BUỘC phải nhập Lý do hủy phiếu.",
+    "tags": [
+      "phiếu chuyển kho",
+      "phiếu nhập kho",
+      "phiếu xuất kho",
+      "hủy phiếu kho",
+      "lý do hủy",
+      "bắt buộc"
+    ]
+  },
+  {
+    "id": "vi-9530",
+    "moduleNameVi": "Chính sách giá & Tích điểm",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo chính sách tích điểm và chính sách giá bắt buộc những trường nào, có chặn sản phẩm đang khóa không?",
+    "alternativeQuestionsVi": [
+      "Khi nào tạo chính sách tích điểm bắt buộc nhập quy đổi tiền cho 1 điểm hoặc cận trên số lượng?",
+      "Chính sách giá có cho phép thêm sản phẩm đang bị khóa không?"
+    ],
+    "answerVi": "Khi tạo Chính sách tích điểm, hệ thống BẮT BUỘC Ngày bắt đầu hiệu lực, Đối tượng áp dụng điểm và Loại chính sách tích điểm. Trong đó có 2 ràng buộc bắt buộc theo điều kiện: (1) nếu chọn hình thức tích điểm theo giá trị tiền thì BẮT BUỘC nhập mức tiền quy đổi cho 1 điểm; (2) với từng dòng sản phẩm tích điểm, bắt buộc nhập Sản phẩm, Đối tượng thưởng, Toán tử so sánh, Số lượng từ và Điểm thưởng — nếu chọn toán tử Trong khoảng thì BẮT BUỘC nhập thêm Số lượng đến. Đối với Chính sách giá, cả khi tạo mới lẫn khi chỉnh sửa, hệ thống đều kiểm tra và CHẶN nếu danh sách chi tiết có chứa sản phẩm đang bị khóa.",
+    "tags": [
+      "chính sách tích điểm",
+      "chính sách giá",
+      "sản phẩm bị khóa",
+      "bắt buộc",
+      "quy đổi điểm"
+    ]
+  },
+  {
+    "id": "vi-9531",
+    "moduleNameVi": "Hợp đồng lao động",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo mới hoặc chỉnh sửa hợp đồng lao động nhân sự bắt buộc những thông tin nào và thuế suất mặc định ra sao?",
+    "alternativeQuestionsVi": [
+      "Hợp đồng lao động có bắt buộc nhập thông tin người ký, ngạch bậc lương và tỷ lệ hưởng lương không?",
+      "Nếu bỏ trống trường thuế khi lập hợp đồng lao động thì hệ thống gán mặc định bằng bao nhiêu?"
+    ],
+    "answerVi": "Khi tạo mới hoặc chỉnh sửa Hợp đồng lao động, hệ thống BẮT BUỘC đầy đủ 19 trường chính (không cho để trống khi tạo và không cho xóa trống khi sửa): Tên hợp đồng, Số hợp đồng (tối đa 100 ký tự), Ngày ký, Loại hợp đồng, Thời hạn hợp đồng, Ngày hiệu lực, Ngày hết hạn, Phòng ban/Nhân sự/Chức danh của người lao động, Phòng ban/Nhân sự/Chức danh của người đại diện ký, Hình thức làm việc, Bậc lương, Chi tiết bậc lương, Bảng lương, Khung lương và Tỷ lệ hưởng lương. Riêng trường Thuế nếu không nhập sẽ được hệ thống tự đặt giá trị mặc định bằng 0.",
+    "tags": [
+      "hợp đồng lao động",
+      "bắt buộc",
+      "thuế mặc định",
+      "người ký",
+      "ngạch bậc lương",
+      "nhân sự"
+    ]
+  },
+  {
+    "id": "vi-9532",
+    "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo đơn từ nhân sự bắt buộc những trường nào? Đơn xin nghỉ việc khác đơn nghỉ phép, tăng ca ở điểm nào?",
+    "alternativeQuestionsVi": [
+      "Tạo đơn xin nghỉ việc có bắt buộc nhập ngày kết thúc không hay bắt buộc chọn nhân sự nghỉ việc?",
+      "Đơn nghỉ phép hoặc tăng ca nhập ngày kết thúc nhỏ hơn ngày bắt đầu có lưu được không?"
+    ],
+    "answerVi": "Hệ thống phân tách rõ 2 bộ quy tắc bắt buộc theo Loại quy trình của đơn từ nhân sự: (1) Đơn xin nghỉ việc: BẮT BUỘC Tiêu đề đơn, Nội dung mô tả, Quy trình duyệt, Ngày bắt đầu nghỉ việc và Nhân sự nghỉ việc — KHÔNG bắt buộc nhập Ngày kết thúc. (2) Các đơn từ nhân sự khác (nghỉ phép, làm thêm giờ/OT, công tác, giải trình chấm công...): BẮT BUỘC Tiêu đề đơn, Nội dung mô tả, Quy trình duyệt, Thời gian bắt đầu và Thời gian kết thúc, đồng thời kiểm tra chặt điều kiện Thời gian kết thúc phải lớn hơn hoặc bằng Thời gian bắt đầu (nếu nhỏ hơn sẽ báo lỗi và chặn lưu).",
+    "tags": [
+      "đơn từ nhân sự",
+      "đơn xin nghỉ việc",
+      "đơn nghỉ phép",
+      "tăng ca",
+      "bắt buộc",
+      "ngày bắt đầu",
+      "ngày kết thúc"
+    ]
   }
 ]

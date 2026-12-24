@@ -338,5 +338,53 @@
     "exceptionsVi": "Bảng lương đã chốt hoặc phiếu tạm ứng đã qua bước duyệt không cho phép sửa tự do.",
     "scopeVi": "Quản lý phiếu tạm ứng lương và bảng lương nhân sự.",
     "answerDigest": "b3876244d58f30065981e7e5fbdc6e5c5f8eba5fd4cb8c2c430d942ba05d3ec1"
+  },
+  {
+    "id": "vi-9527",
+    "conditionsVi": "Phân biệt tạo/sửa sản phẩm thủ công với nhập Excel sản phẩm hoặc đồng bộ từ Nhanh.vn.",
+    "formulaVi": "Bắt buộc Tên sản phẩm; mã vạch tối đa 15 ký tự; trường tùy chỉnh bắt buộc áp dụng khi tạo/sửa thủ công.",
+    "exceptionsVi": "Luồng nhập Excel và nhập từ Nhanh.vn bỏ qua kiểm tra trường tùy chỉnh sản phẩm tại bước khởi tạo tiêu chuẩn.",
+    "scopeVi": "Tạo mới, chỉnh sửa và nhập hàng loạt sản phẩm.",
+    "answerDigest": "bf7608998e093881a31b7c7398b942fb59777a7114f3ce762241ead510ff0905"
+  },
+  {
+    "id": "vi-9528",
+    "conditionsVi": "Phân biệt đơn hàng mua tạo thường trên web với đơn tạo qua API công khai.",
+    "formulaVi": "Web bắt buộc ngày đơn, người phụ trách, danh sách sản phẩm; API công khai miễn bắt buộc người phụ trách; chiết khấu và VAT >= 0.",
+    "exceptionsVi": "Đơn hàng mua luôn loại bỏ thông tin liên kết báo giá và chỉ kiểm tra giới hạn theo gói đơn hàng.",
+    "scopeVi": "Tạo mới và chỉnh sửa đơn hàng mua.",
+    "answerDigest": "2722215d23ac10b36f58f57ea07e7cdf962b6e57369b93a6cc5a80cfdc2a6063"
+  },
+  {
+    "id": "vi-9529",
+    "conditionsVi": "Áp dụng khi lập/sửa phiếu chuyển kho và gửi yêu cầu hủy phiếu nhập hoặc xuất kho.",
+    "formulaVi": "Chuyển kho bắt buộc ngày, kho nguồn, kho đích, danh sách sản phẩm và quyền yêu cầu ở kho nguồn; hủy phiếu nhập/xuất bắt buộc lý do hủy.",
+    "exceptionsVi": "Sản phẩm có biến thể áp dụng kiểm tra theo từng biến thể thay vì số lượng đơn lẻ.",
+    "scopeVi": "Phiếu chuyển kho, phiếu nhập kho và phiếu xuất kho.",
+    "answerDigest": "05c4d47852eaea2ef493d45681583b6b14bb1b176293e6d0cb04f826de61175f"
+  },
+  {
+    "id": "vi-9530",
+    "conditionsVi": "Áp dụng khi tạo/sửa chính sách tích điểm và chính sách giá.",
+    "formulaVi": "Tích điểm theo tiền bắt buộc mức quy đổi 1 điểm; toán tử Trong khoảng bắt buộc cận trên; chính sách giá chặn sản phẩm bị khóa.",
+    "exceptionsVi": "Trạng thái bật/tắt chính sách giá chỉ chấp nhận hai giá trị hợp lệ (bật hoặc tắt).",
+    "scopeVi": "Thiết lập chính sách giá và chính sách tích điểm.",
+    "answerDigest": "6e2e24835f679aba79e2963d399fe223b58397dc871b6fe8982b0030579af3f4"
+  },
+  {
+    "id": "vi-9531",
+    "conditionsVi": "Áp dụng cho tạo mới và chỉnh sửa hợp đồng lao động nhân sự.",
+    "formulaVi": "Bắt buộc đủ 19 trường thông tin hợp đồng, nhân sự, người ký và lương; số hợp đồng tối đa 100 ký tự; thuế mặc định = 0.",
+    "exceptionsVi": "Kiểm tra thêm giới hạn số lượng hợp đồng lao động theo gói dịch vụ.",
+    "scopeVi": "Quản lý hợp đồng lao động HRM.",
+    "answerDigest": "d83716e679de34d2a4d0221e6468d036350b508c2e35020840a6f9b5b9a9c1b4"
+  },
+  {
+    "id": "vi-9532",
+    "conditionsVi": "Phân biệt giữa quy trình đơn xin nghỉ việc và các quy trình đơn từ nhân sự khác.",
+    "formulaVi": "Đơn nghỉ việc bắt buộc ngày nghỉ và nhân sự nghỉ (không cần ngày kết thúc); đơn khác bắt buộc ngày bắt đầu, ngày kết thúc và ngày kết thúc >= ngày bắt đầu.",
+    "exceptionsVi": "Các quy tắc kiểm tra bổ sung khác phụ thuộc từng loại quy trình duyệt đơn được cấu hình.",
+    "scopeVi": "Tạo mới và kiểm tra dữ liệu đơn từ nhân sự HRM.",
+    "answerDigest": "5e163ddcc76ddf3c01ac7ba15fe8aa5f1fc9424a178a2b3fc3e3859da1f5fd24"
   }
 ]

@@ -660,21 +660,21 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
       }
     }
     if (baseIntent.has('creation_flow')) intents.add('creation_flow');
-    if (/\b(?:tao tu|lap tu|sinh ra|sinh (?:but toan|phieu|don|co hoi|ho so)|chuyen doi (?:sang|thanh|don)|nguon tao|nhom nguon|nguon khac|tu tao|do ve|khoi tao)\b/.test(query.normalized)) {
+    if (/\b(?:tao tu|lap tu|lap thang|sinh ra|sinh (?:but toan|phieu|don|co hoi|ho so)|chuyen doi (?:sang|thanh|don)|chuyen sang|do sang|nguon tao|nhom nguon|nguon khac|tu tao|do ve|khoi tao)\b/.test(query.expandedForSearch)) {
       intents.add('creation_flow');
     }
-    if (/\b(?:lien ket|dong bo|tu dong|anh huong|chuyen doi|tac dong|doi chieu|ghi nhan|sinh ra|gan voi|cap nhat|bien dong|giu hoac chuyen)\b/.test(query.normalized)) {
+    if (/\b(?:lien ket|dong bo|tu dong|anh huong|chuyen doi|tac dong|doi chieu|ghi nhan|sinh ra|gan voi|cap nhat|bien dong|giu hoac chuyen|do sang)\b/.test(query.expandedForSearch)) {
       intents.add('data_link');
     }
-    if (baseIntent.has('setting')) intents.add('setting');
+    if (baseIntent.has('setting') || /\b(?:bat|tat|tuy chon|cau hinh|cai dat|thiet lap|mac dinh|bat buoc|khong chon|chua co nguoi|bo trong|cho phep)\b/.test(query.expandedForSearch)) intents.add('setting');
     if (baseIntent.has('guide')) intents.add('guide');
-    if (baseIntent.has('troubleshooting') || /\b(?:loi|bao loi|khong luu duoc|khong sua duoc|bi chan)\b/.test(query.expandedForSearch)) intents.add('troubleshooting');
+    if (baseIntent.has('troubleshooting') || /\b(?:loi|bao loi|khong luu duoc|khong sua duoc|khong xoa duoc|khong the|bi chan|bi vang|het phien|vuot qua|tai sao|vi sao)\b/.test(query.expandedForSearch)) intents.add('troubleshooting');
     if (route.matched.some((m) => m.id === 'integration_omnichannel')) intents.add('integration');
     if (baseIntent.has('automation')) intents.add('automation');
-    if (/\b(?:tu dong|auto|autofly|kich ban|buoc doi|webhook|chay ngam|dong bo .* tu dong|tu (?:cong|tru|chuyen|tao|cap nhat|gui|nhac))\b/.test(query.normalized)) {
+    if (/\b(?:tu dong|auto|autofly|kich ban|buoc doi|webhook|chay ngam|dong bo .* tu dong|tu (?:cong|tru|chuyen|tao|cap nhat|gui|nhac))\b/.test(query.expandedForSearch)) {
       intents.add('automation');
     }
-    if (/\b(?:hop le|kiem tra du lieu|bat buoc|dinh dang|khong duoc trong|trung lap|nhieu hon mot trang tinh|hai trang tinh|sheet 2|trong)\b/.test(query.normalized)) {
+    if (/\b(?:hop le|kiem tra du lieu|bat buoc|dinh dang|khong duoc trong|trung lap|nhieu hon mot trang tinh|hai trang tinh|sheet 2|trong|bo trong)\b/.test(query.expandedForSearch)) {
       intents.add('validation');
     }
     if (baseIntent.has('comparison') || /\b(?:hay|so voi|khac|giong|lech|doi soat|doi chieu)\b/.test(query.normalized)) {
@@ -698,7 +698,7 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
     if (/\b(?:cap nhat gan day|phien ban|thay doi gan day|nhat ky cap nhat)\b/.test(query.normalized)) intents.add('changelog');
     if (
       intents.size === 0 ||
-      /\b(?:hoat dong ra sao|la gi|co tac dung gi|co che nao|nhu the nao|ra sao|xem o dau|lay tu dau)\b/.test(query.normalized)
+      /\b(?:hoat dong|la gi|co tac dung|co che|nhu the nao|ra sao|xem o dau|lay tu dau|lay o dau|lay so lieu|hien thi|xu ly|nguyen tac|y nghia|mac dinh|duoc tinh|co duoc|co the|co phai)\b/.test(query.expandedForSearch)
     ) {
       intents.add('concept');
     }

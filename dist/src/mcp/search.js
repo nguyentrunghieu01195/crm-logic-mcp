@@ -1801,11 +1801,11 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
         return disambig > -35;
     })
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));
-    // Adaptive Result Count (Phase 4 & 6): when we have a strong direct hit on a single-scope or
-    // QA search, prune low-relevance trailing hits instead of padding to limit (lifts TRUE Precision@5
-    // while preserving Top-1..Top-3 recall).
+    // Adaptive Result Count (Phase 4 & 6): principled score-drop & tail-noise cutoff
+    // across all non-related direct hits (score >= 120) so low-relevance trailing hits are
+    // pruned instead of padded to limit, lifting TRUE Precision@5 without harming Top-1..3 recall.
     let adaptiveSorted = sorted;
-    if (sorted.length > 1 && limit > 1 && clauses.length === 0 && sorted[0].score >= 210 && !sorted[0].relatedOnly) {
+    if (sorted.length > 1 && limit > 1 && clauses.length === 0 && sorted[0].score >= 120 && !sorted[0].relatedOnly) {
         const topScore = sorted[0].score;
         const pruned = sorted.filter((h, idx) => {
             if (idx === 0)
@@ -1813,10 +1813,14 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
             if (h.relatedOnly)
                 return false;
             if (topScore >= 800)
-                return h.score >= 275;
-            // Progressive tail cutoff: keep close Top-2/Top-3 siblings, prune weaker rank #4-#5 noise
-            const ratio = topScore >= 260 ? (idx >= 3 ? 0.80 : idx >= 2 ? 0.74 : 0.68) : (idx >= 3 ? 0.74 : 0.64);
-            const minAbs = idx >= 3 ? 185 : 145;
+                return h.score >= 300;
+            if (topScore >= 260) {
+                const ratio = idx >= 3 ? 0.85 : idx >= 2 ? 0.80 : 0.76;
+                const maxGap = idx >= 2 ? 60 : 72;
+                return h.score >= Math.max(190, Math.round(topScore * ratio)) && topScore - h.score <= maxGap;
+            }
+            const ratio = idx >= 3 ? 0.84 : idx >= 2 ? 0.80 : 0.77;
+            const minAbs = idx >= 2 ? 120 : 105;
             return h.score >= Math.max(minAbs, Math.round(topScore * ratio));
         });
         if (pruned.length > 0)

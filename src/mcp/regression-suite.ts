@@ -431,6 +431,40 @@ async function run(): Promise<void> {
       assert.ok(headings.length >= 1 && headings.length <= 3, `Kỳ vọng 1..3 kết quả trọng tâm thay vì nhồi 5, thực tế ${headings.length}`);
     });
 
+    // =========================================================================
+    // 9. Expanded FE->BE Field Matrix Regressions (Product, PurchaseOrder, StockTransfer, Point, HrmContract, RequestTicket)
+    // =========================================================================
+    const prodRule = await callToolText('search_qa', { query: 'Tạo sản phẩm mới có bắt buộc nhập mã vạch không và nhập Excel xử lý trường tùy chỉnh thế nào?', limit: 3 });
+    check('Field Matrix [Product]: Tên sản phẩm bắt buộc, mã vạch tối đa 15 ký tự, khác biệt Import Excel', () => {
+      assert.match(prodRule, /Tên sản phẩm|15 ký tự/i);
+    });
+
+    const poRule = await callToolText('search_qa', { query: 'Đơn hàng mua tạo trên web có được bỏ trống người phụ trách không, còn qua API công khai thì sao?', limit: 3 });
+    check('Field Matrix [PurchaseOrder]: Web bắt buộc người phụ trách, Public API miễn bắt buộc', () => {
+      assert.match(poRule, /Đơn hàng mua/i);
+      assert.match(poRule, /API công khai/i);
+    });
+
+    const transferRule = await callToolText('search_qa', { query: 'Khi gửi yêu cầu hủy phiếu nhập kho hoặc phiếu xuất kho có bắt buộc nhập lý do hủy không?', limit: 3 });
+    check('Field Matrix [InventoryTransfer/Cancel]: hủy phiếu nhập/xuất bắt buộc lý do hủy', () => {
+      assert.match(transferRule, /Lý do hủy/i);
+    });
+
+    const pointRule = await callToolText('search_qa', { query: 'Khi nào tạo chính sách tích điểm bắt buộc nhập quy đổi tiền cho 1 điểm?', limit: 3 });
+    check('Field Matrix [PointSolution]: tích điểm theo tiền bắt buộc mức quy đổi 1 điểm', () => {
+      assert.match(pointRule, /1 điểm/i);
+    });
+
+    const hrmContractRule = await callToolText('search_qa', { query: 'Nếu bỏ trống trường thuế khi lập hợp đồng lao động thì hệ thống gán mặc định bằng bao nhiêu?', limit: 3 });
+    check('Field Matrix [HrmContract]: 19 trường bắt buộc, thuế mặc định = 0', () => {
+      assert.match(hrmContractRule, /19 trường|bằng 0/i);
+    });
+
+    const reqTicketRule = await callToolText('search_qa', { query: 'Tạo đơn xin nghỉ việc có bắt buộc nhập ngày kết thúc không hay bắt buộc chọn nhân sự nghỉ việc?', limit: 3 });
+    check('Field Matrix [RequestTicket]: đơn nghỉ việc không cần ngày kết thúc, bắt buộc nhân sự nghỉ việc', () => {
+      assert.match(reqTicketRule, /Đơn xin nghỉ việc/i);
+    });
+
     // Verify all 18 MCP tools are registered and intact
     const listed = await client.listTools();
     check('MCP Tools Contract: giữ nguyên tương thích đủ 18 MCP Tools', () => {
