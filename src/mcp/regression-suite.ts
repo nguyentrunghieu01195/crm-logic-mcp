@@ -521,6 +521,14 @@ async function run(): Promise<void> {
       assert.match(impactOrder, /KPI/i);
     });
 
+    const impactFund = await callToolText('explain_business_impact', { topic: 'Quỹ tiền và chứng từ thu chi' });
+    check('Business graph [Tồn quỹ]: tách chứng từ thu/chi hoàn thành, chuyển quỹ đã duyệt và mốc chốt có điều kiện', () => {
+      const fundSection = impactFund.split(/^## /m).find(t => t.startsWith('Quỹ tiền & Chứng từ thu chi / chuyển quỹ')) ?? '';
+      assert.match(fundSection, /Phiếu thu Đã thu \/ Phiếu chi Đã chi còn hiệu lực; Phiếu chuyển quỹ Đã duyệt còn hiệu lực\./);
+      assert.match(fundSection, /Nếu quỹ có mốc chốt số dư đầu kỳ, chỉ tính các chứng từ có ngày chứng từ sau mốc chốt/);
+      assert.doesNotMatch(fundSection, /Phiếu thu \/ Phiếu chi \/ Phiếu chuyển quỹ \(Đã duyệt/);
+    });
+
     const qualityRep = await callToolText('get_knowledge_quality', { includeBreakdown: true });
     check('v5.0 Tool [get_knowledge_quality]: trả báo cáo chất lượng thuần tiếng Việt không lộ mã nguồn', () => {
       assert.match(qualityRep, /Báo cáo chất lượng/i);

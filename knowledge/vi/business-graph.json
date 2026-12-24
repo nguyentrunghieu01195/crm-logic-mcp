@@ -27,7 +27,7 @@
       "aliasesVi": ["quỹ tiền", "số dư đầu kỳ", "ngày chốt quỹ", "phiếu thu", "phiếu chi", "phiếu chuyển quỹ", "tồn quỹ"],
       "upstreamSourcesVi": ["Lập thủ công", "Đơn hàng bán / Đơn hàng mua", "Đề nghị thanh toán / Yêu cầu chi phí", "Công nợ đơn hàng khách hàng / nhà cung cấp"],
       "downstreamChainVi": [
-        "Phiếu thu / Phiếu chi / Phiếu chuyển quỹ (Đã duyệt & ngày chứng từ > ngày chốt) → Tồn quỹ hiện tại",
+        "Trong phép tính lại tồn quỹ hiện tại: Phiếu thu Đã thu / Phiếu chi Đã chi còn hiệu lực; Phiếu chuyển quỹ Đã duyệt còn hiệu lực. Nếu quỹ có mốc chốt số dư đầu kỳ, chỉ tính các chứng từ có ngày chứng từ sau mốc chốt → Tồn quỹ hiện tại.",
         "Phiếu thu / Phiếu chi gắn đơn hàng → Công nợ phải thu / phải trả và Trạng thái thanh toán đơn hàng",
         "Phiếu thu / Phiếu chi / Phiếu chuyển quỹ → Chứng từ hạch toán trên Sổ nhật ký chung",
         "Hạch toán & Quỹ tiền → Báo cáo thu chi, Báo cáo công nợ và Báo cáo tài chính tự thiết lập"
