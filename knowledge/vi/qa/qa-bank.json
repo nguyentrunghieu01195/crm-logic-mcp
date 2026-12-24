@@ -10209,7 +10209,7 @@
     "moduleNameVi": "Khách hàng, Liên hệ, Mối quan hệ, Nguồn và Cơ hội",
     "questionType": "Tự động hóa",
     "questionVi": "Khi lập khách riêng tư mà chưa chọn người phụ trách, hệ thống mặc định chọn ai?",
-    "answerVi": "Luồng lập hồ sơ riêng tư điền chính người đang tạo vào ô phụ trách nếu chưa có lựa chọn và đưa người phụ trách vào danh sách liên quan ban đầu.",
+    "answerVi": "Khi tạo hồ sơ riêng tư, nếu chưa chọn người phụ trách, lấy chính người đang thực hiện; nếu đã chọn hợp lệ thì giữ người đã chọn. Danh sách liên quan bắt đầu với người phụ trách, không tự giữ toàn bộ danh sách người xem từ lúc nhập. Thêm người tạo nếu cài đặt “Cho phép người tạo được xem khách hàng” bật; không thêm trùng khi người tạo cũng là người phụ trách. Khách thường không dùng mặc định riêng tư này.",
     "tags": [
       "khách hàng",
       "riêng tư",
@@ -10225,7 +10225,7 @@
     "moduleNameVi": "Khách hàng, Liên hệ, Mối quan hệ, Nguồn và Cơ hội",
     "questionType": "Xử lý lỗi",
     "questionVi": "Vì sao xóa lựa chọn người phụ trách của khách riêng tư lại không lưu được dù khách thường cho để trống?",
-    "answerVi": "Hồ sơ riêng tư phải giữ một người phụ trách. Khi đổi người phụ trách, hệ thống kiểm tra điều kiện đó; chọn người nhận mới thay vì để trống.",
+    "answerVi": "Khách hàng riêng tư phải có người phụ trách. Luồng sửa hồ sơ, đổi người phụ trách từng khách hoặc theo lô kiểm tra điều kiện đó. Bỏ trống người phụ trách thì không lưu thay đổi hợp lệ. Khi bàn giao, chọn người nhận mới có thẩm quyền, rồi kiểm tra danh sách người liên quan và quyền đọc trường nhạy cảm.",
     "tags": [
       "khách hàng",
       "riêng tư",
@@ -10241,7 +10241,7 @@
     "moduleNameVi": "Khách hàng, Liên hệ, Mối quan hệ, Nguồn và Cơ hội",
     "questionType": "Tự động hóa",
     "questionVi": "Đổi người phụ trách của khách riêng tư ảnh hưởng thế nào đến danh sách liên quan?",
-    "answerVi": "Luồng này gỡ người phụ trách cũ khỏi danh sách liên quan và thêm người phụ trách mới. Với khách không riêng tư, bước gỡ người cũ phụ thuộc lựa chọn gỡ trong thao tác đổi.",
+    "answerVi": "Nếu người phụ trách thực sự thay đổi và hồ sơ là riêng tư, hệ thống gỡ liên kết người phụ trách cũ và thêm người phụ trách mới vào người liên quan, không phụ thuộc lựa chọn giữ/bỏ người cũ của khách thường. Nếu người phụ trách không đổi thì không chạy nhánh thay đổi này. Khách thường gỡ người cũ theo tùy chọn; trong luồng hàng loạt, không chọn gỡ có thể giữ hoặc thêm người cũ vào liên quan. Không mặc định người mới/cũ có quyền đọc trường nhạy cảm.",
     "tags": [
       "khách hàng",
       "riêng tư",
@@ -19514,7 +19514,7 @@
     "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Đặt lại người xem mặc định cho khách riêng tư có xóa luôn người phụ trách khỏi danh sách không?",
-    "answerVi": "Không. Đặt lại danh sách người xem giữ chính người phụ trách nếu hồ sơ là riêng tư và đã có người phụ trách. Với hồ sơ thường, danh sách người liên quan được đặt về rỗng trong thao tác này.",
+    "answerVi": "Đặt lại danh sách người xem trong cập nhật hàng loạt giữ đúng người phụ trách nếu khách riêng tư và đã có phụ trách; khách thường đặt danh sách về rỗng. Thao tác không đổi người phụ trách. Người tạo hay người liên quan khác không mặc nhiên được giữ khi đặt lại.",
     "tags": [
       "khách hàng riêng tư",
       "đặt lại người xem",
@@ -19530,7 +19530,7 @@
     "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
     "questionType": "Xử lý lỗi",
     "questionVi": "Dùng mục Bỏ người xem để gỡ riêng người đang phụ trách khách riêng tư có xóa được không?",
-    "answerVi": "Không. Khi lưu thay đổi người liên quan của hồ sơ riêng tư, hệ thống loại người phụ trách khỏi danh sách cần gỡ và giữ họ trong danh sách liên quan. Đổi người xem khác với chuyển người phụ trách.",
+    "answerVi": "Không. Khi người có thẩm quyền lưu thay đổi người liên quan của hồ sơ riêng tư đã có phụ trách, hệ thống bảo toàn người phụ trách trong danh sách cần giữ và loại họ khỏi danh sách cần gỡ. Đổi người xem khác bàn giao người phụ trách. Kiểm tra lại cả hai trường sau thao tác.",
     "tags": [
       "khách hàng riêng tư",
       "bỏ người xem",
@@ -19594,7 +19594,7 @@
     "moduleNameVi": "Ngoại lệ hồ sơ, công việc và dữ liệu hàng loạt",
     "questionType": "Cài đặt",
     "questionVi": "Khi đổi người phụ trách khách thường theo lô, không chọn bỏ người phụ trách cũ thì họ còn ở danh sách liên quan không?",
-    "answerVi": "Với khách không riêng tư và được gán người phụ trách mới, luồng đổi theo lô giữ hoặc đưa người phụ trách cũ vào danh sách liên quan nếu không chọn bỏ họ. Người phụ trách chính vẫn là người mới.",
+    "answerVi": "Trong luồng đổi người phụ trách hàng loạt của khách thường, khi có phụ trách mới khác người cũ, nếu không chọn bỏ người cũ thì nhánh này giữ hoặc thêm họ vào danh sách liên quan; nếu chọn bỏ thì gỡ. Nếu không thực sự đổi phụ trách, không xử lý gỡ/thêm như chuyển thật. Khách riêng tư luôn gỡ phụ trách cũ và thêm phụ trách mới.",
     "tags": [
       "khách hàng",
       "chuyển phụ trách",
@@ -22428,7 +22428,7 @@
     "moduleNameVi": "Cơ cấu tổ chức, nhân sự và chuyển giao",
     "questionType": "Xử lý lỗi",
     "questionVi": "Có thể xóa người dùng đang phụ trách khách hàng riêng tư rồi để toàn bộ khách không người phụ trách không?",
-    "answerVi": "Không. Khi có ít nhất một khách hàng riêng tư còn hiệu lực do người này phụ trách, lựa chọn để khách không có người phụ trách bị chặn trước khi xóa người dùng. Hãy chọn người nhận bàn giao phù hợp.",
+    "answerVi": "Không. Khi xóa nhân viên, nếu danh sách người nhận bàn giao có lựa chọn Không có người phụ trách và nhân viên đang phụ trách ít nhất một hồ sơ riêng tư còn hiệu lực, hệ thống chặn trước khi xóa tài khoản. Kể cả đã chọn thêm người nhận khác, không thể để trống một phần trong tình huống này. Cần chọn người nhận hợp lệ, đối soát khách thường và riêng tư trước khi xóa.",
     "alternativeQuestionsVi": [
       "Xóa nhân viên báo khách riêng tư phải có người nhận mới thì làm sao?",
       "Sao tùy chọn bỏ người phụ trách lại không dùng được khi nghỉ việc có khách riêng tư?"
@@ -22460,7 +22460,7 @@
     "moduleNameVi": "Cơ cấu tổ chức, nhân sự và chuyển giao",
     "questionType": "Tự động hóa",
     "questionVi": "Khi xóa nhân viên và bàn giao khách thường, muốn giữ họ trong danh sách người liên quan có được không?",
-    "answerVi": "Không theo hộp xóa người dùng. Với khách do người đó phụ trách, luồng bàn giao khi xóa luôn gỡ họ khỏi người liên quan; không có tùy chọn giữ lại như ở một số thao tác đổi người phụ trách thông thường. Luồng này cũng không rà toàn bộ khách mà họ chỉ là người liên quan.",
+    "answerVi": "Không theo luồng xóa và bàn giao đã rà. Những khách còn hiệu lực do người bị xóa phụ trách được phân cho người nhận mới, luân phiên nếu có nhiều người nhận, và gỡ người phụ trách cũ khỏi người liên quan. Khác luồng đổi phụ trách hàng loạt khách thường, bàn giao khi xóa không có lựa chọn giữ người cũ. Không chứng minh mọi đơn hàng và công việc đã bàn giao.",
     "alternativeQuestionsVi": [
       "Khách thường được chuyển lúc xóa tài khoản, có giữ tên người phụ trách cũ ở mục Người liên quan được không?",
       "Sao màn hình xóa nhân viên không có ô giữ người phụ trách cũ trong hồ sơ khách?"
@@ -35359,7 +35359,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin nội dung cuộc gọi không?",
-    "answerVi": "Có. Thông tin “Nội dung cuộc gọi” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có, nhưng cần phân biệt ghi chú cuộc gọi với bản ghi nội dung hội thoại và file ghi âm. Danh sách tổng đài hiển thị ghi chú văn bản: người dùng có quyền phù hợp nhập ghi chú và nhấn Enter để lưu; quyền sửa được kiểm tra khi cập nhật. Mục nội dung cuộc gọi từ ghi âm là chức năng khác, chỉ hiện khi bản ghi có file và thời lượng, phụ thuộc tính năng chuyển giọng nói thành văn bản. Không coi ghi chú trống là chắc không có hội thoại hoặc ghi âm.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35374,7 +35374,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin rate đánh giá sao cuộc gọi không?",
-    "answerVi": "Có. Thông tin “Rate đánh giá sao cuộc gọi” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Đây là số sao đánh giá lưu trên từng cuộc gọi, không phải trạng thái cuộc gọi kết nối thành công. Trong danh sách, quyền đánh giá cuộc gọi cho phép hiện thao tác chọn 1–5 sao; việc lưu đi qua cập nhật bản ghi và còn kiểm tra quyền sửa. Mức 0 có thể tồn tại khi chưa đánh giá; không tự hiểu là khách không nghe máy. Bộ lọc sao là bộ lọc riêng của lịch sử cuộc gọi.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35389,7 +35389,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin SĐT khách hàng không?",
-    "answerVi": "Có. Thông tin “SĐT khách hàng” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Đây là số được ghi nhận trên chính cuộc gọi, không phải cam kết bằng số điện thoại chính hiện tại của hồ sơ khách. Khi chưa gắn khách, bước tạo thử đối chiếu số liên hệ trước rồi số điện thoại hồ sơ; nếu không khớp vẫn có thể ghi cuộc gọi không gắn khách. Kiểm tra số trong lịch sử và khách liên kết thực tế; không dùng riêng số cuộc gọi để khẳng định khách đã được tạo hay luôn được phép gọi lại.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35404,7 +35404,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin số máy lẻ không?",
-    "answerVi": "Có. Thông tin “Số máy lẻ” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Máy lẻ của cuộc gọi lưu riêng với số phía khách và số hotline; danh sách hiển thị máy lẻ dưới tên người thực hiện cuộc gọi. Không đồng nhất với số điện thoại khách hoặc người phụ trách khách hàng. Khi đối soát tổng đài, kiểm tra nhà cung cấp, hướng cuộc gọi và máy lẻ đã ghi, không suy từ người phụ trách hiện tại. Giá trị thực tế phụ thuộc dữ liệu cuộc gọi nhận được.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35419,7 +35419,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin thời gian gọi không?",
-    "answerVi": "Có. Thông tin “Thời gian gọi” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Thời gian gọi là mốc ngày giờ của bản ghi cuộc gọi, khác thời lượng, và được sử dụng để lọc lịch sử theo khoảng thời gian. Màn danh sách hiển thị ngày giờ gọi đã lưu và phía dưới là thời lượng. Không dùng ngày sửa ghi chú/đánh giá thay cho mốc thời gian gọi; khi đối soát phải chọn đúng khoảng thời gian cuộc gọi.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35434,7 +35434,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin thời lượng cuộc gọi không?",
-    "answerVi": "Có. Thông tin “Thời lượng cuộc gọi” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Thời lượng từng cuộc gọi được lưu bằng giây; màn danh sách chuyển sang phút nguyên và số giây còn lại, không làm tròn cả cuộc lên phút. Ví dụ 91 giây hiển thị 1 phút 31 giây. Màn tổng quan có phép tính riêng khi tổng hợp thời lượng. Có thể lọc thời lượng trên danh sách; không dùng thời lượng làm kết luận cuộc gọi đã kết nối, cần xem trạng thái riêng.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35449,7 +35449,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết cuộc gọi tổng đài có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết cuộc gọi tổng đài. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Khi cuộc gọi đã gắn hồ sơ khách, danh sách đọc tên từ chính hồ sơ khách liên kết hiện tại; nếu chưa có hồ sơ liên kết thì dùng tên/nhãn đã lưu trong bản ghi cuộc gọi. Vì vậy tên ở lịch sử có thể thay đổi khi tên hồ sơ đổi, không mặc định là ảnh chụp tên tại thời điểm gọi. Khi chưa xác định được khách, nhãn số lạ hoặc số nội bộ không chứng minh đã tạo khách.",
     "tags": [
       "cuộc gọi tổng đài",
       "dữ liệu nghiệp vụ"
@@ -35464,7 +35464,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết danh mục sản phẩm có thông tin danh mục cha không?",
-    "answerVi": "Có. Thông tin “Danh mục cha” thuộc dữ liệu chi tiết danh mục sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Danh mục cha xác định vị trí trong cây nhóm sản phẩm; màn cấu hình danh mục cho chọn hoặc bỏ danh mục cha. Khi tạo không chỉ định nhóm cha, quy tắc đưa nhóm về gốc danh mục. Khi sửa không thể chọn chính nhóm đó hoặc một nhóm con của nó làm cha vì sẽ làm sai cấu trúc cây. Thao tác sửa còn cần quyền Cấu hình CRM.",
     "tags": [
       "danh mục sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -35479,7 +35479,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết danh mục sản phẩm có thông tin danh mục mặc định không?",
-    "answerVi": "Có. Thông tin “Danh mục mặc định” thuộc dữ liệu chi tiết danh mục sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Đây là cờ Nhóm mặc định trên mẫu thêm/sửa danh mục, không đồng nghĩa nhóm gốc hay tên nhóm mặc định. Khi thiết lập nhóm mới làm mặc định, hệ thống đánh dấu nhóm đó và bỏ đánh dấu mặc định ở các nhóm khác. Bỏ riêng cờ hiện tại không có bằng chứng luôn tự chọn một nhóm thay thế. Thao tác này không tự di chuyển các sản phẩm đang gắn nhóm; kiểm tra liên kết sản phẩm riêng khi cần đổi nhóm.",
     "tags": [
       "danh mục sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -35494,7 +35494,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết danh mục sản phẩm có thông tin thuộc tính sản phẩm không?",
-    "answerVi": "Có. Thông tin “Thuộc tính sản phẩm” thuộc dữ liệu chi tiết danh mục sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Dữ liệu danh mục có phần danh sách thuộc tính tên và nội dung; có quy tắc lưu riêng ở phía hệ thống. Tuy nhiên khối nhập thuộc tính danh mục trong màn cấu hình nhóm sản phẩm hiện được vô hiệu hóa trên giao diện đã rà. Không mặc định có thể thêm/sửa thuộc tính danh mục qua màn này, hoặc thuộc tính đó tự tạo biến thể cho mọi sản phẩm. Phân biệt thuộc tính danh mục với cấu hình thuộc tính/biến thể trên sản phẩm.",
     "tags": [
       "danh mục sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -35509,7 +35509,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết danh mục sản phẩm có thông tin tên danh mục sản phẩm không?",
-    "answerVi": "Có. Thông tin “Tên danh mục sản phẩm” thuộc dữ liệu chi tiết danh mục sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trong Cấu hình CRM > Sản phẩm, tên nhóm sản phẩm là trường bắt buộc; mã nhóm được tạo theo tên ở giao diện và ô mã không cho nhập trực tiếp. Khi lưu, hệ thống còn kiểm tra mã trùng các danh mục còn hiệu lực. Sửa tên nhóm có thể làm mã được tạo lại ở giao diện; không hiểu có tên nhóm hiển thị là mọi sản phẩm cùng tên đã tự chuyển sang nhóm đó.",
     "tags": [
       "danh mục sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -36139,7 +36139,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin danh sách sản phẩm trong phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm trong phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chi tiết phiếu kiểm kê có các dòng sản phẩm hoặc biến thể với tồn theo hệ thống và lượng tốt, mẫu, lỗi kiểm đếm. Tổng thực tế trên màn = tốt + mẫu + lỗi; chênh lệch = tồn hệ thống − tổng thực tế. Ví dụ tồn 10, tốt 7, mẫu 1, lỗi 1 thì thực tế 9, chênh thiếu 1. Nếu sản phẩm có biến thể, số lượng tổng hợp theo biến thể. Đây là kết quả kiểm kê, chưa đồng nghĩa chứng từ điều chỉnh tồn đã hoàn tất.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36154,7 +36154,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Danh sách tệp đính kèm” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Màn tạo/sửa phiếu hỗ trợ chọn nhiều tệp đính kèm; khi lưu, tệp được đưa vào danh sách đính kèm riêng của phiếu và có thể xóa tệp đã bỏ khỏi danh sách. Màn chi tiết hiển thị tên và tệp đã lưu. Nếu tải tệp lên không thành công, một tệp có thể không được lưu dù phiếu có tồn tại. Việc có tệp đính kèm không phải bằng chứng đã duyệt kiểm kho hay điều chỉnh tồn.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36169,7 +36169,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin loại phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Loại phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có dữ liệu mô hình tên “Loại phiếu kiểm kho”, nhưng màn tạo/sửa và chi tiết phiếu kiểm kê đã rà không có mục chọn/hiển thị loại ấy, và chưa thấy quy tắc nghiệp vụ phân loại dùng trường này trong luồng lập phiếu. Không tự đặt danh sách loại phiếu từ tên trường. Cần phân biệt biên bản kiểm kho với phiếu nhập/xuất kho điều chỉnh và trạng thái duyệt của chính biên bản.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36184,7 +36184,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin mã phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mã phiếu kiểm kho hiển thị trên danh sách và tiêu đề chi tiết; được hệ thống sinh khi lập phiếu bằng tiền tố KK, có kiểm tra trùng với phiếu còn hiệu lực. Mã này nhận diện biên bản kiểm kê, không phải mã phiếu xuất hoặc nhập kho dùng để điều chỉnh. Nếu có các chứng từ điều chỉnh, cần đối chiếu mã từng chứng từ liên kết riêng.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36199,7 +36199,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin ngày kiểm kho không?",
-    "answerVi": "Có. Thông tin “Ngày kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày kiểm kho là ngày người dùng chọn khi lập phiếu; lấy tồn hệ thống theo kho đã chọn đến hết ngày kiểm kê (23 giờ 59 phút 59 giây), sau đó đối chiếu với lượng kiểm đếm. Khác với ngày giờ tạo bản ghi hoặc ngày duyệt cuối của phiếu. Nếu so với tồn hiện tại thấy lệch, kiểm tra ngày kiểm và các giao dịch sau mốc ấy trước khi kết luận sai tồn kho.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36214,7 +36214,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin quy trình kiểm kho không?",
-    "answerVi": "Có. Thông tin “Quy trình kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chi tiết phiếu có danh sách bước duyệt, người được giao, bước cuối, trạng thái từng bước, người duyệt/từ chối và thời điểm cập nhật. Người có quyền duyệt từ bước tiếp theo hoặc người duyệt kho có thể thực hiện khi trạng thái phiếu còn cho phép; quyền sửa phiếu là điều kiện khác. Quy trình của phiếu là các bước đã ghi cho phiếu, không chỉ lấy tên quy trình cấu hình hiện tại. Xem bước đang chờ để đối soát lý do chưa hoàn thành.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36229,7 +36229,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin trạng thái phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Trạng thái phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có bốn trạng thái phiếu kiểm kho trong màn đã rà: Mới tạo, Đang xử lý, Hoàn thành và Đã hủy. Tạo mới là Mới tạo, duyệt bước chưa cuối chuyển Đang xử lý, duyệt bước cuối chuyển Hoàn thành; từ chối chuyển Đã hủy. Hủy theo thao tác người tạo chỉ khi phiếu còn Mới tạo; trạng thái Hoàn thành/Đã hủy không duyệt tiếp. Hoàn thành phiếu kiểm kê không tự chứng minh đã có đủ phiếu nhập/xuất điều chỉnh tồn, hãy kiểm tra các chứng từ liên kết.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36244,7 +36244,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết phiếu kiểm kê có thông tin tên người tạo không?",
-    "answerVi": "Có. Thông tin “Tên người tạo” thuộc dữ liệu chi tiết phiếu kiểm kê. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Người tạo được ghi theo người đang thao tác lúc lập phiếu; khi đọc chi tiết, tên hiển thị tra từ hồ sơ người dùng theo người tạo. Không phải người duyệt gần nhất, người phụ trách kho hay người sửa phiếu sau đó. Phân biệt tên người tạo với thời điểm tạo và người duyệt trong từng bước để đối soát; quyền hủy phiếu Mới tạo theo nhánh hủy dành cho chính người tạo.",
     "tags": [
       "phiếu kiểm kê",
       "dữ liệu nghiệp vụ"
@@ -36288,375 +36288,375 @@
     "id": "vi-4063",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin ngày hoàn thành phiếu không?",
-    "answerVi": "Có. Thông tin “Ngày hoàn thành phiếu” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày hoàn thành phiếu hỗ trợ có phải ngày cập nhật gần nhất của ticket không?",
+    "answerVi": "Không. Ngày hoàn thành là mốc ghi khi đóng phiếu hoặc chuyển đến trạng thái cuối theo luồng chuyển trạng thái; ngày cập nhật là mốc khác. Để đối soát thời gian xử lý, dùng ngày hoàn thành thực tế và ngày tạo, không lấy lần sửa gần nhất.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày hoàn thành phiếu thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục ngày hoàn thành phiếu không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin ngày hoàn thành phiếu không?",
+      "Tìm ngày hoàn thành phiếu thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4064",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin ngày kết thúc dự kiến không?",
-    "answerVi": "Có. Thông tin “ngày kết thúc dự kiến” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày kết thúc dự kiến trên chi tiết ticket được tính thế nào nếu có Chủ nhật ở giữa thời hạn SLA?",
+    "answerVi": "Với luồng tự tính hạn theo ưu tiên khi lập phiếu chưa điền hạn, CRM cộng số ngày SLA theo mức ưu tiên, bỏ qua Chủ nhật nhưng tính thứ Bảy và giữ giờ tạo. Ví dụ tạo thứ Sáu lúc 10 giờ, hạn 2 ngày theo cấu hình thì đến thứ Hai 10 giờ. Đây không phải ngày hoàn thành thực tế.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày kết thúc dự kiến thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục ngày kết thúc dự kiến không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin ngày kết thúc dự kiến không?",
+      "Tìm ngày kết thúc dự kiến thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4065",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin thời gian tiếp nhận không?",
-    "answerVi": "Có. Thông tin “thời gian tiếp nhận” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian tiếp nhận trong chi tiết yêu cầu hỗ trợ là giờ nhân viên nhận hay số phút họ đã chờ?",
+    "answerVi": "Đó là mốc ngày giờ ghi khi nhân viên tiếp nhận. Luồng tiếp nhận thủ công gán người nhận, thời điểm nhận và người thực hiện ban đầu. Muốn biết số phút đợi, lấy chênh lệch giữa thời gian tạo và thời gian tiếp nhận có thật; phiếu chưa có mốc nhận thì chưa xác định được thời lượng.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian tiếp nhận thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục thời gian tiếp nhận không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin thời gian tiếp nhận không?",
+      "Tìm thời gian tiếp nhận thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4066",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin danh sách người liên quan không?",
-    "answerVi": "Có. Thông tin “Danh sách người liên quan” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách người liên quan trong chi tiết yêu cầu hỗ trợ có phải danh sách người được gán thực hiện riêng cho phiếu không?",
+    "answerVi": "Không. Luồng truy xuất người liên quan lấy theo danh mục ticket và xét phạm vi khách hàng tương ứng. Người thực hiện là nhân viên được gán riêng của chính phiếu. Nhờ quản trị viên rà cấu hình danh mục và quyền xem khách nếu danh sách không phù hợp; không coi tên trong danh sách người liên quan là xác nhận đã nhận việc.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách người liên quan thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục danh sách người liên quan không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin danh sách người liên quan không?",
+      "Tìm danh sách người liên quan thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4067",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin logo Khách hàng không?",
-    "answerVi": "Có. Thông tin “Logo Khách hàng” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Logo Khách hàng hiện trong chi tiết yêu cầu hỗ trợ lấy từ ảnh của ticket hay hồ sơ khách được liên kết?",
+    "answerVi": "Lấy hình thu nhỏ logo hồ sơ khách hàng được liên kết với ticket, theo quyền dữ liệu tương ứng. Nó không phải ảnh đính kèm của vấn đề hỗ trợ hay ảnh riêng lưu theo từng ticket. Khi thiếu logo, đối chiếu hồ sơ khách, liên kết và quyền xem.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm logo Khách hàng thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục logo Khách hàng không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin logo Khách hàng không?",
+      "Tìm logo Khách hàng thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4068",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin nội dung phiếu không?",
-    "answerVi": "Có. Thông tin “Nội dung phiếu” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Nội dung phiếu trong chi tiết yêu cầu hỗ trợ là phần mô tả hay toàn bộ lịch sử trao đổi?",
+    "answerVi": "Nội dung phiếu là trường mô tả của ticket; người đủ quyền sửa phiếu có thể sửa trường nội dung theo luồng chỉnh sửa. Bình luận mới nhất và tệp đính kèm được truy xuất riêng, không mặc định gộp toàn bộ lịch sử hội thoại vào nội dung.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm nội dung phiếu thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục nội dung phiếu không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin nội dung phiếu không?",
+      "Tìm nội dung phiếu thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4069",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên Khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên Khách hàng” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đổi tên khách ở hồ sơ có ảnh hưởng tên khách hàng truy xuất trong chi tiết yêu cầu hỗ trợ cũ không?",
+    "answerVi": "Chi tiết ticket lấy tên của hồ sơ khách đang liên kết, không phải bản chụp tên lúc lập phiếu. Do đó tên hiện tại có thể khác tên trên chứng từ cũ. Nếu bị che hoặc trống, kiểm tra liên kết và quyền xem dữ liệu khách hàng; không kết luận khách bị xóa chỉ vì nhãn không hiện.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên Khách hàng thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên Khách hàng không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên Khách hàng không?",
+      "Tìm tên Khách hàng thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4070",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên danh mục ticket không?",
-    "answerVi": "Có. Thông tin “Tên danh mục ticket” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên danh mục ticket trong chi tiết yêu cầu hỗ trợ lấy tên nhóm hiện hành hay tiêu đề phiếu?",
+    "answerVi": "Tên danh mục lấy từ danh mục ticket đang gắn với phiếu; tiêu đề ticket là trường khác. Đổi tên danh mục có thể thay nhãn được truy xuất trên những phiếu liên kết, không có nghĩa tiêu đề hay nội dung ticket đã được sửa.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên danh mục ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên danh mục ticket không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên danh mục ticket không?",
+      "Tìm tên danh mục ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4071",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người kết thúc không?",
-    "answerVi": "Có. Thông tin “Tên người kết thúc” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người kết thúc trên chi tiết yêu cầu hỗ trợ lấy từ ai nếu người xử lý A còn người đóng phiếu là B?",
+    "answerVi": "Tên người kết thúc tra từ nhân viên đã được ghi là người đóng hoặc người chuyển phiếu đến trạng thái cuối, không lấy tên người thực hiện. Nếu B thực hiện thao tác hoàn thành thành công thì ô người kết thúc là B theo hồ sơ nhân viên hiện hành; A vẫn có thể là người thực hiện.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người kết thúc thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên người kết thúc không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người kết thúc không?",
+      "Tìm tên người kết thúc thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4072",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người thực hiện không?",
-    "answerVi": "Có. Thông tin “Tên người thực hiện” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người thực hiện trên chi tiết yêu cầu hỗ trợ dùng nhân viên hiện tại hay người tạo ban đầu của ticket?",
+    "answerVi": "Tên người thực hiện lấy từ nhân viên đang được gán xử lý ticket. Sau bàn giao, tên có thể là người mới, không phải người lập hay toàn bộ người từng tham gia. Để rà lịch sử bàn giao, xem lịch sử phiếu, không lấy riêng ô tên hiện tại làm bằng chứng.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người thực hiện thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên người thực hiện không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người thực hiện không?",
+      "Tìm tên người thực hiện thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4073",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người tiếp nhận không?",
-    "answerVi": "Có. Thông tin “Tên người tiếp nhận” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tiếp nhận trên chi tiết yêu cầu hỗ trợ được lấy từ hồ sơ nhân viên hay nhập chữ riêng trên từng phiếu?",
+    "answerVi": "Tên này được tra bằng người tiếp nhận đã ghi trên ticket, từ thông tin nhân viên hiện tại; không phải tên tự nhập riêng của phiếu. Nếu chưa tiếp nhận thì chưa có người nhận để tra tên. Người đang thực hiện có thể khác người tiếp nhận; đối chiếu hai trường riêng.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tiếp nhận thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên người tiếp nhận không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người tiếp nhận không?",
+      "Tìm tên người tiếp nhận thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4074",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người tạo ticket không?",
-    "answerVi": "Có. Thông tin “Tên người tạo ticket” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tạo ticket trong chi tiết yêu cầu hỗ trợ có luôn là tên nhân viên CRM không?",
+    "answerVi": "Không. Ticket do nhân viên lập lấy tên từ hồ sơ nhân viên tạo; với ticket do khách tạo, tên hiển thị lấy từ người liên hệ gắn phiếu. Tên người tạo không mặc nhiên là người tiếp nhận hoặc người xử lý.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tạo ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên người tạo ticket không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên người tạo ticket không?",
+      "Tìm tên người tạo ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4075",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên trạng thái ticket không?",
-    "answerVi": "Có. Thông tin “Tên trạng thái ticket” thuộc dữ liệu chi tiết yêu cầu hỗ trợ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên trạng thái ticket trên chi tiết yêu cầu hỗ trợ có phải nhãn cố định gồm Mới và Hoàn thành không?",
+    "answerVi": "Không nên mặc định danh sách cứng. Tên trạng thái được tra từ trạng thái đang gắn ticket trong danh mục trạng thái. Cần xác định trạng thái cuối theo cấu hình khi đối soát luồng chuyển trạng thái hoàn thành; tên nhãn không thay cho ngày hoàn thành.",
     "tags": [
       "yêu cầu hỗ trợ",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên trạng thái ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?",
-      "Dữ liệu chi tiết yêu cầu hỗ trợ có hỗ trợ đọc mục tên trạng thái ticket không?"
+      "Tra dữ liệu chi tiết yêu cầu hỗ trợ có thông tin tên trạng thái ticket không?",
+      "Tìm tên trạng thái ticket thì có tra được trong dữ liệu chi tiết yêu cầu hỗ trợ không?"
     ]
   },
   {
     "id": "vi-4076",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã báo giá không?",
-    "answerVi": "Có. Thông tin “Mã báo giá” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã báo giá trong chi tiết đơn bán là mã của chính đơn bán hay mã chứng từ nguồn?",
+    "answerVi": "Là mã báo giá liên kết, được tra từ báo giá khi đơn có liên kết nguồn tương ứng. Mã đơn bán là trường khác; đơn không liên kết báo giá không tự có mã báo giá. Khi có quyền xem chứng từ và cần đối chiếu, mở phần báo giá nguồn của đơn.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục mã báo giá không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã báo giá không?",
+      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4077",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã số thuế của khách hàng không?",
-    "answerVi": "Có. Thông tin “Mã số thuế của khách hàng” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã số thuế của khách trong dữ liệu chi tiết đơn bán lấy từ bản chụp trên đơn hay hồ sơ hiện tại?",
+    "answerVi": "Luồng tra cứu mã số thuế lấy từ hồ sơ khách hàng liên kết tại thời điểm đọc, bỏ khoảng trắng ở hai đầu và để trống nếu không có giá trị. Không coi mã này là bản chụp cố định trên chứng từ thuế; đối chiếu hóa đơn đã phát hành riêng và tuân thủ quyền dữ liệu phù hợp.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã số thuế của khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục mã số thuế của khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã số thuế của khách hàng không?",
+      "Tìm mã số thuế của khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4078",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã vận đơn của đối tác vận chuyển không?",
-    "answerVi": "Có. Thông tin “Mã vận đơn của đối tác vận chuyển” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã vận đơn của đối tác trong chi tiết đơn bán có phải mã do Getfly tạo để định danh đơn bán không?",
+    "answerVi": "Không. Mã vận đơn là mã theo dõi giao nhận gắn với đối tác vận chuyển; mã đơn bán nhận diện chứng từ CRM. Để đối chiếu dùng cả đối tác và mã vận đơn đang lưu trên đơn, không gửi lại hoặc tạo mới chỉ vì mã hai hệ thống khác nhau.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục mã vận đơn của đối tác vận chuyển không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã vận đơn của đối tác vận chuyển không?",
+      "Tìm mã vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4079",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã đơn hàng bán không?",
-    "answerVi": "Có. Thông tin “Mã đơn hàng bán” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã đơn bán nhập thủ công có thể trùng với mã của một đơn mua còn hiệu lực không?",
+    "answerVi": "Không theo kiểm tra mã đơn bán thông thường. Khi mã có giá trị, CRM tìm mã trùng trên tập đơn còn hiệu lực, không chỉ đơn bán; khi cập nhật loại trừ chính đơn đang sửa. Do đó mã đã dùng ở đơn mua khác còn hiệu lực cũng cần chọn mã khác.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã đơn hàng bán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục mã đơn hàng bán không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin mã đơn hàng bán không?",
+      "Tìm mã đơn hàng bán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4080",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin ngày đặt hàng không?",
-    "answerVi": "Có. Thông tin “Ngày đặt hàng” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày đặt hàng ở chi tiết đơn bán có phải thời điểm đơn được nhập vào CRM không?",
+    "answerVi": "Không. Ngày đặt hàng là trường ngày nghiệp vụ trên đơn và được hiển thị riêng; ngày tạo bản ghi là mốc khác. Bộ thống kê có nhánh lọc theo ngày đặt hàng, nên đơn nhập muộn có thể thuộc ngày đặt trước. Chọn mốc ngày đúng với báo cáo muốn đối chiếu.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày đặt hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục ngày đặt hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin ngày đặt hàng không?",
+      "Tìm ngày đặt hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4081",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin phí thực tế cần thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí thực tế cần thanh toán” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Phí thực tế cần thanh toán trong dữ liệu chi tiết đơn bán có phải chỉ phí vận chuyển hay tổng số tiền phải trả?",
+    "answerVi": "Đây là tổng giá trị thực của đơn, không phải riêng phí vận chuyển và không phải số tiền còn thiếu. Với tiền hàng sau tính dòng 1.000.000, phí vận chuyển 50.000, lắp đặt 20.000, VAT cấp đơn 100.000 và giảm giá cấp đơn 30.000 thì tổng thực là 1.140.000 đồng, trước sai khác làm tròn theo cấu hình. Số còn phải thu được tính riêng sau thanh toán.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phí thực tế cần thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục phí thực tế cần thanh toán không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin phí thực tế cần thanh toán không?",
+      "Tìm phí thực tế cần thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4082",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin phí đã thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí đã thanh toán” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Phí đã thanh toán trong dữ liệu chi tiết đơn bán lấy số tiền từ lịch sử giao dịch hay chỉ các kỳ đã đánh dấu Đã trả?",
+    "answerVi": "Là tổng đã thanh toán của đơn. Khi tính lại, CRM cộng các khoản hợp lệ đã ghi, kể cả điều chỉnh hoàn tiền theo dấu của khoản. Nếu tắt Quỹ, hệ thống còn cộng phần tiền của các kỳ hợp lệ đánh dấu Đã thanh toán nhưng chưa gắn giao dịch; nếu bật Quỹ không cộng phần dự phòng này. Đối chiếu lịch sử và liên kết kỳ, không cộng kỳ đã có giao dịch hai lần.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phí đã thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục phí đã thanh toán không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin phí đã thanh toán không?",
+      "Tìm phí đã thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4083",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin trạng thái vận đơn của đối tác vận chuyển không?",
-    "answerVi": "Có. Thông tin “Trạng thái vận đơn của đối tác vận chuyển” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trạng thái vận đơn đối tác trong chi tiết đơn bán có được hiển thị giống nhau cho tất cả hãng giao nhận không?",
+    "answerVi": "Không. Tên trạng thái được đối chiếu theo hãng vận chuyển và trạng thái vận đơn đã ghi. Khi chưa có trạng thái, hệ thống có thể dùng nhãn mặc định theo hãng; nếu mã trạng thái không khớp danh mục hãng, tên có thể trống. Đây là trạng thái giao nhận, không đồng nghĩa trạng thái duyệt hoặc thanh toán đơn CRM.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm trạng thái vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục trạng thái vận đơn của đối tác vận chuyển không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin trạng thái vận đơn của đối tác vận chuyển không?",
+      "Tìm trạng thái vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4084",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách hàng hiện trên chi tiết đơn bán là tên lưu trên đơn hay bắt buộc luôn là tên hồ sơ mới nhất?",
+    "answerVi": "Chi tiết đơn bán chuẩn hiển thị tên lưu trên chứng từ và liên kết tới hồ sơ khách nếu có. Luồng lập/chỉnh đơn có thể điền tên đó từ khách liên kết, nhưng hệ thống còn có dữ liệu tham chiếu tên khách hiện tại riêng. Đơn không có khách liên kết hiển thị khách lẻ. Đối chiếu đúng nguồn tên khi khách đã đổi tên, và kiểm tra quyền xem nếu bị che.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4085",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin tên liên hệ khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên liên hệ khách hàng” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên liên hệ khách hàng trong chi tiết đơn bán được điền thế nào khi không chọn người liên hệ riêng lúc lập đơn?",
+    "answerVi": "Luồng điền thông tin đơn từ khách dùng tên, điện thoại của liên hệ được chọn hợp lệ; nếu chưa chọn liên hệ thì lấy liên hệ gần nhất đã lưu của hồ sơ khách. Chi tiết đơn hiển thị tên liên hệ lưu trên đơn ở mục người nhận, khác với tên khách hàng và không mặc nhiên là người mua thực tế. Nếu thiếu hoặc bị che, xác minh dữ liệu và quyền trước khi giao.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên liên hệ khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục tên liên hệ khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin tên liên hệ khách hàng không?",
+      "Tìm tên liên hệ khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4086",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin áp dụng chiết khấu sau thuế không?",
-    "answerVi": "Có. Thông tin “Áp dụng chiết khấu sau thuế” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi bật áp dụng chiết khấu sau thuế trên đơn bán và nhập chiết khấu bằng tiền cố định, VAT cấp đơn thay đổi thế nào?",
+    "answerVi": "Khi bật chiết khấu sau thuế, VAT cấp đơn được tính trên tiền hàng sau tính dòng cộng phí vận chuyển thuộc cơ sở tính thuế, trước trừ chiết khấu cấp đơn. Nếu nhập mức giảm cố định (tỷ lệ 0), giữ số tiền giảm đó. Ví dụ tiền hàng 1.000.000, VAT 10%, giảm cố định 100.000, không phụ phí thì VAT 100.000 và tổng 1.000.000; nếu giảm trước VAT, VAT 90.000 và tổng 990.000.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm áp dụng chiết khấu sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục áp dụng chiết khấu sau thuế không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin áp dụng chiết khấu sau thuế không?",
+      "Tìm áp dụng chiết khấu sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4087",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng bán có thông tin áp dụng phí dịch vụ sau thuế không?",
-    "answerVi": "Có. Thông tin “Áp dụng phí dịch vụ sau thuế” thuộc dữ liệu chi tiết đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi bật áp dụng phí dịch vụ sau thuế trên đơn bán thì phí vận chuyển còn làm tăng cơ sở tính VAT cấp đơn không?",
+    "answerVi": "Không theo công thức này: phí vận chuyển vẫn cộng vào tổng thực nhưng không cộng vào cơ sở tính VAT hoặc chiết khấu cấp đơn nếu chọn tính sau thuế. Ví dụ tiền hàng 1.000.000, cước 100.000, VAT 10%, không giảm hay lắp đặt thì tổng khi cước sau VAT là 1.200.000; trước VAT là 1.210.000. Cấu hình phí lắp đặt được xét riêng.",
     "tags": [
       "đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm áp dụng phí dịch vụ sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng bán không?",
-      "Dữ liệu chi tiết đơn hàng bán có hỗ trợ đọc mục áp dụng phí dịch vụ sau thuế không?"
+      "Tra dữ liệu chi tiết đơn hàng bán có thông tin áp dụng phí dịch vụ sau thuế không?",
+      "Tìm áp dụng phí dịch vụ sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng bán không?"
     ]
   },
   {
@@ -36933,150 +36933,150 @@
     "id": "vi-4106",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin cách khắc phục lỗi không?",
-    "answerVi": "Có. Thông tin “Cách khắc phục lỗi” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mục Cách khắc phục lỗi trên phiếu bảo hành khác Ghi chú và trạng thái đã xử lý như thế nào?",
+    "answerVi": "Cách khắc phục lỗi là nội dung nhập tự do của phiếu, hiển thị riêng với Ghi chú; nếu chưa nhập, chi tiết báo chưa cập nhật. Không chứng minh phiếu đã xử lý xong vì trạng thái được kiểm soát riêng. Khi ghi nội dung, tránh thêm dữ liệu khách nhạy cảm không cần thiết.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm cách khắc phục lỗi thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục cách khắc phục lỗi không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin cách khắc phục lỗi không?",
+      "Tìm cách khắc phục lỗi thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4107",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin danh sách Attachment không?",
-    "answerVi": "Có. Thông tin “Danh sách Attachment” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách tệp đính kèm của phiếu bảo hành lấy tài liệu nào và có tự bảo mật nội dung tệp không?",
+    "answerVi": "Chi tiết phiếu bảo hành có Tài liệu liên quan, hiển thị những tệp đính kèm còn hợp lệ gắn với phiếu; nếu chưa có thì rỗng. Để xem chi tiết cần quyền/phạm vi phiếu phù hợp. Không coi quyền xem phiếu là quyền chuyển tiếp mọi tài liệu, hay nội dung tệp tự che dữ liệu khách. Cần bảo vệ tài liệu theo quyền riêng.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách Attachment thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục danh sách Attachment không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin danh sách Attachment không?",
+      "Tìm danh sách Attachment thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4108",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin kiểu trả hàng không?",
-    "answerVi": "Có. Thông tin “Kiểu trả hàng” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Kiểu trả hàng trên chi tiết phiếu bảo hành là trạng thái hay mô tả hình thức trả?",
+    "answerVi": "Hình thức trả hàng là ô văn bản mô tả cách trả cho khách, không phải trạng thái phiếu. Điền hình thức trả hàng không tự chuyển sang Đã trả hàng; kiểm tra trạng thái và giao nhận riêng.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm kiểu trả hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục kiểu trả hàng không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin kiểu trả hàng không?",
+      "Tìm kiểu trả hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4109",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin lý do khác không?",
-    "answerVi": "Có. Thông tin “Lý do khác” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết phiếu bảo hành sẽ hiện Lý do khác khi nào?",
+    "answerVi": "Màn lập/sửa phiếu: chọn Lý do khác sẽ hiện ô nhập mô tả; chọn lý do danh mục sẽ xóa nội dung khác trong màn này. Chi tiết hiển thị tên lý do danh mục nếu đã chọn, nếu không hiển thị Lý do khác. Không nhầm với Cách khắc phục lỗi.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm lý do khác thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục lý do khác không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin lý do khác không?",
+      "Tìm lý do khác thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4110",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin ngày tiếp nhận không?",
-    "answerVi": "Có. Thông tin “Ngày tiếp nhận” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày tiếp nhận trên chi tiết phiếu bảo hành có tự lấy lúc nhân viên bấm nhận phiếu không?",
+    "answerVi": "Ngày tiếp nhận là trường ngày do người lập/sửa nhập và được hiển thị chi tiết. Khác thời gian tạo và trạng thái tiếp nhận. Luồng Nhận phiếu đổi trạng thái Mới nhận và ghi người nhận; không thấy tự ghi ngày tiếp nhận ở thao tác đó. Đối soát trường ngày với trạng thái riêng.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày tiếp nhận thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục ngày tiếp nhận không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin ngày tiếp nhận không?",
+      "Tìm ngày tiếp nhận thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4111",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin ngày trả hàng không?",
-    "answerVi": "Có. Thông tin “Ngày trả hàng” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày trả hàng trên phiếu bảo hành có tự đổi khi chuyển trạng thái Đã trả hàng không?",
+    "answerVi": "Ngày trả hàng được lưu và hiển thị riêng. Đổi trạng thái sang Đã trả hàng ở luồng đã rà chỉ xử lý trạng thái, không mặc định cập nhật ngày này. Ngày đã có không chứng minh khách đã nhận hàng hoặc phiếu đã hoàn thành.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày trả hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục ngày trả hàng không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin ngày trả hàng không?",
+      "Tìm ngày trả hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4112",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin quyền thao tác không?",
-    "answerVi": "Có. Thông tin “Quyền thao tác” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Quyền thao tác hiển thị trên chi tiết phiếu bảo hành được tính theo điều kiện nào?",
+    "answerVi": "Chi tiết tính khả năng thêm, sửa, nhận, hủy, xóa, chuyển trạng thái, cập nhật linh kiện theo người dùng và từng phiếu. Ví dụ nhận phiếu cần trạng thái Mới nhập, người thao tác thuộc phòng tiếp nhận và có quyền tương ứng; cập nhật linh kiện cần đúng người nhận và phiếu không ở Mới nhập/Hủy. Không suy quyền xem phiếu thành quyền mọi thao tác.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm quyền thao tác thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục quyền thao tác không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin quyền thao tác không?",
+      "Tìm quyền thao tác thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4113",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin sản phẩm bảo hành không?",
-    "answerVi": "Có. Thông tin “Sản phẩm bảo hành” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách sản phẩm trên chi tiết phiếu bảo hành gồm gì, có phải cả linh kiện thay thế không?",
+    "answerVi": "Danh sách sản phẩm gồm mã, tên, mô tả, đơn vị, số lượng, chi phí bảo hành từng dòng; linh kiện thay thế là danh sách riêng. Tạo phiếu yêu cầu dòng hợp lệ và chặn sản phẩm khóa; khi sửa phân biệt sản phẩm khóa đã có với mới thêm. Không coi bảng sản phẩm là phiếu xuất kho.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm sản phẩm bảo hành thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục sản phẩm bảo hành không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin sản phẩm bảo hành không?",
+      "Tìm sản phẩm bảo hành thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4114",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách và thông tin liên hệ trên chi tiết phiếu bảo hành có chịu bảo mật thông tin khách hàng không?",
+    "answerVi": "Chi tiết hiển thị tên khách liên kết và liên kết đến hồ sơ khách. Khi đọc tên, địa chỉ, số điện thoại, email của khách trên phiếu, nhánh đã rà còn áp quy tắc bảo vệ trường tương ứng của khách theo quyền người dùng. Xem phiếu bảo hành không đồng nghĩa được đọc nhạy cảm hay mở hồ sơ. Chưa xác minh nhất quán mọi mẫu in hoặc file xuất.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
     "id": "vi-4115",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu bảo hành có thông tin tổng chi phí bảo hành không?",
-    "answerVi": "Có. Thông tin “Tổng chi phí bảo hành” thuộc dữ liệu chi tiết phiếu bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tổng chi phí bảo hành trên chi tiết phiếu lấy từ giá nào và có gồm linh kiện không?",
+    "answerVi": "Tổng chi phí được tính lại khi tạo/sửa bằng tổng (chi phí bảo hành mỗi đơn vị × số lượng) của các dòng sản phẩm nhận bảo hành. Ví dụ 2 sản phẩm 50.000/chiếc và một sản phẩm 20.000 cho tổng 120.000. Linh kiện thay thế là danh sách riêng, không tự cộng vào công thức này; tổng chi phí không phải tiền đã thu hoặc phiếu chi.",
     "tags": [
       "phiếu bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tổng chi phí bảo hành thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?",
-      "Dữ liệu chi tiết phiếu bảo hành có hỗ trợ đọc mục tổng chi phí bảo hành không?"
+      "Tra dữ liệu chi tiết phiếu bảo hành có thông tin tổng chi phí bảo hành không?",
+      "Tìm tổng chi phí bảo hành thì có tra được trong dữ liệu chi tiết phiếu bảo hành không?"
     ]
   },
   {
@@ -37323,60 +37323,60 @@
     "id": "vi-4132",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phòng ban có thông tin là phòng ban quản lý hay không không?",
-    "answerVi": "Có. Thông tin “Là phòng ban quản lý hay không” thuộc dữ liệu chi tiết phòng ban. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Cờ Phòng ban quản lý trong chi tiết phòng ban có thay thế quyền xem khách hàng không?",
+    "answerVi": "Chi tiết có cờ Phòng ban quản lý, khác với người quản lý phòng ban hoặc nhóm quyền. Chưa thấy cờ này tự cấp quyền xem khách hàng trong nhánh hồ sơ đã rà; phạm vi theo phòng ban dựa vào quyền, cơ cấu và người phụ trách. Không coi thuộc tính đó là quyền quản lý tất cả dữ liệu.",
     "tags": [
       "phòng ban",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm là phòng ban quản lý hay không thì có tra được trong dữ liệu chi tiết phòng ban không?",
-      "Dữ liệu chi tiết phòng ban có hỗ trợ đọc mục là phòng ban quản lý hay không không?"
+      "Tra dữ liệu chi tiết phòng ban có thông tin là phòng ban quản lý hay không không?",
+      "Tìm là phòng ban quản lý hay không thì có tra được trong dữ liệu chi tiết phòng ban không?"
     ]
   },
   {
     "id": "vi-4133",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phòng ban có thông tin phòng ban cha không?",
-    "answerVi": "Có. Thông tin “Phòng ban cha” thuộc dữ liệu chi tiết phòng ban. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Phòng ban cha trên chi tiết phòng ban có ý nghĩa gì khi di chuyển nhánh tổ chức?",
+    "answerVi": "Phòng ban cha là cấp trực tiếp trong sơ đồ tổ chức và bắt buộc khi tạo mới. Khi đổi cha, hệ thống không cho chọn chính phòng đó hoặc một phòng con để tránh vòng lặp. Thay đổi hợp lệ cập nhật nhánh phòng ban và cơ cấu công ty; phạm vi người dùng theo phòng ban có thể đổi theo cấu trúc mới.",
     "tags": [
       "phòng ban",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phòng ban cha thì có tra được trong dữ liệu chi tiết phòng ban không?",
-      "Dữ liệu chi tiết phòng ban có hỗ trợ đọc mục phòng ban cha không?"
+      "Tra dữ liệu chi tiết phòng ban có thông tin phòng ban cha không?",
+      "Tìm phòng ban cha thì có tra được trong dữ liệu chi tiết phòng ban không?"
     ]
   },
   {
     "id": "vi-4134",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phòng ban có thông tin phòng ban công ty không?",
-    "answerVi": "Có. Thông tin “Phòng ban công ty” thuộc dữ liệu chi tiết phòng ban. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thông tin phòng ban công ty trong chi tiết có phải phòng ban cha không?",
+    "answerVi": "Chi tiết có thuộc tính phòng ban công ty riêng, có thể chưa có giá trị; không nên nhầm với phòng ban cha. Chưa đủ căn cứ xác minh toàn bộ nghiệp vụ của trường hoặc tác động riêng tới chia sẻ khách hàng. Cần đối chiếu cơ cấu công ty và quyền hiện hành.",
     "tags": [
       "phòng ban",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phòng ban công ty thì có tra được trong dữ liệu chi tiết phòng ban không?",
-      "Dữ liệu chi tiết phòng ban có hỗ trợ đọc mục phòng ban công ty không?"
+      "Tra dữ liệu chi tiết phòng ban có thông tin phòng ban công ty không?",
+      "Tìm phòng ban công ty thì có tra được trong dữ liệu chi tiết phòng ban không?"
     ]
   },
   {
     "id": "vi-4135",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phòng ban có thông tin tên phòng ban không?",
-    "answerVi": "Có. Thông tin “Tên phòng ban” thuộc dữ liệu chi tiết phòng ban. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên phòng ban trong chi tiết có được trùng với phòng khác và đổi tên có cập nhật nhân viên không?",
+    "answerVi": "Tên phòng ban là tên hiển thị và bắt buộc khi tạo. Không cho tạo/đổi sang tên đã tồn tại của phòng ban còn hiệu lực. Khi đổi tên hợp lệ, hệ thống cập nhật tên phòng ban trên thông tin người dùng thuộc phòng đó. Đổi tên không đồng nghĩa đổi phòng ban cha hoặc nhóm quyền.",
     "tags": [
       "phòng ban",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên phòng ban thì có tra được trong dữ liệu chi tiết phòng ban không?",
-      "Dữ liệu chi tiết phòng ban có hỗ trợ đọc mục tên phòng ban không?"
+      "Tra dữ liệu chi tiết phòng ban có thông tin tên phòng ban không?",
+      "Tìm tên phòng ban thì có tra được trong dữ liệu chi tiết phòng ban không?"
     ]
   },
   {
@@ -38343,315 +38343,315 @@
     "id": "vi-4200",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin hình thức thanh toán hợp đồng không?",
-    "answerVi": "Có. Thông tin “Hình thức thanh toán hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Hình thức thanh toán của hợp đồng mua lưu như thế nào, có phải lịch thanh toán nhiều kỳ không?",
+    "answerVi": "Hình thức thanh toán là lựa chọn trong danh mục hình thức thanh toán hợp đồng, hiển thị tên tương ứng tại Thông tin hợp đồng và bắt buộc chọn khi lập hợp đồng mua. Danh sách kỳ thanh toán là mục riêng ghi các đợt, tỷ lệ và số tiền dự kiến. Chọn hình thức thanh toán không tự tạo các kỳ hoặc ghi nhận đã trả tiền nhà cung cấp.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm hình thức thanh toán hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục hình thức thanh toán hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin hình thức thanh toán hợp đồng không?",
+      "Tìm hình thức thanh toán hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4201",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin cấu hình tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Cấu hình tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi cấu hình tự động gia hạn hợp đồng mua để tạo hợp đồng mới, có mang theo thiết lập tự động cũ không?",
+    "answerVi": "Có tùy lựa chọn dùng thiết lập tự động cũ. Cấu hình gia hạn có phương án thay thời gian hoặc tạo hợp đồng mới; ở nhánh tạo mới, chỉ khi bật dùng thiết lập cũ mới đưa theo các công tắc và nội dung gia hạn, tự tạo đơn, nhắc hết hạn, SMS và email mới. Đây là kế thừa cấu hình, không có nghĩa các hành động đã chạy hay hợp đồng mới được duyệt sẵn. Đối chiếu cài đặt của bản mới sau gia hạn.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm cấu hình tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục cấu hình tự động gia hạn hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin cấu hình tự động gia hạn hợp đồng không?",
+      "Tìm cấu hình tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4202",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin cấu hình tự động tạo đơn hàng không?",
-    "answerVi": "Có. Thông tin “Cấu hình tự động tạo đơn hàng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Cấu hình tự tạo đơn hàng hợp đồng mua theo lúc duyệt và ngày hết hạn có cho cùng người phụ trách đơn không?",
+    "answerVi": "Không mặc định. Tự tạo đơn khi duyệt hợp đồng mua thành công có công tắc và mốc Khi hợp đồng được duyệt, đơn giao người đã duyệt. Nhánh tự tạo khi hết hạn cần bật mốc ngày hết hạn, đúng ngày và hợp đồng đủ điều kiện chạy tự động; đơn lấy người tạo hợp đồng làm người phụ trách. Cách lấy dòng tiền cũng không giống hệt giữa hai nhánh. Hãy mở đúng đơn mua liên quan để kiểm tra, không suy có cấu hình là đơn đã sinh.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm cấu hình tự động tạo đơn hàng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục cấu hình tự động tạo đơn hàng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin cấu hình tự động tạo đơn hàng không?",
+      "Tìm cấu hình tự động tạo đơn hàng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4203",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách kỳ thanh toán không?",
-    "answerVi": "Có. Thông tin “Danh sách kỳ thanh toán” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Sửa tổng tiền hợp đồng mua từ 10 triệu lên 12 triệu nhưng giữ kỳ thanh toán 30% thì số tiền kỳ đổi thế nào?",
+    "answerVi": "Tiền của kỳ thanh toán hợp đồng mua được tính bằng Tổng tiền thanh toán của hợp đồng nhân tỷ lệ kỳ chia 100. Khi sửa tổng tiền, ngay cả không sửa danh sách kỳ, luồng tính lại lấy các kỳ còn hiệu lực và cập nhật số tiền theo tỷ lệ cũ. Ví dụ 12 triệu × 30% = 3,6 triệu thay vì 3 triệu. Kỳ thanh toán này là kế hoạch, không phải bằng chứng chi tiền.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách kỳ thanh toán thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục danh sách kỳ thanh toán không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách kỳ thanh toán không?",
+      "Tìm danh sách kỳ thanh toán thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4204",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách người liên quan không?",
-    "answerVi": "Có. Thông tin “Danh sách người liên quan” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách người liên quan hợp đồng mua có giống toàn bộ người xem được hợp đồng không?",
+    "answerVi": "Không. Danh sách người có thể truy cập trên chi tiết được lấy theo quyền xem hợp đồng, đồng thời phân biệt người thực sự được thêm liên quan. Một người có quyền xem theo phạm vi khác có thể xuất hiện mà không mang dấu người liên quan. Danh sách người tham gia có tỷ lệ trên hợp đồng cũng là dữ liệu riêng. Kiểm tra quyền thao tác cụ thể; được xem không đồng nghĩa được duyệt.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách người liên quan thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục danh sách người liên quan không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách người liên quan không?",
+      "Tìm danh sách người liên quan thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4205",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách sản phẩm không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách sản phẩm của hợp đồng mua có tính số lượng theo tổng các biến thể đã chọn không?",
+    "answerVi": "Có. Danh sách chi tiết dùng các dòng sản phẩm hợp lệ của hợp đồng mua. Với sản phẩm có biến thể, số lượng dòng bằng tổng số lượng các biến thể; ví dụ 2 áo xanh và 3 áo đỏ thành 5 áo. Thành tiền dòng tính theo số lượng, đơn giá, chiết khấu và thuế trên dòng; không phải lượng nhập kho thực tế. Khi sửa hợp đồng, rà các biến thể và số lượng trước khi đối soát giá trị hợp đồng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách sản phẩm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục danh sách sản phẩm không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách sản phẩm không?",
+      "Tìm danh sách sản phẩm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4206",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Danh sách tệp đính kèm” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tài liệu liên quan của hợp đồng mua có hiện những tệp đã bị xóa khỏi hợp đồng không?",
+    "answerVi": "Mục Tài liệu liên quan hiển thị danh sách tệp đính kèm còn hợp lệ của chính hợp đồng. Luồng lưu thêm tệp được tải lên và xử lý các tệp được yêu cầu xóa riêng. Vì vậy tệp đã xóa không thuộc danh sách hợp lệ, và tệp nằm trong riêng cấu hình email nhắc hạn không nên coi đương nhiên là tài liệu đính kèm của hợp đồng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách tệp đính kèm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục danh sách tệp đính kèm không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách tệp đính kèm không?",
+      "Tìm danh sách tệp đính kèm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4207",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách điều khoản không?",
-    "answerVi": "Có. Thông tin “Danh sách điều khoản” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách điều khoản hợp đồng mua được lấy từ đâu và có phải các kỳ thanh toán không?",
+    "answerVi": "Chi tiết Điều khoản lấy các điều khoản còn hợp lệ của chính hợp đồng, hiển thị nội dung điều khoản được lưu; không lấy từ kỳ thanh toán hoặc đơn mua. Khi cập nhật danh sách điều khoản, lưu các mục nội dung thuộc hợp đồng; kỳ thanh toán vẫn được quản lý ở mục riêng. Nhập điều khoản thanh toán bằng chữ không tự thiết lập lịch kỳ thanh toán.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách điều khoản thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục danh sách điều khoản không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin danh sách điều khoản không?",
+      "Tìm danh sách điều khoản thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4208",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin giá trị thực hiện không?",
-    "answerVi": "Có. Thông tin “Giá trị thực hiện” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Giá trị thực hiện của hợp đồng mua có phải tổng tiền đã trả nhà cung cấp tự tính từ đơn mua không?",
+    "answerVi": "Không. Giá trị thực hiện là trường tiền riêng có thể nhập ở thông tin hợp đồng; chi tiết đọc và hiển thị giá trị đó. Tổng tiền thanh toán hợp đồng được tính từ dòng hàng, chiết khấu, thuế và các khoản phí; số đã thanh toán, còn lại trên các đơn mua là nhóm khác. Không dùng Giá trị thực hiện thay cho số đã chi hoặc công nợ nhà cung cấp.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm giá trị thực hiện thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục giá trị thực hiện không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin giá trị thực hiện không?",
+      "Tìm giá trị thực hiện thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4209",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin loại gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Loại gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Loại hợp đồng mua Mới, Gia hạn và Phụ lục khác gì loại tự gia hạn hợp đồng?",
+    "answerVi": "Loại hợp đồng có ba lựa chọn Mới, Gia hạn, Phụ lục. Cài đặt tự động gia hạn lại có phương án thay thời gian hoặc tạo hợp đồng mới. Khi một hợp đồng loại Gia hạn có hợp đồng gốc được duyệt thành công, luồng sẽ cập nhật hợp đồng gốc sang Đã gia hạn nếu tìm được hợp đồng gốc. Không xem bản hợp đồng mới do cấu hình tự động tạo là đương nhiên mang loại Gia hạn; nhánh tự tạo đã rà đặt loại Mới.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm loại gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục loại gia hạn hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin loại gia hạn hợp đồng không?",
+      "Tìm loại gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4210",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin loại sử dụng hợp đồng không?",
-    "answerVi": "Có. Thông tin “Loại sử dụng hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Loại sử dụng một lần hoặc nhiều lần của hợp đồng mua ảnh hưởng thế nào đến lịch tự động?",
+    "answerVi": "Loại sử dụng là lựa chọn Một lần hoặc Nhiều lần. Trong lịch tự động của hợp đồng mua đã đối chiếu, hệ thống chỉ chọn hợp đồng còn hợp lệ, đã duyệt, loại Nhiều lần, nhà cung cấp hợp lệ và các điều kiện kỳ hết hạn/liên kết phù hợp. Vì vậy hợp đồng dùng một lần không nằm trong tập lịch này. Điều đó không chứng minh mọi thao tác lập đơn thủ công đều giới hạn đúng một đơn.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm loại sử dụng hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục loại sử dụng hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin loại sử dụng hợp đồng không?",
+      "Tìm loại sử dụng hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4211",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã báo giá không?",
-    "answerVi": "Có. Thông tin “Mã báo giá” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết hợp đồng mua có dòng Báo giá nhưng khi tạo hoặc sửa không chọn được báo giá liên kết, có phải thiếu quyền không?",
+    "answerVi": "Không mặc định do quyền. Màn chi tiết dùng chung vẫn có dòng mã báo giá nếu bản ghi có liên kết, nhưng form hợp đồng mua không mở ô chọn Báo giá như hợp đồng bán. Luồng tạo và sửa hợp đồng mua đã rà cũng không lưu liên kết báo giá gửi kèm theo cách tạo/sửa thông thường. Không suy chỉ vì có trường hiển thị thì hợp đồng mua hỗ trợ quy trình tạo từ báo giá tương tự hợp đồng bán.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục mã báo giá không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã báo giá không?",
+      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4212",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã hợp đồng không?",
-    "answerVi": "Có. Thông tin “Mã hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tạo hợp đồng mua mà để trống mã hợp đồng, hệ thống lấy ngày nào nếu dùng thiết lập sinh mã theo ngày?",
+    "answerVi": "Khi mã hợp đồng mua còn trống lúc lưu, hệ thống sinh mã theo thiết lập mã hợp đồng đang dùng, truyền ngày bắt đầu có hiệu lực cho cách sinh có yếu tố ngày. Nếu không lấy được mã từ thiết lập, sử dụng mã mặc định và kiểm tra tránh trùng. Mã hợp đồng không phải Số hợp đồng người dùng nhập; không suy sửa ngày hiệu lực sẽ đổi mã đã có.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục mã hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã hợp đồng không?",
+      "Tìm mã hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4213",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã hợp đồng gốc không?",
-    "answerVi": "Có. Thông tin “Mã hợp đồng gốc” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã hợp đồng gốc của hợp đồng mua là mã nào, có được chọn hợp đồng gốc chưa duyệt không?",
+    "answerVi": "Mã hợp đồng gốc đọc từ hợp đồng mua được liên kết làm gốc, không phải mã của hợp đồng đang mở. Khi thay đổi liên kết, hệ thống yêu cầu gốc cùng loại, còn hợp lệ, Đã duyệt và không được trỏ về chính hợp đồng đang sửa. Nếu hợp đồng con loại Gia hạn duyệt thành công, gốc có thể được chuyển Đã gia hạn. Quan hệ hợp đồng gốc khác mục hợp đồng liên quan.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã hợp đồng gốc thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục mã hợp đồng gốc không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã hợp đồng gốc không?",
+      "Tìm mã hợp đồng gốc thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4214",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã liên kết danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Mã liên kết danh sách tệp đính kèm” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Hợp đồng mua chưa đính kèm tài liệu, mã liên kết danh sách tệp có phải nhập bằng tay không?",
+    "answerVi": "Không. Liên kết danh sách tệp được hệ thống quản lý khi lưu tệp đính kèm. Nếu hợp đồng chưa có liên kết, chính luồng tải tệp đầu tiên cấp liên kết cho hợp đồng. Người dùng thao tác qua Tài liệu liên quan hoặc phần đính kèm khi sửa có quyền; không cần nhập mã liên kết. Không coi mã liên kết này là mã hợp đồng hay tên tệp.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã liên kết danh sách tệp đính kèm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục mã liên kết danh sách tệp đính kèm không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin mã liên kết danh sách tệp đính kèm không?",
+      "Tìm mã liên kết danh sách tệp đính kèm thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4215",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày bắt đầu có hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày bắt đầu có hiệu lực” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi hợp đồng mua tự gia hạn vào ngày hết hiệu lực 30/6 thì ngày bắt đầu có hiệu lực của kỳ mới lấy ngày nào?",
+    "answerVi": "Trong cơ chế tự gia hạn hợp đồng mua, phải đến đúng ngày hết hạn và có cấu hình gia hạn được áp dụng. Cả nhánh kỳ hạn như cũ lẫn nhánh chọn thêm số tháng đều đặt ngày bắt đầu có hiệu lực của kỳ mới là ngày kế tiếp ngày hết hạn cũ. Ví dụ hết hạn 30/6 thì bắt đầu 1/7. Đây là mốc hiệu lực theo kỳ, không phải ngày thực tế bắt đầu thực hiện nhập riêng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày bắt đầu có hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục ngày bắt đầu có hiệu lực không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày bắt đầu có hiệu lực không?",
+      "Tìm ngày bắt đầu có hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4216",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày hết hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày hết hiệu lực” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày hết hiệu lực của hợp đồng mua đã qua nhưng trạng thái vẫn Đã duyệt, có nhất thiết là lỗi không?",
+    "answerVi": "Không. Ngày hết hiệu lực là mốc đã cấu hình; tab Đã kết thúc trong danh sách đã rà nhận hợp đồng Đã duyệt, Đã gia hạn hoặc Hoàn thành có ngày hết hiệu lực trước mốc hiện tại. Điều này khác trạng thái thao tác Hoàn thành. Không mặc định hết ngày là tự chuyển trạng thái duyệt hay ghi ngày kết thúc thực tế.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày hết hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục ngày hết hiệu lực không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày hết hiệu lực không?",
+      "Tìm ngày hết hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4217",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày thực tế hợp dồng hết hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày thực tế hợp dồng hết hiệu lực” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày kết thúc thực tế của hợp đồng mua có tự được điền lúc bấm Hoàn thành không?",
+    "answerVi": "Không trong nhánh Hoàn thành đã rà. Ngày kết thúc thực tế là trường ngày riêng nhập ở biểu mẫu; thao tác Hoàn thành chỉ đổi trạng thái hợp đồng, không tự gán mốc ngày này. Nếu cần đối soát ngày thực tế với ngày hết hiệu lực, mở thông tin hợp đồng và căn cứ ngày đã ghi; không suy hợp đồng đã hoàn thành luôn có ngày thực tế.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày thực tế hợp dồng hết hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục ngày thực tế hợp dồng hết hiệu lực không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày thực tế hợp dồng hết hiệu lực không?",
+      "Tìm ngày thực tế hợp dồng hết hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4218",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày thực tế hợp đồng bắt đầu có hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày thực tế hợp đồng bắt đầu có hiệu lực” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Hợp đồng mua đã duyệt nhưng ngày thực tế bắt đầu có hiệu lực còn trống, vì sao?",
+    "answerVi": "Ngày thực tế bắt đầu là trường ngày nhập riêng. Luồng duyệt hợp đồng đã rà ghi trạng thái Đã duyệt, người duyệt và thời điểm duyệt; không tự gán ngày thực tế bắt đầu. Mốc này cũng khác Ngày bắt đầu có hiệu lực đã định. Bản hợp đồng mới tạo tự động từ gia hạn đặt ngày bắt đầu/kết thúc thực tế trống, cần kiểm tra lại khi thực hiện.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày thực tế hợp đồng bắt đầu có hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục ngày thực tế hợp đồng bắt đầu có hiệu lực không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin ngày thực tế hợp đồng bắt đầu có hiệu lực không?",
+      "Tìm ngày thực tế hợp đồng bắt đầu có hiệu lực thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4219",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin số hợp đồng không?",
-    "answerVi": "Có. Thông tin “Số hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Số hợp đồng mua và mã hợp đồng mua có phải cùng một thông tin không?",
+    "answerVi": "Không. Số hợp đồng là trường văn bản nhập riêng trên biểu mẫu; Mã hợp đồng là mã tra cứu riêng được kiểm tra trùng và có thể do hệ thống sinh nếu để trống. Thông tin hợp đồng hiển thị số hợp đồng, trong khi mã dùng để định danh chứng từ trong danh sách và liên kết gốc. Nếu doanh nghiệp đặt hai giá trị giống nhau thì đó là cách nhập liệu, không phải hai trường đồng nhất.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm số hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục số hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin số hợp đồng không?",
+      "Tìm số hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4220",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin số lần tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Số lần tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Số lần tự động gia hạn hợp đồng mua tăng ở hợp đồng cũ hay hợp đồng mới?",
+    "answerVi": "Trong nhánh giữ nguyên hợp đồng và đổi thời gian, bộ đếm tăng thêm 1 trên chính hợp đồng đó. Nếu cấu hình tạo hợp đồng mới, sau khi tạo thành công thì bộ đếm tăng 1 trên hợp đồng được gia hạn là bản cũ. Không dùng số hợp đồng con hoặc số lần thao tác gia hạn thủ công để suy số lần tự động gia hạn; đối chiếu bộ đếm đúng bản hợp đồng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm số lần tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục số lần tự động gia hạn hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin số lần tự động gia hạn hợp đồng không?",
+      "Tìm số lần tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
@@ -70095,7 +70095,7 @@
     "moduleNameVi": "Khách hàng, Liên hệ, Mối quan hệ, Nguồn và Cơ hội",
     "questionType": "Trạng thái",
     "questionVi": "Vì sao sau khi đổi người phụ trách một khách riêng tư, người mới cần có trong danh sách người liên quan?",
-    "answerVi": "Luồng đổi phụ trách theo lô của khách riêng tư bổ sung người phụ trách mới vào danh sách liên quan và bỏ người phụ trách cũ. Kiểm tra cả trường Người phụ trách và danh sách liên quan sau bàn giao.",
+    "answerVi": "Khách riêng tư cần giữ người phụ trách hiện tại trong phạm vi liên quan. Đổi phụ trách theo lô kiểm tra từng khách; nếu thực sự đổi, gỡ người cũ và thêm người mới trong danh sách liên quan. Không phải chuyển mọi người xem hay cấp quyền nhạy cảm. Nếu không đổi phụ trách hoặc thao tác thất bại, không mặc định có cập nhật danh sách.",
     "tags": [
       "khách hàng",
       "phân loại và bàn giao"
@@ -84784,7 +84784,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Cài đặt",
     "questionVi": "Bảo mật mối quan hệ của Getfly nằm ở đâu và công tắc có nghĩa gì?",
-    "answerVi": "Vào Cài đặt > Cấu hình hệ thống > Cấu hình CRM > Khách hàng > Mối quan hệ, nút “Bảo mật mối quan hệ”. Màn “Cài đặt ẩn / hiện mối quan hệ” có công tắc “Ẩn / hiện mối quan hệ”, chú thích ẩn mối quan hệ khi người dùng không được phân quyền xem mối quan hệ. Cần nhấn Cập nhật để lưu. Đây là cơ chế phân quyền theo trạng thái/mối quan hệ khách, không phải che email, điện thoại của mọi khách.",
+    "answerVi": "Vào Cài đặt → Cấu hình hệ thống → Cấu hình CRM → Khách hàng → Mối quan hệ, nút “Bảo mật mối quan hệ”. Màn “Cài đặt ẩn / hiện mối quan hệ” có công tắc “Ẩn / hiện mối quan hệ”, chú thích ẩn mối quan hệ khi người dùng không được phân quyền xem; bấm Cập nhật. Đây là phạm vi mối quan hệ, không phải che email/điện thoại. Khi module hoạt động và công tắc bật, với khách thường nhánh đã rà yêu cầu quyền mối quan hệ đồng thời là người phụ trách, bên cạnh quyền truy cập hồ sơ; khi tắt công tắc, điều kiện mối quan hệ/người phụ trách xét khác, không tắt toàn bộ bảo mật. Khách riêng tư còn lớp quyền riêng.",
     "alternativeQuestionsVi": [
       "Cấu hình ẩn hiện mối quan hệ khách hàng ở đâu trong CRM?",
       "Bật bảo mật mối quan hệ thì có mục cài đặt nào, cần lưu ở đâu?"
@@ -84800,7 +84800,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Phân quyền",
     "questionVi": "Vì sao vào Mối quan hệ Getfly mà không thấy nút Bảo mật mối quan hệ?",
-    "answerVi": "Nút chỉ hiển thị khi phân hệ Bảo mật mối quan hệ được kích hoạt và người dùng có quyền Thêm của phân hệ này. Khi lưu cài đặt chung, còn phải có quyền cấu hình CRM. Có quyền mở danh mục mối quan hệ hoặc xem hồ sơ khách hàng không đồng nghĩa có quyền cấu hình bảo mật mối quan hệ.",
+    "answerVi": "Nút Bảo mật mối quan hệ chỉ hiển thị khi module đang hoạt động và có quyền Thêm tương ứng. Màn sửa mối quan hệ có phần Người được xem mối quan hệ với điều kiện quyền truy cập module; chọn thêm/gỡ kiểm tra quyền tương ứng trên giao diện. Lưu cài đặt chung cần quyền cấu hình CRM, sửa bản ghi cần quyền sửa mối quan hệ. Quyền xem khách không đồng nghĩa quyền quản trị danh mục.",
     "alternativeQuestionsVi": [
       "Muốn thấy nút bảo mật mối quan hệ phải được cấp quyền nào?",
       "Module mối quan hệ đã có nhưng không thấy cài đặt ẩn hiện là do gì?"
@@ -84816,7 +84816,7 @@
     "moduleNameVi": "Bảo mật thông tin",
     "questionType": "Cài đặt",
     "questionVi": "Người được xem mối quan hệ có thể chọn theo từng phòng ban không?",
-    "answerVi": "Màn sửa mối quan hệ có phần “Người được xem mối quan hệ” khi có module và quyền truy cập tương ứng; có thể chọn từng nhân viên hoặc dùng ô nhóm phòng ban để chọn nhiều nhân viên đang hiện. Cấu hình ghi danh sách người dùng được chọn, không phải một quy tắc tự động bao gồm mọi người được chuyển vào phòng ban sau đó. Hãy kiểm tra và cập nhật danh sách khi cơ cấu nhân sự đổi.",
+    "answerVi": "Có. Phần Người được xem mối quan hệ nhóm nhân viên theo phòng ban, cho phép chọn từng người hoặc nhóm nhân viên đang hiển thị. Danh sách đã chọn là người cụ thể, không tự kết nạp người chuyển vào phòng ban sau này. Bấm Cập nhật và đối chiếu danh sách đã lưu, quyền hồ sơ thực tế khi cơ cấu nhân sự thay đổi.",
     "alternativeQuestionsVi": [
       "Chọn phòng ban xem mối quan hệ có tự thêm nhân viên mới chuyển phòng ban không?",
       "Cấu hình danh sách xem mối quan hệ Getfly lưu theo phòng ban hay từng nhân viên?"
@@ -85114,7 +85114,7 @@
     "moduleNameVi": "Bảo mật thông tin khách hàng",
     "questionType": "Xử lý lỗi",
     "questionVi": "Vì sao chuyển khách thông thường sang riêng tư có thể làm một số người liên quan trước đây không còn xem được?",
-    "answerVi": "Khi hồ sơ chuyển sang riêng tư, luồng cập nhật được rà thiết lập lại danh sách liên quan, ưu tiên người phụ trách; người tạo chỉ được giữ nếu cấu hình cho người tạo xem đang áp dụng. Các người liên quan trước đó không mặc định giữ quyền. Người quản trị có thẩm quyền cần kiểm tra lại danh sách và mục đích chia sẻ sau chuyển.",
+    "answerVi": "Khi chuyển khách thường sang riêng tư, luồng sửa thiết lập lại người liên quan: giữ người phụ trách, bổ sung người tạo nếu cấu hình cho người tạo xem bật. Người xem cũ không được tự giữ nguyên. Nếu đã riêng tư và chỉ sửa thông tin khác, không tự làm lại danh sách theo nhánh chuyển trạng thái này. Không xóa giá trị dữ liệu gốc.",
     "tags": [
       "bảo mật thông tin",
       "khách hàng",
@@ -85132,7 +85132,7 @@
     "moduleNameVi": "Bảo mật thông tin khách hàng",
     "questionType": "Phân quyền",
     "questionVi": "Người tạo khách hàng riêng tư khác người phụ trách thì có mặc định được xem khách đó không?",
-    "answerVi": "Không mặc định chỉ vì đã tạo. Danh sách liên quan khi tạo khách riêng tư có người phụ trách; người tạo được bổ sung nếu cấu hình cho phép người tạo xem khách hàng đang bật. Nếu có quyền vào hồ sơ, quyền đọc và sửa trường nhạy cảm vẫn được xét riêng. Không coi người tạo là người phụ trách.",
+    "answerVi": "Không mặc định vì đã tạo. Khi tạo khách riêng tư, người liên quan bắt đầu với phụ trách; người tạo được thêm nếu bật “Cho phép người tạo được xem khách hàng” trong Cấu hình CRM → Khách hàng → Phân quyền. Nếu người tạo đồng thời là người phụ trách thì không thêm hai lần. Không tự cấp quyền sửa hoặc nhạy cảm. Hồ sơ cũ cần kiểm tra danh sách thực tế.",
     "tags": [
       "bảo mật thông tin",
       "khách hàng",
@@ -85150,7 +85150,7 @@
     "moduleNameVi": "Bảo mật thông tin khách hàng",
     "questionType": "Phân quyền",
     "questionVi": "Chuyển người phụ trách khách có làm thay đổi quyền đọc dữ liệu nhạy cảm không?",
-    "answerVi": "Có thể. Điều kiện cho người phụ trách đọc được xét theo người phụ trách hiện tại của đúng hồ sơ nếu cài đặt tương ứng đang bật. Người cũ không mặc nhiên giữ ngoại lệ qua vai trò; quyền đọc được cấp trực tiếp vẫn phải kiểm tra riêng. Với khách riêng tư, phạm vi người liên quan còn thay đổi khi chuyển phụ trách. Kiểm tra hai lớp quyền sau khi bàn giao.",
+    "answerVi": "Có thể. Ngoại lệ cho phụ trách đọc nhạy cảm xét người phụ trách hiện tại nếu cài đặt bật, người cũ không giữ ngoại lệ chỉ vì từng phụ trách. Với khách riêng tư, khi đổi thực sự còn gỡ người cũ và thêm người mới vào người liên quan. Kiểm tra cả quyền truy cập và đọc/sửa nhạy cảm của người nhận mới; không mặc định mọi phiên đã mở cập nhật tức thì.",
     "tags": [
       "bảo mật thông tin",
       "khách hàng",
@@ -86271,6 +86271,544 @@
     "alternativeQuestionsVi": [
       "Webhook bấm kiểm tra kết nối có tự lưu cấu hình sự kiện chưa?",
       "Thấy nút kiểm tra webhook rồi có chắc sự kiện đăng ký đã áp dụng không?"
+    ]
+  },
+  {
+    "id": "vi-8701",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt Cho phép người tạo được xem khách hàng nằm ở đâu và có tác động lại toàn bộ khách cũ không?",
+    "answerVi": "Cài đặt → Cấu hình hệ thống → Cấu hình CRM → Khách hàng → Phân quyền, công tắc “Cho phép người tạo được xem khách hàng”. Đổi công tắc thành công cập nhật cấu hình. Nhánh đã xác minh áp dụng khi tạo khách và khi chuyển hồ sơ sang riêng tư; chưa đủ bằng chứng tự rà thêm/gỡ người tạo của mọi khách cũ. Kiểm tra danh sách người liên quan của từng hồ sơ.",
+    "alternativeQuestionsVi": [
+      "Bật quyền cho người tạo xem khách ở đâu và có cấp lại quyền cho khách đã tạo trước không?",
+      "Tắt cho phép người tạo xem khách có tự xóa mọi người tạo khỏi người liên quan không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "người tạo",
+      "cấu hình"
+    ]
+  },
+  {
+    "id": "vi-8702",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Quyền Khách hàng của phòng ban trực thuộc dùng để xét phòng ban của khách hay người phụ trách khách?",
+    "answerVi": "Luồng xem khách thường kiểm tra quyền “Khách hàng của phòng ban trực thuộc” và tương quan phòng ban của người đang xem với người phụ trách của khách. Không chỉ căn cứ phòng ban người tạo hay nguồn khách. Vẫn có điều kiện riêng tư/mối quan hệ và quyền truy cập chức năng.",
+    "alternativeQuestionsVi": [
+      "Có quyền xem khách phòng ban dưới thì căn cứ người quản lý khách hay người tạo khách?",
+      "Quyền phòng ban trực thuộc đang xem khách theo phòng ban nào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "phòng ban",
+      "phạm vi"
+    ]
+  },
+  {
+    "id": "vi-8703",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền truy cập Khách hàng của phòng ban trực thuộc thì mặc nhiên sửa hoặc xóa được khách trong phạm vi đó không?",
+    "answerVi": "Không. Truy cập khách, sửa và xóa là các quyền thao tác riêng. Khi hồ sơ có người phụ trách, bước sửa/xóa theo phòng ban còn xét quyền tương ứng và phạm vi tổ chức; hồ sơ riêng tư, mối quan hệ, trường nhạy cảm có điều kiện riêng. Không cấp quyền xóa chỉ để xem hoặc sửa.",
+    "alternativeQuestionsVi": [
+      "Có quyền xem khách phòng dưới nhưng nút sửa xóa không hiện là vì sao?",
+      "Quyền xem khách phòng ban có gồm quyền chỉnh sửa và xóa khách không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "phòng ban",
+      "quyền sửa",
+      "quyền xóa"
+    ]
+  },
+  {
+    "id": "vi-8704",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Khách hàng thông thường chưa có người phụ trách, tôi được thêm làm người liên quan thì có tự có quyền sửa không?",
+    "answerVi": "Không chỉ từ vai trò người liên quan. Với khách không có phụ trách, phép kiểm tra sửa yêu cầu quyền sửa khách hàng và người thao tác thuộc danh sách liên quan (hoặc có quyền xem tất cả theo nhánh của phép kiểm tra). Vẫn phải qua điều kiện truy cập bản ghi; không suy thành quyền xóa.",
+    "alternativeQuestionsVi": [
+      "Khách chưa giao nhân viên, được thêm người xem có sửa hồ sơ không?",
+      "Người liên quan khách không có phụ trách vẫn cần quyền sửa khách chứ?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "người liên quan",
+      "quyền sửa"
+    ]
+  },
+  {
+    "id": "vi-8705",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Nếu một khách hàng vừa riêng tư vừa có bảo mật mối quan hệ, quyền nào cần kiểm tra trước?",
+    "answerVi": "Luồng truy cập khách xét giới hạn riêng tư, điều kiện mối quan hệ nếu áp dụng, rồi phạm vi khách thông thường. Khi khách riêng tư và tính năng bật, nhánh này xử lý phạm vi riêng khác với lọc quan hệ khách thường; chỉ có quyền mối quan hệ hoặc xem tất cả không đủ mở khách riêng tư. Trường nhạy cảm có kiểm tra quyền riêng.",
+    "alternativeQuestionsVi": [
+      "Bảo mật mối quan hệ và khách riêng tư cùng bật có tự cộng quyền không?",
+      "Có quyền xem mối quan hệ rồi nhưng không mở được khách riêng tư vì sao?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "riêng tư",
+      "mối quan hệ"
+    ]
+  },
+  {
+    "id": "vi-8706",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi lưu danh sách Người được xem mối quan hệ, người không còn được chọn có được giữ quyền cũ không?",
+    "answerVi": "Không theo luồng cập nhật danh sách đã rà. Nếu danh sách thay đổi và lưu thành công, hệ thống lấy danh sách đã chọn làm phạm vi mới; người bỏ chọn không được giữ trong danh sách đó. Đây là thay đổi quyền mối quan hệ, không xóa hồ sơ khách. Người có thẩm quyền cần đối soát danh sách trước và sau thay đổi.",
+    "alternativeQuestionsVi": [
+      "Bỏ chọn một người trong mối quan hệ có giữ danh sách quyền cũ không?",
+      "Cập nhật danh sách nhân viên được xem mối quan hệ là thay thế hay chỉ thêm vào?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "mối quan hệ",
+      "người xem"
+    ]
+  },
+  {
+    "id": "vi-8707",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi sửa màu mối quan hệ có cần kiểm tra lại danh sách Người được xem mối quan hệ trước khi bấm Cập nhật không?",
+    "answerVi": "Có. Phân tích màn sửa cho thấy đổi màu có thể làm thay đổi danh sách chọn đang soạn. Nếu danh sách thay đổi rồi lưu, quyền có thể đổi ngoài ý muốn. Quản trị nên đối chiếu danh sách trước và sau lưu, báo hỗ trợ nếu khác dự kiến; chưa tái hiện vấn đề trên môi trường vận hành.",
+    "alternativeQuestionsVi": [
+      "Đổi màu mối quan hệ rồi danh sách người xem thay đổi có cần đối soát không?",
+      "Sửa mối quan hệ không muốn đổi người được xem thì kiểm tra gì trước lưu?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "mối quan hệ",
+      "cấu hình"
+    ]
+  },
+  {
+    "id": "vi-8708",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Vì sao được phép đổi người phụ trách khách nhưng thao tác lại không đổi giá trị người phụ trách được bảo vệ?",
+    "answerVi": "Quyền đổi người phụ trách và quyền sửa nhạy cảm là hai điều kiện. Nếu trường Người phụ trách được cấu hình nhạy cảm, luồng đổi từng khách/theo lô còn xét quyền sửa trường; thiếu quyền có thể bỏ qua phần thay đổi. Kiểm tra giá trị thực tế, không chỉ thông báo lượt xử lý.",
+    "alternativeQuestionsVi": [
+      "Có quyền bàn giao nhưng trường phụ trách bảo mật không cập nhật vì sao?",
+      "Đổi người phụ trách nhạy cảm có cần quyền sửa dữ liệu nhạy cảm không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "người phụ trách",
+      "quyền sửa"
+    ]
+  },
+  {
+    "id": "vi-8709",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong báo cáo xuất khách hàng, chọn thêm cột thông tin có làm thay đổi phạm vi khách hàng đang xem không?",
+    "answerVi": "Tùy chọn cột xác định dữ liệu đưa vào file. Xuất khách vẫn cần quyền xuất và phạm vi hồ sơ/điều kiện lọc; chọn cột bảo mật không tự cấp quyền đọc giá trị. Cần xác minh từng loại xuất và nội dung liên hệ bằng tài khoản thử hợp lệ, không dùng cột mới để lấy thông tin bị che.",
+    "alternativeQuestionsVi": [
+      "Thêm cột dữ liệu bảo mật trong Excel có mở rộng người được xem hoặc khách được xuất không?",
+      "Chọn nhiều cột khách hàng có thay quyền phạm vi dữ liệu không?"
+    ],
+    "tags": [
+      "bảo mật thông tin",
+      "khách hàng",
+      "export",
+      "phạm vi"
+    ]
+  },
+  {
+    "id": "vi-8710",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi đổi tài khoản quảng cáo ở form TikTok trong Getfly có cần chọn lại biểu mẫu không?",
+    "answerVi": "Có. Màn cấu hình TikTok xóa lựa chọn biểu mẫu khi đổi Ads ID. Hãy chọn biểu mẫu phù hợp với tài khoản quảng cáo mới rồi kiểm tra lại ánh xạ trước khi lưu.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi Ads ID TikTok có giữ Page form cũ không?",
+      "TikTok Form đổi tài khoản quảng cáo sao ô biểu mẫu vừa chọn mất?"
+    ]
+  },
+  {
+    "id": "vi-8711",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi sang một TikTok Form khác có giữ các cặp trường đã ghép và người nhận cơ hội từ form trước không?",
+    "answerVi": "Không. Giao diện làm mới danh sách trường, ánh xạ, chiến dịch, trạng thái và người nhận; nếu form mới chọn đã có cấu hình CRM, nó tải lại cấu hình của chính form đó. Kiểm tra từng cấu hình sau khi chọn, không dùng mặc định của form trước.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi biểu mẫu TikTok rồi sao ánh xạ và người nhận reset?",
+      "Chọn TikTok Form mới có phải thiết lập lại chiến dịch không?"
+    ]
+  },
+  {
+    "id": "vi-8712",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Trường CRM muốn ghép với câu hỏi TikTok Form có lọc theo loại trường nào không?",
+    "answerVi": "Danh sách trường tùy chỉnh trên màn được lấy từ phân hệ Khách hàng và các trường cho phép nhập. Nếu trường không có trong lựa chọn, kiểm tra trường đó thuộc Khách hàng và có thể nhập liệu. Không mặc định trường dùng ở đơn hàng hoặc công việc ghép được vào form khách.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ánh xạ TikTok không tìm thấy một trường CRM thì kiểm tra cấu hình nào?",
+      "TikTok Form có chọn mọi trường tùy chỉnh của đơn và công việc không?"
+    ]
+  },
+  {
+    "id": "vi-8713",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "TikTok Form để một câu hỏi nguồn chưa ghép trường CRM có được đưa vào bản đồ ánh xạ không?",
+    "answerVi": "Không. Khi lưu, giao diện chỉ đưa những cặp có cả trường TikTok và trường đích CRM vào bản đồ ghép. Để trống trường đích không đồng nghĩa tự dùng trường cùng tên; đối chiếu các cặp cần thiết trước khi nhận khách.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok Form thiếu trường ghép đích có tự map theo nhãn giống nhau không?",
+      "Dòng câu hỏi TikTok chưa chọn CRM sẽ lưu vào ánh xạ hay bỏ qua?"
+    ]
+  },
+  {
+    "id": "vi-8714",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Người nhận cơ hội trong TikTok Form được chọn từ tất cả nhân viên hay danh sách theo chiến dịch?",
+    "answerVi": "Màn TikTok lấy những người liên quan của chiến dịch đang chọn làm danh sách cho ô người nhận. Khi người cần giao không có trong lựa chọn, kiểm tra chiến dịch và danh sách nhân viên liên quan; không mặc định việc được dùng CRM đồng nghĩa xuất hiện trong danh sách đó.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok Form không thấy nhân viên cần giao lead thì xem thành viên chiến dịch nào?",
+      "Danh sách người tiếp nhận cơ hội TikTok lấy từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-8715",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "TikTok Form báo trạng thái cơ hội không thuộc chiến dịch đã chọn thì xử lý thế nào?",
+    "answerVi": "Khi lưu form, Getfly kiểm tra chiến dịch còn tồn tại và trạng thái cơ hội được chỉ định thuộc chính chiến dịch đó. Nếu vừa đổi chiến dịch, chọn lại trạng thái phù hợp rồi lưu. Không dùng trạng thái của chiến dịch cũ vì có tên giống nhau.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu TikTok Form báo trạng thái cơ hội không thuộc chiến dịch vì sao?",
+      "TikTok lead đổi chiến dịch xong lỗi trạng thái thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8716",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Lưu cấu hình TikTok Form khi chưa thấy nút Đăng ký webhook, cần làm gì?",
+    "answerVi": "Màn chỉ cho đăng ký hoặc ngắt đăng ký nhận lead tự động ở biểu mẫu đã lưu trên Getfly; khi chưa lưu hiện hướng dẫn lưu form. Hoàn tất chọn biểu mẫu, ánh xạ và lưu, rồi kiểm tra trạng thái nhận lead riêng. Tạo cấu hình không tự chứng minh đã nhận khách.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok Form mới sao chưa bấm được đăng ký nhận lead tự động?",
+      "Mục webhook TikTok ghi lưu form trước thì cần lưu cấu hình nào?"
+    ]
+  },
+  {
+    "id": "vi-8717",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Kích hoạt TikTok Form rồi hãng báo không đăng ký nhận lead được, trạng thái bật có được lưu thành công không?",
+    "answerVi": "Luồng kích hoạt đăng ký nhận lead với TikTok trước, nếu bước đó báo lỗi thì trả lỗi và chưa đi tới lưu trạng thái hoạt động. Kiểm tra kết nối và đúng biểu mẫu; không chỉ nhìn vào thao tác bấm nút để kết luận đã kích hoạt.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật TikTok Form báo lỗi webhook thì có còn nhận lead tự động không?",
+      "TikTok đăng ký nhận khách không thành công thì CRM đã đánh dấu hoạt động chưa?"
+    ]
+  },
+  {
+    "id": "vi-8718",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Ngắt đăng ký nhận lead TikTok là xóa cấu hình form hay tạm dừng nhận tự động?",
+    "answerVi": "Ngắt đăng ký đưa form về trạng thái tắt và cập nhật tình trạng nhận lead; thao tác xóa form là luồng riêng. Không dùng ngắt đăng ký để kết luận đã xóa ánh xạ hoặc khách đã nhập. Kiểm tra lại trạng thái và hồ sơ đã nhận.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt đăng ký webhook TikTok có xóa cấu hình form không?",
+      "Ngắt nhận lead tự động TikTok khác xóa form thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8719",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Bấm đồng bộ TikTok Form thủ công nhưng chưa chọn đủ ngày đầu và ngày cuối thì có gửi yêu cầu lấy khách không?",
+    "answerVi": "Màn hiện tại chỉ thực hiện khi form đã lưu và có cả thời gian bắt đầu, kết thúc. Nếu chưa đủ, thao tác không chạy. Kiểm tra khoảng thời gian và đúng form rồi thử theo nhu cầu nghiệp vụ, không suy lỗi kết nối chỉ vì thiếu một đầu ngày.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok manual sync bấm không chạy nếu bỏ ngày kết thúc đúng không?",
+      "Tiktok Form cần điều kiện gì trước khi đồng bộ khoảng ngày?"
+    ]
+  },
+  {
+    "id": "vi-8720",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "TikTok đồng bộ thủ công báo thành công nhưng số khách mới ít hơn số lead nguồn, có phải tổng lead bằng số hồ sơ tạo mới không?",
+    "answerVi": "Không. Luồng lấy TikTok thống kê riêng tổng lead, nhập, bỏ qua và thất bại; một lead lỗi không ngăn xử lý các lead tiếp theo. Số hồ sơ trả về còn được loại trùng theo khách, không đồng nghĩa số cơ hội. Thông báo thành công chung trên màn không thay việc đối soát từng kết quả.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok đồng bộ thành công có chắc mọi lead đều tạo khách mới không?",
+      "Nhập 10 lead TikTok mà CRM có ít khách hơn, cần xem các nhóm kết quả nào?"
+    ]
+  },
+  {
+    "id": "vi-8721",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Xóa cấu hình TikTok Form trên Getfly rồi vẫn thấy tên form và danh sách câu hỏi trên màn có phải xóa không thành công không?",
+    "answerVi": "Sau khi xóa cấu hình thành công, giao diện giữ tên form và danh sách trường nguồn đang chọn, nhưng bỏ liên kết cấu hình CRM, trạng thái hoạt động, chiến dịch và ánh xạ cũ. Không coi tên form còn hiển thị là cấu hình vẫn tồn tại; kiểm tra danh sách cấu hình đã lưu.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa TikTok Form xong vẫn còn form nguồn đang chọn là vì sao?",
+      "Tiktok xóa cấu hình mà câu hỏi nguồn vẫn hiện thì đã xóa ghép trường chưa?"
+    ]
+  },
+  {
+    "id": "vi-8722",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Danh sách Zalo Form trong Getfly có phải tất cả biểu mẫu đã tạo bên OA không?",
+    "answerVi": "Danh sách hiện lấy các cấu hình Zalo Ads còn hiệu lực đã lưu Getfly theo OA. Vì vậy một form mới bên Zalo có thể chưa hiện ở đây. Dùng chức năng Kiểm tra form chính thức bằng mã form của đúng OA nếu cần thiết lập một biểu mẫu thuộc quyền quản lý.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Zalo Ads có form mới bên OA nhưng danh sách Getfly chưa có là sao?",
+      "Danh sách Zalo Form có kéo mọi biểu mẫu bên ngoài hay chỉ cấu hình đã lưu?"
+    ]
+  },
+  {
+    "id": "vi-8723",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi dùng Kiểm tra Zalo Form, số lead mẫu bằng 0 có nhất thiết không lấy được danh sách câu hỏi không?",
+    "answerVi": "Không. Luồng lấy trường Zalo đọc trực tiếp danh sách câu hỏi của form và đếm số lead mẫu riêng. Form chưa có lượt đăng ký vẫn có thể cung cấp câu hỏi để ghép trường. Nếu không có danh sách trường, kiểm tra OA, form và phản hồi bên Zalo thay vì chỉ nhìn số lead mẫu.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Zalo Form chưa có người điền có lấy câu hỏi để mapping không?",
+      "Kiểm tra form Zalo có 0 lead mẫu thì có ánh xạ được trường không?"
+    ]
+  },
+  {
+    "id": "vi-8724",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Lưu cấu hình Zalo Form mới trên Getfly có cần bật lịch đồng bộ riêng từ trạng thái tắt không?",
+    "answerVi": "Luồng tạo cấu hình Zalo Ads mới đặt form hoạt động và bật lịch đồng bộ. Đây là cài đặt lưu lúc tạo, không xác nhận lịch đã chạy hoặc khách đã nhận. Kiểm tra trạng thái form, kết quả lần nhận và hồ sơ đã phát sinh.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Zalo Ads form mới lưu có mặc định bật đồng bộ định kỳ không?",
+      "Cấu hình Zalo Form vừa tạo có phải tắt lịch mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-8725",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Bật lại Zalo Ads Form đang tắt có tự thử lấy lead ngay hay chỉ bật lịch?",
+    "answerVi": "Luồng bật lại thử đồng bộ trước rồi bật trạng thái và lịch định kỳ. Một số lỗi hạn chế từ nhà cung cấp có thể được ghi nhận mà vẫn lưu bật; các lỗi khác dừng việc bật. Bởi vậy trạng thái hoạt động không đảm bảo đã lấy được lead, hãy kiểm tra kết quả nhận và điều kiện phía Zalo.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật lại form Zalo Ads có chạy đồng bộ ngay một lượt không?",
+      "Zalo Form đã hoạt động nhưng lần lấy khi bật có thể chưa thành công không?"
+    ]
+  },
+  {
+    "id": "vi-8726",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa cấu hình Zalo Ads Form đang hoạt động có còn lịch lấy khách của riêng form đó không?",
+    "answerVi": "Luồng xóa cấu hình đang hoạt động tắt lịch và trạng thái form trước khi xóa cấu hình CRM. Không suy việc xóa cấu hình đồng nghĩa đã xóa biểu mẫu bên Zalo hoặc toàn bộ khách/cơ hội đã nhận. Kiểm tra riêng dữ liệu nghiệp vụ trước khi thao tác.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa Zalo Form khỏi Getfly có dừng lịch đồng bộ không?",
+      "Xóa cấu hình Zalo Ads có tự xóa khách đã nhập hoặc form bên ngoài không?"
+    ]
+  },
+  {
+    "id": "vi-8727",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khách nhập biểu mẫu TikTok hoặc Zalo Ads có luôn tạo cơ hội trong chiến dịch không?",
+    "answerVi": "Không. Luồng xử lý khách và cơ hội là hai bước riêng; bước tạo cơ hội cần chiến dịch và hồ sơ khách hợp lệ. Nếu thiếu chiến dịch hoặc bước tạo cơ hội không thành công, có thể đã có hồ sơ khách nhưng chưa có cơ hội. Đối chiếu đúng chiến dịch và hồ sơ, không chỉ nhìn kết quả nhận lead.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có khách từ Zalo Ads nhưng không có cơ hội có thể do form chưa chọn chiến dịch không?",
+      "TikTok nhận được lead có chắc đã có cơ hội bán hàng không?"
+    ]
+  },
+  {
+    "id": "vi-8728",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Form TikTok/Zalo Ads ghép thông tin riêng của liên hệ, nếu không có tên hoặc email liên hệ thì khách mới lấy dữ liệu liên hệ ở đâu?",
+    "answerVi": "Luồng tạo khách mới chuẩn bị tên liên hệ, email và điện thoại từ các trường liên hệ đã ghép, nếu không có dữ liệu tương ứng dùng lại thông tin khách. Phân biệt thông tin hồ sơ và liên hệ, kiểm tra cả hai sau khi nhận.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok Form không có cột email liên hệ có dùng email khách không?",
+      "Zalo Ads tạo khách mới thì tên liên hệ lấy từ câu hỏi nào khi chưa ghép riêng?"
+    ]
+  },
+  {
+    "id": "vi-8729",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khi tạo cơ hội từ form TikTok/Zalo Ads mà không chỉ định trạng thái cơ hội, hệ thống lấy trạng thái nào?",
+    "answerVi": "Luồng chuẩn bị cơ hội dùng trạng thái đã cấu hình nếu có, nếu không dùng trạng thái đầu tiên của chiến dịch. Đồng thời liên kết người liên hệ còn hiệu lực đầu tiên của khách. Nếu thấy cơ hội ở cột khác dự kiến, kiểm tra cấu hình đích và thứ tự trạng thái.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok Form bỏ trống trạng thái cơ hội thì về cột đầu chiến dịch không?",
+      "Zalo Form cơ hội mới chọn trạng thái và liên hệ nào nếu không khai riêng?"
+    ]
+  },
+  {
+    "id": "vi-8730",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tên cơ hội từ TikTok/Zalo Ads mặc định lấy tên form hay tên khách hàng?",
+    "answerVi": "Khi không cấu hình tên riêng, luồng tạo tên dạng Lead – tên khách hàng. Nếu có mẫu tên trong cấu hình, các biến tên khách và tiêu đề form có thể được thay vào tên. Kiểm tra cấu hình và hồ sơ liên kết, không lấy tên cơ hội làm căn cứ duy nhất nhận diện lead.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Cơ hội TikTok tại sao có chữ Lead rồi tên khách?",
+      "Tên cơ hội Zalo Ads có thể chứa tên form và tên khách theo cấu hình không?"
+    ]
+  },
+  {
+    "id": "vi-8731",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Một câu hỏi có nhiều giá trị trả lời trong form TikTok/Zalo Ads thì CRM có ghép hết mọi giá trị vào trường khách không?",
+    "answerVi": "Luồng chuẩn bị trường khách và liên hệ đã đối chiếu lấy giá trị đầu tiên của câu trả lời khi có dữ liệu, với xử lý riêng cho điện thoại và ngày sinh. Không mặc định mọi lựa chọn sẽ được gộp vào trường đích. Đối chiếu kết quả thực tế nếu form có câu hỏi chọn nhiều.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "TikTok/Zalo Ads câu trả lời nhiều lựa chọn thì Getfly lưu tất cả hay giá trị đầu?",
+      "Form quảng cáo có nhiều giá trị nhưng trường khách chỉ hiện một thì do đâu?"
+    ]
+  },
+  {
+    "id": "vi-8732",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng đăng ký của form TikTok/Zalo Ads có nhất thiết bằng số cơ hội mới được tạo không?",
+    "answerVi": "Không. Bước xử lý chung tăng tổng đăng ký khi kết quả không bị đánh dấu bỏ qua; nó tách riêng định danh khách và cơ hội. Do đó tổng đăng ký không phải tổng cơ hội mới, và lead có hồ sơ cũ không nhất thiết là khách mới. Đối chiếu danh sách khách, chiến dịch và kết quả bỏ qua riêng.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "Form quảng cáo tăng lượt đăng ký nhưng chưa thấy cơ hội mới có mâu thuẫn không?",
+      "Tổng đăng ký TikTok/Zalo Ads là số lead xử lý hay số cơ hội phát sinh?"
+    ]
+  },
+  {
+    "id": "vi-8733",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Dữ liệu UTM của lượt nhận lead Zalo Ads có phản ánh tên chiến dịch quảng cáo nhập tay trên Getfly không?",
+    "answerVi": "Luồng nhận Zalo Ads chuẩn bị nguồn UTM là zalo_ads, giá trị chiến dịch từ định danh OA và nội dung từ định danh form, không trực tiếp lấy tên chiến dịch quảng cáo nhập tay. Có thể liên kết dữ liệu theo dõi với khách, cơ hội và form CRM khi tương ứng. Kiểm tra UTM riêng với tên chiến dịch cơ hội.",
+    "tags": [
+      "TikTok Form",
+      "Zalo Ads",
+      "biểu mẫu"
+    ],
+    "alternativeQuestionsVi": [
+      "UTM campaign của Zalo Ads sao là mã OA thay vì tên chiến dịch bán hàng?",
+      "Lead Zalo Form ghi nguồn UTM và nội dung form từ đâu?"
     ]
   }
 ]

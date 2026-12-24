@@ -1,0 +1,7 @@
+# Tra cứu đúng dữ liệu ticket và đơn bán
+
+- Ticket: ngày hoàn thành thực tế không phải ngày cập nhật; ngày dự kiến theo SLA khác thời điểm tiếp nhận. Khi tự tính hạn theo ngày ưu tiên, thứ Bảy được tính, Chủ nhật bỏ qua. Người tạo, người tiếp nhận, người thực hiện và người kết thúc là các vai trò độc lập; tên hiển thị tham chiếu hồ sơ hiện tại của nhân viên/liên hệ. Tên/ảnh khách và tên danh mục, tên trạng thái được tra từ liên kết, không phải bản chụp lịch sử của ticket. Nội dung mô tả khác bình luận và tệp.
+- Đơn bán: mã CRM khác mã vận đơn/mã báo giá nguồn. Mã đơn nhập có kiểm tra trùng cả đơn mua còn hiệu lực. Mã số thuế truy xuất từ hồ sơ khách hiện tại; tên khách và liên hệ trên màn chi tiết lấy từ dữ liệu lưu trên đơn, còn tên khách hiện hành có tham chiếu riêng. Ngày đặt khác ngày tạo.
+- Tổng thực của đơn = tiền hàng sau tính dòng + vận chuyển + lắp đặt + VAT cấp đơn − chiết khấu cấp đơn (theo các cờ và mức làm tròn). Không nhầm tổng thực với riêng phí hoặc số còn phải thu. Số đã thanh toán là số ghi nhận trên đơn, khi tắt Quỹ còn có thể gồm kỳ PAID hợp lệ chưa gắn giao dịch; không cộng hai lần kỳ đã gắn khoản thu.
+- Với tiền hàng 1 triệu, VAT 10%, giảm cố định 100 nghìn, không phụ phí: giảm sau thuế cho VAT 100 nghìn và tổng 1 triệu, giảm trước thuế VAT 90 nghìn và tổng 990 nghìn. Với cước 100 nghìn, không chiết khấu và lắp đặt: cước sau thuế tổng 1,2 triệu, cước trước thuế tổng 1,21 triệu.
+- Đã đối chiếu tĩnh các quy tắc và ví dụ; chưa chạy giao dịch hoặc kiểm thử DB, không suy từ số đã trả hay đã giao để kết luận tất cả hệ quả khác.
