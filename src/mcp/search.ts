@@ -913,8 +913,23 @@ function focusEvidenceExcerpt(query:string,hit:SearchHitVi,limit:number):SearchH
 }
 function incidentClauses(query:string,limit:number):string[]{
  if(limit<4||qaField(query).words.size<8||getQaIndex().exact.has(qaField(query).normalized)||isKiotVietComparison(query))return [];
+ // Split bare conjunction only between two independent questions. A list of
+ // fields, multiple conditions, or a single shared predicate must stay intact.
+ const interrogativeEnd=/(?:\bkhong|\bo dau|\btu dau|\bnao|\bbao nhieu|\bthe nao|\bra sao|\bla gi|\bla ai|\bcua ai)\s*$/;
+ const splitQuestions=(part:string):string[]=>{
+   const pieces=part.split(/(\s+(?:và|va)\s+)/iu);
+   const out:string[]=[];let current=pieces[0]??'';
+   for(let i=1;i<pieces.length;i+=2){
+     const join=pieces[i]!,next=pieces[i+1]??'';
+     const tail=pieces.slice(i+1).join(''),right=normalizeVi(tail),left=normalizeVi(current);
+     const hasQuestion=interrogativeEnd.test(right)||/\b(?:tai sao|vi sao|lam the nao|ai co quyen|co phai)\b/.test(right);
+     if(interrogativeEnd.test(left)&&hasQuestion&&qaField(current).words.size>=3&&qaField(tail).words.size>=3){out.push(current);current=next;}
+     else current+=join+next;
+   }
+   out.push(current);return out;
+ };
  const parts=query.split(/[;?!。]+|\.(?:\s|$)|,?\s+(?:đồng thời|cùng lúc|ngoài ra|sau đó|và còn|dong thoi|cung luc|ngoai ra|sau do|va con)\s+/iu)
-   .map(x=>x.trim()).filter(x=>qaField(x).words.size>=3);
+   .flatMap(splitQuestions).map(x=>x.trim()).filter(x=>qaField(x).words.size>=3);
  if(parts.length<2)return [];
  const q=normalizeVi(query);
  // Inherit one unambiguous multi-word corpus topic across clauses. Only terms

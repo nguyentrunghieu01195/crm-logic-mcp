@@ -37083,195 +37083,195 @@
     "id": "vi-4116",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin danh sách sản phẩm trong phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm trong phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách sản phẩm ở chi tiết phiếu xuất kho có tự hiện toàn bộ sản phẩm trên đơn gốc không?",
+    "answerVi": "Không. Chi tiết phiếu xuất lấy các dòng còn hiệu lực của chính phiếu, gồm sản phẩm, số lượng, đơn vị, biến thể và các dữ liệu giá nếu có. Phiếu xuất từ đơn chỉ phản ánh phần hàng được đưa vào phiếu đó; muốn đối chiếu còn thiếu bao nhiêu phải kiểm tra từng dòng đơn và các phiếu liên quan.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách sản phẩm trong phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục danh sách sản phẩm trong phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin danh sách sản phẩm trong phiếu xuất kho không?",
+      "Tìm danh sách sản phẩm trong phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4117",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã phiếu kiểm kho trong chi tiết phiếu xuất kho là mã của chứng từ nào khi xuất để điều chỉnh tồn?",
+    "answerVi": "Đó là mã của phiếu kiểm kê được liên kết làm nguồn. Khi lập phiếu xuất từ kiểm kê, CRM lấy kho từ phiếu kiểm kê, bỏ liên kết đơn và tính các dòng xuất theo nguồn đó. Mã phiếu kiểm kê khác mã phiếu xuất; phiếu xuất độc lập hoặc từ đơn không mặc nhiên có mã kiểm kê.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã phiếu kiểm kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục mã phiếu kiểm kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã phiếu kiểm kho không?",
+      "Tìm mã phiếu kiểm kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4118",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Nếu để trống mã phiếu xuất kho khi lập mới, CRM có tự sinh mã hay yêu cầu nhập trước?",
+    "answerVi": "Nhánh tạo phiếu xuất thông thường tự sinh mã sau khi tạo nếu chưa nhập mã. Có cấu hình mã phiếu thì dùng quy tắc đó; nếu không có thì sinh mã mặc định bắt đầu XK. Nếu đã nhập mã, hệ thống kiểm tra trùng và giữ mã hợp lệ, không tự ghi đè. Mã tự sinh không chứng minh phiếu đã hoàn thành.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục mã phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã phiếu xuất kho không?",
+      "Tìm mã phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4119",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã đơn hàng không?",
-    "answerVi": "Có. Thông tin “Mã đơn hàng” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã đơn hàng trên chi tiết phiếu xuất kho có phân biệt đơn bán với đơn mua xuất trả không?",
+    "answerVi": "Có. Phiếu xuất từ đơn bán dùng mã của chính đơn bán; phiếu xuất trả hàng mua dùng mã đơn mua và loại phiếu trả. Mã trên phiếu là thông tin chứng từ nguồn, khác mã phiếu xuất. Phiếu xuất từ kiểm kê hoặc sản phẩm độc lập không mặc nhiên liên kết đơn.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã đơn hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục mã đơn hàng không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin mã đơn hàng không?",
+      "Tìm mã đơn hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4120",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin ngày duyệt phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Ngày duyệt phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày duyệt trong dữ liệu phiếu xuất kho có phải luôn là ngày hoàn thành xuất kho cuối cùng không?",
+    "answerVi": "Không. Mỗi lần duyệt theo luồng đã rà gán thời điểm duyệt; nếu chưa tới bước cuối, phiếu vẫn Chờ duyệt. Nhánh từ chối cũng ghi mốc xử lý ở trường này. Vì vậy cần xem trạng thái phiếu và mốc từng bước của quy trình, không dùng riêng ngày duyệt làm bằng chứng đã xuất hết.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày duyệt phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục ngày duyệt phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin ngày duyệt phiếu xuất kho không?",
+      "Tìm ngày duyệt phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4121",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin ngày xuất phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Ngày xuất phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày xuất trên chi tiết phiếu xuất kho có phải giờ hệ thống lưu phiếu hoặc lúc người duyệt bấm hoàn thành không?",
+    "answerVi": "Không. Ngày xuất là ngày nghiệp vụ ghi trên phiếu được hiển thị ở chi tiết, riêng với thời gian tạo và mốc xử lý duyệt. Khi người dùng lập phiếu ghi ngày trước đó, ngày xuất trên phiếu vẫn là ngày đã ghi theo chứng từ; chỉ xem ngày này chưa chứng minh đã xuất thực tế. Rà trạng thái hoàn thành để đối chiếu.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày xuất phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục ngày xuất phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin ngày xuất phiếu xuất kho không?",
+      "Tìm ngày xuất phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4122",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin người duyệt phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Người duyệt phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Người duyệt lưu trong dữ liệu chi tiết phiếu xuất kho có phải đầy đủ danh sách các nhân viên đã duyệt từng bước không?",
+    "answerVi": "Không. Trường người duyệt của phiếu được gán người vừa thực hiện bước duyệt hoặc từ chối trong đường xử lý đã rà. Danh sách bước duyệt lưu riêng, gồm người được phân công, người đã xử lý và thời điểm từng bước. Xem lịch sử quy trình khi cần đầy đủ diễn biến, không chỉ tên người duyệt cấp phiếu.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm người duyệt phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục người duyệt phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin người duyệt phiếu xuất kho không?",
+      "Tìm người duyệt phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4123",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin step hiện tại của quy trình xuất kho không?",
-    "answerVi": "Có. Thông tin “Step hiện tại của quy trình xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Step hiện tại của quy trình xuất kho trong dữ liệu phiếu có chắc là bước tiếp theo đang chờ tôi duyệt không?",
+    "answerVi": "Không nên sử dụng riêng trường này để xác định bước tiếp theo. Hệ thống có thông tin bước đã xử lý và danh sách lịch sử từng bước riêng; chi tiết quy trình hiển thị tên bước, người được giao, trạng thái và người đã xử lý. Để biết bước đang chờ và ai đủ quyền duyệt, kiểm tra quy trình cùng khả năng thao tác hiện tại trên phiếu.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm step hiện tại của quy trình xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục step hiện tại của quy trình xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin step hiện tại của quy trình xuất kho không?",
+      "Tìm step hiện tại của quy trình xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4124",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin thời gian tạo mới không?",
-    "answerVi": "Có. Thông tin “Thời gian tạo mới” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian tạo mới phiếu xuất kho có đổi khi hệ thống sinh mã phiếu hoặc người dùng sửa nội dung không?",
+    "answerVi": "Thời gian tạo mới được ghi lúc tạo bản ghi. Luồng cập nhật phiếu có dữ liệu thay đổi sẽ ghi thời gian cập nhật riêng, kể cả sau khi sinh mã, không ghi lại thời gian tạo trong nhánh này. Vì vậy để xác định lúc lập phiếu và lần xử lý gần nhất cần đối chiếu hai mốc riêng.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian tạo mới thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục thời gian tạo mới không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin thời gian tạo mới không?",
+      "Tìm thời gian tạo mới thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4125",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin trạng thái phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Trạng thái phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Vì sao trạng thái phiếu xuất kho vẫn Chờ duyệt dù có một bước đã duyệt thành công?",
+    "answerVi": "Phiếu mới ở Chờ duyệt; khi một bước được duyệt nhưng chưa phải bước cuối, trạng thái toàn phiếu vẫn Chờ duyệt. Khi duyệt tới bước cuối theo quy trình, phiếu được chuẩn bị chuyển Hoàn thành; từ chối ở luồng hợp lệ chuyển Hủy. Đối chiếu trạng thái từng bước và chứng từ hoàn thành, không coi một lần duyệt là xuất xong.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm trạng thái phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục trạng thái phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin trạng thái phiếu xuất kho không?",
+      "Tìm trạng thái phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4126",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách hàng trên phiếu xuất kho có phải lúc nào cũng là khách mua hàng của doanh nghiệp không?",
+    "answerVi": "Không. Phiếu xuất từ đơn bán kế thừa đối tượng khách gắn đơn; phiếu xuất trả hàng mua lấy đối tượng của đơn mua, tức nhà cung cấp. Chi tiết đổi nhãn Khách hàng hoặc Nhà cung cấp theo loại phiếu. Phiếu không có đơn liên kết không mặc nhiên có khách mua.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4127",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên liên hệ chính của khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên liên hệ chính của khách hàng” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên liên hệ chính trong dữ liệu chi tiết phiếu xuất kho có chắc là liên hệ chính mới nhất của khách hàng không?",
+    "answerVi": "Không đủ căn cứ để gọi đó luôn là liên hệ chính mới nhất. Phiếu xuất từ đơn bán hoặc xuất trả đơn mua kế thừa liên kết người liên hệ của đơn nguồn; dữ liệu có trường tên liên hệ, nhưng màn chi tiết phiếu xuất chuẩn đang rà không yêu cầu tên liên hệ này. Kiểm tra liên hệ cụ thể của đơn và hồ sơ khách trước khi giao, không suy từ nhãn.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên liên hệ chính của khách hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục tên liên hệ chính của khách hàng không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên liên hệ chính của khách hàng không?",
+      "Tìm tên liên hệ chính của khách hàng thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
     "id": "vi-4128",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên người tạo phiếu xuất kho không?",
-    "answerVi": "Có. Thông tin “Tên người tạo phiếu xuất kho” thuộc dữ liệu chi tiết phiếu xuất kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tạo trong dữ liệu phiếu xuất kho là tên người phụ trách đơn bán hay người lập phiếu?",
+    "answerVi": "Trường người tạo phiếu tra tên từ nhân viên gắn với phiếu khi lập, không lấy người phụ trách đơn. Người lập phiếu, người duyệt và người thực hiện đơn là những vai trò có thể khác nhau. Dữ liệu tên người tạo được hỗ trợ truy xuất, nhưng màn chi tiết đang rà không hiển thị một ô riêng này mặc định.",
     "tags": [
       "phiếu xuất kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tạo phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?",
-      "Dữ liệu chi tiết phiếu xuất kho có hỗ trợ đọc mục tên người tạo phiếu xuất kho không?"
+      "Tra dữ liệu chi tiết phiếu xuất kho có thông tin tên người tạo phiếu xuất kho không?",
+      "Tìm tên người tạo phiếu xuất kho thì có tra được trong dữ liệu chi tiết phiếu xuất kho không?"
     ]
   },
   {
@@ -37593,60 +37593,60 @@
     "id": "vi-4150",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin danh sách sản phẩm trong phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm trong phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách sản phẩm của phiếu chuyển kho có tính số lượng dòng cha theo từng biến thể khi đã chọn nhiều màu/cỡ không?",
+    "answerVi": "Có. Nhánh tính dòng phiếu chuyển lấy mã/tên hàng từ sản phẩm, và nếu có biến thể thì số lượng dòng là tổng số lượng các biến thể. Ví dụ chuyển biến thể A 2 và B 3, dòng sản phẩm có lượng 5. Khi đối chiếu đừng cộng thêm 5 với 2 và 3 lần nữa.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách sản phẩm trong phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục danh sách sản phẩm trong phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin danh sách sản phẩm trong phiếu chuyển kho không?",
+      "Tìm danh sách sản phẩm trong phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4151",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin mã phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã phiếu chuyển kho được sinh thế nào nếu doanh nghiệp không cấu hình mẫu mã riêng?",
+    "answerVi": "Luồng tạo phiếu chuyển kho sinh mã từ cấu hình mã phiếu chuyển nếu đã khai báo; nếu không, sinh mã mặc định bắt đầu CK. Có bước đảm bảo mã sinh ra không trùng. Mã này nhận diện phiếu chuyển, không phải mã phiếu nhập kho hay xuất kho riêng.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục mã phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin mã phiếu chuyển kho không?",
+      "Tìm mã phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4152",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin mô tả phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Mô tả phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mô tả phiếu chuyển kho có phải danh sách ghi chú trên từng sản phẩm chuyển kho không?",
+    "answerVi": "Không. Mô tả cấp phiếu là diễn giải chung của việc chuyển kho và được hiển thị ở phần Diễn giải. Dữ liệu chi tiết từng dòng sản phẩm cũng có mô tả riêng nếu được ghi. Khi cần thông tin cho một mặt hàng cụ thể, đối chiếu dòng sản phẩm, không lấy mô tả chung làm ghi chú cho mọi dòng.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mô tả phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục mô tả phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin mô tả phiếu chuyển kho không?",
+      "Tìm mô tả phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4153",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin ngày yêu cầu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Ngày yêu cầu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày yêu cầu chuyển kho trong dữ liệu chi tiết có được dùng làm mốc xác nhận kho nhận đã nhập hàng không?",
+    "answerVi": "Không. Ngày yêu cầu là ngày nghiệp vụ bắt buộc lúc lập phiếu chuyển và hiển thị riêng ở chi tiết. Trạng thái nhập/xuất của phiếu chuyển phụ thuộc các bước duyệt phía kho xuất và kho nhập; ngày yêu cầu có thể trước ngày nhận, không bằng bằng chứng đã nhập.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày yêu cầu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục ngày yêu cầu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin ngày yêu cầu chuyển kho không?",
+      "Tìm ngày yêu cầu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
@@ -37668,15 +37668,15 @@
     "id": "vi-4155",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin thông tin người tạo phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Thông tin người tạo phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thông tin người tạo phiếu chuyển kho có chắc là người lập đầu tiên nếu người khác đã sửa lại phiếu không?",
+    "answerVi": "Không nên dùng riêng thông tin này để xác định người lập đầu tiên. Luồng tạo gán người lập; luồng sửa đã rà cũng gán lại người gắn với phiếu bằng người thao tác sửa, và thông tin người tạo được truy xuất theo người gắn hiện tại. Cần xem nhật ký nếu phải xác minh người lập ban đầu hoặc người đã sửa.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thông tin người tạo phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục thông tin người tạo phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin thông tin người tạo phiếu chuyển kho không?",
+      "Tìm thông tin người tạo phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
@@ -38013,30 +38013,30 @@
     "id": "vi-4178",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin tên phương thức thanh toán không?",
-    "answerVi": "Có. Thông tin “Tên phương thức thanh toán” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên phương thức thanh toán ở lịch sử đơn bán trống nhưng cột lại hiển thị ghi chú, có phải ghi chú là hình thức thanh toán được cấu hình không?",
+    "answerVi": "Không. Dòng thanh toán lấy tên phương thức liên kết; nếu tên trống thì màn danh sách hiển thị diễn giải của khoản thay thế. Diễn giải không tự trở thành một phương thức đã cấu hình. Khi đối chiếu theo hình thức thu, kiểm tra phương thức của khoản, không nhóm tự động theo mọi chữ đang hiện ở cột này.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên phương thức thanh toán thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục tên phương thức thanh toán không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin tên phương thức thanh toán không?",
+      "Tìm tên phương thức thanh toán thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4179",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin đang sử dụng không?",
-    "answerVi": "Có. Thông tin “Đang sử dụng” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đang sử dụng trong dữ liệu lịch sử thanh toán đơn bán là trạng thái khoản tiền hay trạng thái hoạt động của phương thức thanh toán?",
+    "answerVi": "Trong ngữ cảnh lịch sử, đây là trạng thái còn hiệu lực của bản ghi khoản thanh toán, không phải công tắc hoạt động của phương thức hay số tiền đã thu đủ. Luồng danh sách mặc định xét các khoản còn hiệu lực nếu không có điều kiện khác. Khi đối soát, phân biệt khoản đã bị hủy/xóa với phương thức không còn dùng và trạng thái thanh toán toàn đơn.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm đang sử dụng thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục đang sử dụng không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin đang sử dụng không?",
+      "Tìm đang sử dụng thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
@@ -38959,7 +38959,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin danh sách thông tin ảnh sản phẩm đã upload không?",
-    "answerVi": "Có. Thông tin “Danh sách thông tin ảnh sản phẩm đã upload” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Hồ sơ sản phẩm phân biệt danh sách ảnh đã lưu với ảnh đại diện và danh sách ảnh mới tải lên/chờ lưu; danh sách ảnh đã có không có nghĩa mọi ảnh đang chọn trong màn sửa đã lưu. Mở chi tiết sản phẩm kiểm tra ảnh đại diện và các ảnh liên quan. Không coi ảnh minh họa là bằng chứng tồn kho hoặc biến thể đang có hàng.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -38974,7 +38974,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin giá bán buôn không?",
-    "answerVi": "Có. Thông tin “Giá bán buôn” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Giá bán buôn là một giá riêng trong hồ sơ sản phẩm; phần trăm chiết khấu bán buôn cũng là dữ liệu riêng. Không lấy giá bán buôn làm mặc định mọi đơn mua số lượng lớn, vì số lượng, chính sách giá và giá thực tế trên dòng đơn còn quyết định. Chưa có căn cứ từ trường này để áp một công thức tự động cho mọi đơn bán buôn; đối chiếu giá đã tính trên dòng đơn.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -38989,7 +38989,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin giá bán lẻ không?",
-    "answerVi": "Có. Thông tin “Giá bán lẻ” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Giá bán lẻ là giá niêm yết trên hồ sơ sản phẩm, hiển thị ở chi tiết; chiết khấu phần trăm là trường riêng. Giá bán lẻ không đồng nghĩa giá vốn hoặc giá cuối của từng dòng đơn: chính sách giá khớp có thể thay giá/chiết khấu trước khi tính thành tiền, nếu chính sách không cho thay đổi. So giá đã áp dụng trên chứng từ thay vì suy doanh thu từ giá niêm yết.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39004,7 +39004,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin giá bán online không?",
-    "answerVi": "Có. Thông tin “Giá bán online” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Giá bán online và tiền giảm online là hai dữ liệu riêng. Phép tính giá online sau giảm lấy giá online trừ tiền giảm online, tối thiểu bằng 0. Ví dụ giá 200.000 đồng, giảm online 30.000 đồng thì giá sau giảm 170.000 đồng. Phép tính này không phải tỷ lệ phần trăm và không mặc định là giá của mọi đơn bán CRM.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39019,7 +39019,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin mã sản phẩm không?",
-    "answerVi": "Có. Thông tin “Mã sản phẩm” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mã sản phẩm là dữ liệu định danh nghiệp vụ riêng với tên và barcode. Khi tạo hoặc sửa có cung cấp mã, luồng kiểm tra trùng mã; tên sản phẩm là trường bắt buộc. Mã bỏ trống khi mới tạo có nhánh xử lý riêng, nên kiểm tra mã đã lưu trước khi đối chiếu danh mục và đơn hàng; không mặc định mã chính là mã vạch.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39034,7 +39034,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin mã sản phẩm lower case không?",
-    "answerVi": "Có. Thông tin “Mã sản phẩm lower case” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Chi tiết dữ liệu có giá trị mã sản phẩm chuẩn hóa là mã gốc bỏ khoảng trắng ngoài và chuyển chữ thường. Ví dụ mã ' SP-01 ' cho giá trị đối chiếu 'sp-01'. Đây là dữ liệu hỗ trợ tra cứu chuẩn hóa, không phải mã thứ hai người dùng tự đặt hay việc đổi mã hiển thị trên sản phẩm. Đối chiếu mã gốc khi làm chứng từ.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39049,7 +39049,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin mô tả ngắn không?",
-    "answerVi": "Có. Thông tin “Mô tả ngắn” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mô tả ngắn là nội dung riêng với mô tả đầy đủ; màn chi tiết hiển thị nội dung mô tả ngắn và danh sách có thể hiển thị nếu đã cập nhật. Không coi mô tả ngắn là thuộc tính biến thể, nguồn của giá bán hoặc điều kiện tồn kho; phải chỉnh các trường nghiệp vụ tương ứng.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39064,7 +39064,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin mô tả thời gian hoạt động cuối cùng của sản phẩm không?",
-    "answerVi": "Có. Thông tin “Mô tả thời gian hoạt động cuối cùng của sản phẩm” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mô tả hoạt động gần nhất là nội dung ghi lại lần hoạt động của sản phẩm, ví dụ khi tạo mới có ghi 'Ngày … - Tạo mới sản phẩm'. Giao diện chi tiết hiển thị ngày hoạt động và mô tả bên nhau; trường mô tả không phải ngày xuất/nhập kho cuối mặc định. Khi đối soát một giao dịch kho, phải mở chứng từ thực tế và kiểm tra ngày của giao dịch ấy.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39079,7 +39079,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin sản phẩm có variant không?",
-    "answerVi": "Có. Thông tin “Sản phẩm có variant” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Cờ có biến thể xác định sản phẩm đang sử dụng cấu hình biến thể; màn sửa đọc trạng thái này để hiển thị cấu hình tương ứng. Không coi một mã có biến thể là đã có tồn của từng biến thể. Khi kiểm kho, số lượng của các biến thể được đối chiếu riêng rồi tổng hợp ở dòng sản phẩm; không nhập một số lượng chung thay cho mọi mã biến thể.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39094,7 +39094,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin số lượng sản phẩm có trong kho không?",
-    "answerVi": "Có. Thông tin “Số lượng sản phẩm có trong kho” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Cần phân biệt tổng tồn hiện tại lấy từ lượng tồn của sản phẩm ở kho với tồn thống kê theo kho và thời điểm từ phát sinh nhập trừ xuất. Chi tiết sản phẩm hiển thị tồn thống kê; khi chọn kho hoặc mốc ngày, đối chiếu theo đúng phạm vi đã chọn, và sản phẩm có biến thể cần xem tồn từng biến thể. Không đồng nhất với số lượng đã đặt trên đơn hoặc tồn khả dụng.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39109,7 +39109,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin tên sản phẩm không?",
-    "answerVi": "Có. Thông tin “Tên sản phẩm” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên sản phẩm là trường bắt buộc khi lập mới; khi sửa có cung cấp tên thì không được bỏ trống. Hệ thống còn chuẩn hóa tên để hỗ trợ tra cứu. Tên có thể giống ở nhiều mã sản phẩm, không dùng tên đơn thuần để xác nhận cùng sản phẩm; đối chiếu mã sản phẩm và biến thể nếu có.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -39124,7 +39124,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin hình thức thanh toán hợp đồng không?",
-    "answerVi": "Có. Thông tin “Hình thức thanh toán hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Thông tin hợp đồng hiển thị tên hình thức thanh toán đã chọn, khác với kỳ thanh toán và khoản tiền thực tế đã thu. Việc chọn hình thức thanh toán trên hợp đồng không tự chứng minh khách đã trả tiền qua phương thức đó; kiểm tra đơn, phiếu thu hoặc giao dịch liên kết để đối soát.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39139,7 +39139,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin cấu hình tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Cấu hình tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tự động gia hạn có hai phương pháp: giữ hợp đồng hiện tại và đổi thời gian bắt đầu/kết thúc, hoặc tạo hợp đồng mới. Thiết lập gồm thời hạn mới (1–12 tháng hoặc thời hạn như cũ), giá trị gia hạn, dùng lại giá trị và thiết lập tự động cũ, tên hợp đồng gia hạn theo trường hợp. Có cấu hình không đồng nghĩa gia hạn đã thực hiện; kiểm tra trạng thái và hợp đồng thực tế sau khi tác vụ chạy.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39154,7 +39154,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin cấu hình tự động tạo đơn hàng không?",
-    "answerVi": "Có. Thông tin “Cấu hình tự động tạo đơn hàng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Bật tự động tạo đơn và chọn điều kiện riêng: khi duyệt hợp đồng, khi hết hạn hợp đồng, hoặc cả hai nếu chọn đồng thời. Đây là cấu hình thời điểm yêu cầu tạo đơn, không phải danh sách đơn đã sinh. Cần xem trạng thái hợp đồng, điều kiện thực hiện và chứng từ liên kết để xác nhận; không mặc định bật cấu hình sẽ tạo đơn lập tức.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39169,7 +39169,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin danh sách kỳ thanh toán không?",
-    "answerVi": "Có. Thông tin “Danh sách kỳ thanh toán” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Danh sách kỳ thanh toán gồm tiêu đề, mô tả, tỷ lệ phần trăm, số tiền và ngày thanh toán dự kiến của từng kỳ. Đây là lịch thanh toán đã thỏa thuận, không phải tự động xác nhận tiền đã thu. Xem từng kỳ và các khoản thanh toán thực tế liên kết; không cộng các kỳ như số tiền khách đã trả nếu chưa có chứng từ.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39184,7 +39184,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin danh sách người liên quan không?",
-    "answerVi": "Có. Thông tin “Danh sách người liên quan” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Danh sách người liên quan được lưu riêng trên hợp đồng, có thao tác thêm/bỏ người theo điều kiện và quyền hợp đồng. Không đồng nhất với người tạo, phụ trách hoặc bên mua/bán. Được liệt kê là người liên quan không mặc định được phép duyệt, sửa hoặc nhìn mọi dữ liệu; kiểm tra quyền theo thao tác cụ thể.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39199,7 +39199,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin danh sách sản phẩm không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Danh sách sản phẩm được đọc từ các dòng hợp đồng còn hiệu lực của chính hợp đồng. Đây là nội dung cam kết theo hợp đồng, khác danh mục sản phẩm chung, số lượng đơn bán đã lập và số lượng thực xuất kho. Khi kiểm tra đã thực hiện bao nhiêu, đối chiếu thêm dòng đơn phát sinh và chứng từ kho, không lấy danh sách sản phẩm hợp đồng thay cho kết quả giao hàng.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39214,7 +39214,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Danh sách tệp đính kèm” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Màn chi tiết hiển thị tệp đính kèm đã lưu còn hiệu lực của hợp đồng, được gắn qua thông tin liên kết tệp của hợp đồng; tên gốc và thông tin xem trước được thu thập để hiển thị. Tệp đính kèm của hợp đồng khác tệp thiết lập gửi tự động khi hết hạn hoặc email; có tệp không chứng minh hợp đồng đã duyệt hoặc gửi cho khách.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39229,7 +39229,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin danh sách điều khoản không?",
-    "answerVi": "Có. Thông tin “Danh sách điều khoản” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Phần điều khoản lấy các dòng điều khoản còn hiệu lực gắn với hợp đồng; màn chi tiết hiển thị nội dung điều khoản đã lưu. Đây là nội dung thỏa thuận, khác danh sách kỳ thanh toán có số tiền/ngày và các điều kiện tự động gia hạn hoặc tạo đơn. Không suy ra viết một nội dung điều khoản sẽ tự bật các thiết lập tự động.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39244,7 +39244,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin giá trị thực hiện không?",
-    "answerVi": "Có. Thông tin “Giá trị thực hiện” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Giá trị thực hiện là một trường tiền riêng của hợp đồng, được hiển thị trong phần thông tin và có ô nhập khi sửa nếu cấu hình cho phép. Không có căn cứ từ trường này để khẳng định nó luôn là tổng doanh thu đơn, tổng thanh toán hoặc giá trị kho đã xuất. Khi đối soát cần tách trường giá trị thực hiện với giá trị hợp đồng và chứng từ đơn/thu tiền; xem dữ liệu thật thay vì suy từ nhãn.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -40143,285 +40143,285 @@
     "id": "vi-4320",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn cập nhật bản ghi cuộc gọi thì cần quyền hệ thống nào?",
-    "answerVi": "Để cập nhật bản ghi cuộc gọi, kiểm tra quyền “Chỉnh sửa (Tổng đài)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền xem toàn bộ cuộc gọi nhưng không cập nhật được nội dung bản ghi cuộc gọi, cần quyền gì?",
+    "answerVi": "Thao tác cập nhật bản ghi cuộc gọi cần quyền Chỉnh sửa (Tổng đài), đồng thời bản ghi phải hợp lệ và thuộc phạm vi được truy cập của người thao tác. Quyền xem toàn bộ không thay thế quyền chỉnh sửa. Màn hình có thể mở được bản ghi nhưng lưu thay đổi vẫn bị từ chối; kiểm tra quyền Chỉnh sửa và nội dung nhập hợp lệ. Không nhầm với quyền tải ghi âm.",
     "tags": [
       "cuộc gọi tổng đài",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác cập nhật bản ghi cuộc gọi?",
-      "Tài khoản cần được phân quyền gì để cập nhật bản ghi cuộc gọi?"
+      "Muốn cập nhật bản ghi cuộc gọi thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác cập nhật bản ghi cuộc gọi?"
     ]
   },
   {
     "id": "vi-4321",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn duyệt báo giá thì cần quyền hệ thống nào?",
-    "answerVi": "Để duyệt báo giá, kiểm tra quyền “Duyệt (Báo giá)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Duyệt báo giá nhưng báo giá đã duyệt không còn nút duyệt, vì sao?",
+    "answerVi": "Quyền Duyệt (Báo giá) là quyền cần có, nhưng luồng duyệt thông thường chỉ nhận báo giá hợp lệ, thuộc phạm vi được truy cập và đang Chờ duyệt. Báo giá đã duyệt hoặc không còn ở trạng thái Chờ duyệt không được duyệt lặp theo thao tác này. Kiểm tra tình trạng báo giá trước khi yêu cầu cấp thêm quyền.",
     "tags": [
       "báo giá",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt báo giá?",
-      "Tài khoản cần được phân quyền gì để duyệt báo giá?"
+      "Muốn duyệt báo giá thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt báo giá?"
     ]
   },
   {
     "id": "vi-4322",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn duyệt chứng từ hạch toán thì cần quyền hệ thống nào?",
-    "answerVi": "Để duyệt chứng từ hạch toán, kiểm tra quyền “Duyệt (Hạch toán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Duyệt hạch toán nhưng chứng từ đơn lẻ hoặc đã kích hoạt không có nút duyệt, tại sao?",
+    "answerVi": "Quyền Duyệt (Hạch toán) là điều kiện về quyền. Luồng duyệt chứng từ đã rà còn yêu cầu chứng từ hợp lệ, chưa kích hoạt và thuộc loại nguồn tổng hợp nhiều chứng từ thu, chi, nhập hoặc xuất kho. Không áp dụng thao tác duyệt đó cho chứng từ nguồn đơn lẻ hoặc đã kích hoạt. Kiểm tra loại chứng từ và trạng thái thực tế, không chỉ quyền.",
     "tags": [
       "chứng từ hạch toán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt chứng từ hạch toán?",
-      "Tài khoản cần được phân quyền gì để duyệt chứng từ hạch toán?"
+      "Muốn duyệt chứng từ hạch toán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt chứng từ hạch toán?"
     ]
   },
   {
     "id": "vi-4323",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn duyệt đơn hàng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để duyệt đơn hàng mua, kiểm tra quyền “Duyệt (Đơn hàng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Duyệt đơn hàng mua thì đơn ở mọi trạng thái đều được duyệt không?",
+    "answerVi": "Không. Cần quyền Duyệt (Đơn hàng mua), đơn hợp lệ nằm trong phạm vi được truy cập và ở trạng thái Chờ duyệt đối với luồng duyệt thông thường. Đơn đã chuyển trạng thái không được duyệt lặp bằng thao tác này. Nếu đơn áp dụng quy trình duyệt, kiểm tra thêm bước và người duyệt được phân công, không coi quyền chung thay cho phân công.",
     "tags": [
       "đơn hàng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt đơn hàng mua?",
-      "Tài khoản cần được phân quyền gì để duyệt đơn hàng mua?"
+      "Muốn duyệt đơn hàng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác duyệt đơn hàng mua?"
     ]
   },
   {
     "id": "vi-4324",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hoàn thành hợp đồng bán thì cần quyền hệ thống nào?",
-    "answerVi": "Để hoàn thành hợp đồng bán, kiểm tra quyền “Duyệt (Hợp đồng bán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Muốn hoàn thành hợp đồng bán đang Chờ duyệt thì quyền Duyệt hợp đồng bán đã đủ chưa?",
+    "answerVi": "Chưa. Quyền Duyệt (Hợp đồng bán) cũng được dùng cho thao tác Hoàn thành, nhưng hợp đồng phải hợp lệ, thuộc phạm vi được xem và đang Đã duyệt. Hợp đồng Chờ duyệt chưa đủ điều kiện Hoàn thành. Kiểm tra bước duyệt hiện tại và trạng thái hợp đồng; Hoàn thành không phải là thao tác duyệt và cũng không thay thế việc đối soát công nợ.",
     "tags": [
       "hợp đồng bán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hoàn thành hợp đồng bán?",
-      "Tài khoản cần được phân quyền gì để hoàn thành hợp đồng bán?"
+      "Muốn hoàn thành hợp đồng bán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hoàn thành hợp đồng bán?"
     ]
   },
   {
     "id": "vi-4325",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hoàn thành hợp đồng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để hoàn thành hợp đồng mua, kiểm tra quyền “Duyệt (Hợp đồng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Hợp đồng mua hết hạn nhưng chưa duyệt, người có quyền Duyệt hợp đồng mua có được hoàn thành ngay không?",
+    "answerVi": "Không. Thao tác Hoàn thành sử dụng quyền Duyệt (Hợp đồng mua), đồng thời hợp đồng phải hợp lệ, thuộc phạm vi truy cập và đang Đã duyệt. Hết ngày hiệu lực không thay thế trạng thái Đã duyệt. Kiểm tra hồ sơ thực tế và quy trình duyệt trước; việc đánh dấu Hoàn thành không mặc nhiên xác nhận nhập hàng hoặc thanh toán xong.",
     "tags": [
       "hợp đồng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hoàn thành hợp đồng mua?",
-      "Tài khoản cần được phân quyền gì để hoàn thành hợp đồng mua?"
+      "Muốn hoàn thành hợp đồng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hoàn thành hợp đồng mua?"
     ]
   },
   {
     "id": "vi-4326",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hủy hợp đồng bán thì cần quyền hệ thống nào?",
-    "answerVi": "Để hủy hợp đồng bán, kiểm tra quyền “Duyệt (Hợp đồng bán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Hợp đồng bán đã gia hạn hoặc hoàn thành, người có quyền Duyệt còn hủy được không?",
+    "answerVi": "Không trong luồng Hủy hợp đồng bán thông thường. Thao tác cần quyền Duyệt (Hợp đồng bán), hợp đồng hợp lệ trong phạm vi được truy cập; trạng thái Đã hủy, Đã gia hạn và Hoàn thành đều bị chặn. Quyền này không thay cho quyền Xóa hợp đồng và không làm thay đổi điều kiện hủy.",
     "tags": [
       "hợp đồng bán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy hợp đồng bán?",
-      "Tài khoản cần được phân quyền gì để hủy hợp đồng bán?"
+      "Muốn hủy hợp đồng bán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy hợp đồng bán?"
     ]
   },
   {
     "id": "vi-4327",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hủy hợp đồng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để hủy hợp đồng mua, kiểm tra quyền “Duyệt (Hợp đồng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Duyệt hợp đồng mua nhưng không hủy được hợp đồng đã gia hạn, có phải thiếu quyền Xóa không?",
+    "answerVi": "Không mặc định do thiếu quyền Xóa. Thao tác Hủy dùng quyền Duyệt (Hợp đồng mua) và kiểm tra hợp đồng còn hợp lệ, thuộc phạm vi truy cập. Hợp đồng đã hủy, đã gia hạn hoặc đã hoàn thành bị chặn hủy theo luồng này. Xóa và Hủy là hai thao tác riêng; kiểm tra trạng thái trước khi đề nghị thay đổi phân quyền.",
     "tags": [
       "hợp đồng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy hợp đồng mua?",
-      "Tài khoản cần được phân quyền gì để hủy hợp đồng mua?"
+      "Muốn hủy hợp đồng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy hợp đồng mua?"
     ]
   },
   {
     "id": "vi-4328",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hủy phiếu bảo hành thì cần quyền hệ thống nào?",
-    "answerVi": "Để hủy phiếu bảo hành, kiểm tra quyền “Nhận thực hiện (CRM bảo hành truy cập)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền Xóa phiếu bảo hành có thay thế quyền Nhận thực hiện để hủy phiếu bảo hành không?",
+    "answerVi": "Không. Hủy phiếu sử dụng quyền liên quan Nhận thực hiện (CRM bảo hành truy cập), còn Xóa phiếu là quyền khác. Phiếu phải hợp lệ, nằm trong phạm vi truy cập và chưa ở trạng thái Đã hủy; phiếu đã hủy không hủy lại được. Kiểm tra quyền và trạng thái trước khi yêu cầu cấp quyền mới.",
     "tags": [
       "phiếu bảo hành",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy phiếu bảo hành?",
-      "Tài khoản cần được phân quyền gì để hủy phiếu bảo hành?"
+      "Muốn hủy phiếu bảo hành thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy phiếu bảo hành?"
     ]
   },
   {
     "id": "vi-4329",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hủy đơn hàng bán thì cần quyền hệ thống nào?",
-    "answerVi": "Để hủy đơn hàng bán, kiểm tra quyền “Xóa (Đơn hàng bán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Xóa đơn hàng bán nhưng đang giao hàng hoặc hàng chưa hoàn trả đủ thì có hủy được không?",
+    "answerVi": "Không mặc định. Hủy đơn bán dùng quyền Xóa (Đơn hàng bán), nhưng đơn cần hợp lệ và thuộc phạm vi truy cập. Luồng hủy chặn đơn đã hủy, đã hoàn thành, đang giao hàng hoặc có tình trạng xuất hàng/hoàn trả chưa đáp ứng kiểm tra. Rà trạng thái đơn và các phiếu kho liên quan trước khi xử lý hủy. Không suy quyền Xóa cho phép hủy mọi đơn.",
     "tags": [
       "đơn hàng bán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy đơn hàng bán?",
-      "Tài khoản cần được phân quyền gì để hủy đơn hàng bán?"
+      "Muốn hủy đơn hàng bán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy đơn hàng bán?"
     ]
   },
   {
     "id": "vi-4330",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn hủy đơn hàng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để hủy đơn hàng mua, kiểm tra quyền “Xóa (Đơn hàng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền Xóa đơn hàng mua có đủ để hủy đơn đã nhập một phần hoặc chưa trả lại hàng đã nhập không?",
+    "answerVi": "Không. Luồng hủy đơn mua cần quyền Xóa (Đơn hàng mua), đơn hợp lệ và thuộc phạm vi truy cập; không nhận đơn đã hủy, hoàn thành, đang giao hàng hoặc có tình trạng nhập/hoàn trả hàng không đủ điều kiện hủy. Đối soát phiếu nhập kho và chứng từ trả hàng trước, không chỉ kiểm tra quyền.",
     "tags": [
       "đơn hàng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy đơn hàng mua?",
-      "Tài khoản cần được phân quyền gì để hủy đơn hàng mua?"
+      "Muốn hủy đơn hàng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác hủy đơn hàng mua?"
     ]
   },
   {
     "id": "vi-4331",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in báo giá thì cần quyền hệ thống nào?",
-    "answerVi": "Để in báo giá, kiểm tra quyền “Truy cập (Báo giá)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Muốn in báo giá chưa duyệt có cần quyền Duyệt báo giá không?",
+    "answerVi": "Trong luồng in báo giá thông thường, quyền yêu cầu là Truy cập (Báo giá), không phải quyền Duyệt. Việc lấy bản ghi in theo phạm vi dữ liệu của người dùng; có quyền truy cập chung không đồng nghĩa in được mọi báo giá. Chưa duyệt không tự động đồng nghĩa bị cấm in trong luồng đã rà. Bản in không phải xác nhận báo giá đã được duyệt.",
     "tags": [
       "báo giá",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in báo giá?",
-      "Tài khoản cần được phân quyền gì để in báo giá?"
+      "Muốn in báo giá thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in báo giá?"
     ]
   },
   {
     "id": "vi-4332",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in công việc thì cần quyền hệ thống nào?",
-    "answerVi": "Để in công việc, kiểm tra quyền “Truy cập (Quản lý công việc)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập quản lý công việc nhưng dự án bị khóa thì in công việc được không?",
+    "answerVi": "Không trong luồng in công việc đã rà. Cần quyền Truy cập (Quản lý công việc), công việc hợp lệ thuộc phạm vi xem và dự án không bị khóa. Quyền truy cập chung không bỏ qua trạng thái khóa. In công việc cũng không đồng nghĩa được chỉnh sửa hoặc hoàn thành công việc.",
     "tags": [
       "công việc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in công việc?",
-      "Tài khoản cần được phân quyền gì để in công việc?"
+      "Muốn in công việc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in công việc?"
     ]
   },
   {
     "id": "vi-4333",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in hợp đồng bán thì cần quyền hệ thống nào?",
-    "answerVi": "Để in hợp đồng bán, kiểm tra quyền “Truy cập (Hợp đồng bán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "In hợp đồng bán có cần quyền Duyệt hợp đồng bán hay chỉ Truy cập hợp đồng bán?",
+    "answerVi": "Luồng in thông thường yêu cầu quyền Truy cập (Hợp đồng bán) và lấy hợp đồng hợp lệ theo phạm vi dữ liệu người dùng, không yêu cầu quyền Duyệt trong kiểm tra in này. Điều đó không làm bản in trở thành hợp đồng đã duyệt hoặc hoàn thành. Nếu không in được, kiểm tra quyền xem hợp đồng cụ thể và mẫu in đang dùng.",
     "tags": [
       "hợp đồng bán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in hợp đồng bán?",
-      "Tài khoản cần được phân quyền gì để in hợp đồng bán?"
+      "Muốn in hợp đồng bán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in hợp đồng bán?"
     ]
   },
   {
     "id": "vi-4334",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in hợp đồng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để in hợp đồng mua, kiểm tra quyền “Truy cập (Hợp đồng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập hợp đồng bán thì có in được hợp đồng mua không?",
+    "answerVi": "Không mặc định. Luồng in hợp đồng mua kiểm tra quyền Truy cập (Hợp đồng mua) riêng, lấy hợp đồng hợp lệ theo phạm vi người dùng. Truy cập hợp đồng bán không thay thế quyền hợp đồng mua. Không cần dùng quyền Duyệt hợp đồng mua chỉ để in theo luồng thông thường đã rà.",
     "tags": [
       "hợp đồng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in hợp đồng mua?",
-      "Tài khoản cần được phân quyền gì để in hợp đồng mua?"
+      "Muốn in hợp đồng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in hợp đồng mua?"
     ]
   },
   {
     "id": "vi-4335",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in kỳ thanh toán đơn hàng bán thì cần quyền hệ thống nào?",
-    "answerVi": "Để in kỳ thanh toán đơn hàng bán, kiểm tra quyền “Truy cập (Đơn hàng bán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "In kỳ thanh toán đơn hàng bán có cần quyền ghi nhận thanh toán không?",
+    "answerVi": "Luồng in kỳ thanh toán thông thường dùng quyền Truy cập (Đơn hàng bán), không phải quyền ghi nhận thanh toán. Kỳ thanh toán phải lấy được theo phạm vi dữ liệu người dùng; bản in kỳ chỉ thể hiện thông tin kỳ như ngày đến hạn, số tiền và tiêu đề, không tự ghi nhận tiền đã thu. Kiểm tra quyền truy cập đơn và kỳ cụ thể nếu không in được.",
     "tags": [
       "kỳ thanh toán đơn hàng bán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in kỳ thanh toán đơn hàng bán?",
-      "Tài khoản cần được phân quyền gì để in kỳ thanh toán đơn hàng bán?"
+      "Muốn in kỳ thanh toán đơn hàng bán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in kỳ thanh toán đơn hàng bán?"
     ]
   },
   {
     "id": "vi-4336",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in phiếu bảo hành thì cần quyền hệ thống nào?",
-    "answerVi": "Để in phiếu bảo hành, kiểm tra quyền “Nhận thực hiện (CRM bảo hành truy cập)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền nhận thực hiện phiếu bảo hành nhưng phiếu ngoài phạm vi xem thì có in được không?",
+    "answerVi": "Không mặc định. Luồng in phiếu bảo hành dùng quyền Nhận thực hiện (CRM bảo hành truy cập) và lấy phiếu hợp lệ trong phạm vi truy cập của người dùng. Có quyền này không đồng nghĩa được xem hoặc in toàn bộ phiếu bảo hành. In phiếu cũng không tự nhận thực hiện hoặc chuyển trạng thái bảo hành.",
     "tags": [
       "phiếu bảo hành",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu bảo hành?",
-      "Tài khoản cần được phân quyền gì để in phiếu bảo hành?"
+      "Muốn in phiếu bảo hành thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu bảo hành?"
     ]
   },
   {
     "id": "vi-4337",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in phiếu nhập kho thì cần quyền hệ thống nào?",
-    "answerVi": "Để in phiếu nhập kho, kiểm tra quyền “Truy cập (Nhập kho)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập Nhập kho nhưng vì sao không in được phiếu nhập có giá?",
+    "answerVi": "In phiếu nhập yêu cầu quyền Truy cập (Nhập kho) và phiếu trong phạm vi xem. Nếu hệ thống bật giới hạn in giá theo quyền xem đơn liên quan, in có giá còn phụ thuộc khả năng xem đơn liên quan của phiếu. Quyền truy cập kho không đương nhiên cung cấp quyền xem giá của đơn. Kiểm tra cấu hình và quyền với quản trị viên; không tìm cách bỏ qua giới hạn dữ liệu.",
     "tags": [
       "phiếu nhập kho",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu nhập kho?",
-      "Tài khoản cần được phân quyền gì để in phiếu nhập kho?"
+      "Muốn in phiếu nhập kho thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu nhập kho?"
     ]
   },
   {
     "id": "vi-4338",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn in phiếu xuất kho thì cần quyền hệ thống nào?",
-    "answerVi": "Để in phiếu xuất kho, kiểm tra quyền “Truy cập (Xuất kho)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Người có quyền Truy cập Xuất kho có mặc định được in mọi phiếu xuất kèm đơn giá không?",
+    "answerVi": "Không. Luồng in phiếu xuất cần quyền Truy cập (Xuất kho) và phiếu thuộc phạm vi truy cập. Khi thiết lập giới hạn in giá theo quyền xem đơn liên quan được bật, bản in có giá còn yêu cầu được xem đơn liên quan. Quyền truy cập kho không thay thế quyền xem giá của đơn; kiểm tra cấu hình và phạm vi hợp lệ trước khi yêu cầu xuất bản in.",
     "tags": [
       "phiếu xuất kho",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu xuất kho?",
-      "Tài khoản cần được phân quyền gì để in phiếu xuất kho?"
+      "Muốn in phiếu xuất kho thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác in phiếu xuất kho?"
     ]
   },
   {
