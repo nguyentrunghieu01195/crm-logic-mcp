@@ -1,0 +1,507 @@
+[
+  {
+    "id": "don-nhay-cam-quyen",
+    "titleVi": "Quyền đọc sửa trường nhạy cảm trên đơn bán và hồ sơ khách hàng",
+    "topicTermsVi": [
+      "đơn bán",
+      "dữ liệu nhạy cảm",
+      "người phụ trách",
+      "quyền xem",
+      "quyền sửa"
+    ],
+    "qaIds": [
+      "vi-8543",
+      "vi-8544",
+      "vi-8545"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "don-nhay-cam-tong-tien",
+    "titleVi": "Tổng tiền khách hàng và quyền đọc tiền trên đơn",
+    "topicTermsVi": [
+      "tổng tiền",
+      "tab đơn hàng",
+      "số đơn",
+      "doanh số",
+      "giá trị bị che",
+      "tab khách hàng",
+      "tổng giá trị đơn",
+      "tổng tiền bán"
+    ],
+    "qaIds": [
+      "vi-8552",
+      "vi-8553",
+      "vi-8554"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "xuat-chung-tu",
+    "titleVi": "Quyền xuất dữ liệu báo giá hợp đồng đơn bán và đơn mua",
+    "topicTermsVi": [
+      "xuất báo giá",
+      "xuất hợp đồng",
+      "xuất đơn hàng",
+      "tải excel",
+      "hợp đồng mua",
+      "hợp đồng bán",
+      "quyền xuất",
+      "xuất dữ liệu",
+      "xuất hợp đồng bán",
+      "xuất hợp đồng mua",
+      "export"
+    ],
+    "qaIds": [
+      "vi-8556",
+      "vi-8557",
+      "vi-8558",
+      "vi-8559",
+      "vi-8560"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "bao-hanh-bao-mat",
+    "titleVi": "Dữ liệu liên hệ được bảo vệ trên yêu cầu hỗ trợ và phiếu bảo hành",
+    "topicTermsVi": [
+      "bảo hành",
+      "ticket",
+      "thông tin liên hệ",
+      "điện thoại",
+      "email"
+    ],
+    "qaIds": [
+      "vi-8581",
+      "vi-8582",
+      "vi-4112",
+      "vi-4114"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-marketing-autofly-tong-dai"
+    ]
+  },
+  {
+    "id": "mcp-cong-cu",
+    "titleVi": "Cấu hình quyền MCP công ty và kết nối người dùng",
+    "topicTermsVi": [
+      "MCP",
+      "trợ lý AI",
+      "công cụ mới",
+      "chỉ đọc",
+      "quyền ghi",
+      "kết nối trợ lý",
+      "công cụ ghi",
+      "lệnh mới"
+    ],
+    "qaIds": [
+      "vi-8586",
+      "vi-8587",
+      "vi-8588",
+      "vi-8590",
+      "vi-8591",
+      "vi-8592",
+      "vi-8596"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-kenh-ket-noi"
+    ]
+  },
+  {
+    "id": "mcp-nhat-ky",
+    "titleVi": "Thu hồi kết nối và nhật ký sử dụng MCP",
+    "topicTermsVi": [
+      "MCP",
+      "kết nối trợ lý",
+      "thu hồi",
+      "lịch sử",
+      "nhật ký",
+      "quyền dùng",
+      "xóa kết nối",
+      "nhật ký cũ",
+      "quyền kết nối",
+      "lịch sử kết nối",
+      "thu hồi kết nối"
+    ],
+    "qaIds": [
+      "vi-8598",
+      "vi-8600",
+      "vi-8601"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-kenh-ket-noi"
+    ]
+  },
+  {
+    "id": "webhook-doi-soat",
+    "titleVi": "Cấu hình và xử lý thất bại của Webhook",
+    "topicTermsVi": [
+      "webhook",
+      "kiểm tra kết nối",
+      "gửi lại",
+      "lịch sử",
+      "thất bại"
+    ],
+    "qaIds": [
+      "vi-8603",
+      "vi-8604"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-kenh-ket-noi"
+    ]
+  },
+  {
+    "id": "ky-thanh-toan-kiem-tra",
+    "titleVi": "Điều kiện kiểm tra các dòng thanh toán trực tiếp và kỳ thanh toán",
+    "topicTermsVi": [
+      "kỳ thanh toán",
+      "thu trực tiếp",
+      "bật quỹ",
+      "dòng thu",
+      "gắn kỳ",
+      "thanh toán trực tiếp",
+      "kỳ tiền",
+      "kỳ thuộc đơn",
+      "đúng đơn",
+      "dòng gắn kỳ"
+    ],
+    "qaIds": [
+      "vi-8399",
+      "vi-8400",
+      "vi-8401",
+      "vi-8402",
+      "vi-8403",
+      "vi-8404",
+      "vi-8406"
+    ],
+    "playbookSlugs": [
+      "doi-soat-don-hang-thanh-toan-kho-action-feed"
+    ]
+  },
+  {
+    "id": "ky-thanh-toan-ngoai-le",
+    "titleVi": "Ghi nhận từng phần và đối soát kỳ, khoản thu, công nợ",
+    "topicTermsVi": [
+      "kỳ thanh toán",
+      "đã thanh toán",
+      "lịch sử",
+      "công nợ",
+      "lỗi",
+      "đã trả",
+      "lưu kỳ",
+      "khoản thu",
+      "thiếu khoản thu"
+    ],
+    "qaIds": [
+      "vi-8399",
+      "vi-8404",
+      "vi-8405",
+      "vi-8406",
+      "vi-8407",
+      "vi-8408"
+    ],
+    "playbookSlugs": [
+      "doi-soat-don-hang-thanh-toan-kho-action-feed"
+    ]
+  },
+  {
+    "id": "kpi-khach-don-hang",
+    "titleVi": "KPI số lượng đơn, số khách và doanh số theo lần mua",
+    "topicTermsVi": [
+      "KPI",
+      "số khách hàng",
+      "đơn hàng",
+      "lần mua đầu",
+      "doanh số"
+    ],
+    "qaIds": [
+      "vi-8409",
+      "vi-8410",
+      "vi-8411",
+      "vi-8412",
+      "vi-8413"
+    ],
+    "playbookSlugs": [
+      "11-kpi-va-kpi-phien-ban-moi",
+      "huong-dan-doi-soat-logic-kpi-autofly-ty-le-chuyen-doi"
+    ]
+  },
+  {
+    "id": "khach-rieng-tu",
+    "titleVi": "Phạm vi khách riêng tư, người phụ trách và bàn giao",
+    "topicTermsVi": [
+      "khách riêng tư",
+      "người phụ trách",
+      "người tạo",
+      "người liên quan",
+      "bàn giao"
+    ],
+    "qaIds": [
+      "vi-761",
+      "vi-762",
+      "vi-763",
+      "vi-1543",
+      "vi-1548",
+      "vi-1800",
+      "vi-6716",
+      "vi-8536",
+      "vi-8538",
+      "vi-8701"
+    ],
+    "playbookSlugs": [
+      "pham-vi-khach-hang-va-bao-mat-moi-quan-he"
+    ]
+  },
+  {
+    "id": "quan-he-phong-ban",
+    "titleVi": "Bảo mật mối quan hệ và phạm vi phòng ban",
+    "topicTermsVi": [
+      "mối quan hệ",
+      "phòng ban",
+      "người được xem",
+      "khách hàng"
+    ],
+    "qaIds": [
+      "vi-8517",
+      "vi-8518",
+      "vi-8519",
+      "vi-8702",
+      "vi-8703",
+      "vi-8705",
+      "vi-8706",
+      "vi-8707"
+    ],
+    "playbookSlugs": [
+      "pham-vi-khach-hang-va-bao-mat-moi-quan-he"
+    ]
+  },
+  {
+    "id": "kiot-don-loi",
+    "titleVi": "KiotViet bán lẻ ghi từng phần khách, sản phẩm, đơn và tiền",
+    "topicTermsVi": [
+      "kiotviet",
+      "sản phẩm",
+      "khách hàng",
+      "lập đơn",
+      "lỗi",
+      "thanh toán"
+    ],
+    "qaIds": [
+      "vi-8301",
+      "vi-8302",
+      "vi-8303",
+      "vi-8307",
+      "vi-8309",
+      "vi-8310",
+      "vi-8311"
+    ],
+    "playbookSlugs": [
+      "doi-soat-kiotviet-ban-le-tien-va-thanh-cong-tung-phan"
+    ]
+  },
+  {
+    "id": "kiot-tien-gia",
+    "titleVi": "KiotViet bán lẻ công thức tiền, giảm giá và làm tròn",
+    "topicTermsVi": [
+      "kiotviet",
+      "tiền",
+      "chiết khấu",
+      "VAT",
+      "làm tròn"
+    ],
+    "qaIds": [
+      "vi-8313",
+      "vi-8314",
+      "vi-8315",
+      "vi-8316",
+      "vi-8317",
+      "vi-8318"
+    ],
+    "playbookSlugs": [
+      "doi-soat-kiotviet-ban-le-tien-va-thanh-cong-tung-phan"
+    ]
+  },
+  {
+    "id": "kiot-bo-loc",
+    "titleVi": "KiotViet bán lẻ lọc vận đơn, trạng thái và đồng bộ theo ngày",
+    "topicTermsVi": [
+      "kiotviet",
+      "vận đơn",
+      "bộ lọc",
+      "đồng bộ ngay",
+      "trạng thái"
+    ],
+    "qaIds": [
+      "vi-5040",
+      "vi-5225",
+      "vi-8320",
+      "vi-8321",
+      "vi-8322",
+      "vi-8323",
+      "vi-8324",
+      "vi-8325"
+    ],
+    "playbookSlugs": [
+      "kiotviet-ma-tran-trang-thai-va-ngoai-le"
+    ]
+  },
+  {
+    "id": "salon-khach",
+    "titleVi": "KiotViet Salon khách trùng và điều kiện liên kết đơn",
+    "topicTermsVi": [
+      "kiotviet salon",
+      "khách hàng",
+      "mã khách",
+      "email",
+      "điện thoại"
+    ],
+    "qaIds": [
+      "vi-8335",
+      "vi-8336",
+      "vi-8337",
+      "vi-8338",
+      "vi-8339",
+      "vi-8340"
+    ],
+    "playbookSlugs": [
+      "huong-dan-kiotviet-salon"
+    ]
+  },
+  {
+    "id": "tiktok-form-cau-hinh",
+    "titleVi": "TikTok Form cấu hình form, ánh xạ, chiến dịch",
+    "topicTermsVi": [
+      "tiktok",
+      "biểu mẫu",
+      "ánh xạ",
+      "chiến dịch",
+      "lead"
+    ],
+    "qaIds": [
+      "vi-8710",
+      "vi-8711",
+      "vi-8712",
+      "vi-8713",
+      "vi-8714",
+      "vi-8715"
+    ],
+    "playbookSlugs": [
+      "doi-soat-tiktok-form-va-zalo-ads-form"
+    ]
+  },
+  {
+    "id": "tiktok-form-dong-bo",
+    "titleVi": "TikTok Form nhận lead, trạng thái đăng ký và đồng bộ thủ công",
+    "topicTermsVi": [
+      "tiktok",
+      "đồng bộ",
+      "webhook",
+      "lead",
+      "thành công"
+    ],
+    "qaIds": [
+      "vi-8716",
+      "vi-8717",
+      "vi-8718",
+      "vi-8719",
+      "vi-8720",
+      "vi-8721"
+    ],
+    "playbookSlugs": [
+      "doi-soat-tiktok-form-va-zalo-ads-form"
+    ]
+  },
+  {
+    "id": "zalo-form-dong-bo",
+    "titleVi": "Zalo Ads Form cấu hình, lịch đồng bộ và dữ liệu nhận",
+    "topicTermsVi": [
+      "zalo ads",
+      "biểu mẫu",
+      "đồng bộ",
+      "lead",
+      "lịch"
+    ],
+    "qaIds": [
+      "vi-8722",
+      "vi-8723",
+      "vi-8724",
+      "vi-8725",
+      "vi-8726",
+      "vi-8727",
+      "vi-8729",
+      "vi-8732"
+    ],
+    "playbookSlugs": [
+      "doi-soat-tiktok-form-va-zalo-ads-form"
+    ]
+  },
+  {
+    "id": "tong-dai-doi-soat",
+    "titleVi": "Tổng đài nội dung ghi chú và thông tin cuộc gọi",
+    "topicTermsVi": [
+      "tổng đài",
+      "cuộc gọi",
+      "nội dung",
+      "thời lượng",
+      "đánh giá"
+    ],
+    "qaIds": [
+      "vi-4001",
+      "vi-4002",
+      "vi-4003",
+      "vi-4004",
+      "vi-4005",
+      "vi-4006",
+      "vi-4007"
+    ],
+    "playbookSlugs": []
+  },
+  {
+    "id": "don-nhay-cam-chiet-khau",
+    "titleVi": "Quyền đọc và cập nhật trường tiền, chiết khấu, phí và thuế của đơn bán",
+    "topicTermsVi": [
+      "chiết khấu",
+      "sửa đơn",
+      "dữ liệu nhạy cảm",
+      "VAT",
+      "ô tiền",
+      "quyền cập nhật"
+    ],
+    "qaIds": [
+      "vi-8545",
+      "vi-8549",
+      "vi-8553"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-chung-tu-va-thanh-toan"
+    ]
+  },
+  {
+    "id": "mcp-kiem-tra-ket-noi",
+    "titleVi": "Kiểm tra trạng thái và lịch sử kết nối MCP",
+    "topicTermsVi": [
+      "MCP",
+      "kết nối",
+      "còn hiệu lực",
+      "nhật ký",
+      "công cụ",
+      "lịch sử"
+    ],
+    "qaIds": [
+      "vi-8595",
+      "vi-8597",
+      "vi-8599",
+      "vi-8600",
+      "vi-8602"
+    ],
+    "playbookSlugs": [
+      "bao-mat-thong-tin-va-kenh-ket-noi"
+    ]
+  }
+]

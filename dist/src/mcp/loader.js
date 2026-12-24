@@ -169,6 +169,10 @@ export function getCreationFlows() {
     return readJsonCached('flows/creation-flows.json', []);
 }
 let checkedQuestions;
+/** Editorial business dependencies, not source internals. Validated with the bank in regression. */
+export function getEvidenceRelations() {
+    return readJsonCached('qa/evidence-relations.json', []);
+}
 export function getQuestionAnswers() {
     ensureFreshCache();
     if (checkedQuestions)

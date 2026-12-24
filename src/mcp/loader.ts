@@ -226,6 +226,18 @@ export function getCreationFlows(): CreationFlowVi[] {
 
 let checkedQuestions: QuestionAnswerVi[] | undefined;
 
+export interface EvidenceRelationVi {
+ id:string;
+ titleVi:string;
+ topicTermsVi:string[];
+ qaIds:string[];
+ playbookSlugs:string[];
+}
+/** Editorial business dependencies, not source internals. Validated with the bank in regression. */
+export function getEvidenceRelations():EvidenceRelationVi[]{
+ return readJsonCached<EvidenceRelationVi[]>('qa/evidence-relations.json',[]);
+}
+
 export function getQuestionAnswers(): QuestionAnswerVi[] {
   ensureFreshCache();
   if (checkedQuestions) return checkedQuestions;

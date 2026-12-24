@@ -36259,7 +36259,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nguồn khách hàng có thông tin tên nguồn khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên nguồn khách hàng” thuộc dữ liệu chi tiết nguồn khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên nguồn khách hàng là trường bắt buộc khi thêm danh mục Nguồn khách hàng tại Cấu hình CRM > Khách hàng. Giao diện sinh mã nguồn theo tên; ô mã chỉ đọc. Khi lưu phải kiểm tra trùng mã nguồn còn hiệu lực, nên đổi tên cũng có thể bị báo trùng do mã tạo lại giống mã của nguồn khác. Tên nguồn là nhãn của danh mục nguồn, không phải tên khách hàng; sửa danh mục yêu cầu quyền Cấu hình CRM.",
     "tags": [
       "nguồn khách hàng",
       "dữ liệu nghiệp vụ"
@@ -36274,7 +36274,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết đơn vị tính có thông tin tên đơn vị tính không?",
-    "answerVi": "Có. Thông tin “Tên đơn vị tính” thuộc dữ liệu chi tiết đơn vị tính. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên đơn vị tính (ví dụ cái, hộp, kg) là trường bắt buộc trong danh mục Đơn vị tính thuộc Cấu hình CRM > Sản phẩm. Khi nhập tên, giao diện sinh mã đơn vị và không cho chỉnh trực tiếp ô mã; khi lưu kiểm tra trùng mã đơn vị còn hiệu lực. Đổi tên không tự định nghĩa hệ số quy đổi, giá theo đơn vị hay biến thể trên sản phẩm; cấu hình đó là nghiệp vụ khác. Sửa danh mục yêu cầu quyền Cấu hình CRM.",
     "tags": [
       "đơn vị tính",
       "dữ liệu nghiệp vụ"
@@ -36664,7 +36664,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết thư nội bộ có thông tin danh sách thành viên được tag không?",
-    "answerVi": "Có. Thông tin “Danh sách thành viên được tag” thuộc dữ liệu chi tiết thư nội bộ. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trong chi tiết thư nội bộ/chủ đề thảo luận, danh sách thành viên được tag phản ánh những người được nhắc trong nội dung, không phải toàn bộ danh sách người có quyền xem chủ đề. Khi tạo, hệ thống tính danh sách tag và loại trùng; người được tag phải phù hợp phạm vi chủ đề. Khi sửa nội dung bỏ một lượt tag, hệ thống cập nhật lại danh sách tag. Không dùng việc được tag để mặc định có quyền đọc nội dung hoặc được thêm vào phạm vi người xem; kiểm tra quyền của chính chủ đề.",
     "tags": [
       "thư nội bộ",
       "dữ liệu nghiệp vụ"
@@ -36679,7 +36679,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin danh sách khách hàng áp dụng chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Danh sách khách hàng áp dụng chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chính sách quà tặng có ba phạm vi áp dụng phân biệt: tất cả khách hàng, nhóm khách hàng, một số khách hàng. Danh sách khách hàng riêng ở trang chi tiết hiển thị tên các khách đã chọn khi dùng loại một số khách hàng. Khi xét quà, loại này yêu cầu khách của đơn thuộc danh sách đó; đơn không xác định được khách chỉ xét chính sách cho tất cả trong bước lọc đối tượng. Khớp danh sách vẫn phải qua kiểm tra thời gian, trạng thái và điều kiện sản phẩm/giá trị.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36694,7 +36694,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin danh sách sản phẩm trên chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm trên chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mỗi dòng của chính sách quy định sản phẩm mua để xét, toán tử và ngưỡng số lượng, sản phẩm làm quà, số lượng quà và mô tả dòng. Các toán tử gồm bằng, lớn hơn, lớn hơn hoặc bằng, nhỏ hơn, nhỏ hơn hoặc bằng, khoảng từ–đến. Ví dụ dòng quy định mua đúng 3 A tặng 1 B thì điều kiện số lượng là bằng 3, khác ngưỡng từ 3 trở lên. Danh sách chính sách không phải danh sách hàng đã thực sự tặng hay phiếu xuất kho.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36724,7 +36724,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin mô tả chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Mô tả chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mô tả chung của chính sách là phần văn bản ở thông tin chi tiết và có ô nhập riêng khi sửa; từng dòng sản phẩm cũng có mô tả riêng. Hai phần dùng ghi chú nội dung chương trình, không thay cho lựa chọn đối tượng, ngày hiệu lực, số lượng mua/tặng hoặc điều kiện tổng giá trị đơn. Viết mô tả “mua 3 tặng 1” không tự thiết lập toán tử hoặc số lượng, phải cấu hình dòng quà tương ứng.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36739,7 +36739,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin nhóm khách hàng áp dụng chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Nhóm khách hàng áp dụng chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Khi chọn áp dụng theo nhóm khách hàng, màn chi tiết hiển thị tên nhóm được cấu hình. Bước xét đối tượng dùng nhóm hiện có trên hồ sơ khách để so với các nhóm được chọn; chỉ cần có nhóm khớp trong phép lọc này. Khách chưa có nhóm không qua loại áp dụng theo nhóm, nhưng còn có thể được xét theo loại riêng khách hoặc tất cả. Khớp nhóm không đủ để chắc chắn có quà vì điều kiện thời gian, trạng thái và sản phẩm còn áp dụng.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36754,7 +36754,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin thời gian bắt đầu chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Thời gian bắt đầu chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày bắt đầu là trường bắt buộc khi thêm chính sách và dùng xác định khoảng hiệu lực. Luồng xét chính sách quà tặng so ngày hiện tại theo giờ hệ thống với ngày bắt đầu đã lưu: ngày bắt đầu phải không sau ngày hiện tại, đồng thời chính sách còn hiệu lực và được bật. Không hiểu cứ cấu hình chính sách trước hôm đó thì đã có quà; cũng không mặc định dùng ngày tạo hoặc ngày mua cũ của chứng từ làm mốc lọc này.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36769,7 +36769,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin thời gian kết thúc chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Thời gian kết thúc chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày kết thúc được hiển thị cùng ngày bắt đầu và không bắt buộc ở màn tạo. Trong bộ lọc chính sách quà, ngày cuối vẫn thuộc kỳ hiệu lực; khi để trống ngày kết thúc hợp lệ, không giới hạn theo ngày kết thúc trong bước lọc này. Ví dụ bắt đầu ngày 1, kết thúc ngày 10 thì ngày 10 còn qua điều kiện thời gian, ngày 11 không qua. Còn phải xét bật áp dụng, đối tượng và điều kiện sản phẩm.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36784,7 +36784,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin trạng thái áp dụng chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Trạng thái áp dụng chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Phải phân biệt cờ bật áp dụng và tình trạng thời gian hiệu lực. Trong luồng xét quà, một chính sách phải được bật, chưa bị xóa và đang trong khoảng thời gian phù hợp; chưa đến ngày hoặc hết hạn thì không qua dù từng bật. Trang chi tiết trong thời gian hiệu lực có công tắc cho người có quyền sửa, ngoài kỳ hiển thị tình trạng thời gian. Chưa đến ngày và hết hạn đều không nằm trong khoảng áp dụng; không suy ra đã xóa chính sách.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36799,7 +36799,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin tên chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Tên chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên chính sách là tên người dùng đặt, bắt buộc khi tạo và hiển thị trên danh sách, trang chi tiết cùng thông tin người tạo. Tên không quyết định loại quà hoặc đối tượng; hệ thống xét bằng cấu hình đối tượng, thời gian, trạng thái và các dòng sản phẩm. Nếu đổi tên, cần quyền sửa chính sách; đổi tên không tự thay điều kiện tặng quà. Chưa có căn cứ coi tên là điều kiện duy nhất nhận diện một chính sách.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36814,7 +36814,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết chính sách quà tặng có thông tin tên người tạo chính sách quà tặng không?",
-    "answerVi": "Có. Thông tin “Tên người tạo chính sách quà tặng” thuộc dữ liệu chi tiết chính sách quà tặng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Khi tạo, hệ thống ghi người tạo chính sách là người thực hiện; khi mở chi tiết, tên người tạo được lấy từ hồ sơ người dùng tương ứng và hiển thị cùng tên chính sách. Không phải người sửa lần cuối hay nhân viên bán hàng được nhận quà. Quyền sửa hoặc thay trạng thái vẫn xét quyền sửa chính sách, không lấy tên người tạo làm căn cứ duy nhất.",
     "tags": [
       "chính sách quà tặng",
       "dữ liệu nghiệp vụ"
@@ -36829,7 +36829,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin số tiền sau thay đổi không?",
-    "answerVi": "Có. Thông tin “Số tiền sau thay đổi” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Số tiền sau thay đổi trong nhật ký tích điểm là giá trị tiền thưởng của hồ sơ khách sau nghiệp vụ được ghi nhận, lấy từ dữ liệu sau thay đổi; khác tổng tiền đơn bán, số dư quỹ, hay khoản tiền của chính lần thay đổi. Ví dụ trước có 200.000, sau 170.000 đồng thì giá trị sau là 170.000 đồng, mức giảm là 30.000 đồng. Màn lịch sử khách hiển thị riêng tiền và điểm trước/sau.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36844,7 +36844,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin số tiền trước thay đổi không?",
-    "answerVi": "Có. Thông tin “Số tiền trước thay đổi” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Số tiền trước thay đổi là giá trị tiền thưởng của khách trước nghiệp vụ làm thay đổi điểm/tiền thưởng, được lấy từ bản ghi hiện tại trước cập nhật. Nó không phải tổng hợp mọi phiếu thu trước ngày đó hoặc số tiền của giao dịch. Đối chiếu cùng số tiền sau để biết mức thay đổi; không lấy số dư tiền thưởng hiện tại để thay lại giá trị trước của nhật ký cũ.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36859,7 +36859,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin số điểm sau thay đổi không?",
-    "answerVi": "Có. Thông tin “Số điểm sau thay đổi” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Số điểm sau là điểm thưởng mới của hồ sơ khách sau nghiệp vụ, không phải số điểm được cộng trong riêng lần này. Số điểm thay đổi trên nhật ký được tính bằng điểm sau trừ điểm trước. Ví dụ trước 80, sau 100 thì điểm sau là 100 và phát sinh +20. Để biết điểm hiện tại của khách, xem hồ sơ hoặc nhật ký phù hợp mới nhất, không cộng tất cả cột điểm sau.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36874,7 +36874,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin số điểm trước thay đổi không?",
-    "answerVi": "Có. Thông tin “Số điểm trước thay đổi” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Điểm trước là số điểm thưởng của khách trước lần thay đổi được ghi, giữ trong dòng nhật ký để đối chiếu. Ví dụ trước 100 điểm, sau 80 thì thay đổi là −20 điểm, không phải dòng này tiêu 100 điểm. Nhật ký phát sinh khác với danh sách các mức điểm còn hiệu lực dùng theo dõi số dư khi hết hạn; không cộng các cột “trước” làm số điểm hiện tại.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36889,7 +36889,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin thời gian tạo chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Thời gian tạo chính sách tích điểm” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trường thời gian tạo, nhưng chính xác là thời điểm tạo dòng nhật ký thay đổi điểm của khách, không phải ngày tạo cấu hình chính sách tích điểm. Hệ thống ghi thời gian lúc lưu nhật ký; màn lịch sử điểm của khách hiển thị theo mốc này. Không coi đây là ngày mua hàng gốc, ngày đặt quy đổi điểm hoặc ngày bắt đầu một chương trình. Khi lọc, xác định đang xem nhật ký hay chính sách.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36904,7 +36904,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Nhật ký gắn với hồ sơ khách đã phát sinh thay đổi điểm. Khi tra tên khách trong dữ liệu nhật ký, hệ thống lấy tên từ hồ sơ khách liên kết hiện tại, không mặc định lưu bản chụp tên tại lúc phát sinh. Màn lịch sử trong chi tiết khách đang mở không cần lặp cột tên vì đã có ngữ cảnh hồ sơ. Không dùng tên khách trùng nhau làm căn cứ đối soát điểm giữa hai hồ sơ.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -36919,7 +36919,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết nhật ký chính sách tích điểm có thông tin đối tượng liên quan không?",
-    "answerVi": "Có. Thông tin “Đối tượng liên quan” thuộc dữ liệu chi tiết nhật ký chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có dữ liệu đối tượng liên quan tùy nguồn phát sinh nhật ký. Nghiệp vụ liên quan đơn bán tạo liên kết tới đơn; nguồn sửa điểm hồ sơ khách, upload điểm, gộp khách hoặc đặt lại điểm dùng tham chiếu khách theo dữ liệu nghiệp vụ. Nguồn phát sinh và mô tả giúp giải thích thay đổi. Màn lịch sử điểm trong chi tiết khách hiện ưu tiên hiển thị nguồn và mô tả, không yêu cầu trường đối tượng liên quan riêng, nên không khẳng định có cột hoặc liên kết bấm trực tiếp ở mọi màn.",
     "tags": [
       "nhật ký chính sách tích điểm",
       "dữ liệu nghiệp vụ"
@@ -37683,225 +37683,225 @@
     "id": "vi-4156",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin thời gian duyệt phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Thời gian duyệt phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian duyệt phiếu chuyển kho có phải thời điểm kho nhập hoàn thành không?",
+    "answerVi": "Chi tiết có trường thời gian duyệt riêng với ngày yêu cầu chuyển kho và thời gian tạo. Trong luồng duyệt chuyển kho được rà, bước duyệt ghi người duyệt và xác nhận bước quy trình; chưa thấy cập nhật trực tiếp trường thời gian duyệt trên phiếu. Không đồng nhất trường đó với thời điểm cuối cùng kho nhập hoàn thành hoặc thời gian hạch toán. Khi cần đối soát, xem các bước duyệt và nhật ký chuyển kho.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian duyệt phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục thời gian duyệt phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin thời gian duyệt phiếu chuyển kho không?",
+      "Tìm thời gian duyệt phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4157",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin trạng thái phiếu chuyển kho không?",
-    "answerVi": "Có. Thông tin “Trạng thái phiếu chuyển kho” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trạng thái trên phiếu chuyển kho phân biệt Chờ duyệt, Đã xuất, Đã nhập và Đã hủy thế nào?",
+    "answerVi": "Phiếu mới Chờ duyệt ở kho xuất; duyệt bước cuối của quy trình xuất chuyển sang Đã xuất/Đã duyệt và chờ nhập, duyệt bước cuối cùng ở kho nhập chuyển Đã nhập/Hoàn thành; từ chối chuyển Đã hủy. Tiến độ nghiệp vụ khác với tồn kho thực tế: nhánh đã rà chỉ tạo nhật ký xuất và nhập rồi cập nhật tồn ở bước hoàn tất cuối cùng. Đối chiếu nhật ký kho, không chỉ nhãn Đã xuất.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm trạng thái phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục trạng thái phiếu chuyển kho không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin trạng thái phiếu chuyển kho không?",
+      "Tìm trạng thái phiếu chuyển kho thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4158",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin tên kho nhập không?",
-    "answerVi": "Có. Thông tin “Tên kho nhập” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên kho nhập trong chi tiết phiếu chuyển kho có lấy theo kho đích hiện tại không?",
+    "answerVi": "Có. Tên kho nhập tham chiếu danh mục của kho đích đã chọn trên phiếu; đổi tên danh mục có thể làm tên tra cứu thay đổi mà không thay kho nhận. Kho phải còn hiệu lực lúc chọn. Tồn tăng tại kho đích theo nhật ký nhập được tạo ở bước duyệt cuối cùng, không chỉ vì đã lưu tên kho nhập.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên kho nhập thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục tên kho nhập không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin tên kho nhập không?",
+      "Tìm tên kho nhập thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4159",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin tên kho xuất không?",
-    "answerVi": "Có. Thông tin “Tên kho xuất” thuộc dữ liệu chi tiết phiếu chuyển kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên kho xuất trong chi tiết phiếu chuyển kho cho biết kho nào bị xuất hàng và người lập có cần quyền kho đó không?",
+    "answerVi": "Tên kho xuất được tra theo kho nguồn gắn với phiếu. Khi lập, kho nguồn phải còn hiệu lực và người yêu cầu cần quyền yêu cầu xuất tại kho đó. Nhật ký xuất và giảm tồn theo kho nguồn khi phiếu hoàn tất bước cuối cùng đã rà. Tên hiển thị có thể đổi theo tên kho trong danh mục; đối chiếu mã kho và phiếu, không chỉ tên.",
     "tags": [
       "phiếu chuyển kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên kho xuất thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?",
-      "Dữ liệu chi tiết phiếu chuyển kho có hỗ trợ đọc mục tên kho xuất không?"
+      "Tra dữ liệu chi tiết phiếu chuyển kho có thông tin tên kho xuất không?",
+      "Tìm tên kho xuất thì có tra được trong dữ liệu chi tiết phiếu chuyển kho không?"
     ]
   },
   {
     "id": "vi-4160",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin danh sách khách hàng áp dụng chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Danh sách khách hàng áp dụng chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết chính sách tích điểm có hiện danh sách từng khách được áp dụng cho mọi loại đối tượng không?",
+    "answerVi": "Không. Với đối tượng Một số khách hàng, danh sách tra các khách được chọn còn hiệu lực, gồm mã và tên. Với Tất cả khách hàng hoặc Nhóm khách hàng, không bung từng hồ sơ thành danh sách này. Khi tính điểm, khách liên kết phải đáp ứng phạm vi và chính sách còn hiệu lực; đây không phải danh sách khách đã được cộng điểm thực.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách khách hàng áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục danh sách khách hàng áp dụng chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin danh sách khách hàng áp dụng chính sách tích điểm không?",
+      "Tìm danh sách khách hàng áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4161",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin danh sách nhóm khách hàng áp dụng chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Danh sách nhóm khách hàng áp dụng chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách nhóm khách hàng trên chi tiết chính sách tích điểm là những nhóm được chọn hay tất cả khách đang ở các nhóm đó?",
+    "answerVi": "Chỉ các nhóm được chọn còn hiệu lực, hiển thị tên nhóm khi đối tượng là Nhóm khách hàng. Bộ tính điểm kiểm tra khách của đơn có thuộc ít nhất một nhóm được chọn hay không. Khách không có nhóm không đạt nhánh nhóm; vẫn có thể đạt chính sách khác theo khách cụ thể hoặc tất cả nếu đủ điều kiện.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách nhóm khách hàng áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục danh sách nhóm khách hàng áp dụng chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin danh sách nhóm khách hàng áp dụng chính sách tích điểm không?",
+      "Tìm danh sách nhóm khách hàng áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4162",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin khả năng người dùng đối với chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Khả năng người dùng đối với chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khả năng người dùng trên chi tiết chính sách tích điểm gồm quyền nào, xem được có thể bật tắt hay xóa luôn không?",
+    "answerVi": "Chi tiết tính riêng khả năng sửa, thay trạng thái kích hoạt và xóa theo người dùng. Sửa và bật/tắt dùng quyền sửa chính sách tích điểm; xóa cần quyền xóa riêng. Quyền truy cập chỉ cho mở chức năng theo phạm vi được phép, không thay quyền thao tác. Nếu thiếu khả năng trên chi tiết, màn có thể ẩn nút tương ứng.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm khả năng người dùng đối với chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục khả năng người dùng đối với chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin khả năng người dùng đối với chính sách tích điểm không?",
+      "Tìm khả năng người dùng đối với chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4163",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin kích hoạt chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Kích hoạt chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Công tắc Kích hoạt chính sách tích điểm có phải bằng chứng đơn hàng chắc chắn được cộng điểm không?",
+    "answerVi": "Không. Công tắc cho biết bật/tắt sử dụng chính sách và trên chi tiết chỉ hiện cho người có khả năng thay đổi trạng thái (quyền sửa). Bộ tính điểm còn yêu cầu chính sách hợp lệ, đang bật, trong ngày hiệu lực, đúng đối tượng và điều kiện tiền hoặc sản phẩm. Bật công tắc không tự chứng minh khách đã được cộng điểm hay tự cộng lại điểm cũ.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm kích hoạt chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục kích hoạt chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin kích hoạt chính sách tích điểm không?",
+      "Tìm kích hoạt chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4164",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian bắt đầu áp dụng chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Thời gian bắt đầu áp dụng chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian bắt đầu chính sách tích điểm được xét theo ngày đơn hay ngày hệ thống tính điểm?",
+    "answerVi": "Trường ngày bắt đầu là bắt buộc khi tạo. Khi chọn chính sách tích điểm, luồng đã rà đối chiếu với ngày hệ thống tại mốc đầu ngày, đã bao gồm ngày bắt đầu. Ví dụ bắt đầu 24/12 thì có thể được xét vào 24/12 nếu còn hiệu lực, đã bật và đủ điều kiện. Không mặc định dùng ngày đơn nhập lùi thay ngày tính.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian bắt đầu áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục thời gian bắt đầu áp dụng chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian bắt đầu áp dụng chính sách tích điểm không?",
+      "Tìm thời gian bắt đầu áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4165",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian cập nhật chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Thời gian cập nhật chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian cập nhật trên chi tiết chính sách tích điểm có đổi sau khi bật hoặc tắt không?",
+    "answerVi": "Thời gian cập nhật được ghi theo thời điểm hệ thống lưu thay đổi đầu bản ghi. Luồng bật/tắt cũng đi qua lưu cập nhật, nên nếu thực sự đổi trạng thái thì có thể cập nhật mốc này. Không coi mốc đó là ngày bắt đầu/kết thúc, ngày cộng điểm hay nhật ký đầy đủ tất cả người sửa.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian cập nhật chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục thời gian cập nhật chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian cập nhật chính sách tích điểm không?",
+      "Tìm thời gian cập nhật chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4166",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian kết thúc áp dụng chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Thời gian kết thúc áp dụng chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày kết thúc chính sách tích điểm có còn tính hiệu lực trong ngày đó và nếu bỏ trống thì sao?",
+    "answerVi": "Ngày cuối là cận bao gồm trong phép xét theo ngày hệ thống. Ví dụ kết thúc 31/12 thì vẫn được xét ngày 31/12, không còn đạt điều kiện thời gian từ 01/01. Khi tạo nếu không chọn ngày kết thúc, hệ thống lưu rỗng và phép tính không áp cận trên. Còn phải kiểm tra ngày bắt đầu, bật/tắt và đối tượng phù hợp.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian kết thúc áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục thời gian kết thúc áp dụng chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian kết thúc áp dụng chính sách tích điểm không?",
+      "Tìm thời gian kết thúc áp dụng chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4167",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian tạo chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Thời gian tạo chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thời gian tạo trên chi tiết chính sách tích điểm có bằng ngày bắt đầu áp dụng không?",
+    "answerVi": "Không. Thời gian tạo là lúc lưu chính sách mới theo giờ hệ thống, còn ngày bắt đầu là mốc hiệu lực người dùng khai báo. Ví dụ tạo 20/12 và chọn bắt đầu 24/12 thì vẫn chưa đủ điều kiện thời gian trước ngày 24/12. Việc cập nhật sau này không đồng nghĩa tạo bản ghi mới.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian tạo chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục thời gian tạo chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin thời gian tạo chính sách tích điểm không?",
+      "Tìm thời gian tạo chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4168",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tên chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Tên chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên chính sách tích điểm trên trang chi tiết là tên do hệ thống cấp hay người dùng đặt?",
+    "answerVi": "Tên là nội dung người lập nhập bắt buộc khi tạo; chi tiết hiển thị tên đã lưu bằng kiểu chữ in hoa. Đây là tên nhận diện cấu hình, không phải công thức tính điểm hay bằng chứng chính sách đang áp dụng. Nếu đổi tên, đối chiếu thêm ngày hiệu lực, đối tượng và cách tính để nhận diện đúng chương trình.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục tên chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tên chính sách tích điểm không?",
+      "Tìm tên chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4169",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tên người tạo chính sách tích điểm không?",
-    "answerVi": "Có. Thông tin “Tên người tạo chính sách tích điểm” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tạo trên chi tiết chính sách tích điểm có tự đổi khi người khác sửa hoặc kích hoạt không?",
+    "answerVi": "Không theo luồng chỉnh sửa/kích hoạt đã rà. Khi tạo ghi người tạo; chi tiết lấy tên hiển thị của chính tài khoản đó từ thông tin nhân viên, có thể phản ánh tên hiện tại. Khi người khác cập nhật không thay người tạo. Không dùng tên này để suy ra ai vừa đổi trạng thái hay ai thực hiện cộng điểm.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tạo chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục tên người tạo chính sách tích điểm không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tên người tạo chính sách tích điểm không?",
+      "Tìm tên người tạo chính sách tích điểm thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
     "id": "vi-4170",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tích điểm cho giá trị chiết khấu trong đơn hàng bán không?",
-    "answerVi": "Có. Thông tin “Tích điểm cho giá trị chiết khấu trong đơn hàng bán” thuộc dữ liệu chi tiết chính sách tích điểm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tùy chọn Tích điểm cho giá trị chiết khấu trên chi tiết chính sách tích điểm cộng thêm điểm như thế nào?",
+    "answerVi": "Ở chính sách tích điểm theo số tiền, lấy thành tiền của dòng đã tính và chia mức tiền đổi 1 điểm, làm tròn; nếu bật tích điểm chiết khấu và tiền giảm của dòng đạt ít nhất mức tiền đổi 1 điểm, cộng riêng phần làm tròn từ tiền giảm chia mức đổi điểm. Ví dụ mức 100.000/điểm, thành tiền 260.000 và giảm 140.000 thì 3 + 1 = 4 điểm; giảm 70.000 thì không cộng phần giảm. Đây là điểm tính trên dòng theo chính sách phù hợp, không phải xác nhận điểm đã được cộng vào khách. Chính sách theo sản phẩm dùng điều kiện riêng.",
     "tags": [
       "chính sách tích điểm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tích điểm cho giá trị chiết khấu trong đơn hàng bán thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?",
-      "Dữ liệu chi tiết chính sách tích điểm có hỗ trợ đọc mục tích điểm cho giá trị chiết khấu trong đơn hàng bán không?"
+      "Tra dữ liệu chi tiết chính sách tích điểm có thông tin tích điểm cho giá trị chiết khấu trong đơn hàng bán không?",
+      "Tìm tích điểm cho giá trị chiết khấu trong đơn hàng bán thì có tra được trong dữ liệu chi tiết chính sách tích điểm không?"
     ]
   },
   {
@@ -37923,15 +37923,15 @@
     "id": "vi-4172",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin mã đơn hàng bán không?",
-    "answerVi": "Có. Thông tin “Mã đơn hàng bán” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã đơn hàng ở Lịch sử thanh toán đơn bán nhận diện khoản thu hay đơn được thanh toán?",
+    "answerVi": "Mã đơn hàng là mã của đơn bán liên kết với khoản thu; mỗi dòng lịch sử là một ghi nhận thanh toán, nên có thể nhiều dòng cùng mã đơn khi trả nhiều lần. Mã nằm cạnh tên người được giao đơn và có liên kết đến chi tiết đơn nếu truy cập được. Không nhầm mã đơn với mã phiếu thu hay lấy số dòng lịch sử làm số đơn duy nhất.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã đơn hàng bán thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục mã đơn hàng bán không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin mã đơn hàng bán không?",
+      "Tìm mã đơn hàng bán thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
@@ -37953,15 +37953,15 @@
     "id": "vi-4174",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin ngày đặt hàng không?",
-    "answerVi": "Có. Thông tin “Ngày đặt hàng” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày đơn hiển thị trong Lịch sử thanh toán đơn bán khác ngày thanh toán và ngày tạo như thế nào?",
+    "answerVi": "Cột Ngày đơn lấy ngày đặt của đơn bán đang liên kết; Ngày thanh toán là ngày ghi nhận khoản thu và thời gian tạo dữ liệu là mốc riêng. Ví dụ đơn 20/12 trả tiền 24/12 thì dòng lịch sử có ngày đơn 20/12 nhưng ngày thanh toán 24/12. Ở tab danh sách này các bộ lọc khoảng Ngày đơn hoặc Ngày tạo được chuyển thành ngày thanh toán; đối chiếu cột ngày, không suy từ tên bộ lọc.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày đặt hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục ngày đặt hàng không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin ngày đặt hàng không?",
+      "Tìm ngày đặt hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
@@ -37983,15 +37983,15 @@
     "id": "vi-4176",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách trên Lịch sử thanh toán đơn bán lấy từ khách hiện tại hay người đã thanh toán?",
+    "answerVi": "Dòng lịch sử hiển thị mã và tên hồ sơ khách hiện đang liên kết với đơn, trong khi người ghi nhận khoản thanh toán hiển thị riêng. Tên/địa chỉ có thể đổi khi hồ sơ khách được cập nhật; không nhất thiết là bản chụp tại thời điểm thu. Nếu đơn không gắn khách thì màn hiển thị khách ẩn danh. Khi trường tên được bảo vệ, đọc tên còn qua quyền nhạy cảm của khách; không coi quyền xem lịch sử thanh toán là quyền mở mọi hồ sơ khách.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
@@ -38043,300 +38043,300 @@
     "id": "vi-4180",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin điểm thanh toán không?",
-    "answerVi": "Có. Thông tin “Điểm thanh toán” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Điểm thanh toán trong lịch sử đơn bán là điểm khách đã dùng hay tổng điểm thưởng đã tích lũy?",
+    "answerVi": "Là số điểm của khoản thanh toán cụ thể, không phải tổng điểm thưởng hiện có của khách. Khi thanh toán bằng điểm, hệ thống quy đổi số điểm nhân tỷ lệ đổi tiền và giới hạn khoản tiền theo tổng thực của đơn trong nhánh này; nếu bị giới hạn, số điểm lưu được tính lại theo mức làm tròn. Đối chiếu khoản thu cùng lịch sử điểm, không cộng điểm với tiền.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm điểm thanh toán thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục điểm thanh toán không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin điểm thanh toán không?",
+      "Tìm điểm thanh toán thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4181",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng bán có thông tin ảnh người thực hiện đơn hàng không?",
-    "answerVi": "Có. Thông tin “Ảnh người thực hiện đơn hàng” thuộc lịch sử thanh toán đơn hàng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ảnh người thực hiện đơn trong lịch sử thanh toán đơn bán là ảnh người thu tiền hay ảnh người đang được giao đơn?",
+    "answerVi": "Là ảnh của người được giao thực hiện chính đơn tại thời điểm truy xuất, tra từ hồ sơ nhân viên đang gắn đơn. Ảnh và tên dưới mã đơn không phải bằng chứng ai đã ghi khoản thanh toán. Để xác định người ghi tiền, đối chiếu thông tin người thực hiện giao dịch hoặc chứng từ quỹ.",
     "tags": [
       "lịch sử thanh toán đơn hàng bán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ảnh người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?",
-      "Lịch sử thanh toán đơn hàng bán có hỗ trợ đọc mục ảnh người thực hiện đơn hàng không?"
+      "Tra lịch sử thanh toán đơn hàng bán có thông tin ảnh người thực hiện đơn hàng không?",
+      "Tìm ảnh người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng bán không?"
     ]
   },
   {
     "id": "vi-4182",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hãng sản xuất có thông tin tên hãng sản xuất không?",
-    "answerVi": "Có. Thông tin “Tên hãng sản xuất” thuộc dữ liệu chi tiết hãng sản xuất. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đổi tên hãng sản xuất trong danh mục có làm tên hãng hiển thị trên sản phẩm liên kết thay đổi không?",
+    "answerVi": "Có thể thấy tên mới vì tên hãng trên dữ liệu sản phẩm được tra từ danh mục hãng đang liên kết, không phải chuỗi tên riêng lưu cho từng sản phẩm. Khi sửa danh mục, mã và tên vẫn là hai trường cần hợp lệ; đổi mã phải kiểm tra trùng mã hãng còn hiệu lực. Không coi đổi tên hãng là tạo hãng mới.",
     "tags": [
       "hãng sản xuất",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên hãng sản xuất thì có tra được trong dữ liệu chi tiết hãng sản xuất không?",
-      "Dữ liệu chi tiết hãng sản xuất có hỗ trợ đọc mục tên hãng sản xuất không?"
+      "Tra dữ liệu chi tiết hãng sản xuất có thông tin tên hãng sản xuất không?",
+      "Tìm tên hãng sản xuất thì có tra được trong dữ liệu chi tiết hãng sản xuất không?"
     ]
   },
   {
     "id": "vi-4183",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết ngành kinh doanh có thông tin tên ngành kinh doanh không?",
-    "answerVi": "Có. Thông tin “Tên ngành kinh doanh” thuộc dữ liệu chi tiết ngành kinh doanh. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên ngành kinh doanh trên hồ sơ khách hàng được lấy từ danh mục hiện tại hay chỉ từ tên lưu lúc lập khách?",
+    "answerVi": "Tên ngành được tra từ các ngành đang gắn trên hồ sơ khách, ghép các tên nếu có nhiều ngành. Nhánh đọc kiểm tra bản ghi danh mục và có thể thêm hậu tố Đã xóa cho ngành đã xóa còn được tham chiếu. Vì vậy đổi tên danh mục có thể thay nhãn báo cáo hoặc hồ sơ, không có nghĩa đã đổi ngành của khách.",
     "tags": [
       "ngành kinh doanh",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên ngành kinh doanh thì có tra được trong dữ liệu chi tiết ngành kinh doanh không?",
-      "Dữ liệu chi tiết ngành kinh doanh có hỗ trợ đọc mục tên ngành kinh doanh không?"
+      "Tra dữ liệu chi tiết ngành kinh doanh có thông tin tên ngành kinh doanh không?",
+      "Tìm tên ngành kinh doanh thì có tra được trong dữ liệu chi tiết ngành kinh doanh không?"
     ]
   },
   {
     "id": "vi-4184",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin giao hàng hay không không?",
-    "answerVi": "Có. Thông tin “Giao hàng hay không” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trong chi tiết đơn mua có công tắc Giao hàng hay không giống đơn bán để biết đã nhập kho chưa không?",
+    "answerVi": "Không xác minh được công tắc Giao hàng hay không riêng của đơn mua trên màn chi tiết chuẩn được rà. Đơn mua theo dõi trạng thái nhập kho, có đang nhập và đã nhập hết, cùng phiếu nhập liên quan. Muốn biết hàng đã nhập chưa, xem trạng thái đơn và số lượng nhập thực tế; không suy từ trường giao hàng của đơn bán.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm giao hàng hay không thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục giao hàng hay không không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin giao hàng hay không không?",
+      "Tìm giao hàng hay không thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4185",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin lợi nhuận đơn hàng mua không?",
-    "answerVi": "Có. Thông tin “Lợi nhuận đơn hàng mua” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Lợi nhuận đơn hàng mua có phải chỉ tiêu được tính và hiện ở màn chi tiết đơn mua như lợi nhuận đơn bán không?",
+    "answerVi": "Không có đủ bằng chứng để khẳng định. Màn chi tiết đơn mua chuẩn được rà truy xuất tổng giá trị mua, đã thanh toán, còn lại và chi tiết sản phẩm; chưa xác minh chỉ tiêu lợi nhuận riêng của đơn mua được tính hoặc trả về ở màn đó. Không coi tổng tiền phải trả là lợi nhuận; nếu cần đối chiếu giá vốn hay lãi, xem báo cáo phù hợp.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm lợi nhuận đơn hàng mua thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục lợi nhuận đơn hàng mua không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin lợi nhuận đơn hàng mua không?",
+      "Tìm lợi nhuận đơn hàng mua thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4186",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã báo giá không?",
-    "answerVi": "Có. Thông tin “Mã báo giá” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết đơn hàng mua có luôn hiện mã báo giá nguồn giống chi tiết đơn bán không?",
+    "answerVi": "Không. Màn chi tiết đơn mua chuẩn đã rà lấy thông tin hợp đồng mua nếu có liên kết; chưa có bước nạp mã báo giá như nhánh chi tiết đơn bán. Mô hình đơn mua có tham chiếu báo giá nhưng chưa đủ để khẳng định trường mã báo giá hiển thị hoặc có quy trình tạo đơn mua từ báo giá. Kiểm tra nguồn chứng từ đã lưu và hợp đồng mua nếu có.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục mã báo giá không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã báo giá không?",
+      "Tìm mã báo giá thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4187",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã số thuế của khách hàng không?",
-    "answerVi": "Có. Thông tin “Mã số thuế của khách hàng” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã số thuế nhà cung cấp có được hiển thị mặc định trong màn chi tiết đơn hàng mua đang dùng không?",
+    "answerVi": "Dữ liệu đơn mua có trường mã số thuế liên quan đến khách/nhà cung cấp và cơ chế quyền đọc tương ứng, nhưng màn chi tiết đơn mua chuẩn đã rà không yêu cầu trường này trong dữ liệu hiển thị. Không thể khẳng định ô mã số thuế luôn hiện như nhánh đơn bán. Khi cần mã số thuế, đối chiếu hồ sơ nhà cung cấp và hóa đơn hợp lệ theo quyền xem.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã số thuế của khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục mã số thuế của khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã số thuế của khách hàng không?",
+      "Tìm mã số thuế của khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4188",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã vận đơn của đối tác vận chuyển không?",
-    "answerVi": "Có. Thông tin “Mã vận đơn của đối tác vận chuyển” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã vận đơn trong chi tiết đơn hàng mua chứng minh đã tạo thành công vận đơn trên hãng vận chuyển không?",
+    "answerVi": "Không. Màn chi tiết đơn mua có trường mã vận đơn lưu trên chứng từ; nhánh mua chuẩn đã rà không lấy thông tin theo dõi hãng như đơn bán. Có mã chỉ là có dữ liệu tham chiếu, không chứng minh đã tạo vận đơn thật hoặc đã nhận hàng. Kiểm tra chứng từ hãng nếu có và phiếu nhập kho của đơn.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục mã vận đơn của đối tác vận chuyển không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã vận đơn của đối tác vận chuyển không?",
+      "Tìm mã vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4189",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã đơn hàng không?",
-    "answerVi": "Có. Thông tin “Mã đơn hàng” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi sửa đơn mua mà giữ nguyên mã đơn của chính mình, CRM có báo trùng với chính đơn mua đó không?",
+    "answerVi": "Kiểm tra mã đơn mua không tính bản ghi đang sửa vào tập trùng. Nếu mã trùng với đơn khác còn hiệu lực, kể cả đơn bán, hệ thống báo lỗi. Giữ mã hiện tại của chính chứng từ không bị chặn chỉ vì nó đã tồn tại trên chính chứng từ, miễn đáp ứng các điều kiện lưu khác.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã đơn hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục mã đơn hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin mã đơn hàng không?",
+      "Tìm mã đơn hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4190",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin ngày đặt hàng không?",
-    "answerVi": "Có. Thông tin “Ngày đặt hàng” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày đặt hàng trên chi tiết đơn mua có phải ngày nhập kho thực tế của hàng mua không?",
+    "answerVi": "Không. Ngày đặt hàng là ngày nghiệp vụ của đơn mua, có trường truy xuất riêng và bộ lọc ngày đặt. Nhập kho là thao tác riêng trên phiếu nhập kho và trạng thái nhập của đơn. Đơn đặt ngày 1 nhưng nhận hàng ngày 5 cần đối chiếu ngày nhập trên phiếu kho, không dùng ngày đặt để suy tồn kho ngày 1.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày đặt hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục ngày đặt hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin ngày đặt hàng không?",
+      "Tìm ngày đặt hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4191",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin phí thực tế cần thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí thực tế cần thanh toán” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Phí thực tế cần thanh toán trên dữ liệu chi tiết đơn mua là phí nhập hàng hay tổng tiền phải trả nhà cung cấp?",
+    "answerVi": "Là tổng giá trị thực cần thanh toán của đơn mua, không phải riêng phí vận chuyển hoặc số tiền còn thiếu. Công thức cộng tiền hàng sau tính dòng, phí vận chuyển, lắp đặt, VAT cấp đơn rồi trừ chiết khấu cấp đơn, có làm tròn. Ví dụ các khoản lần lượt 2.000.000, 100.000, 0, 200.000 và 50.000 đồng thì tổng thực là 2.250.000 đồng trước sai khác làm tròn.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phí thực tế cần thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục phí thực tế cần thanh toán không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin phí thực tế cần thanh toán không?",
+      "Tìm phí thực tế cần thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4192",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin phí đã thanh toán không?",
-    "answerVi": "Có. Thông tin “Phí đã thanh toán” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Phí đã thanh toán ở chi tiết đơn mua được tính lại từ lịch sử trả tiền thế nào nếu nhà cung cấp hoàn một phần?",
+    "answerVi": "Là tổng tiền đã thanh toán của đơn mua. Khi tính lại, hệ thống cộng số tiền các khoản thanh toán còn hiệu lực với dấu của chúng; khoản hoàn ghi giá trị âm sẽ giảm tổng. Ví dụ đã trả 900.000 và nhận hoàn 100.000 thì tổng đã thanh toán là 800.000, không phải 1.000.000. Đối chiếu thêm chứng từ quỹ nếu có.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm phí đã thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục phí đã thanh toán không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin phí đã thanh toán không?",
+      "Tìm phí đã thanh toán thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4193",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin trạng thái vận đơn của đối tác vận chuyển không?",
-    "answerVi": "Có. Thông tin “Trạng thái vận đơn của đối tác vận chuyển” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trạng thái vận đơn đối tác trên chi tiết đơn mua có thể dùng thay trạng thái nhập kho của Getfly không?",
+    "answerVi": "Không. Nhánh chi tiết đơn mua chuẩn đã rà có trạng thái nghiệp vụ của đơn và mã vận đơn, chưa xác minh tên trạng thái của đối tác vận chuyển được trả và hiển thị như nhánh đơn bán. Muốn biết đã nhập đủ, xem số lượng và trạng thái nhập kho, không thay bằng trạng thái giao nhận bên hãng.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm trạng thái vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục trạng thái vận đơn của đối tác vận chuyển không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin trạng thái vận đơn của đối tác vận chuyển không?",
+      "Tìm trạng thái vận đơn của đối tác vận chuyển thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4194",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách hàng trong dữ liệu chi tiết đơn mua có nghĩa là bên mua hàng hay nhà cung cấp?",
+    "answerVi": "Ở màn đơn mua, nhãn này được dùng cho nhà cung cấp liên kết đối tượng trên CRM. Tên hiển thị lấy từ thông tin đã lưu trên đơn, còn liên kết tới hồ sơ nhà cung cấp nếu có. Không hiểu đây là tên khách mua hàng của một đơn bán; khi đổi tên hồ sơ hãy phân biệt tên lưu trên chứng từ và tên hiện hành.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4195",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin tên liên hệ khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên liên hệ khách hàng” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên liên hệ khách hàng trên đơn mua lấy từ người giao thực tế hay từ liên hệ nhà cung cấp?",
+    "answerVi": "Luồng điền thông tin đơn mua dùng tên liên hệ của nhà cung cấp được chọn; nếu chưa chọn thì lấy liên hệ gần nhất đã lưu trên hồ sơ. Tên và điện thoại đó không xác nhận ai thực tế giao hàng hoặc nhận hàng. Khi đối chiếu giao nhận, rà riêng người liên hệ trên phiếu nhập và chứng từ.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên liên hệ khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục tên liên hệ khách hàng không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin tên liên hệ khách hàng không?",
+      "Tìm tên liên hệ khách hàng thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4196",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin áp dụng chiết khấu sau thuế không?",
-    "answerVi": "Có. Thông tin “Áp dụng chiết khấu sau thuế” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Bật áp dụng chiết khấu sau thuế trên đơn mua thì phần VAT cấp đơn có tính trước khoản giảm không?",
+    "answerVi": "Có. Nhánh đơn mua gọi công thức tính tổng có cờ chiết khấu sau VAT: tính VAT trước, rồi tính chiết khấu tỷ lệ trên tiền hàng cộng phần VAT và phí vận chuyển thuộc cơ sở thuế. Ví dụ hàng 2.000.000, VAT 10%, chiết khấu sau VAT 5%, không phụ phí, thì VAT 200.000 và giảm 110.000, tổng 2.090.000 trước sai khác làm tròn.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm áp dụng chiết khấu sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục áp dụng chiết khấu sau thuế không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin áp dụng chiết khấu sau thuế không?",
+      "Tìm áp dụng chiết khấu sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4197",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết đơn hàng mua có thông tin áp dụng phí dịch vụ sau thuế không?",
-    "answerVi": "Có. Thông tin “Áp dụng phí dịch vụ sau thuế” thuộc dữ liệu chi tiết đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Áp dụng phí dịch vụ sau thuế trên đơn mua tác động đồng thời cơ sở tính chiết khấu cấp đơn không?",
+    "answerVi": "Có đối với phí vận chuyển. Nếu chọn sau VAT, cước vẫn cộng vào tổng thực nhưng không đưa vào cơ sở VAT hoặc chiết khấu tỷ lệ. Ví dụ tiền hàng 2.000.000, cước 100.000, chiết khấu trước VAT 10%, VAT 10%, không lắp đặt: cước sau VAT cho giảm 200.000, VAT 180.000, tổng 2.080.000; cước trước VAT cho giảm 210.000, VAT 189.000, tổng 2.079.000.",
     "tags": [
       "đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm áp dụng phí dịch vụ sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng mua không?",
-      "Dữ liệu chi tiết đơn hàng mua có hỗ trợ đọc mục áp dụng phí dịch vụ sau thuế không?"
+      "Tra dữ liệu chi tiết đơn hàng mua có thông tin áp dụng phí dịch vụ sau thuế không?",
+      "Tìm áp dụng phí dịch vụ sau thuế thì có tra được trong dữ liệu chi tiết đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4198",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra danh sách tồn kho có thông tin số lượng tồn kho không?",
-    "answerVi": "Có. Thông tin “Số lượng tồn kho” thuộc danh sách tồn kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Số lượng tồn kho ở danh sách tồn kho của sản phẩm có biến thể được cộng thế nào để không tính trùng?",
+    "answerVi": "Danh sách cộng tồn đã ghi theo từng kho của từng biến thể nếu sản phẩm có biến thể, rồi cộng các biến thể; khi không có biến thể thì cộng các dòng tồn của sản phẩm theo kho. Không cộng thêm tổng cấp sản phẩm lần nữa. Ví dụ biến thể A còn 3 tại kho 1 và 2 kho 2, B còn 4 tại kho 1 thì số dòng sản phẩm là 9.",
     "tags": [
       "danh sách tồn kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm số lượng tồn kho thì có tra được trong danh sách tồn kho không?",
-      "Danh sách tồn kho có hỗ trợ đọc mục số lượng tồn kho không?"
+      "Tra danh sách tồn kho có thông tin số lượng tồn kho không?",
+      "Tìm số lượng tồn kho thì có tra được trong danh sách tồn kho không?"
     ]
   },
   {
     "id": "vi-4199",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra danh sách tồn kho có thông tin số lượng tồn kho khả dụng không?",
-    "answerVi": "Có. Thông tin “Số lượng tồn kho khả dụng” thuộc danh sách tồn kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tồn kho khả dụng của sản phẩm không biến thể có thể lớn hơn tồn đã ghi vì phiếu nhập chưa hoàn thành không?",
+    "answerVi": "Có. Trong phép truy xuất này, tồn khả dụng lấy tồn đã ghi cộng lượng nhập và chuyển đến trên phiếu chưa hoàn thành, trừ lượng xuất và chuyển đi tương ứng của cùng kho. Ví dụ tồn 10, nhập dự kiến 5, xuất dự kiến 2, chuyển đến 3, chuyển đi 1 thì khả dụng là 15. Đây không phải bảo đảm có sẵn 15 hàng vật lý; kiểm tra phiếu thực tế và biến thể riêng nếu có.",
     "tags": [
       "danh sách tồn kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm số lượng tồn kho khả dụng thì có tra được trong danh sách tồn kho không?",
-      "Danh sách tồn kho có hỗ trợ đọc mục số lượng tồn kho khả dụng không?"
+      "Tra danh sách tồn kho có thông tin số lượng tồn kho khả dụng không?",
+      "Tìm số lượng tồn kho khả dụng thì có tra được trong danh sách tồn kho không?"
     ]
   },
   {
@@ -38658,300 +38658,300 @@
     "id": "vi-4221",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin sử dụng vat không?",
-    "answerVi": "Có. Thông tin “Sử dụng vat” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tắt Sử dụng VAT trên hợp đồng mua có còn tính tiền VAT cấp hợp đồng không?",
+    "answerVi": "Khi tính lại giá trị hợp đồng mua, nếu tắt Sử dụng VAT, tỷ lệ và số tiền VAT ở phần tổng hợp hợp đồng được đặt về 0. Tổng tiền thanh toán vẫn tính từ giá trị dòng hàng, chiết khấu và phí áp dụng. Kiểm tra thuế trên từng dòng hàng riêng; không suy công tắc tổng hợp sẽ xóa mọi dữ liệu VAT trên từng dòng hoặc chứng từ đã phát sinh.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm sử dụng vat thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục sử dụng vat không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin sử dụng vat không?",
+      "Tìm sử dụng vat thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4222",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin tên hình thức thanh toán hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tên hình thức thanh toán hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên hình thức thanh toán trên chi tiết hợp đồng mua lấy theo danh mục hợp đồng hay danh mục thanh toán đơn hàng?",
+    "answerVi": "Tên hiển thị được lấy theo hình thức thanh toán liên kết trong danh mục hình thức thanh toán hợp đồng, không phải tên phương thức thanh toán của đơn mua. Khi đổi tên mục danh mục hợp đồng, chi tiết tra lại tên theo liên kết. Không coi tên hiển thị là số tiền hoặc hình thức đã chi thực tế của đơn mua.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên hình thức thanh toán hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục tên hình thức thanh toán hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin tên hình thức thanh toán hợp đồng không?",
+      "Tìm tên hình thức thanh toán hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4223",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin tên hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tên hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Có thể tra tên hợp đồng mua và mã hợp đồng mua như hai dữ liệu khác nhau không?",
+    "answerVi": "Có. Tên hợp đồng là nội dung đặt tên riêng, cần có khi lập hợp đồng mua; mã hợp đồng là mã định danh riêng, có thể được sinh khi để trống. Khi tra các hợp đồng có tên gần giống nhau, đối chiếu mã và nhà cung cấp, không nhầm tên hợp đồng với tên dự án hoặc số hợp đồng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục tên hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin tên hợp đồng không?",
+      "Tìm tên hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4224",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động báo động sắp hết hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tự động báo động sắp hết hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Bật tự động báo động sắp hết hạn hợp đồng mua nhưng chưa chọn mốc thì hệ thống có gửi nhắc mọi ngày không?",
+    "answerVi": "Không. Cơ chế nhắc hết hạn cần bật công tắc và có mốc phù hợp trong các lựa chọn trước một tháng, một tuần, một ngày hoặc đúng ngày hết hạn. Không chọn mốc thì không có ngày khớp. Nhánh email nhắc còn kiểm tra địa chỉ của người liên hệ nhà cung cấp hoặc của nhà cung cấp. Không coi công tắc đã bật là bằng chứng đã gửi email hoặc người nhận đã đọc.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tự động báo động sắp hết hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục tự động báo động sắp hết hạn hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động báo động sắp hết hạn hợp đồng không?",
+      "Tìm tự động báo động sắp hết hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4225",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tự động gia hạn hợp đồng mua cho chọn kỳ hạn như cũ hay chỉ thêm một số tháng cố định?",
+    "answerVi": "Cấu hình cho chọn kỳ hạn như cũ hoặc một số tháng từ 1 đến 12; phương thức gia hạn có thể thay thời gian trên hợp đồng hiện tại hoặc tạo hợp đồng mới. Đây là hai lựa chọn độc lập. Để biết kỳ mới thực sự đã được tạo hay cập nhật, phải đối chiếu hợp đồng đủ điều kiện chạy và các ngày hiệu lực sau lần gia hạn.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục tự động gia hạn hợp đồng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động gia hạn hợp đồng không?",
+      "Tìm tự động gia hạn hợp đồng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4226",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động tạo đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tự động tạo đơn hàng” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Bật Tự động tạo đơn hàng trên hợp đồng mua mà chưa chọn lúc duyệt hay hết hạn thì có sinh đơn không?",
+    "answerVi": "Không đủ chỉ bật công tắc. Cấu hình có hai lựa chọn mốc riêng: Khi hợp đồng được duyệt và Khi hợp đồng hết hạn. Khi mới bật, hai mốc có thể chưa được chọn; nhánh tự tạo tương ứng còn yêu cầu mốc đó được bật. Mốc hết hạn phải thỏa điều kiện lịch tự động; đối chiếu đơn mua đã phát sinh, không chỉ nhìn công tắc.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tự động tạo đơn hàng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục tự động tạo đơn hàng không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin tự động tạo đơn hàng không?",
+      "Tìm tự động tạo đơn hàng thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4227",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin đã thực hiện không?",
-    "answerVi": "Có. Thông tin “Đã thực hiện” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đã thực hiện trên hợp đồng mua có tự cộng từ số lần gia hạn hoặc số lượng đã nhập kho không?",
+    "answerVi": "Không trong phần chi tiết đã rà. Đã thực hiện là trường nhập riêng, khi hiển thị được đọc dưới dạng số; không phải số lần tự động gia hạn, trạng thái Hoàn thành hay tổng số hàng đã nhập. Đối chiếu giá trị người dùng đã ghi với chứng từ kho và đơn mua riêng khi cần xác minh tiến độ.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm đã thực hiện thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục đã thực hiện không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin đã thực hiện không?",
+      "Tìm đã thực hiện thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4228",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hợp đồng mua có thông tin địa điểm dự án không?",
-    "answerVi": "Có. Thông tin “Địa điểm dự án” thuộc dữ liệu chi tiết hợp đồng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Địa điểm dự án trên hợp đồng mua có mặc định là địa chỉ kho nhập hoặc nhà cung cấp không?",
+    "answerVi": "Không có căn cứ coi ba địa chỉ là một. Địa điểm là trường văn bản riêng trên thông tin hợp đồng, cho phép nhập và hiển thị giá trị đã lưu ở chi tiết; tên dự án cũng là trường khác. Kho nhập được xác định ở chứng từ nhập kho. Khi đối soát địa điểm giao nhận, kiểm tra trường địa điểm của hợp đồng và kho của phiếu nhập riêng.",
     "tags": [
       "hợp đồng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm địa điểm dự án thì có tra được trong dữ liệu chi tiết hợp đồng mua không?",
-      "Dữ liệu chi tiết hợp đồng mua có hỗ trợ đọc mục địa điểm dự án không?"
+      "Tra dữ liệu chi tiết hợp đồng mua có thông tin địa điểm dự án không?",
+      "Tìm địa điểm dự án thì có tra được trong dữ liệu chi tiết hợp đồng mua không?"
     ]
   },
   {
     "id": "vi-4229",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết lý do bảo hành có thông tin tên người xóa không?",
-    "answerVi": "Có. Thông tin “Tên người xóa” thuộc dữ liệu chi tiết lý do bảo hành. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người xóa lý do bảo hành có còn lưu sau khi khôi phục lý do không?",
+    "answerVi": "Khi xóa lý do bảo hành, hệ thống ghi người xóa và thời điểm xóa, tên hiển thị được tra theo người xóa. Luồng khôi phục xóa hai giá trị này trên bản ghi lý do. Vì vậy lý do đã khôi phục có thể không còn tên người xóa trong dữ liệu chi tiết hiện tại, không suy chưa từng bị xóa; lịch sử thao tác là thông tin khác.",
     "tags": [
       "lý do bảo hành",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người xóa thì có tra được trong dữ liệu chi tiết lý do bảo hành không?",
-      "Dữ liệu chi tiết lý do bảo hành có hỗ trợ đọc mục tên người xóa không?"
+      "Tra dữ liệu chi tiết lý do bảo hành có thông tin tên người xóa không?",
+      "Tìm tên người xóa thì có tra được trong dữ liệu chi tiết lý do bảo hành không?"
     ]
   },
   {
     "id": "vi-4230",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin mã phiếu kiểm kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu kiểm kho” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã phiếu kiểm kho trên phiếu nhập có phải lúc nào cũng có và cùng mã phiếu nhập không?",
+    "answerVi": "Không. Mã phiếu kiểm kho là mã nguồn liên kết, chỉ có ý nghĩa khi phiếu nhập được lập từ phiếu kiểm kho. Phiếu nhập trực tiếp từ sản phẩm hoặc từ đơn mua không mặc định có phiếu kiểm kho. Khi lập phiếu từ kiểm kho, kho nhập được lấy theo kho của phiếu kiểm kho; mã phiếu nhập vẫn là định danh riêng.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã phiếu kiểm kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục mã phiếu kiểm kho không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin mã phiếu kiểm kho không?",
+      "Tìm mã phiếu kiểm kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4231",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin mã phiếu nhập kho không?",
-    "answerVi": "Có. Thông tin “Mã phiếu nhập kho” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Để trống mã phiếu nhập kho khi tạo mới thì mã được xác định thế nào?",
+    "answerVi": "Nếu chưa có mã, khi tạo thành công hệ thống sinh mã theo thiết lập mã phiếu nhập kho, hoặc dùng mã mặc định bắt đầu NK nếu không có thiết lập. Hệ thống kiểm tra tránh trùng; nếu nhập sẵn mã, kiểm tra trùng với phiếu hợp lệ khác trước khi lưu. Mã này không phải mã phiếu kiểm kho hay mã đơn mua.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã phiếu nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục mã phiếu nhập kho không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin mã phiếu nhập kho không?",
+      "Tìm mã phiếu nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4232",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin ngày duyệt/từ chối duyệt phiếu không?",
-    "answerVi": "Có. Thông tin “Ngày duyệt/từ chối duyệt phiếu” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày duyệt hoặc từ chối trên phiếu nhập kho có phải ngày của bước duyệt cuối không?",
+    "answerVi": "Không luôn đúng. Luồng duyệt ghi thời điểm thao tác hiện tại ngay cả ở bước chưa cuối, khi phiếu còn chờ duyệt. Luồng từ chối cũng ghi vào trường thời điểm đó và chuyển phiếu sang trạng thái bị hủy. Vì vậy muốn biết thời điểm hoàn tất từng bước, cần xem trạng thái và chi tiết quy trình duyệt, không chỉ dựa trên trường ngày duyệt/từ chối chung.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày duyệt/từ chối duyệt phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục ngày duyệt/từ chối duyệt phiếu không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin ngày duyệt/từ chối duyệt phiếu không?",
+      "Tìm ngày duyệt/từ chối duyệt phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4233",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin ngày nhập kho không?",
-    "answerVi": "Có. Thông tin “Ngày nhập kho” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày nhập kho trên phiếu và ngày duyệt thực tế có thể lệch nhau không?",
+    "answerVi": "Có. Ngày nhập kho là ngày chứng từ riêng, còn ngày duyệt/từ chối được ghi lúc thao tác. Chi tiết dòng nhập kho và nhật ký nhập kho sử dụng ngày chứng từ; cập nhật tồn chỉ chạy ở bước duyệt cuối trong luồng đã rà. Khi đối soát một phiếu tạo trước và duyệt sau, cần phân biệt ngày chứng từ với lúc ghi nhận hoàn tất, không mặc định hai mốc giống nhau.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục ngày nhập kho không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin ngày nhập kho không?",
+      "Tìm ngày nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4234",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin người duyệt/từ chối duyệt phiếu không?",
-    "answerVi": "Có. Thông tin “Người duyệt/từ chối duyệt phiếu” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Người duyệt hoặc từ chối hiển thị trên phiếu nhập kho có phải danh sách tất cả người đã duyệt không?",
+    "answerVi": "Không. Trường người duyệt/từ chối ghi người thực hiện thao tác duyệt hoặc từ chối trong lần cập nhật tương ứng; khi nhiều cấp duyệt, trường này có thể thay đổi theo người xử lý gần nhất. Danh sách các bước và người xử lý quy trình là nhóm thông tin riêng. Người tạo phiếu cũng là dữ liệu khác.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm người duyệt/từ chối duyệt phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục người duyệt/từ chối duyệt phiếu không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin người duyệt/từ chối duyệt phiếu không?",
+      "Tìm người duyệt/từ chối duyệt phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4235",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin thông tin chi tiết phiếu không?",
-    "answerVi": "Có. Thông tin “Thông tin chi tiết phiếu” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thông tin chi tiết phiếu nhập kho lấy dòng sản phẩm từ toàn bộ đơn mua hay dòng thực tế trên phiếu?",
+    "answerVi": "Chi tiết đọc các dòng của chính phiếu nhập, không lấy toàn bộ đơn mua làm danh sách đã nhập. Nguồn lập phiếu có thể là sản phẩm, đơn mua, đơn bán trả hàng hoặc kiểm kho; dòng phiếu được xác định tương ứng với nguồn. Ở trước bước duyệt cuối, hệ thống còn kiểm tra lượng đủ điều kiện nhập hoặc trả. Có dòng chi tiết chưa chứng minh hàng đã được cộng tồn.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thông tin chi tiết phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục thông tin chi tiết phiếu không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin thông tin chi tiết phiếu không?",
+      "Tìm thông tin chi tiết phiếu thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4236",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên kho nhập không?",
-    "answerVi": "Có. Thông tin “Tên kho nhập” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên kho trên phiếu nhập kho lấy theo kho lúc tạo hay tên kho đang được tra cứu?",
+    "answerVi": "Luồng tạo phiếu xác định kho có thể nhập theo người thao tác và ghi liên kết kho; chi tiết tra tên theo kho liên kết, nên tên hiển thị có thể phản ánh tên kho đang dùng. Với phiếu từ kiểm kho, kho lấy theo phiếu kiểm kho. Khi kho đổi tên, đối soát theo kho liên kết hoặc mã kho, không chỉ theo tên văn bản.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên kho nhập thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục tên kho nhập không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên kho nhập không?",
+      "Tìm tên kho nhập thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4237",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên người liên hệ không?",
-    "answerVi": "Có. Thông tin “Tên người liên hệ” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người liên hệ trên phiếu nhập kho có phải tên người duyệt hoặc người tạo phiếu không?",
+    "answerVi": "Không. Tên người liên hệ là trường riêng của phiếu nhập; khi lập từ đơn mua, phiếu còn lấy liên kết người liên hệ và khách hàng hoặc nhà cung cấp theo đơn nguồn. Người tạo phiếu và người duyệt/từ chối là hai nhóm dữ liệu riêng được ghi khi thao tác. Không dùng tên liên hệ để xác định ai đã duyệt nhập kho.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người liên hệ thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục tên người liên hệ không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên người liên hệ không?",
+      "Tìm tên người liên hệ thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4238",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên người tạo phiếu nhập kho không?",
-    "answerVi": "Có. Thông tin “Tên người tạo phiếu nhập kho” thuộc dữ liệu chi tiết phiếu nhập kho. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tạo phiếu nhập kho có lấy theo người phụ trách đơn mua không?",
+    "answerVi": "Không mặc định. Luồng lập phiếu ghi người đang thực hiện làm người tạo; khi tra chi tiết, tên người tạo được lấy theo liên kết người đó. Người phụ trách đơn nguồn được tra riêng từ đơn. Với phiếu sinh qua cơ chế tự động, cần xem người đứng tên trên phiếu thực tế thay vì suy luôn là người phụ trách đơn.",
     "tags": [
       "phiếu nhập kho",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tạo phiếu nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?",
-      "Dữ liệu chi tiết phiếu nhập kho có hỗ trợ đọc mục tên người tạo phiếu nhập kho không?"
+      "Tra dữ liệu chi tiết phiếu nhập kho có thông tin tên người tạo phiếu nhập kho không?",
+      "Tìm tên người tạo phiếu nhập kho thì có tra được trong dữ liệu chi tiết phiếu nhập kho không?"
     ]
   },
   {
     "id": "vi-4239",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết hình thức thanh toán có thông tin tên hình thức thanh toán không?",
-    "answerVi": "Có. Thông tin “Tên hình thức thanh toán” thuộc dữ liệu chi tiết hình thức thanh toán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên hình thức thanh toán đơn hàng có phải mã hình thức hoặc tên dùng trong hợp đồng không?",
+    "answerVi": "Không. Danh mục hình thức thanh toán đơn hàng có tên và mã riêng, đều cần khi thêm mới; tên tối đa 40 ký tự theo luồng đã rà, mã được kiểm tra trùng. Danh mục hình thức thanh toán hợp đồng là nhóm khác, có tên riêng của hợp đồng. Đối chiếu đúng danh mục đang cấu hình và không coi tên là số tiền đã thu chi.",
     "tags": [
       "hình thức thanh toán",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên hình thức thanh toán thì có tra được trong dữ liệu chi tiết hình thức thanh toán không?",
-      "Dữ liệu chi tiết hình thức thanh toán có hỗ trợ đọc mục tên hình thức thanh toán không?"
+      "Tra dữ liệu chi tiết hình thức thanh toán có thông tin tên hình thức thanh toán không?",
+      "Tìm tên hình thức thanh toán thì có tra được trong dữ liệu chi tiết hình thức thanh toán không?"
     ]
   },
   {
     "id": "vi-4240",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết sản phẩm có thông tin chiết khấu online không?",
-    "answerVi": "Có. Thông tin “Chiết khấu online” thuộc dữ liệu chi tiết sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chiết khấu online của sản phẩm là số tiền hay phần trăm và giá online sau chiết khấu tính thế nào?",
+    "answerVi": "Trong logic giá online đã rà, Chiết khấu online là số tiền trừ trực tiếp khỏi giá bán online. Giá bán online sau chiết khấu bằng giá bán online trừ tiền chiết khấu, thấp nhất là 0. Ví dụ giá online 200.000 và chiết khấu online 30.000 thì còn 170.000. Trường Chiết khấu online (%) được lưu riêng; không lấy 30.000 làm tỷ lệ phần trăm hay suy giá này áp dụng cho mọi đơn bán.",
     "tags": [
       "sản phẩm",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm chiết khấu online thì có tra được trong dữ liệu chi tiết sản phẩm không?",
-      "Dữ liệu chi tiết sản phẩm có hỗ trợ đọc mục chiết khấu online không?"
+      "Tra dữ liệu chi tiết sản phẩm có thông tin chiết khấu online không?",
+      "Tìm chiết khấu online thì có tra được trong dữ liệu chi tiết sản phẩm không?"
     ]
   },
   {
@@ -86809,6 +86809,461 @@
     "alternativeQuestionsVi": [
       "UTM campaign của Zalo Ads sao là mã OA thay vì tên chiến dịch bán hàng?",
       "Lead Zalo Form ghi nguồn UTM và nội dung form từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-8801",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi lập VNPT Invoice, ký hiệu được lấy từ thông tin người thao tác điền hay từ cấu hình nhà cung cấp?",
+    "answerVi": "Dữ liệu yêu cầu VNPT Invoice được chuẩn bị với mẫu và ký hiệu đã lưu tại cấu hình nhà cung cấp. Nếu ký hiệu khác dự kiến, kiểm tra Cài đặt → Tích hợp → Tích hợp hóa đơn điện tử → VNPT Invoice trước khi thao tác lại. Không suy từ ký hiệu nhập ở một biểu mẫu khác là VNPT đã đổi ký hiệu.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT Invoice vẫn dùng ký hiệu mặc định dù tôi kiểm tra đơn bán, sửa ở đâu?",
+      "Hóa đơn VNPT lấy Pattern và Serial từ cấu hình nào?"
+    ]
+  },
+  {
+    "id": "vi-8802",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Địa chỉ người mua trên dữ liệu gửi VNPT Invoice xuất hiện giống phương thức thanh toán, vì sao?",
+    "answerVi": "Luồng chuẩn bị VNPT Invoice đã đối chiếu hiện lấy tên phương thức thanh toán của đơn vào địa chỉ người mua; nếu phương thức trống thì dùng giá trị dự phòng Thành Phố Hà Nội. Đây là bất thường ánh xạ nghiệp vụ, không phải địa chỉ hợp lệ theo quy định. Giữ chứng từ, so địa chỉ thực và nhờ hỗ trợ xác minh trước khi xử lý tiếp.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT Invoice địa chỉ bên mua thành tên hình thức thanh toán là sao?",
+      "Hóa đơn VNPT dùng Hà Nội mặc định dù địa chỉ khách khác thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8803",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn bán có tên phương thức thanh toán riêng, VNPT Invoice dùng tên đó hay luôn dùng Tiền mặt/Chuyển khoản?",
+    "answerVi": "Phần hình thức thanh toán gửi VNPT Invoice ưu tiên tên phương thức thanh toán đang có trên đơn; nếu trống mới dùng Tiền mặt/Chuyển khoản. Đây là dữ liệu yêu cầu, không xác nhận số tiền đã thu. Kiểm tra phương thức và nội dung bản hóa đơn bên phát hành.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT Invoice có lấy tên thanh toán do CRM khai báo không?",
+      "Hóa đơn VNPT trường phương thức thanh toán mặc định khi đơn chưa chọn là gì?"
+    ]
+  },
+  {
+    "id": "vi-8804",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "VNPT Invoice ghi tên biến thể theo giá trị màu/size hay cả tên thuộc tính?",
+    "answerVi": "Luồng chuẩn bị dòng hàng VNPT ghép tên sản phẩm với từng cặp tên thuộc tính và giá trị biến thể, chẳng hạn Màu: Xanh. Khác với các luồng chỉ ghép giá trị; kiểm tra cách hiển thị ở bản hóa đơn nếu tên dài hoặc khác danh mục.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT Invoice có gửi tên thuộc tính của biến thể kèm giá trị không?",
+      "Tên hàng hóa đơn VNPT sao có cả màu và kích cỡ bằng tên trường?"
+    ]
+  },
+  {
+    "id": "vi-8805",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "VNPT Invoice và BKAV có cùng điều kiện thêm dòng riêng cho chiết khấu toàn hóa đơn không?",
+    "answerVi": "Không. VNPT xét khoản tiền chiết khấu toàn đơn dương; BKAV xét tỷ lệ chiết khấu toàn đơn dương. Nếu tỷ lệ bằng 0 nhưng có khoản giảm tiền, cách chuẩn bị dòng riêng có thể khác. Đối chiếu số tiền và dòng hóa đơn chính thức, không suy diễn quy định thuế từ cấu trúc tích hợp.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT giảm tiền toàn đơn không có tỷ lệ % vẫn có dòng chiết khấu riêng như thế nào?",
+      "So BKAV với VNPT Invoice về điều kiện thêm dòng giảm giá toàn đơn?"
+    ]
+  },
+  {
+    "id": "vi-8806",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "VNPT Invoice phần tổng tiền thanh toán bằng chữ có lấy số tiền còn nợ hay tổng giá trị thực của đơn?",
+    "answerVi": "Luồng chuẩn bị tổng thanh toán bằng số và bằng chữ đều lấy tổng giá trị thực của đơn bán. Phần tổng còn có tiền trước thuế, VAT và chiết khấu riêng. Số bằng chữ không phải số dư phải thu nếu đơn đã thanh toán một phần.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Số tiền bằng chữ trên hóa đơn VNPT có tự trừ tiền đã trả không?",
+      "VNPT Invoice gửi tiền thanh toán bằng số và chữ dựa trên cùng giá trị nào?"
+    ]
+  },
+  {
+    "id": "vi-8807",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Trạng thái",
+    "questionVi": "Sau khi yêu cầu tạo hóa đơn VNPT thành công nhưng chưa thấy mã tra cứu trên Getfly, có nên lập hóa đơn gốc lần nữa không?",
+    "answerVi": "Không nên. Nhánh ghi liên kết VNPT đã đối chiếu chỉ lưu bản ghi hóa đơn khi phản hồi có định danh hóa đơn dùng để tra cứu. Thiếu mã trên CRM chưa chứng minh bên VNPT không tạo hóa đơn. Đối chiếu yêu cầu và chứng từ bên phát hành trước khi cân nhắc thao tác lại.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT báo tạo xong mà đơn không có mã tra cứu có thể do phản hồi thiếu mã không?",
+      "Thiếu liên kết hóa đơn VNPT có nên tạo mới lại ngay không?"
+    ]
+  },
+  {
+    "id": "vi-8808",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Phí vận chuyển, phí lắp đặt và VAT toàn đơn khi gửi VNPT Invoice có nằm chung một dòng hàng không?",
+    "answerVi": "Luồng VNPT thêm các dòng riêng khi từng khoản phí hoặc VAT toàn đơn dương. Các dòng hàng gốc vẫn có thuế và chiết khấu riêng. Khi kiểm tra hóa đơn có thêm dòng, phân biệt dòng dịch vụ/phần thuế tổng với dòng hàng; không tự kết luận bị tính trùng chỉ vì xuất hiện thêm dòng.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT Invoice có tách dòng VAT toàn hóa đơn và cước vận chuyển riêng không?",
+      "Hóa đơn VNPT có thêm phí lắp đặt ngoài danh sách sản phẩm là do đâu?"
+    ]
+  },
+  {
+    "id": "vi-8809",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "Ký hiệu hóa đơn Viettel trong Getfly có được sử dụng trực tiếp nguyên cả chuỗi để làm ký hiệu bên hãng không?",
+    "answerVi": "Luồng chuẩn bị Viettel lấy ký hiệu đã chọn hoặc mặc định từ cấu hình, tách phần đầu thể hiện loại hóa đơn và phần còn lại làm ký hiệu. Mẫu hóa đơn lấy từ cấu hình Viettel. Nếu hiển thị không giống nguyên chuỗi nhập, kiểm tra cách bên hãng quy định ký hiệu, không tự thay đổi loại hóa đơn theo suy đoán.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice tách loại hóa đơn và ký hiệu từ cài đặt nào?",
+      "Vì sao ký hiệu Viettel ở dữ liệu hóa đơn không giống toàn bộ chuỗi Serial Getfly?"
+    ]
+  },
+  {
+    "id": "vi-8810",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Nếu dữ liệu địa chỉ người mua của đơn bán trống, luồng Viettel Invoice dùng địa chỉ nào?",
+    "answerVi": "Viettel lấy địa chỉ đang có trong dữ liệu đơn; nếu trống dùng giá trị dự phòng Ha noi. Giá trị này không phải xác nhận địa chỉ thực của khách. Kiểm tra và bổ sung thông tin đúng trước khi xác nhận lập chứng từ; không dùng mặc định để thay địa chỉ bắt buộc.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice thiếu địa chỉ trên đơn sao hiển thị Hà Nội?",
+      "Địa chỉ hóa đơn Viettel có lấy từ đơn hay phương thức thanh toán giống VNPT không?"
+    ]
+  },
+  {
+    "id": "vi-8811",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tên phương thức thanh toán gửi Viettel Invoice có dựa vào lựa chọn thanh toán của đơn giống VNPT không?",
+    "answerVi": "Không. Dữ liệu Viettel được chuẩn bị với tên Tiền Mặt/Chuyển Khoản cố định; VNPT ưu tiên tên phương thức trên đơn nếu có. Đây là khác biệt ánh xạ giữa tích hợp, không chứng minh trạng thái đã thu tiền hay loại thanh toán thực tế.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice gửi phương thức cố định hay theo cấu hình của đơn bán?",
+      "Tại sao cùng đơn, phương thức trên yêu cầu Viettel khác VNPT Invoice?"
+    ]
+  },
+  {
+    "id": "vi-8812",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng tiền trước thuế gửi Viettel Invoice có cộng chi phí vận chuyển và lắp đặt không?",
+    "answerVi": "Dữ liệu tổng trước thuế được tính bằng tổng tiền gốc các dòng sản phẩm cộng vận chuyển và lắp đặt, trừ chiết khấu toàn đơn. Tổng có thuế lấy tổng thực của đơn. So với chiết khấu dòng và tổng thanh toán riêng trước khi kết luận sai khác.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice tổng chưa VAT có trừ chiết khấu toàn đơn và cộng phí không?",
+      "Công thức tổng trước thuế ở thông tin tổng Viettel là gì?"
+    ]
+  },
+  {
+    "id": "vi-8813",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Số tiền chiết khấu tổng gửi Viettel Invoice có bao gồm chiết khấu từng sản phẩm không?",
+    "answerVi": "Có. Phần tổng chiết khấu cộng tiền chiết khấu toàn đơn và tổng tiền chiết khấu các dòng. Nếu chỉ so với ô giảm giá toàn đơn sẽ có thể thấy chênh lệch. Kiểm tra đồng thời hai cấp giảm giá trước khi đối chiếu hóa đơn.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice báo tổng giảm cao hơn giảm giá toàn đơn do cộng chiết khấu dòng không?",
+      "Tổng tiền chiết khấu Viettel lấy những khoản nào?"
+    ]
+  },
+  {
+    "id": "vi-8814",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Bảng tổng hợp thuế suất gửi Viettel Invoice có nhóm các dòng cùng thuế suất lại không?",
+    "answerVi": "Có. Luồng nhóm những dòng hàng có thuế suất dương theo từng thuế suất; trong mỗi nhóm cộng tiền gốc dòng và tiền VAT dòng. Các dòng có thuế suất không dương không vào bảng nhóm này. Đây là cấu trúc yêu cầu của phần mềm, không phải tư vấn cách áp thuế.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice gom tiền VAT theo từng mức thuế suất thế nào?",
+      "Dòng VAT 0 có được đưa vào bảng tập hợp thuế suất Viettel như dòng VAT dương không?"
+    ]
+  },
+  {
+    "id": "vi-8815",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng VAT Viettel Invoice lấy VAT toàn đơn hay tổng các khoản VAT của sản phẩm?",
+    "answerVi": "Phần tổng thuế được lấy từ tổng VAT của các dòng sản phẩm. VAT toàn đơn nếu dương được chuẩn bị thành một dòng riêng. Vì vậy không dùng duy nhất số VAT tổng để kết luận thiếu thuế; đối chiếu từng dòng với chứng từ chính thức và yêu cầu nghiệp vụ.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice có lấy VAT dòng cho tổng thuế thay vì VAT chung đơn không?",
+      "Viettel Invoice có thể có dòng VAT toàn đơn riêng dù tổng thuế cộng theo sản phẩm không?"
+    ]
+  },
+  {
+    "id": "vi-8816",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Lập hóa đơn thay thế Viettel Invoice có dùng ngày lập mới làm ngày của chứng từ gốc không?",
+    "answerVi": "Không. Luồng thay thế tham chiếu số hóa đơn đã liên kết và lấy ngày phát hành của hóa đơn gốc từ thông tin bên Viettel để điền các ngày tham chiếu. Nếu dữ liệu gốc chưa khớp, kiểm tra chứng từ trước khi tiếp tục thay thế.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "Viettel Invoice thay thế lấy ngày phát hành hóa đơn cũ ở đâu?",
+      "Tham chiếu hóa đơn Viettel bị thay thế có sử dụng ngày đơn bán không?"
+    ]
+  },
+  {
+    "id": "vi-8817",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Cài đặt",
+    "questionVi": "VNPay Invoice có phân biệt tự phát hành, tự ký, tự gửi cơ quan thuế và gửi email không?",
+    "answerVi": "Có. Trong cấu hình VNPay có các lựa chọn riêng cho tự gửi email, tự phát hành, tự ký và tự gửi cơ quan thuế. Dữ liệu yêu cầu hóa đơn gốc và thay thế đọc các lựa chọn tương ứng. Bật một lựa chọn không chứng minh các bước khác đã hoàn thành; đối chiếu trạng thái bên phát hành.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice tự ký có đồng nghĩa tự gửi cơ quan thuế và email không?",
+      "Tự động phát hành VNPay gồm những công tắc nghiệp vụ nào cần kiểm tra riêng?"
+    ]
+  },
+  {
+    "id": "vi-8818",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày lập và ký hiệu khi chuẩn bị hóa đơn VNPay Invoice từ đơn bán được lấy từ đâu?",
+    "answerVi": "Dữ liệu lập hóa đơn dùng ngày hiện tại lúc chuẩn bị yêu cầu và ký hiệu từ cấu hình VNPay. Không mặc định ngày đơn bán là ngày hóa đơn. Khi đối chiếu ngày hóa đơn khác ngày đơn, kiểm tra thời điểm lập và chứng từ cuối bên phát hành.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice ngày chứng từ lấy ngày bán hay ngày tạo hóa đơn?",
+      "Hóa đơn VNPay định ngày và ký hiệu bằng thông tin nào?"
+    ]
+  },
+  {
+    "id": "vi-8819",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ghi chú ở từng sản phẩm của đơn bán có đi vào tên dòng hàng hóa đơn VNPay Invoice không?",
+    "answerVi": "Có. Khi dòng hàng có ghi chú, luồng chuẩn bị ghép ghi chú vào tên hàng của dòng hóa đơn. Nếu thấy tên hàng dài hơn tên danh mục, kiểm tra ghi chú trên dòng đơn. Không tự sửa bản đã phát hành chỉ vì sự khác biệt trình bày.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice sao tên mặt hàng trên hóa đơn kèm ghi chú của dòng đơn?",
+      "Ghi chú sản phẩm có được chuyển vào tên hàng VNPay khi lập hóa đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8820",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "VNPay Invoice phần tổng tiền trước thuế, thuế và sau thuế lấy từ các khoản nào của đơn?",
+    "answerVi": "Phần tổng trước thuế lấy tổng thực trừ tổng VAT của đơn, phần tổng VAT lấy tổng VAT, và tổng sau thuế lấy tổng thực của đơn. Các dòng có tiền giảm và thuế riêng. Đây là cách chuẩn bị dữ liệu ứng dụng, không phải tổng công nợ còn phải thu.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice tổng trước VAT bằng tổng tiền thực trừ thuế hay tổng số đã thu?",
+      "Ba khoản tổng tiền VNPay Invoice lấy dữ liệu từ đơn thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8821",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "VNPay Invoice gom các dòng cùng thuế suất trên dữ liệu tổng hợp thuế theo giá trị trước hay sau chiết khấu dòng?",
+    "answerVi": "Luồng chuẩn bị nhóm theo cách biểu diễn thuế suất, cộng tiền gốc từng dòng trừ chiết khấu tiền của dòng và cộng VAT tương ứng. Vì vậy một nhóm có nhiều hàng thì giá trị tổng trước thuế của nhóm không phải cộng giá niêm yết chưa giảm. Kiểm tra công thức của từng dòng và bản hóa đơn.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice bảng nhóm VAT tính tiền hàng sau giảm dòng chưa?",
+      "Cùng mức thuế suất VNPay cộng tiền và VAT theo từng dòng như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8822",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Phân quyền",
+    "questionVi": "Xem bản hóa đơn VNPay đã liên kết có phải cần cùng quyền như thao tác tạo hóa đơn không?",
+    "answerVi": "Luồng xem hóa đơn kiểm tra quyền truy cập đơn bán và quyền xem đúng đơn, kết nối VNPay còn hoạt động và đã có hóa đơn liên kết. Tạo hóa đơn là thao tác riêng với quyền duyệt và điều kiện trạng thái. Không dùng việc xem được bản hóa đơn để suy ra có quyền tạo hoặc thay thế.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice mở bản xem có cần quyền duyệt giống tạo hóa đơn không?",
+      "Nhân viên xem hóa đơn VNPay của đơn có thể mặc định lập hóa đơn mới không?"
+    ]
+  },
+  {
+    "id": "vi-8823",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhãn Đã phát hành VNPay Invoice có đồng nghĩa cơ quan thuế đã chấp nhận chưa?",
+    "answerVi": "Không. Trạng thái Getfly ghép trạng thái hóa đơn (tạo mới, phát hành, ký số, lỗi ký, xóa, hủy) với trạng thái gửi/tiếp nhận/phản hồi của cơ quan thuế. Có thể nhìn thấy Đã phát hành nhưng vẫn chưa gửi cơ quan thuế hoặc đang chờ. Kiểm tra cả hai phần và chứng từ chính thức.",
+    "tags": [
+      "hóa đơn điện tử",
+      "VNPT Invoice",
+      "Viettel Invoice",
+      "VNPay Invoice"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPay Invoice phát hành rồi vẫn Chưa gửi Cơ quan thuế có mâu thuẫn không?",
+      "Hóa đơn VNPay có phân biệt phát hành và cơ quan thuế chấp nhận không?"
+    ]
+  },
+  {
+    "id": "vi-8824",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảo mật trường khách hàng trên Web có chắc áp dụng giống hệt ứng dụng Mobile không?",
+    "answerVi": "Chưa đủ bằng chứng xác minh mọi màn và phiên bản Mobile áp dụng đúng quy tắc trường như Web. Trên Web đã đối chiếu riêng quyền hồ sơ và trường nhạy cảm. Không suy rằng Mobile luôn cho xem đầy đủ hoặc luôn che giống nhau. Quản trị viên cần đối soát kênh được phép sử dụng bằng dữ liệu giả và đúng quyền; nếu khác biệt, báo hỗ trợ.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "giới hạn xác minh"
+    ],
+    "alternativeQuestionsVi": [
+      "Ứng dụng di động có che số điện thoại và email y như giao diện Web không?",
+      "Quy tắc dữ liệu nhạy cảm khách hàng trên Mobile đã được kiểm thử đầy đủ chưa?"
+    ]
+  },
+  {
+    "id": "vi-8825",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Open API có chắc áp dụng bảo mật trường như mọi màn hình CRM không?",
+    "answerVi": "Chưa đủ bằng chứng cho toàn bộ Open API và tích hợp bên ngoài. Các quyền hồ sơ và quyền trường trên luồng người dùng đã rà không chứng minh mọi kênh trả dữ liệu giống nhau. Cần xác định phạm vi API đã cấp và kiểm thử bằng tài khoản, dữ liệu giả được phép; không dùng kênh khác để lấy dữ liệu bị bảo vệ.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "giới hạn xác minh"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảo mật thông tin có áp dụng cho tất cả API công khai không?",
+      "Dữ liệu nhạy cảm có chắc bị che giống Web khi truy xuất bằng Open API không?"
+    ]
+  },
+  {
+    "id": "vi-8826",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi quản trị thu hồi quyền xem dữ liệu nhạy cảm, tất cả phiên đang mở có cập nhật ngay không?",
+    "answerVi": "Chưa xác minh thời điểm áp dụng trên mọi tab, bộ nhớ tạm, phiên đăng nhập, Mobile và tác vụ nền đang chạy. Thay đổi quyền và kết quả hiển thị tại phiên đang mở là hai vấn đề khác nhau. Kiểm thử theo quyền mới trong môi trường được phép; không suy rằng dữ liệu cũ phải biến mất tức thời.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "giới hạn xác minh"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu hồi quyền bảo mật có hiệu lực tức thì ở toàn bộ tab và phiên đang mở không?",
+      "Vì sao chưa thể cam kết dữ liệu nhạy cảm biến mất ngay ở tất cả kênh khi đổi quyền?"
+    ]
+  },
+  {
+    "id": "vi-8827",
+    "moduleNameVi": "Bảo mật thông tin",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nếu nhân viên thuộc nhiều nhóm quyền bảo mật khác nhau, hệ thống luôn ưu tiên từ chối hay cho phép?",
+    "answerVi": "Chưa đủ bằng chứng kết luận quy tắc ưu tiên chung cho mọi tổ hợp nhóm quyền. Quyền vào hồ sơ, chức năng và quyền đọc hoặc cập nhật trường vẫn cần được kiểm tra đúng đối tượng; riêng tư, bảo mật mối quan hệ và dữ liệu nhạy cảm là các lớp khác nhau. Quản trị viên đối chiếu quyền hiệu dụng trong cấu hình của nhân viên bằng môi trường thử được phép, không giả định một nhóm tự động vượt qua tất cả hạn chế.",
+    "tags": [
+      "bảo mật thông tin",
+      "dữ liệu nhạy cảm",
+      "giới hạn xác minh"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhiều nhóm quyền có cấu hình trái nhau thì quyền bảo mật nào được ưu tiên?",
+      "Có thể mặc định nhóm cho phép luôn thắng nhóm hạn chế dữ liệu nhạy cảm không?"
     ]
   }
 ]

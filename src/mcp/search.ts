@@ -314,10 +314,11 @@ interface QaEntry {
   aliasPhrases:Set<string>;
   anchorFlags:Set<number>;
   tags: QaField;
+  tagTerms: string[];
   category: QaField;
   answer: QaField;
 }
-interface QaIndex { source: ReturnType<typeof getQuestionAnswers>; entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]>; phraseDf:Map<string,number> }
+interface QaIndex { source: ReturnType<typeof getQuestionAnswers>; entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]>; phraseDf:Map<string,number>; tagDf:Map<string,number> }
 let preparedQa: QaIndex | undefined;
 
 function qaField(text: string): QaField {
@@ -338,10 +339,13 @@ function getQaIndex(): QaIndex {
   const postings = new Map<string, number[]>();
   const exact = new Map<string, number[]>();
   const phraseDf=new Map<string,number>();
+  const tagDf=new Map<string,number>();
   for (const item of source) {
     const question = qaField(item.questionVi);
     const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
     const tags = qaField(item.tags.join(' '));
+    const tagTerms=[...new Set(item.tags.map(t=>qaField(t).normalized).filter(t=>t.split(' ').length>=2))];
+    for(const tag of tagTerms)tagDf.set(tag,(tagDf.get(tag)??0)+1);
     const category = qaField(item.moduleNameVi + ' ' + item.questionType);
     const answer = qaField(item.answerVi);
     const entryIndex = entries.length;
@@ -351,15 +355,15 @@ function getQaIndex(): QaIndex {
     const words = new Set<string>();
     for (const field of [question, ...aliases, tags, category, answer]) for (const word of field.words) words.add(word);
     for (const word of words) appendPosting(postings, word, entryIndex);
-    entries.push({ question, aliases, aliasWords:new Set(aliases.flatMap(a=>[...a.words])),aliasPhrases:new Set(aliases.flatMap(a=>[...a.phrases])),anchorFlags:namedAnchorFlags(normalizeVi(item.questionVi)),tags, category, answer, hit: {
+    entries.push({ question, aliases, aliasWords:new Set(aliases.flatMap(a=>[...a.words])),aliasPhrases:new Set(aliases.flatMap(a=>[...a.phrases])),anchorFlags:namedAnchorFlags(normalizeVi(item.questionVi)),tags, tagTerms, category, answer, hit: {
       type: 'qa_bank', referenceId: item.id, titleVi: item.questionVi, summaryVi: item.answerVi,
       categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
     } });
   }
-  preparedQa = { source, entries, postings, exact,phraseDf };
+  preparedQa = { source, entries, postings, exact,phraseDf,tagDf };
   return preparedQa;
 }
-function searchQaIndex(query: string): SearchHitVi[] {
+function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const ix = getQaIndex();
   let q = qaField(query);
   if (!q.normalized) return [];
@@ -409,6 +413,15 @@ function searchQaIndex(query: string): SearchHitVi[] {
     return df>0?[{p,weight:1+Math.log((ix.entries.length+1)/(df+1)),df}]:[];
   });
   const phraseTotal=phraseWeights.reduce((sum,x)=>sum+x.weight,0)||1;
+  // Detect full, corpus-authored topic phrases. Unlike answer-body matches, a
+  // tag independently establishes the subject of an editorial question.
+  const matchedTags=new Map<string,number>();
+  const rawWords=q.normalized.split(' ');
+  for(let i=0;refine&&i<rawWords.length;i++)for(let j=i+2;j<=Math.min(rawWords.length,i+6);j++){
+    const term=rawWords.slice(i,j).join(' '),df=ix.tagDf.get(term)??0;
+    if(df>0&&df<ix.entries.length*.20)matchedTags.set(term,1+Math.log((ix.entries.length+1)/(df+1)));
+  }
+  const maxTag=Math.max(1,...matchedTags.values());
   // For a close tie with a manual's broad headings, a question-shaped request
   // prefers an editorial Q&A that passed the same evidence thresholds below.
   const questionBonus = /[?？]/.test(query) || /\b(?:tai sao|vi sao|the nao|duoc khong)\b/.test(q.normalized) ? 6 : 0;
@@ -424,7 +437,8 @@ function searchQaIndex(query: string): SearchHitVi[] {
         : e.category.words.has(word) ? 0.22 : 0;
       if (value) { found++; covered += weight; fieldWeight += weight * value; }
     }
-    const primaryPhrase=phraseWeights.reduce((sum,t)=>sum+t.weight*(e.question.phrases.has(t.p)?1:e.aliasPhrases.has(t.p)?.94:e.answer.phrases.has(t.p)?.70:0),0);
+    const tagFit=Math.max(0,...e.tagTerms.map(t=>matchedTags.get(t)??0))/maxTag;
+    const primaryPhrase=phraseWeights.reduce((sum,t)=>sum+t.weight*(e.question.phrases.has(t.p)?1:e.aliasPhrases.has(t.p)?.94:e.answer.phrases.has(t.p)?(refine?.40:.70):0),0);
     const phraseEvidence=primaryPhrase/phraseTotal;
     const rarePhrase=phraseWeights.some(t=>t.df<ix.entries.length*.08&&(e.question.phrases.has(t.p)||e.aliasPhrases.has(t.p)||e.answer.phrases.has(t.p)));
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
@@ -437,7 +451,7 @@ function searchQaIndex(query: string): SearchHitVi[] {
       const distinct = primary.filter(({word}) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * .32);
       if (primary.length < 2 || (distinct.length < 2 && (primary.length < 3 || distinct.length < 1))) continue;
       const rareWeight = distinct.reduce((sum,t)=>sum+t.weight,0);
-      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight+(rarePhrase?18*phraseEvidence:0))});
+      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight+(rarePhrase?18*phraseEvidence:0)+20*tagFit)});
       continue;
     }
     let close = 0, phrase = 0;
@@ -454,7 +468,7 @@ function searchQaIndex(query: string): SearchHitVi[] {
       }
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
-    const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase+22*phraseEvidence);
+    const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase+(refine?32:22)*phraseEvidence+24*tagFit);
     result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors,e.anchorFlags) });
   }
   return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
@@ -742,7 +756,8 @@ const BRAND_ANCHORS:RegExp[]=[
  /\b(?:ghn|giao hang nhanh)\b/,/\b(?:ghtk|giao hang tiet kiem)\b/,/\bahamove\b/,
  /\bvn\s?post\b/,/\bviettel post\b/,/\bjt express\b/,/\bship60\b/,/\bpancake\b/,
  /\bvietqr\b/,/\bsepay\b/,/\b(?:misa|safebooks|hilo)\b/,/\bladi\s?page\b/,
- /\bstringee\b/,/\bcloudfone\b/,/\b(?:zalo zns|zns)\b/,/\b(?:facebook|fb)\b/
+ /\bstringee\b/,/\bcloudfone\b/,/\b(?:zalo zns|zns)\b/,/\b(?:facebook|fb)\b/,
+ /\btiktok\b/,/\b(?:zalo ads|quang cao zalo)\b/
 ];
 const FEATURE_ANCHORS:RegExp[]=[
  /\bautofly\b|\btu dong hoa ai\b/,/\bkpi\b|\bchi tieu hieu suat\b/,
@@ -902,10 +917,23 @@ function incidentClauses(query:string,limit:number):string[]{
    .map(x=>x.trim()).filter(x=>qaField(x).words.size>=3);
  if(parts.length<2)return [];
  const q=normalizeVi(query);
+ // Inherit one unambiguous multi-word corpus topic across clauses. Only terms
+ // explicitly present in the original request qualify; avoid guessing subjects.
+ const qWords=qaField(query).normalized.split(' '),ix=getQaIndex();
+ const topicCandidates:string[]=[];
+ for(let i=0;i<qWords.length;i++)for(let j=i+2;j<=Math.min(qWords.length,i+5);j++){
+   const tag=qWords.slice(i,j).join(' '),df=ix.tagDf.get(tag)??0;
+   if(df>=3&&df<ix.entries.length*.15)topicCandidates.push(tag);
+ }
+ // A shared phrase not repeated in another clause can signal the same object.
+ // Prefer more specific multiword tags, but not a list of unrelated facets.
+ const topic=topicCandidates.filter(t=>!topicCandidates.some(u=>u!==t&&(' '+u+' ').includes(' '+t+' ')))
+    .sort((a,b)=>b.split(' ').length-a.split(' ').length||(ix.tagDf.get(b)??0)-(ix.tagDf.get(a)??0))[0];
  const anchors=[
   ...BRAND_ANCHORS.flatMap(p=>q.match(p)?.[0]??[]),
   ...(isKiotVietSalonTopic(query)?['kiotviet salon']:isKiotVietTopic(query)?['kiotviet']:[]),
-  ...(isGoogleSheetTopic(query)?['google sheet']:[])
+  ...(isGoogleSheetTopic(query)?['google sheet']:[]),
+  ...(topic?[topic]:[])
  ];
  return parts.slice(0,4).map(p=>{
    const n=normalizeVi(p);
@@ -920,7 +948,12 @@ function joinIncidentEvidence(query:string,whole:SearchHitVi[],parts:SearchHitVi
  };
  for(const hit of whole.slice(0,2))put(hit);
  const focused=parts.map(hits=>filterNamedIntegration(query,hits));
- for(let i=0;i<3;i++)for(const hits of focused)if(hits[i])put(hits[i]!,true);
+ // Preserve evidence for the complete scenario; clause lists may contain a
+ // generic hit even after context inheritance. Balance both instead of filling
+ // most of the budget with loosely related clause-only answers.
+ for(const hits of focused)if(hits[0])put(hits[0],true);
+ for(const hit of whole.slice(2,4))put(hit);
+ for(let i=1;i<3;i++)for(const hits of focused)if(hits[i])put(hits[i]!,true);
  for(const hit of whole)put(hit);
  return [...seen.values()];
 }
@@ -947,16 +980,16 @@ function searchKnowledgeScopesInternal(
   if (overview && !getQaIndex().exact.has(qaField(query).normalized)) hits.push(overview);
   for (const scope of scopes) {
     if (scope === 'qa_bank') {
-      const directHits=searchQaIndex(query);
+      const directHits=searchQaIndex(query,limit>=4);
       const variant=naturalQueryVariant(query);
       const variantHits=variant&&!getQaIndex().exact.has(qaField(query).normalized)
-        ?searchQaIndex(variant).map(h=>({...h,score:h.score-8})):[];
+        ?searchQaIndex(variant,limit>=4).map(h=>({...h,score:h.score-8})):[];
       const combined=new Map<string,SearchHitVi>();
       for(const h of [...directHits,...variantHits])if((combined.get(h.referenceId)?.score??-1)<h.score)combined.set(h.referenceId,h);
       const exactOrFuzzy=[...combined.values()];
       const canonical = isGoogleSheetTopic(query) ? googleSheetQuery(query) : query;
       if (canonical !== normalizeVi(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
-        const rewritten = searchQaIndex(canonical);
+        const rewritten = searchQaIndex(canonical,limit>=4);
         const best = new Map<string,SearchHitVi>();
         for (const hit of [...exactOrFuzzy,...rewritten]) if ((best.get(hit.referenceId)?.score ?? -1) < hit.score) best.set(hit.referenceId,hit);
         hits.push(...best.values());
