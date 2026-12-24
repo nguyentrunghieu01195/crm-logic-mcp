@@ -42215,7 +42215,7 @@
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
     "questionVi": "Muốn sửa nhóm chỉ tiêu thì cần quyền hệ thống nào?",
-    "answerVi": "Để sửa nhóm chỉ tiêu, kiểm tra quyền “Chỉnh sửa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "answerVi": "Để sửa nhóm chỉ tiêu KPI phiên bản cũ, cần quyền Chỉnh sửa (chỉ tiêu hiệu suất) và nhóm còn hiệu lực; dữ liệu sửa vẫn được kiểm tra. Trong màn chọn mẫu của luồng tạo phiếu KPI phiên bản cũ đã rà, biểu tượng sửa chỉ hiện khi nhóm có khả năng sửa và không ở thẻ Thư viện mẫu KPI. Không suy quyền sửa là nút luôn xuất hiện ở mọi thẻ hoặc phiên bản. Kiểm tra quyền, trạng thái và đúng thẻ; chưa xác minh tenant thực tế.",
     "tags": [
       "nhóm chỉ tiêu",
       "quyền thao tác"
@@ -43955,7 +43955,7 @@
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
     "questionVi": "Muốn xóa nhóm chỉ tiêu thì cần quyền hệ thống nào?",
-    "answerVi": "Để xóa nhóm chỉ tiêu, kiểm tra quyền “Xóa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "answerVi": "Để xóa nhóm chỉ tiêu KPI phiên bản cũ, cần quyền Xóa (chỉ tiêu hiệu suất) và nhóm còn hiệu lực. Trong màn chọn mẫu của luồng tạo phiếu KPI phiên bản cũ đã rà, biểu tượng xóa chỉ hiện khi nhóm có khả năng xóa và không ở thẻ Thư viện mẫu KPI. Khi xóa phải xác nhận rồi mới thực hiện; kiểm tra kết quả thực tế. Không coi việc thấy mẫu trong thư viện hoặc có quyền sửa là có quyền xóa mẫu. Chưa xác minh tenant thực tế.",
     "tags": [
       "nhóm chỉ tiêu",
       "quyền thao tác"
@@ -55261,10 +55261,9 @@
     "moduleNameVi": "KPI và kiểm tra kết quả",
     "questionType": "Phân quyền",
     "questionVi": "Vì sao vào Cài đặt KPI chỉ thấy cài màu chỉ tiêu mà không có Cấu hình chức danh?",
-    "answerVi": "Tab Cấu hình chức danh trên màn này chỉ xuất hiện khi tài khoản có quyền truy cập quản trị và môi trường hỗ trợ KPI phiên bản G. Quyền vào Cài đặt KPI không tự làm hiện tab đó. Kiểm tra quyền và phiên bản trước.",
+    "answerVi": "Tab Cấu hình chức danh trên màn Cài đặt KPI chỉ hiện khi tài khoản có quyền Truy cập quản trị và môi trường hỗ trợ KPI v3. Nếu thiếu một trong hai điều kiện, màn này có thể chỉ còn Cài màu chỉ tiêu. Trong giao diện đã rà, tab nguồn dữ liệu tiêu chí cũ không được hiển thị. Kiểm tra quyền và phiên bản đang áp dụng; chưa xác minh mọi màn KPI hoặc cấu hình thực tế của doanh nghiệp.",
     "tags": [
-      "KPI",
-      "phiên bản G"
+      "KPI"
     ],
     "alternativeQuestionsVi": [
       "Trong cài đặt KPI G, trường hợp nào không nhìn thấy tab Cấu hình chức danh?",
@@ -96318,6 +96317,19 @@
       "công việc chậm tiến độ",
       "nhận việc",
       "trạng thái công việc"
+    ]
+  },
+  {
+    "id": "vi-9701",
+    "moduleNameVi": "KPI và kiểm tra kết quả",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi chọn mẫu KPI phiên bản cũ, vì sao tôi chỉ thấy Thư viện mẫu và Mẫu KPI mà không có nhóm dùng gần đây?",
+    "answerVi": "Trong ngăn chọn mẫu đã rà của luồng tạo phiếu KPI phiên bản cũ, thẻ Thư viện mẫu KPI lấy các mẫu Getfly và có thể lọc danh mục; thẻ Mẫu KPI lấy mẫu không phải mẫu Getfly. Mặc định mở thẻ Thư viện. Mục dùng gần đây chưa được hiển thị trên giao diện này, dù có logic truy vấn theo thời điểm sử dụng. Không kết luận doanh nghiệp không có mẫu đã dùng chỉ vì không thấy thẻ đó; chưa xác minh các phiên bản khác.",
+    "tags": [
+      "KPI phiên bản cũ",
+      "mẫu KPI",
+      "thư viện mẫu KPI",
+      "dùng gần đây"
     ]
   }
 ]

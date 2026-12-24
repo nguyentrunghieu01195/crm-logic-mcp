@@ -490,5 +490,33 @@
     "exceptionsVi": "Công việc đang ở trạng thái Chậm tiến độ hoặc Đang thực hiện không thể tự bấm Nhận việc.",
     "scopeVi": "Dự án, công việc và quyền thao tác theo trạng thái.",
     "answerDigest": "8aaed4c522eb3b4d7bd111c2711bebd1d8ff1c432b4362e819a7bf6c01c9c86d"
+  },
+  {
+    "id": "vi-5617",
+    "conditionsVi": "Tab Cấu hình chức danh yêu cầu quyền Truy cập quản trị và môi trường hỗ trợ KPI v3.",
+    "exceptionsVi": "Tab nguồn dữ liệu tiêu chí cũ không hiển thị trong màn đã rà.",
+    "scopeVi": "Giao diện Cài đặt KPI được đối chiếu; chưa xác minh doanh nghiệp thực tế.",
+    "answerDigest": "d0f0d185aa3e233a114378e73b360179a7bc77218bcb4e6c62893f3b470ffc55"
+  },
+  {
+    "id": "vi-4457",
+    "conditionsVi": "Sửa nhóm cần quyền Chỉnh sửa (chỉ tiêu hiệu suất), nhóm còn hiệu lực; dữ liệu sửa vẫn được kiểm tra.",
+    "exceptionsVi": "Trong ngăn chọn mẫu phiên bản cũ, biểu tượng sửa không hiện ở thẻ Thư viện mẫu KPI.",
+    "scopeVi": "Nhóm chỉ tiêu và ngăn chọn mẫu của phiếu KPI phiên bản cũ đã rà.",
+    "answerDigest": "b518f83f28c997c74dd657f01fee9278902c54727f04570324f0a5e7cf9dd31c"
+  },
+  {
+    "id": "vi-4573",
+    "conditionsVi": "Xóa nhóm cần quyền Xóa (chỉ tiêu hiệu suất), nhóm còn hiệu lực.",
+    "exceptionsVi": "Biểu tượng xóa không hiện ở thẻ Thư viện mẫu KPI; xóa ở thẻ phù hợp cần xác nhận.",
+    "scopeVi": "Nhóm chỉ tiêu và ngăn chọn mẫu của luồng phiếu KPI phiên bản cũ đã rà.",
+    "answerDigest": "8251bd9cddaa5d4ba984bcb59efd9c2e0cb8ee9238c73c4fc84191933e769608"
+  },
+  {
+    "id": "vi-9701",
+    "conditionsVi": "Thư viện lấy mẫu Getfly; Mẫu KPI lấy mẫu không phải mẫu Getfly. Mặc định mở Thư viện.",
+    "exceptionsVi": "Không hiển thị thẻ dùng gần đây trong ngăn chọn mẫu phiên bản cũ đã rà.",
+    "scopeVi": "Giao diện được đối chiếu, không kết luận tình trạng mẫu hoặc phiên bản của doanh nghiệp.",
+    "answerDigest": "b9893ce321b19f8eb2682ea1a37d7871bd683550f03763d173f709ec556bfd8a"
   }
 ]

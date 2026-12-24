@@ -132,7 +132,15 @@ function assertKnowledgeCoverage() {
         assert.ok(row);
         assert.equal(createHash('sha256').update(row.answerVi).digest('hex'), review.newDigest);
     }
-    const historicalQa = qa.map(r => { const review = reviewedHrmAnswers[r.id]; return review ? { ...r, answerVi: review.old } : r; });
+    // Đối chiếu toàn bộ ba dòng KPI đã rà lại rồi phục hồi đúng bản lịch sử chỉ để giữ các dấu nghiệm thu cũ.
+    const reviewedKpiRows = { "vi-4457": { "old": { "id": "vi-4457", "moduleNameVi": "Phân quyền theo thao tác", "questionType": "Phân quyền", "questionVi": "Muốn sửa nhóm chỉ tiêu thì cần quyền hệ thống nào?", "answerVi": "Để sửa nhóm chỉ tiêu, kiểm tra quyền “Chỉnh sửa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.", "tags": ["nhóm chỉ tiêu", "quyền thao tác"], "alternativeQuestionsVi": ["Quản trị cần kiểm tra mục quyền nào cho thao tác sửa nhóm chỉ tiêu?", "Tài khoản cần được phân quyền gì để sửa nhóm chỉ tiêu?"] }, "newDigest": "9fbbf7bad2e7fc76bbbca4b2918e67f119a4ef84a4c1105decd777ecc6b930ab" }, "vi-4573": { "old": { "id": "vi-4573", "moduleNameVi": "Phân quyền theo thao tác", "questionType": "Phân quyền", "questionVi": "Muốn xóa nhóm chỉ tiêu thì cần quyền hệ thống nào?", "answerVi": "Để xóa nhóm chỉ tiêu, kiểm tra quyền “Xóa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.", "tags": ["nhóm chỉ tiêu", "quyền thao tác"], "alternativeQuestionsVi": ["Quản trị cần kiểm tra mục quyền nào cho thao tác xóa nhóm chỉ tiêu?", "Tài khoản cần được phân quyền gì để xóa nhóm chỉ tiêu?"] }, "newDigest": "5420440b963b20924b82f3ef5651ad47cbe4279c1e1ad1c547790f213315af73" }, "vi-5617": { "old": { "id": "vi-5617", "moduleNameVi": "KPI và kiểm tra kết quả", "questionType": "Phân quyền", "questionVi": "Vì sao vào Cài đặt KPI chỉ thấy cài màu chỉ tiêu mà không có Cấu hình chức danh?", "answerVi": "Tab Cấu hình chức danh trên màn này chỉ xuất hiện khi tài khoản có quyền truy cập quản trị và môi trường hỗ trợ KPI phiên bản G. Quyền vào Cài đặt KPI không tự làm hiện tab đó. Kiểm tra quyền và phiên bản trước.", "tags": ["KPI", "phiên bản G"], "alternativeQuestionsVi": ["Trong cài đặt KPI G, trường hợp nào không nhìn thấy tab Cấu hình chức danh?", "Có quyền KPI nhưng chỉ thấy cài màu, muốn thấy cấu hình chức danh cần điều kiện gì?"] }, "newDigest": "c185fff56855b141afb02fea393d7afcc36fcdc5a531fd8904e0e139213847be" } };
+    for (const [id, review] of Object.entries(reviewedKpiRows)) {
+        const row = qa.find(q => q.id === id);
+        assert.ok(row);
+        assert.equal(createHash('sha256').update(JSON.stringify(row)).digest('hex'), review.newDigest);
+    }
+    const historicalQa = qa.map(r => { const kpi = reviewedKpiRows[r.id]; if (kpi)
+        return kpi.old; const review = reviewedHrmAnswers[r.id]; return review ? { ...r, answerVi: review.old } : r; });
     const relations = getEvidenceRelations();
     assert.ok(relations.length >= 21, 'Thiếu nhóm liên kết bằng chứng đã đối chiếu');
     assert.equal(new Set(relations.map(g => g.id)).size, relations.length, 'Trùng nhóm bằng chứng');
@@ -3996,6 +4004,23 @@ function qaEvidenceProbes() {
         { tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required: [['Các điều kiện và phạm vi cần đối chiếu:'], ['Giữ nguyên: giữ các số công này đã lưu.'], [row.answerVi.slice(0, 75)]] }
     ];
 }
+function kpiLegacyReviewedProbes() {
+    const checks = [
+        ['vi-5617', ['môi trường hỗ trợ KPI v3', 'tab nguồn dữ liệu tiêu chí cũ không được hiển thị']],
+        ['vi-4457', ['nhóm còn hiệu lực', 'không ở thẻ Thư viện mẫu KPI']],
+        ['vi-4573', ['nhóm còn hiệu lực', 'không ở thẻ Thư viện mẫu KPI', 'phải xác nhận']],
+        ['vi-9701', ['mẫu không phải mẫu Getfly', 'Mặc định mở thẻ Thư viện', 'chưa được hiển thị']]
+    ];
+    const result = [];
+    for (const [id, terms] of checks) {
+        const row = getQuestionAnswers().find(q => q.id === id);
+        assert.ok(row);
+        const required = [...terms.map(t => [t]), ['Các điều kiện và phạm vi cần đối chiếu:']];
+        result.push({ tool: 'search_qa', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required });
+        result.push({ tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required });
+    }
+    return result;
+}
 function fundBalanceScopeProbes() {
     // Canonical/alias probes of source-reviewed scope, not live balances.
     const checks = [["vi-9535", ["chưa tính phiếu Báo hủy", "Sau khi lưu và tính lại thành công", "nhánh tính riêng, chưa gồm Báo hủy", "không tự xác định số ở một ô hay một dòng báo cáo"]], ["vi-9261", ["cùng ngày lịch", "ngày/giờ chứng từ lớn hơn chặt", "Bước xác nhận thu xét ngày chứng từ theo ngày lịch"]], ["vi-9378", ["phần số dư đầu kỳ bằng 0", "Báo hủy còn hiệu lực", "không gồm Báo hủy"]], ["vi-9379", ["bằng đúng mốc chốt", "Không đồng nhất cùng ngày lịch", "báo cáo theo kỳ xét ngày lịch"]]];
@@ -4113,7 +4138,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...fundBalanceScopeProbes(), ...p1SplitScopeProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...fundBalanceScopeProbes(), ...p1SplitScopeProbes(), ...kpiLegacyReviewedProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {
