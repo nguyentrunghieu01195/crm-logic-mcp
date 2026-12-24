@@ -1809,8 +1809,84 @@ function searchKnowledgeScopesInternal(
     });
     if (pruned.length > 0) adaptiveSorted = pruned;
   }
-  const ranked = rankEvidenceCandidates(query, adaptiveSorted, limit);
+  const deduplicated = deduplicateSearchHits(adaptiveSorted);
+  const ranked = rankEvidenceCandidates(query, deduplicated, limit);
   return limit >= 4 ? ranked.map((h) => focusEvidenceExcerpt(query, h, 1500)) : ranked;
+}
+
+const CONTRASTING_ENTITY_PAIRS: ReadonlyArray<[RegExp, RegExp]> = [
+  [/\bdon hang mua\b|\bdon mua\b/, /\bdon hang ban\b|\bdon ban\b/],
+  [/\bnhap kho\b|\bphieu nhap\b/, /\bxuat kho\b|\bphieu xuat\b/],
+  [/\btruoc thue\b/, /\bsau thue\b/],
+  [/\bdau ky\b/, /\bcuoi ky\b/],
+  [/\bkhach hang rieng tu\b|\bkhach rieng tu\b/, /\bdu lieu nhay cam\b|\bche so\b/],
+  [/\btao mau\b/, /\bap dung mau\b/],
+  [/\bnhan su\b|\bhrm\b/, /\bkhach hang\b/],
+  [/\bkiotviet salon\b|\bsalon\b/, /\bkiotviet\b(?!\s*salon)/],
+  [/\bphieu chuyen kho\b/, /\bphieu chuyen quy\b/],
+  [/\bphai thu\b/, /\bphai tra\b/],
+];
+
+function hasContrastingRulePolarity(aNorm: string, bNorm: string): boolean {
+  for (const [reA, reB] of CONTRASTING_ENTITY_PAIRS) {
+    const aHas1 = reA.test(aNorm);
+    const aHas2 = reB.test(aNorm);
+    const bHas1 = reA.test(bNorm);
+    const bHas2 = reB.test(bNorm);
+    if ((aHas1 && !aHas2 && bHas2 && !bHas1) || (aHas2 && !aHas1 && bHas1 && !bHas2)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function tokenJaccard(a: ReadonlySet<string>, b: ReadonlySet<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  for (const w of a) if (b.has(w)) inter += 1;
+  return inter / (a.size + b.size - inter);
+}
+
+/**
+ * Tier 3/5 Answer Validation — Semantic Result Deduplication (Bug #2).
+ * Never return two near-identical Q&As describing the exact same canonical rule
+ * in a single search response; keep the highest-ranked canonical hit and let
+ * complementary rules/exceptions occupy remaining slots.
+ */
+export function deduplicateSearchHits(hits: readonly SearchHitVi[]): SearchHitVi[] {
+  if (hits.length <= 1) return [...hits];
+  const kept: Array<{
+    hit: SearchHitVi;
+    tNorm: string;
+    tWords: Set<string>;
+    sWords: Set<string>;
+  }> = [];
+
+  for (const hit of hits) {
+    const tNorm = normalizeVi(hit.titleVi);
+    const tWords = meaningfulTokenSet(tNorm);
+    const sWords = meaningfulTokenSet(normalizeVi(hit.summaryVi.slice(0, 600)));
+
+    let isDuplicate = false;
+    for (const prev of kept) {
+      // Never suppress cross-type structural records (e.g. lifecycle vs qa_bank) unless exact title match,
+      // and never merge identical troubleshooting error titles from DIFFERENT modules (categoryVi).
+      if (prev.hit.type !== hit.type && prev.tNorm !== tNorm) continue;
+      if (hit.type === 'troubleshooting' && prev.hit.categoryVi !== hit.categoryVi) continue;
+      if (hasContrastingRulePolarity(prev.tNorm, tNorm)) continue;
+
+      const qJac = tokenJaccard(prev.tWords, tWords);
+      const aJac = tokenJaccard(prev.sWords, sWords);
+      if (qJac >= 0.54 || (qJac >= 0.36 && aJac >= 0.42) || aJac >= 0.58) {
+        isDuplicate = true;
+        break;
+      }
+    }
+    if (!isDuplicate) {
+      kept.push({ hit, tNorm, tWords, sWords });
+    }
+  }
+  return kept.map((k) => k.hit);
 }
 
 // Version-bound cache of public knowledge results only. Hashed query keys avoid
@@ -2280,8 +2356,9 @@ function searchVietnameseLogicInternal(
   const filteredRelevant = relevant
     .filter((h) => !hasSevereDiacriticCollision(query, `${h.titleVi} ${h.categoryVi} ${h.summaryVi.slice(0, 500)}`))
     .filter((h) => !(allRoute?.isSingleModule && h.score < 800 && isForeignModuleHit(allRoute, h.titleVi, h.categoryVi)));
-  const sorted=rankEvidenceCandidates(query,filterNamedIntegration(query,filteredRelevant)
-    .sort((a,b)=>b.score-a.score||a.titleVi.localeCompare(b.titleVi,'vi')||a.referenceId.localeCompare(b.referenceId)),limit);
+  const sortedRaw = filterNamedIntegration(query, filteredRelevant)
+    .sort((a,b)=>b.score-a.score||a.titleVi.localeCompare(b.titleVi,'vi')||a.referenceId.localeCompare(b.referenceId));
+  const sorted = rankEvidenceCandidates(query, deduplicateSearchHits(sortedRaw), limit);
   const clauses=scope==='all'?incidentClauses(query,limit):[];
   const final=clauses.length?joinIncidentEvidence(query,sorted,clauses.map(q=>searchKnowledgeScopes(q,activeKnowledge,Math.min(limit,6),false)),limit):sorted;
   return final.map(enrichStructuredHit);

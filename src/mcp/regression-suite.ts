@@ -465,10 +465,82 @@ async function run(): Promise<void> {
       assert.match(reqTicketRule, /Đơn xin nghỉ việc/i);
     });
 
-    // Verify all 18 MCP tools are registered and intact
+    // =========================================================================
+    // 10. v5.0 Bug #1 (Task Template Apply vs Create), Bug #2 (Semantic Dedup),
+    //     Multi-Condition State & New Tools (explain_business_impact, get_knowledge_quality)
+    // =========================================================================
+    const bug1Template = await callToolText('search_qa', {
+      query: 'Khi áp dụng mẫu quy trình công việc, bỏ trống người thực hiện khác với chủ động chọn Chưa có người thực hiện như thế nào? Có lưu được không?',
+      limit: 5,
+    });
+    check('v5.0 Bug #1 [Task Template Apply vs Create]: Top-1 trả trực tiếp khác biệt bỏ trống (chặn lưu) vs Chưa có người thực hiện (lưu được)', () => {
+      const headings = bug1Template.split('\n').filter((l) => l.startsWith('## '));
+      assert.ok(headings.length >= 1, 'Phải có kết quả cho câu hỏi mẫu quy trình');
+      assert.match(headings[0]!, /áp dụng mẫu quy trình công việc.*bỏ trống người thực hiện/i, `Top-1 sai: ${headings[0]}`);
+      assert.match(bug1Template, /KHÔNG LƯU ĐƯỢC/i);
+      assert.match(bug1Template, /Chưa có người thực hiện/i);
+      assert.match(bug1Template, /Tạo hoặc Sửa mẫu quy trình/i);
+    });
+
+    const multiCondTask = await callToolText('search_qa', {
+      query: 'Khi sửa công việc đang thực hiện, có thể bỏ người thực hiện để người khác tự nhận lại không?',
+      limit: 3,
+    });
+    check('v5.0 Multi-Condition [Task Edit -> Receive]: tách rõ bỏ người thực hiện (CÓ) vs người khác tự nhận lại (KHÔNG vì không quay về Mới tạo)', () => {
+      const headings = multiCondTask.split('\n').filter((l) => l.startsWith('## '));
+      assert.match(headings[0] ?? '', /sửa công việc đang thực hiện.*bỏ người thực hiện/i);
+      assert.match(multiCondTask, /KHÔNG tự động đặt lại trạng thái về Mới tạo/i);
+    });
+
+    const bug2FundDedup = await callToolText('search_qa', {
+      query: 'Phiếu thu hoặc phiếu chi trùng ngày chốt số dư đầu kỳ có được cộng vào tồn quỹ hiện tại không?',
+      limit: 5,
+    });
+    check('v5.0 Bug #2 [Semantic Dedup — Fund Cutoff]: không trả trùng 2 câu giống nhau cùng quy tắc ngày chốt quỹ', () => {
+      const headings = bug2FundDedup.split('\n').filter((l) => l.startsWith('## '));
+      const sameCutoff = headings.filter((h) => /trùng đúng ngày chốt|đúng bằng ngày chốt/i.test(h));
+      assert.ok(sameCutoff.length <= 1, `Phát hiện trả trùng ${sameCutoff.length} câu cùng quy tắc ngày chốt quỹ: ${sameCutoff.join(' | ')}`);
+    });
+
+    const bug2TemplateDedup = await callToolText('search_qa', {
+      query: 'Chọn Người thực hiện chung trong màn hình tạo công việc từ mẫu quy trình có áp cho việc con không?',
+      limit: 5,
+    });
+    check('v5.0 Bug #2 [Semantic Dedup — Template Common Assignee]: không trả trùng 2 câu giống nhau và khẳng định ghi đè toàn bộ cây', () => {
+      const headings = bug2TemplateDedup.split('\n').filter((l) => l.startsWith('## '));
+      const sameCommon = headings.filter((h) => /Người thực hiện chung/i.test(h));
+      assert.ok(sameCommon.length <= 1, `Phát hiện trả trùng ${sameCommon.length} câu Người thực hiện chung: ${sameCommon.join(' | ')}`);
+      assert.match(bug2TemplateDedup, /ghi đè đồng loạt|áp người thực hiện lên các dòng trong cây mẫu/i);
+    });
+
+    const impactOrder = await callToolText('explain_business_impact', { topic: 'Đơn hàng bán' });
+    check('v5.0 Tool [explain_business_impact]: trả chuỗi tác động liên phân hệ Đơn hàng → Xuất kho → Quỹ → Công nợ → Hạch toán → KPI', () => {
+      assert.match(impactOrder, /Phiếu xuất kho/i);
+      assert.match(impactOrder, /Công nợ/i);
+      assert.match(impactOrder, /Hạch toán/i);
+      assert.match(impactOrder, /KPI/i);
+    });
+
+    const qualityRep = await callToolText('get_knowledge_quality', { includeBreakdown: true });
+    check('v5.0 Tool [get_knowledge_quality]: trả báo cáo chất lượng thuần tiếng Việt không lộ mã nguồn', () => {
+      assert.match(qualityRep, /Báo cáo chất lượng/i);
+      assert.equal(/\.php|\.tsx|crm-backend-master/i.test(qualityRep), false, 'Không được lộ đường dẫn mã nguồn kỹ thuật');
+    });
+
+    // Verify all 18 legacy MCP tools remain intact + 2 new tools = 20 MCP Tools
     const listed = await client.listTools();
-    check('MCP Tools Contract: giữ nguyên tương thích đủ 18 MCP Tools', () => {
-      assert.equal(listed.tools.length, 18, `Kỳ vọng đủ 18 MCP tools, thực tế ${listed.tools.length}`);
+    check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 2 tool mới (tổng 20 MCP Tools)', () => {
+      const names = new Set(listed.tools.map((t) => t.name));
+      for (const reqTool of [
+        'list_modules', 'get_module_guide', 'search_logic', 'get_system_overview', 'get_recent_changes',
+        'ask_business_permission', 'ask_business_rules', 'search_screens', 'search_data_fields',
+        'search_automations', 'search_statuses', 'search_docs', 'read_doc',
+        'ask_troubleshooting', 'ask_system_setting', 'ask_lifecycle', 'ask_creation_sources', 'search_qa',
+        'explain_business_impact', 'get_knowledge_quality',
+      ]) {
+        assert.ok(names.has(reqTool), `Thiếu MCP tool bắt buộc: ${reqTool}`);
+      }
+      assert.equal(listed.tools.length, 20, `Kỳ vọng đủ 20 MCP tools, thực tế ${listed.tools.length}`);
     });
   } finally {
     await client.close();

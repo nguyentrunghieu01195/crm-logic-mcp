@@ -345,3 +345,89 @@ export function getPlaybookSections(): PlaybookSectionVi[] {
   playbookSections = result;
   return result;
 }
+
+export interface BusinessImpactFlowVi {
+  id: string;
+  sourceEntityVi: string;
+  moduleVi: string;
+  aliasesVi: string[];
+  upstreamSourcesVi: string[];
+  downstreamChainVi: string[];
+  requiredPermissionsVi: string[];
+  blockingConditionsVi: string[];
+  exceptionsVi: string[];
+}
+
+export interface BusinessGraphVi {
+  version: string;
+  updatedAt: string;
+  descriptionVi: string;
+  flows: BusinessImpactFlowVi[];
+}
+
+export interface QualitySummaryVi {
+  version: string;
+  generatedAt: string;
+  knowledgeSnapshot: {
+    modulesCount: number;
+    qaCount: number;
+    reviewedAnswerEvidenceCount: number;
+    permissionRulesCount: number;
+    validationRulesCount: number;
+    calculationRulesCount: number;
+    lifecyclesCount: number;
+    creationFlowsCount: number;
+    settingsCount: number;
+    troubleshootingCount: number;
+    playbooksCount: number;
+    verifiedSourceAnchorsCount: number;
+    verifiedFieldGroupsCount: number;
+    exactDuplicatesCount: number;
+    trueContradictionsCount: number;
+  };
+  benchmarkMetrics: {
+    datasetSize: number;
+    devSize: number;
+    holdoutSize: number;
+    splitLeakageGroups: number;
+    exactQaCopies: number;
+    precisionAt1: number;
+    truePrecisionAt5: number;
+    recallAt5: number;
+    recallAt10: number;
+    mrr: number;
+    ndcgAt10: number;
+    duplicateResultRate: number;
+    contradictionRate: number;
+    intentAccuracy: number;
+    moduleAccuracy: number;
+    answerCorrectness: number;
+    answerCompleteness: number;
+    evidenceAccuracy: number;
+    unsupportedClaimRate: number;
+    abstentionAccuracy: number;
+    regressionPassRate: number;
+    p50LatencyMs: number;
+    p95LatencyMs: number;
+    p99LatencyMs: number;
+    avgResponseBytes: number;
+  };
+  weightedScore100: {
+    totalScore: number;
+    breakdown: Array<{ criterionVi: string; maxPoints: number; earnedPoints: number; basisVi: string }>;
+  };
+  knownLimitationsVi: string[];
+}
+
+export function getBusinessGraph(): BusinessGraphVi {
+  return readJsonCached<BusinessGraphVi>('business-graph.json', {
+    version: '0.0.0',
+    updatedAt: '',
+    descriptionVi: '',
+    flows: [],
+  });
+}
+
+export function getQualitySummary(): QualitySummaryVi | null {
+  return readJsonCached<QualitySummaryVi | null>('quality-summary.json', null);
+}

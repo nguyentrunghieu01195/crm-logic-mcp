@@ -418,5 +418,21 @@
     "formulaVi": "Nguồn theo thành tiền: nếu A≤0 sau chuẩn bị thì dùng A=P×Q; nếu A,R>0 thì round(A/R,2), nếu không thì không trả về số tiền.",
     "exceptionsVi": "Bước cuối: Q đã ghép>0 và đơn giá đã ghép khác 0 thì round(đơn giá×Q,2); riêng R>0 và đơn giá đã ghép>R thì round(đơn giá/R×Q,2). Nếu không đạt điều kiện lượng và đơn giá, dùng nguồn theo thành tiền. Nguồn tổng ngoại tệ khác cách tính, nội tệ không giữ thông tin ngoại tệ; không bảo đảm nhà cung cấp chấp nhận số âm.",
     "scopeVi": "Nguồn ghép ngoại tệ theo thành tiền dòng, không đồng nhất mọi cột cuối."
+  },
+  {
+    "id": "vi-9533",
+    "conditionsVi": "Phân biệt giữa Tạo/Sửa mẫu quy trình và Áp dụng mẫu quy trình, cũng như giữa bỏ trống (null/không truyền) với chủ động chọn Chưa có người thực hiện.",
+    "formulaVi": "Áp dụng mẫu: bỏ trống/null/thiếu trường -> bị chặn lưu; chủ động chọn Chưa có người thực hiện -> lưu được ở trạng thái Mới tạo chưa giao. Tạo mẫu: cho phép để trống.",
+    "exceptionsVi": "Nút Chọn tất cả ở cột Người thực hiện ghi đè đồng loạt cả các việc con đã có người trong mẫu; cần chỉnh riêng từng dòng sau bước áp chung nếu muốn phân công khác.",
+    "scopeVi": "Màn hình tạo/sửa mẫu quy trình, màn hình áp dụng mẫu quy trình và API tạo công việc từ mẫu.",
+    "answerDigest": "63732cf5e06b6b3d5f37e5ef19b4aa70463c425f6c09429280d87b80bbbaebec"
+  },
+  {
+    "id": "vi-9534",
+    "conditionsVi": "Công việc đang ở trạng thái Đang thực hiện, người thao tác có quyền sửa hợp lệ và dự án chưa khóa.",
+    "formulaVi": "Gỡ người thực hiện thành công (lưu chưa giao), nhưng trạng thái không tự quay về Mới tạo nên điều kiện chủ động Nhận việc của người liên quan không thỏa.",
+    "exceptionsVi": "Chỉ công việc đang ở trạng thái Mới tạo (Chờ thực hiện), chưa có người thực hiện và dự án chưa khóa mới cho người liên quan bấm Nhận việc.",
+    "scopeVi": "Thao tác sửa công việc, trạng thái công việc và quyền chủ động nhận việc.",
+    "answerDigest": "2de4eaf265c285fc8029853c9f6c835aa0121b33f13f4e86e3879d4d8c7cc875"
   }
 ]

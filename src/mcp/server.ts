@@ -9,6 +9,7 @@ import { z } from 'zod';
 import type { BusinessRuleVi, PermissionRuleVi } from '../types/vietnamese-logic.js';
 import {
   getAutomations,
+  getBusinessGraph,
   getBusinessRulesByModule,
   getBusinessRulesIndex,
   getChangelogContent,
@@ -20,6 +21,8 @@ import {
   getModulesDirectory,
   getPermissionRulesByModule,
   getPermissionRulesIndex,
+  getQualitySummary,
+  getQuestionAnswers,
   getScreens,
   getStatuses,
   getSummaryMarkdown,
@@ -993,6 +996,149 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     );
   }
+
+  // =========================================================================
+  // Tool 19: explain_business_impact (Business Knowledge Graph)
+  // =========================================================================
+  server.registerTool(
+    'explain_business_impact',
+    {
+      title: 'Giải thích tác động liên phân hệ (Business Knowledge Graph)',
+      description:
+        'Truy xuất đồ thị quan hệ nghiệp vụ đã kiểm chứng: nguồn tạo đầu vào, chuỗi tác động liên phân hệ đầu ra (ví dụ Đơn hàng → Xuất kho → Quỹ → Công nợ → Hạch toán → KPI), quyền cần có, điều kiện bị chặn và ngoại lệ.',
+      inputSchema: {
+        topic: z
+          .string()
+          .trim()
+          .min(2)
+          .max(400)
+          .describe('Tên đối tượng, hành động hoặc phân hệ cần xem tác động liên phân hệ (VD: Đơn hàng bán, Quỹ tiền, Bảng lương, Công việc, Kho hàng)'),
+      },
+    },
+    async ({ topic }) => {
+      const ctx = analyzeBusinessQuery(topic);
+      if (ctx.isOutOfScope) {
+        return textResult(buildAbstentionMessage(ctx, 'tác động liên phân hệ').messageVi);
+      }
+      const graph = getBusinessGraph();
+      const qNorm = ctx.query.expandedForSearch || normalizeVi(topic);
+      const scored = graph.flows
+        .map((flow) => {
+          const hay = normalizeVi(
+            `${flow.sourceEntityVi} ${flow.moduleVi} ${flow.aliasesVi.join(' ')} ${flow.downstreamChainVi.join(' ')}`,
+          );
+          let score = 0;
+          for (const alias of flow.aliasesVi) {
+            const aNorm = normalizeVi(alias);
+            if (aNorm && qNorm.includes(aNorm)) score += 60;
+          }
+          const tokens = qNorm.split(' ').filter((w) => w.length >= 2);
+          for (const tok of tokens) {
+            if (hay.includes(tok)) score += 8;
+          }
+          return { flow, score };
+        })
+        .filter((x) => x.score >= 24)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      if (scored.length === 0) {
+        return textResult(buildAbstentionMessage(ctx, 'đồ thị tác động liên phân hệ').messageVi);
+      }
+
+      const lines: string[] = [`# Tác động liên phân hệ cho "${topic}"`, ''];
+      for (const { flow } of scored) {
+        lines.push(`## ${flow.sourceEntityVi} (${flow.moduleVi})`, '');
+        lines.push('**Nguồn tạo / đầu vào liên quan:**');
+        for (const s of flow.upstreamSourcesVi) lines.push(`- ${s}`);
+        lines.push('', '**Chuỗi tác động liên phân hệ:**');
+        for (const c of flow.downstreamChainVi) lines.push(`- ${c}`);
+        lines.push('', '**Quyền hạn liên quan:**');
+        for (const p of flow.requiredPermissionsVi) lines.push(`- ${p}`);
+        lines.push('', '**Điều kiện bị chặn:**');
+        for (const b of flow.blockingConditionsVi) lines.push(`- ${b}`);
+        lines.push('', '**Ngoại lệ cần lưu ý:**');
+        for (const e of flow.exceptionsVi) lines.push(`- ${e}`);
+        lines.push('');
+      }
+      return textResult(lines.join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 20: get_knowledge_quality (Báo cáo chất lượng & độ mới dữ liệu)
+  // =========================================================================
+  server.registerTool(
+    'get_knowledge_quality',
+    {
+      title: 'Xem báo cáo chất lượng, benchmark và độ mới kho kiến thức',
+      description:
+        'Trả về báo cáo chất lượng đo lường thực tế của kho kiến thức MCP Getfly CRM v6: quy mô dữ liệu, độ mới đồng bộ, tỷ lệ trùng lặp/mâu thuẫn, đầy đủ chỉ số benchmark (Precision@1, Precision@5, Recall@5, Recall@10, MRR, NDCG@10, Duplicate Rate, Latency) và điểm tổng hợp theo thang 100 điểm. Không lộ đường dẫn mã nguồn hay thông tin nhạy cảm.',
+      inputSchema: {
+        includeBreakdown: z
+          .boolean()
+          .optional()
+          .describe('Có kèm chi tiết bảng quy đổi điểm 100 điểm và giới hạn còn tồn tại hay không (mặc định true)'),
+      },
+    },
+    async ({ includeBreakdown }) => {
+      const manifest = getManifest();
+      const summary = getQualitySummary();
+      const showDetail = includeBreakdown ?? true;
+
+      if (!summary) {
+        const liveQa = getQuestionAnswers().length;
+        const liveEv = getQaAnswerEvidence().length;
+        return textResult(
+          `# Báo cáo chất lượng kho kiến thức Getfly CRM v6\n\n` +
+            `- Thời điểm đồng bộ gần nhất: ${manifest?.generatedAt ?? 'chưa rõ'}\n` +
+            `- Số phân hệ: ${getModulesDirectory().length} | Hỏi đáp: ${liveQa} | Chú thích kiểm chứng: ${liveEv}\n` +
+            `- Trạng thái snapshot benchmark: Chưa xuất tệp quality-summary.json mới nhất.`,
+        );
+      }
+
+      const k = summary.knowledgeSnapshot;
+      const m = summary.benchmarkMetrics;
+      const lines: string[] = [
+        '# Báo cáo chất lượng & độ mới kho kiến thức MCP Getfly CRM v6',
+        '',
+        `- **Phiên bản báo cáo**: ${summary.version} | **Thời điểm đo**: ${summary.generatedAt}`,
+        `- **Thời điểm đồng bộ kho gần nhất**: ${manifest?.generatedAt ?? summary.generatedAt}`,
+        `- **Điểm tổng hợp theo thang 100 điểm (công thức công khai)**: **${summary.weightedScore100.totalScore} / 100**`,
+        '',
+        '## 1. Quy mô & độ nhất quán kho kiến thức',
+        `- Phân hệ nghiệp vụ: ${k.modulesCount} | Hỏi đáp: ${k.qaCount} | Chú thích điều kiện kiểm chứng: ${k.reviewedAnswerEvidenceCount}`,
+        `- Phân quyền: ${k.permissionRulesCount} | Kiểm tra dữ liệu: ${k.validationRulesCount} | Công thức tính toán: ${k.calculationRulesCount}`,
+        `- Vòng đời: ${k.lifecyclesCount} | Nguồn tạo & liên kết: ${k.creationFlowsCount} | Cài đặt: ${k.settingsCount} | Xử lý lỗi: ${k.troubleshootingCount} | Cẩm nang: ${k.playbooksCount}`,
+        `- Nhóm trường đã kiểm chứng tĩnh: ${k.verifiedFieldGroupsCount} | Neo bằng chứng đối chiếu mã nguồn: ${k.verifiedSourceAnchorsCount}`,
+        `- Trùng lặp tuyệt đối: ${k.exactDuplicatesCount} | Mâu thuẫn thật chưa xử lý: ${k.trueContradictionsCount}`,
+        '',
+        `## 2. Kết quả Benchmark độc lập (${m.datasetSize} câu: Dev ${m.devSize} / Holdout ${m.holdoutSize}, 0 rò rỉ, 0 sao chép QA)`,
+        `- **Precision@1**: ${m.precisionAt1}% | **TRUE Precision@5**: ${m.truePrecisionAt5}%`,
+        `- **Recall@5**: ${m.recallAt5}% | **Recall@10**: ${m.recallAt10}%`,
+        `- **MRR**: ${m.mrr} | **NDCG@10**: ${m.ndcgAt10}`,
+        `- **Duplicate Result Rate**: ${m.duplicateResultRate}% | **Contradiction Rate**: ${m.contradictionRate}%`,
+        `- **Module Accuracy**: ${m.moduleAccuracy}% | **Intent Accuracy**: ${m.intentAccuracy}%`,
+        `- **Answer Correctness**: ${m.answerCorrectness}% | **Answer Completeness**: ${m.answerCompleteness}%`,
+        `- **Evidence Accuracy**: ${m.evidenceAccuracy}% | **Unsupported Claim Rate**: ${m.unsupportedClaimRate}%`,
+        `- **OOD / Abstention Accuracy**: ${m.abstentionAccuracy}% | **Regression Pass Rate**: ${m.regressionPassRate}%`,
+        `- **Hiệu năng**: P50=${m.p50LatencyMs}ms | P95=${m.p95LatencyMs}ms | P99=${m.p99LatencyMs}ms | Response TB=${m.avgResponseBytes} bytes`,
+      ];
+
+      if (showDetail) {
+        lines.push('', '## 3. Bảng quy đổi thang điểm 100');
+        for (const b of summary.weightedScore100.breakdown) {
+          lines.push(`- **${b.criterionVi}**: ${b.earnedPoints}/${b.maxPoints} điểm (${b.basisVi})`);
+        }
+        lines.push('', '## 4. Giới hạn còn tồn tại (công bố trung thực)');
+        for (const lim of summary.knownLimitationsVi) {
+          lines.push(`- ${lim}`);
+        }
+      }
+
+      return textResult(lines.join('\n'));
+    },
+  );
 
   return server;
 }

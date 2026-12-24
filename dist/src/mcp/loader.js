@@ -274,3 +274,14 @@ export function getPlaybookSections() {
     playbookSections = result;
     return result;
 }
+export function getBusinessGraph() {
+    return readJsonCached('business-graph.json', {
+        version: '0.0.0',
+        updatedAt: '',
+        descriptionVi: '',
+        flows: [],
+    });
+}
+export function getQualitySummary() {
+    return readJsonCached('quality-summary.json', null);
+}

@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-24",
+  "descriptionVi": "Đồ thị quan hệ nghiệp vụ liên phân hệ Getfly CRM v6 đã kiểm chứng từ mã nguồn (không chứa đường dẫn kỹ thuật hay mã nguồn).",
+  "flows": [
+    {
+      "id": "impact-sale-order-lifecycle",
+      "sourceEntityVi": "Đơn hàng bán",
+      "moduleVi": "Đơn hàng, Báo giá & Hợp đồng",
+      "aliasesVi": ["đơn hàng bán", "đơn bán", "duyệt đơn hàng", "hủy đơn hàng bán", "đơn bán lẻ"],
+      "upstreamSourcesVi": ["Khách hàng", "Cơ hội trong chiến dịch", "Báo giá đã duyệt", "Hợp đồng bán", "KiotViet / KiotViet Salon", "Sàn thương mại điện tử / C3S / API công khai"],
+      "downstreamChainVi": [
+        "Đơn hàng bán → Phiếu xuất kho (xuất hàng, trừ tồn kho và tính giá vốn bình quân gia quyền)",
+        "Đơn hàng bán → Thanh toán / Phiếu thu quỹ (tăng tồn quỹ khi phiếu thu được duyệt sau ngày chốt)",
+        "Đơn hàng bán → Công nợ phải thu khách hàng (tăng công nợ theo giá trị đơn, giảm khi thanh toán)",
+        "Đơn hàng bán → Chứng từ hạch toán (sinh bút toán tự động trên Sổ nhật ký chung khi bật hạch toán)",
+        "Đơn hàng bán → Báo cáo doanh số, Báo cáo tài chính và Chỉ tiêu KPI doanh thu (cá nhân/phòng ban)"
+      ],
+      "requiredPermissionsVi": ["Quyền tạo/sửa/duyệt/hủy đơn hàng bán theo phạm vi người phụ trách hoặc xem tất cả", "Quyền kho tương ứng khi sinh hoặc hủy phiếu xuất kho", "Quyền quỹ khi lập/duyệt phiếu thu"],
+      "blockingConditionsVi": ["Không thể hủy đơn hàng bán tự do nếu đã có phiếu xuất kho, phiếu thu hoặc bút toán hạch toán chưa xử lý ngược theo đúng thứ tự", "Kỳ kế toán đã khóa chặn lập/sửa/xóa chứng từ hạch toán liên quan", "Sản phẩm bị khóa bị chặn khi tạo đơn mới"],
+      "exceptionsVi": ["Đơn hàng bán lẻ tại quầy bắt buộc chọn kho hàng; đơn từ C3S, Shopee hoặc API công khai cho phép chưa có người phụ trách và miễn cấu hình bắt buộc đợt thanh toán", "Hủy hoặc sửa đơn hàng sau khi đã chốt kỳ KPI không làm đổi bản số liệu KPI đã chốt"]
+    },
+    {
+      "id": "impact-fund-and-cashflow",
+      "sourceEntityVi": "Quỹ tiền & Chứng từ thu chi / chuyển quỹ",
+      "moduleVi": "Quỹ tiền & Thu chi",
+      "aliasesVi": ["quỹ tiền", "số dư đầu kỳ", "ngày chốt quỹ", "phiếu thu", "phiếu chi", "phiếu chuyển quỹ", "tồn quỹ"],
+      "upstreamSourcesVi": ["Lập thủ công", "Đơn hàng bán / Đơn hàng mua", "Đề nghị thanh toán / Yêu cầu chi phí", "Công nợ đơn hàng khách hàng / nhà cung cấp"],
+      "downstreamChainVi": [
+        "Phiếu thu / Phiếu chi / Phiếu chuyển quỹ (Đã duyệt & ngày chứng từ > ngày chốt) → Tồn quỹ hiện tại",
+        "Phiếu thu / Phiếu chi gắn đơn hàng → Công nợ phải thu / phải trả và Trạng thái thanh toán đơn hàng",
+        "Phiếu thu / Phiếu chi / Phiếu chuyển quỹ → Chứng từ hạch toán trên Sổ nhật ký chung",
+        "Hạch toán & Quỹ tiền → Báo cáo thu chi, Báo cáo công nợ và Báo cáo tài chính tự thiết lập"
+      ],
+      "requiredPermissionsVi": ["Quyền quản lý quỹ / thủ quỹ và người duyệt theo từng bước quy trình duyệt quỹ", "Quyền lập/sửa/hủy phiếu thu chi theo phạm vi quỹ"],
+      "blockingConditionsVi": ["Không thể xóa quỹ tiền đang còn số dư hoặc đã phát sinh chứng từ liên quan", "Phiếu phát sinh vào kỳ kế toán đã khóa bị chặn tạo/sửa/hủy", "Phiếu chuyển quỹ bắt buộc đủ quỹ nguồn và quỹ đích; phiếu thu/chi nguồn đơn hàng bắt buộc mã đơn"],
+      "exceptionsVi": ["Phiếu có ngày chứng từ trước hoặc TRÙNG ĐÚNG ngày chốt số dư đầu kỳ không cộng trừ vào tồn quỹ hiện tại (so sánh chặt > ngày chốt)", "Nếu chưa thiết lập ngày chốt quỹ hợp lệ thì tồn đầu kỳ tính về 0"]
+    },
+    {
+      "id": "impact-payroll-and-advance",
+      "sourceEntityVi": "Bảng lương & Tạm ứng lương",
+      "moduleVi": "Bảng lương nhân sự",
+      "aliasesVi": ["bảng lương", "tạm ứng lương", "hoàn ứng", "lương thực lĩnh", "thuế tncn", "bảo hiểm", "phụ cấp", "chấm công"],
+      "upstreamSourcesVi": ["Hợp đồng lao động (lương P1/P2/P3, ngạch bậc, thuế)", "Chấm công & Kỳ chốt công (công chuẩn, công thường, tăng ca OT)", "Đơn từ nhân sự (nghỉ phép, công tác, OT, nghỉ việc)", "Phiếu tạm ứng lương và Lịch hoàn ứng", "Kết quả KPI (lương P3)"],
+      "downstreamChainVi": [
+        "Chấm công + Hợp đồng + Phụ cấp + Thưởng → Tổng thu nhập trước thuế",
+        "Kỳ hoàn ứng tạm ứng lương (trạng thái Đã duyệt / Đã hoàn thành, trùng tháng kỳ lương) → Trừ đúng 1 lần vào Tổng thu nhập trước thuế",
+        "Tổng thu nhập trước thuế − Bảo hiểm − Giảm trừ gia cảnh → Thu nhập tính thuế → Thuế TNCN",
+        "Thu nhập sau thuế (chặn tối thiểu 0) − Tổng tiền phạt (đi muộn/về sớm/quỹ nội bộ) → Tổng thanh toán cuối cùng (cho phép âm)",
+        "Chốt bảng lương → Tự chuyển kỳ hoàn ứng Đã duyệt sang Đã hoàn thành và khóa chỉnh sửa bảng lương"
+      ],
+      "requiredPermissionsVi": ["Quyền quản lý bảng lương, quyền xem/tính lại dòng lương và quyền chốt/mở khóa bảng lương", "Quyền duyệt phiếu tạm ứng lương theo quy trình duyệt"],
+      "blockingConditionsVi": ["Bảng lương đã chốt bị chặn chỉnh sửa cho tới khi được mở khóa lại", "Kỳ hoàn ứng tạm ứng chưa duyệt, bị từ chối hoặc đã hủy không được trừ vào bảng lương", "Phiếu tạm ứng lương bắt buộc số tiền > 0 và có ít nhất 1 kỳ hoàn ứng"],
+      "exceptionsVi": ["Thu nhập sau thuế chặn sàn 0 khi âm nhưng Tổng thanh toán không chặn sàn 0", "Kỳ hoàn ứng sau khi chuyển sang Đã hoàn thành vẫn được giữ nhất quán khi mở lại và tính lại bảng lương (không bị mất và không bị trừ 2 lần)"]
+    },
+    {
+      "id": "impact-task-and-template",
+      "sourceEntityVi": "Công việc, Dự án & Mẫu quy trình công việc",
+      "moduleVi": "Công việc và Dự án",
+      "aliasesVi": ["công việc", "dự án", "mẫu quy trình công việc", "người thực hiện", "chưa có người thực hiện", "nhận việc"],
+      "upstreamSourcesVi": ["Tạo thủ công (form đầy đủ / tạo nhanh ngăn kéo / tạo nhanh thu gọn Kanban-Lịch)", "Áp dụng mẫu quy trình công việc", "Hành động Tạo công việc trong Automation / AutoFly", "Tạo từ Khách hàng, Cơ hội, Ticket, Hợp đồng hoặc API"],
+      "downstreamChainVi": [
+        "Công việc chưa có người thực hiện → Trạng thái khởi tạo Mới tạo, ngày nhận việc để trống",
+        "Công việc chưa giao → Bỏ qua thông báo ưu tiên giao việc, vẫn gửi thông báo tạo mới cho Người liên quan",
+        "Người liên quan bấm Nhận việc (khi trạng thái là Mới tạo và dự án chưa khóa) → Gán Người thực hiện, ghi ngày nhận việc, chuyển Đang thực hiện hoặc Chậm tiến độ",
+        "Báo cáo công việc → Báo cáo hiệu suất cá nhân và KPI cá nhân/phòng ban LOẠI TRỪ công việc chưa giao; Báo cáo khối lượng gom vào nhóm Chưa giao người thực hiện"
+      ],
+      "requiredPermissionsVi": ["Quyền sửa công việc kèm phạm vi (người tạo, cấp trên, xem tất cả) để đổi hoặc gỡ người thực hiện", "Phải nằm trong danh sách Người liên quan để chủ động bấm Nhận việc"],
+      "blockingConditionsVi": ["Dự án ở trạng thái khóa chặn tạo mới, chỉnh sửa, gỡ người thực hiện và chủ động nhận việc", "Áp dụng mẫu quy trình chặn lưu nếu bỏ trống Người thực hiện (nhưng cho phép lưu nếu chủ động chọn Chưa có người thực hiện)", "Hành động Tạo công việc trong Automation bắt buộc chọn người thực hiện"],
+      "exceptionsVi": ["Gỡ người thực hiện của công việc đang ở trạng thái Đang thực hiện không tự đặt lại trạng thái về Mới tạo, nên người liên quan không thể bấm nút Nhận việc tự nhận lại", "Tạo nhanh thu gọn trên Kanban/Lịch chưa hiển thị lựa chọn Chưa có người thực hiện"]
+    },
+    {
+      "id": "impact-inventory-and-cogs",
+      "sourceEntityVi": "Kho hàng, Phiếu nhập/xuất/chuyển/kiểm kho & Giá vốn",
+      "moduleVi": "Kho hàng & Xuất nhập tồn",
+      "aliasesVi": ["kho hàng", "tồn kho", "giá vốn", "phiếu nhập kho", "phiếu xuất kho", "phiếu chuyển kho", "phiếu kiểm kho", "xuất nhập tồn"],
+      "upstreamSourcesVi": ["Đơn hàng bán (phiếu xuất)", "Đơn hàng mua (phiếu nhập)", "Phiếu kiểm kho (sinh phiếu nhập tăng / xuất giảm khi lệch tồn)", "Phiếu chuyển kho giữa 2 kho", "Lập thủ công"],
+      "downstreamChainVi": [
+        "Phiếu nhập kho / Xuất kho / Chuyển kho (sau duyệt đủ bước) → Cập nhật tồn kho thực tế theo từng kho",
+        "Phiếu kiểm kho duyệt hoàn tất → Tự sinh phiếu nhập tăng hoặc xuất giảm cân bằng tồn",
+        "Biến động nhập xuất trong kỳ → Tính lại Đơn giá bình quân gia quyền (Giá vốn) trên Bảng xuất nhập tồn",
+        "Phiếu nhập/xuất kho đã hoàn tất → Sinh chứng từ hạch toán kho trên Sổ nhật ký chung"
+      ],
+      "requiredPermissionsVi": ["Quyền yêu cầu nhập/xuất/chuyển tại từng kho cụ thể", "Quyền duyệt các bước quy trình kho (mặc định Thủ kho là người duyệt cuối nếu chưa cấu hình quy trình riêng)"],
+      "blockingConditionsVi": ["Xuất kho vượt tồn khả dụng bị chặn khi cấu hình không cho phép xuất âm", "Hủy phiếu nhập/xuất kho bắt buộc nhập lý do hủy", "Phiếu kho đang duyệt bước giữa bị chặn sửa tùy tiện"],
+      "exceptionsVi": ["Khi tồn đầu bằng 0 và nhập trong kỳ bằng 0, đơn giá bình quân gia quyền trả về 0 (an toàn chia cho 0)"]
+    },
+    {
+      "id": "impact-crm-security-privacy",
+      "sourceEntityVi": "Bảo mật khách hàng, Dữ liệu nhạy cảm & Phân quyền",
+      "moduleVi": "Khách hàng & Bảo mật",
+      "aliasesVi": ["bảo mật khách hàng", "khách hàng riêng tư", "dữ liệu nhạy cảm", "ẩn số điện thoại", "che số điện thoại", "xuất excel", "2fa"],
+      "upstreamSourcesVi": ["Thiết lập nhóm quyền vai trò", "Quyền đọc trường dữ liệu nhạy cảm (SĐT/Email)", "Trạng thái Khách hàng riêng tư", "Thiết lập xác thực 2 lớp 2FA toàn công ty"],
+      "downstreamChainVi": [
+        "Khách hàng riêng tư → Bắt buộc có Người phụ trách và giới hạn danh sách người liên quan chỉ gồm người phụ trách đó",
+        "Tắt quyền xem dữ liệu nhạy cảm → Che dấu sao SĐT/Email trên màn hình chi tiết, danh sách và kiểm soát đồng bộ khi Xuất Excel",
+        "Thay đổi người phụ trách khách hàng → Tác động trực tiếp quyền xem/sửa khách hàng, cơ hội và đơn hàng theo phạm vi phụ trách"
+      ],
+      "requiredPermissionsVi": ["Quyền xem dữ liệu nhạy cảm độc lập với quyền Xuất Excel khách hàng", "Quyền quản trị công ty mới được bật/tắt chế độ bảo mật 2FA chung toàn công ty"],
+      "blockingConditionsVi": ["Không được xóa trống người phụ trách đối với khách hàng riêng tư", "Không có quyền đọc dữ liệu nhạy cảm thì việc có quyền Xuất Excel không tự mở khóa hiển thị rõ SĐT/Email"],
+      "exceptionsVi": ["Bảo mật dữ liệu khách hàng CRM tách biệt hoàn toàn với bảo mật hồ sơ nhân sự đã nghỉ việc trong phân hệ HRM và xác thực đăng nhập 2FA"]
+    },
+    {
+      "id": "impact-integrations-and-autofly",
+      "sourceEntityVi": "Tích hợp đa kênh (KiotViet, Google Sheets, Sàn TMĐT) & AutoFly",
+      "moduleVi": "Tích hợp & Đa kênh",
+      "aliasesVi": ["kiotviet", "kiotviet salon", "google sheets", "autofly", "automation", "chiến dịch", "cơ hội", "optin form"],
+      "upstreamSourcesVi": ["Hóa đơn KiotViet / KiotViet Salon", "Dòng dữ liệu mới trên Google Sheets v2 (mỗi lô tối đa 50 dòng)", "Đăng ký Optin Form / Landing Page", "Sự kiện CRM kích hoạt AutoFly / Automation"],
+      "downstreamChainVi": [
+        "Google Sheets v2 / Optin Form → Tạo hoặc cập nhật Khách hàng → Đổ Cơ hội vào Chiến dịch",
+        "KiotViet / KiotViet Salon → Đồng bộ Khách hàng, Sản phẩm, Đơn hàng và Thanh toán vào CRM",
+        "Sự kiện thay đổi trạng thái / tạo đơn / tạo cơ hội → Kích hoạt sơ đồ AutoFly / Automation (chờ, gửi email/SMS, tạo công việc, đổi phụ trách)"
+      ],
+      "requiredPermissionsVi": ["Quyền cấu hình tích hợp hệ thống và quản trị AutoFly / Automation"],
+      "blockingConditionsVi": ["Tắt kích hoạt kịch bản tự động hóa giữa lúc đang đợi ảnh hưởng các lượt chờ tiếp theo", "Trong sơ đồ AutoFly, hành động thất bại chỉ rẽ nhánh xử lý lỗi nếu có cấu hình nhánh lỗi riêng, ngược lại dừng luồng tương ứng"],
+      "exceptionsVi": ["KiotViet bán lẻ và KiotViet Salon áp dụng công thức chiết khấu dòng và quy tắc xử lý hóa đơn tách biệt", "Bấm Kết nối trên thẻ logo Amazon/Sendgrid trong Email Marketing mở chung bảng cấu hình — cần kiểm tra đúng Phương thức gửi và Nhà cung cấp đang chọn"]
+    }
+  ]
+}

@@ -93505,8 +93505,8 @@
     "questionType": "Công thức tính",
     "questionVi": "Phiếu thu hoặc phiếu chi phát sinh đúng bằng ngày chốt số dư đầu kỳ có được cộng vào tồn quỹ hiện tại không?",
     "alternativeQuestionsVi": [
-      "Chứng từ quỹ cùng ngày với ngày chốt quỹ tính vào số dư đầu kỳ hay phát sinh sau chốt?",
-      "Điều kiện so sánh ngày chứng từ với ngày chốt quỹ là lớn hơn hẳn hay lớn hơn hoặc bằng?"
+      "Phiếu thu hoặc chi lập trùng ngày chốt số dư đầu kỳ có làm tăng giảm tồn quỹ hiện tại không?",
+      "Chứng từ thu chi lập trước hoặc đúng ngày chốt quỹ có làm thay đổi tồn quỹ hiện tại không?"
     ],
     "answerVi": "Không được cộng thêm. Hệ thống so sánh chặt ngày chứng từ lớn hơn hẳn (>) ngày chốt số dư đầu kỳ. Mọi phiếu phát sinh trước hoặc đúng bằng ngày chốt được xem là đã phản ánh trong số dư đầu kỳ chốt cuối ngày hôm đó.",
     "tags": [
@@ -95247,7 +95247,7 @@
       "Tạo công việc theo mẫu quy trình thì người thực hiện mặc định của từng việc con lấy từ mẫu hay từ ô chọn chung?",
       "Làm sao gán nhanh người phụ trách khi khởi tạo một bộ công việc từ thư viện mẫu?"
     ],
-    "answerVi": "Khi khởi tạo từ mẫu quy trình công việc, người thực hiện của từng công việc con kế thừa theo cấu hình mẫu đã thiết lập sẵn hoặc theo trường áp dụng chung nếu mẫu chưa chỉ định riêng người thực hiện cho việc con đó, và người tạo có thể điều chỉnh lại trước khi lưu.",
+    "answerVi": "CÓ — lựa chọn Người thực hiện chung (Chọn tất cả) trong màn hình áp dụng mẫu quy trình công việc sẽ ghi đè đồng loạt lên toàn bộ cây công việc (gồm cả việc cha và tất cả các việc con, bất kể mẫu trước đó đã gán sẵn người thực hiện riêng cho việc con hay chưa). Nếu muốn giữ hoặc phân công riêng một số việc con cho nhân sự khác (hoặc chọn Chưa có người thực hiện cho riêng nhánh đó), hãy áp lựa chọn chung trước rồi chỉnh sửa trực tiếp từng dòng con tương ứng trước khi bấm Áp dụng.",
     "tags": [
       "mẫu quy trình công việc",
       "công việc con",
@@ -96148,6 +96148,47 @@
     "alternativeQuestionsVi": [
       "Thay nguồn ghép cột giá Ecount có giữ công thức mặc định cho cột đó không?",
       "Cần xem bảng ghép nào khi thành tiền Ecount khác thành tiền dòng Getfly?"
+    ]
+  },
+  {
+    "id": "vi-9533",
+    "moduleNameVi": "Mẫu quy trình công việc",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi áp dụng mẫu quy trình công việc, bỏ trống người thực hiện khác với chủ động chọn Chưa có người thực hiện như thế nào? Có lưu được không?",
+    "alternativeQuestionsVi": [
+      "Áp dụng mẫu quy trình công việc để trống người thực hiện có bị chặn lưu không, còn chọn Chưa có người thực hiện thì sao?",
+      "Tạo mẫu quy trình công việc khác với áp dụng mẫu quy trình công việc ở trường Người thực hiện như thế nào?",
+      "Khi áp dụng mẫu quy trình, truyền null, bỏ trống trường và chọn Chưa có người thực hiện cho từng việc con khác nhau ra sao?"
+    ],
+    "answerVi": "Hai thao tác này cho kết quả TRÁI NGƯỢC NHAU khi áp dụng mẫu quy trình công việc: (1) Bỏ trống Người thực hiện (giá trị trống/null hoặc không truyền trường qua API): KHÔNG LƯU ĐƯỢC. Cả giao diện lẫn hệ thống xử lý đều kiểm tra bắt buộc Người thực hiện ở từng dòng và chặn lưu với cảnh báo \"Người thực hiện không được để trống\", KHÔNG tự gán người tạo. (2) Chủ động chọn \"Chưa có người thực hiện\": LƯU ĐƯỢC. Hệ thống chấp nhận giá trị đại diện chưa giao này vượt qua cả bước kiểm tra giao diện lẫn máy chủ, tạo các công việc thật ở trạng thái chưa có người thực hiện (Mới tạo, chưa ghi nhận ngày nhận việc, không tự gán người tạo). (3) Khác biệt giữa Tạo/Sửa mẫu và Áp dụng mẫu: khi Tạo hoặc Sửa mẫu quy trình, ô Người thực hiện KHÔNG bắt buộc và không có lựa chọn \"Chưa có người thực hiện\" nên vẫn lưu mẫu ở trạng thái để trống được; nhưng khi mang mẫu đó đi Áp dụng để sinh công việc thật, mọi dòng đang để trống sẽ bị chặn lưu cho tới khi bạn chọn nhân sự hoặc chủ động chọn \"Chưa có người thực hiện\". (4) Kế thừa, áp chung và ghi đè việc con: lúc mở áp dụng mẫu, từng dòng kế thừa người thực hiện lưu trong mẫu (thêm dòng con mới sẽ kế thừa theo dòng cha); dùng \"Chọn tất cả\" (có sẵn mục \"Chưa có người thực hiện\") sẽ ghi đè đồng loạt cả việc cha lẫn mọi việc con; sau đó vẫn sửa ghi đè riêng từng dòng con trước khi bấm Áp dụng.",
+    "tags": [
+      "mẫu quy trình công việc",
+      "áp dụng mẫu",
+      "bỏ trống người thực hiện",
+      "chưa có người thực hiện",
+      "tạo mẫu",
+      "chọn tất cả",
+      "công việc con"
+    ]
+  },
+  {
+    "id": "vi-9534",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi sửa công việc đang thực hiện, có thể bỏ người thực hiện để người khác tự nhận lại không?",
+    "alternativeQuestionsVi": [
+      "Gỡ người thực hiện khỏi công việc đang ở trạng thái Đang thực hiện thì người liên quan có thấy nút Nhận việc để tự nhận lại không?",
+      "Điều kiện để vừa bỏ phân công công việc đang làm vừa cho người khác chủ động nhận việc là gì?"
+    ],
+    "answerVi": "Tách rõ 2 vế vì kết quả khác nhau: (1) Bỏ người thực hiện khi sửa công việc đang thực hiện: CÓ THỂ làm được nếu bạn có quyền Sửa công việc trong phạm vi hợp lệ (người tạo, cấp trên hoặc quyền Xem tất cả công việc) và dự án chứa công việc KHÔNG bị khóa — chỉ cần chọn lại \"Chưa có người thực hiện\" trên form sửa hoặc thanh chi tiết công việc. (2) Người khác có tự bấm nút \"Nhận việc\" để nhận lại ngay được không: KHÔNG. Lý do là khi sửa gỡ người thực hiện của công việc đang ở trạng thái Đang thực hiện (hoặc Chậm tiến độ), hệ thống KHÔNG tự động đặt lại trạng thái về Mới tạo (Chờ thực hiện), trong khi cơ chế chủ động bấm \"Nhận việc\" của người liên quan chỉ được phép khi công việc đang ở trạng thái Mới tạo và dự án chưa khóa. Do đó, muốn giao cho người khác sau khi gỡ ở trạng thái Đang thực hiện, người có quyền sửa cần chủ động chọn người thực hiện mới thay vì chờ họ bấm Nhận việc.",
+    "tags": [
+      "công việc",
+      "đang thực hiện",
+      "bỏ người thực hiện",
+      "gỡ phân công",
+      "nhận việc",
+      "trạng thái",
+      "sửa công việc"
     ]
   }
 ]
