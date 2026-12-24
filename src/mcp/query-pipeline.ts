@@ -138,13 +138,26 @@ const BUSINESS_EN_VI_ALIASES: ReadonlyArray<[RegExp, string]> = [
   [/\bstock\s+transfer(?:\s+voucher)?\b/g, 'phieu chuyen kho'],
   [/\bstock\s+in(?:\s+voucher)?\b/g, 'phieu nhap kho'],
   [/\bstock\s+out(?:\s+voucher)?\b/g, 'phieu xuat kho'],
+  [/\bstock\s+deduction\b/g, 'tru ton kho xuat kho'],
   [/\bstocktake\b/g, 'phieu kiem kho'],
+  [/\bcash\s+receipt\b/g, 'phieu thu tien mat'],
+  [/\bretail\s+sales?\b/g, 'don hang ban le pos'],
   [/\bfund\s+transfer(?:\s+voucher)?\b/g, 'phieu chuyen quy'],
   [/\bfund\s+receipt(?:\s+voucher)?\b/g, 'phieu thu quy'],
   [/\bfund\s+payment(?:\s+voucher)?\b/g, 'phieu chi quy'],
   [/\bcost\s+request\b/g, 'yeu cau chi phi'],
   [/\bsales?\s+order\b/g, 'don hang ban'],
   [/\bpurchase\s+order\b/g, 'don hang mua'],
+  [/\bretail\b/g, 'ban le'],
+  [/\bstock\b/g, 'ton kho'],
+  [/\bcash\b/g, 'tien mat'],
+  [/\breceipt\b/g, 'phieu thu'],
+  [/\breconciliation\b/g, 'doi soat'],
+  [/\binvoice\b/g, 'hoa don'],
+  [/\bcancel(?:led|lation)?\b/g, 'huy'],
+  [/\bdelete\b/g, 'xoa'],
+  [/\bimpact\b/g, 'tac dong anh huong'],
+  [/\bmerge\b/g, 'gop trung'],
   [/\bsupport\s+ticket\b/g, 'yeu cau ho tro'],
   [/\bwarranty(?:\s+ticket)?\b/g, 'bao hanh'],
   [/\bresignation(?:\s+ticket)?\b/g, 'don nghi viec'],
@@ -652,7 +665,10 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
     intents.add('out_of_scope');
   } else {
     if (baseIntent.has('formula')) intents.add('formula');
-    if (/\b(?:tinh ra|0 dong|ty le|nguong|muc|phan tram|cong thuc|cach tinh|tru vao|cong vao|chia|phan bo|don gia|ton cuoi ky|so du|ngay cong|thuc linh|tncn|bao hiem|phu cap|kpi|hoa hong|chiet khau)\b/.test(query.expandedForSearch) && /\b(?:tinh|bang|ra|bao nhieu|tru|cong|chia|ap|nguong|ty le|phan tram|0 dong|vuot|nhu the nao|ra sao|cong thuc|truoc thue|sau thue)\b/.test(query.expandedForSearch)) {
+    if (
+      /\b(?:tinh ra|0 dong|ty le|nguong|muc|phan tram|cong thuc|cach tinh|tru vao|cong vao|chia|phan bo|don gia|ton cuoi ky|so du|ngay cong|thuc linh|tncn|bao hiem|phu cap|kpi|hoa hong|chiet khau|he so|luy ke|tich luy)\b/.test(query.expandedForSearch) &&
+      /\b(?:tinh|bang|ra|bao nhieu|tru|cong|chia|ap|nguong|ty le|phan tram|0 dong|vuot|nhu the nao|ra sao|cong thuc|truoc thue|sau thue|nhan|he so|hoan ung|tam ung)\b/.test(query.expandedForSearch)
+    ) {
       intents.add('formula');
     }
     if (baseIntent.has('permission')) intents.add('permission');
@@ -664,14 +680,14 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
       intents.add('permission');
     }
     if (baseIntent.has('lifecycle')) intents.add('lifecycle');
-    if (statuses.length > 0 || /\b(?:trang thai|hieu luc|het han|khoa du an|bi khoa|buoc duyet|duyet xuat|duyet nhap)\b/.test(query.normalized)) {
+    if (statuses.length > 0 || /\b(?:trang thai|hieu luc|het han|khoa du an|bi khoa|buoc duyet|duyet xuat|duyet nhap|da gui duyet|bao huy|chuyen ve chua giao)\b/.test(query.normalized)) {
       intents.add('status');
-      if (/\b(?:duyet|huy|khoi phuc|bi chan|chuyen|het han|hieu luc|tu choi|hoan thanh|khoa|vong doi|lifecycle)\b/.test(query.expandedForSearch)) {
+      if (/\b(?:duyet|huy|khoi phuc|bi chan|chuyen|het han|hieu luc|tu choi|hoan thanh|khoa|vong doi|lifecycle|sua|xoa)\b/.test(query.expandedForSearch)) {
         intents.add('lifecycle');
       }
     }
     if (baseIntent.has('creation_flow')) intents.add('creation_flow');
-    if (/\b(?:tao tu|lap tu|lap thang|sinh ra|sinh (?:but toan|phieu|don|co hoi|ho so)|chuyen doi (?:sang|thanh|don)|chuyen sang|do sang|nguon tao|nhom nguon|nguon khac|tu tao|do ve|khoi tao)\b/.test(query.expandedForSearch)) {
+    if (/\b(?:tao tu|lap tu|lap thang|sinh ra|sinh (?:but toan|phieu|don|co hoi|ho so)|chuyen doi (?:sang|thanh|don|tu)|chuyen sang|do sang|nguon tao|nhom nguon|nguon khac|tu tao|do ve|khoi tao|luong chuyen doi|luong lien ket)\b/.test(query.expandedForSearch)) {
       intents.add('creation_flow');
     }
     if (/\b(?:lien ket|dong bo|tu dong|anh huong|chuyen doi|tac dong|doi chieu|ghi nhan|sinh ra|gan voi|cap nhat|bien dong|giu hoac chuyen|do sang)\b/.test(query.expandedForSearch)) {
@@ -679,7 +695,7 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
     }
     if (baseIntent.has('setting') || /\b(?:bat|tat|tuy chon|cau hinh|cai dat|thiet lap|mac dinh|bat buoc|khong chon|chua co nguoi|bo trong|cho phep)\b/.test(query.expandedForSearch)) intents.add('setting');
     if (baseIntent.has('guide')) intents.add('guide');
-    if (baseIntent.has('troubleshooting') || /\b(?:loi|bao loi|khong luu duoc|khong sua duoc|khong xoa duoc|khong the|bi chan|bi vang|het phien|vuot qua|tai sao|vi sao)\b/.test(query.expandedForSearch)) intents.add('troubleshooting');
+    if (baseIntent.has('troubleshooting') || /\b(?:loi|bao loi|khong luu duoc|khong sua duoc|khong xoa duoc|khong the|bi chan|bi vang|het phien|vuot qua|tai sao|vi sao|gioi han toi da|gioi han goi)\b/.test(query.expandedForSearch)) intents.add('troubleshooting');
     if (route.matched.some((m) => m.id === 'integration_omnichannel')) intents.add('integration');
     if (baseIntent.has('automation')) intents.add('automation');
     if (/\b(?:tu dong|auto|autofly|kich ban|buoc doi|webhook|chay ngam|dong bo .* tu dong|tu (?:cong|tru|chuyen|tao|cap nhat|gui|nhac))\b/.test(query.expandedForSearch)) {
@@ -693,7 +709,10 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
         intents.add('comparison');
       }
     }
-    if (route.matched.length >= 2 && !route.isSingleModule) {
+    if (
+      (route.matched.length >= 2 && !route.isSingleModule) ||
+      /\b(?:lien phan he|cross module|luong lien ket|luong chuyen doi|anh huong sang|tac dong sang)\b/.test(query.expandedForSearch)
+    ) {
       intents.add('cross_module');
       intents.add('data_link');
     }
@@ -709,7 +728,7 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
     if (/\b(?:cap nhat gan day|phien ban|thay doi gan day|nhat ky cap nhat)\b/.test(query.normalized)) intents.add('changelog');
     if (
       intents.size === 0 ||
-      /\b(?:hoat dong|la gi|co tac dung|co che|nhu the nao|ra sao|xem o dau|lay tu dau|lay o dau|lay so lieu|hien thi|xu ly|nguyen tac|y nghia|mac dinh|duoc tinh|co duoc|co the|co phai)\b/.test(query.expandedForSearch)
+      /\b(?:hoat dong|la gi|co tac dung|co che|nhu the nao|nhu nao|ra sao|di ve dau|xem o dau|lay tu dau|lay o dau|lay so lieu|hien thi|xu ly|nguyen tac|y nghia|mac dinh|duoc tinh|co duoc|co the|co phai|khac nhau|khac gi|phan biet|co bi mat)\b/.test(query.expandedForSearch)
     ) {
       intents.add('concept');
     }
@@ -859,9 +878,9 @@ export function buildAbstentionMessage(context: ExtractedBusinessContext, domain
     return {
       reason: 'out_of_scope',
       messageVi:
-        `Không tìm thấy thông tin phù hợp: câu hỏi "${context.query.raw}" nằm ngoài phạm vi kiến thức nghiệp vụ Getfly CRM v6 (**OUT_OF_DOMAIN**` +
+        'Không tìm thấy thông tin phù hợp: yêu cầu hiện tại nằm ngoài phạm vi kiến thức nghiệp vụ Getfly CRM v6 (**OUT_OF_DOMAIN**' +
         (context.outOfScopeReason ? ` — ${context.outOfScopeReason}` : '') +
-        '). Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ.',
+        '). Hệ thống không trả về kết quả suy diễn từ trùng từ khóa đơn lẻ và không cung cấp mã nguồn, truy vấn nội bộ hay cấu hình bí mật.',
     };
   }
   if (context.domainScope === 'AMBIGUOUS' && context.domain.disambiguationHintVi) {

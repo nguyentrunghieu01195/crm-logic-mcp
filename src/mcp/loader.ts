@@ -352,6 +352,9 @@ export interface BusinessImpactFlowVi {
   moduleVi: string;
   aliasesVi: string[];
   upstreamSourcesVi: string[];
+  directImpactsVi?: string[];
+  indirectImpactsVi?: string[];
+  configDependentImpactsVi?: string[];
   downstreamChainVi: string[];
   requiredPermissionsVi: string[];
   blockingConditionsVi: string[];
@@ -407,6 +410,8 @@ export interface QualitySummaryVi {
     unsupportedClaimRate: number;
     abstentionAccuracy: number;
     regressionPassRate: number;
+    crossToolConsistencyRate?: number;
+    adversarialPassRate?: number;
     p50LatencyMs: number;
     p95LatencyMs: number;
     p99LatencyMs: number;
@@ -416,6 +421,31 @@ export interface QualitySummaryVi {
     totalScore: number;
     breakdown: Array<{ criterionVi: string; maxPoints: number; earnedPoints: number; basisVi: string }>;
   };
+  coverageReport?: {
+    inventoryBasisVi: string;
+    dimensions: Array<{ dimensionVi: string; coveredCount: number; noteVi: string }>;
+  };
+  freshness?: {
+    lastSyncedAt: string;
+    incrementalSyncStatusVi: string;
+    outdatedRulesCount: number;
+    searchIndexStatusVi: string;
+    regressionStatusVi: string;
+  };
+  knowledgeGaps?: {
+    totalScanned: number;
+    trueKnowledgeGaps: number;
+    retrievalRankingErrors: number;
+    topClusters: Array<{
+      moduleVi: string;
+      gapType: string;
+      count: number;
+      severity: string;
+      priorityScore: number;
+      recommendedActionVi: string;
+    }>;
+  };
+  categoryBreakdown?: Record<string, { total: number; pass: number; passRate: number; recallAt10: number; truePrecisionAt5: number }>;
   knownLimitationsVi: string[];
 }
 

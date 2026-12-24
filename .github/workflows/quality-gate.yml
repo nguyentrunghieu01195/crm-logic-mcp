@@ -1,0 +1,31 @@
+name: MCP Logic Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    name: Typecheck, Build, Regression, Security, Formula, Smoke & CI Benchmark
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full MCP quality gate (typecheck, build, regression, security, formulas, smoke, reload, 500-case CI gate)
+        run: npm run test:all
+
+      - name: Run 100-query multi-module benchmark
+        run: npm run benchmark

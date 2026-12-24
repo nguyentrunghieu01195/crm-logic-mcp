@@ -535,6 +535,86 @@ async function run(): Promise<void> {
       assert.equal(/\.php|\.tsx|crm-backend-master/i.test(qualityRep), false, 'Không được lộ đường dẫn mã nguồn kỹ thuật');
     });
 
+    // =========================================================================
+    // 8. v6.0 Hardening Permanent Regression Locks (Section 3 Task/Fund + Section 8 Impact + Section 6 Quality Sections)
+    // =========================================================================
+    const fundHist = await callToolText('search_qa', {
+      query: 'Tồn quỹ tại một thời điểm trong quá khứ, khi đổi số dư đầu kỳ, sửa ngày chứng từ, báo hủy hoặc xóa phiếu quỹ và khi khóa kỳ kế toán được xử lý như thế nào?',
+      limit: 3,
+    });
+    check('v6.0 Lock [Fund — 15 Scenarios]: 6 trường hợp quá khứ, Báo hủy, Xóa phiếu, Sửa ngày chứng từ, Khóa kỳ kế toán', () => {
+      assert.match(fundHist, /6 trường hợp/i);
+      assert.match(fundHist, /Báo hủy/i);
+      assert.match(fundHist, /Chờ duyệt/i);
+      assert.match(fundHist, /khóa sổ|khóa kỳ kế toán/i);
+    });
+
+    const taskLockedOverdue = await callToolText('search_qa', {
+      query: 'Khóa dự án ảnh hưởng gì đến công việc bên trong và công việc ở trạng thái Chậm tiến độ có cho phép chủ động bấm Nhận việc không?',
+      limit: 3,
+    });
+    check('v6.0 Lock [Task — Locked Project & Overdue Self-Claim]: khóa dự án chặn toàn bộ thao tác & Chậm tiến độ không tự bấm Nhận việc', () => {
+      assert.match(taskLockedOverdue, /Đã khóa|dự án bị khóa/i);
+      assert.match(taskLockedOverdue, /Chậm tiến độ/i);
+      assert.match(taskLockedOverdue, /Mới tạo/i);
+    });
+
+    const orderDelVsCancel = await callToolText('search_qa', {
+      query: 'Xóa đơn hàng chắc chắn sẽ xóa toàn bộ phiếu thu liên quan đúng không?',
+      limit: 3,
+    });
+    check('v6.0 Lock [Adversarial False Premise — Order Delete]: bác bỏ giả định sai, khẳng định KHÔNG tự xóa phiếu thu', () => {
+      assert.match(orderDelVsCancel, /KHÔNG/i);
+      assert.match(orderDelVsCancel, /phiếu thu/i);
+    });
+
+    const kiotCancelFail = await callToolText('search_qa', {
+      query: 'Nếu đồng bộ KiotViet thất bại thì Getfly luôn tự tạo lại đơn đúng không?',
+      limit: 3,
+    });
+    check('v6.0 Lock [Adversarial False Premise — KiotViet Sync Fail]: khẳng định KHÔNG tự tạo lại đơn vô hạn & giải thích hủy hóa đơn KiotViet', () => {
+      assert.match(kiotCancelFail, /KHÔNG/i);
+      assert.match(kiotCancelFail, /KiotViet/i);
+      assert.match(kiotCancelFail, /trùng|nhật ký|khoảng ngày/i);
+    });
+
+    const impactResign = await callToolText('explain_business_impact', { topic: 'Nhân viên nghỉ việc ảnh hưởng gì' });
+    check('v6.0 Lock [Business Impact — Employee Resignation]: phân tách tác động trực tiếp, gián tiếp và cấu hình', () => {
+      assert.match(impactResign, /Tác động trực tiếp/i);
+      assert.match(impactResign, /Tác động gián tiếp/i);
+      assert.match(impactResign, /bảng lương CHƯA CHỐT/i);
+    });
+
+    const impactKpi = await callToolText('explain_business_impact', { topic: 'Thay đổi cấu hình KPI ảnh hưởng gì' });
+    check('v6.0 Lock [Business Impact — KPI v3 Config Change]: xóa bản chốt tháng hiện tại, giữ nguyên tháng quá khứ', () => {
+      assert.match(impactKpi, /tháng hiện tại/i);
+      assert.match(impactKpi, /quá khứ/i);
+    });
+
+    const impactProjectLock = await callToolText('explain_business_impact', { topic: 'Khóa dự án ảnh hưởng gì' });
+    check('v6.0 Lock [Business Impact — Project Lock]: chặn thêm/sửa/xóa/nhận việc/hoàn thành', () => {
+      assert.match(impactProjectLock, /Tác động trực tiếp/i);
+      assert.match(impactProjectLock, /chặn/i);
+    });
+
+    const impactCustOwner = await callToolText('explain_business_impact', { topic: 'Đổi người phụ trách khách hàng ảnh hưởng gì' });
+    check('v6.0 Lock [Business Impact — Customer Owner Change]: quyền, lịch sử, thông báo, Automation và khách riêng tư', () => {
+      assert.match(impactCustOwner, /Automation/i);
+      assert.match(impactCustOwner, /Khách hàng riêng tư/i);
+    });
+
+    const impactKiot = await callToolText('explain_business_impact', { topic: 'Hủy hóa đơn KiotViet ảnh hưởng gì' });
+    check('v6.0 Lock [Business Impact — KiotViet Cancel]: hủy đơn CRM hoặc ghi nhận thất bại nếu đơn bị chặn hủy', () => {
+      assert.match(impactKiot, /KiotViet/i);
+      assert.match(impactKiot, /chặn hủy|thất bại/i);
+    });
+
+    const qualitySections = await callToolText('get_knowledge_quality', { section: 'benchmark' });
+    check('v6.0 Lock [get_knowledge_quality section=benchmark]: trả chỉ số benchmark độc lập không lộ mã nguồn', () => {
+      assert.match(qualitySections, /Precision@1/i);
+      assert.equal(/\.php|\.tsx|crm-backend-master/i.test(qualitySections), false);
+    });
+
     // Verify all 18 legacy MCP tools remain intact + 2 new tools = 20 MCP Tools
     const listed = await client.listTools();
     check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 2 tool mới (tổng 20 MCP Tools)', () => {

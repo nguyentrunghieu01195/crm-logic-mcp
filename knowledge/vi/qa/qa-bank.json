@@ -96190,5 +96190,134 @@
       "trạng thái",
       "sửa công việc"
     ]
+  },
+  {
+    "id": "vi-9535",
+    "moduleNameVi": "Quỹ tiền & Thu chi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tồn quỹ tại một thời điểm trong quá khứ, khi đổi số dư đầu kỳ, sửa ngày chứng từ, báo hủy hoặc xóa phiếu quỹ và khi khóa kỳ kế toán được xử lý như thế nào?",
+    "alternativeQuestionsVi": [
+      "Cách tính tồn quỹ tại một khoảng thời gian trong quá khứ theo 6 trường hợp ngày chốt số dư đầu kỳ là gì?",
+      "Sửa ngày chứng từ, đổi số dư đầu kỳ/ngày chốt, phiếu Báo hủy, phiếu đã xóa và kỳ kế toán bị khóa ảnh hưởng tồn quỹ ra sao?"
+    ],
+    "answerVi": "Quy tắc xử lý đầy đủ cho tồn quỹ hiện tại và tồn quỹ lịch sử trên Getfly CRM v6: (1) Tồn quỹ hiện tại: lấy Số dư đầu kỳ (chỉ cộng khi có ngày chốt hợp lệ; nếu bỏ trống ngày chốt thì phần đầu kỳ tính bằng 0) cộng tổng Phiếu thu và Chuyển quỹ đến, trừ tổng Phiếu chi và Chuyển quỹ đi có ngày chứng từ LỚN HƠN chặt ngày chốt (ngày chứng từ trước hoặc trùng đúng ngày chốt đều không cộng trừ). (2) Trạng thái phiếu tính vào tồn quỹ: chỉ tính các phiếu chưa bị xóa và ở trạng thái Hoàn thành (phiếu thu/chi) hoặc Đã duyệt (chuyển quỹ). Lưu ý quan trọng: phiếu đang ở trạng thái Báo hủy (chờ xác nhận hủy) VẪN còn được tính trong tồn quỹ cho tới khi xác nhận hủy chính thức sang Đã hủy; phiếu Chờ duyệt, Đã hủy và phiếu bị xóa đều không tính. (3) Tồn quỹ tại một khoảng thời gian trong quá khứ [Bắt đầu, Kết thúc] so với ngày chốt C chia 6 trường hợp: chưa có ngày chốt (tính bình thường toàn bộ chứng từ trước và trong kỳ); C nhỏ hơn ngày bắt đầu (đầu kỳ lọc = số dư đầu kỳ + phát sinh từ C+1 đến trước ngày bắt đầu); C trùng ngày bắt đầu hoặc nằm giữa kỳ (đầu kỳ lọc = 0, trong kỳ = số dư đầu kỳ + phát sinh từ C+1 đến ngày kết thúc); C trùng ngày kết thúc (đầu kỳ lọc = 0, trong kỳ = số dư đầu kỳ, không có chứng từ phát sinh sau C); toàn bộ kỳ lọc nằm trước ngày chốt C (cả đầu kỳ lẫn trong kỳ đều trả về 0). (4) Đổi số dư đầu kỳ hoặc ngày chốt quỹ: khi cập nhật quỹ, hệ thống tự kích hoạt tính lại toàn bộ tồn quỹ theo mốc mới. (5) Sửa ngày chứng từ và xóa phiếu: chỉ cho phép sửa hoặc xóa phiếu thu/chi/chuyển quỹ khi phiếu còn ở trạng thái Chờ duyệt và chưa bị xóa; phiếu đã duyệt/hoàn thành bị chặn sửa trực tiếp. (6) Kỳ kế toán bị khóa: khi ngày hạch toán rơi vào kỳ đã khóa sổ, hệ thống chặn lập, sửa, duyệt hoặc xóa các chứng từ hạch toán kế toán liên kết với phiếu quỹ.",
+    "tags": [
+      "tồn quỹ quá khứ",
+      "số dư đầu kỳ",
+      "ngày chốt quỹ",
+      "báo hủy phiếu quỹ",
+      "xóa phiếu quỹ",
+      "sửa ngày chứng từ",
+      "khóa kỳ kế toán"
+    ]
+  },
+  {
+    "id": "vi-9536",
+    "moduleNameVi": "Đơn hàng bán",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xóa đơn hàng bán hoặc hủy đơn hàng bán có tự động xóa toàn bộ phiếu thu quỹ liên quan không và gây ra những tác động nào?",
+    "alternativeQuestionsVi": [
+      "Xóa đơn hàng chắc chắn sẽ xóa toàn bộ phiếu thu liên quan đúng không?",
+      "Hủy đơn hàng bán khác gì với xóa đơn hàng bán về tác động đến kho, phiếu thu, công nợ và điểm thưởng?"
+    ],
+    "answerVi": "KHÔNG. Xóa đơn hàng bán KHÔNG tự động xóa các phiếu thu quỹ liên quan. Cần phân biệt rõ hai thao tác: (1) Xóa đơn hàng bán (yêu cầu quyền Xóa đơn hàng): hệ thống chỉ đánh dấu xóa mềm đơn hàng và gỡ liên kết danh sách đơn hàng liên quan, không tự động xóa các phiếu thu đã lập trên phân hệ Quỹ tiền. (2) Hủy đơn hàng bán: hệ thống CHẶN hủy nếu đơn đã Hoàn thành, Đang vận chuyển/giao hàng hoặc đã xuất kho nhưng chưa hoàn trả hàng xuất. Khi đủ điều kiện hủy, hệ thống tự động hủy các phiếu kho chưa hoàn thành, hủy lịch chăm sóc liên quan, tính lại công nợ khách hàng, cập nhật lại thống kê mua hàng và điểm thưởng khách hàng, hủy vận đơn đối tác vận chuyển (như Giao Hàng Nhanh) nếu có, ghi lịch sử trao đổi, gửi thông báo và kích hoạt kịch bản Automation hủy đơn — còn các phiếu thu đã hoàn thành cần được xử lý hủy/hoàn theo quy trình phân hệ Quỹ tiền và Hạch toán tương ứng.",
+    "tags": [
+      "xóa đơn hàng",
+      "hủy đơn hàng",
+      "phiếu thu liên quan",
+      "tác động liên phân hệ",
+      "công nợ",
+      "điểm thưởng"
+    ]
+  },
+  {
+    "id": "vi-9537",
+    "moduleNameVi": "Tích hợp & Đa kênh",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hủy hóa đơn trên KiotViet ảnh hưởng thế nào đến đơn hàng Getfly CRM và khi đồng bộ KiotViet thất bại hệ thống có luôn tự tạo lại đơn không?",
+    "alternativeQuestionsVi": [
+      "Nếu đồng bộ KiotViet thất bại thì Getfly luôn tự tạo lại đơn đúng không?",
+      "Hủy hóa đơn KiotViet có tự động hủy đơn hàng tương ứng trên Getfly CRM không và chống trùng đơn như thế nào?"
+    ],
+    "answerVi": "Tách rõ 2 trường hợp theo cơ chế xử lý webhook và đồng bộ KiotViet trên Getfly CRM v6: (1) Khi hủy hóa đơn trên KiotViet (trạng thái hủy): hệ thống tìm đơn hàng bán đang hiệu lực trên Getfly theo mã hóa đơn (hoặc mã hóa đơn ghép mã chi nhánh) để thực hiện hủy đơn hàng CRM cùng các tác động hủy đơn tiêu chuẩn. Tuy nhiên, nếu đơn hàng trên Getfly đang ở trạng thái bị chặn hủy (ví dụ đã Hoàn thành, Đang giao hoặc đã xuất hàng chưa hoàn trả), hệ thống KHÔNG ép hủy và KHÔNG xóa đơn mà ghi nhận kết quả hủy thất bại trong nhật ký đồng bộ. (2) Khi đồng bộ đơn KiotViet thất bại: Getfly KHÔNG luôn tự tạo lại đơn. Mỗi bản ghi webhook sau khi được tác vụ nền xử lý đều được đánh dấu đã chạy kèm kết quả để tránh lặp vô hạn: nếu trạng thái giao hàng không khớp danh sách cấu hình thì bỏ qua; nếu mã đơn đã tồn tại thì bỏ qua chống trùng; nếu sản phẩm gặp lỗi kiểm tra thì ghi nhận lỗi và dừng tạo đơn. Để kéo bổ sung các đơn bị thiếu sau khi khắc phục dữ liệu, quản trị viên cần chủ động chạy đồng bộ lại đơn hàng KiotViet theo khoảng ngày. Riêng đồng bộ khách hàng có khóa phân tán chống chạy đè và kiểm tra trùng ưu tiên theo mã khách hàng, sau đó theo cấu hình trùng số điện thoại hoặc email.",
+    "tags": [
+      "kiotviet",
+      "hủy hóa đơn kiotviet",
+      "đồng bộ kiotviet thất bại",
+      "chống trùng đơn",
+      "webhook kiotviet"
+    ]
+  },
+  {
+    "id": "vi-9538",
+    "moduleNameVi": "Hồ sơ nhân sự & Đơn từ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhân viên nghỉ việc (duyệt đơn xin nghỉ việc hoặc cập nhật trạng thái Đã nghỉ việc) ảnh hưởng đến những dữ liệu nào trên Getfly CRM?",
+    "alternativeQuestionsVi": [
+      "Khi đơn xin nghỉ việc được duyệt hoặc đổi trạng thái nhân sự sang Đã nghỉ việc thì bảng lương và thuế TNCN thay đổi ra sao?",
+      "Tác động liên phân hệ khi nhân viên nghỉ việc trên Getfly CRM v6 là gì?"
+    ],
+    "answerVi": "Khi đơn xin nghỉ việc được duyệt đủ bước hoặc nhân sự được chuyển trạng thái sang Đã nghỉ việc trên Getfly CRM v6: (1) Nếu ngày bắt đầu nghỉ việc trên đơn đã đến (nhỏ hơn hoặc bằng thời điểm duyệt), hệ thống chạy ngay tác vụ cập nhật trạng thái nhân sự; nếu ngày nghỉ nằm ở tương lai, lịch chạy hằng ngày sẽ tự động chuyển trạng thái hồ sơ sang Đã nghỉ việc khi tới ngày. (2) Hệ thống lưu mốc ngày nghỉ việc và bản ghi lựa chọn thuế khấu trừ khi nghỉ việc (nếu loại hợp đồng tại ngày nghỉ thay đổi so với lúc duyệt đơn, hệ thống tự tính lại lựa chọn thuế theo loại hợp đồng mới). (3) Thay đổi trạng thái nghỉ việc hoặc dữ liệu thuế nghỉ việc lập tức kích hoạt tính lại các dòng bảng lương CHƯA CHỐT của nhân sự đó (nếu gặp lỗi tạm thời, dấu cần tính lại được giữ nguyên để lịch hằng ngày thử lại mà không mất trạng thái nghỉ việc). Các bảng lương đã chốt không bị ghi đè tự động. (4) Hồ sơ nhân sự đã nghỉ việc được quản lý bảo mật riêng trong phân hệ HRM và việc khóa tài khoản đăng nhập hoặc bàn giao khách hàng/công việc cần kiểm tra thêm theo phân quyền và thao tác quản trị tài khoản.",
+    "tags": [
+      "nhân viên nghỉ việc",
+      "đơn xin nghỉ việc",
+      "tính lại bảng lương",
+      "thuế khấu trừ nghỉ việc",
+      "tác động liên phân hệ"
+    ]
+  },
+  {
+    "id": "vi-9539",
+    "moduleNameVi": "KPI & Chỉ tiêu hiệu suất",
+    "questionType": "Tự động hóa",
+    "questionVi": "Thay đổi cấu hình phiếu KPI v3 ảnh hưởng như thế nào đến kết quả KPI tháng hiện tại và các tháng đã chốt trước đó?",
+    "alternativeQuestionsVi": [
+      "Sửa cấu hình KPI v3 có làm thay đổi số liệu KPI các tháng cũ đã chốt không?",
+      "Khi cập nhật cấu hình phiếu KPI v3 đang bật tính thời gian thực thì dữ liệu chốt tháng hiện tại xử lý ra sao?"
+    ],
+    "answerVi": "Khi chỉnh sửa cấu hình phiếu KPI v3 (ở trạng thái cho phép tính theo thời gian thực): (1) Đối với tháng hiện tại: hệ thống xóa dữ liệu bản chốt của phiếu KPI đó trong tháng hiện tại (nếu đã chốt) và tính lại ngay bản số liệu tạm thời cho tháng hiện tại theo cấu hình mới, đồng thời cập nhật thông báo hoàn tất tính toán cho các nhân sự bị ảnh hưởng. (2) Đối với các tháng trong quá khứ đã chốt trước đó: thao tác sửa cấu hình phiếu KPI KHÔNG tự động ghi đè hay xóa bản chốt lịch sử của các tháng trước. (3) Ngoài ra, nếu tắt kích hoạt phiếu KPI v3 thì dữ liệu bản chụp liên quan bị dọn theo quy tắc kích hoạt/hủy kích hoạt phiếu.",
+    "tags": [
+      "cấu hình kpi",
+      "kpi v3",
+      "tính lại kpi",
+      "tháng hiện tại",
+      "tháng đã chốt"
+    ]
+  },
+  {
+    "id": "vi-9540",
+    "moduleNameVi": "Khách hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đổi người phụ trách khách hàng trên Getfly CRM gây ra những tác động gì về phân quyền, lịch sử, thông báo và Automation?",
+    "alternativeQuestionsVi": [
+      "Chuyển giao người phụ trách khách hàng (đơn lẻ hoặc hàng loạt) có kích hoạt Automation và gửi thông báo không?",
+      "Thay đổi người phụ trách của khách hàng riêng tư cần lưu ý điều kiện chặn nào?"
+    ],
+    "answerVi": "Khi thay đổi người phụ trách khách hàng trên Getfly CRM v6: (1) Tác động trực tiếp: cập nhật lại phạm vi quyền truy cập hồ sơ khách hàng cho các vai trò chỉ được xem/sửa khách hàng do mình phụ trách (hoặc theo cấp quản lý phòng ban), đồng thời ghi nhận lịch sử trao đổi hệ thống trên hồ sơ khách hàng. (2) Thông báo: hệ thống gửi thông báo cho người liên quan cả khi đổi đơn lẻ lẫn khi cập nhật người phụ trách hàng loạt. (3) Tự động hóa (phụ thuộc cấu hình): nếu khách hàng đang bật kích hoạt tự động hóa, sự kiện đổi người phụ trách sẽ kích hoạt kịch bản Automation hành động Chỉnh sửa khách hàng (trường người phụ trách). (4) Điều kiện bị chặn: với Khách hàng riêng tư, hệ thống bắt buộc phải có người phụ trách và chặn thao tác xóa trống người phụ trách; chỉ khách hàng thường mới có thể chuyển về Không chọn người phụ trách.",
+    "tags": [
+      "đổi người phụ trách khách hàng",
+      "chuyển giao khách hàng",
+      "khách hàng riêng tư",
+      "automation khách hàng",
+      "tác động liên phân hệ"
+    ]
+  },
+  {
+    "id": "vi-9541",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Khóa dự án ảnh hưởng gì đến công việc bên trong và công việc ở trạng thái Chậm tiến độ có cho phép chủ động bấm Nhận việc không?",
+    "alternativeQuestionsVi": [
+      "Khi dự án bị khóa thì nhân viên có thể tạo mới, chỉnh sửa, xóa, hoàn thành hoặc nhận việc trong dự án đó không?",
+      "Công việc quá hạn (Chậm tiến độ) hoặc Đang thực hiện có hiển thị quyền tự bấm Nhận việc cho người liên quan không?"
+    ],
+    "answerVi": "Tách rõ hai quy tắc đã kiểm chứng trên phân hệ Công việc và Dự án: (1) Khi dự án chuyển sang trạng thái Đã khóa: hệ thống chặn toàn bộ thao tác chỉnh sửa dự án và chặn các thao tác thay đổi công việc thuộc dự án đó, bao gồm tạo mới công việc vào dự án bị khóa, sửa công việc, gỡ hoặc đổi người thực hiện, hoàn thành công việc, xóa công việc (kể cả xóa hàng loạt sẽ báo lỗi dự án bị khóa) và chủ động bấm Nhận việc. (2) Đối với công việc ở trạng thái Chậm tiến độ (hoặc Đang thực hiện): người liên quan KHÔNG thể chủ động bấm nút Nhận việc, vì điều kiện kiểm tra quyền Nhận việc yêu cầu bắt buộc công việc phải đang ở trạng thái Mới tạo (Chờ thực hiện), còn hiệu lực và dự án chứa công việc không bị khóa.",
+    "tags": [
+      "khóa dự án",
+      "dự án bị khóa",
+      "công việc chậm tiến độ",
+      "nhận việc",
+      "trạng thái công việc"
+    ]
   }
 ]

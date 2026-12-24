@@ -889,8 +889,18 @@ function searchQaIndex(query, refine = false) {
         }
         if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0))
             continue;
+        // Domain acronym precision boost (e.g., P1/P2/P3, OT, 2FA, POS, KPI, SLA, C3S, DMS)
+        let acronymDelta = 0;
+        for (const acr of ['p1', 'p2', 'p3', 'ot', '2fa', 'pos', 'kpi', 'sla', 'c3s', 'dms']) {
+            if (q.words.has(acr)) {
+                if (e.question.words.has(acr) || e.aliasWords.has(acr))
+                    acronymDelta += 22;
+                else if (!e.answer.words.has(acr))
+                    acronymDelta -= 14;
+            }
+        }
         const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase + (refine ? 32 : 22) * phraseEvidence + 24 * tagFit + trigramBonus);
-        const finalQaScore = score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus + routeScore + directDelta - specificityPenalty(queryAnchors, e.anchorFlags) - extraSpecPenalty + payrollIntent(e);
+        const finalQaScore = score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus + routeScore + directDelta + acronymDelta - specificityPenalty(queryAnchors, e.anchorFlags) - extraSpecPenalty + payrollIntent(e);
         if (finalQaScore <= 20)
             continue;
         result.push({ ...e.hit, score: Math.max(1, finalQaScore) });
@@ -2076,13 +2086,15 @@ function detectQueryIntentBoost(query) {
         }
         if (intent.has('permission')) {
             if (hit.type === 'phan_quyen')
-                bonus += 28;
+                bonus += 32;
             else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Phân quyền'))
-                bonus += 14;
+                bonus += 16;
             else if (intent.primary === 'permission' && !intent.has('creation_flow') && (hit.type === 'creation_flow' || (hit.type === 'qa_bank' && hit.categoryVi.includes('Nguồn tạo'))))
                 bonus -= 16;
             if (intent.primary === 'permission' && !intent.has('troubleshooting') && (hit.type === 'troubleshooting' || (hit.type === 'qa_bank' && (/^(?:tai sao|vi sao)\b/.test(normalizeVi(hit.titleVi)) || hit.categoryVi.includes('Xử lý lỗi')))))
                 bonus -= 18;
+            if (intent.primary === 'permission' && hit.type === 'qa_bank' && hit.categoryVi.includes('Kiểm tra dữ liệu') && !/\b(?:bat buoc|bo trong|hop le|dinh dang)\b/.test(normalizeVi(query)))
+                bonus -= 22;
         }
         if (intent.has('setting')) {
             if (hit.type === 'setting')

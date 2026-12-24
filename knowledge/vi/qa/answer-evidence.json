@@ -434,5 +434,61 @@
     "exceptionsVi": "Chỉ công việc đang ở trạng thái Mới tạo (Chờ thực hiện), chưa có người thực hiện và dự án chưa khóa mới cho người liên quan bấm Nhận việc.",
     "scopeVi": "Thao tác sửa công việc, trạng thái công việc và quyền chủ động nhận việc.",
     "answerDigest": "2de4eaf265c285fc8029853c9f6c835aa0121b33f13f4e86e3879d4d8c7cc875"
+  },
+  {
+    "id": "vi-9535",
+    "conditionsVi": "Phân biệt tồn quỹ hiện tại, 6 trường hợp tồn quỹ quá khứ theo mốc ngày chốt, trạng thái Báo hủy/Đã hủy/Đã xóa, sửa ngày chứng từ và khóa kỳ kế toán.",
+    "formulaVi": "Tồn hiện tại = (có ngày chốt ? số dư đầu kỳ : 0) + Thu + Chuyển đến − Chi − Chuyển đi (chứng từ ngày > ngày chốt, chưa xóa, Hoàn thành/Đã duyệt hoặc đang Báo hủy).",
+    "exceptionsVi": "Kỳ lọc quá khứ kết thúc trước ngày chốt trả về 0; sửa/xóa phiếu quỹ chỉ được ở trạng thái Chờ duyệt; kỳ kế toán khóa chặn tạo/sửa/xóa chứng từ hạch toán liên kết.",
+    "scopeVi": "Quỹ tiền, phiếu thu/chi/chuyển quỹ, báo cáo tồn quỹ lịch sử và khóa kỳ kế toán.",
+    "answerDigest": "8823934f89e1cbc762b8a32c252006e9aae8b7fc13466803da3bbc279e35273e"
+  },
+  {
+    "id": "vi-9536",
+    "conditionsVi": "Phân biệt thao tác Xóa đơn hàng bán (xóa mềm) với Hủy đơn hàng bán và các điều kiện trạng thái/xuất kho chặn hủy.",
+    "formulaVi": "Xóa đơn chỉ đánh dấu xóa mềm và gỡ liên kết đơn hàng liên quan, KHÔNG tự xóa phiếu thu quỹ. Hủy đơn bị chặn khi Hoàn thành, Đang giao hoặc đã xuất hàng chưa hoàn trả.",
+    "exceptionsVi": "Hủy đơn hợp lệ tự hủy phiếu kho chưa xong, lịch chăm sóc, tính lại công nợ/điểm thưởng/thống kê và kích hoạt Automation; phiếu thu đã hoàn thành xử lý riêng ở Quỹ tiền.",
+    "scopeVi": "Đơn hàng bán, kho hàng, quỹ tiền, công nợ, điểm thưởng và chăm sóc khách hàng.",
+    "answerDigest": "077aa3f00d716ef3f7ae72888b5ff6a8bd65cc7040e0a505cb079855ed9fcdde"
+  },
+  {
+    "id": "vi-9537",
+    "conditionsVi": "Webhook hủy hóa đơn KiotViet (trạng thái hủy), điều kiện trạng thái đơn CRM tương ứng, và cơ chế xử lý lỗi đồng bộ KiotViet.",
+    "formulaVi": "Hủy hóa đơn KiotViet tìm đơn CRM theo mã đơn (hoặc mã đơn ghép chi nhánh) để chạy hủy đơn; đồng bộ lỗi được đánh dấu đã chạy kèm kết quả, KHÔNG tự tạo lại đơn vô hạn.",
+    "exceptionsVi": "Nếu đơn CRM đã Hoàn thành/Đang giao/đã xuất hàng chưa hoàn trả thì chặn hủy và ghi nhật ký thất bại; đồng bộ bù theo khoảng ngày do quản trị kích hoạt thủ công.",
+    "scopeVi": "Tích hợp KiotViet (webhook hóa đơn/khách hàng và đồng bộ đơn theo khoảng ngày).",
+    "answerDigest": "6291e250631a3acbebe17431e10e24e406d9fdffc6498ee5c108f2b502819368"
+  },
+  {
+    "id": "vi-9538",
+    "conditionsVi": "Duyệt đơn xin nghỉ việc hoặc cập nhật trạng thái hồ sơ nhân sự sang Đã nghỉ việc theo mốc ngày nghỉ và loại hợp đồng.",
+    "formulaVi": "Đến ngày nghỉ -> chuyển Đã nghỉ việc + lưu ngày nghỉ & thuế khấu trừ nghỉ việc -> tính lại ngay các dòng bảng lương chưa chốt (lịch hằng ngày thử lại nếu lỗi tạm thời).",
+    "exceptionsVi": "Bảng lương đã chốt không tự bị ghi đè; nếu loại hợp đồng tại ngày nghỉ đổi so với lúc duyệt đơn thì tự tính lại thuế khấu trừ nghỉ việc.",
+    "scopeVi": "Hồ sơ nhân sự HRM, đơn xin nghỉ việc và bảng lương chưa chốt.",
+    "answerDigest": "7157e06a393ea15fdf68d5d94ca3aca91d16bc6a7feeb5bfe3e50e6c226ceeb5"
+  },
+  {
+    "id": "vi-9539",
+    "conditionsVi": "Cập nhật cấu hình phiếu KPI v3 đang thỏa điều kiện tính theo thời gian thực.",
+    "formulaVi": "Xóa bản chốt KPI của tháng hiện tại (nếu có) và tính lại bản số liệu tạm thời tháng hiện tại theo cấu hình mới.",
+    "exceptionsVi": "Không tự động xóa hay ghi đè bản chốt lịch sử của các tháng quá khứ; tắt kích hoạt phiếu sẽ dọn bản chụp theo quy tắc bật/tắt phiếu.",
+    "scopeVi": "Cấu hình phiếu KPI v3 và bản chụp kết quả KPI theo kỳ.",
+    "answerDigest": "2ff063e8ae4de723c86885d22bd2d3c04c98deffcce596402bb181d7fd7396c7"
+  },
+  {
+    "id": "vi-9540",
+    "conditionsVi": "Thay đổi người phụ trách khách hàng đơn lẻ hoặc hàng loạt đối với khách hàng thường và khách hàng riêng tư.",
+    "formulaVi": "Cập nhật phạm vi quyền truy cập, ghi lịch sử trao đổi, gửi thông báo cho người liên quan và kích hoạt Automation sửa khách hàng nếu được bật.",
+    "exceptionsVi": "Khách hàng riêng tư bắt buộc có người phụ trách và chặn xóa trống; chỉ khách hàng thường được chuyển về Không chọn người phụ trách.",
+    "scopeVi": "Hồ sơ khách hàng, phân quyền phạm vi phụ trách, thông báo và Automation.",
+    "answerDigest": "9f2991e83a50dcc51ddc85e4680ae5a019a58327855ac768d8bbb9d3f40c6ac0"
+  },
+  {
+    "id": "vi-9541",
+    "conditionsVi": "Dự án ở trạng thái Đã khóa và điều kiện trạng thái công việc khi chủ động bấm Nhận việc.",
+    "formulaVi": "Dự án Đã khóa chặn thêm/sửa/xóa/hoàn thành/gỡ người thực hiện/nhận việc; tự bấm Nhận việc chỉ hợp lệ khi công việc ở trạng thái Mới tạo và dự án chưa khóa.",
+    "exceptionsVi": "Công việc đang ở trạng thái Chậm tiến độ hoặc Đang thực hiện không thể tự bấm Nhận việc.",
+    "scopeVi": "Dự án, công việc và quyền thao tác theo trạng thái.",
+    "answerDigest": "8aaed4c522eb3b4d7bd111c2711bebd1d8ff1c432b4362e819a7bf6c01c9c86d"
   }
 ]
