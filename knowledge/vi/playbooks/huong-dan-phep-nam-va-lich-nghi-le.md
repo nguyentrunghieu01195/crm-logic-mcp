@@ -19,3 +19,9 @@ Nút Tính lại ngày phép lấy lại mốc từ hợp đồng theo cấu hì
 Cấu hình lịch nghỉ lễ cần tên, thời gian, phạm vi phòng ban, lựa chọn lặp, tỷ lệ lương. Ngày kết thúc không trước ngày đầu, cùng năm; nếu qua năm mới thì cần tách lịch theo năm. Tránh trùng tên giữa các phòng vì kiểm tra tên không tách phòng. Mức phần trăm lương không âm. Đây là điều kiện phần mềm, không phải tư vấn quy định lao động.
 
 Các quy tắc được rà tĩnh trên một phiên bản Getfly; không khẳng định mọi môi trường đã chạy cùng bản.
+
+## Các biên đối chiếu số dư và mốc sinh phép
+- Ngưỡng phần trăm tháng đầu làm tròn tỷ lệ hai chữ số trước khi so ngưỡng; ví dụ giả định 49,996% làm tròn 50%, 49,994% làm tròn 49,99%. Không có công chuẩn dương thì không đạt. Ngày lễ tính từ mốc bắt đầu, ngày làm việc theo ca đủ điều kiện, không cộng lặp ngày giao ca. Các tháng kế tiếp trong tập kỳ xét không chạy lại điều kiện riêng tháng đầu.
+- Tính phép cả thử việc lấy hợp đồng hợp lệ đầu tiên theo ngày hiệu lực; điều kiện chờ dùng có thử việc hợp lệ và chưa có hợp đồng hợp lệ ngoài nhóm thử việc. Không đồng nhất với kiểm tra còn một hợp đồng hợp lệ chưa hết hạn tại lúc cập nhật mốc.
+- Khi dùng phép chuyển năm trước, trong hạn ưu tiên phần cũ theo phép tính; sau hạn, Tổng phép/Đã dùng/Còn lại có thể không trừ trực tiếp vì phần nghỉ đã bù từ phép cũ. Nếu không bật chuyển phép, phần cũ bằng 0 trong nhánh tương ứng. Năm không có phép phát sinh có thể dừng chuỗi chuyển dồn theo nhánh đã rà. Không suy đây là chính sách pháp luật hay quyền lợi cụ thể.
+- Khi sửa hợp đồng dẫn đến mốc phép bị xóa, luồng lưu thành công có thể xây lại số phép phát sinh; không suy tự xóa lịch sử đơn nghỉ đã duyệt. Chỉ các kết quả nghỉ phép năm đã duyệt, còn hiệu lực và phù hợp kỳ được cộng vào số đã dùng. Đối soát từng dòng tặng phép lưu hợp lệ; không nhập lại hàng loạt chỉ vì chưa rõ kết quả.

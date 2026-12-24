@@ -4,6 +4,7 @@
  */
 
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type {
@@ -58,6 +59,7 @@ function invalidateKnowledgeCaches(): void {
   jsonCache.clear();
   textCache.clear();
   checkedQuestions = undefined;
+  checkedAnswerEvidence = undefined;
   playbookSections = undefined;
 }
 
@@ -242,13 +244,30 @@ export function getEvidenceRelations():EvidenceRelationVi[]{
  * answer; not a separate canonical Q&A or a ranking field. */
 export interface QaAnswerEvidenceVi {
  id:string;
+ answerDigest:string;
  conditionsVi?:string;
  formulaVi?:string;
  exceptionsVi?:string;
  scopeVi?:string;
 }
-export function getQaAnswerEvidence():QaAnswerEvidenceVi[]{
+/** Raw rows are inspected by publication/regression checks. Never render a
+ * stale annotation if an editorial answer under the same ID was changed. */
+export function getQaAnswerEvidenceRows():QaAnswerEvidenceVi[]{
  return readJsonCached<QaAnswerEvidenceVi[]>('qa/answer-evidence.json',[]);
+}
+export function qaAnswerDigest(q:Pick<QuestionAnswerVi,'id'|'questionVi'|'answerVi'>):string{
+ return createHash('sha256').update(JSON.stringify([q.id,q.questionVi,q.answerVi])).digest('hex');
+}
+let checkedAnswerEvidence:QaAnswerEvidenceVi[]|undefined;
+export function getQaAnswerEvidence():QaAnswerEvidenceVi[]{
+ ensureFreshCache();
+ if(checkedAnswerEvidence)return checkedAnswerEvidence;
+ const byId=new Map(getQuestionAnswers().map(row=>[row.id,row]));
+ checkedAnswerEvidence=getQaAnswerEvidenceRows().filter(row=>{
+   const canonical=byId.get(row.id);
+   return !!canonical&&row.answerDigest===qaAnswerDigest(canonical);
+ });
+ return checkedAnswerEvidence;
 }
 
 export function getQuestionAnswers(): QuestionAnswerVi[] {

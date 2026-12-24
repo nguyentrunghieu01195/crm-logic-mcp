@@ -30,3 +30,8 @@ Bản ghi có các trạng thái Lên kế hoạch, Đang thực hiện, Đã ho
 4. Khi đối chiếu, ghi mã phiếu, ngày ứng, cơ sở tính phần trăm, tháng hoàn, số tiền từng dòng và trạng thái. Không dùng trạng thái duyệt để kết luận tiền đã chuyển hay đã được thu lại.
 
 Phạm vi xác nhận: nguồn ứng dụng v6 đã đối chiếu, không xác nhận hoạt động trên mọi bản triển khai. Không suy chỉ tiêu trung gian hoặc việc duyệt hồ sơ thay cho chứng từ chi trả.
+
+## Báo cáo bảo hiểm mẫu mới: phân nhóm lịch sử và chỉnh dòng
+- Đối chiếu hợp đồng chính thức ở mốc cuối tháng trước và hợp đồng giao tháng báo cáo, cùng sự kiện nghỉ việc/đi làm lại được xét theo kỳ. Hết hạn ở giữa tháng vẫn có thể xếp Không đổi khi lương ở hai mốc bằng nhau và không thuộc nhánh ưu tiên khác. Cảnh báo thiếu hợp đồng gia hạn không có nghĩa mọi dòng tự sang Báo giảm. Không dùng phân nhóm báo cáo để suy bộ tính lương.
+- Khoảng hiệu lực hợp đồng, sự kiện trạng thái lịch sử và thông tin hồ sơ hiện tại là các nguồn khác nhau. Kiểm tra đúng kỳ, loại sự kiện và mốc hợp đồng trước khi chốt dự đoán; với trường hợp thiếu lịch sử chưa thể khẳng định toàn bộ phân nhóm.
+- Ở màn chỉnh dòng, đối soát giá trị cũ/mới, tỷ lệ và số tiền đã nhập lưu. Chỉ khi sửa mức lương đóng thì nhánh tính lại của báo cáo áp dụng theo tỷ lệ; tỷ lệ 0 giữ số đang có, báo giảm không có khoản tiền đóng trong nhánh này. Danh sách đã lưu và tỷ lệ cấu hình được đọc riêng; không mặc định mở báo cáo sẽ ghi đè tất cả số cũ. Rà các dòng còn mở sửa trước khi lưu cả bảng. Không khẳng định chức năng xuất mẫu mới khi chưa xác minh.

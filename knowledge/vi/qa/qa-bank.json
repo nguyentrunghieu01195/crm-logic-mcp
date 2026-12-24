@@ -6067,7 +6067,7 @@
     "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
     "questionType": "Cài đặt",
     "questionVi": "Bật tính phép trong thời gian thử việc nhưng mới có hợp đồng thử việc, vì sao chưa cộng phép?",
-    "answerVi": "Khi cài đặt tính cả thời gian thử việc được bật và hồ sơ mới có hợp đồng thử việc, chưa có hợp đồng chính thức còn hiệu lực, bộ cộng phép chờ hợp đồng chính thức. Khi đủ điều kiện có thể tính lại từ ngày bắt đầu.",
+    "answerVi": "Khi bật tính phép cả thời gian thử việc, bộ sinh phép chờ nếu hồ sơ có hợp đồng thử việc hợp lệ nhưng chưa có hợp đồng hợp lệ nào nằm ngoài nhóm thử việc. Điều kiện chờ này không xét riêng ngày hết hạn hợp đồng. Việc cập nhật mốc bắt đầu phép còn kiểm tra riêng có ít nhất một hợp đồng hợp lệ chưa hết hạn; nếu có mốc phù hợp và qua điều kiện chờ, hệ thống có thể sinh lại phép từ mốc đó, đồng thời xét công tháng đầu. Nếu không có hợp đồng thử việc hợp lệ, bộ sinh không chặn chỉ vì điều kiện chờ này.",
     "tags": [
       "phép năm",
       "thử việc",
@@ -11502,7 +11502,7 @@
     "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
     "questionType": "Cài đặt",
     "questionVi": "Không tính phép thời gian thử việc thì ngày bắt đầu xét phép lấy hợp đồng gần nhất hay hợp đồng đầu tiên?",
-    "answerVi": "Khi luồng tạo hợp đồng cập nhật mốc phép và còn hợp đồng chưa hết hạn, nó lấy ngày hiệu lực của hợp đồng chính thức đầu tiên còn lưu hợp lệ. Nếu bật tính cả thử việc, nó tìm hợp đồng hợp lệ đầu tiên không phân biệt nhóm thử việc.",
+    "answerVi": "Khi luồng cập nhật mốc phép theo hợp đồng chạy, nếu tắt tính cả thử việc, hệ thống lấy ngày hiệu lực của hợp đồng hợp lệ cũ nhất nằm ngoài nhóm thử việc. Nếu bật, lấy hợp đồng hợp lệ cũ nhất không phân biệt loại thử việc. Điều kiện riêng là còn ít nhất một hợp đồng hợp lệ có ngày hết hạn từ ngày hiện tại trở đi; không yêu cầu hợp đồng cũ nhất được chọn tự nó phải còn hạn.",
     "tags": [
       "phép năm",
       "thử việc",
@@ -46715,7 +46715,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Giá trị của “Tính phép năm cho thời gian thử việc” được dùng như thế nào?",
-    "answerVi": "Có thể dùng ngày hiệu lực của hợp đồng đầu tiên làm mốc tính phép, gồm thử việc. Nếu mới chỉ có hợp đồng thử việc, luồng cộng phép chờ hợp đồng chính thức rồi mới xét tính lại.",
+    "answerVi": "Có thể dùng ngày hiệu lực của hợp đồng hợp lệ đầu tiên làm mốc tính phép, gồm thử việc. Khi cài đặt được bật, nếu có hợp đồng thử việc hợp lệ nhưng chưa có hợp đồng hợp lệ nào ngoài nhóm thử việc, bộ sinh phép chờ; điều kiện chờ không xét riêng hạn cuối hợp đồng. Luồng cập nhật mốc từ hợp đồng còn kiểm tra riêng tồn tại ít nhất một hợp đồng hợp lệ có ngày hết hạn từ ngày hiện tại trở đi, rồi xét điều kiện tháng đầu.",
     "tags": [
       "Nhân sự – Nghỉ phép",
       "cấu hình"
@@ -89881,6 +89881,354 @@
     "alternativeQuestionsVi": [
       "KPI v3 ba chỉ tiêu mới sao dòng cuối có trọng số 33,34?",
       "Tạo phiếu KPI không chọn mẫu có cân lại trọng số khi thêm dòng không?"
+    ]
+  },
+  {
+    "id": "vi-9151",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Xét tỷ lệ công tháng đầu để cộng phép năm có làm tròn trước khi so ngưỡng không?",
+    "answerVi": "Có. Phần mềm làm tròn số công đủ điều kiện tới 2 chữ số khi cấu hình ngưỡng theo số ngày; nếu cấu hình ngưỡng phần trăm thì làm tròn tỷ lệ công đủ điều kiện trên công chuẩn cả tháng tới 2 chữ số phần trăm. So sánh lớn hơn hoặc bằng ngưỡng. Tháng đầu phải kết thúc và công chuẩn dương.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ công tháng đầu 49,996% có được làm tròn khi so ngưỡng 50% không?",
+      "Hệ thống so điều kiện đủ công tháng đầu sau hay trước làm tròn?"
+    ]
+  },
+  {
+    "id": "vi-9152",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày lễ trước ngày bắt đầu tính phép hoặc trùng ngày nghỉ theo ca có được dùng để đạt ngưỡng phép tháng đầu không?",
+    "answerVi": "Không. Trong bước xét phép tháng đầu, hệ thống chỉ cộng ngày lễ áp dụng cho nhân viên nằm từ mốc bắt đầu phép tới cuối tháng và trùng ngày làm việc của ít nhất một ca đang hoạt động, hợp lệ. Ngày lễ trùng nhiều lịch hoặc ca vẫn chỉ đếm một ngày. Đây là tử số xét cấp phép, không phải phép tính lương lễ.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Lễ trước ngày vào làm có giúp đủ ngưỡng công phép tháng đầu không?",
+      "Hai lịch lễ trùng ngày cùng ca có cộng hai ngày vào điều kiện phép tháng đầu không?"
+    ]
+  },
+  {
+    "id": "vi-9153",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Không đủ ngưỡng cộng phép tháng làm việc đầu tiên thì tháng kế tiếp có phải đạt lại cùng ngưỡng không?",
+    "answerVi": "Không trong bộ sinh phép tháng đã rà. Tháng đầu không đạt ngưỡng bị bỏ qua; tháng sau trong tập kỳ đang xét được sinh phép tháng theo cấu hình mà không lặp phép kiểm tra riêng tháng đầu, nếu đã có mốc bắt đầu và không bị điều kiện chờ hợp đồng hợp lệ ngoài nhóm thử việc chặn. Không suy ra phép tiếp tục được cấp trong mọi tình huống nghỉ việc.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Thiếu công tháng đầu có làm mất quyền tích lũy phép các tháng sau không?",
+      "Ngưỡng công cấp phép tháng đầu có áp dụng hằng tháng không?"
+    ]
+  },
+  {
+    "id": "vi-9154",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tác vụ cộng phép đầu tháng chạy lại tuần tự có làm một nhân viên được nhân đôi số phép tháng không?",
+    "answerVi": "Không theo luồng cộng phép đầu tháng đã rà: phần mềm chỉ bổ sung bản ghi phát sinh phép còn thiếu theo nhân viên và ngày ghi nhận, nên chạy lại tuần tự cùng tháng không chủ động cộng lại phần đã tồn tại. Chưa xác nhận bảo đảm khi nhiều tác vụ chạy đồng thời hoặc khi có điều chỉnh cấu hình giữa hai lượt.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Job cộng phép tháng bị chạy lại có tăng gấp đôi phép không?",
+      "Chạy lại đợt cộng phép hằng tháng có giữ bản ghi đã cộng rồi không?"
+    ]
+  },
+  {
+    "id": "vi-9155",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Cài đặt",
+    "questionVi": "Nếu không dùng phép chuyển từ năm trước, ngày nghỉ đầu năm có được phép cũ bù trước khi trừ phép mới không?",
+    "answerVi": "Không. Khi thời hạn sử dụng phép cũ bằng 0, số dư kỳ là phép mới phát sinh cộng phép tặng áp dụng, trừ số nghỉ phép năm đã sử dụng. Phép cũ không được cộng vào số dư hoặc bù cho ngày nghỉ đầu năm trong nhánh này.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Đặt thời hạn phép năm trước 0 tháng thì phép cũ có bù ngày nghỉ tháng 1 không?",
+      "Không cho dùng phép tồn năm trước thì số dư tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9156",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Một năm không phát sinh phép tháng nhưng có phép tặng hoặc số dư cũ thì phép chuyển có đi tiếp sang năm sau không?",
+    "answerVi": "Không trong phép tính chuyển năm đã rà. Khi năm trung gian không có phép tháng phát sinh dương, chuỗi tính số phép tháng chuyển tiếp dừng và trả 0. Phép tặng không nằm trong chuỗi này và phần phép cũ chưa dùng không tự chuyển tiếp qua nhiều năm. Điều này không xóa các kết quả đơn nghỉ đã ghi nhận.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Năm không có công tích phép có nối số dư phép tồn từ hai năm trước không?",
+      "Chỉ có phép tặng trong năm thì có phát sinh phép chuyển sang năm kế không?"
+    ]
+  },
+  {
+    "id": "vi-9157",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi cập nhật hợp đồng làm mốc bắt đầu phép bị xóa, các ngày phép tháng đã cộng trước đây có được giữ nguyên không?",
+    "answerVi": "Không mặc định giữ. Trong luồng cập nhật hợp đồng đã rà, nếu không còn hợp đồng hợp lệ có ngày hết hạn từ ngày hiện tại trở đi, mốc bắt đầu có thể về trống. Khi cập nhật thành công và bước sinh lại nhận mốc trống, phần phát sinh phép tháng của người đó bị xóa; kết quả đơn nghỉ đã duyệt được tính riêng. Không có căn cứ suy các đơn đó bị xóa hay được quy đổi tiền. Đối chiếu đúng hồ sơ trước khi điều chỉnh.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa hạn hợp đồng cuối cùng đã hết hạn làm phép tích lũy cũ mất không?",
+      "Ngày bắt đầu phép trống sau cập nhật hợp đồng thì log phép tháng trước ra sao?"
+    ]
+  },
+  {
+    "id": "vi-9158",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn đã duyệt có kết quả nghỉ không lương hoặc nghỉ chế độ có bị tính vào Đã dùng phép năm không?",
+    "answerVi": "Không trong phép tổng hợp số phép năm. Getfly cộng số ngày của kết quả nghỉ phép năm còn hiệu lực thuộc đơn đã duyệt, theo người tạo và ngày nghỉ trong khoảng báo cáo. Kết quả nghỉ không lương hoặc nghỉ chế độ không thuộc loại này, dù các kết quả đó có thể ảnh hưởng công và tiền lương theo quy trình riêng.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ chế độ được duyệt có trừ quỹ phép năm không?",
+      "Có đơn nghỉ không lương đã duyệt thì cột đã sử dụng phép năm có tăng không?"
+    ]
+  },
+  {
+    "id": "vi-9159",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Cùng nhân viên có tên trong hai dòng tặng phép đích danh thì mức phép tặng lấy dòng cuối hay cộng dồn?",
+    "answerVi": "Trong phép tính tặng đích danh đã rà, nếu cấu hình hợp lệ đã lưu có cùng nhân viên trong nhiều dòng, hệ thống cộng số ngày dương của các dòng chứa người đó, không chỉ lấy dòng cuối. Ví dụ hai dòng 1 và 2 ngày sẽ cộng 3 ngày. Chưa xác minh mọi giao diện cho lưu trùng người.",
+    "tags": [
+      "hrm",
+      "phép năm",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Một nhân viên có 2 cấu hình tặng 1 ngày và 2 ngày được tính bao nhiêu?",
+      "Phép tặng đích danh nhiều dòng cho cùng người có cộng lại không?"
+    ]
+  },
+  {
+    "id": "vi-9160",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hợp đồng chính thức hết hạn giữa tháng 5 nhưng chưa có gia hạn, vì sao báo cáo tháng 5 vẫn xếp Không đổi?",
+    "answerVi": "Ở mẫu mới, nếu hợp đồng chính thức được chọn còn hiệu lực tại 30/4 và giao tháng 5 đến 15/5, lương cơ bản ở hai mốc như nhau và không thuộc nhánh nghỉ việc/đi làm lại, gợi ý tháng 5 vào Không đổi. Cảnh báo chỉ phát sinh khi có hợp đồng cuối tháng trước nhưng không có hợp đồng chính thức giao tháng chọn, không thuộc các nhánh được ưu tiên khác. Hết hạn giữa tháng không mặc nhiên tạo cảnh báo. Đây là phân nhóm báo cáo, không phải tính lương theo ngày công.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm tháng hết hạn giữa tháng",
+      "Tháng này hợp đồng hết hạn ngày 15 vẫn không đổi bảo hiểm?"
+    ]
+  },
+  {
+    "id": "vi-9161",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong tháng ký hai hợp đồng mới với mức lương khác nhau, gợi ý bảo hiểm so từng lần thay đổi hay so hai mốc?",
+    "answerVi": "Mẫu mới so lương cơ bản của hợp đồng chính thức hiệu lực vào cuối tháng trước với hợp đồng chính thức có ngày bắt đầu hiệu lực mới nhất giao tháng báo cáo. Ví dụ cuối tháng trước 10 triệu, giữa tháng 15 triệu, hợp đồng sau cùng trong tháng 10 triệu, không thuộc nhánh nghỉ việc/đi làm lại thì vào Không đổi; không tạo riêng hai dòng thay đổi lương. Đây là gợi ý phân nhóm, không phải tiền lương theo số công từng hợp đồng.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "báo cáo bảo hiểm chuỗi ba hợp đồng",
+      "Tăng lương rồi giảm lại mức cũ trong cùng tháng có hai dòng điều chỉnh không?"
+    ]
+  },
+  {
+    "id": "vi-9162",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai hợp đồng chính thức chồng hiệu lực, hợp đồng mức 11 triệu mới hơn hết hạn 30/4, hợp đồng cũ mức 10 triệu còn hạn tháng 5, báo cáo lấy ngày điều chỉnh nào?",
+    "answerVi": "Nếu cuối tháng 4 chọn hợp đồng chính thức 11 triệu mới hơn, tháng 5 chỉ hợp đồng chính thức cũ 10 triệu còn giao kỳ, không thuộc nhánh nghỉ việc/đi làm lại, gợi ý Thay đổi lương từ 11 xuống 10 triệu. Ngày điều chỉnh là ngày muộn hơn giữa ngày hiệu lực hợp đồng dùng cho tháng 5 và ngày đầu kỳ; ở ví dụ là 1/5. Đây không phải phép chia công theo các hợp đồng của bảng lương.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm hợp đồng chồng hiệu lực trở lại mức cũ",
+      "Hiệu lực điều chỉnh mức đóng khi hợp đồng mới hết hạn nhưng hợp đồng cũ vẫn còn"
+    ]
+  },
+  {
+    "id": "vi-9163",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hợp đồng chính thức không thời hạn không có ngày hết hạn có bị bỏ khỏi gợi ý bảo hiểm không?",
+    "answerVi": "Không chỉ vì thiếu ngày hết hạn. Trong mẫu mới, hợp đồng chính thức còn hiệu lực của hồ sơ hợp đồng, có ngày bắt đầu phù hợp và không có ngày hết hạn (trống hoặc ngày chưa được thiết lập), vẫn được xét giao kỳ như hợp đồng không thời hạn. Phân nhóm tiếp tục xét tình trạng nghỉ việc/đi làm lại và các yếu tố khác. Không suy rằng mọi dữ liệu ngày hết hạn bị lỗi hoặc mọi hợp đồng thiếu ngày đều hợp lệ.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm hợp đồng vô thời hạn",
+      "Hợp đồng chính thức không có ngày kết thúc có được phân nhóm bảo hiểm?"
+    ]
+  },
+  {
+    "id": "vi-9164",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Người đã nghỉ kỳ trước, đi làm lại nhưng tháng này chỉ có thử việc, được tự báo tăng bảo hiểm với lý do Đi làm lại không?",
+    "answerVi": "Không trong gợi ý mẫu mới. Nhánh Đi làm lại cần xác định cuối tháng trước đang nghỉ, cuối tháng chọn không còn nghỉ, có sự kiện trở lại phù hợp và hợp đồng chính thức giao tháng chọn. Nếu đã xác định đi làm lại nhưng chưa có hợp đồng chính thức phù hợp, người đó không tự vào nhóm Báo tăng và nhánh này cũng không sinh cảnh báo hết hạn chưa gia hạn. Rà hồ sơ và bổ sung theo nghiệp vụ nếu cần.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm quay lại thử việc chưa chính thức",
+      "đi làm lại mà chỉ thử việc có được gợi ý báo tăng không?"
+    ]
+  },
+  {
+    "id": "vi-9165",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhân viên đã nghỉ sau tháng báo cáo, vì sao mở gợi ý tháng cũ vẫn có người đó nhưng nhãn hồ sơ hiện nghỉ việc?",
+    "answerVi": "Phân nhóm mẫu mới đọc lịch sử chuyển trạng thái tính đến cuối tháng được chọn, không chỉ lấy trạng thái hiện tại. Nếu thiếu ngày hiệu lực của sự kiện cũ thì dùng ngày tạo sự kiện; khi có các sự kiện phù hợp, hệ thống lấy sự kiện được ghi nhận gần nhất, vì vậy nhập lùi ngày có thể cần rà soát. Dữ liệu hiển thị hồ sơ/phòng ban được đọc ở hiện tại; nhãn nghỉ có thể dựa vào trạng thái hiện tại hoặc ngày nghỉ tính đến kỳ. Nhân sự nghỉ sau kỳ cũ có thể vẫn được phân nhóm khi gợi ý kỳ cũ, nếu hợp đồng và lịch sử phù hợp. Không coi nhãn hiện tại là ảnh chụp nguyên vẹn của tháng cũ; thiếu lịch sử nghỉ việc có thể khiến người đã nghỉ không được tự gợi ý.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm lịch sử nghỉ việc nhãn hiện tại",
+      "Báo cáo bảo hiểm tháng cũ còn người nghỉ tháng sau vì sao?"
+    ]
+  },
+  {
+    "id": "vi-9166",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm tay Báo giảm muộn cho người nghỉ từ tháng trước, hệ thống gợi ý ngày nghỉ hay ngày đầu tháng báo cáo?",
+    "answerVi": "Nếu người đó không có trong nhóm tự động nhưng thêm tay vào Báo giảm và còn lịch sử xác định đã nghỉ tới cuối kỳ, gợi ý lý do Nghỉ việc và ngày bắt đầu là ngày nghỉ thực tế, có thể trước đầu tháng báo cáo. Nếu không xác định được ngày nghỉ, lý do và ngày bắt đầu chưa được tự điền; nhân sự phụ trách cần chọn đúng dữ liệu. Mức lương gợi ý theo hợp đồng chính thức gần nhất hiệu lực không sau cuối tháng, kể cả đã hết hạn; không có thì 0.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm thêm báo giảm muộn",
+      "Ngày báo giảm thêm tay có tự đổi thành ngày đầu kỳ không?"
+    ]
+  },
+  {
+    "id": "vi-9167",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm tay một nhân sự vào Thay đổi lương bảo hiểm nhưng hệ thống điền lương cũ và mới bằng nhau, có lỗi không?",
+    "answerVi": "Khi người thêm tay không thuộc nhóm Thay đổi lương do gợi ý tự động, hệ thống dùng cùng một mức lương cơ bản của hợp đồng chính thức gần nhất làm gợi ý cho cả cũ và mới (không có hợp đồng thì 0). Ngày gợi ý không sớm hơn đầu kỳ. Tiền đóng gợi ý theo lương mới; người phụ trách rà và sửa các mức thực tế trước khi lưu, không hiểu bằng nhau là đã xác nhận có điều chỉnh.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "báo cáo bảo hiểm thêm tay thay đổi lương giống nhau",
+      "Vì sao mức lương cũ mới cùng số khi chọn nhân sự thủ công?"
+    ]
+  },
+  {
+    "id": "vi-9168",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang chọn thêm nhân sự cho một nhóm báo cáo bảo hiểm, đổi từ khóa hoặc phòng ban có mất các dòng đã tích trước đó không?",
+    "answerVi": "Trong ngăn thêm nhân sự của mẫu mới, lựa chọn giữ theo từng người trong khi tìm hoặc đổi phòng; danh sách hiển thị lọc theo từ khóa/phòng và bỏ những người đã có ở báo cáo. Chọn tất cả hoặc bỏ chọn tất cả tác động các dòng đang hiển thị, không tự xóa lựa chọn ngoài bộ lọc. Đóng ngăn thì xóa các lựa chọn chưa thêm. Kiểm tra tổng người đã chọn và nhóm trước khi bấm Thêm.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm chọn người qua nhiều bộ lọc",
+      "Chọn nhân viên rồi đổi phòng trong ngăn báo cáo có giữ tích không?"
+    ]
+  },
+  {
+    "id": "vi-9169",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Đang sửa một dòng báo cáo bảo hiểm chưa bấm xác nhận dòng, bấm Lưu cả báo cáo có bỏ số đang sửa dở không?",
+    "answerVi": "Không theo mẫu mới đã rà. Nút Lưu cả báo cáo gộp các giá trị đang chỉnh dở vào dữ liệu, rồi kiểm tra lỗi theo từng dòng; nếu thiếu ngày/lý do cần thiết thì hiện lỗi cho sửa tiếp. Nếu báo cáo đã duyệt, còn bước xác nhận lưu vì sửa nội dung đưa về Chờ duyệt. Muốn bỏ số đang sửa phải hủy chỉnh dòng trước, không dựa vào chưa bấm xác nhận dòng.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm lưu dòng đang sửa dở",
+      "Nhập tiền mới rồi bấm lưu toàn báo cáo chưa lưu dòng có tính không?"
+    ]
+  },
+  {
+    "id": "vi-9170",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Mở lại báo cáo bảo hiểm đã lưu sau khi tỷ lệ đóng của kỳ được sửa, số tiền đóng cũ có tự tính lại ngay không?",
+    "answerVi": "Mở màn sửa báo cáo bảo hiểm mẫu mới lấy lại các dòng tiền đã lưu và tra lại tỷ lệ đang cấu hình bao phủ tháng báo cáo cho hai bên. Mở lại không tự nhân lại mọi dòng. Khi người có quyền sửa mức lương đóng, bên có tỷ lệ khác 0 mới tính lại theo mức lương và tỷ lệ đang trả về, làm tròn đồng; bên tỷ lệ 0 giữ tiền đang có. Báo giảm không có phép tính lại tiền đóng này. Bảng lương là luồng riêng; không suy cập nhật báo cáo tự thay số bảo hiểm trên bảng lương.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm báo cáo lịch sử tỷ lệ mới số cũ",
+      "Mở kỳ cũ sau đổi tỷ lệ có tự ghi đè khoản đóng đã lưu không?"
+    ]
+  },
+  {
+    "id": "vi-9171",
+    "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Gợi ý bảo hiểm đã hiện cảnh báo hết hạn chưa gia hạn nhưng khi mở ngăn Thêm người vào Báo tăng không thấy dòng cảnh báo đó, vì sao?",
+    "answerVi": "Cảnh báo của bộ gợi ý mẫu mới trả cho màn tạo danh sách toàn kỳ, không phải một dòng của bốn nhóm. Khi mở ngăn thêm người theo một nhóm, phần cảnh báo không nằm trong kết quả nhóm. Hồ sơ nhân sự còn hiệu lực và phù hợp bộ lọc, chưa có trong các nhóm của báo cáo, vẫn có thể được tìm để thêm tay, kể cả một số người đã nghỉ. Không suy mất cảnh báo là đã gia hạn hoặc đã báo tăng; rà hồ sơ và chọn nhóm đúng.",
+    "tags": [
+      "bảo hiểm",
+      "báo cáo bảo hiểm mẫu mới",
+      "nhân sự",
+      "hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "bảo hiểm cảnh báo ngăn thêm người theo nhóm",
+      "Không thấy cảnh báo trong cửa sổ chọn nhân sự thì đã xử lý hết chưa?"
     ]
   }
 ]
