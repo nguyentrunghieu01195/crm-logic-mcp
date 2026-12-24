@@ -363,6 +363,60 @@ function businessTopicScorer(query) {
         return Math.min(38, bonus);
     };
 }
+/** Operational intent disambiguation where generic words (đơn, tặng,
+ * tỷ lệ, nguồn) cross business modules. Only add soft evidence weights
+ * with explicit subject/action combinations, not isolated numeric values. */
+function operationalTopicScorer(query) {
+    const leave = /\b(?:phep nam|ngay phep|so phep|cong phep|tang phep|phep cu|phep moi|phep da dung|phep thang)\b/;
+    const hr = /\b(?:nhan su|hrm|cham cong|luong)\b/;
+    const timeRequest = /\b(?:don thuong|don tu|don nghi|don lam them|di muon|cham cong)\b/;
+    const timeBoundary = /\b(?:gio|thoi gian|ngay) (?:bat dau|ket thuc)\b/;
+    const payroll = /\b(?:bang luong|tinh luong|luong|tien luong)\b/;
+    const holiday = /\b(?:ngay le|nghi le)\b/;
+    const kpi = /\bkpi\b|\bchi tieu hieu suat\b/;
+    const weight = /\b(?:trong so|diem dong gop|diem kpi|ty le hoan thanh)\b/;
+    const recalc = /\b(?:tinh lai|cap nhat|lam moi)\b/;
+    const permission = /\b(?:quyen|phan quyen|duoc phep|ai)\b/;
+    const accounting = /\b(?:hach toan|but toan|so nhat ky|chung tu ke toan|ke toan)\b/;
+    const transfer = /\bket chuyen\b/;
+    const copy = /\b(?:tu dong|tu dien|lay|sao chep|copy|tu lay)\b/;
+    const other = /\bnguon khac\b/;
+    const activeLeave = leave.test(query);
+    const activeTime = timeRequest.test(query) && timeBoundary.test(query) && !/\b(?:don hang|don ban|giao hang|van don)\b/.test(query);
+    const activeHoliday = payroll.test(query) && holiday.test(query);
+    const activeWeight = kpi.test(query) && weight.test(query);
+    const activeKpiPermission = kpi.test(query) && recalc.test(query) && permission.test(query);
+    const activeTransfer = transfer.test(query);
+    const activeOther = other.test(query) && accounting.test(query);
+    if (!activeLeave && !activeTime && !activeHoliday && !activeWeight && !activeKpiPermission && !activeTransfer && !activeOther)
+        return () => 0;
+    return (title, category, aliases) => {
+        const titleOrAlias = (r) => r.test(title) || !!aliases?.some(a => r.test(a.normalized));
+        let bonus = 0;
+        if (activeLeave) {
+            bonus += titleOrAlias(leave) ? 22 : hr.test(category) ? 8 : 0;
+        }
+        if (activeTime && titleOrAlias(timeRequest)) {
+            bonus += 16;
+            if (titleOrAlias(timeBoundary))
+                bonus += 12;
+        }
+        if (activeHoliday && titleOrAlias(holiday) && payroll.test(title + ' ' + category))
+            bonus += 20;
+        if (activeWeight && kpi.test(title + ' ' + category) && titleOrAlias(weight))
+            bonus += 22;
+        if (activeKpiPermission && kpi.test(title + ' ' + category) && titleOrAlias(recalc) && permission.test(title + ' ' + category))
+            bonus += 24;
+        if (activeTransfer && titleOrAlias(transfer)) {
+            bonus += 22;
+            if (copy.test(query) && titleOrAlias(copy))
+                bonus += 10;
+        }
+        if (activeOther && titleOrAlias(other) && accounting.test(title + ' ' + category))
+            bonus += 25;
+        return Math.min(34, bonus);
+    };
+}
 function searchQaIndex(query, refine = false) {
     const ix = getQaIndex();
     let q = qaField(query);
@@ -438,7 +492,9 @@ function searchQaIndex(query, refine = false) {
     const queryAnchors = namedAnchorFlags(normalizeVi(query));
     const payrollScorer = payrollIntentScorer(q.normalized);
     const businessScorer = businessTopicScorer(q.normalized);
-    const payrollIntent = (entry) => payrollScorer(entry.question.normalized) + businessScorer(entry.question.normalized, entry.category.normalized);
+    const namedTopicScorer = softNamedTopicScorer(q.normalized);
+    const operationalScorer = operationalTopicScorer(q.normalized);
+    const payrollIntent = (entry) => payrollScorer(entry.question.normalized) + businessScorer(entry.question.normalized, entry.category.normalized) + namedTopicScorer(entry.question.normalized, entry.aliases) + operationalScorer(entry.question.normalized, entry.category.normalized, entry.aliases);
     for (const index of candidates) {
         const e = ix.entries[index];
         let found = 0, covered = 0, fieldWeight = 0;
@@ -768,10 +824,43 @@ const BRAND_ANCHORS = [
     /\blala\s?move\b/, /\bshopee\b/, /\bhtsoft\b/, /\bharavan\b/, /\bnhanh\s?vn\b/,
     /\b(?:ghn|giao hang nhanh)\b/, /\b(?:ghtk|giao hang tiet kiem)\b/, /\bahamove\b/,
     /\bvn\s?post\b/, /\bviettel post\b/, /\bjt express\b/, /\bship60\b/, /\bpancake\b/,
-    /\bvietqr\b/, /\bsepay\b/, /\b(?:misa|safebooks|hilo)\b/, /\bladi\s?page\b/,
+    /\bvietqr\b/, /\bsepay\b/, /\bmisa\b/, /\bsafebooks\b/, /\bhilo\b/, /\bladi\s?page\b/,
     /\bstringee\b/, /\bcloudfone\b/, /\b(?:zalo zns|zns)\b/, /\b(?:facebook|fb)\b/,
     /\btiktok\b/, /\b(?:zalo ads|quang cao zalo)\b/
 ];
+// Explicit names from the editorial corpus. Additional names are soft
+// evidence only, not a hard filter or proof that a provider is connected.
+const ADDITIONAL_PROVIDER_ANCHORS = [
+    /\b(?:ecount|e count)\b/, /\bwhatsapp\b/, /\b(?:google calendar|lich google)\b/,
+    /\b(?:google drive|drive google)\b/, /\bdropbox\b/, /\bsubiz\b/, /\binsider\b/,
+    /\b(?:bluesea|blue sea)\b/, /\b(?:mailgun|mail gun)\b/
+];
+const SOFT_IDENTITY_ANCHORS = [
+    ...ADDITIONAL_PROVIDER_ANCHORS, /\bmisa\b/, /\bsafebooks\b/, /\bhilo\b/,
+    /\b(?:optin|opt in) form\b/, /\baction feed\b/
+];
+function namedProviderCount(query) {
+    const normalized = normalizeVi(query);
+    return [...BRAND_ANCHORS, ...ADDITIONAL_PROVIDER_ANCHORS].filter(p => p.test(normalized)).length +
+        (isKiotVietTopic(query) ? 1 : 0) + (isGoogleSheetTopic(query) ? 1 : 0);
+}
+/** Match named product/feature in canonical or explicit alternate question.
+ * Shared module/category or answer-body mention alone is not provider scope. */
+function softNamedTopicScorer(query) {
+    const requested = SOFT_IDENTITY_ANCHORS.filter(p => p.test(query));
+    if (!requested.length)
+        return () => 0;
+    return (title, aliases) => {
+        let best = 0;
+        for (const p of requested) {
+            if (p.test(title))
+                best = Math.max(best, 24);
+            else if (aliases?.some(a => p.test(a.normalized)))
+                best = Math.max(best, 14);
+        }
+        return best;
+    };
+}
 const FEATURE_ANCHORS = [
     /\bautofly\b|\btu dong hoa ai\b/, /\bkpi\b|\bchi tieu hieu suat\b/,
     /\bpos\b|\bban le tai quay\b/, /\bmcp\b|\btro ly ai\b/,
@@ -808,6 +897,10 @@ function filterNamedIntegration(query, hits) {
         if (supported.length)
             return supported;
     }
+    // Preserve both named providers in cross-provider questions. A narrow
+    // single-provider filter must not erase a second explicitly named one.
+    if (namedProviderCount(query) > 1)
+        return hits;
     if (isKiotVietComparison(query) && !sheet)
         return hits.filter(h => matchesKiotVietScope(query, h.titleVi + ' ' + h.categoryVi));
     if (isKiotVietSalonTopic(query) && !sheet)
@@ -887,6 +980,14 @@ function naturalQueryVariant(query) {
         // actual-value input. Search both original and normalized phrasing.
         variant = variant.replace(/\bdong tam\b/g, 'du lieu tam').replace(/\bgo tay\b/g, 'nhap tay').replace(/\bnhap tay thuc hien\b/g, 'nhap ket qua thu cong');
     }
+    // Normalize explicit name spelling only; retain original search path.
+    variant = variant.replace(/\be count\b/g, 'ecount').replace(/\bmail gun\b/g, 'mailgun')
+        .replace(/\bblue sea\b/g, 'bluesea').replace(/\bopt in form\b/g, 'optin form');
+    if (/\bdon thuong\b/.test(variant) && /\b(?:gio|thoi gian|ngay) (?:bat dau|ket thuc)\b/.test(variant) && !/\b(?:don hang|don ban|giao hang|van don)\b/.test(variant)) {
+        variant = variant.replace(/\bdon thuong\b/g, 'don tu thong thuong');
+    }
+    if (/\bkpi\b/.test(variant) && /\bdiem trong so\b/.test(variant))
+        variant = variant.replace(/\bdiem trong so\b/g, 'diem dong gop trong so');
     return variant !== original ? variant : undefined;
 }
 function phraseWords(text) {
@@ -1104,7 +1205,7 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
     const clauses = split ? incidentClauses(query, limit) : [];
     if (clauses.length && scopes.includes('qa_bank'))
         return joinIncidentEvidence(query, searchKnowledgeScopes(query, scopes, limit, false), clauses.map(q => searchKnowledgeScopes(q, scopes, Math.min(limit, 6), false)), limit);
-    if (limit > 1 && isKiotVietComparison(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
+    if (limit > 1 && namedProviderCount(query) <= 1 && isKiotVietComparison(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
         const topic = normalizeVi(query).replace(/\b(?:kiotvietsalon|kiotviet|salon|ban le|ban thuong|thuong|so sanh|phan biet|doi chieu|khac nhau|vs|versus|va|voi)\b/g, ' ').replace(/\s+/g, ' ').trim();
         const left = searchKnowledgeScopes('kiotviet ' + topic, scopes, limit);
         const right = searchKnowledgeScopes('kiotviet salon ' + topic, scopes, limit);
@@ -1122,6 +1223,8 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
     }
     const hits = [];
     const scopedBusinessScorer = businessTopicScorer(normalizeVi(query));
+    const scopedNamedTopicScorer = softNamedTopicScorer(normalizeVi(query));
+    const scopedOperationalScorer = operationalTopicScorer(normalizeVi(query));
     const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query) ?? namedGuideOverview(query)) : undefined;
     if (overview && !getQaIndex().exact.has(qaField(query).normalized))
         hits.push(overview);
@@ -1197,7 +1300,7 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
             hits.push({
                 type: scope, titleVi: record.title, categoryVi: record.category,
                 summaryVi: record.answer, referenceId: record.id,
-                score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(normalizeVi(record.title), normalizeVi(record.category)) * .5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
+                score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(normalizeVi(record.title), normalizeVi(record.category)) * .5) + Math.round(scopedNamedTopicScorer(normalizeVi(record.title)) * .5) + Math.round(scopedOperationalScorer(normalizeVi(record.title), normalizeVi(record.category)) * .5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
             });
         }
     }
@@ -1266,7 +1369,7 @@ function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
     if (scope === 'all' && limit === 1 && getQaIndex().exact.has(qaField(query).normalized)) {
         return searchKnowledgeScopes(query, ['qa_bank'], 1);
     }
-    if (scope === 'all' && limit > 1 && isKiotVietComparison(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
+    if (scope === 'all' && limit > 1 && namedProviderCount(query) <= 1 && isKiotVietComparison(query) && !getQaIndex().exact.has(qaField(query).normalized)) {
         return searchKnowledgeScopes(query, KNOWLEDGE_SCOPES, limit);
     }
     const activeKnowledge = KNOWLEDGE_SCOPES.filter((item) => scope === 'all' || scope === item);
