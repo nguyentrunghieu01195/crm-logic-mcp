@@ -49864,7 +49864,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Công thức tính",
     "questionVi": "Tiền chiết khấu của dòng Ecount lấy phần trăm trước hay tiền chiết khấu đã ghi trước?",
-    "answerVi": "Luồng giữ tiền chiết khấu đã có. Khi lượng và đơn giá dương, nếu chưa có tiền chiết khấu dương nhưng có phần trăm, tiền giảm dự phòng bằng đơn giá có thuế × số lượng × tỷ lệ chia 100, làm tròn hai chữ số.",
+    "answerVi": "Trong luồng chuẩn bị dòng đơn bán gửi Ecount, lấy tỷ lệ và số tiền chiết khấu của cả dòng đã lưu. Nếu số lượng và đơn giá có thuế đều dương, tỷ lệ giảm dương nhưng tiền giảm không dương, tính tiền giảm = làm tròn 2 chữ số (đơn giá có thuế × lượng × tỷ lệ /100). Tiền giảm dương đã lưu được giữ, không cộng thêm khoản theo tỷ lệ. Tiếp đó mới xét thành tiền dòng: nếu không dương và lượng, giá đều dương thì lấy tiền hàng gốc trừ khoản giảm vừa xác định. Nếu thành tiền đã dương thì giữ thành tiền đó; không tự trừ giảm thêm lần nữa.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -49880,7 +49880,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Công thức tính",
     "questionVi": "Đơn giá sau giảm khi gửi Ecount được tính từ thành tiền dòng hay giá ban đầu?",
-    "answerVi": "Khi số lượng và thành tiền dòng sau giảm đều dương, đơn giá có thuế sau giảm bằng thành tiền chia số lượng, làm tròn hai chữ số. Khi không đáp ứng, bước này dùng giá có thuế ban đầu của dòng.",
+    "answerVi": "Phải xét thành tiền đã được chuẩn bị, không chỉ giá trị đã lưu. Với lượng và đơn giá có thuế dương, xác định tiền giảm của cả dòng trước: giữ tiền giảm dương đã lưu, hoặc tính từ tỷ lệ giảm dương khi tiền giảm không dương. Nếu thành tiền lưu không dương thì tính lại thành tiền = đơn giá gốc có thuế × lượng − tiền giảm vừa xác định. Sau bước này, nếu lượng và thành tiền đều dương thì đơn giá có thuế sau giảm = làm tròn 2 chữ số (thành tiền / lượng); chỉ nếu vẫn không đáp ứng mới dùng đơn giá có thuế ban đầu. Ví dụ 4 món × 125.000đ, tiền giảm cả dòng 36.000đ, thành tiền lưu bằng 0: thành tiền chuẩn bị 464.000đ, đơn giá sau giảm 116.000đ. Đây là dữ liệu chuẩn bị gửi, không tự sửa đơn Getfly hay bảo đảm số Ecount ghi nhận.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -49896,7 +49896,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Công thức tính",
     "questionVi": "Khi gửi Ecount, tiền trước thuế và tiền thuế dùng đơn giá trước hay sau chiết khấu?",
-    "answerVi": "Bước dựng dòng chuẩn dùng đơn giá sau chiết khấu để tính hai khoản: tiền trước thuế bằng đơn giá chưa thuế sau giảm nhân lượng; tiền thuế là chênh giữa giá có thuế và chưa thuế sau giảm nhân lượng. Cả hai làm tròn hai chữ số; cấu hình ghép riêng vẫn có thể ảnh hưởng trường đích.",
+    "answerVi": "Bước dựng dòng chuẩn dùng đơn giá có thuế sau giảm đã xác định, kể cả bước tính lại thành tiền không dương. Đơn giá chưa thuế sau giảm = đơn giá có thuế sau giảm ×100/(100+thuế suất áp dụng). Không làm tròn trung gian giá chưa thuế trước khi nhân lượng ở phép tính chuẩn này. Tiền trước thuế = làm tròn 2 chữ số (giá chưa thuế sau giảm × lượng); VAT = làm tròn 2 chữ số ((giá có thuế sau giảm − giá chưa thuế sau giảm) × lượng). Các cột đơn giá khi ghép có phép làm tròn riêng; cấu hình ghép và dữ liệu cuối cùng của nhà cung cấp có thể khác.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -49912,7 +49912,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Cài đặt",
     "questionVi": "Thuế Ecount ưu tiên lựa chọn trên đơn hay tỷ lệ mặc định trong phần tích hợp?",
-    "answerVi": "Nếu tìm được lựa chọn thuế của trường đã cấu hình trên đơn, dùng lựa chọn đó. Nếu không có lựa chọn khớp, dùng tỷ lệ mặc định nếu lớn hơn 0. Nếu không có cả hai, luồng không tách giá theo một tỷ lệ thuế mặc định.",
+    "answerVi": "Nếu tìm được lựa chọn thuế của trường đã cấu hình trên đơn, lấy mã và tỷ lệ của lựa chọn đó, kể cả tỷ lệ hợp lệ 0%. Không tự thay bằng thuế mặc định dương chỉ vì lựa chọn là 0%. Nếu không có lựa chọn khớp, dùng thuế mặc định nếu lớn hơn 0. Nếu không có cả hai, bước tính chuẩn giữ giá có thuế làm giá dùng cho tính trước thuế, không tự đặt một tỷ lệ khác. Kiểm tra cấu hình thực tế; không coi đây là tư vấn thuế.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -50072,7 +50072,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Công thức tính",
     "questionVi": "Nếu chưa có thành tiền dòng dương, số tiền ngoại tệ chuẩn gửi Ecount có dự phòng không?",
-    "answerVi": "Trong nhánh tính từ thành tiền dòng, nếu không có thành tiền dương thì lấy giá có thuế ban đầu nhân số lượng. Chỉ khi còn số tiền dương và có tỷ giá dương mới chia tỷ giá và làm tròn hai chữ số. Cấu hình trường ngoại tệ khác có thể dùng cách tính riêng.",
+    "answerVi": "Phân biệt hai bước. Trước khi quy đổi, nếu lượng và giá có thuế dương nhưng thành tiền lưu không dương, Getfly tính lại thành tiền = giá gốc × lượng − tiền giảm đã xác định. Nguồn ghép số tiền ngoại tệ theo thành tiền dòng lấy số đã chuẩn bị; chỉ nếu nó vẫn không dương mới dùng giá gốc × lượng làm dự phòng. Nếu tỷ giá hoặc số tiền sau dự phòng không dương thì nguồn này không trả về số tiền; nếu cả hai dương thì chia tỷ giá, làm tròn 2 chữ số. Ở bước cuối của dòng ngoại tệ, khi lượng đã ghép dương và đơn giá đã ghép khác 0, lấy đơn giá × lượng; riêng khi tỷ giá dương và đơn giá lớn hơn tỷ giá thì chia đơn giá cho tỷ giá trước khi nhân. Cả hai cách làm tròn 2 chữ số. Nếu không đủ điều kiện, quay về nguồn theo thành tiền đã chuẩn bị. Đây là quy tắc chuẩn bị dữ liệu, không bảo đảm nhận diện loại tiền hoặc nhà cung cấp chấp nhận số âm.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -50088,7 +50088,7 @@
     "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Giá chưa thuế trước giảm và giá chưa thuế sau giảm có phải cùng lựa chọn khi ghép dòng Ecount không?",
-    "answerVi": "Không. Cấu hình nguồn phân biệt đơn giá chưa thuế trước chiết khấu với đơn giá chưa thuế sau chiết khấu. Chọn nguồn phù hợp với ý nghĩa của cột Ecount; chỉ thay tên trường không làm hai giá trị trở thành một.",
+    "answerVi": "Không. Giá trước giảm và sau giảm được tính riêng. Nguồn đơn giá chưa thuế trước giảm có trong danh sách ghép hiện tại; nguồn đơn giá chưa thuế sau giảm vẫn được xử lý nếu cấu hình ghép cũ đã lưu, nhưng không nằm trong danh sách nguồn chọn mới đã đối chiếu. Kiểm tra bảng ghép thực tế, không mặc định hai nguồn là một hoặc cả hai đều xuất hiện để chọn mới.",
     "tags": [
       "Ecount",
       "đơn bán",
@@ -96084,6 +96084,70 @@
       "bắt buộc",
       "ngày bắt đầu",
       "ngày kết thúc"
+    ]
+  },
+  {
+    "id": "vi-9601",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Dòng đơn bán Ecount có số lượng bằng 0 hoặc âm thì công thức dự phòng thành tiền có còn áp dụng không?",
+    "answerVi": "Không. Bước tính lại tiền giảm theo tỷ lệ và thành tiền không dương chỉ chạy khi cả lượng và đơn giá có thuế dương. Nếu lượng bằng 0 hoặc âm, hoặc giá không dương, giữ các số đã đọc của dòng (giá trị thiếu lấy 0). Bước chọn đơn giá sau giảm chỉ chia khi lượng cùng thành tiền đã chuẩn bị đều dương; nếu không thì lấy giá gốc. Ở bước dựng dòng chuẩn, lượng bằng 0 cho tiền trước thuế và VAT đều bằng 0; lượng âm có thể tạo số tiền âm theo phép nhân. Đây chỉ là cách tính dữ liệu đầu vào đơn bán, không xác nhận đơn hàng trả được gửi hoặc Ecount chấp nhận số âm.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Lượng dòng bằng 0 có bị chia cho 0 khi tính giá Ecount không?",
+      "Dòng lượng âm hoặc đơn giá 0 có tự tính lại giảm theo tỷ lệ Ecount không?"
+    ]
+  },
+  {
+    "id": "vi-9602",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao thành tiền chuẩn bị gửi Ecount và tổng tiền trước thuế cộng VAT có thể lệch vài đồng hoặc phần lẻ?",
+    "answerVi": "Thành tiền dòng dương đã lưu giữ nguyên; nếu cần thì tính lại theo giá gốc nhân lượng trừ tiền giảm. Đơn giá có thuế sau giảm được làm tròn 2 chữ số khi chia thành tiền cho lượng. Sau đó mới tách thuế và làm tròn tiền trước thuế, VAT riêng 2 chữ số. Ví dụ số tiền dòng 100, lượng 3, thuế 0%: đơn giá sau giảm 33,33; tiền trước thuế 99,99; VAT 0, trong khi thành tiền dòng vẫn 100. Đây là phép dựng chuẩn, không phải cam kết số tiền cuối của Ecount khi có cấu hình ghép riêng.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ecount làm tròn đơn giá trước hay sau khi nhân số lượng và tách thuế?",
+      "Thành tiền 100 chia ba món, tại sao tiền trước thuế chuẩn không đúng 100?"
+    ]
+  },
+  {
+    "id": "vi-9603",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao hai nguồn số tiền ngoại tệ và tổng số tiền ngoại tệ trên dòng Ecount không luôn bằng nhau?",
+    "answerVi": "Nguồn số tiền ngoại tệ theo dòng lấy thành tiền đã chuẩn bị chia tỷ giá dương và làm tròn 2 chữ số; nếu thành tiền vẫn không dương mới dự phòng giá gốc nhân lượng. Nếu tỷ giá hoặc số tiền sau dự phòng không dương, nguồn này không trả về số tiền. Nguồn tổng số tiền ngoại tệ tính giá gốc có thuế chia tỷ giá × lượng, trừ tiền giảm quy đổi đã làm tròn 2 chữ số rồi làm tròn kết quả 2 chữ số. Nếu tiền giảm không dương thì phần giảm quy đổi dùng trong phép tính tổng là 0; nếu tỷ giá, giá gốc hoặc lượng không dương thì nguồn tổng không trả về số tiền. Ví dụ giá 150.000đ, lượng 2, giảm 10.000đ nhưng thành tiền lưu 280.000đ, tỷ giá 25.000: nguồn thành tiền 11,20; nguồn tổng tính lại 11,60. Luồng cuối còn xét đơn giá, lượng đã ghép và loại tiền; không khẳng định số hãng ghi nhận chỉ từ hai phép tính này.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Ghép số tiền ngoại tệ khác tổng số tiền ngoại tệ ở điểm nào?",
+      "Số tiền dòng đã lưu khác giá nhân lượng trừ giảm thì hai nguồn ngoại tệ Ecount tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9604",
+    "moduleNameVi": "Tích hợp Ecount và hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "Ecount có luôn lấy đơn giá gốc và thành tiền dòng vào các cột tiền mặc định khi đã thiết lập ghép dòng riêng không?",
+    "answerVi": "Không. Luồng dựng tiền trước thuế và VAT chuẩn trước, rồi áp bảng ghép dòng. Các cột đơn giá và thành tiền mặc định chỉ được điền dự phòng khi cột đích tương ứng chưa được điền; giá trị 0 đã ghép không tự bị thay bằng giá dự phòng. Bước ghép trường tùy chỉnh cấp đơn có thể thay giá trị đã điền. Riêng cột số tiền ngoại tệ chuẩn còn có phép xác định riêng theo thành tiền, không nhất thiết dùng nguồn đã chọn, và có thể được tính lại ở bước cuối đối với đơn ngoại tệ. Vì vậy hãy kiểm tra nguồn ghép của đúng cột, không suy một cột đang hiển thị giá sau giảm đồng nghĩa mọi cột đều dùng giá sau giảm.",
+    "tags": [
+      "Ecount",
+      "đơn bán",
+      "đối soát tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Thay nguồn ghép cột giá Ecount có giữ công thức mặc định cho cột đó không?",
+      "Cần xem bảng ghép nào khi thành tiền Ecount khác thành tiền dòng Getfly?"
     ]
   }
 ]

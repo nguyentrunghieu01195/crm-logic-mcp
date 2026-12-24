@@ -386,5 +386,37 @@
     "exceptionsVi": "Các quy tắc kiểm tra bổ sung khác phụ thuộc từng loại quy trình duyệt đơn được cấu hình.",
     "scopeVi": "Tạo mới và kiểm tra dữ liệu đơn từ nhân sự HRM.",
     "answerDigest": "5e163ddcc76ddf3c01ac7ba15fe8aa5f1fc9424a178a2b3fc3e3859da1f5fd24"
+  },
+  {
+    "id": "vi-5121",
+    "answerDigest": "4f50edca5a4fc6a1969eb7f585d87ef193e56839e5161d5f9807c5fbef508136",
+    "conditionsVi": "Dòng đơn bán chuẩn bị gửi Ecount. Q là lượng, P là đơn giá gốc có thuế, G là tiền hàng gốc, D là tiền giảm cả dòng, r là tỷ lệ giảm, A là thành tiền dòng. Q và P cùng dương mới cho phép tính lại dự phòng.",
+    "formulaVi": "G=P×Q; D nếu D lưu≤0 và tỷ lệ r>0 thì round(G×r/100,2), nếu không giữ D lưu. A nếu A lưu≤0 thì G−D trong điều kiện P,Q>0. Giá sau giảm = round(A/Q,2) khi Q,A>0; nếu không thì P.",
+    "exceptionsVi": "Nếu A lưu dương giữ nguyên; nếu Q/P không dương không chạy tính lại G−D; nếu A sau tính lại vẫn không dương thì lấy giá gốc cho bước đơn giá sau giảm.",
+    "scopeVi": "Chuẩn bị dòng gửi, không ghi sửa đơn nguồn hoặc xác nhận dữ liệu nhà cung cấp; VAT/ghép trường xử lý tiếp."
+  },
+  {
+    "id": "vi-5120",
+    "answerDigest": "1f55ea2997e849f0134a44b6991284ae221bc66639c3ddf207648e1fda939b68",
+    "conditionsVi": "Q là lượng, P là đơn giá gốc có thuế, D là tiền giảm cả dòng, r là tỷ lệ giảm, A là thành tiền dòng. Q>0 và P>0; tiền giảm dương đã lưu ưu tiên.",
+    "formulaVi": "Nếu r>0 và D lưu≤0: D=round(P×Q×r/100,2); sau đó nếu A lưu≤0: A=P×Q−D.",
+    "exceptionsVi": "Không cộng tiếp tỷ lệ vào D dương; A dương được giữ; nếu Q hoặc P không dương, không thực hiện hai phép tính lại.",
+    "scopeVi": "Giảm của cả dòng đơn bán trong bước chuẩn bị gửi Ecount."
+  },
+  {
+    "id": "vi-5122",
+    "answerDigest": "d895d71549e10a6f4557c23129e8482e1e4967107952ac31e52c9a20e604bc08",
+    "conditionsVi": "Q là lượng, r là thuế suất áp dụng, T là đơn giá có thuế sau giảm đã chuẩn bị. Ưu tiên lựa chọn khớp trên đơn (kể cả 0%) hoặc thuế mặc định dương khi không có lựa chọn khớp.",
+    "formulaVi": "T=giá có thuế sau giảm; E=T×100/(100+r); trước thuế=round(E×Q,2); VAT=round((T−E)×Q,2). Không round E trước khi nhân trong dòng chuẩn.",
+    "exceptionsVi": "Không lựa chọn thuế khớp và không mặc định dương: E=T. Q=0 cho hai khoản 0. Các cột ghép có thể thay dữ liệu chuẩn.",
+    "scopeVi": "Tiền trước thuế/VAT chuẩn bị gửi, không bảo đảm giá trị Ecount ghi nhận."
+  },
+  {
+    "id": "vi-5133",
+    "answerDigest": "eadee9b179883f7d744391c6e92ebfbcf21b61a09a069f3f065f5793a917d97a",
+    "conditionsVi": "Đơn ngoại tệ; P là đơn giá gốc có thuế, Q là lượng, A là thành tiền đã qua bước chuẩn bị dòng, R là tỷ giá.",
+    "formulaVi": "Nguồn theo thành tiền: nếu A≤0 sau chuẩn bị thì dùng A=P×Q; nếu A,R>0 thì round(A/R,2), nếu không thì không trả về số tiền.",
+    "exceptionsVi": "Bước cuối: Q đã ghép>0 và đơn giá đã ghép khác 0 thì round(đơn giá×Q,2); riêng R>0 và đơn giá đã ghép>R thì round(đơn giá/R×Q,2). Nếu không đạt điều kiện lượng và đơn giá, dùng nguồn theo thành tiền. Nguồn tổng ngoại tệ khác cách tính, nội tệ không giữ thông tin ngoại tệ; không bảo đảm nhà cung cấp chấp nhận số âm.",
+    "scopeVi": "Nguồn ghép ngoại tệ theo thành tiền dòng, không đồng nhất mọi cột cuối."
   }
 ]
