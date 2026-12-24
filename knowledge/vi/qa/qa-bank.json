@@ -37278,45 +37278,45 @@
     "id": "vi-4129",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết nguồn đơn hàng có thông tin tên nguồn đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tên nguồn đơn hàng” thuộc dữ liệu chi tiết nguồn đơn hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đổi tên nguồn đơn hàng trong danh mục có làm tên nguồn truy xuất trên đơn mua hoặc đơn bán cũ đổi không?",
+    "answerVi": "Có thể thấy tên mới vì dữ liệu nguồn đơn hàng trên cả đơn mua và đơn bán được tra từ nguồn đang liên kết, không phải một bản chụp tên lúc lập đơn. Tên và mã nguồn là hai trường riêng; khi sửa mã còn phải kiểm tra trùng. Đổi tên không tự chuyển các đơn sang nguồn khác.",
     "tags": [
       "nguồn đơn hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên nguồn đơn hàng thì có tra được trong dữ liệu chi tiết nguồn đơn hàng không?",
-      "Dữ liệu chi tiết nguồn đơn hàng có hỗ trợ đọc mục tên nguồn đơn hàng không?"
+      "Tra dữ liệu chi tiết nguồn đơn hàng có thông tin tên nguồn đơn hàng không?",
+      "Tìm tên nguồn đơn hàng thì có tra được trong dữ liệu chi tiết nguồn đơn hàng không?"
     ]
   },
   {
     "id": "vi-4130",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mẫu thư điện tử có thông tin nội dung mẫu không?",
-    "answerVi": "Có. Thông tin “Nội dung mẫu” thuộc dữ liệu chi tiết mẫu thư điện tử. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Nội dung mẫu thư điện tử có phải ảnh xem trước của mẫu không, và khi lưu mẫu có cần nhập nội dung không?",
+    "answerVi": "Mẫu thư có nội dung HTML dùng lại và ảnh xem trước là dữ liệu riêng. Khi tạo mẫu, CRM yêu cầu tên và nội dung mẫu; khi chỉnh sửa, trường nội dung nếu được gửi cũng phải có giá trị. Luồng tạo ảnh xem trước có thể xử lý ảnh tự sinh từ nội dung hoặc ảnh được cung cấp tùy cách tạo. Có ảnh xem trước không thay phần nội dung thư.",
     "tags": [
       "mẫu thư điện tử",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm nội dung mẫu thì có tra được trong dữ liệu chi tiết mẫu thư điện tử không?",
-      "Dữ liệu chi tiết mẫu thư điện tử có hỗ trợ đọc mục nội dung mẫu không?"
+      "Tra dữ liệu chi tiết mẫu thư điện tử có thông tin nội dung mẫu không?",
+      "Tìm nội dung mẫu thì có tra được trong dữ liệu chi tiết mẫu thư điện tử không?"
     ]
   },
   {
     "id": "vi-4131",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết trang đích có thông tin trạng thái active không?",
-    "answerVi": "Có. Thông tin “Trạng thái active” thuộc dữ liệu chi tiết trang đích. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Công tắc Active trong danh sách trang đích có phải công tắc xuất bản hoặc ngừng toàn bộ trang web không?",
+    "answerVi": "Không nên hiểu như vậy. Giao diện Getfly chú thích công tắc này là cho phép hiển thị link tiếp thị liên kết trong hệ thống phản hồi Circle; giá trị mặc định của trang mới nếu không chỉ định là tắt. Thao tác công tắc chỉ đổi trạng thái này. Không đủ bằng chứng từ việc bật/tắt để khẳng định URL công khai ngừng hoạt động hoặc trang đã xuất bản.",
     "tags": [
       "trang đích",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm trạng thái active thì có tra được trong dữ liệu chi tiết trang đích không?",
-      "Dữ liệu chi tiết trang đích có hỗ trợ đọc mục trạng thái active không?"
+      "Tra dữ liệu chi tiết trang đích có thông tin trạng thái active không?",
+      "Tìm trạng thái active thì có tra được trong dữ liệu chi tiết trang đích không?"
     ]
   },
   {
@@ -37383,75 +37383,75 @@
     "id": "vi-4136",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin mối quan hệ mặc định không?",
-    "answerVi": "Có. Thông tin “Mối quan hệ mặc định” thuộc dữ liệu chi tiết mối quan hệ khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Khi kéo một mối quan hệ khác lên đầu danh sách, khách mới chưa chọn mối quan hệ có mặc định vào mối quan hệ đó không?",
+    "answerVi": "Không theo luồng tạo khách được rà. Khi chưa có mối quan hệ, hệ thống gán mối quan hệ Mới mặc định; thay thứ tự danh mục chỉ cập nhật thứ tự các mục. Đây khác thao tác thay mối quan hệ của khách. Cờ mối quan hệ mặc định còn có ràng buộc bảo vệ khỏi xóa.",
     "tags": [
       "mối quan hệ khách hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mối quan hệ mặc định thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?",
-      "Dữ liệu chi tiết mối quan hệ khách hàng có hỗ trợ đọc mục mối quan hệ mặc định không?"
+      "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin mối quan hệ mặc định không?",
+      "Tìm mối quan hệ mặc định thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?"
     ]
   },
   {
     "id": "vi-4137",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin thứ tự sắp xếp không?",
-    "answerVi": "Có. Thông tin “Thứ tự sắp xếp” thuộc dữ liệu chi tiết mối quan hệ khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Thứ tự sắp xếp mối quan hệ khách hàng khi kéo thả được lưu như thế nào, có đổi mối quan hệ hiện tại của khách không?",
+    "answerVi": "Màn cấu hình gửi thứ tự các mục sau khi kéo thả; hệ thống gán số thứ tự từ 1 cho danh sách được gửi. Thao tác này chỉ sắp xếp danh mục, không tự đổi mối quan hệ của từng khách hay là phép chuyển bước chăm sóc. Khi cần theo dõi khách chuyển trạng thái hãy xem hồ sơ khách và lịch sử mối quan hệ.",
     "tags": [
       "mối quan hệ khách hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thứ tự sắp xếp thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?",
-      "Dữ liệu chi tiết mối quan hệ khách hàng có hỗ trợ đọc mục thứ tự sắp xếp không?"
+      "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin thứ tự sắp xếp không?",
+      "Tìm thứ tự sắp xếp thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?"
     ]
   },
   {
     "id": "vi-4138",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên mối quan hệ không?",
-    "answerVi": "Có. Thông tin “Tên mối quan hệ” thuộc dữ liệu chi tiết mối quan hệ khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đổi tên mối quan hệ khách hàng có phải chỉ chỉnh chữ hiển thị, hay Getfly còn kiểm tra mã tên mới?",
+    "answerVi": "Khi tạo hoặc đổi tên mối quan hệ, Getfly sinh lại mã theo dạng chuẩn hóa của tên, sau đó kiểm tra mã trùng. Do đó hai tên khác dấu hoặc cách viết có thể bị coi trùng nếu mã chuẩn hóa giống nhau. Việc sửa tên không tự tạo mối quan hệ mới và không tự chuyển những khách đã gắn mục đó.",
     "tags": [
       "mối quan hệ khách hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên mối quan hệ thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?",
-      "Dữ liệu chi tiết mối quan hệ khách hàng có hỗ trợ đọc mục tên mối quan hệ không?"
+      "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên mối quan hệ không?",
+      "Tìm tên mối quan hệ thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?"
     ]
   },
   {
     "id": "vi-4139",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên người tạo không?",
-    "answerVi": "Có. Thông tin “Tên người tạo” thuộc dữ liệu chi tiết mối quan hệ khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người tạo trong dữ liệu mối quan hệ khách hàng là người lập danh mục hay người vừa sửa tên của mối quan hệ?",
+    "answerVi": "Là tên tra từ hồ sơ nhân viên đã được ghi là người tạo danh mục. Khi sửa, hệ thống ghi người cập nhật riêng, không thay người tạo ở nhánh sửa này. Trên màn cấu hình, tên người tạo hiển thị cùng ngày tạo; không lấy tên đó làm bằng chứng ai vừa sửa hoặc ai tạo khách hàng liên quan.",
     "tags": [
       "mối quan hệ khách hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người tạo thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?",
-      "Dữ liệu chi tiết mối quan hệ khách hàng có hỗ trợ đọc mục tên người tạo không?"
+      "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên người tạo không?",
+      "Tìm tên người tạo thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?"
     ]
   },
   {
     "id": "vi-4140",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên người xóa không?",
-    "answerVi": "Có. Thông tin “Tên người xóa” thuộc dữ liệu chi tiết mối quan hệ khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên người xóa của mối quan hệ khách hàng còn giữ ở ô người xóa sau khi khôi phục danh mục không?",
+    "answerVi": "Không qua dữ liệu hiện hành của mục. Lúc xóa danh mục, hệ thống ghi người xóa và ngày xóa; khôi phục xóa hai thông tin này và đưa mục về hợp lệ. Vì vậy tên người xóa có thể trống sau khi khôi phục dù trước đây đã từng xóa; nếu cần lịch sử phải rà nhật ký phù hợp.",
     "tags": [
       "mối quan hệ khách hàng",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người xóa thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?",
-      "Dữ liệu chi tiết mối quan hệ khách hàng có hỗ trợ đọc mục tên người xóa không?"
+      "Tra dữ liệu chi tiết mối quan hệ khách hàng có thông tin tên người xóa không?",
+      "Tìm tên người xóa thì có tra được trong dữ liệu chi tiết mối quan hệ khách hàng không?"
     ]
   },
   {
@@ -37473,15 +37473,15 @@
     "id": "vi-4142",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin mã đơn hàng mua không?",
-    "answerVi": "Có. Thông tin “Mã đơn hàng mua” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Mã đơn mua tại lịch sử thanh toán là mã chứng từ thanh toán hay mã đơn mua đang liên kết?",
+    "answerVi": "Là mã của đơn mua liên kết với khoản thanh toán; bấm mã ở danh sách sẽ mở chi tiết đơn nếu có quyền. Một đơn mua có nhiều khoản trả tiền có thể xuất hiện nhiều dòng cùng mã, vì mỗi dòng là một khoản. Không dùng mã đơn thay mã phiếu chi hoặc coi các dòng cùng mã nhất thiết là giao dịch trùng.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm mã đơn hàng mua thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục mã đơn hàng mua không?"
+      "Tra lịch sử thanh toán đơn hàng mua có thông tin mã đơn hàng mua không?",
+      "Tìm mã đơn hàng mua thì có tra được trong lịch sử thanh toán đơn hàng mua không?"
     ]
   },
   {
@@ -37503,15 +37503,15 @@
     "id": "vi-4144",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin ngày đặt hàng không?",
-    "answerVi": "Có. Thông tin “Ngày đặt hàng” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày đặt hàng ở lịch sử thanh toán đơn mua lấy từ chứng từ mua hay thời điểm phát sinh giao dịch?",
+    "answerVi": "Ngày đặt được tra từ chính đơn mua liên kết; ngày thanh toán lấy từ khoản thanh toán và hiển thị ở cột riêng. Ví dụ đơn đặt ngày 1, trả tiền ngày 5 thì dòng có Ngày đơn 1 và Ngày thanh toán 5. Lọc lịch sử theo thanh toán hay theo ngày đơn là các tiêu chí khác nhau, không dùng ngày đặt để đối soát ngày chi quỹ.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ngày đặt hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục ngày đặt hàng không?"
+      "Tra lịch sử thanh toán đơn hàng mua có thông tin ngày đặt hàng không?",
+      "Tìm ngày đặt hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?"
     ]
   },
   {
@@ -37533,30 +37533,30 @@
     "id": "vi-4146",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên khách hàng trong lịch sử thanh toán đơn mua có phải tên lưu trên đơn lúc trả tiền hay tên hồ sơ nhà cung cấp hiện tại?",
+    "answerVi": "Lịch sử thanh toán truy xuất tên hồ sơ khách/nhà cung cấp hiện tại gắn với đơn mua. Đây là nhà cung cấp của đơn mua, không phải khách mua hàng của doanh nghiệp. Tên khác với tên lưu trên chứng từ cũ là có thể xảy ra khi hồ sơ đổi tên. Đối chiếu đúng mã đơn, hồ sơ và phiếu chi; kiểm tra quyền nếu tên bị che.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên khách hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục tên khách hàng không?"
+      "Tra lịch sử thanh toán đơn hàng mua có thông tin tên khách hàng không?",
+      "Tìm tên khách hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?"
     ]
   },
   {
     "id": "vi-4147",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin tên người thực hiện đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tên người thực hiện đơn hàng” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Nếu chuyển người thực hiện đơn mua sau khi đã thanh toán, tên dưới mã đơn trong lịch sử thanh toán có thể thay đổi không?",
+    "answerVi": "Có. Tên dưới mã đơn được tra từ người đang được giao đơn mua liên kết tại thời điểm truy xuất, không lưu riêng tên người thực hiện tại từng lần chi tiền. Cột người thanh toán là người ghi khoản riêng. Khi cần xác minh ai đã chi tiền trước khi bàn giao đơn, xem cột người thanh toán và chứng từ liên quan.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục tên người thực hiện đơn hàng không?"
+      "Tra lịch sử thanh toán đơn hàng mua có thông tin tên người thực hiện đơn hàng không?",
+      "Tìm tên người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?"
     ]
   },
   {
@@ -37578,15 +37578,15 @@
     "id": "vi-4149",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra lịch sử thanh toán đơn hàng mua có thông tin ảnh người thực hiện đơn hàng không?",
-    "answerVi": "Có. Thông tin “Ảnh người thực hiện đơn hàng” thuộc lịch sử thanh toán đơn hàng mua. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ảnh ở dòng lịch sử thanh toán đơn mua có phải ảnh được lưu lại từ lúc khoản thanh toán phát sinh không?",
+    "answerVi": "Không. Ảnh ở cột mã đơn lấy ảnh hồ sơ của người đang được giao thực hiện đơn mua. Khi người đó đổi ảnh hoặc đơn chuyển người thực hiện, ảnh được truy xuất có thể thay đổi. Không dùng ảnh là bằng chứng danh tính người đã chi tiền; xem người thanh toán và chứng từ.",
     "tags": [
       "lịch sử thanh toán đơn hàng mua",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm ảnh người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?",
-      "Lịch sử thanh toán đơn hàng mua có hỗ trợ đọc mục ảnh người thực hiện đơn hàng không?"
+      "Tra lịch sử thanh toán đơn hàng mua có thông tin ảnh người thực hiện đơn hàng không?",
+      "Tìm ảnh người thực hiện đơn hàng thì có tra được trong lịch sử thanh toán đơn hàng mua không?"
     ]
   },
   {
@@ -39559,7 +39559,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin danh sách kỳ thanh toán không?",
-    "answerVi": "Có. Thông tin “Danh sách kỳ thanh toán” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Kỳ thanh toán của báo giá gồm tiêu đề, ngày dự kiến, tỷ lệ %, số tiền và mô tả; tiền kỳ = tổng cộng báo giá × tỷ lệ / 100. Ví dụ báo giá 20 triệu, kỳ 30% là 6 triệu. Mục này được hiển thị khi bật sử dụng kỳ thanh toán; quy định bắt buộc nhập phụ thuộc cài đặt. Đây là dự kiến, không phải bằng chứng đã thu tiền.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39574,7 +39574,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin danh sách sản phẩm không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chi tiết đọc các dòng sản phẩm hợp lệ của báo giá, gồm số lượng, đơn vị, giá, chiết khấu và thành tiền; có thể có dòng con cấu thành hoặc biến thể. Danh sách quà tặng được lấy riêng, không phải toàn bộ các dòng sản phẩm thường. Số dòng báo giá không đồng nghĩa số lượng đã xuất kho.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39589,7 +39589,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Danh sách tệp đính kèm” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chi tiết báo giá có phần Tệp đính kèm hiển thị danh sách tệp liên kết với báo giá. Có thể không có tệp nếu chưa đính kèm. Phân biệt với Nội dung điều khoản, là nội dung văn bản riêng; không suy ra các tài liệu khác của khách hàng đều được đính kèm báo giá.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39604,7 +39604,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin lần báo giá thứ i không?",
-    "answerVi": "Có. Thông tin “Lần báo giá thứ i” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Lần báo giá là số nguyên người dùng có thể nhập khi tạo/sửa, mặc định trên form tạo là 1. Nó khác mã báo giá dùng nhận diện chứng từ. Không nên dùng con số này để kết luận CRM đã tự lưu hoặc tự tăng phiên bản sau mỗi lần chỉnh sửa.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39619,7 +39619,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin mã báo giá không?",
-    "answerVi": "Có. Thông tin “Mã báo giá” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mã báo giá nhận diện báo giá, có thể nhập trên form; với mã nhập trùng báo giá hợp lệ khác hệ thống kiểm tra và báo lỗi. Nếu bỏ trống ở luồng tạo thông thường, CRM tạo mã theo thiết lập mã báo giá, hoặc dạng mặc định bắt đầu bằng BG. Không nhầm với trường số lần báo giá.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39634,7 +39634,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin nội dung điều khoản không?",
-    "answerVi": "Có. Thông tin “Nội dung điều khoản” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Nội dung điều khoản là nội dung văn bản riêng của báo giá, khác trường Mô tả, kỳ thanh toán có cấu trúc và tệp đính kèm. Chi tiết cho phép xem thêm/thu gọn nếu nội dung dài. Việc có nội dung điều khoản không đồng nghĩa báo giá đã được duyệt hoặc khách đã chấp thuận.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39649,7 +39649,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tên khách hàng không?",
-    "answerVi": "Có. Thông tin “Tên khách hàng” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Khi lập báo giá từ hồ sơ khách hàng, CRM điền tên và mã của khách được chọn vào thông tin báo giá. Trường tên báo giá phản ánh giá trị lưu trên chứng từ khi ghi nhận thông tin khách; không mặc định coi nó là tên luôn cập nhật theo hồ sơ khách ở mọi thời điểm. Phân biệt với tên người liên hệ.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39664,7 +39664,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tên liên hệ không?",
-    "answerVi": "Có. Thông tin “Tên liên hệ” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên liên hệ là người giao dịch thuộc khách của báo giá. Nếu chọn liên hệ cụ thể hợp lệ, hệ thống lấy tên, điện thoại và email của liên hệ đó; nếu không chọn, luồng lập báo giá lấy liên hệ chính của hồ sơ khách. Liên hệ không hợp lệ có thể để trống tên. Khác với tên doanh nghiệp/khách hàng trên chứng từ.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39679,7 +39679,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tên người duyệt không?",
-    "answerVi": "Có. Thông tin “Tên người duyệt” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trong dữ liệu chi tiết. Khi lập hoặc sửa qua luồng thông thường, báo giá về Chờ duyệt và người duyệt được bỏ trống; khi duyệt thành công, hệ thống ghi nhận người thực hiện thao tác duyệt. Tên người duyệt được lấy từ thông tin người dùng tương ứng. Không suy từ tên người thực hiện hoặc người tạo ra người duyệt; chưa xác nhận vị trí hiển thị riêng của tên này trên màn hình chi tiết.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39694,7 +39694,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tên người thực hiện không?",
-    "answerVi": "Có. Thông tin “Tên người thực hiện” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Người thực hiện là nhân viên được giao báo giá, được chọn khi lập và có thông tin tên, email, điện thoại hiển thị trên chi tiết. Đây là vai trò khác người tạo, người duyệt và người phụ trách hồ sơ khách hàng; không nhất thiết là cùng một người.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39709,7 +39709,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tên người tạo không?",
-    "answerVi": "Có. Thông tin “Tên người tạo” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trong dữ liệu. Người tạo là tài khoản thực hiện luồng lập báo giá, còn người thực hiện là người được giao trên báo giá. Tên người tạo được lấy theo hồ sơ người dùng và có cột riêng trên danh sách; chưa xác nhận luôn có dòng tên người tạo riêng trên mọi bố cục chi tiết.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39724,7 +39724,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin tổng cộng báo giá không?",
-    "answerVi": "Có. Thông tin “Tổng cộng báo giá” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tổng cộng báo giá = tổng thành tiền các dòng sản phẩm + phí vận chuyển + phí lắp đặt + VAT cấp báo giá − chiết khấu cấp báo giá. Các khoản % được tính theo lựa chọn trước/sau thuế và làm tròn theo cấu hình; không cộng lại chiết khấu hoặc VAT dòng đã nằm trong thành tiền dòng. Đây là giá trị báo giá, không phải số tiền khách đã thanh toán.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39739,7 +39739,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết báo giá có thông tin áp dụng chiết khấu sau thuế không?",
-    "answerVi": "Có. Thông tin “Áp dụng chiết khấu sau thuế” thuộc dữ liệu chi tiết báo giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Chiết khấu sau thuế nghĩa là tính VAT cấp báo giá trước, sau đó tính chiết khấu % trên cơ sở đã gồm VAT; nếu trước thuế thì tính chiết khấu trước và VAT trên phần đã trừ chiết khấu. Ví dụ cơ sở 100.000đ, VAT 10%, chiết khấu 10%, không có phí: sau thuế VAT 10.000đ, chiết khấu 11.000đ; trước thuế chiết khấu 10.000đ, VAT 9.000đ. Cả hai ví dụ cùng tổng 99.000đ nhưng giá trị VAT, chiết khấu khác nhau; phí và làm tròn có thể làm thay đổi kết quả.",
     "tags": [
       "báo giá",
       "dữ liệu nghiệp vụ"
@@ -39754,7 +39754,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin thời gian cập nhật lần cuối không?",
-    "answerVi": "Có. Thông tin “Thời gian cập nhật lần cuối” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trong dữ liệu. Thời gian cập nhật lần cuối được ghi theo thời điểm hệ thống xử lý khi tạo/sửa hồ sơ và khi thực hiện một số cập nhật, ví dụ cập nhật liên hệ lần cuối. Nó khác ngày tạo và ngày liên hệ lần cuối, không dùng để kết luận lần chăm sóc gần nhất. Chưa xác nhận trường này có hiển thị độc lập trên mọi giao diện chi tiết.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39769,7 +39769,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin bỏ nhận email không?",
-    "answerVi": "Có. Thông tin “Bỏ nhận email” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trong dữ liệu hồ sơ khách hàng. Bỏ nhận email là cờ lựa chọn không nhận email, khác việc bỏ trống địa chỉ email. Liên hệ cũng có lựa chọn nhận/bỏ nhận tách riêng; khi kiểm tra vì sao một người không nhận email, cần phân biệt khách hàng và liên hệ. Chưa xác nhận mọi kênh gửi đều thực thi như nhau hoặc có nút đổi cờ hồ sơ riêng trên màn hình chi tiết.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39784,7 +39784,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin logo khách hàng không?",
-    "answerVi": "Có. Thông tin “Logo khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Hồ sơ lưu logo khách hàng và ảnh thu nhỏ của logo riêng; chi tiết hiển thị ảnh thu nhỏ cạnh tên khách. Không nhầm logo với ảnh đại diện của người phụ trách, cũng không phải bắt buộc có ảnh với mọi cấu hình trường.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39799,7 +39799,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin mã số thuế không?",
-    "answerVi": "Có. Thông tin “Mã số thuế” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trường Mã số thuế được lưu dạng chuỗi, riêng với mã khách hàng dùng nhận diện hồ sơ. Chi tiết hiển thị giá trị hoặc không có dữ liệu; nhập mã số thuế không tự chứng minh doanh nghiệp đã được cơ quan thuế xác minh hoặc đã phát hành hóa đơn.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39814,7 +39814,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin mô tả khách hàng không?",
-    "answerVi": "Có. Thông tin “Mô tả khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mô tả khách hàng là nội dung ghi chú chung trong hồ sơ, hiển thị ở phần thông tin chi tiết, khác Mô tả liên hệ lần cuối và phản hồi dịch vụ/đánh giá sao. Không dùng trường mô tả để suy ra toàn bộ lịch sử chăm sóc; có thể trống nếu chưa nhập.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39829,7 +39829,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin mô tả liên hệ lần cuối không?",
-    "answerVi": "Có. Thông tin “Mô tả liên hệ lần cuối” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mô tả liên hệ lần cuối gắn với hoạt động gần nhất được CRM ghi nhận, hiển thị khi xem thông tin liên hệ lần cuối; khác tên liên hệ chính. Khi tạo hồ sơ, mô tả ban đầu có thể là Tạo khách hàng, nên có dữ liệu ở đây không chứng minh nhân viên đã gọi hay gặp khách. Thay đổi liên hệ lần cuối tùy quyền.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39844,7 +39844,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin mối quan hệ khách hàng không?",
-    "answerVi": "Có. Thông tin “Mối quan hệ khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mối quan hệ khách hàng là một giá trị phân loại trạng thái quan hệ trên hồ sơ; mặc định khi chưa chọn ở luồng tạo thường là mối quan hệ mới. Chi tiết có tên và màu của mối quan hệ để xem/chuyển theo quyền. Khác với nhóm khách hàng (có thể nhiều nhóm) và danh sách nhân viên liên quan.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39859,7 +39859,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin nguồn khách hàng không?",
-    "answerVi": "Có. Thông tin “Nguồn khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Nguồn khách hàng là danh sách nguồn nghiệp vụ có thể nhiều giá trị, hiển thị ở mục Nguồn. Khác với cách hồ sơ được nhập (ví dụ import). Khi gộp khách hàng qua luồng thông thường, nguồn của hai hồ sơ được hợp nhất không trùng; sửa nguồn còn phụ thuộc thiết lập khóa trường.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39874,7 +39874,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin ngành kinh doanh không?",
-    "answerVi": "Có. Thông tin “Ngành kinh doanh” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngành kinh doanh là trường phân loại theo danh sách, khác nhóm khách hàng, nguồn hoặc mã số thuế; dữ liệu có thể nhiều ngành. Chi tiết hiển thị giá trị hoặc không có dữ liệu nếu chưa gán. Trong luồng gộp hồ sơ, ngành của hồ sơ giữ lại chỉ được điền từ hồ sơ gộp nếu đang trống, khác nguồn và nhóm được hợp nhất.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39889,7 +39889,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin người phụ trách khách hàng không?",
-    "answerVi": "Có. Thông tin “Người phụ trách khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Người phụ trách là một nhân viên được gán quản lý hồ sơ, hiển thị tên và ảnh đại diện; nếu đủ quyền có thể chọn người phụ trách khác từ danh sách được phép. Người phụ trách khác người tạo và danh sách người liên quan; thay đổi người phụ trách không tự chứng minh toàn bộ công việc, đơn hàng đã chuyển người thực hiện.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -39904,7 +39904,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết khách hàng có thông tin nội dung nhập khách hàng không?",
-    "answerVi": "Có. Thông tin “Nội dung nhập khách hàng” thuộc dữ liệu chi tiết khách hàng. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có trong dữ liệu nguồn nhập. Ví dụ luồng tạo khách bằng import ghi nhận nguồn là Import và nội dung ghi người thực hiện cùng ngày nhập. Khác trường Nguồn khách hàng do nghiệp vụ phân loại và khác Mô tả hồ sơ. Chưa xác nhận vị trí hiển thị riêng nội dung nhập trên giao diện chi tiết hoặc nguồn nào cũng ghi giống import.",
     "tags": [
       "khách hàng",
       "dữ liệu nghiệp vụ"
@@ -40728,330 +40728,330 @@
     "id": "vi-4359",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục quận huyện thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục quận huyện, kiểm tra quyền “Truy cập quản trị”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Muốn khôi phục quận huyện đã xóa thì quyền quản lý khách hàng có đủ không?",
+    "answerVi": "Không mặc định. Luồng khôi phục quận huyện dùng quyền Truy cập quản trị; bản ghi phải đã bị xóa, quận huyện còn hiệu lực không được khôi phục lại. Sau khi khôi phục, kiểm tra tỉnh thành liên kết và địa chỉ khách hàng có liên quan. Không suy khôi phục quận huyện sẽ tự khôi phục tỉnh thành hoặc cập nhật toàn bộ địa chỉ.",
     "tags": [
       "quận huyện",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục quận huyện?",
-      "Tài khoản cần được phân quyền gì để khôi phục quận huyện?"
+      "Muốn khôi phục quận huyện thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục quận huyện?"
     ]
   },
   {
     "id": "vi-4360",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục quốc gia thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục quốc gia, kiểm tra quyền “Truy cập quản trị”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập quản trị thì khi khôi phục quốc gia có tự khôi phục mọi tỉnh thành bên dưới không?",
+    "answerVi": "Quyền Truy cập quản trị dùng cho khôi phục quốc gia, đồng thời quốc gia phải đang đã xóa. Luồng đã rà khôi phục bản ghi quốc gia; chưa có căn cứ coi thao tác này tự khôi phục mọi tỉnh thành và quận huyện đã xóa. Kiểm tra từng danh mục cấp dưới và địa chỉ sau khi khôi phục.",
     "tags": [
       "quốc gia",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục quốc gia?",
-      "Tài khoản cần được phân quyền gì để khôi phục quốc gia?"
+      "Muốn khôi phục quốc gia thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục quốc gia?"
     ]
   },
   {
     "id": "vi-4361",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục thuộc tính biến thể thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục thuộc tính biến thể, kiểm tra quyền “Xóa (CRM sản phẩm)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khôi phục thuộc tính biến thể cần quyền gì và có tự khôi phục các giá trị biến thể đã xóa không?",
+    "answerVi": "Khôi phục thuộc tính biến thể dùng quyền Xóa (CRM sản phẩm), không chỉ quyền xem sản phẩm. Thuộc tính phải đang đã xóa, thuộc tính còn hiệu lực không khôi phục lại. Giá trị biến thể là bản ghi riêng có thao tác khôi phục riêng; kiểm tra từng giá trị và sản phẩm liên quan thay vì suy tất cả tự trở lại.",
     "tags": [
       "thuộc tính biến thể",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục thuộc tính biến thể?",
-      "Tài khoản cần được phân quyền gì để khôi phục thuộc tính biến thể?"
+      "Muốn khôi phục thuộc tính biến thể thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục thuộc tính biến thể?"
     ]
   },
   {
     "id": "vi-4362",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục tiêu chí chỉ tiêu KPI thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục tiêu chí chỉ tiêu KPI, kiểm tra quyền “Truy cập (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Trong KPI v3 có quyền Truy cập chỉ tiêu hiệu suất thì khôi phục được mọi tiêu chí KPI không?",
+    "answerVi": "Không. Luồng khôi phục tiêu chí KPI v3 kiểm tra quyền Truy cập (chỉ tiêu hiệu suất), đồng thời tiêu chí phải không phải mặc định và đang đã xóa. Tiêu chí còn hiệu lực hoặc tiêu chí mặc định không áp dụng khôi phục theo luồng này. Không suy khôi phục tiêu chí sẽ tự tính lại KPI các kỳ. Chưa xác nhận nút khôi phục trên mọi màn KPI v3.",
     "tags": [
       "tiêu chí chỉ tiêu KPI",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục tiêu chí chỉ tiêu KPI?",
-      "Tài khoản cần được phân quyền gì để khôi phục tiêu chí chỉ tiêu KPI?"
+      "Muốn khôi phục tiêu chí chỉ tiêu KPI thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục tiêu chí chỉ tiêu KPI?"
     ]
   },
   {
     "id": "vi-4363",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục tỉnh thành thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục tỉnh thành, kiểm tra quyền “Truy cập quản trị”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khôi phục tỉnh thành đã xóa cần quyền gì, có tự khôi phục quận huyện và quốc gia liên kết không?",
+    "answerVi": "Cần quyền Truy cập quản trị và tỉnh thành đang đã xóa. Tỉnh thành còn hiệu lực không khôi phục lại. Luồng đã rà tác động vào bản ghi tỉnh thành; vì vậy kiểm tra quốc gia liên kết và các quận huyện riêng, không mặc định mọi cấp danh mục được phục hồi theo.",
     "tags": [
       "tỉnh thành",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục tỉnh thành?",
-      "Tài khoản cần được phân quyền gì để khôi phục tỉnh thành?"
+      "Muốn khôi phục tỉnh thành thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục tỉnh thành?"
     ]
   },
   {
     "id": "vi-4364",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục đơn hàng mua thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục đơn hàng mua, kiểm tra quyền “Xóa (Đơn hàng mua)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Xóa đơn hàng mua thì khôi phục đơn đã hủy về trạng thái nào?",
+    "answerVi": "Thao tác khôi phục đơn mua dùng quyền Xóa (Đơn hàng mua), đơn phải còn hợp lệ và đang Đã hủy. Khi khôi phục thành công, đơn được đưa về Chờ duyệt, không về trạng thái hoàn thành hoặc đã duyệt trước khi hủy. Đối chiếu lại quyền xem, quy trình duyệt và chứng từ kho, thanh toán liên quan; không mặc định phiếu kho hay công nợ được phục hồi như cũ.",
     "tags": [
       "đơn hàng mua",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục đơn hàng mua?",
-      "Tài khoản cần được phân quyền gì để khôi phục đơn hàng mua?"
+      "Muốn khôi phục đơn hàng mua thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục đơn hàng mua?"
     ]
   },
   {
     "id": "vi-4365",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở biểu mẫu đăng ký thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở biểu mẫu đăng ký, kiểm tra quyền “Truy cập (biểu mẫu đăng ký)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập biểu mẫu đăng ký thì có xem được tất cả biểu mẫu và chỉnh sửa chúng không?",
+    "answerVi": "Không mặc định. Màn quản lý biểu mẫu đăng ký dùng quyền Truy cập (biểu mẫu đăng ký), luồng mở chi tiết còn lấy biểu mẫu hợp lệ theo ngữ cảnh người dùng. Quyền truy cập không tự cấp quyền thêm, sửa hay xóa biểu mẫu khác, và khác với việc khách hàng điền biểu mẫu đăng ký công khai. Kiểm tra phạm vi biểu mẫu và quyền chỉnh sửa nếu cần.",
     "tags": [
       "biểu mẫu đăng ký",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở biểu mẫu đăng ký?",
-      "Tài khoản cần được phân quyền gì để mở biểu mẫu đăng ký?"
+      "Muốn mở biểu mẫu đăng ký thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở biểu mẫu đăng ký?"
     ]
   },
   {
     "id": "vi-4366",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở báo cáo người bán hàng xuất sắc thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở báo cáo người bán hàng xuất sắc, kiểm tra quyền “Truy cập (Người bán hàng xuất sắc)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền mở báo cáo Người bán hàng xuất sắc thì có cần quyền xem tất cả đơn bán không?",
+    "answerVi": "Luồng báo cáo xếp hạng Người bán hàng xuất sắc kiểm tra quyền Truy cập (Người bán hàng xuất sắc) riêng, không coi quyền mở danh sách đơn bán là thay thế. Báo cáo tổng hợp theo phạm vi ngày đơn hàng và các trạng thái Chờ duyệt, Đã duyệt, Đang giao, Hoàn thành của đơn hợp lệ; quyền xem bảng xếp hạng không tự cấp quyền mở từng đơn của người khác.",
     "tags": [
       "báo cáo người bán hàng xuất sắc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo cáo người bán hàng xuất sắc?",
-      "Tài khoản cần được phân quyền gì để mở báo cáo người bán hàng xuất sắc?"
+      "Muốn mở báo cáo người bán hàng xuất sắc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo cáo người bán hàng xuất sắc?"
     ]
   },
   {
     "id": "vi-4367",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở báo cáo tài chính thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở báo cáo tài chính, kiểm tra quyền “Truy cập (Báo cáo tài chính)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập Hạch toán thì có mở được báo cáo tài chính không?",
+    "answerVi": "Không mặc định. Báo cáo tài chính dùng quyền Truy cập (Báo cáo tài chính) riêng, màn hình còn yêu cầu phân hệ tương ứng được bật. Luồng mở chi tiết lấy báo cáo hợp lệ theo ngữ cảnh người dùng. Truy cập chứng từ hạch toán không thay cho quyền báo cáo tài chính hoặc quyền chỉnh sửa cấu hình báo cáo.",
     "tags": [
       "báo cáo tài chính",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo cáo tài chính?",
-      "Tài khoản cần được phân quyền gì để mở báo cáo tài chính?"
+      "Muốn mở báo cáo tài chính thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo cáo tài chính?"
     ]
   },
   {
     "id": "vi-4368",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở báo giá thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở báo giá, kiểm tra quyền “Truy cập (Báo giá)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập báo giá nhưng không mở được báo giá của nhân viên khác, phải kiểm tra gì?",
+    "answerVi": "Quyền Truy cập (Báo giá) cho phép vào phân hệ và là điều kiện khi mở báo giá; bản ghi được tra theo phạm vi dữ liệu của người dùng. Có quyền truy cập chung không mặc định xem mọi báo giá hoặc sửa, duyệt báo giá. Kiểm tra tình trạng báo giá, phạm vi người dùng và quyền xem dữ liệu liên quan trước khi đề nghị thêm quyền thao tác.",
     "tags": [
       "báo giá",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo giá?",
-      "Tài khoản cần được phân quyền gì để mở báo giá?"
+      "Muốn mở báo giá thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở báo giá?"
     ]
   },
   {
     "id": "vi-4369",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở bảng xuất nhập tồn thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở bảng xuất nhập tồn, kiểm tra quyền “Truy cập (Bảng xuất nhập tồn)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền quản lý kho rồi nhưng không mở được bảng xuất nhập tồn, cần quyền nào?",
+    "answerVi": "Bảng xuất nhập tồn sử dụng quyền Truy cập (Bảng xuất nhập tồn) riêng; quyền quản lý kho hoặc quyền tạo phiếu nhập/xuất không thay thế. Khi lấy chi tiết bảng, hệ thống dùng ngữ cảnh người xem và bản ghi hợp lệ. Kiểm tra quyền báo cáo, kho và bộ lọc kỳ; mở bảng không phải quyền điều chỉnh tồn kho.",
     "tags": [
       "bảng xuất nhập tồn",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở bảng xuất nhập tồn?",
-      "Tài khoản cần được phân quyền gì để mở bảng xuất nhập tồn?"
+      "Muốn mở bảng xuất nhập tồn thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở bảng xuất nhập tồn?"
     ]
   },
   {
     "id": "vi-4370",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở bảng xuất nhập tồn theo phân loại thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở bảng xuất nhập tồn theo phân loại, kiểm tra quyền “Truy cập (Bảng xuất nhập tồn)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Bảng xuất nhập tồn theo phân loại biến thể có cần một quyền khác bảng xuất nhập tồn thường không?",
+    "answerVi": "Trong luồng đã rà, bảng xuất nhập tồn theo phân loại biến thể và bảng thường dùng chung quyền Truy cập (Bảng xuất nhập tồn). Chi tiết biến thể được tra riêng theo bản ghi hợp lệ và ngữ cảnh người dùng. Nếu bảng biến thể trống, kiểm tra sản phẩm có biến thể, kho, kỳ và phạm vi dữ liệu; không suy có quyền bảng thường là thấy mọi dòng của tất cả kho.",
     "tags": [
       "bảng xuất nhập tồn theo phân loại",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở bảng xuất nhập tồn theo phân loại?",
-      "Tài khoản cần được phân quyền gì để mở bảng xuất nhập tồn theo phân loại?"
+      "Muốn mở bảng xuất nhập tồn theo phân loại thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở bảng xuất nhập tồn theo phân loại?"
     ]
   },
   {
     "id": "vi-4371",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở ca làm việc thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở ca làm việc, kiểm tra quyền “Truy cập (nhân sự)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập nhân sự thì có mở và chỉnh sửa mọi ca làm việc không?",
+    "answerVi": "Quyền Truy cập (nhân sự) được dùng để kiểm soát vào phần cài đặt nhân sự trên giao diện. Luồng lấy ca chi tiết xét ca còn hiệu lực và ngữ cảnh người dùng; không xác nhận quyền truy cập này tự cấp quyền chỉnh sửa tất cả ca. Kiểm tra menu, ca cụ thể và quyền thao tác; chưa đủ căn cứ nói mọi luồng đọc ca đều kiểm tra cùng một quyền riêng biệt.",
     "tags": [
       "ca làm việc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở ca làm việc?",
-      "Tài khoản cần được phân quyền gì để mở ca làm việc?"
+      "Muốn mở ca làm việc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở ca làm việc?"
     ]
   },
   {
     "id": "vi-4372",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở chiến dịch thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở chiến dịch, kiểm tra quyền “Truy cập (Chiến dịch)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập chiến dịch thì có xem được mọi cơ hội thuộc chiến dịch không?",
+    "answerVi": "Không mặc định. Mở chiến dịch dùng quyền Truy cập (Chiến dịch), chiến dịch được lấy theo ngữ cảnh người dùng và phải còn hợp lệ. Mở cơ hội là thao tác với quyền Truy cập (Cơ hội) riêng; không suy quyền chiến dịch cấp quyền xem, sửa toàn bộ các cơ hội trong đó.",
     "tags": [
       "chiến dịch",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chiến dịch?",
-      "Tài khoản cần được phân quyền gì để mở chiến dịch?"
+      "Muốn mở chiến dịch thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chiến dịch?"
     ]
   },
   {
     "id": "vi-4373",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở chính sách giá thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở chính sách giá, kiểm tra quyền “Truy cập (Chính sách giá)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền xem sản phẩm và đơn bán thì có mở được chính sách giá không?",
+    "answerVi": "Không mặc định. Chính sách giá có quyền Truy cập (Chính sách giá) riêng; chi tiết lấy chính sách hợp lệ theo ngữ cảnh người dùng. Quyền xem sản phẩm hay đơn bán không thay thế quyền này, và quyền mở chính sách không tự cấp quyền chỉnh sửa hoặc thay đổi giá bán.",
     "tags": [
       "chính sách giá",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách giá?",
-      "Tài khoản cần được phân quyền gì để mở chính sách giá?"
+      "Muốn mở chính sách giá thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách giá?"
     ]
   },
   {
     "id": "vi-4374",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở chính sách quà tặng thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở chính sách quà tặng, kiểm tra quyền “Truy cập (Tặng quà)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập chính sách giá thì mở được chính sách quà tặng không?",
+    "answerVi": "Không mặc định. Chính sách quà tặng có quyền Truy cập (Tặng quà) riêng; chi tiết chính sách được lấy theo ngữ cảnh người dùng và bản ghi phải hợp lệ. Quyền mở chính sách giá không thay cho quyền này. Mở chính sách quà tặng cũng không tự áp dụng quà cho đơn bán hoặc cấp quyền sửa chính sách.",
     "tags": [
       "chính sách quà tặng",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách quà tặng?",
-      "Tài khoản cần được phân quyền gì để mở chính sách quà tặng?"
+      "Muốn mở chính sách quà tặng thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách quà tặng?"
     ]
   },
   {
     "id": "vi-4375",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở chính sách tích điểm thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở chính sách tích điểm, kiểm tra quyền “Truy cập (Chính sách tích điểm)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền mở chính sách quà tặng thì có mở và thay đổi chính sách tích điểm không?",
+    "answerVi": "Không mặc định. Chính sách tích điểm dùng quyền Truy cập (Chính sách tích điểm) riêng; luồng chi tiết lấy chính sách còn hợp lệ theo ngữ cảnh người dùng. Truy cập quà tặng không thay cho tích điểm. Quyền mở chính sách không đồng nghĩa được sửa hoặc cộng, trừ điểm khách hàng.",
     "tags": [
       "chính sách tích điểm",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách tích điểm?",
-      "Tài khoản cần được phân quyền gì để mở chính sách tích điểm?"
+      "Muốn mở chính sách tích điểm thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chính sách tích điểm?"
     ]
   },
   {
     "id": "vi-4376",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở chứng từ hạch toán thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở chứng từ hạch toán, kiểm tra quyền “Truy cập (Hạch toán)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập Hạch toán nhưng không mở được chứng từ cụ thể, có phải thiếu quyền Duyệt không?",
+    "answerVi": "Không mặc định. Luồng mở chứng từ dùng quyền Truy cập (Hạch toán), chứng từ phải hợp lệ và nằm trong phạm vi được phép xem. Quyền Duyệt là quyền thao tác riêng, không thay cho quyền xem. Nếu chứng từ không mở được, kiểm tra quyền xem, trạng thái bản ghi và phân hệ hạch toán trước khi xin thêm quyền duyệt.",
     "tags": [
       "chứng từ hạch toán",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chứng từ hạch toán?",
-      "Tài khoản cần được phân quyền gì để mở chứng từ hạch toán?"
+      "Muốn mở chứng từ hạch toán thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở chứng từ hạch toán?"
     ]
   },
   {
     "id": "vi-4377",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở công việc thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở công việc, kiểm tra quyền “Truy cập (Quản lý công việc)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập quản lý công việc nhưng không mở được công việc của đồng nghiệp, tại sao?",
+    "answerVi": "Quyền Truy cập (Quản lý công việc) là điều kiện vào phân hệ. Luồng mở chi tiết còn yêu cầu công việc hợp lệ và thuộc phạm vi dữ liệu được phép xem; không phải tất cả công việc đều mở được chỉ vì có quyền truy cập chung. Kiểm tra người liên quan, phạm vi dự án và quyền xem, không nhầm quyền xem với sửa, hoàn thành hoặc hủy.",
     "tags": [
       "công việc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở công việc?",
-      "Tài khoản cần được phân quyền gì để mở công việc?"
+      "Muốn mở công việc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở công việc?"
     ]
   },
   {
     "id": "vi-4378",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở cơ hội thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở cơ hội, kiểm tra quyền “Truy cập (Cơ hội)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền mở chiến dịch hoặc khách hàng nhưng không mở được cơ hội, có cần quyền riêng không?",
+    "answerVi": "Có. Luồng mở cơ hội dùng quyền Truy cập (Cơ hội), lấy cơ hội hợp lệ theo ngữ cảnh và phạm vi người xem. Truy cập chiến dịch hoặc khách hàng không thay cho quyền cơ hội. Kiểm tra phân quyền của bản ghi và người phụ trách hoặc liên quan, không suy mở cơ hội cấp quyền sửa/chuyển trạng thái cơ hội.",
     "tags": [
       "cơ hội",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở cơ hội?",
-      "Tài khoản cần được phân quyền gì để mở cơ hội?"
+      "Muốn mở cơ hội thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở cơ hội?"
     ]
   },
   {
     "id": "vi-4379",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở danh mục nhóm chỉ tiêu thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở danh mục nhóm chỉ tiêu, kiểm tra quyền “Truy cập (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập chỉ tiêu hiệu suất thì có xem và khôi phục danh mục nhóm chỉ tiêu KPI không?",
+    "answerVi": "Quyền Truy cập (chỉ tiêu hiệu suất) dùng để xem danh mục nhóm chỉ tiêu còn hợp lệ trong luồng đã rà. Khôi phục danh mục đã xóa cần quyền Xóa (chỉ tiêu hiệu suất) riêng; quyền xem không thay thế quyền này. Kiểm tra phân hệ KPI và danh mục đang còn hiệu lực hay đã xóa trước khi chọn thao tác.",
     "tags": [
       "danh mục nhóm chỉ tiêu",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở danh mục nhóm chỉ tiêu?",
-      "Tài khoản cần được phân quyền gì để mở danh mục nhóm chỉ tiêu?"
+      "Muốn mở danh mục nhóm chỉ tiêu thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở danh mục nhóm chỉ tiêu?"
     ]
   },
   {
     "id": "vi-4380",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn mở giá trị thuộc tính biến thể thì cần quyền hệ thống nào?",
-    "answerVi": "Để mở giá trị thuộc tính biến thể, kiểm tra quyền “Truy cập (CRM sản phẩm)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập CRM sản phẩm nhưng thuộc tính biến thể đã xóa thì mở giá trị bên dưới được không?",
+    "answerVi": "Luồng xem giá trị thuộc tính biến thể dùng quyền Truy cập (CRM sản phẩm), đồng thời kiểm tra thuộc tính cha hợp lệ theo ngữ cảnh người dùng và đúng giá trị thuộc thuộc tính đó. Quyền truy cập sản phẩm không bỏ qua điều kiện thuộc tính cha hoặc cấp quyền khôi phục giá trị đã xóa. Kiểm tra tình trạng thuộc tính và giá trị trước.",
     "tags": [
       "giá trị thuộc tính biến thể",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở giá trị thuộc tính biến thể?",
-      "Tài khoản cần được phân quyền gì để mở giá trị thuộc tính biến thể?"
+      "Muốn mở giá trị thuộc tính biến thể thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác mở giá trị thuộc tính biến thể?"
     ]
   },
   {

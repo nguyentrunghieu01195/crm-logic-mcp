@@ -808,7 +808,18 @@ function naturalQueryVariant(query:string):string|undefined {
    .replace(/\bfile excel\b/g,'tep excel')
    .replace(/\btep tin\b/g,'tep')
    .replace(/\blap (phieu|don hang|bao gia|hop dong)\b/g,'tao $1')
-   .replace(/\bthiet lap\b/g,'cau hinh');
+   .replace(/\bthiet lap\b/g,'cau hinh')
+   // Alternate search wording only; the original is always searched and
+   // terminology does not establish an equivalence of business rules.
+   .replace(/\bphieu dieu chuyen(?: kho)?\b/g,'phieu chuyen kho')
+   .replace(/\bdieu chuyen kho\b/g,'chuyen kho')
+   .replace(/\bnguoi lap\b/g,'nguoi tao')
+   .replace(/\bma (?:mat hang|hang)\b/g,'ma san pham')
+   .replace(/\blink don\b/g,'lien ket don hang')
+   .replace(/\blich su tra tien\b/g,'lich su thanh toan');
+ if(/\b(?:phieu chuyen kho|dieu chuyen kho|kho xuat|kho nhap)\b/.test(variant)){
+   variant=variant.replace(/\bkho (?:nguon|gui)\b/g,'kho xuat').replace(/\bkho (?:nhan|dich)\b/g,'kho nhap');
+ }
  // "Che" and "ẩn" can describe different behaviors. Search both only as
  // related wording for a brief symptom; never treat this as a business equivalence.
  if(qaField(query).words.size<=5 && !/\bcot\b|\bbinh luan\b|\bco hoi\b|\bmenu\b/.test(original)) {
@@ -934,7 +945,7 @@ function incidentClauses(query:string,limit:number):string[]{
  const q=normalizeVi(query);
  // Inherit one unambiguous multi-word corpus topic across clauses. Only terms
  // explicitly present in the original request qualify; avoid guessing subjects.
- const qWords=qaField(query).normalized.split(' '),ix=getQaIndex();
+ const qWords=qaField(query).normalized.replace(/\bphieu dieu chuyen(?: kho)?\b/g,'phieu chuyen kho').split(' '),ix=getQaIndex();
  const topicCandidates:string[]=[];
  for(let i=0;i<qWords.length;i++)for(let j=i+2;j<=Math.min(qWords.length,i+5);j++){
    const tag=qWords.slice(i,j).join(' '),df=ix.tagDf.get(tag)??0;
