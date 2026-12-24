@@ -6,7 +6,7 @@
 - Vòng đời: 29 đối tượng.
 - Nguồn tạo và liên kết: 25 đối tượng.
 - Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 28 quy tắc tính toán, 141 cẩm nang.
-- Hỏi đáp: 5761 câu.
+- Hỏi đáp: 5881 câu.
 - Nhật ký đối chiếu: 3 mục.
 
 ## Danh mục phân hệ

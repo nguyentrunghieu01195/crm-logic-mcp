@@ -90518,5 +90518,2027 @@
       "Kích hoạt hạch toán rồi có phải khóa sửa ngay không?",
       "Bút toán đã ghi nhận còn được sửa khi kỳ chưa khóa nếu đủ quyền không?"
     ]
+  },
+  {
+    "id": "vi-9201",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu kiểm kho trên Getfly gồm những trạng thái nào trong toàn bộ vòng đời?",
+    "answerVi": "Phiếu kiểm kho gồm 4 trạng thái chính: Chờ duyệt (mới tạo), Đang xử lý (đang duyệt từng bước theo quy trình), Đã hoàn thành (đã duyệt bước cuối) và Đã hủy.",
+    "tags": [
+      "phiếu kiểm kho",
+      "trạng thái",
+      "vòng đời",
+      "kho hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Một phiếu kiểm kho trải qua mấy trạng thái duyệt?",
+      "Các trạng thái hợp lệ của phiếu kiểm kho là gì?"
+    ]
+  },
+  {
+    "id": "vi-9202",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu kiểm kho đang ở trạng thái Đang xử lý (đang duyệt bước giữa) có sửa hoặc hủy trực tiếp được không?",
+    "answerVi": "Không. Hệ thống chỉ cho phép sửa hoặc hủy phiếu kiểm kho khi phiếu còn ở trạng thái Chờ duyệt (mới tạo). Khi phiếu đã chuyển sang Đang xử lý, Đã hoàn thành hoặc Đã hủy thì thao tác sửa và hủy thông thường bị chặn.",
+    "tags": [
+      "phiếu kiểm kho",
+      "sửa phiếu",
+      "hủy phiếu",
+      "chặn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao phiếu kiểm kho đang chạy quy trình duyệt không bấm sửa hay hủy được?",
+      "Chỉ trạng thái nào của phiếu kiểm kho mới được phép chỉnh sửa và hủy?"
+    ]
+  },
+  {
+    "id": "vi-9203",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu kiểm kho đã hoàn thành hoặc đã hủy có thể bấm duyệt lại hoặc từ chối không?",
+    "answerVi": "Không. Khi phiếu kiểm kho đã ở trạng thái Đã hoàn thành hoặc Đã hủy, các thao tác duyệt và từ chối theo quy trình kiểm kho đều bị hệ thống chặn.",
+    "tags": [
+      "phiếu kiểm kho",
+      "duyệt phiếu",
+      "từ chối",
+      "kho hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có từ chối lại phiếu kiểm kho sau khi đã duyệt bước cuối được không?",
+      "Phiếu kiểm kho đã hủy có còn duyệt tiếp được không?"
+    ]
+  },
+  {
+    "id": "vi-9204",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Trạng thái",
+    "questionVi": "Ngân sách trên Getfly có mấy trạng thái chính và chuyển trạng thái thế nào?",
+    "answerVi": "Ngân sách có 2 trạng thái chính: Chờ duyệt (khi mới tạo) và Đã duyệt. Người có quyền phê duyệt sẽ chuyển ngân sách từ Chờ duyệt sang Đã duyệt, đồng thời có luồng duyệt riêng cho đề nghị điều chỉnh hạng mục chi tiết.",
+    "tags": [
+      "ngân sách",
+      "trạng thái",
+      "phê duyệt",
+      "vòng đời"
+    ],
+    "alternativeQuestionsVi": [
+      "Vòng đời của một bảng ngân sách gồm những trạng thái nào?",
+      "Ngân sách mới lập nằm ở trạng thái chờ duyệt hay tự duyệt?"
+    ]
+  },
+  {
+    "id": "vi-9205",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Duyệt ngân sách tổng thể khác gì với duyệt điều chỉnh hạng mục chi tiết ngân sách?",
+    "answerVi": "Duyệt ngân sách tổng thể chuyển trạng thái chính của ngân sách từ Chờ duyệt sang Đã duyệt. Còn duyệt điều chỉnh hạng mục chi tiết là bước xử lý bản đề nghị thay đổi chi phí trên từng hạng mục của ngân sách sau khi lập.",
+    "tags": [
+      "ngân sách",
+      "hạng mục chi tiết",
+      "phê duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Thao tác duyệt ngân sách và duyệt đề nghị đổi hạng mục có phải cùng một bước không?",
+      "Phân biệt duyệt bảng ngân sách và duyệt sửa chi tiết hạng mục?"
+    ]
+  },
+  {
+    "id": "vi-9206",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Một dòng bảng lương nhân sự đi qua những trạng thái nào từ lúc tạo đến khi chốt?",
+    "answerVi": "Dòng bảng lương nhân sự đi qua 4 trạng thái: Chờ xử lý (chưa gửi phiếu lương) → Đã gửi phiếu lương cho nhân viên → Nhân viên đã xác nhận → Đã hoàn tất (chốt dòng lương).",
+    "tags": [
+      "dòng bảng lương",
+      "phiếu lương",
+      "trạng thái",
+      "vòng đời"
+    ],
+    "alternativeQuestionsVi": [
+      "Vòng đời trạng thái của dòng lương nhân viên trên Getfly gồm các bước nào?",
+      "Phiếu lương nhân sự có những trạng thái xử lý nào?"
+    ]
+  },
+  {
+    "id": "vi-9207",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhân viên có thể bấm xác nhận phiếu lương khi dòng lương vẫn đang ở trạng thái Chờ xử lý không?",
+    "answerVi": "Không. Thao tác xác nhận của nhân viên chỉ áp dụng cho dòng lương đang ở trạng thái Đã gửi phiếu lương. Khi nhân sự chưa gửi phiếu lương (còn ở Chờ xử lý), nhân viên chưa thể chuyển dòng sang trạng thái Đã xác nhận.",
+    "tags": [
+      "dòng bảng lương",
+      "xác nhận phiếu lương",
+      "chờ xử lý"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao nhân viên chưa thấy hoặc chưa xác nhận được phiếu lương tháng?",
+      "Dòng bảng lương phải ở trạng thái nào thì nhân viên mới xác nhận được?"
+    ]
+  },
+  {
+    "id": "vi-9208",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Chỉ dòng lương ở trạng thái nào mới được chuyển sang Đã gửi phiếu lương?",
+    "answerVi": "Hệ thống chỉ chuyển các dòng bảng lương đang ở trạng thái Chờ xử lý sang trạng thái Đã gửi phiếu lương khi thực hiện gửi phiếu lương cho nhân viên.",
+    "tags": [
+      "dòng bảng lương",
+      "gửi phiếu lương",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi phiếu lương có tác động lên các dòng lương không còn ở trạng thái Chờ xử lý không?",
+      "Điều kiện trạng thái để gửi phiếu lương cho nhân viên là gì?"
+    ]
+  },
+  {
+    "id": "vi-9209",
+    "moduleNameVi": "Chấm công và Bảng công",
+    "questionType": "Trạng thái",
+    "questionVi": "Kỳ chốt công chấm công trên Getfly có những trạng thái nào?",
+    "answerVi": "Kỳ chốt công chấm công gồm 3 trạng thái: Chưa chốt công (mặc định ban đầu), Đã chốt công và Hoàn tất.",
+    "tags": [
+      "kỳ chốt công",
+      "chấm công",
+      "trạng thái",
+      "vòng đời"
+    ],
+    "alternativeQuestionsVi": [
+      "Trạng thái chốt bảng công hàng tháng gồm mấy mức?",
+      "Các mốc trạng thái của kỳ chốt công nhân sự là gì?"
+    ]
+  },
+  {
+    "id": "vi-9210",
+    "moduleNameVi": "Chấm công và Bảng công",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trạng thái Đã chốt công và trạng thái Hoàn tất trên kỳ chốt công khác nhau thế nào?",
+    "answerVi": "Kỳ công bắt đầu ở Chưa chốt công; Đã chốt công là mốc nhân sự đã khóa số liệu công rà soát ban đầu, còn Hoàn tất là mốc chốt cuối cùng của kỳ công để làm đầu vào ổn định cho bước tính bảng lương.",
+    "tags": [
+      "kỳ chốt công",
+      "chốt công",
+      "hoàn tất",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã chốt công rồi có cần chuyển sang Hoàn tất không?",
+      "Ý nghĩa ba trạng thái Chưa chốt công, Đã chốt công và Hoàn tất là gì?"
+    ]
+  },
+  {
+    "id": "vi-9211",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu khen thưởng nhân sự có những trạng thái duyệt nào?",
+    "answerVi": "Phiếu khen thưởng nhân sự gồm 3 trạng thái: Chờ duyệt (khi mới khởi tạo), Đã duyệt (đã ban hành) và Bị từ chối.",
+    "tags": [
+      "phiếu khen thưởng",
+      "trạng thái",
+      "nhân sự",
+      "phê duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Vòng đời một phiếu khen thưởng nhân viên gồm các trạng thái gì?",
+      "Phiếu khen thưởng mới lập có tự động ở trạng thái Đã duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-9212",
+    "moduleNameVi": "Phiếu khen thưởng nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao khi hai người cùng mở sửa hoặc xóa phiếu khen thưởng lúc trạng thái vừa đổi thì hệ thống chặn lại?",
+    "answerVi": "Khi cập nhật hoặc xóa phiếu khen thưởng, hệ thống kiểm tra đối chiếu trạng thái gốc của phiếu. Nếu trạng thái phiếu đã bị người khác thay đổi trước đó (ví dụ đã duyệt hoặc từ chối), thao tác sẽ bị chặn để tránh ghi đè sai dữ liệu.",
+    "tags": [
+      "phiếu khen thưởng",
+      "xung đột trạng thái",
+      "sửa phiếu",
+      "xóa phiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu khen thưởng vừa được duyệt trong lúc đang mở sửa thì lưu có bị chặn không?",
+      "Cơ chế kiểm tra trạng thái gốc khi sửa hoặc xóa phiếu khen thưởng hoạt động thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9213",
+    "moduleNameVi": "Quản lý phúc lợi nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Chương trình phúc lợi nhân sự trên Getfly hỗ trợ mấy trạng thái quản lý?",
+    "answerVi": "Chương trình phúc lợi nhân sự hỗ trợ 5 trạng thái hợp lệ: Lên kế hoạch, Đang thực hiện, Tạm dừng, Đã hoàn thành và Hủy bỏ.",
+    "tags": [
+      "phúc lợi nhân sự",
+      "trạng thái",
+      "vòng đời",
+      "nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Các trạng thái của một đợt phúc lợi nhân sự gồm những gì?",
+      "Chương trình phúc lợi có trạng thái Tạm dừng riêng với Hủy bỏ không?"
+    ]
+  },
+  {
+    "id": "vi-9214",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Trạng thái",
+    "questionVi": "Cấu hình thuế khấu trừ nhân sự được phân loại theo những trạng thái hiệu lực nào?",
+    "answerVi": "Cấu hình thuế khấu trừ nhân sự gồm 3 trạng thái hiệu lực: Chưa hiệu lực, Đang hiệu lực và Hết hiệu lực. Trạng thái được xác định tự động theo ngày đối chiếu của kỳ lương so với khoảng thời gian hiệu lực đã khai báo.",
+    "tags": [
+      "thuế khấu trừ",
+      "trạng thái hiệu lực",
+      "tiền lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Trạng thái cấu hình thuế khấu trừ có phải đổi thủ công hay tự tính theo ngày?",
+      "Bản cấu hình thuế khấu trừ nào được hệ thống chọn khi tính kỳ lương?"
+    ]
+  },
+  {
+    "id": "vi-9215",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nếu có nhiều cấu hình thuế khấu trừ ở các mốc thời gian khác nhau, kỳ lương chọn bản nào?",
+    "answerVi": "Hệ thống đối chiếu theo ngày của kỳ lương và chỉ chọn bản cấu hình thuế khấu trừ đang có trạng thái Đang hiệu lực tại mốc ngày đó; bản Chưa hiệu lực hoặc Hết hiệu lực sẽ không được áp dụng.",
+    "tags": [
+      "thuế khấu trừ",
+      "kỳ lương",
+      "đang hiệu lực"
+    ],
+    "alternativeQuestionsVi": [
+      "Cấu hình thuế khấu trừ đã hết hiệu lực có còn ảnh hưởng kỳ lương mới không?",
+      "Cách hệ thống chọn bản thuế khấu trừ đang hiệu lực theo ngày?"
+    ]
+  },
+  {
+    "id": "vi-9216",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu chuyển kho khác phiếu nhập/xuất kho ở điểm nào về trạng thái chờ duyệt?",
+    "answerVi": "Phiếu chuyển kho tách riêng hai giai đoạn duyệt theo hai kho: Chờ duyệt (chờ xuất tại kho xuất) và Đã duyệt xuất (chờ nhập tại kho nhận), sau đó mới chuyển sang Đã hoàn thành hoặc Đã hủy.",
+    "tags": [
+      "phiếu chuyển kho",
+      "trạng thái",
+      "kho xuất",
+      "kho nhận"
+    ],
+    "alternativeQuestionsVi": [
+      "Quy trình trạng thái của phiếu chuyển kho gồm mấy bước xuất và nhập?",
+      "Sau khi kho xuất duyệt phiếu chuyển kho thì phiếu ở trạng thái gì?"
+    ]
+  },
+  {
+    "id": "vi-9217",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu chuyển quỹ có trạng thái Đã hoàn thành riêng như phiếu thu và phiếu chi không?",
+    "answerVi": "Không. Phiếu chuyển quỹ chỉ gồm 4 trạng thái: Chờ duyệt, Đã duyệt, Báo hủy và Đã hủy. Khi tính tồn quỹ hiện tại, phiếu chuyển quỹ được tính ngay ở trạng thái Đã duyệt (và còn hiệu lực), khác với phiếu thu/chi cần trạng thái Đã thu/Đã chi (hoàn thành).",
+    "tags": [
+      "phiếu chuyển quỹ",
+      "trạng thái",
+      "tồn quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu chuyển quỹ được cộng trừ vào tồn quỹ ở trạng thái Đã duyệt hay Đã hoàn thành?",
+      "So sánh trạng thái cuối cùng của phiếu chuyển quỹ với phiếu thu chi?"
+    ]
+  },
+  {
+    "id": "vi-9218",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Trạng thái",
+    "questionVi": "Yêu cầu chi phí (đề nghị chi) trải qua những trạng thái nào trước khi tạo được phiếu quỹ?",
+    "answerVi": "Yêu cầu chi phí gồm 6 trạng thái: Chờ xác nhận, Đang xử lý, Chờ xuất hoặc nhập quỹ, Đã hoàn thành, Bị từ chối và Đã hủy. Chỉ khi yêu cầu đã duyệt xong và ở trạng thái Chờ xuất hoặc nhập quỹ mới thực hiện tạo phiếu chi hoặc phiếu thu hoàn ứng.",
+    "tags": [
+      "yêu cầu chi phí",
+      "đề nghị chi",
+      "trạng thái",
+      "phiếu quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đề nghị chi ở trạng thái nào thì kế toán mới tạo được phiếu chi hoặc phiếu thu?",
+      "Vòng đời đầy đủ của một yêu cầu chi phí trên Getfly là gì?"
+    ]
+  },
+  {
+    "id": "vi-9219",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Yêu cầu chi phí đã chuyển sang Đang xử lý có còn bấm sửa hoặc xóa thông thường được không?",
+    "answerVi": "Không. Thao tác sửa hoặc xóa yêu cầu chi phí theo luồng thông thường chỉ được phép khi yêu cầu đang ở trạng thái Chờ xác nhận.",
+    "tags": [
+      "yêu cầu chi phí",
+      "sửa đề nghị chi",
+      "xóa đề nghị chi"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao đề nghị chi đang duyệt không sửa hay xóa được?",
+      "Trạng thái nào cho phép chỉnh sửa yêu cầu chi phí?"
+    ]
+  },
+  {
+    "id": "vi-9220",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Dự án trên Getfly có mấy trạng thái khóa và khi khóa dự án thì ảnh hưởng gì tới công việc bên trong?",
+    "answerVi": "Dự án có 2 trạng thái khóa là Đã mở khóa và Đã khóa (thực hiện qua hai thao tác riêng biệt bởi người đủ quyền). Khi dự án bị khóa, các thao tác chỉnh sửa công việc bên trong dự án sẽ bị hệ thống chặn.",
+    "tags": [
+      "dự án",
+      "khóa dự án",
+      "công việc",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Khóa dự án rồi thì nhân viên có còn sửa công việc thuộc dự án đó không?",
+      "Hai trạng thái Đã khóa và Đã mở khóa của dự án tác động thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9221",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Trạng thái",
+    "questionVi": "Cơ hội bán hàng sau khi đã chuyển sang Thành công, Thất bại hoặc Đã hủy có đổi trạng thái bằng thao tác thường được không?",
+    "answerVi": "Không. Thao tác đổi trạng thái thông thường trên cơ hội chỉ đáp ứng điều kiện khi cơ hội vẫn đang ở trạng thái Đang tiến hành và người thực hiện có đủ quyền.",
+    "tags": [
+      "cơ hội",
+      "chiến dịch",
+      "đổi trạng thái",
+      "chặn thao tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cơ hội đã đóng thành công hoặc thất bại không đổi trạng thái thường được?",
+      "Điều kiện trạng thái để đổi giai đoạn cơ hội trong chiến dịch là gì?"
+    ]
+  },
+  {
+    "id": "vi-9222",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Trạng thái",
+    "questionVi": "Phiếu hỗ trợ (Ticket) sau khi đã đóng có đổi trạng thái bằng thao tác thông thường được không?",
+    "answerVi": "Không. Đóng phiếu hỗ trợ là thao tác riêng tách biệt với danh mục trạng thái tùy chỉnh. Khi phiếu đã ở trạng thái Đã đóng, hệ thống chặn đổi trạng thái theo luồng thường và chặn đóng lại lần nữa.",
+    "tags": [
+      "phiếu hỗ trợ",
+      "ticket",
+      "đóng phiếu",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Ticket đã đóng rồi thì nhân viên hỗ trợ có đổi trạng thái lại trực tiếp được không?",
+      "Sự khác nhau giữa đổi trạng thái danh mục và thao tác đóng phiếu hỗ trợ?"
+    ]
+  },
+  {
+    "id": "vi-9223",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn xin nghỉ việc đã được duyệt có còn sửa hoặc xóa được như các đơn từ thông thường không?",
+    "answerVi": "Không. Đơn từ đã từ chối hoặc đã hủy không được sửa; đặc biệt đối với đơn xin nghỉ việc đã ở trạng thái Đã duyệt, hệ thống chặn cả thao tác sửa và thao tác xóa. Đơn đã hủy cũng không được xóa theo thao tác thông thường.",
+    "tags": [
+      "đơn từ nhân sự",
+      "đơn xin nghỉ việc",
+      "chặn sửa xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao đơn nghỉ việc đã duyệt không thấy nút sửa hoặc xóa?",
+      "Những trạng thái đơn từ nhân sự nào bị khóa sửa và xóa?"
+    ]
+  },
+  {
+    "id": "vi-9224",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn từ nhân sự bị từ chối có khôi phục lại được không và điều kiện là gì?",
+    "answerVi": "Có. Hệ thống cung cấp thao tác khôi phục cho đơn từ đang ở trạng thái Từ chối, với điều kiện người thực hiện có đủ quyền khôi phục ở bước quy trình tương ứng.",
+    "tags": [
+      "đơn từ nhân sự",
+      "khôi phục đơn",
+      "từ chối"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn từ bị quản lý từ chối có phục hồi lại được không?",
+      "Ai và khi nào có thể khôi phục đơn từ nhân sự bị từ chối?"
+    ]
+  },
+  {
+    "id": "vi-9225",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu kiểm kho sau khi hoàn thành có thể sinh ra những loại phiếu kho nào?",
+    "answerVi": "Từ kết quả kiểm kho, hệ thống có thể sinh ra hai loại phiếu điều chỉnh kho: Phiếu nhập kho (loại Gia tăng hàng hóa) khi kiểm kho có chênh lệch tăng, và Phiếu xuất kho (loại Ghi giảm hàng hóa) khi kiểm kho có chênh lệch giảm.",
+    "tags": [
+      "phiếu kiểm kho",
+      "phiếu nhập kho",
+      "phiếu xuất kho",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Kiểm kho chênh lệch thừa hoặc thiếu sẽ tạo ra chứng từ kho nào?",
+      "Mối liên kết giữa phiếu kiểm kho với phiếu nhập xuất điều chỉnh là gì?"
+    ]
+  },
+  {
+    "id": "vi-9226",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu chuyển kho có sinh chứng từ hạch toán kế toán khi hoàn thành không?",
+    "answerVi": "Có. Phiếu chuyển kho là một trong các nguồn chứng từ hợp lệ của phân hệ Hạch toán; khi thỏa điều kiện hạch toán của doanh nghiệp, hệ thống liên kết sinh chứng từ hạch toán theo nguồn phiếu chuyển kho.",
+    "tags": [
+      "phiếu chuyển kho",
+      "hạch toán",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển hàng giữa hai kho có ghi nhận sang phân hệ hạch toán không?",
+      "Hạch toán có hỗ trợ nguồn chứng từ từ phiếu chuyển kho không?"
+    ]
+  },
+  {
+    "id": "vi-9227",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu chuyển quỹ giữa hai quỹ nội bộ có liên kết sinh chứng từ hạch toán không?",
+    "answerVi": "Có. Phiếu chuyển quỹ là nguồn chứng từ hợp lệ thuộc nhóm quỹ trong phân hệ Hạch toán. Khi phiếu chuyển quỹ được duyệt và đáp ứng điều kiện hạch toán, hệ thống cho phép ghi nhận chứng từ hạch toán tương ứng.",
+    "tags": [
+      "phiếu chuyển quỹ",
+      "hạch toán",
+      "quỹ tiền",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển tiền giữa hai quỹ tiền trên Getfly có hạch toán được không?",
+      "Nguồn hạch toán nhóm quỹ có bao gồm phiếu chuyển quỹ không?"
+    ]
+  },
+  {
+    "id": "vi-9228",
+    "moduleNameVi": "Yêu cầu chi phí",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một yêu cầu chi phí sau khi duyệt có thể sinh ra phiếu chi hay phiếu thu?",
+    "answerVi": "Tùy theo loại yêu cầu chi phí khi đến trạng thái Chờ xuất hoặc nhập quỹ: yêu cầu chi phí loại Thanh toán sẽ sinh Phiếu chi (nguồn từ yêu cầu chi phí), còn yêu cầu loại Hoàn ứng sẽ sinh Phiếu thu (nguồn từ yêu cầu chi phí). Cả hai sau đó tiếp tục liên kết sang Hạch toán khi đủ điều kiện.",
+    "tags": [
+      "yêu cầu chi phí",
+      "phiếu chi",
+      "phiếu thu",
+      "hoàn ứng",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi nào đề nghị chi tạo ra phiếu thu thay vì phiếu chi?",
+      "Luồng liên kết từ yêu cầu chi phí sang phiếu thu chi và hạch toán ra sao?"
+    ]
+  },
+  {
+    "id": "vi-9229",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Dòng bảng lương nhân sự nhận dữ liệu tự động từ những phân hệ HRM nào?",
+    "answerVi": "Dòng bảng lương liên kết trực tiếp với ba nhóm nguồn HRM: (1) Bảng công, chấm công, phép năm và kết quả đơn từ đã duyệt (công chính thức, công thử việc, phép năm, công tác); (2) Chi tiết kỳ hoàn ứng của phiếu tạm ứng lương đúng tháng để tổng hợp khoản tạm ứng; (3) Phiếu khen thưởng nhân sự đã duyệt và kết quả KPI tháng cho khoản thưởng và P3.",
+    "tags": [
+      "bảng lương",
+      "liên phân hệ hrm",
+      "chấm công",
+      "tạm ứng lương",
+      "khen thưởng",
+      "kpi"
+    ],
+    "alternativeQuestionsVi": [
+      "Những phân hệ nhân sự nào đổ dữ liệu đầu vào vào bảng lương tháng?",
+      "Liên kết dữ liệu giữa chấm công, tạm ứng lương, khen thưởng và bảng lương thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9230",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một đơn hàng bán trên Getfly có thể tạo ra hoặc liên kết tới những đối tượng nghiệp vụ nào ở các phân hệ khác?",
+    "answerVi": "Đơn hàng bán có thể liên kết tạo ra: (1) Phiếu xuất kho hàng bán và Phiếu nhập kho hàng bán trả lại; (2) Phiếu thu tiền đơn bán hoặc Phiếu chi hoàn tiền cho khách; (3) Chứng từ hạch toán theo nguồn đơn hàng bán và cập nhật công nợ phải thu của khách hàng khi đủ điều kiện.",
+    "tags": [
+      "đơn hàng bán",
+      "liên phân hệ",
+      "xuất kho",
+      "phiếu thu",
+      "hạch toán",
+      "công nợ"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuỗi chứng từ phía sau một đơn hàng bán gồm những gì?",
+      "Từ đơn bán có thể sinh ra những phiếu kho, quỹ và hạch toán nào?"
+    ]
+  },
+  {
+    "id": "vi-9231",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một đơn hàng mua liên kết tới những chứng từ kho, quỹ và kế toán nào?",
+    "answerVi": "Đơn hàng mua có thể liên kết tạo ra: (1) Phiếu nhập kho hàng mua và Phiếu xuất kho trả hàng mua; (2) Phiếu chi thanh toán cho nhà cung cấp hoặc Phiếu thu nhận hoàn tiền đơn mua; (3) Chứng từ hạch toán theo nguồn đơn hàng mua và cập nhật công nợ phải trả đối tác khi đủ điều kiện.",
+    "tags": [
+      "đơn hàng mua",
+      "liên phân hệ",
+      "nhập kho",
+      "phiếu chi",
+      "hạch toán",
+      "công nợ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn hàng mua sinh ra những loại phiếu kho, quỹ và hạch toán nào?",
+      "Chuỗi nghiệp vụ liên phân hệ sau khi tạo đơn hàng mua là gì?"
+    ]
+  },
+  {
+    "id": "vi-9232",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn hàng bán có thể được khởi tạo từ những nguồn nào trong hệ thống?",
+    "answerVi": "Đơn hàng bán có 5 nguồn tạo chính: (1) Tạo trực tiếp ở màn hình đơn hàng bán; (2) Chuyển đổi từ Báo giá đã duyệt và còn hợp lệ; (3) Tạo từ Cơ hội bán hàng trong chiến dịch; (4) Tạo từ Hợp đồng bán đủ điều kiện; (5) Tạo qua luồng bán lẻ tại quầy POS (tách riêng với đơn bán thường). Ngoài ra còn có luồng đồng bộ từ tích hợp như KiotViet hoặc KiotViet Salon.",
+    "tags": [
+      "đơn hàng bán",
+      "nguồn tạo",
+      "báo giá",
+      "hợp đồng bán",
+      "cơ hội",
+      "pos"
+    ],
+    "alternativeQuestionsVi": [
+      "Có mấy cách để tạo đơn hàng bán trên Getfly?",
+      "Đơn hàng bán tạo được từ báo giá, hợp đồng và cơ hội không?"
+    ]
+  },
+  {
+    "id": "vi-9233",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Từ một báo giá đã duyệt, nhân viên có thể chuyển đổi sang những chứng từ nào?",
+    "answerVi": "Từ một báo giá đang ở trạng thái Đã duyệt và còn hợp lệ, người có quyền tương ứng có thể chuyển đổi sang Đơn hàng bán hoặc sang Hợp đồng bán.",
+    "tags": [
+      "báo giá",
+      "đơn hàng bán",
+      "hợp đồng bán",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo giá duyệt xong có tạo được cả hợp đồng bán lẫn đơn hàng bán không?",
+      "Đầu ra liên kết của một báo giá đã duyệt gồm những gì?"
+    ]
+  },
+  {
+    "id": "vi-9234",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Hợp đồng bán có thể được tạo từ đâu và sinh ra chứng từ gì tiếp theo?",
+    "answerVi": "Hợp đồng bán có thể được tạo trực tiếp ở màn hình hợp đồng bán hoặc tạo từ Báo giá đã duyệt nếu có quyền. Từ hợp đồng bán, hệ thống hỗ trợ tạo ra Đơn hàng bán (thủ công hoặc theo cấu hình tự động tạo đơn từ hợp đồng nếu thỏa điều kiện).",
+    "tags": [
+      "hợp đồng bán",
+      "báo giá",
+      "đơn hàng bán",
+      "nguồn tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuỗi liên kết trước và sau của hợp đồng bán là gì?",
+      "Hợp đồng bán lấy nguồn từ đâu và tạo tiếp được gì?"
+    ]
+  },
+  {
+    "id": "vi-9235",
+    "moduleNameVi": "Khách hàng, cơ hội và chiến dịch",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Từ một cơ hội bán hàng trong chiến dịch, nhân viên có thể tạo trực tiếp những đối tượng nào?",
+    "answerVi": "Từ một cơ hội bán hàng trong chiến dịch, khi có quyền tương ứng, nhân viên có thể tạo trực tiếp Đơn hàng bán hoặc tạo Công việc gắn với cơ hội đó.",
+    "tags": [
+      "cơ hội",
+      "đơn hàng bán",
+      "công việc",
+      "chiến dịch",
+      "liên phân hệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Trên thẻ cơ hội chiến dịch có nút tạo đơn bán và tạo công việc không?",
+      "Cơ hội trong chiến dịch liên kết tạo tiếp những đối tượng nào?"
+    ]
+  },
+  {
+    "id": "vi-9236",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu thu tiền trên Getfly có thể tạo từ những nguồn chứng từ nào?",
+    "answerVi": "Phiếu thu có 4 nhóm nguồn chính: (1) Tự nhập trực tiếp; (2) Thu tiền từ một Đơn hàng bán hoặc nhận hoàn tiền từ một Đơn hàng mua; (3) Thu gộp qua nhiều đơn hàng bán của cùng một khách hàng; (4) Tạo từ Yêu cầu chi phí loại Hoàn ứng.",
+    "tags": [
+      "phiếu thu",
+      "nguồn tạo",
+      "đơn hàng",
+      "yêu cầu chi phí"
+    ],
+    "alternativeQuestionsVi": [
+      "Có tạo được một phiếu thu gom nhiều đơn bán của cùng khách hàng không?",
+      "Tất cả các nguồn khởi tạo phiếu thu trong phân hệ quỹ là gì?"
+    ]
+  },
+  {
+    "id": "vi-9237",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu chi tiền có thể tạo từ những nguồn nào trong hệ thống?",
+    "answerVi": "Phiếu chi có 4 nhóm nguồn chính: (1) Tự nhập trực tiếp; (2) Chi thanh toán cho một Đơn hàng mua hoặc chi hoàn tiền cho một Đơn hàng bán; (3) Chi gộp qua nhiều đơn hàng mua của cùng một đối tác; (4) Tạo từ Yêu cầu chi phí loại Thanh toán.",
+    "tags": [
+      "phiếu chi",
+      "nguồn tạo",
+      "đơn hàng mua",
+      "yêu cầu chi phí"
+    ],
+    "alternativeQuestionsVi": [
+      "Những nơi nào tạo được phiếu chi trên Getfly?",
+      "Phiếu chi có hỗ trợ chi gộp nhiều đơn mua cùng nhà cung cấp không?"
+    ]
+  },
+  {
+    "id": "vi-9238",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiếu xuất kho có thể được lập từ những nguồn nào?",
+    "answerVi": "Phiếu xuất kho có 4 nguồn tạo chính: (1) Xuất bán hàng từ Đơn hàng bán; (2) Xuất trả hàng từ Đơn hàng mua; (3) Ghi giảm hàng hóa từ Phiếu kiểm kho có chênh lệch giảm; (4) Tự lập phiếu xuất kho từ danh sách sản phẩm.",
+    "tags": [
+      "phiếu xuất kho",
+      "nguồn tạo",
+      "đơn hàng bán",
+      "phiếu kiểm kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Có mấy nguồn sinh ra phiếu xuất kho trong hệ thống?",
+      "Ngoài đơn hàng bán thì phiếu xuất kho còn tạo từ đâu nữa?"
+    ]
+  },
+  {
+    "id": "vi-9239",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Bốn nhóm nguồn chính có thể sinh chứng từ hạch toán trên Getfly là gì?",
+    "answerVi": "Chứng từ hạch toán nhận từ 4 nhóm nguồn: (1) Nhóm quỹ: phiếu thu, phiếu chi, phiếu chuyển quỹ và nguồn nhiều phiếu thu/chi; (2) Nhóm đơn hàng: đơn hàng bán và đơn hàng mua; (3) Nhóm kho: phiếu nhập kho, xuất kho, chuyển kho và nguồn nhiều phiếu nhập/xuất; (4) Nhóm khác: bút toán kết chuyển ghi nợ, ghi có và nguồn khác.",
+    "tags": [
+      "hạch toán",
+      "nguồn tạo",
+      "quỹ",
+      "kho",
+      "đơn hàng",
+      "kết chuyển"
+    ],
+    "alternativeQuestionsVi": [
+      "Hạch toán kế toán tổng hợp chứng từ từ những nhóm phân hệ nào?",
+      "Ngoài phiếu thu chi thì đơn hàng và phiếu kho có tạo hạch toán không?"
+    ]
+  },
+  {
+    "id": "vi-9240",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Công việc có thể được tạo từ những vị trí nào trong Getfly CRM?",
+    "answerVi": "Công việc có thể được tạo từ 4 nguồn chính: (1) Tạo trực tiếp trong danh sách công việc; (2) Tạo trong một dự án hoặc tạo công việc con từ công việc cha; (3) Tạo theo bộ mẫu công việc tại màn hình chi tiết mẫu; (4) Tạo trực tiếp từ Cơ hội bán hàng trong chiến dịch nếu người dùng có quyền thêm công việc.",
+    "tags": [
+      "công việc",
+      "nguồn tạo",
+      "dự án",
+      "mẫu công việc",
+      "cơ hội"
+    ],
+    "alternativeQuestionsVi": [
+      "Những màn hình nào cho phép tạo mới công việc?",
+      "Có tạo được công việc từ cơ hội hoặc từ mẫu quy trình công việc không?"
+    ]
+  },
+  {
+    "id": "vi-9241",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Hồ sơ khách hàng mới có thể được tạo từ những luồng nghiệp vụ nào?",
+    "answerVi": "Khách hàng có thể được tạo từ: (1) Màn hình quản lý khách hàng (khi có quyền thêm); (2) Nhập từ tệp Excel hoặc thêm hàng loạt từ danh bạ; (3) Tạo tự động/liên kết ngay trong luồng tạo Cơ hội bán hàng; (4) Đồng bộ từ các kênh tích hợp như Google Sheets, KiotViet, KiotViet Salon hoặc biểu mẫu đăng ký.",
+    "tags": [
+      "khách hàng",
+      "nguồn tạo",
+      "excel",
+      "cơ hội",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách hàng mới trên Getfly đến từ những nguồn nào?",
+      "Khi tạo cơ hội mới có tạo kèm luôn hồ sơ khách hàng không?"
+    ]
+  },
+  {
+    "id": "vi-9242",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Hệ thống có phân biệt phiếu hỗ trợ do nhân viên tạo với phiếu do khách hàng gửi từ cổng ngoài không?",
+    "answerVi": "Có. Hệ thống tách biệt luồng tạo phiếu hỗ trợ nội bộ (nhân viên có quyền tạo) với luồng tiếp nhận phiếu công khai từ khách hàng, và lưu phân loại người tạo riêng giữa khách hàng và nhân viên.",
+    "tags": [
+      "phiếu hỗ trợ",
+      "nguồn tạo",
+      "cổng khách hàng",
+      "ticket"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu ticket khách hàng tự gửi và ticket nhân viên tự tạo có phân loại nguồn khác nhau không?",
+      "Có mấy nguồn khởi tạo phiếu yêu cầu hỗ trợ?"
+    ]
+  },
+  {
+    "id": "vi-9243",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi duyệt đơn hàng bán thành công thì hệ thống tự động xử lý những tác động liên phân hệ nào?",
+    "answerVi": "Khi duyệt đơn hàng bán thành công (từ trạng thái chưa duyệt sang đã duyệt): (1) Nếu đơn có khách hàng, hệ thống tự động cập nhật công nợ khách hàng; (2) Nếu phân hệ chăm sóc đang bật và đơn có thiết lập lịch chăm sóc, hệ thống tự tạo lịch chăm sóc tương ứng; (3) Ngoài luồng nhập tệp, hệ thống gửi email thông báo tới người dùng có quyền xem đơn, đã bật thông báo duyệt đơn và có email hợp lệ đã xác minh.",
+    "tags": [
+      "duyệt đơn hàng bán",
+      "tự động hóa",
+      "công nợ",
+      "lịch chăm sóc",
+      "thông báo"
+    ],
+    "alternativeQuestionsVi": [
+      "Hệ thống tự làm những gì ngay sau khi bấm duyệt một đơn bán?",
+      "Duyệt đơn hàng bán có tự động cập nhật công nợ và tạo lịch chăm sóc không?"
+    ]
+  },
+  {
+    "id": "vi-9244",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi duyệt phiếu nhập kho hoặc phiếu xuất kho thì hệ thống có tác động gì đến công nợ không?",
+    "answerVi": "Có. Khi duyệt phiếu nhập kho hoặc duyệt phiếu xuất kho, hệ thống tự động cập nhật công nợ khách hàng/đối tác liên quan và ghi lại phát sinh tương ứng.",
+    "tags": [
+      "phiếu nhập kho",
+      "phiếu xuất kho",
+      "duyệt phiếu kho",
+      "công nợ",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt phiếu xuất kho hoặc nhập kho có tự cập nhật số liệu công nợ không?",
+      "Tác động tự động lên công nợ khi duyệt phiếu kho là gì?"
+    ]
+  },
+  {
+    "id": "vi-9245",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi hoàn thành phiếu thu hoặc hoàn thành phiếu chi thì hệ thống tự động chạy những tác vụ nào?",
+    "answerVi": "Khi hoàn thành phiếu thu hoặc hoàn thành phiếu chi, hệ thống tự động cập nhật công nợ khách hàng/đối tác, ghi lại phát sinh công nợ và có thể gửi thư thông báo đến các người nhận đủ điều kiện.",
+    "tags": [
+      "phiếu thu",
+      "phiếu chi",
+      "hoàn thành",
+      "công nợ",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Xác nhận đã thu hoặc đã chi trên phiếu quỹ có tự động giảm công nợ không?",
+      "Hệ thống tự động làm gì khi phiếu thu chi chuyển sang hoàn thành?"
+    ]
+  },
+  {
+    "id": "vi-9246",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi thêm hoặc xóa một khoản thanh toán trên đơn hàng bán hoặc đơn hàng mua thì công nợ có tự cập nhật lại không?",
+    "answerVi": "Có. Cả khi tạo mới lẫn khi xóa khoản thanh toán của đơn hàng bán hoặc đơn hàng mua, hệ thống đều tự động tính cập nhật lại công nợ khách hàng/đối tác và ghi nhận phát sinh tương ứng.",
+    "tags": [
+      "thanh toán đơn hàng",
+      "xóa thanh toán",
+      "công nợ",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa lần thanh toán đã ghi trên đơn bán thì công nợ có tự nhảy tăng lại không?",
+      "Tạo thanh toán trên đơn mua có tự động cập nhật công nợ phải trả không?"
+    ]
+  },
+  {
+    "id": "vi-9247",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi duyệt, cập nhật hoặc hủy đơn hàng mua thì công nợ có được cập nhật tự động không?",
+    "answerVi": "Có. Các sự kiện duyệt, cập nhật và hủy đơn hàng mua đều kích hoạt cập nhật công nợ liên quan, ghi nhận phát sinh và có thể gửi thư thông báo đến người nhận đủ điều kiện.",
+    "tags": [
+      "đơn hàng mua",
+      "duyệt đơn mua",
+      "hủy đơn mua",
+      "công nợ",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Hủy đơn hàng mua rồi thì công nợ phải trả có tự động điều chỉnh lại không?",
+      "Tác động tự động khi sửa hoặc hủy đơn mua là gì?"
+    ]
+  },
+  {
+    "id": "vi-9248",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo mới khách hàng thì hệ thống có tự tạo lịch chăm sóc không?",
+    "answerVi": "Có thể có. Khi tạo mới khách hàng, nếu các điều kiện áp dụng cấu hình chăm sóc khách hàng được đáp ứng, hệ thống sẽ tự động tạo lịch chăm sóc tương ứng cho khách hàng đó.",
+    "tags": [
+      "tạo khách hàng",
+      "lịch chăm sóc",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm khách hàng mới có tự động sinh lịch chăm sóc không?",
+      "Sự kiện tạo khách hàng gắn với tác vụ tự động nào về chăm sóc?"
+    ]
+  },
+  {
+    "id": "vi-9249",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi một đơn hàng chưa chọn khách hàng thì bảng giá chỉ xét cấp đối tượng nào?",
+    "answerVi": "Theo thứ tự ưu tiên đối tượng (Tổng giá trị đơn hàng > Khách hàng cụ thể > Nhóm khách hàng > Toàn bộ khách hàng), nếu đơn hàng chưa chọn khách hàng thì hệ thống chỉ xét chính sách áp dụng cho Toàn bộ khách hàng.",
+    "tags": [
+      "bảng giá",
+      "chưa chọn khách hàng",
+      "đối tượng áp dụng",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Chưa chọn tên khách trên đơn bán thì có áp được bảng giá theo nhóm khách không?",
+      "Đơn hàng không gắn khách hàng áp dụng nhóm đối tượng bảng giá nào?"
+    ]
+  },
+  {
+    "id": "vi-9250",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu hai bảng giá đồng hạng qua cả ba cấp sản phẩm, số lượng và đối tượng thì hệ thống chọn dòng cũ hay dòng mới?",
+    "answerVi": "Khi hai bảng giá đồng hạng qua cả 3 cấp (phạm vi sản phẩm, điều kiện số lượng và đối tượng áp dụng), hệ thống chọn dòng chi tiết được tạo mới hơn.",
+    "tags": [
+      "bảng giá",
+      "đồng hạng",
+      "tạo mới hơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai bảng giá ngang cấp hoàn toàn thì hệ thống lấy dòng tạo cũ hay tạo mới hơn?",
+      "Quy tắc phân định khi trùng cùng cấp giữa hai dòng bảng giá là gì?"
+    ]
+  },
+  {
+    "id": "vi-9251",
+    "moduleNameVi": "Chính sách giá, quà tặng và tích điểm",
+    "questionType": "Công thức tính",
+    "questionVi": "Trên một dòng chính sách giá nhập cả chiết khấu 10% và chiết khấu tiền mặt 50.000 thì hệ thống có trừ cả hai không?",
+    "answerVi": "Không. Nếu dòng chính sách giá có chiết khấu phần trăm lớn hơn 0, hệ thống ưu tiên dùng chiết khấu phần trăm (Đơn giá × Số lượng × Chiết khấu % ÷ 100) và bỏ qua chiết khấu tiền mặt.",
+    "tags": [
+      "chính sách giá",
+      "chiết khấu phần trăm",
+      "chiết khấu tiền mặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Điền đồng thời phần trăm và tiền mặt trong chính sách giá có cộng dồn hai mức giảm không?",
+      "Dòng chính sách giá có cả chiết khấu phần trăm và tiền mặt thì áp dụng loại chiết khấu nào?"
+    ]
+  },
+  {
+    "id": "vi-9252",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Công thức tính đơn giá bình quân và trị giá tồn cuối kỳ trên bảng xuất nhập tồn theo tháng là gì?",
+    "answerVi": "Trên bảng xuất nhập tồn theo tháng: Đơn giá bình quân = (Trị giá tồn đầu kỳ + Trị giá nhập trong kỳ) ÷ (Số lượng tồn đầu kỳ + Số lượng nhập trong kỳ). Trị giá xuất = Số lượng xuất × Đơn giá bình quân. Trị giá tồn cuối kỳ = Trị giá đầu kỳ + Trị giá nhập − Trị giá xuất.",
+    "tags": [
+      "bảng xuất nhập tồn",
+      "đơn giá bình quân",
+      "tồn cuối kỳ",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng xuất nhập tồn tháng tính giá vốn xuất kho theo phương pháp nào?",
+      "Cách tính trị giá xuất và trị giá tồn cuối kỳ trong báo cáo xuất nhập tồn tháng?"
+    ]
+  },
+  {
+    "id": "vi-9253",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu sản phẩm không có tồn đầu kỳ và không có phát sinh nhập trong tháng thì đơn giá bình quân xuất nhập tồn bằng bao nhiêu?",
+    "answerVi": "Khi tổng số lượng tồn đầu kỳ cộng số lượng nhập trong kỳ bằng 0 (mẫu số bằng 0), hệ thống không chia cho 0 mà trả đơn giá bình quân và trị giá xuất bằng 0.",
+    "tags": [
+      "bảng xuất nhập tồn",
+      "mẫu số bằng 0",
+      "đơn giá bình quân"
+    ],
+    "alternativeQuestionsVi": [
+      "Đầu kỳ bằng 0 và trong tháng không nhập hàng thì đơn giá bình quân trên bảng XNT tính ra sao?",
+      "Trường hợp tổng lượng đầu kỳ và nhập kỳ bằng 0 trong bảng xuất nhập tồn?"
+    ]
+  },
+  {
+    "id": "vi-9254",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi nào một phiếu yêu cầu hỗ trợ bị xếp vào nhóm chậm hạn (Không đạt) trong báo cáo SLA?",
+    "answerVi": "Một phiếu yêu cầu hỗ trợ bị tính chậm hạn khi thời điểm hoàn thành thực tế lớn hơn thời hạn xử lý dự kiến, hoặc phiếu chưa hoàn thành nhưng thời điểm hiện tại đã vượt quá thời hạn dự kiến.",
+    "tags": [
+      "báo cáo sla",
+      "yêu cầu hỗ trợ",
+      "chậm hạn",
+      "không đạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Điều kiện để ticket bị tính quá hạn SLA trên báo cáo hỗ trợ là gì?",
+      "Phiếu hỗ trợ chưa đóng nhưng quá hạn dự kiến có bị tính vào nhóm Không đạt SLA không?"
+    ]
+  },
+  {
+    "id": "vi-9255",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu bộ lọc báo cáo SLA hỗ trợ không có phiếu nào hợp lệ thì tỷ lệ Đạt và Không đạt hiển thị bao nhiêu?",
+    "answerVi": "Khi tổng số yêu cầu hợp lệ khớp bộ lọc bằng 0, cả tỷ lệ Không đạt và tỷ lệ Đạt đều hiển thị 0% (không chia cho 0). Khi có ít nhất 1 phiếu, tỷ lệ Không đạt làm tròn đến 2 chữ số thập phân và tỷ lệ Đạt bằng 100% trừ tỷ lệ Không đạt.",
+    "tags": [
+      "báo cáo sla",
+      "mẫu số bằng 0",
+      "tỷ lệ đạt",
+      "tỷ lệ không đạt"
+    ],
+    "alternativeQuestionsVi": [
+      "Không có ticket nào trong kỳ lọc thì báo cáo SLA báo tỷ lệ đạt 100% hay 0%?",
+      "Cách làm tròn tỷ lệ Không đạt và Đạt trên báo cáo SLA hỗ trợ?"
+    ]
+  },
+  {
+    "id": "vi-9256",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong chiến dịch Email tiếp thị, một khách bấm vào liên kết trong cùng một thư 5 lần thì tử số tỷ lệ nhấp tính là 1 hay 5?",
+    "answerVi": "Tính là 1. Tử số của tỷ lệ nhấp chuột chỉ đếm số thư có ít nhất một lượt nhấp liên kết (không cộng dồn nhiều lần bấm lặp trên cùng một thư), rồi chia cho tổng số thư gửi thành công nhân 100%.",
+    "tags": [
+      "email tiếp thị",
+      "tỷ lệ nhấp",
+      "click lặp",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách hàng nhấp nhiều lần vào link trong cùng một email marketing có làm tăng tỷ lệ nhấp không?",
+      "Tử số và mẫu số công thức tỷ lệ nhấp chiến dịch email được tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9257",
+    "moduleNameVi": "Email tiếp thị",
+    "questionType": "Công thức tính",
+    "questionVi": "Chiến dịch Email chưa gửi thành công thư nào thì tỷ lệ nhấp chuột hiển thị ra sao?",
+    "answerVi": "Khi số thư gửi thành công (mẫu số) bằng 0, tỷ lệ nhấp chuột của chiến dịch hiển thị 0%.",
+    "tags": [
+      "email tiếp thị",
+      "tỷ lệ nhấp",
+      "gửi thành công"
+    ],
+    "alternativeQuestionsVi": [
+      "Mẫu số số thư gửi thành công bằng 0 thì tỷ lệ nhấp email báo lỗi hay 0%?",
+      "Chiến dịch email chưa gửi được thư nào có tỷ lệ nhấp bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-9258",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi lập phiếu tạm ứng lương chia nhiều kỳ hoàn ứng theo phần trăm thì có những ràng buộc số học nào bắt buộc đạt?",
+    "answerVi": "Có 3 ràng buộc bắt buộc: (1) Tỷ lệ hoàn ứng mỗi dòng nằm trong khoảng 0% đến 100% và nhân theo mức lương chính thức (không nhân trên số tiền tạm ứng); (2) Số tiền hoàn ứng mỗi kỳ phải lớn hơn 0; (3) Tổng số tiền tất cả các kỳ hoàn ứng phải bằng đúng tổng số tiền xin tạm ứng.",
+    "tags": [
+      "tạm ứng lương",
+      "hoàn ứng",
+      "lương chính thức",
+      "ràng buộc"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao lưu phiếu tạm ứng lương bị báo lỗi ở bảng chi tiết kỳ hoàn ứng?",
+      "Tổng tiền các kỳ hoàn ứng lệch so với số tiền xin tạm ứng có lưu được không?"
+    ]
+  },
+  {
+    "id": "vi-9259",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày tuổi công nợ khách hàng có tính đơn hàng mua hay các đơn bán chưa duyệt không?",
+    "answerVi": "Không. Ngày tuổi công nợ chỉ xét các đơn hàng bán còn thiếu tiền ở trạng thái Đã duyệt, Đang giao hàng hoặc Đã hoàn thành, và đếm từ ngày đặt của đơn bán cũ nhất đến hôm nay. Không tính đơn mua, không dùng ngày đến hạn; nếu không có đơn phù hợp hoặc ngày đơn ở tương lai thì trả về 0.",
+    "tags": [
+      "ngày tuổi công nợ",
+      "đơn hàng bán",
+      "công nợ phải thu"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn bán mới lập đang chờ duyệt hoặc đơn đặt ngày tương lai có bị tính tuổi công nợ không?",
+      "Điều kiện đơn hàng được đưa vào phép tính ngày tuổi công nợ là gì?"
+    ]
+  },
+  {
+    "id": "vi-9260",
+    "moduleNameVi": "Công nợ và đối soát chứng từ",
+    "questionType": "Công thức tính",
+    "questionVi": "Công thức tính công nợ cuối kỳ khi khách hàng đã có mốc chốt công nợ là gì?",
+    "answerVi": "Công nợ cuối kỳ = Số dư công nợ chốt tại ngày mốc T + Tổng phát sinh tăng sau ngày T − Tổng thanh toán/giảm công nợ sau ngày T. Các chứng từ ghi đúng ngày T trở về trước đã nằm trong số chốt nên không cộng trừ lại lần hai; khoản trả sau ngày T cho đơn lập trước ngày T vẫn được trừ vào công nợ sau chốt.",
+    "tags": [
+      "mốc chốt công nợ",
+      "công nợ cuối kỳ",
+      "đối soát công nợ"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu thu ghi đúng ngày chốt công nợ có bị trừ thêm lần nữa sau mốc chốt không?",
+      "Cách hệ thống tách phát sinh trước và sau ngày chốt công nợ khách hàng?"
+    ]
+  },
+  {
+    "id": "vi-9261",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Phiếu thu ghi ngày chứng từ trùng đúng ngày chốt số dư đầu kỳ của quỹ có được cộng vào tồn quỹ hiện tại không?",
+    "answerVi": "Không. Khi quỹ đã khai báo ngày chốt số dư đầu kỳ, phép tính tồn quỹ hiện tại chỉ cộng trừ các phiếu có ngày chứng từ lớn hơn hẳn (sau) ngày chốt. Phiếu trùng hoặc trước ngày chốt được xem là đã nằm trong số dư đầu kỳ.",
+    "tags": [
+      "tồn quỹ hiện tại",
+      "ngày chốt quỹ",
+      "phiếu thu"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày chứng từ phiếu thu chi bằng đúng ngày chốt quỹ có tính thêm vào tồn quỹ không?",
+      "Quy tắc so sánh ngày chứng từ với ngày chốt số dư quỹ là lớn hơn hay lớn hơn hoặc bằng?"
+    ]
+  },
+  {
+    "id": "vi-9262",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu ngày chốt số dư của quỹ nằm sau ngày kết thúc của kỳ lọc báo cáo thì tồn đầu kỳ và trong kỳ hiển thị bao nhiêu?",
+    "answerVi": "Theo trường hợp số 6 trong 6 mốc thời gian quỹ: khi ngày chốt nằm sau ngày kết thúc kỳ lọc, cả số dư đầu kỳ và phát sinh trong kỳ của quỹ đó đều bằng 0.",
+    "tags": [
+      "quỹ tiền",
+      "6 trường hợp ngày chốt",
+      "báo cáo quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc báo cáo thu chi ở tháng trước ngày chốt số dư quỹ thì số liệu hiện thế nào?",
+      "Ngày chốt quỹ lớn hơn ngày kết thúc bộ lọc trả về tồn đầu kỳ và trong kỳ bằng mấy?"
+    ]
+  },
+  {
+    "id": "vi-9263",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi ngày chốt số dư quỹ trùng đúng ngày kết thúc kỳ lọc (và sau ngày bắt đầu) thì báo cáo quỹ tính đầu kỳ và trong kỳ thế nào?",
+    "answerVi": "Theo trường hợp số 5 trong 6 mốc thời gian quỹ: khi ngày chốt trùng ngày kết thúc kỳ lọc và sau ngày bắt đầu, số dư đầu kỳ bằng 0 và giá trị trong kỳ bằng đúng số dư chốt của quỹ (không cộng thêm phiếu nào nữa).",
+    "tags": [
+      "quỹ tiền",
+      "ngày chốt trùng ngày kết thúc",
+      "báo cáo quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày chốt quỹ bằng ngày cuối cùng của khoảng lọc báo cáo thì trong kỳ lấy số nào?",
+      "Trường hợp 5 trong quy tắc tính tồn quỹ theo kỳ hoạt động thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9264",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi bật phí vận chuyển cộng trước thuế thì phí vận chuyển ảnh hưởng thế nào đến tiền chiết khấu và tiền thuế VAT của đơn bán?",
+    "answerVi": "Khi phí vận chuyển được cộng trước thuế, hệ thống cộng khoản phí vận chuyển vào cơ sở tính ban đầu (Tổng tiền dòng sản phẩm + Phí vận chuyển). Nhờ đó cả tiền chiết khấu theo phần trăm, tiền thuế VAT và phí lắp đặt theo phần trăm đều tính trên cơ sở đã bao gồm phí vận chuyển này.",
+    "tags": [
+      "đơn hàng bán",
+      "phí vận chuyển",
+      "thuế vat",
+      "chiết khấu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phí vận chuyển cộng trước thuế có làm thay đổi cơ sở tính chiết khấu đơn hàng không?",
+      "Khác nhau giữa phí vận chuyển trước thuế và sau thuế khi tính tổng đơn bán?"
+    ]
+  },
+  {
+    "id": "vi-9265",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Phí lắp đặt theo phần trăm trên đơn hàng bán có thể tính theo hai cơ sở nào?",
+    "answerVi": "Tùy lựa chọn tính phí lắp đặt trên đơn hàng bán: hệ thống có thể tính phần trăm phí lắp đặt trên cơ sở tính ban đầu (chưa trừ chiết khấu) hoặc trên cơ sở tính đã trừ tiền chiết khấu toàn đơn.",
+    "tags": [
+      "đơn hàng bán",
+      "phí lắp đặt",
+      "chiết khấu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phí lắp đặt trên đơn bán tính trên tiền trước hay sau khi trừ chiết khấu?",
+      "Tùy chọn tính phí lắp đặt sau chiết khấu trên đơn hàng hoạt động ra sao?"
+    ]
+  },
+  {
+    "id": "vi-9266",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Sự khác nhau giữa cách tính phụ cấp ăn trưa, xăng xe và chuyên cần trên dòng bảng lương là gì?",
+    "answerVi": "Cả ba đều chia theo công chuẩn toàn tháng (công chuẩn ≤ 0 thì trả 0), nhưng khác ở hai điểm: (1) Ăn trưa và Xăng xe lấy (công chính thức + thử việc − phép năm − công tác), còn Chuyên cần chỉ lấy (công chính thức + thử việc), không trừ phép năm và công tác; (2) Ăn trưa chặn tỷ số từng hợp đồng trong [0, 1], còn Xăng xe và Chuyên cần chặn trần tỷ số ở 100 (nên vượt công chuẩn có thể vượt mức phụ cấp).",
+    "tags": [
+      "phụ cấp ăn trưa",
+      "phụ cấp xăng xe",
+      "phụ cấp chuyên cần",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao công vượt công chuẩn thì xăng xe vượt mức khai báo còn ăn trưa bị chặn tối đa 1 lần?",
+      "So sánh công thức ba loại phụ cấp ăn trưa, xăng xe và chuyên cần trong bảng lương?"
+    ]
+  },
+  {
+    "id": "vi-9267",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Thu nhập sau thuế trên dòng lương có thể bị âm không, còn Tổng thanh toán cuối cùng thì sao?",
+    "answerVi": "Thu nhập sau thuế có chặn tối thiểu bằng 0: max(0, Thu nhập trước thuế − Thuế TNCN − Bảo hiểm NLĐ − Quỹ nội bộ + Thưởng sau thuế + Lương OT). Ngược lại, Tổng thanh toán = Thu nhập sau thuế − Tổng phạt không có bước chặn tối thiểu 0, nên nếu tiền phạt lớn hơn thu nhập sau thuế thì kết quả có thể mang giá trị âm.",
+    "tags": [
+      "thu nhập sau thuế",
+      "tổng thanh toán",
+      "số âm",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao Tổng thanh toán trên dòng lương có thể ra số âm khi bị phạt nhiều?",
+      "Thu nhập sau thuế và Tổng thanh toán có cùng bị chặn tối thiểu 0 không?"
+    ]
+  },
+  {
+    "id": "vi-9268",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao cột Tổng thu nhập khi xuất Excel bảng lương lại cao hơn cột Tổng thanh toán cuối cùng?",
+    "answerVi": "Vì hai cột dùng cùng Thu nhập sau thuế nhưng cộng trừ khác nhau: Tổng thu nhập xuất Excel cộng thêm khoản thưởng P3 lũy kế trả cuối quý đã ghi và khoản hoàn tiền phạt hợp đồng thu đầu năm; trong khi Tổng thanh toán cuối cùng lấy Thu nhập sau thuế trừ Tổng phạt trên dòng.",
+    "tags": [
+      "tổng thu nhập xuất",
+      "tổng thanh toán",
+      "xuất excel bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Sự chênh lệch giữa cột Tổng thu nhập xuất Excel và Tổng thanh toán trên bảng lương đến từ đâu?",
+      "Cột Tổng thu nhập xuất bảng lương cộng thêm những khoản nào vào thu nhập sau thuế?"
+    ]
+  },
+  {
+    "id": "vi-9269",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong KPI v3, chỉ tiêu số lần đi muộn hoặc vắng mặt dù khai báo chiều tăng thì tính tỷ lệ hoàn thành như thế nào?",
+    "answerVi": "Riêng các chỉ tiêu đặc thù đi muộn hoặc vắng mặt được xử lý theo chiều nghịch như chiều giảm: nếu số thực hiện nhỏ hơn hoặc bằng (Mục tiêu × Hệ số kỳ) thì đạt mức trên (100% nếu không bật giới hạn), còn nếu vượt thì tính theo tỷ số ngược làm tròn((Mục tiêu × Hệ số kỳ) ÷ Thực hiện × 100, 2).",
+    "tags": [
+      "kpi v3",
+      "đi muộn",
+      "vắng mặt",
+      "chiều giảm",
+      "tỷ lệ hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu KPI v3 đi muộn vượt mục tiêu thì tỷ lệ hoàn thành giảm dần bằng công thức gì?",
+      "Cách KPI v3 tính điểm cho chỉ tiêu số lần đi muộn và vắng mặt?"
+    ]
+  },
+  {
+    "id": "vi-9270",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi hệ số kỳ H bằng 0 trong KPI v3 và có bật sàn giới hạn 20% thì tỷ lệ hoàn thành trả về 0% hay 20%?",
+    "answerVi": "Trả về 0%. Trong KPI v3, điều kiện hệ số kỳ H = 0 trả ngay tỷ lệ 0% trước khi xét bất kỳ giới hạn sàn hay trần nào.",
+    "tags": [
+      "kpi v3",
+      "hệ số kỳ",
+      "sàn trần",
+      "tỷ lệ hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Hệ số kỳ KPI v3 bằng 0 có được nâng lên mức sàn giới hạn tối thiểu không?",
+      "Thứ tự kiểm tra hệ số kỳ H=0 so với sàn/trần KPI v3 là gì?"
+    ]
+  },
+  {
+    "id": "vi-9271",
+    "moduleNameVi": "Lịch đi tuyến và điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Số cần chăm sóc trong kỳ của một điểm đi tuyến DMS có lấy thẳng từ ô Số lần chăm sóc ở cấu hình tuyến không?",
+    "answerVi": "Không. Số cần chăm sóc được tính bằng cách duyệt từng ngày trong khoảng thời gian đang xem và đếm số ngày thỏa mãn đồng thời cả chu kỳ thứ trong tuần và chu kỳ tuần trong tháng của tuyến, không lấy cứng ô Số lần chăm sóc cho mọi kỳ.",
+    "tags": [
+      "lịch đi tuyến",
+      "số cần chăm sóc",
+      "dms",
+      "chu kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Cách hệ thống đếm số cần chăm sóc của điểm bán trên bảng chi tiết đi tuyến DMS?",
+      "Vì sao số cần chăm sóc trong kỳ trên chi tiết tuyến khác số lần chăm sóc cấu hình?"
+    ]
+  },
+  {
+    "id": "vi-9272",
+    "moduleNameVi": "Google Sheets",
+    "questionType": "Công thức tính",
+    "questionVi": "Mỗi lượt đồng bộ Google Sheets v2 đọc tối đa bao nhiêu dòng trên mỗi tab và xác định dòng đầu cuối thế nào?",
+    "answerVi": "Mỗi lượt đồng bộ đọc tối đa 50 vị trí dòng cho mỗi tab: Dòng bắt đầu = max(2, Mốc đã đọc cũ + 1) vì dòng 1 là tiêu đề; Dòng kết thúc = min(Dòng cuối có dữ liệu cột A, Dòng bắt đầu + 49).",
+    "tags": [
+      "google sheets v2",
+      "phạm vi dòng",
+      "50 dòng",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Công thức xác định dòng bắt đầu và dòng kết thúc mỗi lần đồng bộ Google Sheets v2?",
+      "Tại sao Google Sheets v2 chỉ đọc tối đa 50 dòng mỗi lượt cho từng tab?"
+    ]
+  },
+  {
+    "id": "vi-9273",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật và tắt tùy chọn \"Không cho phép sửa đơn hàng khi đã duyệt\" tác động đến những trạng thái đơn nào?",
+    "answerVi": "Khi bật, hệ thống chặn thao tác sửa đối với đơn hàng đang ở trạng thái Đã duyệt, Đang giao hàng hoặc Đã hoàn thành. Khi tắt, riêng giới hạn sửa sau duyệt này được gỡ bỏ, nhưng hệ thống vẫn kiểm tra quyền sửa và vẫn chặn đơn đã hủy.",
+    "tags": [
+      "cài đặt đơn hàng",
+      "không cho sửa đơn sau duyệt",
+      "trạng thái đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt cài đặt chặn sửa đơn đã duyệt thì có sửa được đơn đã hủy không?",
+      "Cài đặt không cho phép sửa đơn hàng khi đã duyệt khóa những trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-9274",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Tùy chọn \"Không cho phép thay đổi số lượng sản phẩm\" cho đơn hàng tạo từ hợp đồng hoạt động thế nào?",
+    "answerVi": "Khi bật, với các đơn hàng tạo từ hợp đồng, lúc lưu đơn và lúc duyệt đơn hệ thống kiểm tra tổng số lượng của từng sản phẩm/biến thể không được vượt quá số lượng quy định trên hợp đồng. Khi tắt, riêng phép kiểm tra giới hạn số lượng theo hợp đồng này không chạy.",
+    "tags": [
+      "cài đặt đơn hàng",
+      "hợp đồng",
+      "số lượng sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài đặt nào quyết định việc chặn đơn hàng vượt số lượng trên hợp đồng?",
+      "Kiểm tra vượt số lượng hợp đồng chạy ở bước lưu đơn hay bước duyệt đơn?"
+    ]
+  },
+  {
+    "id": "vi-9275",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt cài đặt \"Sử dụng quy trình duyệt Báo giá\" thì báo giá mới tạo đi vào trạng thái nào?",
+    "answerVi": "Khi tắt quy trình duyệt Báo giá, báo giá sau khi tạo thành công được đưa ngay vào bước tự duyệt (trạng thái Đã duyệt). Khi bật, báo giá mới ở trạng thái Chờ duyệt và phải đi qua quy trình phê duyệt.",
+    "tags": [
+      "cài đặt báo giá",
+      "quy trình duyệt báo giá",
+      "tự duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Không bật quy trình duyệt báo giá thì báo giá mới lập có tự động duyệt không?",
+      "Sự khác nhau khi bật và tắt sử dụng quy trình duyệt báo giá?"
+    ]
+  },
+  {
+    "id": "vi-9276",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật tùy chọn \"Không cho phép sửa báo giá khi đã duyệt\" có ảnh hưởng gì đến quyền sửa báo giá không?",
+    "answerVi": "Khi bật, mọi báo giá ở trạng thái Đã duyệt đều bị chặn sửa. Khi tắt, riêng điều kiện chặn theo trạng thái đã duyệt được bỏ, nhưng người sửa vẫn phải có quyền sửa báo giá và đáp ứng các điều kiện hợp lệ khác.",
+    "tags": [
+      "cài đặt báo giá",
+      "không cho sửa báo giá sau duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao báo giá đã duyệt không sửa được dù tài khoản có quyền sửa báo giá?",
+      "Tắt chặn sửa báo giá sau duyệt thì ai cũng sửa được hay vẫn cần quyền?"
+    ]
+  },
+  {
+    "id": "vi-9277",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật và tắt \"Sử dụng quy trình duyệt Kho\" ảnh hưởng thế nào đến phiếu nhập kho, xuất kho và kiểm kho?",
+    "answerVi": "Khi bật, quản trị có thể thiết lập các bước duyệt cho xuất kho, nhập kho và kiểm kho; phiếu nhập kho theo quy trình không đi vào bước tự duyệt ngay. Khi tắt, phiếu nhập kho sau khi tạo đi thẳng vào bước tự duyệt.",
+    "tags": [
+      "cài đặt kho",
+      "quy trình duyệt kho",
+      "phiếu nhập kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt quy trình duyệt kho thì phiếu nhập kho mới tạo có tự duyệt luôn không?",
+      "Cài đặt sử dụng quy trình duyệt kho áp dụng cho những loại phiếu kho nào?"
+    ]
+  },
+  {
+    "id": "vi-9278",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt \"Giới hạn xem giá in phiếu kho theo quyền xem đơn hàng\" hoạt động ra sao khi in phiếu nhập xuất?",
+    "answerVi": "Khi bật, muốn in phiếu nhập hoặc phiếu xuất kho có hiển thị giá từ đơn hàng liên kết thì người dùng phải có quyền xem đơn hàng đó; lựa chọn in phiếu kho không có giá vẫn không bị chặn. Khi tắt, không yêu cầu quyền xem đơn liên kết để in mẫu có giá (nhưng vẫn cần quyền in phiếu kho).",
+    "tags": [
+      "cài đặt kho",
+      "in phiếu kho",
+      "giá sản phẩm",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên kho không có quyền xem đơn hàng có in được phiếu xuất kho không hiển thị giá không?",
+      "Làm sao ẩn giá đơn hàng khi thủ kho in phiếu nhập xuất kho?"
+    ]
+  },
+  {
+    "id": "vi-9279",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tắt \"Sử dụng quy trình duyệt Quỹ\" thì ai tạo phiếu thu sẽ tự động chuyển trạng thái ngay?",
+    "answerVi": "Khi tắt quy trình duyệt Quỹ, nếu người tạo phiếu thu là thủ quỹ hoặc người quản lý/duyệt của quỹ đó thì phiếu thu đi theo nhánh tự chuyển trạng thái. Khi bật quy trình duyệt Quỹ, quỹ lưu các bước duyệt đã thiết lập và phiếu thu mới không đi qua nhánh tự chuyển trạng thái này.",
+    "tags": [
+      "cài đặt quỹ",
+      "quy trình duyệt quỹ",
+      "phiếu thu",
+      "thủ quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật và tắt quy trình duyệt quỹ khác nhau thế nào lúc tạo phiếu thu?",
+      "Quỹ không bật quy trình duyệt thì phiếu thu mới lập có tự duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-9280",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Cơ chế \"Khóa hạch toán\" theo kỳ tháng, quý hoặc năm tính ngày mốc khóa như thế nào?",
+    "answerVi": "Khi bật Khóa hạch toán, quản trị chọn kỳ (tháng, quý hoặc năm) và số ngày cho phép sau cuối kỳ. Hệ thống lấy ngày cuối kỳ chứa ngày hạch toán cộng thêm số ngày cho phép; từ ngày mốc đó trở đi sẽ chặn thao tác tạo/sửa hạch toán trong kỳ đã khóa. Khi tắt, cơ chế khóa kỳ này không chặn (vẫn kiểm tra phân quyền và chứng từ).",
+    "tags": [
+      "khóa hạch toán",
+      "kỳ kế toán",
+      "cài đặt hạch toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Cài đặt khóa sổ hạch toán theo tháng quý năm xác định hạn khóa ra sao?",
+      "Tắt khóa hạch toán có bỏ luôn kiểm tra phân quyền kế toán không?"
+    ]
+  },
+  {
+    "id": "vi-9281",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt \"Cấu hình tự động hạch toán\" có tác dụng gì khi bật và khi chưa thiết lập cặp tài khoản?",
+    "answerVi": "Khi bật và đã khai báo cặp tài khoản ghi nợ – ghi có tương ứng, hệ thống dùng cặp cấu hình đó để tự động trả tài khoản đối ứng khi hạch toán. Khi tắt hoặc chưa khai báo cặp tương ứng, người dùng không nhận được gợi ý tài khoản đối ứng từ cấu hình này.",
+    "tags": [
+      "tự động hạch toán",
+      "tài khoản đối ứng",
+      "cài đặt kế toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao khi lập chứng từ hạch toán không thấy hệ thống gợi ý sẵn cặp tài khoản Nợ/Có?",
+      "Tác dụng của cài đặt cấu hình tự động hạch toán là gì?"
+    ]
+  },
+  {
+    "id": "vi-9282",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật cài đặt \"Chỉ tích điểm cho số tiền thanh toán thực tế\" thay đổi cách tính điểm thưởng đơn hàng thế nào?",
+    "answerVi": "Khi bật, lúc đơn hàng đủ điều kiện thanh toán lần đầu và có thưởng điểm, hệ thống loại trừ phần giá trị khách đã trả bằng điểm ra khỏi tỷ lệ tính tích thưởng thực tế. Khi tắt, hệ thống không trừ phần trả bằng điểm khỏi tỷ lệ thưởng ở bước này.",
+    "tags": [
+      "tích điểm",
+      "thanh toán bằng điểm",
+      "cài đặt bán hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách trả một phần đơn hàng bằng điểm thưởng thì phần trả bằng điểm đó có được tích điểm tiếp không?",
+      "Tác dụng khi bật và tắt tùy chọn chỉ tích điểm cho số tiền thanh toán thực tế?"
+    ]
+  },
+  {
+    "id": "vi-9283",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt \"Cấu hình thời gian hết hạn điểm thưởng\" hoạt động như thế nào khi bật và tắt?",
+    "answerVi": "Khi bật, lúc tác vụ hết hạn điểm chạy định kỳ, các lượt ghi điểm đã vượt quá số ngày hết hạn quy định mà chưa được xử lý sẽ đưa về 0 và hệ thống tính lại số điểm của khách hàng. Khi tắt, tác vụ hết hạn thoát ngay và không trừ điểm theo cơ chế này.",
+    "tags": [
+      "hết hạn điểm thưởng",
+      "tích điểm",
+      "cài đặt khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Điểm thưởng của khách quá hạn sẽ bị trừ tự động như thế nào?",
+      "Tắt cấu hình thời gian hết hạn điểm thưởng thì điểm cũ có bị xóa về 0 không?"
+    ]
+  },
+  {
+    "id": "vi-9284",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài đặt \"Số tiền phụ cấp ăn trưa tối đa được miễn thuế\" chọn mức áp dụng cho kỳ lương chưa chốt theo ngày nào?",
+    "answerVi": "Với bảng lương chưa chốt, khi bật cấu hình này hệ thống chọn mức phụ cấp ăn trưa miễn thuế đang có hiệu lực tại ngày cuối tháng của kỳ lương; phần vượt mức mới tính vào thu nhập chịu thuế. Nếu không có mức áp dụng nào cho kỳ lương chưa chốt, phép tính hiện tại coi mức miễn thuế bằng 0.",
+    "tags": [
+      "phụ cấp ăn trưa",
+      "miễn thuế",
+      "bảng lương",
+      "cài đặt nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Nếu quên khai báo mức phụ cấp ăn trưa miễn thuế cho tháng lương chưa chốt thì hệ thống tính miễn thuế bao nhiêu?",
+      "Hệ thống lấy ngày đầu tháng hay ngày cuối tháng kỳ lương để chọn hạn mức ăn trưa miễn thuế?"
+    ]
+  },
+  {
+    "id": "vi-9285",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Hai cài đặt \"Bán lẻ\" và \"Có sử dụng đơn hàng bán lẻ\" khác nhau thế nào?",
+    "answerVi": "Cài đặt \"Bán lẻ\" bật/tắt luồng bán hàng tại quầy POS ngay trên Getfly (cần phân hệ bán hàng, kho và quyền tạo đơn phù hợp). Trong khi \"Có sử dụng đơn hàng bán lẻ\" là công tắc thuộc luồng đồng bộ tích hợp Nhanh VN để quyết định có đọc dữ liệu đơn bán lẻ từ Nhanh VN hay bỏ qua.",
+    "tags": [
+      "bán lẻ",
+      "pos",
+      "nhanh vn",
+      "phân biệt cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt mục \"Có sử dụng đơn hàng bán lẻ\" có làm mất màn hình POS bán lẻ trên Getfly không?",
+      "Phân biệt cài đặt Bán lẻ POS với tùy chọn Có sử dụng đơn hàng bán lẻ?"
+    ]
+  },
+  {
+    "id": "vi-9286",
+    "moduleNameVi": "Trường tùy chỉnh và cài đặt hệ thống",
+    "questionType": "Cài đặt",
+    "questionVi": "Tắt cài đặt \"Sử dụng quy trình duyệt Đơn hàng\" có làm đơn bán lẻ khác đi không?",
+    "answerVi": "Khi bật quy trình duyệt Đơn hàng, đơn hàng mua và đơn hàng bán thông thường mới tạo đi theo quy trình chờ duyệt; khi tắt, chúng đi vào bước tự duyệt sau khi tạo thành công. Riêng đơn bán lẻ tại quầy POS có nhánh tự duyệt riêng biệt.",
+    "tags": [
+      "cài đặt đơn hàng",
+      "quy trình duyệt đơn hàng",
+      "đơn bán lẻ"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật quy trình duyệt đơn hàng có áp dụng chung cho cả đơn bán và đơn mua không?",
+      "Đơn bán lẻ POS có bị giữ chờ duyệt khi bật quy trình duyệt đơn hàng không?"
+    ]
+  },
+  {
+    "id": "vi-9287",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bản xuất đơn hàng bán tính tiền còn lại dựa trên tổng tiền dòng hàng hay tổng tiền thực tế của đơn?",
+    "answerVi": "Trên bản xuất đơn hàng bán, tiền còn lại được tính bằng Tổng tiền thực tế của đơn hàng (sau chiết khấu, thuế VAT, phí vận chuyển và phí lắp đặt) trừ đi Số tiền đã thanh toán.",
+    "tags": [
+      "đơn hàng bán",
+      "tiền còn lại",
+      "xuất đơn",
+      "công thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Công thức ô tiền còn lại trên bản in hoặc bản xuất đơn hàng bán là gì?",
+      "Số tiền còn phải thanh toán trên bản xuất đơn bán trừ đi khoản nào?"
+    ]
+  },
+  {
+    "id": "vi-9288",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chi phí đề nghị của hạng mục cha trên bản sửa ngân sách có phải là số đã duyệt hoặc số thực hiện không?",
+    "answerVi": "Không. Chi phí đề nghị của hạng mục cha chỉ là tổng chi phí đề nghị cộng dồn từ các mục con trực tiếp trong bản sửa/đề nghị ngân sách (ô Thay đổi của mục cha bị khóa, chỉ nhập ở mục lá cuối cùng), không phải số thực chi hoặc số đã phê duyệt.",
+    "tags": [
+      "ngân sách",
+      "hạng mục cha",
+      "chi phí đề nghị",
+      "khóa ô"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao ô thay đổi chi phí của hạng mục ngân sách cha bị khóa không cho nhập tay?",
+      "Số chi phí đề nghị mục cha trên ngân sách lấy từ đâu?"
+    ]
+  },
+  {
+    "id": "vi-9289",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi đồng bộ hóa đơn KiotViet bản bán lẻ về Getfly, thuế VAT và phí vận chuyển có được sao chép trực tiếp không?",
+    "answerVi": "Không. Trong bước ghép dữ liệu từ hóa đơn KiotViet bán lẻ, thuế VAT và phí vận chuyển riêng không được sao chép trực tiếp từ hóa đơn KiotViet; đơn tạo ra trên Getfly vẫn còn được tính lại theo quy tắc đơn hàng bán và chính sách giá phù hợp.",
+    "tags": [
+      "kiotviet",
+      "thuế vat",
+      "phí vận chuyển",
+      "đồng bộ hóa đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn KiotViet có VAT và phí ship đẩy về Getfly có giữ nguyên các dòng phí này không?",
+      "Tại sao tổng tiền đơn từ KiotViet về Getfly đôi khi chênh với hóa đơn gốc?"
+    ]
+  },
+  {
+    "id": "vi-9290",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi đồng bộ hóa đơn KiotViet Salon về Getfly mà một dòng dịch vụ có tỷ lệ giảm vượt 100% thì hệ thống xử lý thế nào?",
+    "answerVi": "Hệ thống tính tỷ lệ giảm dòng = Mức giảm mỗi đơn vị ÷ Đơn giá dương × 100%. Nếu dòng có tỷ lệ giảm vượt quá 100%, hệ thống dừng và không tiếp tục tạo đơn từ hóa đơn đó.",
+    "tags": [
+      "kiotviet salon",
+      "tỷ lệ giảm",
+      "chặn tạo đơn",
+      "xử lý lỗi"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn KiotViet Salon giảm giá vượt 100% đơn giá có tạo được đơn Getfly không?",
+      "Điều kiện tỷ lệ chiết khấu dòng bị chặn khi chuyển hóa đơn KiotViet Salon?"
+    ]
+  },
+  {
+    "id": "vi-9291",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn bán mới được đồng bộ từ KiotViet có tự động kích hoạt quy trình Automation và AutoFly không?",
+    "answerVi": "Việc tạo đơn mới từ hóa đơn KiotViet có thể phát sự kiện tạo đơn bán tới các quy trình Automation đang bật và khớp điều kiện. Riêng AutoFly chỉ chạy nếu quy trình phù hợp đó có thiết lập bước AutoFly, không mặc định tự chạy theo nguồn KiotViet.",
+    "tags": [
+      "kiotviet",
+      "automation",
+      "autofly",
+      "tạo đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Đồng bộ đơn từ KiotViet vào Getfly có chạy kịch bản Automation thêm mới đơn hàng không?",
+      "Đơn từ KiotViet có tự kích hoạt AutoFly không?"
+    ]
+  },
+  {
+    "id": "vi-9292",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Lịch đồng bộ hóa đơn KiotViet Salon chạy lại có tạo trùng đơn hàng nếu mã đơn đã tồn tại trên Getfly không?",
+    "answerVi": "Không. Khi lịch lấy hóa đơn KiotViet Salon chạy, hệ thống tìm hoặc lập nguồn khách và nguồn đơn Salon; nếu mã đơn đã tồn tại trên Getfly thì bỏ qua và không tạo thêm đơn trùng.",
+    "tags": [
+      "kiotviet salon",
+      "trùng đơn",
+      "đồng bộ hóa đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy đồng bộ KiotViet Salon nhiều lần cho cùng một ngày có bị nhân đôi đơn không?",
+      "Cơ chế chống trùng mã đơn khi đồng bộ hóa đơn KiotViet Salon là gì?"
+    ]
+  },
+  {
+    "id": "vi-9293",
+    "moduleNameVi": "Khảo sát và trao đổi nội bộ",
+    "questionType": "Phân quyền",
+    "questionVi": "Phân hệ Khảo sát / Bình chọn nội bộ kiểm tra phân quyền như thế nào khi thao tác?",
+    "answerVi": "Phân hệ Khảo sát / Bình chọn nội bộ áp dụng quy tắc phân quyền riêng cho thao tác tạo, chỉnh sửa và quản lý khảo sát theo nhóm quyền được cấp; người dùng không thuộc phạm vi quyền quản trị hoặc không được cấp quyền tương ứng sẽ không thực hiện được thao tác quản trị khảo sát.",
+    "tags": [
+      "khảo sát nội bộ",
+      "bình chọn",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Mọi nhân viên đều tự tạo được bài khảo sát bình chọn nội bộ hay cần phân quyền?",
+      "Quyền thao tác trong tính năng khảo sát nội bộ trên Getfly quản lý ra sao?"
+    ]
+  },
+  {
+    "id": "vi-9294",
+    "moduleNameVi": "Phân quyền theo thao tác",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên có quyền xem tất cả đơn hàng nhưng không có quyền duyệt thì có duyệt được đơn hàng bán không?",
+    "answerVi": "Không. Quyền xem đơn hàng và quyền duyệt đơn hàng là hai quyền tách biệt. Để duyệt đơn hàng bán, đơn phải đang ở trạng thái Chờ duyệt và người thao tác phải có quyền duyệt phù hợp (hoặc đúng vai trò người duyệt trong bước quy trình duyệt nếu doanh nghiệp bật quy trình duyệt đơn).",
+    "tags": [
+      "đơn hàng bán",
+      "quyền duyệt đơn",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền xem toàn bộ đơn hàng có đồng nghĩa với quyền phê duyệt đơn bán không?",
+      "Điều kiện để một tài khoản được bấm duyệt đơn hàng bán đang chờ duyệt?"
+    ]
+  },
+  {
+    "id": "vi-9295",
+    "moduleNameVi": "Phân quyền theo thao tác",
+    "questionType": "Phân quyền",
+    "questionVi": "Người quản lý quỹ nhưng không có quyền duyệt ở bước quy trình có duyệt vượt bước phiếu thu khi quỹ bật quy trình duyệt không?",
+    "answerVi": "Không. Khi quỹ đã bật \"Sử dụng quy trình duyệt Quỹ\", phiếu thu đi theo các bước duyệt đã cấu hình trong quy trình của quỹ chứ không tự chuyển trạng thái như quỹ tắt quy trình duyệt.",
+    "tags": [
+      "quản lý quỹ",
+      "quy trình duyệt quỹ",
+      "phiếu thu",
+      "phân quyền"
+    ],
+    "alternativeQuestionsVi": [
+      "Quỹ đã bật quy trình duyệt nhiều bước thì quản lý quỹ tạo phiếu thu có tự duyệt luôn không?",
+      "Bật quy trình duyệt quỹ thay đổi quyền tự duyệt của thủ quỹ và quản lý quỹ thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9296",
+    "moduleNameVi": "Bảo mật dữ liệu và phân quyền liên phân hệ",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhật ký truy cập dữ liệu nhạy cảm HRM ghi nhận mục đích gì so với bảo mật trường nhạy cảm khách hàng?",
+    "answerVi": "Bảo mật dữ liệu nhạy cảm khách hàng kiểm soát việc che/hiển thị số điện thoại, email và trường được bảo vệ trên hồ sơ khách hàng CRM. Còn Nhật ký truy cập dữ liệu nhạy cảm HRM theo dõi và kiểm soát quyền truy cập vào thông tin nhạy cảm thuộc phân hệ Nhân sự (như hồ sơ, lương, thông tin cá nhân nhân sự).",
+    "tags": [
+      "dữ liệu nhạy cảm",
+      "nhật ký hrm",
+      "bảo mật thông tin",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Phân biệt bảo mật dữ liệu nhạy cảm khách hàng CRM với nhật ký dữ liệu nhạy cảm HRM?",
+      "Nhật ký truy cập dữ liệu nhạy cảm trong phân hệ nhân sự dùng để làm gì?"
+    ]
+  },
+  {
+    "id": "vi-9297",
+    "moduleNameVi": "Tổng đài",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo bản ghi tổng đài mới thì hệ thống tự động thực hiện những ghi nhận nào?",
+    "answerVi": "Khi tạo bản ghi cuộc gọi/tổng đài mới, hệ thống tự động ghi lại thay đổi vào lịch sử trao đổi và tạo thông báo cho những người nhận phù hợp theo cấu hình.",
+    "tags": [
+      "tổng đài",
+      "lịch sử trao đổi",
+      "thông báo",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo cuộc gọi tổng đài có tự động lưu vào lịch sử trao đổi và bắn thông báo không?",
+      "Tác động tự động khi phát sinh bản ghi tổng đài mới là gì?"
+    ]
+  },
+  {
+    "id": "vi-9298",
+    "moduleNameVi": "Tiếp nhận bảo hành",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo mới phiếu tiếp nhận bảo hành thì hệ thống có tự tạo thông báo cho người liên quan không?",
+    "answerVi": "Có. Khi tạo phiếu tiếp nhận bảo hành, hệ thống tự động tạo thông báo gửi đến người nhận phù hợp theo phân công xử lý phiếu bảo hành.",
+    "tags": [
+      "tiếp nhận bảo hành",
+      "phiếu bảo hành",
+      "thông báo",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Lập phiếu tiếp nhận bảo hành mới có tự thông báo tới bộ phận phụ trách không?",
+      "Tác động tự động của hệ thống khi tạo phiếu bảo hành là gì?"
+    ]
+  },
+  {
+    "id": "vi-9299",
+    "moduleNameVi": "Yêu cầu hỗ trợ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo mới phiếu yêu cầu hỗ trợ hoặc tạo chi tiết lịch chăm sóc thì hệ thống có tự thông báo không?",
+    "answerVi": "Có. Cả thao tác tạo mới yêu cầu hỗ trợ (ticket) và tạo mới chi tiết lịch chăm sóc khách hàng đều tự động sinh thông báo cho những người nhận phù hợp.",
+    "tags": [
+      "yêu cầu hỗ trợ",
+      "lịch chăm sóc",
+      "thông báo",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo ticket hỗ trợ mới có bắn thông báo tự động cho người phụ trách không?",
+      "Thêm chi tiết lịch chăm sóc khách hàng có tự tạo thông báo không?"
+    ]
+  },
+  {
+    "id": "vi-9300",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo mới công việc hoặc tạo bình luận trên công việc thì hệ thống có tự gửi email thông báo không?",
+    "answerVi": "Có thể có. Khi tạo mới công việc hoặc thêm bình luận công việc, hệ thống có thể gửi thư thông báo tới các người nhận đủ điều kiện (người liên quan/nhận việc có bật thông báo và có địa chỉ email hợp lệ).",
+    "tags": [
+      "công việc",
+      "bình luận công việc",
+      "email thông báo",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Bình luận vào công việc có gửi email thông báo tự động tới người tham gia không?",
+      "Tạo công việc mới hệ thống có tự gửi thư báo cho người thực hiện không?"
+    ]
+  },
+  {
+    "id": "vi-9301",
+    "moduleNameVi": "Tạm ứng lương và hoàn ứng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo phiếu tạm ứng lương hoặc cập nhật kỳ hoàn ứng chi tiết thì lịch sử thay đổi có được ghi nhận không?",
+    "answerVi": "Có. Cả khi tạo yêu cầu tạm ứng lương lẫn khi cập nhật dòng chi tiết kỳ hoàn ứng, hệ thống đều tự động ghi lại thay đổi vào lịch sử trao đổi để phục vụ đối soát.",
+    "tags": [
+      "tạm ứng lương",
+      "lịch sử trao đổi",
+      "kỳ hoàn ứng",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa tháng hoàn ứng trên phiếu tạm ứng lương có lưu vết lịch sử không?",
+      "Hệ thống có ghi lịch sử trao đổi khi tạo phiếu tạm ứng lương không?"
+    ]
+  },
+  {
+    "id": "vi-9302",
+    "moduleNameVi": "Khách hàng và liên hệ",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi cập nhật hồ sơ khách hàng hoặc khôi phục khách hàng đã xóa thì hệ thống có lưu nhật ký thay đổi không?",
+    "answerVi": "Có. Cả thao tác cập nhật thông tin khách hàng và thao tác khôi phục khách hàng đều tự động ghi lại thay đổi vào lịch sử trao đổi của hồ sơ.",
+    "tags": [
+      "khách hàng",
+      "khôi phục khách hàng",
+      "lịch sử trao đổi",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Khôi phục khách hàng đã xóa có được ghi nhận vào lịch sử trao đổi không?",
+      "Sửa thông tin khách hàng có lưu lại lịch sử thay đổi tự động không?"
+    ]
+  },
+  {
+    "id": "vi-9303",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi hoàn thành hợp đồng bán hoặc tạo chính sách giá mới thì hệ thống có tự ghi lịch sử thay đổi không?",
+    "answerVi": "Có. Cả sự kiện hoàn thành hợp đồng bán lẫn tạo mới chính sách giá đều tự động ghi lại thay đổi vào lịch sử trao đổi để quản trị theo dõi.",
+    "tags": [
+      "hợp đồng bán",
+      "chính sách giá",
+      "lịch sử trao đổi",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm hoàn thành hợp đồng bán có ghi lại vết lịch sử không?",
+      "Tạo chính sách giá mới có được lưu vào lịch sử thay đổi không?"
+    ]
+  },
+  {
+    "id": "vi-9304",
+    "moduleNameVi": "Quản lý người dùng và phân quyền",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi tạo tài khoản người dùng mới thì hệ thống có tự động gửi thư thông báo không?",
+    "answerVi": "Có thể có. Khi tạo mới người dùng trên hệ thống, nếu cấu hình email và điều kiện người nhận được đáp ứng, hệ thống tự động gửi thư thông báo kích hoạt/cấp tài khoản tới người nhận đủ điều kiện.",
+    "tags": [
+      "người dùng",
+      "tạo tài khoản",
+      "thư thông báo",
+      "tự động hóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm nhân viên mới vào Getfly thì hệ thống có gửi email báo tài khoản không?",
+      "Tác động tự động khi tạo mới người dùng là gì?"
+    ]
+  },
+  {
+    "id": "vi-9305",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không thể bấm nút Hủy đối với đơn hàng bán đang giao hàng hoặc đã hoàn thành?",
+    "answerVi": "Theo quy tắc vòng đời đơn hàng bán, hệ thống chặn thao tác Hủy đối với đơn đã ở trạng thái Đang giao hàng, Đã hoàn thành hoặc Đã hủy. Cần xử lý trả hàng/chứng từ liên kết theo quy trình phù hợp thay vì bấm hủy trực tiếp.",
+    "tags": [
+      "đơn hàng bán",
+      "hủy đơn",
+      "đang giao hàng",
+      "đã hoàn thành"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn hàng đang ở trạng thái Đang giao hàng có hủy trực tiếp được không?",
+      "Tại sao nút hủy đơn hàng bán bị chặn khi đơn đã hoàn thành?"
+    ]
+  },
+  {
+    "id": "vi-9306",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn hàng bán hoặc đơn hàng mua ở trạng thái nào mới thực hiện được thao tác Khôi phục?",
+    "answerVi": "Thao tác Khôi phục chỉ áp dụng cho đơn hàng đang ở trạng thái Đã hủy, khi người thực hiện có đủ quyền và các điều kiện ràng buộc liên quan đều hợp lệ.",
+    "tags": [
+      "đơn hàng bán",
+      "đơn hàng mua",
+      "khôi phục đơn",
+      "đã hủy"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ trạng thái nào của đơn hàng mới được khôi phục lại?",
+      "Có khôi phục được đơn hàng đã hoàn thành về trạng thái cũ không?"
+    ]
+  },
+  {
+    "id": "vi-9307",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Hợp đồng bán hoặc hợp đồng mua đã ở trạng thái Đã hủy có thể bấm xóa thông thường không?",
+    "answerVi": "Không. Theo kiểm tra vòng đời hợp đồng, hệ thống chặn thao tác xóa thông thường đối với hợp đồng bán và hợp đồng mua đang ở trạng thái Đã hủy.",
+    "tags": [
+      "hợp đồng bán",
+      "hợp đồng mua",
+      "đã hủy",
+      "xóa hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao hợp đồng đã hủy không xóa bỏ được bằng nút xóa thường?",
+      "Hợp đồng bán đã hủy có xóa khỏi danh sách được không?"
+    ]
+  },
+  {
+    "id": "vi-9308",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Hợp đồng bán phải ở trạng thái nào mới được chuyển sang Đã hoàn thành, và khi nào được sửa hoặc hủy?",
+    "answerVi": "Chỉ hợp đồng đang ở trạng thái Chờ duyệt mới được duyệt; chỉ hợp đồng đang ở trạng thái Đã duyệt mới được chuyển sang Đã hoàn thành. Thao tác sửa hoặc hủy hợp đồng chỉ áp dụng khi hợp đồng đang ở Chờ duyệt hoặc Đã duyệt (và thỏa các điều kiện khác).",
+    "tags": [
+      "hợp đồng bán",
+      "hoàn thành hợp đồng",
+      "sửa hợp đồng",
+      "hủy hợp đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng đang Chờ duyệt có bấm Hoàn thành ngay được không?",
+      "Điều kiện trạng thái để sửa, hủy và hoàn thành hợp đồng bán là gì?"
+    ]
+  },
+  {
+    "id": "vi-9309",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu thu hoặc phiếu chi đã ở trạng thái Đã duyệt hoặc Đã thu/Đã chi có bấm xóa hay sửa trực tiếp được không?",
+    "answerVi": "Không. Hệ thống chỉ cho phép sửa hoặc xóa trực tiếp phiếu thu/chi khi phiếu còn ở trạng thái Chờ duyệt. Khi phiếu đã thu hoặc đã chi, muốn hủy phải gửi Yêu cầu hủy (chuyển sang Báo hủy) để người có thẩm quyền xác nhận hủy.",
+    "tags": [
+      "phiếu thu",
+      "phiếu chi",
+      "báo hủy",
+      "chặn sửa xóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao phiếu thu đã hoàn thành không sửa hay xóa được mà phải gửi yêu cầu hủy?",
+      "Trạng thái nào cho phép sửa hoặc xóa trực tiếp phiếu thu chi?"
+    ]
+  },
+  {
+    "id": "vi-9310",
+    "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu chuyển quỹ đã duyệt có sửa trực tiếp được không và cách hủy phiếu chuyển quỹ đã duyệt là gì?",
+    "answerVi": "Không được sửa trực tiếp vì phiếu chuyển quỹ chỉ cho sửa khi đang ở trạng thái Chờ duyệt. Sau khi đã duyệt, cần dùng thao tác Yêu cầu hủy (chuyển sang trạng thái Báo hủy) rồi xác nhận yêu cầu hủy khi phiếu đang ở Báo hủy.",
+    "tags": [
+      "phiếu chuyển quỹ",
+      "yêu cầu hủy",
+      "báo hủy",
+      "chờ duyệt"
+    ],
+    "alternativeQuestionsVi": [
+      "Muốn hủy một phiếu chuyển quỹ đã duyệt thì phải đi qua những bước nào?",
+      "Phiếu chuyển quỹ đã duyệt có chỉnh sửa lại số tiền được không?"
+    ]
+  },
+  {
+    "id": "vi-9311",
+    "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu nhập kho hoặc xuất kho đang ở trạng thái Báo hủy có thể duyệt theo luồng thường được không?",
+    "answerVi": "Không. Hệ thống chặn thao tác duyệt thường khi phiếu nhập/xuất kho đã ở trạng thái Đã hoàn thành, Đã hủy hoặc Đang báo hủy. Khi phiếu ở trạng thái Báo hủy, chỉ thực hiện thao tác chấp nhận hoặc từ chối yêu cầu hủy.",
+    "tags": [
+      "phiếu nhập kho",
+      "phiếu xuất kho",
+      "báo hủy",
+      "duyệt phiếu"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi nào được bấm chấp nhận hoặc từ chối yêu cầu hủy trên phiếu nhập xuất kho?",
+      "Phiếu xuất kho đang báo hủy có bấm duyệt bình thường được không?"
+    ]
+  },
+  {
+    "id": "vi-9312",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao không thể bấm Hủy công việc đang ở trạng thái Lập kế hoạch hoặc Xóa công việc đã hoàn thành?",
+    "answerVi": "Theo kiểm tra vòng đời công việc, hệ thống chặn thao tác Hủy thường đối với công việc đang ở trạng thái Lập kế hoạch, Đã hoàn thành hoặc Đã hủy; đồng thời chặn thao tác Xóa thường đối với công việc đã hoàn thành hoặc hoàn thành chậm.",
+    "tags": [
+      "công việc",
+      "hủy công việc",
+      "xóa công việc",
+      "lập kế hoạch"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc đã hoàn thành hoặc hoàn thành chậm có xóa được bằng nút xóa thường không?",
+      "Công việc trạng thái Lập kế hoạch có bấm hủy thường được không?"
+    ]
+  },
+  {
+    "id": "vi-9313",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi nào một công việc được phép bấm Nhận việc và khi nào được phép Khôi phục?",
+    "answerVi": "Người dùng chỉ được bấm Nhận thực hiện khi công việc đang ở trạng thái Mới tạo (với điều kiện dự án không bị khóa và có đủ quyền). Thao tác Khôi phục công việc chỉ áp dụng cho công việc đã ở trạng thái Đã hoàn thành hoặc Đã hủy.",
+    "tags": [
+      "công việc",
+      "nhận việc",
+      "khôi phục công việc",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc đang tiến hành có bấm Nhận việc lại được không?",
+      "Trạng thái nào cho phép khôi phục công việc trên Getfly?"
+    ]
+  },
+  {
+    "id": "vi-9314",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao không tự cập nhật phần trăm tiến độ cho công việc cha được?",
+    "answerVi": "Khi một công việc có chứa công việc con, hệ thống chặn việc tự nhập/sửa tay phần trăm tiến độ của công việc cha vì tiến độ công việc cha được tự động tổng hợp từ tiến độ các công việc con. Ngoài ra, cập nhật tiến độ cũng chỉ cho phép khi công việc đang thực hiện hoặc chờ xác nhận.",
+    "tags": [
+      "công việc cha",
+      "công việc con",
+      "tiến độ công việc",
+      "chặn sửa"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc có công việc con thì có nhập tay phần trăm tiến độ được không?",
+      "Điều kiện để cập nhật phần trăm tiến độ của một công việc là gì?"
+    ]
+  },
+  {
+    "id": "vi-9315",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Công việc ở trạng thái nào mới cho phép thực hiện đánh giá công việc?",
+    "answerVi": "Hệ thống chỉ cho phép đánh giá công việc khi công việc đang ở trạng thái Đã hoàn thành hoặc Chờ xác nhận hoàn thành, công việc chưa bị xóa và dự án chứa công việc không bị khóa.",
+    "tags": [
+      "đánh giá công việc",
+      "trạng thái công việc",
+      "dự án khóa"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc đang thực hiện chưa hoàn thành có bấm đánh giá được không?",
+      "Vì sao nút đánh giá công việc bị chặn dù tôi là người giao việc?"
+    ]
+  },
+  {
+    "id": "vi-9316",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trạng thái \"Đã chốt\" của kỳ kết quả KPI khác gì với trạng thái duyệt phiếu, và KPI v3 có tính lại được kỳ đã chốt không?",
+    "answerVi": "Chốt kỳ KPI tạo bản ghi kết quả chụp theo phiếu, kỳ tháng và năm — đây là trạng thái của kết quả kỳ chứ không phải trạng thái duyệt của mẫu phiếu KPI. Riêng KPI phiên bản mới (KPI v3) có luồng tính lại thống kê cho dữ liệu kỳ đã chốt.",
+    "tags": [
+      "kpi",
+      "kpi v3",
+      "chốt kỳ",
+      "tính lại thống kê"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI v3 đã chốt kỳ rồi có luồng tính lại thống kê kết quả không?",
+      "Chốt kỳ KPI khác gì với phê duyệt mẫu phiếu giao KPI?"
+    ]
+  },
+  {
+    "id": "vi-9317",
+    "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhân viên đang trong thời gian thử việc có được cộng phép năm hàng tháng ngay không?",
+    "answerVi": "Không. Khi nhân viên đang chờ hợp đồng chính thức (đang thử việc), hệ thống chưa sinh phép năm hàng tháng. Khi có hợp đồng chính thức, hệ thống sẽ sinh lại từ ngày bắt đầu làm việc để cộng bù nếu tháng đầu đạt điều kiện ngưỡng công.",
+    "tags": [
+      "phép năm",
+      "thử việc",
+      "hợp đồng chính thức",
+      "cộng bù phép"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên thử việc khi ký hợp đồng chính thức có được tính cộng bù phép từ tháng bắt đầu không?",
+      "Đang hợp đồng thử việc sao không thấy hệ thống cộng ngày phép năm hàng tháng?"
+    ]
+  },
+  {
+    "id": "vi-9318",
+    "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi xét điều kiện cộng phép tháng đầu làm việc, các loại đơn nghỉ hưởng lương và nghỉ không lương được tính thế nào?",
+    "answerVi": "Trong công thức xét tháng đầu, số ngày công được tính gồm công chính thức, công thử việc (đã bao gồm công từ các đơn hưởng lương như phép năm, nghỉ chế độ, công tác, làm việc ngoài văn phòng; đơn nghỉ không lương tính 0 công) cộng thêm các ngày nghỉ lễ/tết hợp lệ tính từ ngày bắt đầu làm việc.",
+    "tags": [
+      "phép năm",
+      "tháng đầu làm việc",
+      "nghỉ không lương",
+      "nghỉ lễ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn nghỉ không lương có được cộng vào số ngày công xét ngưỡng phép tháng đầu không?",
+      "Những loại đơn từ nào đã nằm sẵn trong công chấm công khi xét phép tháng đầu?"
+    ]
+  },
+  {
+    "id": "vi-9319",
+    "moduleNameVi": "Lịch đi tuyến và điểm bán",
+    "questionType": "Công thức tính",
+    "questionVi": "Trên danh sách Lịch đi tuyến DMS, nếu hôm nay có 5 dòng điểm cần chăm sóc và đã hoàn thành 3 lượt thì tỷ lệ Hoàn thành là bao nhiêu?",
+    "answerVi": "Tỷ lệ Hoàn thành = Số lượt hoàn thành hôm nay ÷ Số dòng cần chăm sóc hôm nay × 100 = 3 ÷ 5 × 100 = 60%. Mẫu số đếm các dòng điểm khớp chu kỳ thứ và tuần trong tháng của tuyến đang chăm sóc.",
+    "tags": [
+      "lịch đi tuyến",
+      "tỷ lệ hoàn thành",
+      "dms",
+      "ví dụ"
+    ],
+    "alternativeQuestionsVi": [
+      "Ví dụ 3 lượt hoàn thành trên 5 dòng cần chăm sóc trong ngày thì tỷ lệ hoàn thành đi tuyến tính thế nào?",
+      "Tử số và mẫu số cột Tỷ lệ hoàn thành trên danh sách Lịch đi tuyến là gì?"
+    ]
+  },
+  {
+    "id": "vi-9320",
+    "moduleNameVi": "Tích hợp đa kênh và ZNS",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong báo cáo Tỷ lệ chuyển đổi, cột tương tác ZNS có được cộng vào cột Tổng tương tác không?",
+    "answerVi": "Trên phiên bản đã rà soát, cột Tổng tương tác cộng 5 nhóm: Email đủ điều kiện + SMS + Cuộc gọi + Công việc + Trao đổi. Số liệu ZNS được đếm và hiển thị ở cột riêng nhưng chưa cộng vào công thức Tổng tương tác.",
+    "tags": [
+      "zalo zns",
+      "tỷ lệ chuyển đổi",
+      "tổng tương tác",
+      "báo cáo"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao có phát sinh tin nhắn Zalo ZNS nhưng cột Tổng tương tác trong báo cáo Tỷ lệ chuyển đổi không tăng?",
+      "Zalo ZNS có nằm trong phép cộng Tổng tương tác của báo cáo Tỷ lệ chuyển đổi không?"
+    ]
   }
 ]
