@@ -13,12 +13,10 @@ export interface AuthCheckResult {
 }
 
 function timingSafeEquals(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, 'utf-8');
-  const bufB = Buffer.from(b, 'utf-8');
-  if (bufA.length !== bufB.length) {
-    return false;
-  }
-  return crypto.timingSafeEqual(bufA, bufB);
+  // Constant-time comparison using fixed-length SHA-256 digests avoids length side-channels.
+  const digestA = crypto.createHash('sha256').update(a, 'utf-8').digest();
+  const digestB = crypto.createHash('sha256').update(b, 'utf-8').digest();
+  return crypto.timingSafeEqual(digestA, digestB);
 }
 
 function extractToken(req: IncomingMessage): string | null {

@@ -27,11 +27,31 @@ const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 const AUTO_GIT_PULL_MINUTES = Number(process.env.AUTO_GIT_PULL_MINUTES ?? 0);
 const GIT_BRANCH = process.env.GIT_BRANCH ?? 'main';
 let syncInProgress = false;
-function setCorsHeaders(res) {
+class PayloadTooLargeError extends Error {
+    constructor() {
+        super('Request payload exceeds 1 MB limit.');
+        this.name = 'PayloadTooLargeError';
+    }
+}
+function setSecurityAndCorsHeaders(res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-api-key, mcp-session-id, mcp-protocol-version');
     res.setHeader('Access-Control-Expose-Headers', 'mcp-session-id');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+}
+function sanitizePublicError(err, fallback) {
+    if (!(err instanceof Error))
+        return fallback;
+    const msg = err.message;
+    // Never echo local filesystem paths, credentials, or URLs with embedded tokens.
+    if (/(?:\/home\/|\/var\/|\/etc\/|\/app\/|ghp_|github_pat_|https?:\/\/[^@\s]+@)/i.test(msg)) {
+        return fallback;
+    }
+    return msg.slice(0, 240);
 }
 function sendJson(res, statusCode, payload) {
     res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -44,7 +64,7 @@ function readJsonBody(req) {
         req.on('data', (chunk) => {
             totalBytes += chunk.length;
             if (totalBytes > MAX_BODY_BYTES) {
-                reject(new Error('Request payload exceeds 1 MB limit.'));
+                reject(new PayloadTooLargeError());
                 req.destroy();
                 return;
             }
@@ -110,154 +130,165 @@ function serveLandingPage(res) {
         endpoints: { mcp: '/mcp', health: '/health' },
     });
 }
-const httpServer = http.createServer(async (req, res) => {
-    setCorsHeaders(res);
-    if (req.method === 'OPTIONS') {
-        res.writeHead(204);
-        res.end();
-        return;
-    }
-    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? `localhost:${PORT}`}`);
-    if (url.pathname === '/' && req.method === 'GET') {
-        serveLandingPage(res);
-        return;
-    }
-    if (url.pathname === '/health' || url.pathname === '/api/health') {
-        const manifest = getManifest();
-        sendJson(res, 200, {
-            ok: manifest !== null,
-            service: 'getfly-crm-logic-mcp',
-            authConfigured: Boolean(process.env.MCP_API_KEY),
-            manifest: manifest
-                ? {
-                    version: manifest.version,
-                    lastSyncAt: manifest.lastSyncAt,
-                    stats: manifest.stats,
-                }
-                : null,
-        });
-        return;
-    }
-    if (url.pathname === '/admin/reload' && req.method === 'POST') {
-        const auth = verifyMcpAuth(req);
-        if (!auth.authorized) {
-            sendJson(res, auth.statusCode, { error: auth.message });
+export function createCrmLogicHttpServer() {
+    return http.createServer(async (req, res) => {
+        setSecurityAndCorsHeaders(res);
+        if (req.method === 'OPTIONS') {
+            res.writeHead(204);
+            res.end();
             return;
         }
-        clearKnowledgeCache();
-        const manifest = getManifest();
-        sendJson(res, 200, {
-            ok: true,
-            reloaded: true,
-            lastSyncAt: manifest?.lastSyncAt ?? null,
-            stats: manifest?.stats ?? null,
-        });
-        return;
-    }
-    if (url.pathname === '/admin/sync' && req.method === 'POST') {
-        const auth = verifyMcpAuth(req);
-        if (!auth.authorized) {
-            sendJson(res, auth.statusCode, { error: auth.message });
+        const url = new URL(req.url ?? '/', `http://${req.headers.host ?? `localhost:${PORT}`}`);
+        if (url.pathname === '/' && req.method === 'GET') {
+            serveLandingPage(res);
             return;
         }
-        try {
-            const result = await runGitPullAndReload();
-            sendJson(res, 200, { ok: true, ...result });
-        }
-        catch (err) {
-            const msg = err instanceof Error ? err.message : 'Git pull failed';
-            sendJson(res, 500, { ok: false, error: msg });
-        }
-        return;
-    }
-    if (url.pathname === '/mcp' || url.pathname === '/api/mcp') {
-        const auth = verifyMcpAuth(req);
-        if (!auth.authorized) {
-            sendJson(res, auth.statusCode, {
-                jsonrpc: '2.0',
-                error: { code: -32001, message: auth.message },
-                id: null,
+        if (url.pathname === '/health' || url.pathname === '/api/health') {
+            const manifest = getManifest();
+            sendJson(res, 200, {
+                ok: manifest !== null,
+                service: 'getfly-crm-logic-mcp',
+                authConfigured: Boolean(process.env.MCP_API_KEY),
+                manifest: manifest
+                    ? {
+                        version: manifest.version,
+                        lastSyncAt: manifest.lastSyncAt,
+                        stats: manifest.stats,
+                    }
+                    : null,
             });
             return;
         }
-        if (req.method === 'GET') {
-            const accept = typeof req.headers.accept === 'string' ? req.headers.accept : '';
-            if (!accept.includes('text/event-stream')) {
-                const manifest = getManifest();
-                sendJson(res, 200, {
-                    name: 'getfly-crm-logic-mcp',
-                    transport: 'streamable-http (stateless)',
-                    status: 'ready',
-                    lastSyncAt: manifest?.lastSyncAt ?? null,
-                    hint: 'Connect via MCP client using Streamable HTTP POST to /mcp with Authorization: Bearer <MCP_API_KEY>.',
+        if (url.pathname === '/admin/reload' && req.method === 'POST') {
+            const auth = verifyMcpAuth(req);
+            if (!auth.authorized) {
+                sendJson(res, auth.statusCode, { error: auth.message });
+                return;
+            }
+            clearKnowledgeCache();
+            const manifest = getManifest();
+            sendJson(res, 200, {
+                ok: true,
+                reloaded: true,
+                lastSyncAt: manifest?.lastSyncAt ?? null,
+                stats: manifest?.stats ?? null,
+            });
+            return;
+        }
+        if (url.pathname === '/admin/sync' && req.method === 'POST') {
+            const auth = verifyMcpAuth(req);
+            if (!auth.authorized) {
+                sendJson(res, auth.statusCode, { error: auth.message });
+                return;
+            }
+            try {
+                const result = await runGitPullAndReload();
+                sendJson(res, 200, { ok: true, ...result });
+            }
+            catch (err) {
+                sendJson(res, 500, { ok: false, error: sanitizePublicError(err, 'Git sync failed.') });
+            }
+            return;
+        }
+        if (url.pathname === '/mcp' || url.pathname === '/api/mcp') {
+            const auth = verifyMcpAuth(req);
+            if (!auth.authorized) {
+                sendJson(res, auth.statusCode, {
+                    jsonrpc: '2.0',
+                    error: { code: -32001, message: auth.message },
+                    id: null,
                 });
                 return;
             }
-        }
-        if (req.method !== 'POST' && req.method !== 'GET' && req.method !== 'DELETE') {
-            sendJson(res, 405, {
-                jsonrpc: '2.0',
-                error: { code: -32000, message: `Method ${req.method ?? 'UNKNOWN'} not allowed.` },
-                id: null,
-            });
-            return;
-        }
-        let body = undefined;
-        if (req.method === 'POST') {
-            try {
-                body = await readJsonBody(req);
+            if (req.method === 'GET') {
+                const accept = typeof req.headers.accept === 'string' ? req.headers.accept : '';
+                if (!accept.includes('text/event-stream')) {
+                    const manifest = getManifest();
+                    sendJson(res, 200, {
+                        name: 'getfly-crm-logic-mcp',
+                        transport: 'streamable-http (stateless)',
+                        status: 'ready',
+                        lastSyncAt: manifest?.lastSyncAt ?? null,
+                        hint: 'Connect via MCP client using Streamable HTTP POST to /mcp with Authorization: Bearer <MCP_API_KEY>.',
+                    });
+                    return;
+                }
             }
-            catch (err) {
-                const msg = err instanceof Error ? err.message : 'Bad request body';
-                sendJson(res, 400, { jsonrpc: '2.0', error: { code: -32700, message: msg }, id: null });
+            if (req.method !== 'POST' && req.method !== 'GET' && req.method !== 'DELETE') {
+                sendJson(res, 405, {
+                    jsonrpc: '2.0',
+                    error: { code: -32000, message: `Method ${req.method ?? 'UNKNOWN'} not allowed.` },
+                    id: null,
+                });
                 return;
             }
-        }
-        const server = createCrmLogicMcpServer();
-        const transport = new StreamableHTTPServerTransport({
-            sessionIdGenerator: undefined,
-            enableJsonResponse: true,
-        });
-        res.on('close', () => {
-            void transport.close();
-            void server.close();
-        });
-        try {
-            await server.connect(transport);
-            await transport.handleRequest(req, res, body);
-        }
-        catch (err) {
-            const msg = err instanceof Error ? err.message : 'Internal MCP server error';
-            console.error('[http-server] MCP error:', err);
-            if (!res.headersSent) {
-                sendJson(res, 500, { jsonrpc: '2.0', error: { code: -32603, message: msg }, id: null });
+            let body = undefined;
+            if (req.method === 'POST') {
+                try {
+                    body = await readJsonBody(req);
+                }
+                catch (err) {
+                    if (err instanceof PayloadTooLargeError) {
+                        sendJson(res, 413, { jsonrpc: '2.0', error: { code: -32002, message: err.message }, id: null });
+                        return;
+                    }
+                    const msg = sanitizePublicError(err, 'Bad request body');
+                    sendJson(res, 400, { jsonrpc: '2.0', error: { code: -32700, message: msg }, id: null });
+                    return;
+                }
             }
+            const server = createCrmLogicMcpServer();
+            const transport = new StreamableHTTPServerTransport({
+                sessionIdGenerator: undefined,
+                enableJsonResponse: true,
+            });
+            res.on('close', () => {
+                void transport.close();
+                void server.close();
+            });
+            try {
+                await server.connect(transport);
+                await transport.handleRequest(req, res, body);
+            }
+            catch (err) {
+                console.error('[http-server] MCP error:', err);
+                if (!res.headersSent) {
+                    sendJson(res, 500, {
+                        jsonrpc: '2.0',
+                        error: { code: -32603, message: sanitizePublicError(err, 'Internal MCP server error') },
+                        id: null,
+                    });
+                }
+            }
+            return;
         }
-        return;
-    }
-    sendJson(res, 404, { error: 'Not found. Use /mcp or /health.' });
-});
-let pullTimer = null;
-if (Number.isFinite(AUTO_GIT_PULL_MINUTES) && AUTO_GIT_PULL_MINUTES >= 5) {
-    const intervalMs = AUTO_GIT_PULL_MINUTES * 60 * 1000;
-    pullTimer = setInterval(() => {
-        void runGitPullAndReload()
-            .then((r) => console.log(`[auto-pull] ${r.output}`))
-            .catch((err) => console.warn('[auto-pull] Failed:', err));
-    }, intervalMs);
-    console.log(`[server] Auto git pull enabled every ${AUTO_GIT_PULL_MINUTES} minutes (branch: ${GIT_BRANCH}).`);
-}
-httpServer.listen(PORT, HOST, () => {
-    console.log(`[server] Getfly CRM Logic MCP listening on http://${HOST}:${PORT}/mcp`);
-    console.log(`[server] Health check: http://${HOST}:${PORT}/health`);
-});
-function shutdown(signal) {
-    console.log(`[server] Received ${signal}, shutting down cleanly...`);
-    if (pullTimer)
-        clearInterval(pullTimer);
-    httpServer.close(() => {
-        process.exit(0);
+        sendJson(res, 404, { error: 'Not found. Use /mcp or /health.' });
     });
 }
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+if (process.env.MCP_HTTP_NO_AUTOSTART !== 'true') {
+    const httpServer = createCrmLogicHttpServer();
+    let pullTimer = null;
+    if (Number.isFinite(AUTO_GIT_PULL_MINUTES) && AUTO_GIT_PULL_MINUTES >= 5) {
+        const intervalMs = AUTO_GIT_PULL_MINUTES * 60 * 1000;
+        pullTimer = setInterval(() => {
+            void runGitPullAndReload()
+                .then((r) => console.log(`[auto-pull] ${r.output}`))
+                .catch((err) => console.warn('[auto-pull] Failed:', err));
+        }, intervalMs);
+        console.log(`[server] Auto git pull enabled every ${AUTO_GIT_PULL_MINUTES} minutes (branch: ${GIT_BRANCH}).`);
+    }
+    httpServer.listen(PORT, HOST, () => {
+        console.log(`[server] Getfly CRM Logic MCP listening on http://${HOST}:${PORT}/mcp`);
+        console.log(`[server] Health check: http://${HOST}:${PORT}/health`);
+    });
+    const shutdown = (signal) => {
+        console.log(`[server] Received ${signal}, shutting down cleanly...`);
+        if (pullTimer)
+            clearInterval(pullTimer);
+        httpServer.close(() => {
+            process.exit(0);
+        });
+    };
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+}

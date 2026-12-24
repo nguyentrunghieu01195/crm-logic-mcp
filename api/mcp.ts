@@ -18,6 +18,10 @@ function applyCorsHeaders(res: VercelResponse): void {
     'Content-Type, Authorization, x-api-key, mcp-session-id, mcp-protocol-version',
   );
   res.setHeader('Access-Control-Expose-Headers', 'mcp-session-id');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cache-Control', 'no-store');
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {

@@ -88,9 +88,22 @@ function ensureFreshCache(): void {
   }
 }
 
+function resolveSafeKnowledgePath(relativePath: string): string | null {
+  const root = path.resolve(resolveViKnowledgeRoot());
+  const resolved = path.resolve(root, relativePath);
+  const rel = path.relative(root, resolved);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    return null;
+  }
+  return resolved;
+}
+
 function readJsonCached<T>(relativePath: string, fallback: T): T {
   ensureFreshCache();
-  const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+  const fullPath = resolveSafeKnowledgePath(relativePath);
+  if (!fullPath) {
+    return fallback;
+  }
   if (jsonCache.has(fullPath)) {
     return jsonCache.get(fullPath) as T;
   }
@@ -104,7 +117,10 @@ function readJsonCached<T>(relativePath: string, fallback: T): T {
 
 function readTextCached(relativePath: string): string | null {
   ensureFreshCache();
-  const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+  const fullPath = resolveSafeKnowledgePath(relativePath);
+  if (!fullPath) {
+    return null;
+  }
   if (textCache.has(fullPath)) {
     return textCache.get(fullPath) ?? null;
   }

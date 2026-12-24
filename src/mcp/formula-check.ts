@@ -129,6 +129,36 @@ const FORMULA_PROBES: ReadonlyArray<FormulaProbe> = [
     query: 'Công thức tính chi phí đề nghị của hạng mục cha ngân sách',
     expectTokens: ['muc cha', 'muc con', 'chi phi de nghi'],
   },
+  {
+    ruleId: 'quytac-1a2b3c4d5e6f708192a3',
+    query: 'Quy tắc thứ tự ưu tiên chính sách giá và chiết khấu phần trăm tiền mặt',
+    expectTokens: ['chinh sach gia', 'tong gia tri don hang', 'chiet khau phan tram'],
+  },
+  {
+    ruleId: 'quytac-2b3c4d5e6f708192a3b4',
+    query: 'Công thức bảng xuất nhập tồn theo tháng đơn giá bình quân gia quyền',
+    expectTokens: ['binh quan', 'tri gia xuat', 'ton cuoi ky'],
+  },
+  {
+    ruleId: 'quytac-3c4d5e6f708192a3b4c5',
+    query: 'Công thức báo cáo SLA yêu cầu hỗ trợ tỷ lệ không đạt hạn xử lý',
+    expectTokens: ['khong dat', 'cham han', '100'],
+  },
+  {
+    ruleId: 'quytac-4d5e6f708192a3b4c5d6',
+    query: 'Công thức tỷ lệ nhấp chuột chiến dịch email tiếp thị theo thư gửi thành công',
+    expectTokens: ['ty le nhap', 'gui thanh cong'],
+  },
+  {
+    ruleId: 'quytac-5e6f708192a3b4c5d6e7',
+    query: 'Công thức tính số tiền hoàn ứng tạm ứng lương theo phần trăm lương chính thức',
+    expectTokens: ['luong chinh thuc', 'hoan ung'],
+  },
+  {
+    ruleId: 'quytac-6f708192a3b4c5d6e7f8',
+    query: 'Công thức tính ngày tuổi công nợ và mốc chốt công nợ khách hàng',
+    expectTokens: ['ngay tuoi cong no', 'moc chot'],
+  },
 ];
 
 function run(): void {

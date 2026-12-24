@@ -60,9 +60,21 @@ function ensureFreshCache() {
         // Ignore when manifest is absent
     }
 }
+function resolveSafeKnowledgePath(relativePath) {
+    const root = path.resolve(resolveViKnowledgeRoot());
+    const resolved = path.resolve(root, relativePath);
+    const rel = path.relative(root, resolved);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
+        return null;
+    }
+    return resolved;
+}
 function readJsonCached(relativePath, fallback) {
     ensureFreshCache();
-    const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+    const fullPath = resolveSafeKnowledgePath(relativePath);
+    if (!fullPath) {
+        return fallback;
+    }
     if (jsonCache.has(fullPath)) {
         return jsonCache.get(fullPath);
     }
@@ -75,7 +87,10 @@ function readJsonCached(relativePath, fallback) {
 }
 function readTextCached(relativePath) {
     ensureFreshCache();
-    const fullPath = path.join(resolveViKnowledgeRoot(), relativePath);
+    const fullPath = resolveSafeKnowledgePath(relativePath);
+    if (!fullPath) {
+        return null;
+    }
     if (textCache.has(fullPath)) {
         return textCache.get(fullPath) ?? null;
     }
