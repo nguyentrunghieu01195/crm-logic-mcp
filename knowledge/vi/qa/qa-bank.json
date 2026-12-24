@@ -6945,7 +6945,8 @@
     "questionVi": "Chưa có dữ liệu tạm của kỳ, tôi có nhập kết quả KPI thủ công ngay được không?",
     "alternativeQuestionsVi": [
       "Không tìm thấy dữ liệu KPI của nhân viên khi nhập tay là sao?",
-      "Muốn gõ số KPI thủ công nhưng chưa có dòng kỳ cần làm gì?"
+      "Muốn gõ số KPI thủ công nhưng chưa có dòng kỳ cần làm gì?",
+      "Phiếu KPI đã có nhân viên nhưng kỳ chưa sinh dữ liệu tạm thì nhập tay số thực hiện được không?"
     ],
     "answerVi": "Luồng cập nhật tìm trước dữ liệu tạm của đúng nhân viên, phiếu và kỳ; chỉ tiêu cần sửa cũng phải có trong dòng đó. Nếu chưa tồn tại, kiểm tra nhân viên trên phiếu và tạo dữ liệu tính của kỳ trước khi nhập.",
     "tags": [
@@ -6992,9 +6993,10 @@
     "questionVi": "Mục tiêu bằng 0 thì tỷ lệ KPI v3 có luôn là 0 không?",
     "alternativeQuestionsVi": [
       "Chỉ tiêu giảm đặt 0 và không phát sinh thì tính thế nào?",
-      "Mục tiêu không có thì phần mềm có chia cho 0 không?"
+      "Mục tiêu không có thì phần mềm có chia cho 0 không?",
+      "KPI v3 mục tiêu 0, thực hiện 5 và cấu hình sàn 20%, trần 100% thì tỷ lệ có phải bằng 0 không?"
     ],
-    "answerVi": "Không chia cho 0. Khi mục tiêu bằng 0, tỷ lệ bắt đầu ở 0, trừ chỉ tiêu giảm có số thực hiện cũng bằng 0 thì lấy mức trên. Nếu bật giới hạn, sàn và trần vẫn được áp dụng theo cấu hình sau đó.",
+    "answerVi": "Nếu hệ số kỳ bằng 0, trả 0 trước khi xét sàn/trần. Nếu hệ số kỳ dương và mục tiêu bằng 0, không chia cho 0: tỷ lệ cơ sở là 0, riêng chiều giảm có thực hiện bằng 0 thì lấy mức trên. Nếu bật giới hạn, áp dụng sàn/trần sau bước này; ví dụ mục tiêu 0, thực hiện 5, sàn 20%, trần 100% thì tỷ lệ là 20% trước trọng số. Không dùng ví dụ này thay cho cấu hình thực tế.",
     "tags": [
       "mục tiêu 0",
       "chỉ tiêu giảm"
@@ -7197,7 +7199,7 @@
       "Khách tạo mới và khách mới phụ trách khác cột nào?",
       "Khách nào vào chỉ tiêu số lượng khách tạo và khách mới?"
     ],
-    "answerVi": "Hai chỉ tiêu đều xét hồ sơ tạo trong kỳ, còn hiệu lực. Chỉ tiêu khách do tôi tạo mặc định đối chiếu người tạo; chỉ tiêu khách mới mặc định đối chiếu người quản lý. Vì vậy cùng hồ sơ có thể tính cho hai người khác nhau theo hai chỉ tiêu.",
+    "answerVi": "Hai chỉ tiêu đều xét hồ sơ tạo trong kỳ, còn hiệu lực. “Số khách hàng tạo mới” mặc định dựa trên người tạo hoặc phòng người tạo; “Số khách hàng tạo mới + phụ trách” mặc định dựa trên người phụ trách hoặc phòng người phụ trách. Nếu A tạo, B phụ trách, hai chỉ tiêu có thể thuộc hai người khác nhau. Đối chiếu điều kiện riêng của chỉ tiêu: v3 không tự thêm đối tượng mặc định nếu đã khai rõ điều kiện người/phòng tương ứng; bản KPI cũ cũng có ngoại lệ khi lọc phòng tương ứng. Không suy quyền xem hồ sơ từ công thức KPI.",
     "tags": [
       "khách tạo mới",
       "người tạo",
@@ -25464,7 +25466,7 @@
     "moduleNameVi": "Gỡ lỗi theo thông báo và điều kiện thao tác",
     "questionType": "Xử lý lỗi",
     "questionVi": "Thông báo “Không tìm thấy chi tiết lương cho nhân viên” có nghĩa cả bảng lương không có dữ liệu không?",
-    "answerVi": "Không thể suy cho cả bảng lương. Thông báo nói đến dòng chi tiết của nhân viên đang được yêu cầu; kiểm tra đúng nhân viên, đúng bảng lương và kỳ trước khi yêu cầu phụ trách lương rà lại.",
+    "answerVi": "Không thể suy cho cả bảng lương. Thông báo nói đến dòng chi tiết của nhân viên đang được yêu cầu; kiểm tra đúng nhân viên, đúng bảng lương và kỳ trước khi yêu cầu phụ trách lương rà lại. Ở màn lương cá nhân, thông báo không có phiếu lương đã gửi có thể xuất hiện khi không tìm thấy dữ liệu đúng người, kỳ và phòng đang mở. Không chứng minh toàn bộ bảng phòng chưa tồn tại hoặc dữ liệu đã xóa.",
     "tags": [
       "bảng lương",
       "chi tiết nhân viên",
@@ -25472,7 +25474,8 @@
     ],
     "alternativeQuestionsVi": [
       "bao khong tim chi tiet luong cho mot nhan vien co phai mat ca bang",
-      "Không mở được dòng lương của một người thì kiểm tra kỳ hay tạo lại cả bảng?"
+      "Không mở được dòng lương của một người thì kiểm tra kỳ hay tạo lại cả bảng?",
+      "Nhân viên mở lương cá nhân thấy thông báo không có phiếu đã gửi trong kỳ, có thể kết luận bảng lương của cả phòng chưa từng được tạo không?"
     ]
   },
   {
@@ -31396,7 +31399,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Cập nhật giữ nguyên công khác Cập nhật làm mới công ở chi tiết lương thế nào?",
-    "answerVi": "Cập nhật làm mới công nạp lại công chuẩn và số công làm việc chính thức, thử việc của kỳ từ thống kê chấm công. Cập nhật giữ nguyên công giữ các số công đó trên dòng lương khi tính lại. Không nên hiểu lựa chọn giữ nguyên công là giữ nguyên mọi khoản tiền trên dòng lương.",
+    "answerVi": "Cập nhật làm mới công nạp lại công chuẩn và số công làm việc chính thức, thử việc của kỳ từ thống kê chấm công. Cập nhật giữ nguyên công giữ các số công đó trên dòng lương khi tính lại. Không nên hiểu lựa chọn giữ nguyên công là giữ nguyên mọi khoản tiền trên dòng lương. Lựa chọn Giữ nguyên công không giữ nguyên mọi chỉ tiêu công: trong nhánh tính lại đã rà, các số công OT ngày thường, ngày nghỉ tuần và ngày lễ vẫn lấy từ thống kê công hiện tại. Vì vậy sáu dòng OT theo thử việc/chính thức có thể thay đổi dù công chuẩn và công thường đã lưu được giữ.",
     "tags": [
       "bảng lương",
       "tính lại",
@@ -31404,7 +31407,8 @@
     ],
     "alternativeQuestionsVi": [
       "Muốn lấy số công chuẩn mới vào phiếu lương thì chọn nút nào?",
-      "Tính lại lương mà không thay số công chính thức đã nhập thì dùng cách nào?"
+      "Tính lại lương mà không thay số công chính thức đã nhập thì dùng cách nào?",
+      "Tính lại dòng lương mà không chọn nạp lại công thường, các dòng công OT có thể thay đổi không?"
     ]
   },
   {
@@ -65431,7 +65435,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Trạng thái",
     "questionVi": "Vì sao sau khi sửa phiếu lương đã gửi lại thấy nhãn Cần gửi lại thay vì Chưa gửi?",
-    "answerVi": "Luồng lưu sửa dòng đưa trạng thái về chờ gửi để có thể gửi phiên bản mới. Nếu dòng còn ghi nhận từng được gửi, giao diện hiển thị Cần gửi lại thay cho Chưa gửi. Kiểm tra số mới, sau đó dùng Gửi lại nếu cần gửi phiên bản đã chỉnh; bản cũ đã gửi không tự biến thành bản mới.",
+    "answerVi": "Luồng lưu sửa dòng đưa trạng thái về chờ gửi để có thể gửi phiên bản mới. Nếu dòng còn ghi nhận từng được gửi, giao diện hiển thị Cần gửi lại thay cho Chưa gửi. Kiểm tra số mới, sau đó dùng Gửi lại nếu cần gửi phiên bản đã chỉnh; bản cũ đã gửi không tự biến thành bản mới. Riêng thao tác Cập nhật ghi chú của dòng lương trên web cũng đi qua luồng lưu sửa dòng thông thường, đưa dòng về chờ và chạy tính lại. Vì vậy chỉ sửa ghi chú cũng có thể hiện Cần gửi lại nếu dòng ghi nhận từng gửi; không mặc định các số tiền giữ nguyên.",
     "tags": [
       "bang-luong",
       "chot-luong",
@@ -65439,7 +65443,8 @@
     ],
     "alternativeQuestionsVi": [
       "Sửa một khoản trên phiếu lương khiến trạng thái Đã gửi đổi thành Cần gửi lại là vì sao?",
-      "Cần gửi lại trên màn lương có phân biệt với phiếu chưa từng gửi không?"
+      "Cần gửi lại trên màn lương có phân biệt với phiếu chưa từng gửi không?",
+      "Sửa riêng ghi chú của dòng lương đã gửi có chắc không ảnh hưởng trạng thái dòng không?"
     ]
   },
   {
@@ -89332,6 +89337,550 @@
     "alternativeQuestionsVi": [
       "Tổng giờ làm trên thống kê tháng có tự trừ thời gian nghỉ giữa ca không?",
       "Log chấm vào 8h ra 17h nghỉ trưa 1h thì chỉ tiêu giờ thô và công có cùng nghĩa không?"
+    ]
+  },
+  {
+    "id": "vi-9101",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Phân quyền",
+    "questionVi": "Tải Excel/PDF toàn bộ hoặc theo phòng trong quản lý bảng lương cần quyền gì và khác phạm vi ra sao?",
+    "answerVi": "Trên màn quản lý đã rà, menu tải toàn bộ và tải theo phòng chỉ hiện khi người dùng được phép sửa đúng bảng lương. Tải toàn bộ lấy phạm vi bảng đang mở, còn tải cạnh phòng giới hạn phòng đó trong bảng, không phải toàn bộ công ty. Quyền xem không tự làm hiện nút tải; quyền đọc dữ liệu nhạy cảm, kỳ và phạm vi người nhận vẫn kiểm tra riêng.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở chi tiết bảng lương của phòng nhưng không thấy nút tải toàn bộ hoặc tải Excel/PDF riêng phòng, cần kiểm tra quyền nào?",
+      "Ở màn quản lý bảng lương, tải toàn bộ và tải theo phòng khác nhau ở phạm vi chứng từ nào?"
+    ]
+  },
+  {
+    "id": "vi-9102",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền mở Bảng lương thì in hoặc tải dữ liệu của phòng hay nhân viên ngoài bảng mình được giao không?",
+    "answerVi": "Không mặc nhiên. Luồng đọc, in và xuất cần quyền truy cập Bảng lương, bảng còn hiệu lực, phạm vi người thao tác phù hợp (người tạo, người liên quan hoặc có quyền xem tất cả tương ứng). Phòng hoặc nhân viên được chọn phải thuộc chính bảng đang mở. Quyền trường nhạy cảm được kiểm tra riêng; không suy quyền mở phân hệ là quyền đọc mọi giá trị.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền truy cập Bảng lương nhưng bảng của phòng khác không thuộc phạm vi được giao, in hay tải bảng đó được không?",
+      "Khi chọn tải một phòng hoặc một nhân viên trong bảng lương, nếu phòng hoặc người không thuộc bảng đang mở thì xử lý thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9103",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Bản PDF bảng lương chung mặc định khổ giấy dọc hay ngang và có lấy bố cục từ mẫu báo giá không?",
+    "answerVi": "Luồng in bảng lương thông thường sử dụng bố cục bảng lương riêng, khổ A4 ngang, một bản; không có bằng chứng chọn mẫu báo giá/hợp đồng cho bản in này. Đối chiếu nội dung PDF và thiết lập máy in trước khi phát hành; quyền cấu hình mẫu chứng từ bán hàng không thay cho quyền truy cập bảng lương.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Bản in bảng lương Getfly mặc định A4 ngang hay dọc?",
+      "Có phải chỉnh mẫu in báo giá để đổi bố cục PDF bảng lương chung?"
+    ]
+  },
+  {
+    "id": "vi-9104",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi tải lại PDF bảng lương kỳ cũ, tiêu đề công ty và thông tin hồ sơ/chức danh có luôn là dữ liệu tại ngày chốt không?",
+    "answerVi": "Không nên mặc định. Bản in mới lấy dữ liệu dòng lương đúng kỳ, đọc cấu hình công ty và bổ sung thông tin hồ sơ, vị trí liên quan đang được lưu. Chưa xác minh tất cả cột là dữ liệu hiện tại hoặc lịch sử. Đối chiếu bản PDF đã phát hành nếu cần chứng minh nội dung tại thời điểm chốt.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Tải lại PDF bảng lương kỳ cũ sau khi thay thông tin giới thiệu công ty có phải luôn giữ tiêu đề công ty tại ngày chốt lương?",
+      "Khi tải lại bản in lương của kỳ trước, thông tin hồ sơ và tên chức danh có mặc định là bản sao tại thời điểm đã chốt không?"
+    ]
+  },
+  {
+    "id": "vi-9105",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xuất Excel bảng lương có các cột Phương pháp thuế, tỷ lệ khấu trừ vãng lai và ngưỡng, các số này lấy ở đâu?",
+    "answerVi": "Ở mẫu Excel có các cột này, phần mềm đọc phương pháp và tỷ lệ/ngưỡng đã áp dụng trên dòng lương đã lưu, không lấy tỷ lệ đang cài hôm nay để thay giá trị của kỳ cũ. Nếu phương pháp lũy tiến thì ngưỡng vãng lai không có giá trị hiển thị. Kiểm tra đúng mẫu và kỳ, không suy mọi mẫu export đều có đủ ba cột.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phương pháp và ngưỡng thuế trên Excel lương là cấu hình hiện tại hay giá trị đã áp dụng?",
+      "Tại sao ngưỡng vãng lai để trống ở Excel phiếu dùng thuế lũy tiến?"
+    ]
+  },
+  {
+    "id": "vi-9106",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Trạng thái",
+    "questionVi": "Mở Lịch sử chốt lương, thấy người nhận, người gửi hoặc danh sách người có quyền chốt, có thể kết luận tất cả đã chốt không?",
+    "answerVi": "Không. Lịch sử chốt lương hiển thị loại sự kiện, thời điểm, người thực hiện và đối tượng liên quan; có sự kiện hiển thị danh sách người có quyền chốt. Danh sách có quyền không phải danh sách đã chốt. Xem sự kiện chốt thực tế và trạng thái dòng của đúng kỳ; không suy mọi người trong danh sách đều thao tác.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Danh sách có quyền chốt trong lịch sử lương có nghĩa tất cả đã xác nhận lương?",
+      "Lịch sử chốt phiếu lương hiện nhiều người được quyền chốt thì ai đã thao tác?"
+    ]
+  },
+  {
+    "id": "vi-9107",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Trạng thái",
+    "questionVi": "Người quản lý đã chốt dòng lương của nhân viên, nhân viên có thể bấm xác nhận cá nhân lần nữa để đổi trạng thái sau chốt không?",
+    "answerVi": "Không. Thao tác xác nhận cá nhân tra dòng của chính người hiện tại và kỳ bảng tương ứng; nếu dòng đã Hoàn thành, thao tác xác nhận bị từ chối. Xác nhận của nhân viên khác chốt cuối của quản lý, không phải nghiệp vụ mở lại bảng đã chốt. Nếu có sai sót, đối chiếu với người quản lý có quyền.",
+    "tags": [
+      "bảng lương",
+      "phân quyền",
+      "in",
+      "xuất dữ liệu"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiếu lương đã Hoàn thành tôi bấm xác nhận nữa có mở lại được không?",
+      "Nhân viên có thể xác nhận lại sau khi quản lý chốt bảng lương không?"
+    ]
+  },
+  {
+    "id": "vi-9108",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thao tác tạo bảng lương báo lỗi nhưng tên bảng đã xuất hiện, có nên tạo lại ngay một bảng cùng kỳ không?",
+    "answerVi": "Không nên tạo lại ngay. Luồng tạo bảng ghi nhận bảng chính trước rồi xử lý lưu các dòng lương, chuẩn bị trao đổi và các dữ liệu liên quan. Chưa có căn cứ bảo đảm lỗi xảy ra ở bước sau sẽ tự xóa bảng đã tạo trước đó. Mở đúng tháng, năm, phòng ban và kiểm tra bảng cùng các dòng thực tế; chỉ thực hiện tiếp sau khi xác minh phần còn thiếu.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo bảng lương bị lỗi nhưng đã có tên bảng, có được tạo lại không?",
+      "Bảng lương có tên nhưng thiếu dòng sau khi tạo lỗi cần làm gì?"
+    ]
+  },
+  {
+    "id": "vi-9109",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai người cùng tạo bảng lương cho một phòng trong cùng kỳ, có chắc chỉ một người tạo được trong mọi trường hợp đồng thời không?",
+    "answerVi": "Luồng tạo thông thường kiểm tra phòng ban, tháng, năm đã có bảng còn hiệu lực và không cho trùng. Chưa xác minh kết quả khi hai lượt tạo thật sự đồng thời hoặc mạng gửi lại yêu cầu. Nếu nghi ngờ, kiểm tra danh sách đúng kỳ và phòng trước khi tạo lại; không coi kiểm tra trùng thông thường là cam kết chống mọi xung đột.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai quản trị cùng lập bảng lương một phòng trong một tháng có đảm bảo không trùng không?",
+      "Kiểm tra trùng bảng lương có cam kết chống thao tác đồng thời không?"
+    ]
+  },
+  {
+    "id": "vi-9110",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi cập nhật dòng lương bị gián đoạn, có thể dựa vào thông báo để khẳng định mọi thay đổi đã hoàn tác không?",
+    "answerVi": "Không thể khẳng định. Luồng tính lại chuẩn bị giá trị mới, lưu dòng và ghi nhận các tác động liên quan như hoàn ứng hoặc lịch sử cập nhật qua các bước riêng. Chưa xác minh mọi lỗi giữa các bước đều hoàn tác toàn bộ. Mở lại đúng dòng, kỳ và phần hoàn ứng liên quan để kiểm tra trước khi bấm tính lại hoặc nhập lại số tiền.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại dòng lương lỗi giữa chừng có hoàn tác mọi khoản liên quan không?",
+      "Lưu sửa lương gián đoạn cần đối chiếu dòng và hoàn ứng thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9111",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Xóa bảng lương gặp lỗi giữa chừng nhưng tên bảng không còn thấy, có thể coi toàn bộ các dòng đã được loại ngay chưa?",
+    "answerVi": "Chưa đủ căn cứ. Luồng xóa đánh dấu bảng không còn hiệu lực rồi xử lý các dòng lương theo phòng ban và kỳ của bảng. Chưa xác minh mọi lỗi sau bước xóa bảng đều tự hoàn tác hoặc hoàn tất phần chi tiết. Khi gặp chênh lệch, yêu cầu người phụ trách kiểm tra kỳ, phòng và báo cáo liên quan trước khi tạo bảng thay thế.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa bảng lỗi mà tên bảng mất trước thì dữ liệu dòng lương có chắc mất hết không?",
+      "Bảng lương không còn trong danh sách sau lỗi xóa thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-9112",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gửi toàn bộ phiếu lương bị mất kết nối ở giữa, có nên bấm gửi tất cả lại vì chưa thấy thông báo hoàn tất không?",
+    "answerVi": "Không nên gửi lại tất cả ngay. Luồng gửi hàng loạt xử lý từng dòng đủ điều kiện: tạo tệp, đăng trao đổi cho người nhận rồi ghi nhận gửi và thông báo. Các dòng trước đó có thể đã được xử lý; dòng ở trạng thái Đã gửi vẫn có thể tham gia lượt gửi mới nếu còn đủ điều kiện. Kiểm tra trạng thái, trao đổi và lịch sử gửi của từng người, chỉ gửi lại người cần thiết. Chưa có cam kết mọi lượt gián đoạn đều chống gửi trùng.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Mạng lỗi lúc gửi phiếu lương toàn phòng có gửi lại tất cả không?",
+      "Gửi lương hàng loạt bị dừng có nguy cơ gửi trùng không?"
+    ]
+  },
+  {
+    "id": "vi-9113",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu lương hiện Đã gửi nhưng nhân viên chưa nhận được thông báo trong Getfly, có phải chắc chắn cần tạo lại phiếu lương không?",
+    "answerVi": "Không. Ghi nhận trạng thái gửi, đăng tệp vào trao đổi và tạo thông báo cho nhân viên là các phần riêng của luồng gửi. Kiểm tra đúng phiếu, tệp trong trao đổi và lịch sử gửi của người nhận; kiểm tra thông báo của tài khoản đó. Chưa có căn cứ cam kết trạng thái gửi và thông báo luôn xuất hiện đồng thời, nên không tạo lại hoặc gửi hàng loạt chỉ vì thiếu một thông báo.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã gửi lương nhưng không thấy thông báo cần gửi lại ngay không?",
+      "Trạng thái gửi và thông báo cho nhân viên có luôn đồng thời không?"
+    ]
+  },
+  {
+    "id": "vi-9114",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi nhân viên xác nhận phiếu lương, thông báo được gửi cho người lập bảng hay tất cả nhân viên cùng phòng?",
+    "answerVi": "Luồng xác nhận đã đối chiếu gửi thông báo cho danh sách người liên quan của bảng lương; không mặc định toàn bộ nhân viên cùng phòng, hoặc riêng duy nhất người lập. Kiểm tra danh sách người liên quan của bảng và quyền của người nhận. Thông báo xác nhận cũng không thay thế việc chốt lương hoặc xác minh đã thanh toán.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân viên xác nhận bảng lương thì ai nhận được thông báo?",
+      "Thông báo xác nhận phiếu lương gửi cho những người liên quan nào?"
+    ]
+  },
+  {
+    "id": "vi-9115",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chốt lương từng người và chốt hàng loạt theo phòng có chắc chắn tạo cùng loại thông báo cho mỗi nhân viên không?",
+    "answerVi": "Không nên coi hai thao tác giống hệt. Luồng chốt từng người có bước tạo thông báo gửi cho người có dòng vừa chốt. Luồng chốt hàng loạt đã rà xử lý từng dòng hiển thị và ghi nhận chốt, nhưng chưa xác nhận có cùng thông báo cá nhân với chốt từng người. Kiểm tra trạng thái và lịch sử chốt, đừng dùng số thông báo để đếm người đã chốt.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Chốt lương hàng loạt có thông báo như chốt từng dòng không?",
+      "Có thể đếm thông báo chốt để biết bao nhiêu người đã chốt lương không?"
+    ]
+  },
+  {
+    "id": "vi-9116",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai người thực hiện giao nhận xác nhận và chốt lương gần như đồng thời, có chắc chỉ tạo một lần lịch sử và một thông báo không?",
+    "answerVi": "Chưa xác minh được kết quả khi thao tác đồng thời, do đó không cam kết lịch sử chỉ có một dòng hoặc thông báo đúng một lần. Xác nhận nhân viên và chốt lương là hai nghiệp vụ riêng; cần đối chiếu trạng thái cuối, thời điểm và người thao tác trong lịch sử của đúng dòng. Không bấm lại để thử nếu lượt trước chưa rõ kết quả.",
+    "tags": [
+      "lương",
+      "đối soát",
+      "trạng thái",
+      "nhất quán"
+    ],
+    "alternativeQuestionsVi": [
+      "Xác nhận và chốt phiếu lương cùng lúc có đảm bảo lịch sử không trùng không?",
+      "Hai thao tác lương đồng thời có chắc chỉ báo một lần không?"
+    ]
+  },
+  {
+    "id": "vi-9121",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi tạo dòng lương mới, khoản P3 quý phát sinh trong tháng được tính theo gì?",
+    "answerVi": "Ở bước khởi tạo P3 của dòng lương mới đã rà, khoản P3 quý của tháng được tính bằng P3 theo hợp đồng × tỷ lệ KPI tháng / 100 × tỷ lệ P3 quý / 100. Bản tỷ lệ phải thuộc phòng ban và phủ đủ tháng; nếu không có bản phù hợp, tỷ lệ quý khởi tạo mặc định 0. Đây là giá trị ghi nhận của tháng, không phải xác nhận thưởng quý đã chi.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "P3 quý của tháng mới bằng bao nhiêu theo KPI và hợp đồng?",
+      "Tính phần P3 dành cho quý lúc tạo lương thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9122",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "P3 quý lũy kế khi khởi tạo bảng lương tháng 5 có lấy cả khoản tháng 3 không?",
+    "answerVi": "Không. Bước khởi tạo lũy kế P3 quý cộng các dòng lương hợp lệ của cùng nhân viên từ đầu quý đến hết tháng trước, rồi cộng P3 quý của chính tháng đang tạo. Tháng 5 thuộc quý II, nên phần tháng trước trong quý là tháng 4; cộng thêm tháng 5, không lấy tháng 3. Đây là số lũy kế ghi nhận, không phải khoản đã thanh toán.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Lũy kế P3 quý tháng 5 có cộng quý I không?",
+      "P3 tích lũy quý có bắt đầu lại từ tháng 4 không?"
+    ]
+  },
+  {
+    "id": "vi-9123",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau khi sửa tỷ lệ P3 quý, tính lại một dòng lương cũ có chắc cập nhật khoản quý và lũy kế không?",
+    "answerVi": "Không nên mặc định. Luồng tính lại dòng lương hiện có trên màn đã rà dùng phép tính P3 tháng và sáu tháng; chưa xác nhận nó cập nhật trực tiếp khoản P3 quý hoặc lũy kế quý như bước khởi tạo. Vì vậy sau khi sửa tỷ lệ quý cần đối chiếu giá trị lưu trên dòng với cấu hình và các tháng trong quý. Chưa đủ căn cứ khẳng định mọi thao tác hoặc phiên bản khác cũng giữ nguyên các khoản quý.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi phần trăm P3 quý rồi bấm tính lại, số lũy kế tự đổi hết không?",
+      "Tính lại bảng lương cũ có làm mới cả P3 quý như ngày tạo không?"
+    ]
+  },
+  {
+    "id": "vi-9124",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Dòng Công ngày nghỉ lễ thử việc/chính thức trong chi tiết lương là công đi làm ngày lễ hay công nghỉ hưởng lương, có sửa trực tiếp được không?",
+    "answerVi": "Ở bảng chi tiết công theo giai đoạn hợp đồng trên web đã rà, dòng Công ngày nghỉ lễ lấy số nghỉ lễ hưởng lương, không phải công thực tế đi làm ngày lễ hay OT lễ. Hai dòng này chỉ đọc tại ô đó, không phải thiếu quyền sửa riêng trường chỉ vì không thấy nút. Đối chiếu lịch lễ, hợp đồng phủ ngày lễ và thống kê nguồn; nếu cần điều chỉnh, dùng quy trình tính lại công phù hợp khi được phép. Chưa xác nhận giao diện tương đương trên ứng dụng di động.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Công ngày nghỉ lễ ở chi tiết bảng lương là công nghỉ hưởng lương hay công làm thật?",
+      "Vì sao ô công nghỉ lễ chính thức hoặc thử việc không nhập tay được?"
+    ]
+  },
+  {
+    "id": "vi-9125",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Cài đặt",
+    "questionVi": "Mô tả khoản phạt vi phạm nội quy và thu hồi hợp đồng trong chi tiết bảng lương nhập được tối đa bao nhiêu?",
+    "answerVi": "Hai khoản phạt Vi phạm nội quy và Thu hồi hợp đồng có mô tả riêng, chỉnh cùng số tiền nếu đủ quyền sửa dòng lương. Ô nhập web giới hạn 255 ký tự theo cách đếm của giao diện và bỏ khoảng trắng hai đầu khi lưu. Chưa xác minh giới hạn máy chủ hoặc ứng dụng di động.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Lý do phạt nội quy trong bảng lương được nhập dài bao nhiêu?",
+      "Ô mô tả tiền phạt thu hồi hợp đồng có cắt bớt chữ không?"
+    ]
+  },
+  {
+    "id": "vi-9126",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Phân quyền",
+    "questionVi": "Có thể gõ trực tiếp số công OT ngày thường, ngày nghỉ và ngày lễ trong chi tiết công lương không?",
+    "answerVi": "Ở bảng chi tiết công lương trên web đã rà, ba dòng công OT ngày thường, ngày nghỉ tuần và ngày lễ của mỗi giai đoạn thử việc/chính thức đều chỉ đọc tại ô đó. Đây là cách thiết kế các dòng, không tự chứng minh thiếu quyền của tài khoản. Đối chiếu dữ liệu công và đơn làm thêm; nếu cần cập nhật, dùng quy trình điều chỉnh công phù hợp khi được phép. Chưa xác minh giao diện di động.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô OT ngày thường trên chi tiết lương sao không sửa được?",
+      "Có nhập tay công OT cuối tuần chính thức hoặc thử việc trong bảng lương không?"
+    ]
+  },
+  {
+    "id": "vi-9127",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao số công OT ngày thường hoặc cuối tuần theo loại hợp đồng có thể không khớp phần phân bổ theo từng hợp đồng?",
+    "answerVi": "Trong thống kê công OT ngày thường và ngày nghỉ tuần đã rà, nhóm tổng thử việc/chính thức căn cứ thông tin phân loại đã ghi trên nhật ký. Khi phân bổ theo hợp đồng, hệ thống tìm hợp đồng bao phủ ngày chấm; nếu không tìm thấy nhưng có hợp đồng cuối trong tập xét, nhánh này có thể gắn vào nhóm chính thức của hợp đồng đó. Vì vậy hai số có thể lệch nhóm; đối chiếu nhật ký và kỳ hiệu lực. Không suy từ lệch nhóm rằng tiền OT sai, vì chi tiết tiền OT có phép tính riêng.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "OT thử việc tổng hợp và chi tiết hợp đồng không bằng nhau vì sao?",
+      "Tổng công tăng ca theo giai đoạn khác chi tiết hợp đồng thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-9128",
+    "moduleNameVi": "Chấm công - tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mức phụ cấp ăn trưa trong bậc lương có phải mức tiền thực nhận cuối cùng hay mức miễn thuế không?",
+    "answerVi": "Không. Mức ăn trưa trong bậc lương được đọc làm thông tin mức tối đa theo hợp đồng trong dữ liệu tính lương; không mặc định đó là tiền ăn thực nhận hoặc mức miễn thuế. Phép tính tiền ăn đã rà dùng mức phụ cấp ăn trưa được áp dụng cho hợp đồng nhân tỷ lệ công đủ điều kiện (công thường trừ phép năm và công tác, chia công chuẩn tháng khi dương), giới hạn tỷ lệ 0–100%. Mức miễn thuế là thiết lập riêng; không dùng mức trong bậc lương để thay hai kết quả này. Chưa xác minh việc đổi bậc tự cập nhật mọi dòng lương đã lưu.",
+    "tags": [
+      "hrm",
+      "bảng lương",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tiền ăn trưa của bậc lương có bằng tiền ăn được miễn thuế không?",
+      "Mức ăn trưa tối đa theo bậc lương là tiền phụ cấp được nhận hay mức cấu hình?"
+    ]
+  },
+  {
+    "id": "vi-9129",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Công thức tính",
+    "questionVi": "Đổi điều kiện Phòng người tạo trên KPI v3 Số khách hàng tạo mới có còn bắt hồ sơ do đúng nhân viên đang tính tạo không?",
+    "answerVi": "Không mặc định cộng thêm điều kiện đó. Khi chỉ tiêu đã khai rõ điều kiện người tạo hoặc phòng người tạo, cách tính v3 không tự thêm đối tượng đang tính làm người tạo mặc định. Hồ sơ vẫn phải còn hiệu lực và có ngày tạo trong kỳ. Kiểm tra điều kiện riêng trước khi so điểm giữa các nhân viên; đây là phép thống kê, không phải quyền đọc hồ sơ.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI tạo khách có lọc phòng người tạo nhưng vẫn buộc người tạo là chính mình không?",
+      "Điều kiện người tạo riêng của KPI v3 có thay đối tượng tính mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-9130",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Công thức tính",
+    "questionVi": "Chuyển khách mới từ người phụ trách A sang B trong cùng tháng có làm số KPI tạo mới cộng phụ trách tạm thay đổi không?",
+    "answerVi": "Có thể khi tính lại dữ liệu tạm. Chỉ tiêu mặc định xét ngày tạo trong kỳ và người phụ trách hiện tại, nên hồ sơ còn hiệu lực chuyển A sang B có thể được tính cho B thay A. Chỉ tiêu theo người tạo không tự đổi người tạo chỉ vì chuyển phụ trách. Kiểm tra bộ lọc riêng; không kết luận bản đã chốt tự thay đổi.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi người quản lý khách mới trong kỳ có thể chuyển số KPI tạm?",
+      "KPI khách tạo mới cộng phụ trách thay đổi khi bàn giao khách nhưng chỉ tiêu người tạo giữ riêng?"
+    ]
+  },
+  {
+    "id": "vi-9131",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI v3 Tỷ lệ khách tương tác chia cho tổng khách phụ trách, khi tổng khách bằng 0 và khi có 1 trên 3 thì ra gì?",
+    "answerVi": "Nếu tổng khách phụ trách hợp lệ bằng 0, tỷ lệ trả 0, không chia cho 0. Nếu có 1 khách tương tác đủ điều kiện trên 3 khách phụ trách thì tỷ lệ nguồn là 33% (làm tròn phần trăm đến số nguyên). Đây là số thực hiện của chỉ tiêu, chưa phải tỷ lệ hoàn thành KPI sau khi so mục tiêu và trọng số.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ nguồn khách tương tác 1/3 có lên 33,33 hay 33%?",
+      "Mẫu số khách phụ trách bằng 0 thì chỉ tiêu tương tác trả số nào?"
+    ]
+  },
+  {
+    "id": "vi-9132",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Cài đặt",
+    "questionVi": "KPI v3 có thể giao mục tiêu 2,75 hoặc mục tiêu âm cho cùng một chức danh không?",
+    "answerVi": "Màn Cài đặt giá trị KPI v3 dùng ô số với tối đa hai chữ số thập phân và mức tối thiểu 0, cả kiểu dùng chung và kiểu theo tháng; 2,75 là định dạng phù hợp, mục tiêu âm không phải giá trị nhập thông thường của màn này. Kiểm tra điều kiện chỉ tiêu và quy trình lưu; không khẳng định mọi cách nhập hoặc phiên bản cũ đều có cùng kiểm tra.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ô mục tiêu KPI v3 hỗ trợ số lẻ hai chữ số không?",
+      "KPI v3 Cài đặt giá trị có cho gõ mục tiêu nhỏ hơn 0 không?"
+    ]
+  },
+  {
+    "id": "vi-9133",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi nhập tay KPI v3 đang chỉnh số 6 lên 9 rồi bấm biểu tượng Hủy trước lưu thì có mất kết quả 6 không?",
+    "answerVi": "Không ở thao tác đang sửa trên màn chi tiết. Hủy trả giá trị trong ô về số thực hiện tạm đã tải và thoát chế độ chỉnh sửa; chỉ thao tác Cập nhật mới gửi giá trị sửa. Nếu đang có người khác cập nhật hoặc cần xác nhận trạng thái mới, tải lại đúng phiếu và kỳ.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Bấm dấu X khi chưa lưu số KPI nhập tay sẽ về số cũ không?",
+      "Nhập số KPI rồi hủy trước cập nhật có ghi thay đổi không?"
+    ]
+  },
+  {
+    "id": "vi-9134",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nhập lại đúng giá trị KPI thủ công cũ có luôn phát sinh một nhật ký sửa và lượt tính lại mới ở cả KPI cũ và v3 không?",
+    "answerVi": "Không mặc định giống nhau. Luồng sửa số nhập tay KPI phiên bản cũ chỉ cập nhật, ghi nhật ký và tính lại khi số mới khác số đang có. Với KPI v3, luồng cập nhật hợp lệ tính lại dữ liệu tạm và có bước ghi nhật ký; việc tạo nhật ký còn phụ thuộc có dữ liệu nhật ký tương ứng. Không suy số lần chỉnh sửa chỉ từ giá trị cuối và không bảo đảm ghi đúng một lần khi thao tác đồng thời.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu lại y nguyên số nhập tay KPI có tạo lịch sử giống nhau mọi phiên bản không?",
+      "KPI cũ sửa cùng số không đổi có chạy lại toàn bộ như KPI v3 không?"
+    ]
+  },
+  {
+    "id": "vi-9135",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chọn mẫu KPI v3 có sẵn khi tên phiếu mới đang trống thì tên phiếu được gợi ý gì?",
+    "answerVi": "Màn chọn mẫu dùng tên mẫu kèm ngày hiện tại làm tên gợi ý nếu ô tên phiếu đang trống. Nếu đã đặt tên phiếu thì giữ tên đó. Đây là gợi ý trên biểu mẫu chưa lưu, không phải đã tạo phiếu hoặc đã giao KPI.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn mẫu KPI v3 có tự ghi đè tên phiếu đã nhập không?",
+      "Tên phiếu mới bỏ trống khi áp mẫu KPI v3 lấy giá trị gì?"
+    ]
+  },
+  {
+    "id": "vi-9136",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Chọn một mẫu KPI v3 khác trong màn tạo, danh sách chỉ tiêu mẫu cũ có được nối thêm vào mẫu mới không?",
+    "answerVi": "Không theo luồng chọn mẫu đã rà. Màn tải nội dung mẫu mới và dựng lại danh sách chỉ tiêu theo nội dung đó, thay danh sách đang cấu hình; không phải thao tác nối thêm. Rà chỉ tiêu, trọng số và mục tiêu sau đổi mẫu trước khi lưu, tránh mất phần vừa thiết lập trên biểu mẫu.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi mẫu KPI khi chưa lưu có giữ thêm các dòng chỉ tiêu mẫu trước không?",
+      "Chọn mẫu KPI khác thay danh sách hay cộng hai mẫu?"
+    ]
+  },
+  {
+    "id": "vi-9137",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Công thức tính",
+    "questionVi": "Tạo phiếu KPI v3 không dùng mẫu, thêm ba dòng chỉ tiêu thì trọng số được chia tự động thế nào?",
+    "answerVi": "Khi tạo phiếu mới không dùng mẫu và số dòng chỉ tiêu thay đổi, giao diện gợi ý chia đều 100% theo tất cả các dòng, làm tròn hai chữ số và đưa phần chênh lệch vào dòng cuối. Ba dòng là 33,33%, 33,33% và 33,34%. Khi lưu hoặc sang bước sau, cần rà tổng trọng số của các dòng được chọn: quy tắc kiểm tra này khác việc chia gợi ý.",
+    "tags": [
+      "KPI",
+      "KPI v3",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI v3 ba chỉ tiêu mới sao dòng cuối có trọng số 33,34?",
+      "Tạo phiếu KPI không chọn mẫu có cân lại trọng số khi thêm dòng không?"
     ]
   }
 ]

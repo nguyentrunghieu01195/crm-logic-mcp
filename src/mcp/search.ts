@@ -391,6 +391,42 @@ function payrollIntentScorer(query:string):(title:string)=>number{
    return 0;
   };
 }
+/** Business topics across HRM and KPI, using explicit query vocabulary only.
+ * A named module is stronger than overlapping generic words ("log", "khách",
+ * "hồ sơ"). This is soft evidence ranking, never a permission or rule inference.
+ * Keep cross-module results available, prefer exact KPI version only if named. */
+function businessTopicScorer(query:string):(title:string,category:string)=>number {
+ const kpi=/\bkpi\b|\bchi tieu hieu suat\b/;
+ const attendance=/\b(?:cham cong|chot cong|ca lam|ca cham cong|cong chuan|nhat ky cong|ngay cong)\b/;
+ const profile=/\b(?:ho so nhan su|ho so nhan vien|nhan su|hrm)\b/;
+ const profileField=/\b(?:ho so|chuc danh|quan ly|bao hiem|bhxh|ma so)\b/;
+ const insuranceId=/\b(?:bhxh|bao hiem xa hoi)\b/;
+ const manual=/\b(?:nhap tay|nhap cong|nhap thu cong|dieu chinh cong|chinh cong)\b/;
+ const selfClose=/\b(?:tu chot|chot cong)\b/;
+ const period=/\b(?:thang hien tai|thang truoc|ky hien tai|ky truoc|thang da qua)\b/;
+ const namedVersion=query.match(/\bkpi (?:v\s*|phien ban\s*)?([23])\b/)?.[1];
+ const activeKpi=kpi.test(query)&&(!/\b(?:p3|bang luong|tinh luong)\b/.test(query)||!!namedVersion);
+ const activeAttendance=attendance.test(query);
+ const activeProfile=profile.test(query)&&profileField.test(query);
+ const activeInsuranceId=insuranceId.test(query)&&/\b(?:so|ma|ho so|nhan su|nhan vien)\b/.test(query);
+ if(!activeKpi&&!activeAttendance&&!activeProfile&&!activeInsuranceId)return ()=>0;
+ const versionRe=namedVersion?new RegExp('\\bkpi (?:v\\s*|phien ban\\s*)?'+namedVersion+'\\b'):null;
+ return (title,category)=>{
+  let bonus=0;
+  if(activeKpi){
+   bonus+=kpi.test(title)?22:kpi.test(category)?10:0;
+   if(versionRe&&(versionRe.test(title)||versionRe.test(category)))bonus+=12;
+  }
+  if(activeAttendance){
+   bonus+=attendance.test(title)?22:attendance.test(category)?10:0;
+   if(manual.test(query)&&manual.test(title)&&attendance.test(title+' '+category))bonus+=12;
+   if(selfClose.test(query)&&period.test(query)&&selfClose.test(title))bonus+=period.test(title)?17:8;
+  }
+  if(activeProfile)bonus+=profile.test(title)&&profileField.test(title)?22:profile.test(category)?10:0;
+  if(activeInsuranceId&&insuranceId.test(title))bonus+=18;
+  return Math.min(38,bonus);
+ };
+}
 function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const ix = getQaIndex();
   let q = qaField(query);
@@ -457,7 +493,8 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const related: SearchHitVi[] = [];
   const queryAnchors=namedAnchorFlags(normalizeVi(query));
   const payrollScorer=payrollIntentScorer(q.normalized);
-  const payrollIntent=(entry:QaEntry)=>payrollScorer(entry.question.normalized);
+  const businessScorer=businessTopicScorer(q.normalized);
+  const payrollIntent=(entry:QaEntry)=>payrollScorer(entry.question.normalized)+businessScorer(entry.question.normalized,entry.category.normalized);
   for (const index of candidates) {
     const e = ix.entries[index]!;
     let found = 0, covered = 0, fieldWeight = 0;
@@ -879,6 +916,16 @@ function naturalQueryVariant(query:string):string|undefined {
  if(/\b(?:bao hiem|bao cao bao hiem)\b/.test(variant)){
    variant=variant.replace(/\bnld\b/g,'nguoi lao dong').replace(/\bdn\b/g,'doanh nghiep').replace(/\bty le(?=\d)/g,'ty le ');
  }
+ // Common HR insurance acronyms are alternate search terms only.
+ variant=variant.replace(/\bbhxh\b/g,'bao hiem xa hoi').replace(/\bbhyt\b/g,'bao hiem y te').replace(/\bbhtn\b/g,'bao hiem that nghiep');
+ if(/\b(?:cham cong|chot cong|ca lam|ngay cong)\b/.test(variant)){
+  variant=variant.replace(/\blog cham cong\b/g,'nhat ky cham cong').replace(/\bnhap thu cong\b/g,'nhap tay');
+ }
+ if(/\bkpi\b/.test(variant)){
+   // Everyday names for existing temporary KPI calculation rows and manual
+   // actual-value input. Search both original and normalized phrasing.
+   variant=variant.replace(/\bdong tam\b/g,'du lieu tam').replace(/\bgo tay\b/g,'nhap tay').replace(/\bnhap tay thuc hien\b/g,'nhap ket qua thu cong');
+ }
  return variant!==original?variant:undefined;
 }
 
@@ -1059,6 +1106,7 @@ function searchKnowledgeScopesInternal(
     return [...distinct.values()].slice(0,Math.max(1,Math.min(limit,40)));
   }
   const hits: SearchHitVi[] = [];
+  const scopedBusinessScorer=businessTopicScorer(normalizeVi(query));
   const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query) ?? namedGuideOverview(query)) : undefined;
   if (overview && !getQaIndex().exact.has(qaField(query).normalized)) hits.push(overview);
   for (const scope of scopes) {
@@ -1120,7 +1168,7 @@ function searchKnowledgeScopesInternal(
       hits.push({
         type: scope, titleVi: record.title, categoryVi: record.category,
         summaryVi: record.answer, referenceId: record.id,
-        score: score + KNOWLEDGE_WEIGHTS[scope] - (record.ranksAfterSpecificAdvice ? 10 : 0),
+        score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(normalizeVi(record.title),normalizeVi(record.category))*.5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
       });
     }
   }

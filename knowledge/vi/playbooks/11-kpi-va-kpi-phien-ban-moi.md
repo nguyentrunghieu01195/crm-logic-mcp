@@ -38,7 +38,7 @@ Khi đối soát KPI phiên bản mới, khóa phạm vi đối chiếu theo phi
 
 **Tính lại từ cấu hình có luôn xóa số KPI nhập tay đã có không?** Khi dựng dữ liệu tạm từ cấu hình, hệ thống tra số cũ theo đúng kỳ, nhân viên và chỉ tiêu trên cùng phiếu. Nếu còn khớp, số cũ được dùng lại cho chỉ tiêu nhập tay; dòng không có số cũ bắt đầu ở 0.
 
-**Mục tiêu bằng 0 thì tỷ lệ KPI v3 có luôn là 0 không?** Không chia cho 0. Khi mục tiêu bằng 0, tỷ lệ bắt đầu ở 0, trừ chỉ tiêu giảm có số thực hiện cũng bằng 0 thì lấy mức trên. Nếu bật giới hạn, sàn và trần vẫn được áp dụng theo cấu hình sau đó.
+**Mục tiêu bằng 0 thì tỷ lệ KPI v3 có luôn là 0 không?** Nếu hệ số kỳ bằng 0, trả 0 trước khi xét sàn/trần. Nếu hệ số kỳ dương và mục tiêu bằng 0, không chia cho 0: tỷ lệ cơ sở là 0, riêng chiều giảm có thực hiện bằng 0 thì lấy mức trên. Nếu bật giới hạn, áp dụng sàn/trần sau bước này; ví dụ mục tiêu 0, thực hiện 5, sàn 20%, trần 100% thì tỷ lệ là 20% trước trọng số. Không dùng ví dụ này thay cho cấu hình thực tế.
 
 **Chỉ tiêu tăng vượt mục tiêu có bị chặn luôn ở 100% không?** Với chỉ tiêu tăng thông thường và không bật giới hạn, tỷ lệ có thể vượt 100%. Ví dụ tính cả kỳ, thực hiện 120 với mục tiêu 100 cho 120%. Khi bật giới hạn, dùng sàn và trần đã cấu hình.
 
@@ -66,7 +66,7 @@ Khi đối soát KPI phiên bản mới, khóa phạm vi đối chiếu theo phi
 
 **Điểm sao trung bình công việc lấy từ việc đã hoàn thành hay tất cả việc?** Chỉ tiêu lấy điểm sao của việc đã hoàn thành thuộc điều kiện kỳ và đối tượng, rồi cộng và chia số giá trị đã lấy. Ví dụ 5 và 3 sao cho trung bình 4 sao; không có dữ liệu thì trả 0.
 
-**Khách hàng do tôi tạo nhưng người khác phụ trách sẽ tính vào KPI khách mới của ai?** Hai chỉ tiêu đều xét hồ sơ tạo trong kỳ, còn hiệu lực. Chỉ tiêu khách do tôi tạo mặc định đối chiếu người tạo; chỉ tiêu khách mới mặc định đối chiếu người quản lý. Vì vậy cùng hồ sơ có thể tính cho hai người khác nhau theo hai chỉ tiêu.
+**Khách hàng do tôi tạo nhưng người khác phụ trách sẽ tính vào KPI khách mới của ai?** Hai chỉ tiêu đều xét hồ sơ tạo trong kỳ, còn hiệu lực. “Số khách hàng tạo mới” mặc định dựa trên người tạo hoặc phòng người tạo; “Số khách hàng tạo mới + phụ trách” mặc định dựa trên người phụ trách hoặc phòng người phụ trách. Nếu A tạo, B phụ trách, hai chỉ tiêu có thể thuộc hai người khác nhau. Đối chiếu điều kiện riêng của chỉ tiêu: v3 không tự thêm đối tượng mặc định nếu đã khai rõ điều kiện người/phòng tương ứng; bản KPI cũ cũng có ngoại lệ khi lọc phòng tương ứng. Không suy quyền xem hồ sơ từ công thức KPI.
 
 **KPI khách hàng có đơn lần đầu xét ngày tạo hồ sơ hay ngày đơn bán đầu tiên?** Chỉ tiêu khách có đơn lần đầu dùng ngày của đơn bán đầu tiên đã được thống kê, không dùng ngày tạo hồ sơ. Nó còn xét hồ sơ hợp lệ và phạm vi người quản lý hoặc điều kiện đã cấu hình.
 
