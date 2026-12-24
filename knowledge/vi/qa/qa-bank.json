@@ -5634,7 +5634,7 @@
     "moduleNameVi": "Nhân sự, Hợp đồng lao động, Chấm công, Đơn từ và Phép năm",
     "questionType": "Công thức tính",
     "questionVi": "Ca hết 17:00, về 16:50 và cho sớm 5 phút thì thống kê bao nhiêu phút về sớm?",
-    "answerVi": "Phép tính lấy 10 phút chênh giữa giờ ra và mốc ca, trừ 5 phút cho phép, còn 5 phút nếu đang xét theo mốc 17:00.",
+    "answerVi": "Phép thống kê lấy (mốc kết thúc áp dụng − giờ ra thực tế) theo phút, trừ số phút cho phép về sớm; nếu còn dương làm tròn 2 chữ số, nếu không thì 0. Trong ví dụ 10 − 5 = 5 phút, nếu đang xét mốc 17:00. Đây không phải số phút xét xác nhận trực tiếp: khi bật giới hạn xác nhận, phép xét dùng chênh lệch giờ ra so với giờ kết thúc ca, bỏ giây và không trừ thời gian cho phép; số phút thực tế phải dương và không vượt ngưỡng xác nhận của ca trong danh sách cá nhân. Vượt ngưỡng thì xử lý theo luồng phiếu về sớm phù hợp, không suy ra đủ quyền hoặc đã lưu.",
     "tags": [
       "chấm công",
       "về sớm",
@@ -26734,7 +26734,7 @@
     "moduleNameVi": "Ca làm, chốt công và biến động nhân sự",
     "questionType": "Công thức tính",
     "questionVi": "Ca 08:00 cho đi muộn 5 phút, ngưỡng xác nhận 10 phút và vào 08:12 thì có xác nhận trực tiếp được không?",
-    "answerVi": "Không khi ca bật giới hạn xác nhận đi muộn. Phép xét lấy số phút từ giờ bắt đầu ca, không trừ 5 phút được phép: 08:12 là 12 phút, vượt ngưỡng xác nhận 10 phút. Trường hợp này thực hiện theo luồng phiếu đi muộn thay vì xác nhận trực tiếp.",
+    "answerVi": "Không khi ca bật giới hạn xác nhận đi muộn. Khi xét xác nhận trực tiếp đi muộn/về sớm, lấy chênh lệch thực tế từ mốc bắt đầu/kết thúc ca, bỏ phần giây, không trừ số phút được phép. Trong danh sách cá nhân, lần vi phạm còn hiệu lực, không có phiếu nghỉ hợp lệ bao phủ thời điểm vi phạm, có số phút thống kê dương và số phút xác nhận thực tế dương, không vượt ngưỡng cài đặt cho loại tương ứng, mới đủ điều kiện về ngưỡng. Ví dụ 08:12 là 12 phút, vượt ngưỡng 10 phút; phải xử lý theo luồng phiếu đi muộn phù hợp. Đúng bằng ngưỡng thì đạt phép xét ngưỡng; nếu tắt giới hạn này thì không áp bộ lọc ngưỡng trên danh sách vi phạm, nhưng không tự cấp quyền hay bảo đảm lưu.",
     "alternativeQuestionsVi": [
       "ngưỡng xác nhận đi muộn có trừ thời gian được phép đi trễ không?",
       "cho trễ 5 phút vào trễ 12 phút ngưỡng 10 phút có xác nhận được không?"
