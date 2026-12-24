@@ -1,0 +1,44 @@
+name: Getfly CRM Logic MCP — Regression & Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck & production build
+        run: npm run typecheck && npm run build
+
+      - name: Automated Regression Suite (Intent, Module Routing, Ranking)
+        run: npm run test:regression
+
+      - name: End-to-End Security Suite
+        run: npm run test:security
+
+      - name: Formula Retrieval Verification (28 rules)
+        run: npm run test:formulas
+
+      - name: Full Smoke & Retrieval Suite (1440 probes + 17k QA checks)
+        run: npm run test:mcp
+
+      - name: Hot-Reload Cache Verification
+        run: npx tsx src/mcp/knowledge-reload-test.ts
+
+      - name: Independent 550-Query Benchmark Gate
+        run: npm run benchmark:500 -- --gate

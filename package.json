@@ -15,7 +15,10 @@
     "test:mcp": "tsx src/mcp/smoke-test.ts",
     "test:formulas": "tsx src/mcp/formula-check.ts",
     "test:security": "tsx src/mcp/security-e2e-test.ts",
-    "benchmark": "tsx src/mcp/benchmark.ts"
+    "test:regression": "tsx src/mcp/regression-suite.ts",
+    "test:all": "npm run typecheck && npm run build && npm run test:regression && npm run test:security && npm run test:formulas && npm run test:mcp && tsx src/mcp/knowledge-reload-test.ts && npm run benchmark:500 -- --gate",
+    "benchmark": "tsx src/mcp/benchmark.ts",
+    "benchmark:500": "tsx src/mcp/benchmark-500.ts"
   },
   "engines": {
     "node": ">=20.0.0"

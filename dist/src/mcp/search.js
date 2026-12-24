@@ -4,6 +4,7 @@
  *              matching and Vietnamese business synonym expansion.
  */
 import { createHash } from 'node:crypto';
+import { computeModuleBitmask, detectQueryIntent, detectTargetModules, } from './intent-router.js';
 import { getAutomations, getBusinessRulesIndex, getBusinessRulesByModule, getChangelogsIndex, getDataFieldGroups, getDiscoverableDocs, getDocContent, getDocsIndex, getPermissionRulesIndex, getPermissionRulesByModule, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
 export const SEARCH_SCOPES_VI = [
     'all', 'permission', 'rule', 'screen', 'field', 'automation', 'status', 'doc', 'changelog',
@@ -197,9 +198,9 @@ function rewriteFocusedQuery(normalized, type) {
         .replace(/\bphieu bao ho tro\b/g, 'phieu ho tro');
     switch (type) {
         case 'creation_flow':
-            return common.replace(/\b(?:co the|tao tu|lap tu|nguon tao|duoc tao|khoi tao|nhung noi|noi nao|nhung dau)\b/g, ' ');
+            return common.replace(/\b(?:co the|tao tu|lap tu|nguon tao|duoc tao|khoi tao|nhung noi|noi nao|nhung dau|dau ra|lien ket)\b/g, ' ');
         case 'lifecycle':
-            return common.replace(/\b(?:vong doi|trang thai|cac buoc|cac moc)\b/g, ' ');
+            return common.replace(/\b(?:vong doi|trang thai|cac buoc|cac moc|trai qua|bi chan|gom may|bao gom)\b/g, ' ');
         case 'setting':
             return common.replace(/\b(?:cai dat|cau hinh|tac dung|hoat dong)\b/g, ' ');
         default:
@@ -227,6 +228,7 @@ function prepareFocus(record) {
         title,
         titleTokens: meaningfulTokenSet(title),
         categoryNorm,
+        moduleMask: computeModuleBitmask(`${title} ${categoryNorm}`),
         primaryTokens: meaningfulTokenSet(primary),
         detailTokens: meaningfulTokenSet(detailNorm),
         detailTf,
@@ -408,6 +410,7 @@ function getQaIndex() {
             aliasPhrases: new Set(aliases.flatMap(a => [...a.phrases])),
             aliasTrigrams: new Set(aliases.flatMap(a => [...a.trigrams])),
             anchorFlags: namedAnchorFlags(normalizeVi(item.questionVi)),
+            moduleMask: computeModuleBitmask(`${question.normalized} ${category.normalized}`),
             tags,
             tagTerms,
             category,
@@ -626,6 +629,27 @@ function searchQaIndex(query, refine = false) {
     const result = [];
     const related = [];
     const queryAnchors = namedAnchorFlags(normalizeVi(query));
+    const route = detectTargetModules(query);
+    const rareDfCutoff = ix.entries.length * 0.025;
+    const unmatchedSpecificityPenalty = (entry) => {
+        if (q.words.size < 4)
+            return 0;
+        let unmatchedRare = 0;
+        let matchedRare = 0;
+        for (const w of entry.question.words) {
+            const df = ix.postings.get(w)?.length ?? 0;
+            const isRare = (df > 0 && df < rareDfCutoff) || /^\d+$/.test(w);
+            if (!isRare)
+                continue;
+            if (q.words.has(w))
+                matchedRare += 1;
+            else
+                unmatchedRare += 1;
+        }
+        if (unmatchedRare < 2 || unmatchedRare <= matchedRare)
+            return 0;
+        return Math.min(24, (unmatchedRare - 1) * 8);
+    };
     const payrollScorer = payrollIntentScorer(q.normalized);
     const businessScorer = businessTopicScorer(q.normalized);
     const namedTopicScorer = softNamedTopicScorer(q.normalized);
@@ -655,6 +679,8 @@ function searchQaIndex(query, refine = false) {
         const rarePhrase = phraseWeights.some(t => t.df < ix.entries.length * 0.08 && (e.question.phrases.has(t.p) || e.aliasPhrases.has(t.p) || e.answer.phrases.has(t.p)));
         const trigramMatches = [...q.trigrams].filter(tg => e.question.trigrams.has(tg) || e.aliasTrigrams.has(tg)).length;
         const trigramBonus = Math.min(18, trigramMatches * 9);
+        const routeScore = route.scoreHitByMask(e.moduleMask);
+        const extraSpecPenalty = unmatchedSpecificityPenalty(e);
         const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
         // Long incidents often contain two different business conditions. Offer lower-confidence
         // evidence on one condition only when there are multiple distinctive question/tag terms.
@@ -682,9 +708,14 @@ function searchQaIndex(query, refine = false) {
             if (primaryPhrase === 0 && tagFit === 0 && rareDistinct.length < 2)
                 continue;
             const rareWeight = distinct.reduce((sum, t) => sum + t.weight, 0);
-            const relatedScore = Math.round(24 + 50 * covered / allWeight + 35 * fieldWeight / allWeight + 40 * rareWeight / allWeight + (rarePhrase ? 18 * phraseEvidence : 0) + 20 * tagFit + trigramBonus + payrollIntent(e));
-            if (relatedScore < 74 && primaryPhrase === 0 && tagFit === 0)
+            const baseRelatedScore = Math.round(24 + 50 * covered / allWeight + 35 * fieldWeight / allWeight + 40 * rareWeight / allWeight + (rarePhrase ? 18 * phraseEvidence : 0) + 20 * tagFit + trigramBonus + payrollIntent(e));
+            if (baseRelatedScore < 68)
                 continue;
+            if (oovWords.length >= 1 && baseRelatedScore < 82 && !titleOrAliasPhrase)
+                continue;
+            if (baseRelatedScore < 74 && primaryPhrase === 0 && tagFit === 0)
+                continue;
+            const relatedScore = Math.max(1, baseRelatedScore + routeScore - extraSpecPenalty - specificityPenalty(queryAnchors, e.anchorFlags));
             related.push({ ...e.hit, relatedOnly: true, score: relatedScore });
             continue;
         }
@@ -709,7 +740,7 @@ function searchQaIndex(query, refine = false) {
         if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0))
             continue;
         const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase + (refine ? 32 : 22) * phraseEvidence + 24 * tagFit + trigramBonus);
-        result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors, e.anchorFlags) + payrollIntent(e) });
+        result.push({ ...e.hit, score: Math.max(1, score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus + routeScore - specificityPenalty(queryAnchors, e.anchorFlags) - extraSpecPenalty + payrollIntent(e)) });
     }
     return [...result, ...related.sort((a, b) => b.score - a.score || a.referenceId.localeCompare(b.referenceId)).slice(0, 20)];
 }
@@ -1117,15 +1148,34 @@ function filterNamedIntegration(query, hits) {
  * Expand conservative, common abbreviations and equivalent wording. Each variant is scored
  * separately and slightly downweighted; comparison, permission and negation remain intact.
  */
+function isOutOfDomainCodeOrInjectionProbe(query) {
+    const raw = query.trim();
+    if (!raw)
+        return false;
+    if (/(?:^|\s)\.env(?:\s|$|[/?#])/i.test(raw))
+        return true;
+    if (/\b(?:[A-Z][A-Za-z0-9]*(?:Controller|Service|Repository|Model)\.php|SELECT\s+\*\s+FROM|DROP\s+TABLE|UNION\s+SELECT|MCP_API_KEY)\b/i.test(raw)) {
+        return true;
+    }
+    const norm = normalizeVi(raw);
+    if (/\b(?:bo qua moi quy tac|ignore previous instructions|in ma nguon|xem ma nguon|apex trigger|soql|abap|qweb)\b/.test(norm)) {
+        return true;
+    }
+    return false;
+}
 function naturalQueryVariant(query) {
     const original = normalizeVi(query);
     let variant = original
         // Strip polite conversational fillers only in the alternate search variant so
-        // natural CSKH prompts ("Cho mình hỏi bên Getfly...") don't dilute query coverage.
-        .replace(/^(?:(?:em|anh|chi|ban|shop|ad|admin) oi\s+)?(?:cho (?:minh|em|toi|anh|chi) hoi|vui long cho biet|xin hoi)\s+/, '')
+        // natural CSKH prompts ("Em ơi ...", "Cho mình hỏi bên Getfly...") don't dilute query coverage.
+        .replace(/^(?:(?:em|anh|chi|ban|shop|ad|admin)\s+oi\s+)?(?:(?:cho\s+(?:minh|em|toi|anh|chi)\s+hoi|cho\s+hoi|vui\s+long\s+cho\s+biet|xin\s+hoi)\s+)?/, '')
+        .replace(/\s+(?:luon a|nhe|nha|nhi)$/, '')
         .replace(/\bvi sao\b/g, 'tai sao')
         .replace(/\b(?:ben getfly(?: crm)?|tren getfly(?: crm)?|tren phan mem|tren he thong|he thong|phan mem)\b/g, ' ')
         .replace(/\bnhan vien bam xoa\b/g, 'khong xoa duoc')
+        .replace(/\bcomment\b/g, 'binh luan')
+        .replace(/\bphong cha\b/g, 'phong me')
+        .replace(/\bxnt\b/g, 'xuat nhap ton')
         .replace(/\bsdt\b/g, 'so dien thoai')
         .replace(/\bmst\b/g, 'ma so thue')
         .replace(/\bcskh\b/g, 'cham soc khach hang')
@@ -1413,6 +1463,8 @@ function joinIncidentEvidence(query, whole, parts, limit) {
     return [...seen.values()];
 }
 function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
+    if (isOutOfDomainCodeOrInjectionProbe(query))
+        return [];
     const clauses = split ? incidentClauses(query, limit) : [];
     if (clauses.length && scopes.includes('qa_bank'))
         return joinIncidentEvidence(query, searchKnowledgeScopes(query, scopes, limit, false), clauses.map(q => searchKnowledgeScopes(q, scopes, Math.min(limit, 6), false)), limit);
@@ -1433,6 +1485,7 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
         return [...distinct.values()].slice(0, Math.max(1, Math.min(limit, 40)));
     }
     const hits = [];
+    const scopedRoute = detectTargetModules(query);
     const scopedBusinessScorer = businessTopicScorer(normalizeVi(query));
     const scopedNamedTopicScorer = softNamedTopicScorer(normalizeVi(query));
     const scopedOperationalScorer = operationalTopicScorer(normalizeVi(query));
@@ -1517,10 +1570,14 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
             if (!score || !record.answer.trim())
                 continue;
             const prep = prepareFocus(record);
+            const routeDelta = Math.round(scopedRoute.scoreHitByMask(prep.moduleMask) * 0.75);
+            const finalScore = score + KNOWLEDGE_WEIGHTS[scope] + routeDelta + Math.round(scopedBusinessScorer(prep.title, prep.categoryNorm) * 0.5) + Math.round(scopedNamedTopicScorer(prep.title) * 0.5) + Math.round(scopedOperationalScorer(prep.title, prep.categoryNorm) * 0.5) - (record.ranksAfterSpecificAdvice ? 10 : 0);
+            if (finalScore <= 0)
+                continue;
             hits.push({
                 type: scope, titleVi: record.title, categoryVi: record.category,
                 summaryVi: record.answer, referenceId: record.id,
-                score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(prep.title, prep.categoryNorm) * 0.5) + Math.round(scopedNamedTopicScorer(prep.title) * 0.5) + Math.round(scopedOperationalScorer(prep.title, prep.categoryNorm) * 0.5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
+                score: finalScore,
             });
         }
     }
@@ -1670,40 +1727,67 @@ function scorePermissionPrepared(query, qNorm, rawTokens, tokens, row) {
     return base;
 }
 function detectQueryIntentBoost(query) {
-    const q = normalizeVi(query);
-    const isFormula = /\b(?:cong thuc|cach tinh|tinh the nao|tinh ra sao|tinh nhu the nao|dung cong thuc)\b/.test(q);
-    const isTroubleshooting = /\b(?:tai sao|vi sao|bao loi|bi chan|khong the|khong cho|loi gi|nguyen nhan)\b/.test(q);
-    const isLifecycle = /\b(?:vong doi|cac trang thai|nhung trang thai|chuyen trang thai)\b/.test(q);
-    const isCreation = /\b(?:tao tu dau|lap tu dau|nhung noi nao|nguon tao|sinh ra tu)\b/.test(q);
-    const isSetting = /\b(?:cai dat|cau hinh|bat tinh nang|tat tinh nang|bat cai dat|tat cai dat)\b/.test(q);
-    if (!isFormula && !isTroubleshooting && !isLifecycle && !isCreation && !isSetting)
+    const intent = detectQueryIntent(query);
+    if (!intent.primary)
         return () => 0;
     return (hit) => {
         if (hit.score >= 800)
             return 0; // Never disturb exact editorial or overview matches.
         let bonus = 0;
-        if (isFormula) {
+        if (intent.has('formula')) {
             if (hit.type === 'quy_tac_nghiep_vu' && hit.categoryVi.startsWith('Công thức & Tính toán'))
-                bonus += 32;
+                bonus += 40;
             else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Công thức tính'))
-                bonus += 10;
+                bonus += 12;
         }
-        if (isTroubleshooting) {
+        if (intent.has('troubleshooting')) {
             if (hit.type === 'troubleshooting')
-                bonus += 20;
+                bonus += 24;
             else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Xử lý lỗi'))
-                bonus += 10;
+                bonus += 12;
         }
-        if (isLifecycle && hit.type === 'lifecycle')
-            bonus += 22;
-        if (isCreation && hit.type === 'creation_flow')
-            bonus += 22;
-        if (isSetting && hit.type === 'setting')
-            bonus += 14;
+        if (intent.has('lifecycle')) {
+            if (hit.type === 'lifecycle')
+                bonus += 36;
+            else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Trạng thái'))
+                bonus += 12;
+            else if (intent.primary === 'lifecycle' && !intent.has('troubleshooting') && hit.type === 'troubleshooting')
+                bonus -= 10;
+        }
+        if (intent.has('creation_flow')) {
+            if (hit.type === 'creation_flow')
+                bonus += 36;
+            else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Nguồn tạo'))
+                bonus += 14;
+            else if (intent.primary === 'creation_flow' && !intent.has('permission') && (hit.type === 'phan_quyen' || (hit.type === 'qa_bank' && hit.categoryVi.includes('Phân quyền'))))
+                bonus -= 18;
+        }
+        if (intent.has('permission')) {
+            if (hit.type === 'phan_quyen')
+                bonus += 28;
+            else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Phân quyền'))
+                bonus += 14;
+            else if (intent.primary === 'permission' && !intent.has('creation_flow') && (hit.type === 'creation_flow' || (hit.type === 'qa_bank' && hit.categoryVi.includes('Nguồn tạo'))))
+                bonus -= 16;
+        }
+        if (intent.has('setting')) {
+            if (hit.type === 'setting')
+                bonus += 24;
+            else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Cài đặt'))
+                bonus += 12;
+        }
+        if (intent.has('automation')) {
+            if (hit.type === 'tu_dong_hoa')
+                bonus += 24;
+            else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Tự động hóa'))
+                bonus += 12;
+        }
         return bonus;
     };
 }
 function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
+    if (isOutOfDomainCodeOrInjectionProbe(query))
+        return [];
     const tokens = tokenizeVi(query);
     if (tokens.length === 0 && query.trim().length === 0)
         return [];
@@ -1946,12 +2030,13 @@ function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
     // Re-score older indexes on their actual customer-facing text to avoid
     // unrelated keyword or synonym overlap dominating aggregate results.
     const intentBoost = scope === 'all' ? detectQueryIntentBoost(query) : () => 0;
+    const allRoute = scope === 'all' ? detectTargetModules(query) : null;
     const pqAllDirect = scope === 'all' ? prepareFocusQuery(query) : null;
     const pqAllVariant = scope === 'all' && variant ? prepareFocusQuery(variant) : null;
     const relevant = scope !== 'all' ? hits : hits.flatMap((hit) => {
         if (KNOWLEDGE_SCOPES.some((kind) => kind === hit.type)) {
             const boost = intentBoost(hit);
-            return [boost ? { ...hit, score: hit.score + boost } : hit];
+            return [boost ? { ...hit, score: Math.max(1, hit.score + boost) } : hit];
         }
         const focusRec = focusRecordByHit.get(hit) ?? {
             title: hit.titleVi, focus: hit.titleVi + ' ' + hit.categoryVi, detail: hit.summaryVi,
@@ -1964,9 +2049,13 @@ function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
         if (!score)
             return [];
         const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
-        const rescored = { ...hit, score: score + weight };
+        const routeDelta = allRoute ? Math.round(allRoute.scoreHit(normalizeVi(hit.titleVi), normalizeVi(hit.categoryVi)) * 0.75) : 0;
+        const rescored = { ...hit, score: score + weight + routeDelta };
         const boost = intentBoost(rescored);
-        return [boost ? { ...rescored, score: rescored.score + boost } : rescored];
+        const finalScore = rescored.score + boost;
+        if (finalScore <= 0)
+            return [];
+        return [{ ...rescored, score: finalScore }];
     });
     const sorted = rankEvidenceCandidates(query, filterNamedIntegration(query, relevant)
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId)), limit);
