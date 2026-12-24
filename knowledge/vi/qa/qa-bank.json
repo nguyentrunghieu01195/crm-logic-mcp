@@ -7618,7 +7618,8 @@
     "answerVi": "Điểm chung lấy tổng điểm của các phiếu ở trạng thái cuối có người xử lý, chia cho số phiếu đó rồi làm tròn 2 chữ số; trường hợp thiếu điểm được quy về 2 sao. Ví dụ một người có 1 phiếu 5 sao và người kia có 3 phiếu 3 sao thì điểm chung là 3,5; không phải trung bình hai điểm nhân viên là 4.",
     "alternativeQuestionsVi": [
       "Điểm hài lòng toàn nhóm tính bình quân theo người hay theo phiếu?",
-      "Vì sao báo cáo sao toàn đội không bằng trung bình các dòng nhân viên?"
+      "Vì sao báo cáo sao toàn đội không bằng trung bình các dòng nhân viên?",
+      "Điểm sao tại dòng Tổng báo cáo Support Ticket có lấy trung bình ngang nhau giữa các nhân viên không?"
     ],
     "tags": [
       "báo cáo hỗ trợ",
@@ -79588,23 +79589,6 @@
     ]
   },
   {
-    "id": "vi-7875",
-    "moduleNameVi": "Chăm sóc khách hàng",
-    "questionType": "Công thức tính",
-    "questionVi": "Điểm sao tại dòng Tổng báo cáo Support Ticket có lấy trung bình ngang nhau giữa các nhân viên không?",
-    "answerVi": "Không. Dòng Tổng lấy tổng điểm của các phiếu hoàn thành có người xử lý chia cho tổng số phiếu hoàn thành đó, gồm điểm mặc định 2 sao nếu chưa có đánh giá. Ví dụ A có 1 phiếu 5 sao, B có 3 phiếu 3 sao thì tổng là 3,5 sao chứ không phải 4 sao.",
-    "tags": [
-      "support ticket",
-      "báo cáo",
-      "sao",
-      "dòng tổng"
-    ],
-    "alternativeQuestionsVi": [
-      "Sao trung bình chung của nhân viên hỗ trợ có trọng số theo số phiếu đóng không?",
-      "Điểm đánh giá dòng Tổng Support Ticket tính theo từng phiếu hay từng người?"
-    ]
-  },
-  {
     "id": "vi-7876",
     "moduleNameVi": "Chăm sóc khách hàng",
     "questionType": "Cài đặt",
@@ -79772,6 +79756,1366 @@
     "alternativeQuestionsVi": [
       "Vì sao kỳ đối chiếu có số ở nhánh con ticket nhưng mở so sánh vẫn hiện vô cực?",
       "Có thể dùng mũi tên so sánh ở danh mục cấp con của Support Ticket làm kết luận ngay không?"
+    ]
+  },
+  {
+    "id": "vi-8001",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn thêm phụ cấp điện thoại hoặc khoản hỗ trợ khác vào danh mục thì mở tab nào?",
+    "answerVi": "Trong Cài đặt hệ thống → Nhân sự → Phụ cấp, chọn Phụ cấp khác rồi bấm Thêm. Màn này tách các thiết lập Phụ cấp nuôi con nhỏ và Phụ cấp chuyên cần. Bản tạo mới mặc định Loại cố định, số tiền 0; nhập tên và chọn loại phù hợp trước khi lưu. Khoản mới trong danh mục chưa đồng nghĩa mọi nhân viên đã được hưởng.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khai phụ cấp khác ở đâu trong cấu hình HRM?",
+      "Tạo phụ cấp mới mặc định loại nào?"
+    ]
+  },
+  {
+    "id": "vi-8002",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao phụ cấp loại nhập tay không thấy ô Số tiền phụ cấp như loại cố định?",
+    "answerVi": "Danh mục có ba loại: Loại cố định, Loại tỷ lệ theo ngày công và Loại nhập tay. Loại cố định và tỷ lệ theo ngày công cần khai số tiền trong cấu hình; với Loại nhập tay màn ẩn ô số tiền và số cố định không phải trường bắt buộc. Kiểm tra khoản nhập riêng trong bảng lương đúng kỳ, không suy số tiền đã tự tính.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm phụ cấp nhập tay có bắt buộc cấu hình số tiền tháng không?",
+      "Ba loại phụ cấp khác nhau ở việc khai số tiền như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8003",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đổi loại phụ cấp có sẵn của hệ thống sang Loại nhập tay bị khóa, tại sao?",
+    "answerVi": "Các khoản phụ cấp mặc định của hệ thống không cho đổi tên và loại. Có thể mở khoản để cập nhật những thông tin được phép, chẳng hạn số tiền hoặc mô tả khi phù hợp. Nếu cần theo dõi một khoản nhập tay khác, tạo loại mới riêng và chọn đúng nơi áp dụng.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao không sửa tên hay loại phụ cấp mặc định được?",
+      "Có thể đổi phụ cấp mặc định thành tỷ lệ theo công không?"
+    ]
+  },
+  {
+    "id": "vi-8004",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao một số khoản trong Phụ cấp khác có nút Xóa, còn một số chỉ cho Sửa?",
+    "answerVi": "Danh sách chỉ hiện nút Xóa cho phụ cấp do người dùng thêm; khoản mặc định không được xóa theo kiểm tra nghiệp vụ. Không tự xóa rồi tạo mới để đổi tên khoản mặc định. Nếu một khoản không còn áp dụng, đối chiếu cấu hình hợp đồng và nghiệp vụ bảng lương trước khi chỉnh.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Phụ cấp có sẵn không có thùng rác có phải lỗi giao diện không?",
+      "Những khoản phụ cấp nào không được xóa khỏi danh mục?"
+    ]
+  },
+  {
+    "id": "vi-8005",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao sửa một khoản phụ cấp có ô Số ngày vi phạm cho phép, nhưng thêm khoản tùy ý thì không có?",
+    "answerVi": "Ô số ngày vi phạm cho phép gắn với khoản phụ cấp chuyên cần mặc định. Khi sửa đúng khoản này, màn mở ô để khai ngưỡng; khoản phụ cấp khác tự tạo không sử dụng cùng trường này. Không thêm ngưỡng vi phạm vào tên/mô tả rồi kỳ vọng CRM tự áp dụng phép tính.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Có thể cài số ngày vi phạm cho mọi loại phụ cấp không?",
+      "Ô ngưỡng vi phạm xuất hiện ở khoản phụ cấp nào?"
+    ]
+  },
+  {
+    "id": "vi-8006",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Mở Phụ cấp khác đang ở trang sau, chuyển sang Phụ cấp chuyên cần rồi quay lại thì có giữ trang cũ không?",
+    "answerVi": "Không theo màn cấu hình này. Khi đổi thẻ, danh sách đặt lại 20 dòng/trang và về trang đầu, đồng thời tải lại dữ liệu của thẻ đang chọn. Hãy tìm khoản ở trang mới nếu chưa thấy.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi thẻ phụ cấp có reset số trang không?",
+      "Mở lại danh sách phụ cấp khác vì sao quay về trang đầu?"
+    ]
+  },
+  {
+    "id": "vi-8007",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thiết lập mức miễn thuế phụ cấp ăn trưa mới bắt đầu đúng ngày kết thúc của mức cũ có lưu được không?",
+    "answerVi": "Không nếu bản cũ còn hiệu lực trong danh mục: bước kiểm tra khoảng áp dụng tính cả ngày đầu và cuối. Ví dụ cũ 01/01–30/06, mức mới bắt đầu 30/06 thì bị trùng ngày; bắt đầu 01/07 không chồng khoảng này. Đối chiếu ngày hiệu lực theo quyết định thật trước khi sửa. Đây là kiểm tra cấu hình phần mềm, không phải tư vấn thuế.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai mức miễn ăn trưa chạm cùng một ngày có bị trùng kỳ không?",
+      "Khoảng hiệu lực mức ăn trưa mới có được bắt đầu ngày cuối bản cũ?"
+    ]
+  },
+  {
+    "id": "vi-8008",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sửa số tiền của mức miễn thuế ăn trưa nhưng không đổi ngày, Getfly có tự báo trùng chính bản đó không?",
+    "answerVi": "Không chỉ vì trùng chính nó. Khi cập nhật khoảng hiệu lực, phép kiểm tra loại bản ghi đang sửa khỏi các bản dùng đối chiếu. Tuy nhiên một mức còn hiệu lực khác có ngày giao nhau vẫn có thể làm lưu thất bại. Cần kiểm tra các khoảng ngày và không mặc nhiên làm lại bảng lương đã chốt.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa cùng mức miễn ăn trưa có phải đổi ngày để khỏi trùng không?",
+      "Đổi tiền không đổi thời hạn có đụng kiểm tra trùng kỳ?"
+    ]
+  },
+  {
+    "id": "vi-8009",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Cài mức miễn ăn trưa áp dụng đúng một ngày, từ ngày đến ngày giống nhau có được không?",
+    "answerVi": "Không trong luồng tạo và sửa mức này. Ngày kết thúc bắt buộc phải sau ngày bắt đầu, và cần khai đủ số tiền giới hạn cùng hai ngày. Khi quy định áp dụng một ngày, liên hệ nhân sự hoặc hỗ trợ để xác nhận cách quản lý phù hợp; không tự đổi mốc nghiệp vụ để qua kiểm tra.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mức miễn thuế cơm trưa chỉ có một ngày hiệu lực có lưu được không?",
+      "Ngày bắt đầu và kết thúc trùng nhau trên cấu hình giới hạn ăn trưa có hợp lệ không?"
+    ]
+  },
+  {
+    "id": "vi-8010",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Khai mới Giảm trừ gia cảnh trong Cài đặt nhân sự có cần nhập ngày hết hiệu lực không?",
+    "answerVi": "Có. Biểu mẫu cần số tiền, ngày bắt đầu và ngày kết thúc. Ngày kết thúc phải sau ngày bắt đầu, không bằng cùng một ngày. Đây là khoảng hiệu lực của cấu hình mức giảm trừ trên phần mềm, không thay cho hồ sơ từng người phụ thuộc.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mức giảm trừ gia cảnh có được để ngày kết thúc trống không?",
+      "Ngày đầu và cuối của mức giảm trừ có thể trùng nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8011",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã xóa mức giảm trừ gia cảnh, có tìm lại để khôi phục được ở đâu?",
+    "answerVi": "Trong Cài đặt hệ thống → Nhân sự → Thuế & Bảo hiểm → Giảm trừ gia cảnh, chuyển bộ lọc sang nhóm không còn hiệu lực. Nếu có quyền và hiện nút Khôi phục, thao tác theo nhu cầu nghiệp vụ rồi đối chiếu lại danh sách đang sử dụng và khoảng ngày. Không mặc nhiên sửa những bảng lương đã chốt.",
+    "tags": [
+      "nhân sự",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tìm mức giảm trừ đã xóa trong danh mục HRM bằng cách nào?",
+      "Khôi phục bản cấu hình giảm trừ gia cảnh cũ ở màn nào?"
+    ]
+  },
+  {
+    "id": "vi-8012",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thêm Kinh nghiệm làm việc trên hồ sơ nhân sự, nhập tên công ty mà bỏ trống phòng ban vẫn báo thiếu dữ liệu là vì sao?",
+    "answerVi": "Bản ghi kinh nghiệm cần gắn nhân sự, tên công ty cũ và tên phòng ban cũ. Dù ô phòng ban không có dấu bắt buộc rõ như tên công ty ở biểu mẫu, bước kiểm tra lưu vẫn yêu cầu nội dung. Điền phòng ban đúng theo hồ sơ công tác trước đây, không dùng vị trí hiện tại thay cho thông tin lịch sử.",
+    "tags": [
+      "nhân sự",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Kinh nghiệm làm việc có bắt buộc phòng ban cũ không?",
+      "Chỉ nhập công ty cũ trong hồ sơ kinh nghiệm vì sao không lưu?"
+    ]
+  },
+  {
+    "id": "vi-8013",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Các ô công ty, phòng ban, chức vụ ở Kinh nghiệm làm việc có phải chọn từ cơ cấu tổ chức Getfly hiện tại không?",
+    "answerVi": "Không. Màn kinh nghiệm dùng ô nhập nội dung cho công ty, phòng ban và vị trí cũ, cùng mốc bắt đầu/kết thúc. Đây là lịch sử công tác của hồ sơ, không phải danh sách phòng ban hiện tại. Đừng sửa cơ cấu tổ chức chỉ để ghi tên phòng ban tại công ty trước.",
+    "tags": [
+      "nhân sự",
+      "hồ sơ nhân sự"
+    ],
+    "alternativeQuestionsVi": [
+      "Ghi công ty cũ trong kinh nghiệm có cần tạo phòng ban trên CRM trước không?",
+      "Có được nhập tên chức vụ công ty cũ bằng chữ hay phải lấy chức vụ hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-8014",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Tạo chương trình Phúc lợi nhưng không thấy ô thời gian đăng ký và thời gian dự kiến riêng, phải khai ở đâu?",
+    "answerVi": "Trong màn thêm/sửa đã đối chiếu chỉ hiện Thời gian thực hiện từ ngày đến ngày; không có ô riêng nhập thời gian đăng ký hoặc kế hoạch dự kiến. Nếu cần theo dõi thông tin bổ sung, dùng phần ghi chú theo quy trình doanh nghiệp; chưa xác minh chức năng đăng ký tham gia tự động từ chương trình.",
+    "tags": [
+      "nhân sự",
+      "phúc lợi"
+    ],
+    "alternativeQuestionsVi": [
+      "Phúc lợi có màn nhập riêng hạn đăng ký hay không?",
+      "Vì sao chỉ có thời gian thực hiện khi tạo phúc lợi?"
+    ]
+  },
+  {
+    "id": "vi-8015",
+    "moduleNameVi": "Nhân sự, tiền lương và phúc lợi",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn đối tượng áp dụng chương trình Phúc lợi có bộ lọc chức vụ theo phòng ban đang chọn không?",
+    "answerVi": "Có. Phần Áp dụng với chọn phòng ban trước, danh sách chức vụ lấy theo phòng đã chọn. Màn còn có lựa chọn giới tính Tất cả, Nam, Nữ hoặc Khác. Khi đổi phòng, rà lại chức vụ và các tiêu chí trước khi lưu; đây là dữ liệu phạm vi chương trình, không tự xác nhận cá nhân đã nhận phúc lợi.",
+    "tags": [
+      "nhân sự",
+      "phúc lợi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo phúc lợi cho một phòng thì danh sách chức vụ lấy đâu?",
+      "Có thể xem phạm vi giới tính và chức vụ của phúc lợi ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-8016",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Tích hợp HTSoft có thể khai báo bao nhiêu chi nhánh trên màn hình Getfly?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp phần mềm khác → HTSoft. Mục Danh sách chi nhánh cho thêm từng dòng và bỏ dòng, nút Thêm chi nhánh chỉ hiện khi số dòng nhỏ hơn 100. Đây là giới hạn thao tác màn hình đã kiểm tra, không phải kết luận về giới hạn tài khoản HTSoft. Kiểm tra các dòng không trống và lưu cấu hình.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft thêm chi nhánh thứ 101 trên giao diện có còn nút thêm không?",
+      "Cấu hình danh sách chi nhánh HTSoft thêm nhiều dòng đến bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-8017",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Sửa danh sách chi nhánh khi HTSoft đang kết nối thì lưu bằng nút nào?",
+    "answerVi": "Trong trạng thái đã kết nối, màn thiết lập có nút Cập nhật riêng, bên cạnh Ngắt kết nối và hai nút bật/tắt đồng bộ khách, đơn. Sau khi chỉnh danh sách chi nhánh, dùng Cập nhật để lưu; không cần mặc định ngắt kết nối rồi kết nối lại. Mở lại cấu hình để đối chiếu giá trị đã lưu.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft đang hoạt động đổi danh sách chi nhánh có nút cập nhật riêng không?",
+      "Thêm chi nhánh HTSoft xong bấm gì để lưu thay đổi khi đã kết nối?"
+    ]
+  },
+  {
+    "id": "vi-8018",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khách từ HTSoft có tên và điện thoại nhưng thiếu mã khách hàng thì Getfly có nhận hồ sơ từ lượt đồng bộ khách không?",
+    "answerVi": "Luồng chuẩn bị danh sách khách bỏ qua bản ghi không có mã khách hàng. Tên và điện thoại không thay cho mã trong bước này. Kiểm tra mã khách bên nguồn, sau đó tìm theo mã tương ứng tại Getfly để đối soát.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao khách có số điện thoại trên HTSoft vẫn không xuất hiện nếu thiếu mã khách?",
+      "Đồng bộ khách HTSoft có bắt buộc mã khách bên nguồn không?"
+    ]
+  },
+  {
+    "id": "vi-8019",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Ngày tạo khách Getfly nhập từ HTSoft lấy ngày đồng bộ hay ngày tạo hồ sơ bên nguồn?",
+    "answerVi": "Khi chuẩn bị dữ liệu tạo khách, luồng HTSoft lấy ngày tạo hồ sơ bên nguồn và chuyển sang thời điểm sử dụng của CRM. Ngày sinh cũng lấy từ trường ngày sinh nguồn. Không mặc định thời điểm nhìn thấy hồ sơ mới đồng nghĩa ngày tạo của khách; đối chiếu giá trị đã lưu thực tế.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách HTSoft tạo từ tháng trước nhưng hôm nay mới đồng bộ thì trường ngày tạo lấy bên nào?",
+      "Ngày sinh và ngày tạo khách khi nhập HTSoft có lấy từ cùng một trường không?"
+    ]
+  },
+  {
+    "id": "vi-8020",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Khách từ lượt đồng bộ HTSoft có tự sao chép tên, email và điện thoại hồ sơ sang liên hệ chính không?",
+    "answerVi": "Dữ liệu chuẩn bị lưu tên, email và điện thoại ở hồ sơ khách, đồng thời chuẩn bị một liên hệ chính với các ô tên, email và điện thoại không điền từ hồ sơ. Không tự kết luận liên hệ chính đã có đủ dữ liệu vì hồ sơ khách có đủ; kiểm tra riêng hai phần sau khi nhận.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft khách có email nhưng mục Liên hệ chính trống là vì sao?",
+      "Getfly đồng bộ HTSoft có copy thông tin khách xuống liên hệ chính luôn không?"
+    ]
+  },
+  {
+    "id": "vi-8021",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn HTSoft có số điện thoại người mua nhưng thiếu mã hoặc định danh khách bên nguồn có được đưa vào danh sách tạo đơn không?",
+    "answerVi": "Bước chuẩn bị đơn yêu cầu cả mã khách và định danh khách từ HTSoft; nếu thiếu một trong hai, đơn bị bỏ qua ở bước này. Số điện thoại người mua không thay thế điều kiện đó. Đối chiếu hồ sơ khách liên kết trong đơn nguồn trước khi kiểm tra lại.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft thiếu mã khách hoặc mã định danh khách thì có nhận đơn bán không?",
+      "Sao một đơn HTSoft có người mua nhưng vẫn không lên CRM do thiếu liên kết khách?"
+    ]
+  },
+  {
+    "id": "vi-8022",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nếu nhận đơn HTSoft mà mã khách chưa có trong Getfly, có cần đồng bộ khách thủ công trước mọi lần không?",
+    "answerVi": "Không nhất thiết. Luồng chuẩn bị đơn tìm khách theo mã; nếu không tìm thấy, lấy hồ sơ khách tương ứng từ HTSoft và có thể tạo khách mới trước khi lập đơn. Nếu hồ sơ nguồn không tìm thấy thì bỏ qua đơn. Kiểm tra khách nguồn và mã CRM trước khi quyết định nhập lại.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft nhận cùng lúc đơn và hồ sơ khách mới được không?",
+      "Đơn HTSoft không có khách tương ứng trong Getfly thì hệ thống xử lý hồ sơ khách thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8023",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn bán HTSoft được giao nhân viên Getfly theo tên người bán hay theo số điện thoại nhân viên nguồn?",
+    "answerVi": "Luồng chuẩn bị đơn dùng số điện thoại người phụ trách từ HTSoft để đối chiếu danh sách số di động của người dùng Getfly; nếu không khớp, dữ liệu giao người thực hiện ở bước này không có giá trị. Đối chiếu số di động của đúng nhân viên, không chỉ tên trùng nhau; xác nhận người phụ trách đã lưu trên đơn.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn HTSoft sai nhân viên phụ trách thì kiểm tra tên hay điện thoại?",
+      "Getfly nhận người thực hiện đơn HTSoft theo mã hay số di động?"
+    ]
+  },
+  {
+    "id": "vi-8024",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phương thức thanh toán của đơn HTSoft được ghép với phương thức Getfly theo trường nào?",
+    "answerVi": "Luồng chuẩn bị đơn lập danh sách phương thức Getfly theo tên đã chuẩn hóa, rồi dò tên phương thức từ HTSoft. Không tìm thấy thì dữ liệu phương thức ở bước này để trống. Kiểm tra danh mục phương thức Getfly và tên tương ứng bên nguồn, không suy từ phương thức sang đã thu tiền.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft tên phương thức thanh toán khác Getfly thì có tự khớp theo mã không?",
+      "Đơn HTSoft thiếu cách thanh toán trong CRM nên kiểm tra danh mục nào?"
+    ]
+  },
+  {
+    "id": "vi-8025",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi nhập đơn HTSoft, địa chỉ trên đơn và số điện thoại khách đều lấy từ hồ sơ khách Getfly không?",
+    "answerVi": "Không. Bước chuẩn bị đơn lấy tên, mã, điện thoại và email của hồ sơ khách Getfly đã liên kết, còn địa chỉ lấy từ chính dữ liệu đơn HTSoft. Nếu địa chỉ trên đơn khác hồ sơ, đối chiếu cả hai bản ghi; không mặc định đó là lỗi đồng bộ khách.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn HTSoft ghi địa chỉ khác khách nhưng email lại theo Getfly là sao?",
+      "HTSoft nhập đơn lấy địa chỉ giao dịch nguồn hay địa chỉ hồ sơ khách CRM?"
+    ]
+  },
+  {
+    "id": "vi-8026",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn HTSoft có hàng chưa có trong Getfly, hệ thống tìm sản phẩm theo mã hay tên?",
+    "answerVi": "Luồng chuẩn bị đơn đối chiếu mã hàng đã chuẩn hóa với danh mục Getfly. Nếu chưa khớp, lấy thông tin sản phẩm từ HTSoft để có thể tạo mới và liên kết dòng hàng. Nếu không tìm được hàng nguồn, dòng đó không được chuẩn bị theo luồng bình thường. Hãy so số dòng, mã hàng và kết quả xử lý thay vì mặc định đơn nhận đủ.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft đồng bộ danh mục khi nhận đơn dùng item code hay tên?",
+      "Nhận đơn HTSoft có sản phẩm chưa tạo trong CRM thì có tự bổ sung không?"
+    ]
+  },
+  {
+    "id": "vi-8027",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Sản phẩm mới tạo trong lúc nhận đơn HTSoft được điền giá bán lẻ, giá sỉ và giá vốn từ đâu?",
+    "answerVi": "Bước chuẩn bị sản phẩm lấy lần lượt giá bán lẻ, giá bán buôn và giá vốn từ hồ sơ hàng HTSoft vào các trường tương ứng của Getfly. Nếu tìm được đơn vị tính Getfly theo tên nguồn thì liên kết đơn vị đó. Không lấy đơn giá dòng bán thay cho tất cả giá trong danh mục sản phẩm.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "Sản phẩm HTSoft tự tạo có giá vốn theo giá bán trên đơn không?",
+      "Getfly nhận ba mức giá danh mục và đơn vị tính từ hồ sơ hàng HTSoft thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8028",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "Dòng bán có thuế suất và chiết khấu trong HTSoft được chuẩn bị sang Getfly những giá trị nào?",
+    "answerVi": "Bước chuẩn bị dòng lấy số lượng và đơn giá bên nguồn, tỷ lệ thuế, tỷ lệ giảm và khoản giảm tiền riêng, kèm tên đơn vị tính và ghi chú. Không mặc định lấy tổng tiền thuế của đơn gán cho thuế từng dòng. Đối chiếu giá trị đã lưu sau khi CRM tính đơn; không suy từ dữ liệu đầu vào rằng tổng cuối chắc chắn giống nguồn.",
+    "tags": [
+      "HTSoft",
+      "tích hợp phần mềm khác",
+      "đồng bộ"
+    ],
+    "alternativeQuestionsVi": [
+      "HTSoft có gửi tỷ lệ thuế và chiết khấu từng dòng hay chỉ tổng đơn?",
+      "Đối soát đơn HTSoft có giảm giá sản phẩm thì kiểm tra cột nào?"
+    ]
+  },
+  {
+    "id": "vi-8029",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi sửa tên Nguồn khách hàng, có phải nhập tay mã nguồn mới không?",
+    "answerVi": "Không. Ô mã nguồn không cho nhập trực tiếp; khi đổi tên, màn cài đặt tự đề xuất lại mã từ tên chữ thường, bỏ dấu và chuyển khoảng trắng thành dấu gạch dưới. Kiểm tra mã sinh ra trước khi cập nhật, nhất là khi nguồn mới có tên gần giống nguồn đang dùng.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tên nguồn khách hàng có cần tự gõ mã nguồn?",
+      "Vì sao mã nguồn khách hàng đổi theo tên vừa sửa?"
+    ]
+  },
+  {
+    "id": "vi-8030",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Mã tự sinh của Nguồn khách hàng và Nguồn đơn hàng có cùng cách xử lý chữ hoa không?",
+    "answerVi": "Không hoàn toàn. Màn Nguồn khách hàng chuyển tên thành chữ thường trước khi bỏ dấu và tạo mã; màn Nguồn đơn hàng tạo mã từ tên nhập mà không có bước chuyển chữ thường tương ứng. Đây là khác biệt cách điền mã trên form, không khẳng định quy tắc so trùng ở máy chủ giống nhau.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập tên viết hoa ở nguồn đơn và nguồn khách thì mã tạo sẵn có giống nhau?",
+      "Hai danh mục nguồn CRM xử lý chữ hoa ở mã tự động khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8031",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tìm một nguồn khách hàng con thấy nó xuất hiện như mục cấp đầu, có phải nguồn đã bị chuyển cha không?",
+    "answerVi": "Chưa thể kết luận. Màn nguồn dựng cây từ các kết quả trả về; nguồn có cha không nằm trong kết quả hiện tại sẽ được đưa lên ngoài cùng để hiển thị. Bỏ từ khóa lọc, nhấn Enter và mở lại cây hoặc kiểm tra mục Nguồn cha trong form trước khi kết luận cấu trúc đã thay đổi.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc nguồn con thấy mất nguồn cha thì có phải bị tách nhóm thật?",
+      "Tìm kiếm nguồn khách hàng khiến mục con hiện riêng, dữ liệu cha có bị mất không?"
+    ]
+  },
+  {
+    "id": "vi-8032",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Từ danh sách nguồn khách hàng Đang dùng chuyển sang Đã xóa có giữ từ khóa đã tìm không?",
+    "answerVi": "Có, nếu từ khóa đã được tìm và chưa xóa. Khi đổi tình trạng Đang dùng hoặc Đã xóa, màn tải lại theo từ khóa lưu trước đó. Muốn tìm toàn bộ nguồn đã xóa, xóa nội dung tìm kiếm rồi nhấn Enter để tải lại.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Chuyển thẻ nguồn khách đã xóa mà vẫn ít kết quả vì sao?",
+      "Bộ lọc nguồn khách có giữ từ khóa khi đổi tình trạng sử dụng?"
+    ]
+  },
+  {
+    "id": "vi-8033",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Kéo nguồn khách hàng cấp đầu sang vị trí khác có chuyển cả nhánh con hay làm các nguồn con thành cấp đầu?",
+    "answerVi": "Kéo trên màn danh mục dùng để đổi thứ tự các nhánh hiển thị. Cây vẫn giữ các nguồn con thuộc nhánh đã kéo; thao tác gửi thứ tự theo nhánh gồm cha rồi các con. Muốn đổi quan hệ cha con, mở sửa nguồn và chọn Nguồn cha phù hợp, không dùng kéo thứ tự.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Sắp xếp nguồn khách bằng kéo thả có tách nguồn con khỏi cha không?",
+      "Kéo một nhóm nguồn cấp đầu có mang theo nhánh nguồn bên dưới?"
+    ]
+  },
+  {
+    "id": "vi-8034",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Có kéo trực tiếp mỗi nguồn khách hàng con sang nhánh khác trên bảng danh mục không?",
+    "answerVi": "Màn đã đối chiếu chỉ đặt thao tác kéo thả ở các dòng cấp ngoài cùng của cây đang hiển thị. Các dòng con dùng mở/thu nhánh và thao tác sửa; muốn đổi nguồn cha dùng form sửa. Nên bỏ từ khóa tìm trước khi sắp xếp.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn con trong bảng nguồn khách có tự do kéo qua nguồn cha khác không?",
+      "Muốn đổi vị trí trong cây của một nguồn con thì kéo hay sửa nguồn cha?"
+    ]
+  },
+  {
+    "id": "vi-8035",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thu một nhóm khách hàng rồi mở lại, vì sao các nhánh cháu trước đó không tự mở lại?",
+    "answerVi": "Màn nhóm khách đặt lại trạng thái mở của tất cả nhánh con khi người dùng đổi trạng thái thu/mở của nhóm cha. Mở lại cha chỉ cho xem các tầng trực tiếp, cần mở tiếp các nhóm con để thấy tầng sâu hơn; đây là thay đổi hiển thị, không xóa nhóm.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Đóng mở nhóm khách làm cây cháu thu hết có phải mất nhóm con không?",
+      "Vì sao trạng thái mở các nhóm cấp sâu không giữ khi thu nhóm cha?"
+    ]
+  },
+  {
+    "id": "vi-8036",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số ở cột đầu bảng Nguồn khách hàng có phải số thứ tự xếp nguồn như bảng Nguồn đơn hàng không?",
+    "answerVi": "Không. Bảng Nguồn khách hàng hiển thị mã định danh của từng nguồn ở cột đầu; bảng Nguồn đơn hàng hiển thị số thứ tự dòng trong danh sách. Sau khi đổi trật tự, cột đầu của bảng nguồn khách có thể không tăng dần, không phải lỗi thứ tự.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột số đầu bảng nguồn khách sao không tăng đều sau kéo thả?",
+      "Chỉ số đầu dòng của nguồn khách và nguồn đơn có cùng ý nghĩa không?"
+    ]
+  },
+  {
+    "id": "vi-8037",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Danh mục Nguồn đơn hàng có chọn nguồn cha và nhóm nguồn con như Nguồn khách hàng không?",
+    "answerVi": "Không trên màn cài đặt đã đối chiếu. Nguồn đơn hàng có tên và mã tự sinh, hiển thị danh sách phẳng để sắp xếp. Nguồn khách hàng có thêm lựa chọn nguồn cha và cây phân cấp. Hai danh mục phục vụ hai đối tượng khác nhau.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có tạo nguồn đơn hàng cấp con giống danh mục nguồn khách không?",
+      "Nguồn đơn hàng có cây danh mục nhiều cấp không?"
+    ]
+  },
+  {
+    "id": "vi-8038",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi tạo mối quan hệ khách hàng mới, số ngày ưu tiên chăm sóc được điền sẵn là bao nhiêu?",
+    "answerVi": "Form mới đặt sẵn 30 ngày. Đây là giá trị ban đầu để người quản trị điều chỉnh theo nhóm cần chăm sóc, không phải tất cả mối quan hệ buộc dùng 30 ngày. Kiểm tra lại số ngày và tên trước khi lưu.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Mặc định chu kỳ nhắc chăm sóc cho mối quan hệ mới là 30 ngày đúng không?",
+      "Mở thêm mối quan hệ mới thấy số 30 là ngày gì?"
+    ]
+  },
+  {
+    "id": "vi-8039",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi màu mối quan hệ khách hàng ngay trên bảng có phải mở form chỉnh toàn bộ thông tin không?",
+    "answerVi": "Không. Ở danh sách Đang dùng, có thể chọn màu hiển thị trực tiếp trên dòng. Thao tác cập nhật bộ màu và tải lại danh sách, không cần mở form sửa tên hoặc số ngày chăm sóc. Ở nhóm Đã xóa, nút màu không ở chế độ chỉnh sửa.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Có sửa màu quan hệ khách hàng trực tiếp trong bảng danh mục không?",
+      "Màu mối quan hệ đã xóa có chỉnh trực tiếp như đang dùng không?"
+    ]
+  },
+  {
+    "id": "vi-8040",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Công thức tính",
+    "questionVi": "Khách không có mối quan hệ hoặc mối quan hệ đã ngừng dùng có lọt bộ lọc nhắc chăm sóc theo mối quan hệ không?",
+    "answerVi": "Không theo bộ lọc này. Hệ thống trước hết lấy các mối quan hệ còn hiệu lực và có số ngày nhắc lớn hơn 0, sau đó kiểm tra khách thuộc các mối quan hệ đó và lần hoạt động cuối. Khách không có quan hệ phù hợp không được đưa vào kết quả chỉ vì lâu chưa tương tác. Kiểm tra mối quan hệ hiện tại của hồ sơ.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách bỏ trống mối quan hệ thì bộ lọc nhắc chăm sóc theo quan hệ có tính không?",
+      "Danh mục mối quan hệ đã xóa còn tham gia nhắc khách lâu không hoạt động không?"
+    ]
+  },
+  {
+    "id": "vi-8041",
+    "moduleNameVi": "Hồ sơ khách hàng, dữ liệu cấu hình và quản trị biểu mẫu",
+    "questionType": "Cài đặt",
+    "questionVi": "Đổi thứ tự danh mục mối quan hệ khách hàng bằng kéo thả có phải lưu riêng thứ tự từng mục không?",
+    "answerVi": "Không cần sửa từng mục. Khi thả hợp lệ, màn cài đặt tính thứ tự của danh sách đang hiển thị từ 1 rồi gửi cập nhật chung và tải lại khi thành công. Nên bỏ lọc trước khi sắp xếp, vì thao tác dựa trên các mục trong danh sách đang mở.",
+    "tags": [
+      "danh mục",
+      "cài đặt",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Kéo mối quan hệ trong bảng cài đặt có lưu luôn thứ tự không?",
+      "Cần chỉnh từng số thứ tự quan hệ hay kéo thả cả danh sách?"
+    ]
+  },
+  {
+    "id": "vi-8042",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bộ lọc chiến dịch ở tab Cơ hội của hồ sơ khách hàng có liệt kê mọi chiến dịch CRM không?",
+    "answerVi": "Tab Cơ hội tải danh sách chiến dịch theo hồ sơ khách đang mở. Bộ lọc này phục vụ tra các cơ hội liên quan khách đó, không phải danh mục toàn hệ thống dùng khi tạo chiến dịch mới. Nếu cần chiến dịch khác, mở danh sách chiến dịch theo quyền hoặc dùng màn tạo cơ hội.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "co-hoi"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao dropdown chiến dịch trong tab Cơ hội của khách không đủ chiến dịch?",
+      "Tab lịch sử cơ hội theo khách chọn từ danh sách chiến dịch nào?"
+    ]
+  },
+  {
+    "id": "vi-8043",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong tab Cơ hội của hồ sơ khách, xóa bộ lọc chiến dịch có chuyển sang xem cơ hội của tất cả khách hàng không?",
+    "answerVi": "Không. Khi bỏ chọn chiến dịch, tab chỉ bỏ điều kiện chiến dịch, vẫn giữ khách hàng đang mở. Khi đổi chiến dịch, bảng về trang đầu. Đây là cách xem mọi cơ hội truy xuất được của riêng hồ sơ đó.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "co-hoi"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ lọc chiến dịch ở tab Cơ hội có làm mất bộ lọc theo hồ sơ khách không?",
+      "Đổi chiến dịch ở tab Cơ hội của khách có giữ trang hiện tại không?"
+    ]
+  },
+  {
+    "id": "vi-8044",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Trong bảng Cơ hội của hồ sơ khách hàng, cột Nguồn lấy nguồn của cơ hội hay nguồn chung của khách?",
+    "answerVi": "Cột Nguồn hiển thị nguồn ghi trên chính cơ hội. Đây không phải cột Nguồn khách hàng trên hồ sơ. Khi báo cáo nguồn khách và nguồn tạo cơ hội chênh nhau, đối soát hai thông tin riêng, chẳng hạn khách cũ đăng ký qua một kênh mới có thể có nguồn cơ hội khác nguồn hồ sơ.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "nguon"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn cạnh trạng thái cơ hội tại hồ sơ khách lấy của đối tượng nào?",
+      "Đối soát nguồn khách hàng với nguồn ghi trên dòng cơ hội như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8045",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong danh sách cơ hội ở hồ sơ khách, ngày ở dưới tên người phụ trách là ngày nhận cơ hội hay ngày tạo?",
+    "answerVi": "Nhãn ngày dưới tên người phụ trách hiển thị ngày tạo cơ hội, không phải ngày người đó nhận hoặc ngày được giao lại. Để đối soát thời gian tiếp nhận, dùng chi tiết cơ hội và lịch sử xử lý.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "co-hoi"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày tạo bên dưới người nhận cơ hội trên hồ sơ khách có phải ngày phân công?",
+      "Cột người phụ trách cơ hội kèm ngày nào?"
+    ]
+  },
+  {
+    "id": "vi-8046",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tại sao một dòng Cơ hội có xác suất, doanh thu dự kiến và trạng thái riêng dù đang ở bước hành trình nhất định?",
+    "answerVi": "Bảng hiển thị xác suất, giá trị dự kiến, bước hành trình và kết quả hiện tại bằng các thông tin riêng của cơ hội. Doanh thu dự kiến là số giá trị trên cơ hội, không phải tiền khách đã thanh toán hay tổng kết đơn bán. Đọc trạng thái Thành công/Thất bại/Đang thực hiện/Hủy riêng với bước hành trình.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "co-hoi"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu dự kiến trong tab Cơ hội hồ sơ khách có phải doanh thu đơn đã thu?",
+      "Bước hành trình có thay cho cột trạng thái kết quả trong bảng cơ hội không?"
+    ]
+  },
+  {
+    "id": "vi-8047",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tạo thêm cơ hội cho khách thành công nhưng vẫn không thấy dòng mới trong tab Cơ hội, cần kiểm tra gì?",
+    "answerVi": "Sau khi thêm, tab tải lại theo trang hiện tại và chiến dịch đã áp dụng trước đó, không tự chuyển sang chiến dịch của cơ hội mới. Kiểm tra bộ lọc đang chọn, chuyển về Tất cả hoặc chiến dịch chứa cơ hội rồi tra lại. Không tạo lặp ngay vì có thể cơ hội đã lưu đúng.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "co-hoi"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm cơ hội từ tab khách xong không thấy ở chiến dịch đang lọc vì sao?",
+      "Tab Cơ hội sau tạo mới có tự chuyển về trang đầu của tất cả chiến dịch không?"
+    ]
+  },
+  {
+    "id": "vi-8048",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tab Sản phẩm của hồ sơ khách phân biệt Sản phẩm đã mua và Sản phẩm cung cấp như thế nào?",
+    "answerVi": "Sản phẩm đã mua lấy từ đơn bán cho khách đang mở; Sản phẩm cung cấp lấy từ đơn mua với đối tác đó. Hai bảng có bộ lọc, phân trang riêng. Đừng dùng bảng cung cấp như doanh số bán cho khách.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Sản phẩm cung cấp ở hồ sơ khách là hàng mình mua hay mình bán?",
+      "Khách đồng thời là nhà cung cấp thì xem lịch sử sản phẩm ở hai bảng nào?"
+    ]
+  },
+  {
+    "id": "vi-8049",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lịch sử sản phẩm của khách có thể còn hiện mã đã xóa khỏi danh mục không?",
+    "answerVi": "Có thể. Hai bảng lịch sử sản phẩm truy xuất cả mã danh mục còn hiệu lực và đã xóa, miễn thỏa quan hệ chứng từ của khách. Mã hiện trong lịch sử không chứng minh còn được phép chọn ở đơn mới.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Mã sản phẩm đã xóa sao vẫn còn trong Sản phẩm đã mua của khách?",
+      "Lịch sử mua hàng có loại bỏ hết mã đã xóa không?"
+    ]
+  },
+  {
+    "id": "vi-8050",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Công thức tính",
+    "questionVi": "Lọc tháng 7 trong Sản phẩm đã mua của hồ sơ khách, số lượng và tổng tiền có chắc chỉ tính đơn trong tháng 7 không?",
+    "answerVi": "Không nên mặc định. Khoảng ngày được dùng để chọn các mã có giao dịch trong khoảng; số lượng và tổng tiền trên dòng lại tổng hợp theo khách và mã từ dòng đơn, không dùng cùng bộ lọc ngày trong bộ tính khảo sát. Ví dụ mã A có giao dịch trong tháng 7 và tháng 6, số tổng có thể gồm cả hai. Dùng báo cáo sản phẩm theo kỳ để đối soát số tháng.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc ngày trong tab Sản phẩm hồ sơ khách có lọc cả số tổng trên dòng không?",
+      "Số lượng sản phẩm của khách sau lọc tháng vẫn cao, phải kiểm tra nguồn nào?"
+    ]
+  },
+  {
+    "id": "vi-8051",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Đơn hàng ở Sản phẩm đã mua sau khi lọc ngày có chắc chỉ liệt kê đơn trong kỳ không?",
+    "answerVi": "Không. Danh sách mã lấy theo điều kiện ngày đã chọn, nhưng các liên kết đơn trên dòng được nạp riêng theo khách và các mã của trang, không chuyển khoảng ngày đó. Có thể thấy liên kết ngoài kỳ. Mở chứng từ kiểm tra ngày đơn trước khi đối chiếu.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "san-pham"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc tháng ở tab Sản phẩm của khách mà mã đơn cũ vẫn xuất hiện vì sao?",
+      "Liên kết đơn hàng cạnh dòng sản phẩm có cùng lọc ngày với danh sách mã không?"
+    ]
+  },
+  {
+    "id": "vi-8052",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số tổng đơn và tổng tiền ở tab Đơn mua hoặc Đơn bán của hồ sơ khách có thay đổi khi chuyển sang trang 2 không?",
+    "answerVi": "Các tổng được truy xuất riêng theo khách và trạng thái đã áp dụng, không giới hạn trang. Đổi trang chỉ tải dòng đơn của trang mới, không phải tính lại số tổng cho riêng 10 dòng. Đổi trạng thái mới tải lại cả danh sách và tổng.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng tiền dưới tab Đơn hàng của hồ sơ khách tính cả các trang không?",
+      "Số tổng đơn trên hồ sơ khách khác số dòng trang đang xem có phải lỗi không?"
+    ]
+  },
+  {
+    "id": "vi-8053",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong tab Đơn bán của khách, lọc Hoàn thành khác Đã giao hàng như thế nào?",
+    "answerVi": "Hai lựa chọn không hoàn toàn giống nhau. Cả hai có thể cùng dựa trên nhóm trạng thái giao hàng, nhưng chọn Hoàn thành bổ sung điều kiện đã thanh toán đủ; chỉ chọn Đã giao hàng không thêm điều kiện đó. Vì vậy giao hàng xong còn phải thu có thể không xuất hiện ở Hoàn thành.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Giao hàng xong còn nợ tiền có thể hiện trong Đã giao hàng nhưng không Hoàn thành tại hồ sơ khách?",
+      "Lọc Hoàn thành ở tab Đơn bán của khách có kèm điều kiện thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-8054",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn cả Chờ duyệt và Hoàn thành trong tab Đơn bán của khách, vì sao số Chờ duyệt có thể thấp hơn khi chọn riêng?",
+    "answerVi": "Khi chọn bất kỳ nhóm Hoàn thành, bộ lọc còn gửi điều kiện đã thanh toán đủ cho lần tra cứu chung, bên cạnh tập trạng thái được chọn. Không nên cộng số của từng lần lọc riêng rồi mặc định bằng số khi chọn chung. Để đối soát nhóm chờ duyệt, bỏ Hoàn thành và kiểm tra lại.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "don-hang"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc nhiều trạng thái đơn trên hồ sơ khách có thể gộp thêm điều kiện thanh toán không?",
+      "Chọn Hoàn thành cùng trạng thái khác có thay phạm vi kết quả cả danh sách không?"
+    ]
+  },
+  {
+    "id": "vi-8055",
+    "moduleNameVi": "Khách hàng và cơ hội",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm Dừng Automation trong tab của hồ sơ khách có tắt quy trình cho mọi khách khác không?",
+    "answerVi": "Thao tác ở tab này có phạm vi hồ sơ khách đang mở, dùng cho áp dụng hoặc dừng Automation trên chính khách đó. Không giống nút bật/tắt thiết lập quy trình toàn hệ thống. Đọc trạng thái đối tượng sau thao tác; việc dừng không bảo đảm hoàn tác mọi hành động đã phát sinh.",
+    "tags": [
+      "khach-hang",
+      "lich-su-khach",
+      "automation"
+    ],
+    "alternativeQuestionsVi": [
+      "Dừng Automation của một khách khác tắt quy trình chung như thế nào?",
+      "Tab Automation hồ sơ khách chỉ áp dụng hoặc dừng cho khách đang xem đúng không?"
+    ]
+  },
+  {
+    "id": "vi-8056",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bộ lọc Đến kỳ thanh toán trên danh sách Hợp đồng có tìm mọi kỳ cọc hoặc kỳ thu đã đến ngày chưa?",
+    "answerVi": "Không. Bộ lọc có nhãn này trên danh sách hợp đồng đang xét lấy hợp đồng đã duyệt có ngày hết hiệu lực đã đến, không xét lịch từng kỳ cọc hay giao dịch đã thu. Muốn rà cọc và kỳ thu, mở lịch kỳ thanh toán liên quan; không dùng bộ lọc này làm danh sách các khoản phải thu đến hạn.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao chọn Đến kỳ thanh toán của hợp đồng mà kỳ cọc tháng này không xuất hiện?",
+      "Trạng thái Đến kỳ thanh toán lọc hạn hợp đồng hay đến hạn từng đợt trả tiền?"
+    ]
+  },
+  {
+    "id": "vi-8057",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn tìm các hợp đồng sẽ hết hạn trong hai tuần tới phải chọn điều kiện nào?",
+    "answerVi": "Trong bộ lọc hợp đồng, chọn Sắp hết hạn, điền 2 và chọn tuần. Phạm vi xét ngày hết hiệu lực sau thời điểm hiện tại và đến mốc tương lai tính theo thời lượng chọn. Có thể chọn ngày, tuần hoặc tháng. Đối chiếu thêm trạng thái duyệt nếu chỉ muốn hợp đồng đã duyệt.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Lọc hợp đồng sắp hết hạn trong 14 ngày hoặc 2 tuần thế nào?",
+      "Sắp hết hạn hợp đồng có chọn riêng khoảng ngày tuần tháng không?"
+    ]
+  },
+  {
+    "id": "vi-8058",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Lọc hợp đồng Sắp hết hạn có tự loại hợp đồng chưa duyệt không?",
+    "answerVi": "Điều kiện Sắp hết hạn đang xét chỉ đặt khoảng ngày hết hiệu lực, không tự thêm điều kiện đã duyệt. Vì vậy nếu muốn chỉ rà hợp đồng đã duyệt, phải chọn thêm phạm vi trạng thái phù hợp. Không coi mỗi dòng sắp hết hạn là hợp đồng đã được duyệt.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao Hợp đồng chờ duyệt có thể có trong kết quả sắp hết hạn?",
+      "Lọc ngày sắp hết hạn có phải tự kết hợp trạng thái đã duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-8059",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn tìm hợp đồng hết hạn tháng 6 của một năm cụ thể mà không lọc ngày ký thì làm sao?",
+    "answerVi": "Dùng các ô ngày, tháng, năm hết hạn trong bộ lọc nâng cao. Chọn tháng 6 và năm cần tìm; có thể bỏ ngày nếu muốn cả tháng. Khoảng ngày ở thanh lọc trên dùng ngày hợp đồng, là tiêu chí độc lập, nên cần bỏ nếu không muốn giới hạn theo ngày hợp đồng.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Có lọc hết hạn theo tháng năm riêng với khoảng ngày hợp đồng không?",
+      "Lọc ngày hết hạn tháng 6 mà hợp đồng ký tháng 4 có cần đưa tháng 4 vào bộ chọn ngày ký không?"
+    ]
+  },
+  {
+    "id": "vi-8060",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn ngày hết hạn là 31, đổi tháng lọc sang tháng 2 thì sao ô ngày trống?",
+    "answerVi": "Số ngày được cập nhật theo tháng/năm hết hạn đang chọn. Nếu ngày cũ vượt số ngày hợp lệ của tháng mới, giao diện xóa lựa chọn ngày. Chọn một ngày hợp lệ khác hoặc để trống nếu muốn tìm mọi ngày của tháng.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tháng lọc kỳ hết hạn khiến mất ngày 31 vì sao?",
+      "Bộ lọc ngày hết hạn có tự cập nhật theo tháng năm không?"
+    ]
+  },
+  {
+    "id": "vi-8061",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn loại khách trả tiền trong danh sách hợp đồng có phải chỉ xem hợp đồng đã thu tiền không?",
+    "answerVi": "Không. Bộ lọc dựa giá trị thanh toán ghi trên hợp đồng lớn hơn 0. Nhóm miễn phí xét giá trị bằng 0 hoặc không có. Một hợp đồng có giá trị dương nhưng chưa phát sinh thu vẫn có thể thuộc nhóm khách trả tiền. Đối chiếu số thu trên đơn liên quan riêng.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách chưa trả đồng nào mà hợp đồng nằm nhóm Khách trả tiền có đúng không?",
+      "Loại khách miễn phí của hợp đồng dựa vào giá hợp đồng hay tiền đã thu?"
+    ]
+  },
+  {
+    "id": "vi-8062",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Hợp đồng bán đã duyệt nhưng ngày có hiệu lực tuần sau, có chắc chưa nằm ở tab Đang thực hiện không?",
+    "answerVi": "Không nên dùng tab này làm bằng chứng đã bắt đầu hiệu lực. Điều kiện Đang thực hiện đang xét yêu cầu đã duyệt và ngày hết hiệu lực chưa qua, không so ngày bắt đầu. Vì vậy hãy mở hợp đồng để kiểm tra cả ngày hiệu lực thực tế và lịch sử duyệt.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao hợp đồng được duyệt trước ngày hiệu lực đã thấy ở tab Đang thực hiện?",
+      "Tab Đang thực hiện có kiểm tra ngày bắt đầu hiệu lực đã đến không?"
+    ]
+  },
+  {
+    "id": "vi-8063",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Tab Đã kết thúc của hợp đồng bán có phải chỉ những hợp đồng đặt trạng thái Hoàn thành không?",
+    "answerVi": "Không. Tab này lọc các hợp đồng đã duyệt, đã gia hạn hoặc hoàn thành có ngày hết hiệu lực đã qua. Đây là nhóm theo ngày hết hạn kết hợp trạng thái, không đồng nhất trạng thái Hoàn thành hoặc Đã hủy. Kiểm tra trạng thái hiển thị từng dòng.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Một hợp đồng đã gia hạn của tháng trước còn nằm tab Đã kết thúc không?",
+      "Đã kết thúc và Hoàn thành trong danh sách hợp đồng có cùng điều kiện không?"
+    ]
+  },
+  {
+    "id": "vi-8064",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tab Tự động gia hạn lần 1 có tính tất cả hợp đồng đang bật tự gia hạn không?",
+    "answerVi": "Không. Tab danh sách này lọc theo số lần gia hạn bằng một, không chỉ dựa công tắc bật tự gia hạn. Hợp đồng mới bật nhưng chưa ghi một lần gia hạn không mặc định thuộc tab đó; kiểm tra cấu hình cùng lịch sử của hợp đồng.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng bật tự gia hạn nhưng chưa vào tab Tự động gia hạn lần 1 vì sao?",
+      "Tab Tự động gia hạn lần 1 đọc số lần hay cài đặt gia hạn?"
+    ]
+  },
+  {
+    "id": "vi-8065",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao hợp đồng đã gia hạn còn ngày hết hạn cũ trong tương lai mà cột Số ngày còn lại lại bằng 0?",
+    "answerVi": "Màn danh sách chủ động hiển thị 0 cho hợp đồng đã gia hạn, thay vì số chênh lệch ngày hết hạn như các trạng thái khác. Hãy mở hợp đồng mới hoặc bản gia hạn liên quan để kiểm tra thời hạn tiếp theo. Không kết luận đã đến ngày hết hạn chỉ từ số 0.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã gia hạn nhưng cột số ngày còn lại bằng 0 có bình thường không?",
+      "Cột Số ngày còn lại có luôn bằng ngày hết hạn trừ hôm nay không?"
+    ]
+  },
+  {
+    "id": "vi-8066",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Hợp đồng bán trị giá 10 triệu, có đơn đã duyệt 3 triệu và đơn chờ duyệt 2 triệu, số giá trị đơn liên quan trên bảng hợp đồng là bao nhiêu?",
+    "answerVi": "Với hai đơn hợp lệ và chỉ khác trạng thái như ví dụ, cột giá trị đơn cộng 3 triệu. Cách tính của bảng lấy đơn đã duyệt, đang giao hoặc hoàn thành; không cộng đơn chờ duyệt. Giá trị hợp đồng 10 triệu là cột riêng, không phải tổng các đơn đã tạo.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Cột giá trị đơn liên quan của hợp đồng có cộng đơn chờ duyệt không?",
+      "Vì sao mới tạo đơn từ hợp đồng mà tổng giá trị đơn chưa tăng?"
+    ]
+  },
+  {
+    "id": "vi-8067",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Công thức tính",
+    "questionVi": "Hợp đồng 10 triệu, hai đơn đã duyệt lần lượt 3 triệu và 2 triệu, đã thu 1 triệu thì cột Công nợ của hợp đồng hiện bao nhiêu?",
+    "answerVi": "Nếu cả hai đơn đủ điều kiện và tổng tiền đã thu trên chúng là 1 triệu, cột Công nợ cộng chênh lệch của từng đơn, tức 5 triệu trừ 1 triệu bằng 4 triệu. Không lấy 10 triệu trừ 1 triệu, vì phần giá trị hợp đồng chưa chuyển thành đơn không phải công nợ đơn trong cột này.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Công nợ trên danh sách hợp đồng lấy tổng hợp đồng hay tổng đơn đã ghi nhận?",
+      "Hợp đồng còn 5 triệu chưa lập đơn có cộng vào cột Công nợ của bảng không?"
+    ]
+  },
+  {
+    "id": "vi-8068",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Cột Đã thực hiện trên danh sách hợp đồng có tự bằng số tiền đã thanh toán trên các đơn gắn hợp đồng không?",
+    "answerVi": "Không. Đã thực hiện là một giá trị riêng trên hợp đồng có ô nhập trên biểu mẫu; bảng đọc giá trị đó thành số, khác cột Đã trả lấy từ tổng tiền trên các đơn đủ điều kiện. Kiểm tra nội dung hợp đồng và các đơn liên quan trước khi so hai cột.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã thực hiện và Đã trả trên hợp đồng có dùng chung nguồn tiền không?",
+      "Tại sao tiền đã thu của đơn tăng nhưng cột Đã thực hiện không nhất thiết tăng theo?"
+    ]
+  },
+  {
+    "id": "vi-8069",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Cài đặt",
+    "questionVi": "Muốn biết hợp đồng có công nợ đơn lớn nhất thay vì giá trị hợp đồng lớn nhất thì sắp xếp ở cột nào?",
+    "answerVi": "Dùng chức năng sắp xếp trên cột Công nợ theo giảm dần, không sắp theo cột giá trị hợp đồng. Bảng có lựa chọn riêng theo tổng giá trị đơn, Đã thực hiện, Đã trả và Công nợ. Đối chiếu đúng cột trước khi ưu tiên xử lý.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Có sắp xếp hợp đồng giảm dần theo tiền còn phải trả/thu không?",
+      "Tìm hợp đồng có dư nợ lớn nhất thì sort theo cột nào?"
+    ]
+  },
+  {
+    "id": "vi-8070",
+    "moduleNameVi": "Đơn hàng, báo giá và hợp đồng",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai dòng Tổng ở cuối danh sách Hợp đồng có cùng phạm vi không?",
+    "answerVi": "Không. Dòng tổng trang cộng các hợp đồng đang hiển thị; dòng tổng toàn bộ dùng số thống kê theo bộ lọc và từ khóa đang áp dụng. Khi có nhiều trang, hai số có thể khác nhau. Đừng dùng tổng trang thay cho tổng kết quả lọc.",
+    "tags": [
+      "hop-dong",
+      "bo-loc",
+      "doi-soat"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tổng tiền hợp đồng cuối bảng khác tổng cộng các dòng đang nhìn thấy?",
+      "Danh sách hợp đồng có tổng trang và tổng tất cả theo bộ lọc không?"
+    ]
+  },
+  {
+    "id": "vi-8071",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Trong Thống kê tổng hợp phòng ban, cột KH phụ trách có chỉ đếm khách mới tạo trong kỳ đang chọn không?",
+    "answerVi": "Không. Cột này đếm toàn bộ hồ sơ khách còn hiệu lực đang giao cho nhân viên, không giới hạn ngày tạo. Cột Tìm mới mới xét ngày tạo theo kỳ. Vì vậy đổi kỳ có thể làm Tìm mới thay đổi nhưng KH phụ trách giữ nguyên nếu phân công khách không thay đổi.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "khách phụ trách",
+      "kỳ"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi tháng ở Thống kê tổng hợp phòng ban sao cột KH phụ trách vẫn như cũ?",
+      "KH phụ trách trên thống kê phòng ban là số hiện có hay số khách tạo trong kỳ?"
+    ]
+  },
+  {
+    "id": "vi-8072",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Một khách được A tạo trong tháng rồi giao cho B, cột Tìm mới của Thống kê tổng hợp phòng ban ghi cho ai?",
+    "answerVi": "Tìm mới thuộc A, người tạo hồ sơ khách còn hiệu lực trong kỳ; KH phụ trách thuộc B, người đang quản lý khách. Hai cột không cùng loại chỉ tiêu, không dùng sự chênh lệch để kết luận khách trùng.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "tìm mới",
+      "người tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách mới chuyển người phụ trách thì Thống kê tổng hợp ghi Tìm mới cho người nào?",
+      "Cột Tìm mới phòng ban có dựa vào người tạo hay người phụ trách khách?"
+    ]
+  },
+  {
+    "id": "vi-8073",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn bán chưa hoàn thành nhưng còn hiệu lực và chưa hủy có được đếm vào cột Đơn hàng của Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Có thể được đếm. Khối tổng hợp xét đơn bán còn hiệu lực, không hủy và có ngày đặt hàng thuộc kỳ, theo người được giao đơn. Không có điều kiện chỉ lấy đơn hoàn thành ở khối này; cần phân biệt với các báo cáo có bộ lọc trạng thái khác.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "đơn hàng",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Thống kê tổng hợp phòng ban có chỉ cộng đơn đã hoàn thành không?",
+      "Đơn đang chờ trong kỳ có thể vào số Đơn hàng trên báo cáo tổng hợp phòng ban không?"
+    ]
+  },
+  {
+    "id": "vi-8074",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Cột Doanh thu ở Thống kê tổng hợp phòng ban có phân bổ tiền theo tỷ lệ chia doanh thu cho từng nhân viên như bảng chi tiết đơn bán không?",
+    "answerVi": "Không ở bảng tổng hợp này: doanh thu cộng giá trị thực của đơn bán đủ điều kiện theo người được giao đơn, không tách theo người nhận phần chia. Ví dụ A được giao đơn 1 triệu và B nhận phần chia 300 nghìn thì chỉ tiêu tổng hợp của A cộng 1 triệu, không mặc nhiên cộng 300 nghìn cho B. Cần dùng thống kê chi tiết đơn để đối chiếu phần chia.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "doanh thu",
+      "chia doanh thu"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu ở bảng tổng hợp phòng ban và chi tiết đơn bán lệch vì cơ chế chia không?",
+      "Đơn có phân chia cho người khác thì cột Doanh thu tổng hợp phòng ban ghi nhận theo ai?"
+    ]
+  },
+  {
+    "id": "vi-8075",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Cột Hợp đồng của Thống kê tổng hợp phòng ban có đếm hợp đồng bán do A lập cho khách đang do B phụ trách không?",
+    "answerVi": "Không theo điều kiện của bảng này nếu A khác người phụ trách khách. Hợp đồng bán còn hiệu lực, ngày hợp đồng trong kỳ và người tạo phải trùng người đang quản lý khách liên kết thì mới được tính cho người tạo. Vì vậy không đối soát cột này chỉ bằng danh sách hợp đồng do A tạo.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "hợp đồng",
+      "người phụ trách"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng do nhân viên lập cho khách của đồng nghiệp có ghi vào thống kê tổng hợp không?",
+      "Vì sao hợp đồng bán trong kỳ của A không tăng cột Hợp đồng trên thống kê phòng ban?"
+    ]
+  },
+  {
+    "id": "vi-8076",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Công thức tính",
+    "questionVi": "Một công việc có liên kết hai khách có được tính hai lần ở cột Công việc của Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Không. Khối này đếm số công việc khác nhau có liên kết khách, còn hiệu lực và không hủy, với ngày bắt đầu hoặc kết thúc thuộc kỳ. Một công việc đủ điều kiện có hai liên kết khách vẫn là một việc.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "công việc",
+      "liên kết"
+    ],
+    "alternativeQuestionsVi": [
+      "Một việc chăm sóc nhiều khách thì báo cáo tổng hợp phòng ban cộng bao nhiêu việc?",
+      "Cột Công việc thống kê phòng ban đếm liên kết khách hay số việc riêng biệt?"
+    ]
+  },
+  {
+    "id": "vi-8077",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Việc chăm sóc khách do A lập và giao B thực hiện được ghi vào cột Công việc của ai trong Thống kê tổng hợp phòng ban?",
+    "answerVi": "Khối này nhóm theo người tạo công việc, không nhóm theo người nhận thực hiện. Nếu việc liên kết khách, còn hiệu lực, chưa hủy và có ngày bắt đầu hoặc kết thúc nằm trong kỳ, cột Công việc của A tăng. Đừng coi chỉ số này là số việc B phải xử lý.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "công việc",
+      "người tạo"
+    ],
+    "alternativeQuestionsVi": [
+      "Công việc giao đồng nghiệp có được cộng cho người giao ở thống kê tổng hợp phòng ban không?",
+      "Cột Công việc thống kê phòng ban ghi người tạo hay người thực hiện?"
+    ]
+  },
+  {
+    "id": "vi-8078",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Công việc bắt đầu trước kỳ báo cáo và kết thúc sau kỳ có được tính vào cột Công việc của Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Không theo điều kiện ngày của bảng này nếu cả hai đầu mút đều nằm ngoài kỳ. Báo cáo yêu cầu ngày bắt đầu hoặc ngày kết thúc nằm trong kỳ, không chỉ cần khoảng thực hiện giao với kỳ. Ví dụ việc 1–30/6 và kỳ 10–20/6 không khớp; còn việc kết thúc 15/6 thì có thể khớp nếu các điều kiện khác đạt.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "công việc",
+      "khoảng thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Việc kéo dài xuyên kỳ nhưng không bắt đầu hay kết thúc trong kỳ có được cộng ở thống kê phòng ban không?",
+      "Cột Công việc tổng hợp phòng ban xét giao khoảng ngày hay đầu mút?"
+    ]
+  },
+  {
+    "id": "vi-8079",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Email gửi thất bại có được cộng trong cột Email của Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Không. Chỉ tiêu xét bản ghi email còn hiệu lực, gửi thành công, thuộc loại email thông thường theo quy ước hệ thống và thời gian gửi nằm trong kỳ, nhóm theo người tạo. Đây là số email gửi phù hợp, không phải số thư người nhận mở hoặc phản hồi.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "email",
+      "gửi thành công"
+    ],
+    "alternativeQuestionsVi": [
+      "Email đã tạo nhưng lỗi gửi có vào thống kê tổng hợp phòng ban không?",
+      "Cột Email tổng hợp phòng ban tính lượt gửi hay lượt khách mở thư?"
+    ]
+  },
+  {
+    "id": "vi-8080",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Nguồn tạo",
+    "questionVi": "SMS gửi ngay và SMS hẹn lịch dùng cùng mốc ngày để đếm trong Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Không. SMS gửi thành công, còn hiệu lực và đúng nhóm bản ghi của báo cáo: gửi ngay xét ngày tạo; gửi hẹn lịch xét ngày gửi. Ví dụ tạo tin hẹn 30/6 để gửi 1/7 thì xét kỳ tháng 7 theo ngày gửi, không theo ngày tạo tháng 6.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "sms",
+      "thời gian"
+    ],
+    "alternativeQuestionsVi": [
+      "Tin SMS hẹn gửi khác tháng tạo thì thống kê tổng hợp ghi nhận tháng nào?",
+      "Cột SMS phòng ban dùng ngày tạo hay ngày gửi đối với tin gửi ngay và tin lên lịch?"
+    ]
+  },
+  {
+    "id": "vi-8081",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Cột Gọi điện của Thống kê tổng hợp phòng ban có tính cuộc gọi đến đã nghe máy không?",
+    "answerVi": "Không. Cột này đếm bản ghi cuộc gọi đi còn hiệu lực, có trạng thái đã nghe máy và thời gian gọi thuộc kỳ, nhóm theo nhân viên của cuộc gọi. Cuộc gọi đến hoặc cuộc gọi đi chưa kết nối không thuộc phạm vi này.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "cuộc gọi",
+      "chiều cuộc gọi"
+    ],
+    "alternativeQuestionsVi": [
+      "Cuộc gọi nhỡ hay cuộc gọi đến có được tính vào số Gọi điện tổng hợp phòng ban không?",
+      "Chỉ số gọi ở thống kê tổng hợp phòng ban lấy cuộc gọi ra đã nghe hay mọi cuộc gọi?"
+    ]
+  },
+  {
+    "id": "vi-8082",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Trạng thái",
+    "questionVi": "Nhân viên nghỉ việc còn dữ liệu bán hàng trong tháng cũ có nhất thiết hiện dòng trong Thống kê tổng hợp phòng ban không?",
+    "answerVi": "Không. Bảng lọc nhân viên còn hiệu lực và loại các trạng thái hồ sơ nhân sự nghỉ việc được quy định trong báo cáo. Vì vậy khi đối chiếu lại kỳ cũ, nhân viên đã chuyển sang trạng thái nghỉ thuộc nhóm loại có thể không còn dòng mặc dù chứng từ cũ vẫn tồn tại.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "nhân sự",
+      "nghỉ việc"
+    ],
+    "alternativeQuestionsVi": [
+      "Tại sao báo cáo tổng hợp phòng ban tháng trước không có nhân viên đã nghỉ dù có đơn cũ?",
+      "Thống kê tổng hợp phòng ban có giữ cố định danh sách nhân sự lịch sử của tháng đã qua không?"
+    ]
+  },
+  {
+    "id": "vi-8083",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tải Excel Thống kê tổng hợp phòng ban khi đang xem trang 10 nhân viên có chỉ lấy 10 người đó không?",
+    "answerVi": "Không. Nút tải gửi phòng và kỳ đang chọn, không gửi giới hạn và trang hiện tại; luồng xuất lấy toàn bộ kết quả phù hợp rồi ghi các dòng nhân viên. Kiểm tra cùng phòng và kỳ khi số dòng Excel nhiều hơn trang đang xem.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "excel",
+      "phân trang"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất Excel bảng tổng hợp phòng ban lấy toàn kỳ hay trang đang mở?",
+      "Tại sao file xuất Thống kê tổng hợp có nhiều người hơn màn hình đang phân trang?"
+    ]
+  },
+  {
+    "id": "vi-8084",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Excel Thống kê tổng hợp phòng ban có ô hoạt động để trống trong khi màn ghi 0, có nghĩa mất dữ liệu không?",
+    "answerVi": "Không nhất thiết. Bản xuất ghi ô trống cho các chỉ tiêu số lượng bằng 0 như KH phụ trách, Tìm mới, công việc, email, SMS, gọi, đơn và hợp đồng; doanh thu được ghi riêng theo giá trị tính được. Trước khi kết luận mất dữ liệu, so cùng nhân viên và kỳ, phân biệt ô trống quy ước với thiếu cả dòng.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "excel",
+      "số 0"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao cột SMS Excel tổng hợp phòng ban rỗng còn màn hình số 0?",
+      "File xuất thống kê phòng ban để trống các chỉ tiêu không phát sinh có phải lỗi không?"
+    ]
+  },
+  {
+    "id": "vi-8085",
+    "moduleNameVi": "Báo cáo thống kê và đối soát số liệu",
+    "questionType": "Phân quyền",
+    "questionVi": "Có quyền mở báo cáo phòng ban nhưng chỉ xem được từng phòng, vì sao chọn Tất cả ở Thống kê tổng hợp bị từ chối?",
+    "answerVi": "Quyền mở báo cáo và quyền xem tất cả phòng là hai điều kiện khác nhau; chế độ tổng hợp Tất cả yêu cầu quyền xem tất cả phòng ban. Nhờ quản trị viên kiểm tra đúng quyền báo cáo và chọn phạm vi được cấp; quyền mở báo cáo không mặc nhiên cho phép tổng hợp toàn bộ.",
+    "tags": [
+      "thống kê tổng hợp",
+      "phòng ban",
+      "quyền",
+      "phòng ban"
+    ],
+    "alternativeQuestionsVi": [
+      "Có quyền thống kê phòng ban nhưng không chạy được phạm vi toàn công ty vì sao?",
+      "Muốn xem Thống kê tổng hợp của mọi phòng có cần thêm quyền xem tất cả không?"
     ]
   }
 ]
