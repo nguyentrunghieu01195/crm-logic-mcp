@@ -67,7 +67,7 @@ export interface SearchHitVi {
 
 const VI_SYNONYMS: Array<[string, string[]]> = [
   ['sua', ['chinh sua', 'cap nhat']],
-  ['tao', ['tao moi', 'them moi']],
+  ['tao', ['tao moi', 'them moi', 'lap']],
   ['xoa', ['go bo']],
   ['duyet', ['phe duyet']],
   ['so du dau ky', ['ton dau ky', 'ngay chot']],
@@ -75,6 +75,19 @@ const VI_SYNONYMS: Array<[string, string[]]> = [
   ['hach toan', ['but toan', 'so nhat ky chung', 'chung tu hach toan']],
   ['don hang', ['don hang ban', 'don hang mua']],
   ['cong viec', ['du an']],
+  ['truong tuy chinh', ['truong bo sung', 'truong rieng', 'custom field']],
+  ['custom field', ['truong tuy chinh', 'truong bo sung', 'truong rieng']],
+  ['truong bo sung', ['truong tuy chinh', 'truong rieng']],
+  ['chiet khau', ['giam gia']],
+  ['thue vat', ['thue gia tri gia tang', 'thue']],
+  ['phep nam', ['ngay phep', 'nghi phep']],
+  ['tang ca', ['lam them']],
+  ['yeu cau chi phi', ['de nghi chi']],
+  ['yeu cau ho tro', ['ticket', 'phieu ho tro']],
+  ['import excel', ['nhap excel', 'nhap tep']],
+  ['export excel', ['xuat excel']],
+  ['hoa don dien tu', ['hddt']],
+  ['cuoc goi nho', ['cuoc goi lo', 'goi den lo', 'goi di lo']],
 ];
 
 const STOP_WORDS = new Set([
@@ -266,66 +279,209 @@ function rewriteFocusedQuery(normalized: string, type?: KnowledgeScopeVi): strin
   }
 }
 
-const focusCache=new WeakMap<object,{primary:string;title:string;primaryTokens:Set<string>;detailTokens:Set<string>}>();
-let preparedPlaybooks:{source:ReturnType<typeof getPlaybookSections>;records:FocusedRecordVi[]}|undefined;
-function focusScore(
-  query: string, record: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'> & { type?: KnowledgeScopeVi },
-): number {
+interface PreparedFocus {
+  primary: string;
+  title: string;
+  titleTokens: Set<string>;
+  categoryNorm: string;
+  primaryTokens: Set<string>;
+  detailTokens: Set<string>;
+  detailTf: Map<string, number>;
+  detailLen: number;
+  primaryPhrases: Set<string>;
+  detailPhrases: Set<string>;
+}
+interface PreparedFocusQuery {
+  full: string;
+  focus: string;
+  wanted: Set<string>;
+  wordIdfs: Array<{ word: string; idf: number }>;
+  totalIdf: number;
+  oovCount: number;
+  qPairs: Set<string>;
+}
+const focusCache = new WeakMap<object, PreparedFocus>();
+const preparedScopeCache = new Map<KnowledgeScopeVi, { source: unknown; records: FocusedRecordVi[] }>();
+const FOCUS_AVG_DETAIL_LEN = 95;
+
+function prepareFocus(record: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'> & { category?: string }): PreparedFocus {
+  let prepared = focusCache.get(record);
+  if (prepared) return prepared;
+  const primary = normalizeVi(record.focus);
+  const title = normalizeVi(record.title);
+  const categoryNorm = record.category ? normalizeVi(record.category) : '';
+  const detailNorm = normalizeVi(record.detail);
+  const primaryWords = phraseWords(primary);
+  const detailWords = phraseWords(detailNorm);
+  const detailTf = new Map<string, number>();
+  for (const w of detailWords) detailTf.set(w, (detailTf.get(w) ?? 0) + 1);
+  prepared = {
+    primary,
+    title,
+    titleTokens: meaningfulTokenSet(title),
+    categoryNorm,
+    primaryTokens: meaningfulTokenSet(primary),
+    detailTokens: meaningfulTokenSet(detailNorm),
+    detailTf,
+    detailLen: detailWords.length,
+    primaryPhrases: phrasePairs(primaryWords),
+    detailPhrases: phrasePairs(detailWords),
+  };
+  focusCache.set(record, prepared);
+  return prepared;
+}
+
+function prepareFocusQuery(query: string, type?: KnowledgeScopeVi): PreparedFocusQuery | null {
   const full = normalizeVi(query);
-  if (!full) return 0;
-  let prepared=focusCache.get(record);
-  if(!prepared){
-    const primary=normalizeVi(record.focus),title=normalizeVi(record.title);
-    prepared={primary,title,primaryTokens:meaningfulTokenSet(primary),detailTokens:meaningfulTokenSet(normalizeVi(record.detail))};
-    focusCache.set(record,prepared);
+  if (!full) return null;
+  const focus = rewriteFocusedQuery(full, type).replace(/\s+/g, ' ').trim();
+  const wanted = meaningfulTokenSet(focus);
+  const ix = getQaIndex();
+  const totalDocs = ix.entries.length + 1;
+  const maxIdf = 1 + Math.log(totalDocs);
+  const wordIdfs: Array<{ word: string; idf: number }> = [];
+  let totalIdf = 0;
+  let oovCount = 0;
+  for (const word of wanted) {
+    const df = ix.postings.get(word)?.length ?? 0;
+    if (df === 0) oovCount += 1;
+    const idf = df > 0 ? 1 + Math.log(totalDocs / (df + 1)) : maxIdf;
+    totalIdf += idf;
+    wordIdfs.push({ word, idf });
   }
-  const {primary,title,primaryTokens,detailTokens}=prepared;
+  return {
+    full,
+    focus,
+    wanted,
+    wordIdfs,
+    totalIdf: Math.max(1, totalIdf),
+    oovCount,
+    qPairs: phrasePairs(phraseWords(focus)),
+  };
+}
+
+function focusScorePrepared(
+  pq: PreparedFocusQuery | null,
+  record: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'> & { type?: KnowledgeScopeVi; category?: string },
+): number {
+  if (!pq) return 0;
+  const { full, focus, wanted, wordIdfs, totalIdf, oovCount, qPairs } = pq;
+  const prepared = prepareFocus(record);
+  const { primary, title, titleTokens, primaryTokens, detailTokens, detailTf, detailLen, primaryPhrases, detailPhrases } = prepared;
   if (full.length >= 3 && full === title) return 205;
   if (full.length >= 4 && primary.includes(full)) return 145;
-  const focus = rewriteFocusedQuery(full, record.type).replace(/\s+/g, ' ').trim();
   if (focus.length >= 3 && focus === title) return 194;
-  const wanted = meaningfulTokenSet(focus);
   if (wanted.size === 0) return 0;
 
   let primaryMatches = 0;
+  let titleMatches = 0;
   let detailMatches = 0;
-  for (const word of wanted) {
-    if (primaryTokens.has(word)) primaryMatches += 1;
-    else if (detailTokens.has(word)) detailMatches += 1;
+  let primaryIdf = 0;
+  let titleIdf = 0;
+  let detailBm25Idf = 0;
+  const k1 = 1.2;
+  const b = 0.75;
+  const lenRatio = Math.max(0.4, detailLen / FOCUS_AVG_DETAIL_LEN);
+  const bm25DenomBase = k1 * (1 - b + b * lenRatio);
+
+  for (const { word, idf } of wordIdfs) {
+    if (primaryTokens.has(word)) {
+      primaryMatches += 1;
+      primaryIdf += idf;
+      if (titleTokens.has(word)) {
+        titleMatches += 1;
+        titleIdf += idf;
+      }
+    } else if (detailTokens.has(word)) {
+      detailMatches += 1;
+      const tf = detailTf.get(word) ?? 1;
+      const bm25Factor = (tf * (k1 + 1)) / (tf + bm25DenomBase);
+      detailBm25Idf += idf * Math.min(1.15, bm25Factor);
+    }
   }
+
+  let primaryPairMatches = 0;
+  let detailPairMatches = 0;
+  for (const pair of qPairs) {
+    if (primaryPhrases.has(pair)) primaryPairMatches += 1;
+    else if (detailPhrases.has(pair)) detailPairMatches += 1;
+  }
+
+  // Reject out-of-domain queries containing many unknown words without primary phrase grounding.
+  if (wanted.size >= 5 && oovCount / wanted.size > 0.25 && primaryPairMatches === 0) return 0;
+
   const matched = primaryMatches + detailMatches;
+  const idfCoverage = (primaryIdf + detailBm25Idf * 0.75) / totalIdf;
   if (matched / wanted.size < 0.65 || (primaryMatches === 0 && wanted.size < 3)) return 0;
+
+  // Prevent long encyclopedic playbook tables from hijacking specific operational queries
+  // when their title/heading barely matches the user's question.
+  const isLongDoc = detailLen > 200;
+  if (isLongDoc && primaryMatches === 0 && primaryPairMatches === 0) return 0;
+  const longDocPenalty =
+    isLongDoc && primaryMatches < Math.max(2, Math.ceil(wanted.size * 0.28)) && primaryPairMatches === 0
+      ? 52
+      : isLongDoc && primaryPairMatches === 0 && primaryMatches / wanted.size < 0.38
+        ? 30
+        : 0;
+
   const adjacency = focus.length >= 4 && primary.includes(focus) ? 44 : 0;
-  // Long free-form scenarios are vulnerable to unrelated long documents sharing generic words.
   const bodyOnlyPenalty = wanted.size >= 6 && primaryMatches < 2 ? 28 : 0;
-  return Math.max(0,adjacency + Math.min(85, primaryMatches * 17) + Math.min(40, detailMatches * 8)
-    + Math.round(18 * matched / wanted.size) - bodyOnlyPenalty);
+  const detailLenDamper = detailLen > 160 ? Math.max(0.32, 160 / detailLen) : 1;
+  const primaryScore = Math.min(72, primaryMatches * 12 + Math.round(24 * (primaryIdf / totalIdf)) + Math.round(12 * (titleIdf / totalIdf)) + (titleMatches >= 2 ? 4 : 0));
+  const detailScore = Math.min(32, Math.round((detailMatches * 5 + 16 * (detailBm25Idf / totalIdf)) * detailLenDamper));
+  const phraseBonus = Math.min(22, primaryPairMatches * 9) + Math.min(8, Math.round(detailPairMatches * 3 * detailLenDamper));
+  const coverageBonus = Math.round(16 * Math.min(1, idfCoverage));
+
+  return Math.max(0, adjacency + primaryScore + detailScore + phraseBonus + coverageBonus - bodyOnlyPenalty - longDocPenalty);
+}
+
+function focusScore(
+  query: string, record: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'> & { type?: KnowledgeScopeVi },
+): number {
+  return focusScorePrepared(prepareFocusQuery(query, record.type), record);
 }
 
 // Prepared once per server process, not per request. Separate question and alias
 // fields avoid phrases that accidentally span fields. Rarer terms, whole phrases
 // and exact canonical matches distinguish closely worded customer situations.
-interface QaField { normalized: string; words: Set<string>; phrases:Set<string> }
+interface QaField { normalized: string; words: Set<string>; phrases: Set<string>; trigrams: Set<string> }
 interface QaEntry {
   hit: Omit<SearchHitVi, 'score'>;
   question: QaField;
   aliases: QaField[];
-  aliasWords:Set<string>;
-  aliasPhrases:Set<string>;
-  anchorFlags:Set<number>;
+  aliasWords: Set<string>;
+  aliasPhrases: Set<string>;
+  aliasTrigrams: Set<string>;
+  anchorFlags: Set<number>;
   tags: QaField;
   tagTerms: string[];
   category: QaField;
   answer: QaField;
 }
-interface QaIndex { source: ReturnType<typeof getQuestionAnswers>; entries: QaEntry[]; postings: Map<string, number[]>; exact: Map<string, number[]>; phraseDf:Map<string,number>; tagDf:Map<string,number> }
+interface QaIndex {
+  source: ReturnType<typeof getQuestionAnswers>;
+  entries: QaEntry[];
+  postings: Map<string, number[]>;
+  exact: Map<string, number[]>;
+  phraseDf: Map<string, number>;
+  tagDf: Map<string, number>;
+  avgAnswerWords: number;
+}
 let preparedQa: QaIndex | undefined;
+
+function phraseTriples(words: string[]): Set<string> {
+  const out = new Set<string>();
+  for (let i = 0; i + 2 < words.length; i++) out.add(words[i] + ' ' + words[i + 1] + ' ' + words[i + 2]);
+  return out;
+}
 
 function qaField(text: string): QaField {
   const normalized = rewriteFocusedQuery(normalizeVi(text)).trim();
   const words = meaningfulTokenSet(normalized);
   for (const word of normalized.split(' ')) if (/^\d$/.test(word)) words.add(word);
-  return { normalized, words, phrases:phrasePairs(phraseWords(normalized)) };
+  const pWords = phraseWords(normalized);
+  return { normalized, words, phrases: phrasePairs(pWords), trigrams: phraseTriples(pWords) };
 }
 function appendPosting(map: Map<string, number[]>, key: string, index: number): void {
   if (!key) return;
@@ -338,29 +494,44 @@ function getQaIndex(): QaIndex {
   const entries: QaEntry[] = [];
   const postings = new Map<string, number[]>();
   const exact = new Map<string, number[]>();
-  const phraseDf=new Map<string,number>();
-  const tagDf=new Map<string,number>();
+  const phraseDf = new Map<string, number>();
+  const tagDf = new Map<string, number>();
+  let totalAnswerWords = 0;
   for (const item of source) {
     const question = qaField(item.questionVi);
     const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
     const tags = qaField(item.tags.join(' '));
-    const tagTerms=[...new Set(item.tags.map(t=>qaField(t).normalized).filter(t=>t.split(' ').length>=2))];
-    for(const tag of tagTerms)tagDf.set(tag,(tagDf.get(tag)??0)+1);
+    const tagTerms = [...new Set(item.tags.map(t => qaField(t).normalized).filter(t => t.split(' ').length >= 2))];
+    for (const tag of tagTerms) tagDf.set(tag, (tagDf.get(tag) ?? 0) + 1);
     const category = qaField(item.moduleNameVi + ' ' + item.questionType);
     const answer = qaField(item.answerVi);
+    totalAnswerWords += answer.words.size;
     const entryIndex = entries.length;
-    const documentPhrases=new Set([...question.phrases,...aliases.flatMap(a=>[...a.phrases]),...answer.phrases]);
-    for(const phrase of documentPhrases)phraseDf.set(phrase,(phraseDf.get(phrase)??0)+1);
+    const documentPhrases = new Set([...question.phrases, ...aliases.flatMap(a => [...a.phrases]), ...answer.phrases]);
+    for (const phrase of documentPhrases) phraseDf.set(phrase, (phraseDf.get(phrase) ?? 0) + 1);
     for (const q of new Set([question, ...aliases].map((f) => f.normalized))) appendPosting(exact, q, entryIndex);
     const words = new Set<string>();
     for (const field of [question, ...aliases, tags, category, answer]) for (const word of field.words) words.add(word);
     for (const word of words) appendPosting(postings, word, entryIndex);
-    entries.push({ question, aliases, aliasWords:new Set(aliases.flatMap(a=>[...a.words])),aliasPhrases:new Set(aliases.flatMap(a=>[...a.phrases])),anchorFlags:namedAnchorFlags(normalizeVi(item.questionVi)),tags, tagTerms, category, answer, hit: {
-      type: 'qa_bank', referenceId: item.id, titleVi: item.questionVi, summaryVi: item.answerVi,
-      categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
-    } });
+    entries.push({
+      question,
+      aliases,
+      aliasWords: new Set(aliases.flatMap(a => [...a.words])),
+      aliasPhrases: new Set(aliases.flatMap(a => [...a.phrases])),
+      aliasTrigrams: new Set(aliases.flatMap(a => [...a.trigrams])),
+      anchorFlags: namedAnchorFlags(normalizeVi(item.questionVi)),
+      tags,
+      tagTerms,
+      category,
+      answer,
+      hit: {
+        type: 'qa_bank', referenceId: item.id, titleVi: item.questionVi, summaryVi: item.answerVi,
+        categoryVi: 'Hỏi đáp • ' + item.moduleNameVi + ' • ' + item.questionType,
+      },
+    });
   }
-  preparedQa = { source, entries, postings, exact,phraseDf,tagDf };
+  const avgAnswerWords = entries.length > 0 ? Math.max(12, totalAnswerWords / entries.length) : 35;
+  preparedQa = { source, entries, postings, exact, phraseDf, tagDf, avgAnswerWords };
   return preparedQa;
 }
 /** Soft topic-intent anchoring for payroll calculation queries. A scenario may mention
@@ -500,8 +671,10 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   if (!q.words.size) return [];
   const candidates = new Set<number>();
   let allWeight = 0;
-  const usableWords = q.words.size >= 6 ? [...q.words].filter(w=>ix.postings.has(w)) : [...q.words];
-  if(!usableWords.length||(q.words.size>=6 && usableWords.length/q.words.size<.70))return [];
+  const oovWords = [...q.words].filter(w => !ix.postings.has(w));
+  const usableWords = q.words.size >= 6 ? [...q.words].filter(w => ix.postings.has(w)) : [...q.words];
+  if (!usableWords.length || (q.words.size >= 6 && usableWords.length / q.words.size < 0.70)) return [];
+  const maxIdf = 1 + Math.log(ix.entries.length + 1);
   const weights = usableWords.map((word) => {
     const rows = ix.postings.get(word) ?? [];
     for (const i of rows) candidates.add(i);
@@ -509,57 +682,79 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     allWeight += weight;
     return { word, weight };
   });
+  const effectiveAllWeight = allWeight + oovWords.length * maxIdf;
   // Document frequency of whole Vietnamese word sequences distinguishes important
   // concepts from generic individual syllables. Do not assign high score to an OOV phrase.
-  const phraseWeights=[...q.phrases].flatMap(p=>{
-    const df=ix.phraseDf.get(p)??0;
-    return df>0?[{p,weight:1+Math.log((ix.entries.length+1)/(df+1)),df}]:[];
+  const phraseWeights = [...q.phrases].flatMap(p => {
+    const df = ix.phraseDf.get(p) ?? 0;
+    return df > 0 ? [{ p, weight: 1 + Math.log((ix.entries.length + 1) / (df + 1)), df }] : [];
   });
-  const phraseTotal=phraseWeights.reduce((sum,x)=>sum+x.weight,0)||1;
+  const phraseTotal = phraseWeights.reduce((sum, x) => sum + x.weight, 0) || 1;
   // Detect full, corpus-authored topic phrases. Unlike answer-body matches, a
   // tag independently establishes the subject of an editorial question.
-  const matchedTags=new Map<string,number>();
-  const rawWords=q.normalized.split(' ');
-  for(let i=0;refine&&i<rawWords.length;i++)for(let j=i+2;j<=Math.min(rawWords.length,i+6);j++){
-    const term=rawWords.slice(i,j).join(' '),df=ix.tagDf.get(term)??0;
-    if(df>0&&df<ix.entries.length*.20)matchedTags.set(term,1+Math.log((ix.entries.length+1)/(df+1)));
+  const matchedTags = new Map<string, number>();
+  const rawWords = q.normalized.split(' ');
+  for (let i = 0; refine && i < rawWords.length; i++) for (let j = i + 2; j <= Math.min(rawWords.length, i + 6); j++) {
+    const term = rawWords.slice(i, j).join(' '), df = ix.tagDf.get(term) ?? 0;
+    if (df > 0 && df < ix.entries.length * 0.20) matchedTags.set(term, 1 + Math.log((ix.entries.length + 1) / (df + 1)));
   }
-  const maxTag=Math.max(1,...matchedTags.values());
+  const maxTag = Math.max(1, ...matchedTags.values());
   // For a close tie with a manual's broad headings, a question-shaped request
   // prefers an editorial Q&A that passed the same evidence thresholds below.
   const questionBonus = /[?？]/.test(query) || /\b(?:tai sao|vi sao|the nao|duoc khong)\b/.test(q.normalized) ? 6 : 0;
   const result: SearchHitVi[] = [];
   const related: SearchHitVi[] = [];
-  const queryAnchors=namedAnchorFlags(normalizeVi(query));
-  const payrollScorer=payrollIntentScorer(q.normalized);
-  const businessScorer=businessTopicScorer(q.normalized);
-  const namedTopicScorer=softNamedTopicScorer(q.normalized);
-  const operationalScorer=operationalTopicScorer(q.normalized);
-  const payrollIntent=(entry:QaEntry)=>payrollScorer(entry.question.normalized)+businessScorer(entry.question.normalized,entry.category.normalized)+namedTopicScorer(entry.question.normalized,entry.aliases)+operationalScorer(entry.question.normalized,entry.category.normalized,entry.aliases);
+  const queryAnchors = namedAnchorFlags(normalizeVi(query));
+  const payrollScorer = payrollIntentScorer(q.normalized);
+  const businessScorer = businessTopicScorer(q.normalized);
+  const namedTopicScorer = softNamedTopicScorer(q.normalized);
+  const operationalScorer = operationalTopicScorer(q.normalized);
+  const payrollIntent = (entry: QaEntry) => payrollScorer(entry.question.normalized) + businessScorer(entry.question.normalized, entry.category.normalized) + namedTopicScorer(entry.question.normalized, entry.aliases) + operationalScorer(entry.question.normalized, entry.category.normalized, entry.aliases);
   for (const index of candidates) {
     const e = ix.entries[index]!;
+    // Mild BM25 length normalization on answer body so concise focused answers
+    // beat sprawling multi-topic paragraphs on body-only word overlaps.
+    const answerLenNorm = 1 / (0.65 + 0.35 * Math.min(3, e.answer.words.size / ix.avgAnswerWords));
+    const answerSlotWeight = 0.45 * answerLenNorm;
     let found = 0, covered = 0, fieldWeight = 0;
     for (const { word, weight } of weights) {
       const value = e.question.words.has(word) ? 1 : e.aliasWords.has(word) ? 0.94
-        : e.tags.words.has(word) ? 0.70 : e.answer.words.has(word) ? 0.45
+        : e.tags.words.has(word) ? 0.70 : e.answer.words.has(word) ? answerSlotWeight
         : e.category.words.has(word) ? 0.22 : 0;
       if (value) { found++; covered += weight; fieldWeight += weight * value; }
     }
-    const tagFit=Math.max(0,...e.tagTerms.map(t=>matchedTags.get(t)??0))/maxTag;
-    const primaryPhrase=phraseWeights.reduce((sum,t)=>sum+t.weight*(e.question.phrases.has(t.p)?1:e.aliasPhrases.has(t.p)?.94:e.answer.phrases.has(t.p)?(refine?.40:.70):0),0);
-    const phraseEvidence=primaryPhrase/phraseTotal;
-    const rarePhrase=phraseWeights.some(t=>t.df<ix.entries.length*.08&&(e.question.phrases.has(t.p)||e.aliasPhrases.has(t.p)||e.answer.phrases.has(t.p)));
+    const tagFit = Math.max(0, ...e.tagTerms.map(t => matchedTags.get(t) ?? 0)) / maxTag;
+    const titleOrAliasPhrase = phraseWeights.some(t => t.df < ix.entries.length * 0.08 && (e.question.phrases.has(t.p) || e.aliasPhrases.has(t.p)));
+    const primaryPhrase = phraseWeights.reduce((sum, t) => sum + t.weight * (e.question.phrases.has(t.p) ? 1 : e.aliasPhrases.has(t.p) ? 0.94 : e.answer.phrases.has(t.p) ? (refine ? 0.40 : 0.70) : 0), 0);
+    const phraseEvidence = primaryPhrase / phraseTotal;
+    const rarePhrase = phraseWeights.some(t => t.df < ix.entries.length * 0.08 && (e.question.phrases.has(t.p) || e.aliasPhrases.has(t.p) || e.answer.phrases.has(t.p)));
+    const trigramMatches = [...q.trigrams].filter(tg => e.question.trigrams.has(tg) || e.aliasTrigrams.has(tg)).length;
+    const trigramBonus = Math.min(18, trigramMatches * 9);
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
     // Long incidents often contain two different business conditions. Offer lower-confidence
     // evidence on one condition only when there are multiple distinctive question/tag terms.
-    // Do not present this as an exact answer or relax the short-query / exact-answer threshold.
+    // Guard against out-of-domain queries whose unknown terms were stripped before scoring.
     if (!strongCoverage) {
-      if (q.words.size < 6 || found < 3 || covered / allWeight < .27) continue;
-      const primary = weights.filter(({word}) => e.question.words.has(word) || e.aliasWords.has(word));
-      const distinct = primary.filter(({word}) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * .32);
+      if (q.words.size < 6 || found < 3 || covered / allWeight < 0.27) continue;
+      if (oovWords.length >= 2) {
+        // When a query contains multiple out-of-vocabulary terms (typical of off-domain
+        // questions), require strong effective coverage AND an explicit rare CRM phrase
+        // grounded in the question/aliases.
+        if (covered / effectiveAllWeight < 0.36 || !titleOrAliasPhrase) continue;
+      } else if (oovWords.length === 1 && covered / effectiveAllWeight < 0.26) {
+        continue;
+      }
+      const primary = weights.filter(({ word }) => !/^\d$/.test(word) && (e.question.words.has(word) || e.aliasWords.has(word)));
+      const distinct = primary.filter(({ word }) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * 0.32);
+      const rareDistinct = primary.filter(({ word }) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * 0.10);
       if (primary.length < 2 || (distinct.length < 2 && (primary.length < 3 || distinct.length < 1))) continue;
-      const rareWeight = distinct.reduce((sum,t)=>sum+t.weight,0);
-      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight+(rarePhrase?18*phraseEvidence:0)+20*tagFit+payrollIntent(e))});
+      // Require genuine phrase, tag, or multiple rare-term grounding so random single-syllable
+      // Vietnamese collisions never fabricate CRM answers for unrelated domains.
+      if (primaryPhrase === 0 && tagFit === 0 && rareDistinct.length < 2) continue;
+      const rareWeight = distinct.reduce((sum, t) => sum + t.weight, 0);
+      const relatedScore = Math.round(24 + 50 * covered / allWeight + 35 * fieldWeight / allWeight + 40 * rareWeight / allWeight + (rarePhrase ? 18 * phraseEvidence : 0) + 20 * tagFit + trigramBonus + payrollIntent(e));
+      if (relatedScore < 74 && primaryPhrase === 0 && tagFit === 0) continue;
+      related.push({ ...e.hit, relatedOnly: true, score: relatedScore });
       continue;
     }
     let close = 0, phrase = 0;
@@ -569,15 +764,15 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
       const precision = weights.filter((t) => f.words.has(t.word)).length / f.words.size;
       close = Math.max(close, (matched / allWeight) * (0.7 + 0.3 * precision));
       if (q.normalized.length >= 6 && (' ' + f.normalized + ' ').includes(' ' + q.normalized + ' ')) phrase = 34;
-      else if(q.words.size<=6){
-        const parts=[...q.words];let pairs=0;
-        for(let i=0;i+1<parts.length;i++)if((' '+f.normalized+' ').includes(' '+parts[i]+' '+parts[i+1]+' '))pairs++;
-        phrase=Math.max(phrase,Math.min(28,pairs*12));
+      else if (q.words.size <= 6) {
+        const parts = [...q.words]; let pairs = 0;
+        for (let i = 0; i + 1 < parts.length; i++) if ((' ' + f.normalized + ' ').includes(' ' + parts[i] + ' ' + parts[i + 1] + ' ')) pairs++;
+        phrase = Math.max(phrase, Math.min(28, pairs * 12));
       }
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
-    const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase+(refine?32:22)*phraseEvidence+24*tagFit);
-    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors,e.anchorFlags) + payrollIntent(e) });
+    const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase + (refine ? 32 : 22) * phraseEvidence + 24 * tagFit + trigramBonus);
+    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors, e.anchorFlags) + payrollIntent(e) });
   }
   return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
 }
@@ -590,8 +785,11 @@ const summaryLines = (...items: string[]): string => items.filter(Boolean).join(
 
 function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
   switch (scope) {
-    case 'troubleshooting':
-      return getTroubleshooting().map((item) => ({
+    case 'troubleshooting': {
+      const source = getTroubleshooting();
+      const cached = preparedScopeCache.get(scope);
+      if (cached?.source === source) return cached.records;
+      const records: FocusedRecordVi[] = source.map((item) => ({
         id: item.id, type: scope, title: item.errorMessageVi,
         category: 'Xử lý lỗi • ' + item.moduleNameVi,
         focus: item.errorMessageVi + ' ' + item.moduleNameVi,
@@ -602,8 +800,14 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
         detail: item.causeVi + ' ' + item.howToResolveVi,
         answer: summaryLines('Nguyên nhân: ' + item.causeVi, 'Cách xử lý: ' + item.howToResolveVi),
       }));
-    case 'setting':
-      return getSystemSettings().map((item) => ({
+      preparedScopeCache.set(scope, { source, records });
+      return records;
+    }
+    case 'setting': {
+      const source = getSystemSettings();
+      const cached = preparedScopeCache.get(scope);
+      if (cached?.source === source) return cached.records;
+      const records: FocusedRecordVi[] = source.map((item) => ({
         id: item.id, type: scope, title: item.settingNameVi,
         category: 'Cài đặt • ' + item.moduleNameVi,
         focus: item.settingNameVi + ' ' + item.moduleNameVi,
@@ -615,8 +819,14 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
           listLabel('Tính năng liên quan', item.relatedFeaturesVi),
         ),
       }));
-    case 'lifecycle':
-      return getLifecycles().map((item) => ({
+      preparedScopeCache.set(scope, { source, records });
+      return records;
+    }
+    case 'lifecycle': {
+      const source = getLifecycles();
+      const cached = preparedScopeCache.get(scope);
+      if (cached?.source === source) return cached.records;
+      const records: FocusedRecordVi[] = source.map((item) => ({
         id: item.id, type: scope, title: item.entityNameVi,
         category: 'Vòng đời • ' + item.moduleNameVi,
         focus: item.entityNameVi + ' ' + item.moduleNameVi + ' ' + item.statesVi.join(' '),
@@ -627,8 +837,14 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
           listLabel('Trường hợp bị chặn', item.blockedWhenVi),
         ),
       }));
-    case 'creation_flow':
-      return getCreationFlows().map((item) => ({
+      preparedScopeCache.set(scope, { source, records });
+      return records;
+    }
+    case 'creation_flow': {
+      const source = getCreationFlows();
+      const cached = preparedScopeCache.get(scope);
+      if (cached?.source === source) return cached.records;
+      const records: FocusedRecordVi[] = source.map((item) => ({
         id: item.id, type: scope, title: item.entityNameVi,
         category: 'Luồng liên kết • ' + item.moduleNameVi,
         focus: item.entityNameVi + ' ' + item.moduleNameVi,
@@ -638,18 +854,23 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
           listLabel('Đối tượng có thể tạo hoặc liên kết', item.createsVi),
         ),
       }));
+      preparedScopeCache.set(scope, { source, records });
+      return records;
+    }
     case 'qa_bank': return []; // Queried by the prepared field index.
     case 'playbook': {
-      const source=getPlaybookSections();
-      if(preparedPlaybooks?.source===source)return preparedPlaybooks.records;
-      const records:FocusedRecordVi[]=source.map((item) => ({
+      const source = getPlaybookSections();
+      const cached = preparedScopeCache.get(scope);
+      if (cached?.source === source) return cached.records;
+      const records: FocusedRecordVi[] = source.map((item) => ({
         id: item.id, type: scope, title: item.headingVi + ' — ' + item.playbookTitleVi,
         category: 'Cẩm nang • ' + item.playbookTitleVi,
         focus: item.headingVi + ' ' + item.playbookTitleVi,
         detail: item.contentVi,
         answer: item.contentVi,
       }));
-      preparedPlaybooks={source,records};return records;
+      preparedScopeCache.set(scope, { source, records });
+      return records;
     }
   }
 }
@@ -952,13 +1173,32 @@ function filterNamedIntegration(query: string, hits: SearchHitVi[]): SearchHitVi
 function naturalQueryVariant(query:string):string|undefined {
  const original=normalizeVi(query);
  let variant=original
+   // Strip polite conversational fillers only in the alternate search variant so
+   // natural CSKH prompts ("Cho mình hỏi bên Getfly...") don't dilute query coverage.
+   .replace(/^(?:(?:em|anh|chi|ban|shop|ad|admin) oi\s+)?(?:cho (?:minh|em|toi|anh|chi) hoi|vui long cho biet|xin hoi)\s+/,'')
+   .replace(/\bvi sao\b/g,'tai sao')
+   .replace(/\b(?:ben getfly(?: crm)?|tren getfly(?: crm)?|tren phan mem|tren he thong|he thong|phan mem)\b/g,' ')
+   .replace(/\bnhan vien bam xoa\b/g,'khong xoa duoc')
    .replace(/\bsdt\b/g,'so dien thoai')
    .replace(/\bmst\b/g,'ma so thue')
    .replace(/\bcskh\b/g,'cham soc khach hang')
    .replace(/\bnv\b/g,'nhan vien')
    .replace(/\bkh\b/g,'khach hang')
    .replace(/\bfile excel\b/g,'tep excel')
+   .replace(/\bimport excel\b/g,'nhap excel')
+   .replace(/\bexport excel\b/g,'xuat excel')
+   .replace(/\bnhieu sheet\b/g,'nhieu trang tinh')
+   .replace(/\bsheet\b/g,'trang tinh')
    .replace(/\btep tin\b/g,'tep')
+   .replace(/\bfile\b/g,'tep')
+   .replace(/\bthue vat\b/g,'thue gia tri gia tang')
+   .replace(/\b(?:truong du lieu tuy chinh|truong tuy chinh) custom field\b/g,'truong rieng')
+   .replace(/\b(?:truong du lieu tuy chinh|custom field)\b/g,'truong rieng')
+   .replace(/\bcuoc goi nho\b/g,'cuoc goi lo')
+   .replace(/\bquy tien\b/g,'quy')
+   .replace(/\b(?:khong cho xoa|khong xoa duoc|bam xoa)\b/g,'khong xoa duoc')
+   .replace(/\bhet hieu luc\b/g,'het han')
+   .replace(/\b(?:xin ot|tang ca)\b/g,'lam them')
    .replace(/\blap (phieu|don hang|bao gia|hop dong)\b/g,'tao $1')
    .replace(/\bthiet lap\b/g,'cau hinh')
    // Alternate search wording only; the original is always searched and
@@ -968,7 +1208,9 @@ function naturalQueryVariant(query:string):string|undefined {
    .replace(/\bnguoi lap\b/g,'nguoi tao')
    .replace(/\bma (?:mat hang|hang)\b/g,'ma san pham')
    .replace(/\blink don\b/g,'lien ket don hang')
-   .replace(/\blich su tra tien\b/g,'lich su thanh toan');
+   .replace(/\blich su tra tien\b/g,'lich su thanh toan')
+   .replace(/\s+/g,' ')
+   .trim();
  // The corpus uses both the Vietnamese name and the acronym 2FA. This
  // search-only alias preserves the original query and distinguishes login
  // protection from the separate payroll verification mechanism.
@@ -1245,13 +1487,22 @@ function searchKnowledgeScopesInternal(
       });
       if (exact.length > 0) records = exact;
     }
+    const variant = naturalQueryVariant(query);
+    const pqDirect = literalError ? null : prepareFocusQuery(query, scope);
+    const pqSheet = !literalError && isGoogleSheetTopic(query) ? prepareFocusQuery(googleSheetQuery(query), scope) : null;
+    const pqVariant = !literalError && variant ? prepareFocusQuery(variant, scope) : null;
     for (const record of records) {
-      const score = literalError ? 205 : Math.max(focusScore(query, record), isGoogleSheetTopic(query) ? focusScore(googleSheetQuery(query), record) : 0);
+      const directScore = literalError
+        ? 205
+        : Math.max(focusScorePrepared(pqDirect, record), pqSheet ? focusScorePrepared(pqSheet, record) : 0);
+      const variantScore = !literalError && pqVariant ? Math.max(0, focusScorePrepared(pqVariant, record) - 6) : 0;
+      const score = Math.max(directScore, variantScore);
       if (!score || !record.answer.trim()) continue;
+      const prep = prepareFocus(record);
       hits.push({
         type: scope, titleVi: record.title, categoryVi: record.category,
         summaryVi: record.answer, referenceId: record.id,
-        score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(normalizeVi(record.title),normalizeVi(record.category))*.5) + Math.round(scopedNamedTopicScorer(normalizeVi(record.title))*.5) + Math.round(scopedOperationalScorer(normalizeVi(record.title),normalizeVi(record.category))*.5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
+        score: score + KNOWLEDGE_WEIGHTS[scope] + Math.round(scopedBusinessScorer(prep.title, prep.categoryNorm) * 0.5) + Math.round(scopedNamedTopicScorer(prep.title) * 0.5) + Math.round(scopedOperationalScorer(prep.title, prep.categoryNorm) * 0.5) - (record.ranksAfterSpecificAdvice ? 10 : 0),
       });
     }
   }
@@ -1301,6 +1552,130 @@ function enrichStructuredHit(hit:SearchHitVi):SearchHitVi{
  }
  return hit;
 }
+interface PreparedCatalogItem<T> {
+  item: T;
+  pNorm: string;
+  sNorm: string;
+  pWords: Set<string>;
+  sWords: Set<string>;
+  focusRecord: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'>;
+}
+
+const catalogCache = new Map<string, { source: unknown; rows: PreparedCatalogItem<unknown>[] }>();
+
+function getPreparedCatalog<T>(
+  key: string,
+  source: readonly T[],
+  build: (item: T) => { primary: string; secondary: string; title: string; focus: string; detail: string },
+): PreparedCatalogItem<T>[] {
+  const cached = catalogCache.get(key);
+  if (cached?.source === source) return cached.rows as PreparedCatalogItem<T>[];
+  const rows: PreparedCatalogItem<T>[] = source.map((item) => {
+    const built = build(item);
+    const pNorm = normalizeVi(built.primary);
+    const sNorm = normalizeVi(built.secondary);
+    return {
+      item,
+      pNorm,
+      sNorm,
+      pWords: new Set(pNorm.split(' ')),
+      sWords: new Set(sNorm.split(' ')),
+      focusRecord: { title: built.title, focus: built.focus, detail: built.detail },
+    };
+  });
+  catalogCache.set(key, { source, rows });
+  return rows;
+}
+
+function scorePreparedViMatch(
+  qNorm: string,
+  rawTokens: readonly string[],
+  tokens: readonly string[],
+  pNorm: string,
+  sNorm: string,
+  pWords: ReadonlySet<string>,
+  sWords: ReadonlySet<string>,
+): number {
+  const inPrimary = (term: string) => (' ' + pNorm + ' ').includes(' ' + term + ' ');
+  const inSecondary = (term: string) => (' ' + sNorm + ' ').includes(' ' + term + ' ');
+  let score = 0;
+  if (qNorm.length >= 3) {
+    if (pNorm === qNorm) score += 100;
+    else if (inPrimary(qNorm)) score += 85;
+    else if (inSecondary(qNorm)) score += 35;
+  }
+  let matched = 0;
+  for (const tok of tokens) {
+    if (pWords.has(tok)) { score += 18; matched += 1; }
+    else if (sWords.has(tok)) { score += 8; matched += 1; }
+  }
+  let rawMatched = 0;
+  for (const w of rawTokens) if (pWords.has(w) || sWords.has(w)) rawMatched += 1;
+  if (rawTokens.length >= 2 && rawMatched < Math.min(2, rawTokens.length) && matched < 2) return 0;
+  if (rawTokens.length >= 3 && rawTokens.length <= 5 && rawMatched < Math.ceil(rawTokens.length * 0.55) && !inPrimary(qNorm) && !inSecondary(qNorm)) return 0;
+  let primaryPairs = 0, secondaryPairs = 0;
+  for (let i = 0; i + 1 < rawTokens.length; i++) {
+    const phrase = rawTokens[i] + ' ' + rawTokens[i + 1];
+    if (inPrimary(phrase)) primaryPairs++;
+    else if (inSecondary(phrase)) secondaryPairs++;
+  }
+  score += Math.min(72, primaryPairs * 20) + Math.min(24, secondaryPairs * 7);
+  if (tokens.length > 1 && matched >= Math.min(tokens.length, 3)) score += 22;
+  return score;
+}
+
+function scorePermissionPrepared(
+  query: string,
+  qNorm: string,
+  rawTokens: readonly string[],
+  tokens: readonly string[],
+  row: PreparedCatalogItem<ReturnType<typeof getPermissionRulesIndex>[number]>,
+): number {
+  const rawScore = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
+  if (rawScore <= 0) return 0;
+  const base = 220 * rawScore / (rawScore + 100);
+  const focus = normalizePermissionAction(query)
+    .replace(/^.*?\b(?:ai co quyen|ai duoc phep|ai duoc|quyen)\b\s*/, '')
+    .replace(/\b(?:cua nguoi khac|thi sao|nhu the nao)\b\s*$/, '')
+    .trim();
+  const actionNorm = normalizePermissionAction(row.item.actionVi);
+  const entityNorm = normalizeVi(row.item.entityVi);
+  if (!focus || !actionNorm) return base;
+  if (focus === actionNorm) return PERMISSION_DIRECT_MATCH_FLOOR + Math.min(100, base);
+  const [verb, ...objectParts] = focus.split(' ');
+  const object = objectParts.join(' ');
+  if (verb && object === 'don hang' && /^(?:don hang ban|don hang mua)$/.test(entityNorm)
+      && actionNorm === verb + ' ' + entityNorm) return PERMISSION_DIRECT_MATCH_FLOOR + Math.min(100, base);
+  if (verb && object && entityNorm === object && actionNorm.startsWith(verb + ' ')) return base + 90;
+  return base;
+}
+
+function detectQueryIntentBoost(query: string): (hit: SearchHitVi) => number {
+  const q = normalizeVi(query);
+  const isFormula = /\b(?:cong thuc|cach tinh|tinh the nao|tinh ra sao|tinh nhu the nao|dung cong thuc)\b/.test(q);
+  const isTroubleshooting = /\b(?:tai sao|vi sao|bao loi|bi chan|khong the|khong cho|loi gi|nguyen nhan)\b/.test(q);
+  const isLifecycle = /\b(?:vong doi|cac trang thai|nhung trang thai|chuyen trang thai)\b/.test(q);
+  const isCreation = /\b(?:tao tu dau|lap tu dau|nhung noi nao|nguon tao|sinh ra tu)\b/.test(q);
+  const isSetting = /\b(?:cai dat|cau hinh|bat tinh nang|tat tinh nang|bat cai dat|tat cai dat)\b/.test(q);
+  if (!isFormula && !isTroubleshooting && !isLifecycle && !isCreation && !isSetting) return () => 0;
+  return (hit: SearchHitVi): number => {
+    if (hit.score >= 800) return 0; // Never disturb exact editorial or overview matches.
+    let bonus = 0;
+    if (isFormula) {
+      if (hit.type === 'quy_tac_nghiep_vu' && hit.categoryVi.startsWith('Công thức & Tính toán')) bonus += 32;
+      else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Công thức tính')) bonus += 10;
+    }
+    if (isTroubleshooting) {
+      if (hit.type === 'troubleshooting') bonus += 20;
+      else if (hit.type === 'qa_bank' && hit.categoryVi.includes('Xử lý lỗi')) bonus += 10;
+    }
+    if (isLifecycle && hit.type === 'lifecycle') bonus += 22;
+    if (isCreation && hit.type === 'creation_flow') bonus += 22;
+    if (isSetting && hit.type === 'setting') bonus += 14;
+    return bonus;
+  };
+}
+
 function searchVietnameseLogicInternal(
   query: string,
   scope: SearchScopeVi = 'all',
@@ -1319,26 +1694,55 @@ function searchVietnameseLogicInternal(
   }
   const activeKnowledge = KNOWLEDGE_SCOPES.filter((item) => scope === 'all' || scope === item);
   const hits = searchKnowledgeScopes(query, activeKnowledge, scope==='all'&&limit>=4?Math.min(40,limit*3):limit,false);
+  const qNorm = normalizeVi(query);
+  const rawTokens = Array.from(meaningfulTokenSet(qNorm));
+  const variant = naturalQueryVariant(query);
+  const focusRecordByHit = new WeakMap<SearchHitVi, Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'>>();
 
   if (scope === 'all' || scope === 'permission') {
-    for (const p of getPermissionRulesIndex()) {
-      const score = scorePermissionMatch(query, tokens, p.titleVi, p.actionVi, p.entityVi, p.summaryVi);
+    const rows = getPreparedCatalog('permission', getPermissionRulesIndex(), (p) => ({
+      primary: `${p.titleVi} ${p.actionVi} ${p.entityVi}`,
+      secondary: p.summaryVi,
+      title: p.titleVi,
+      focus: `${p.titleVi} Phân quyền • ${p.moduleNameVi}`,
+      detail: p.summaryVi,
+    }));
+    for (const row of rows) {
+      const score = scorePermissionPrepared(query, qNorm, rawTokens, tokens, row);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'phan_quyen',
-          titleVi: p.titleVi,
-          categoryVi: `Phân quyền • ${p.moduleNameVi}`,
-          summaryVi: p.summaryVi,
-          referenceId: p.id,
+          titleVi: row.item.titleVi,
+          categoryVi: `Phân quyền • ${row.item.moduleNameVi}`,
+          summaryVi: row.item.summaryVi,
+          referenceId: row.item.id,
           score: score + 18,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'rule') {
-    for (const r of getBusinessRulesIndex()) {
-      const score = scoreViMatch(query, tokens, r.searchKeywordsVi, r.summaryVi);
+    const rows = getPreparedCatalog('rule', getBusinessRulesIndex(), (r) => {
+      const catLabel =
+        r.category === 'calculation'
+          ? 'Công thức & Tính toán'
+          : r.category === 'validation'
+            ? 'Kiểm tra dữ liệu'
+            : 'Điều kiện trạng thái';
+      return {
+        primary: r.searchKeywordsVi,
+        secondary: r.summaryVi,
+        title: r.titleVi,
+        focus: `${r.titleVi} ${catLabel} • ${r.moduleNameVi}`,
+        detail: `${r.searchKeywordsVi} ${r.summaryVi}`,
+      };
+    });
+    for (const row of rows) {
+      const r = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
         const catLabel =
           r.category === 'calculation'
@@ -1346,65 +1750,91 @@ function searchVietnameseLogicInternal(
             : r.category === 'validation'
               ? 'Kiểm tra dữ liệu'
               : 'Điều kiện trạng thái';
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'quy_tac_nghiep_vu',
           titleVi: r.titleVi,
           categoryVi: `${catLabel} • ${r.moduleNameVi}`,
           summaryVi: r.summaryVi,
           referenceId: r.id,
           score: score + 16,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'status') {
-    for (const st of getStatuses()) {
-      const score = scoreViMatch(query, tokens, `${st.groupVi} ${st.labelVi}`, st.value);
+    const rows = getPreparedCatalog('status', getStatuses(), (st) => ({
+      primary: `${st.groupVi} ${st.labelVi}`,
+      secondary: st.value,
+      title: `${st.labelVi} (Giá trị: ${st.value})`,
+      focus: `${st.labelVi} (Giá trị: ${st.value}) Định nghĩa / Phân loại • ${st.groupVi}`,
+      detail: `${st.groupVi}: ${st.labelVi}`,
+    }));
+    for (const row of rows) {
+      const st = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'trang_thai',
           titleVi: `${st.labelVi} (Giá trị: ${st.value})`,
           categoryVi: `Định nghĩa / Phân loại • ${st.groupVi}`,
           summaryVi: `${st.groupVi}: ${st.labelVi}`,
           referenceId: `${st.groupVi}:${st.value}`,
           score: score + 10,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'field') {
-    for (const grp of getDataFieldGroups()) {
-      const score = scoreViMatch(
-        query,
-        tokens,
-        `${grp.titleVi} ${grp.moduleNameVi}`,
-        `${grp.descriptionVi} ${grp.fieldsVi.slice(0, 12).join(' ')}`,
-      );
+    const rows = getPreparedCatalog('field', getDataFieldGroups(), (grp) => ({
+      primary: `${grp.titleVi} ${grp.moduleNameVi}`,
+      secondary: `${grp.descriptionVi} ${grp.fieldsVi.slice(0, 12).join(' ')}`,
+      title: grp.titleVi,
+      focus: `${grp.titleVi} Trường dữ liệu • ${grp.moduleNameVi}`,
+      detail: grp.fieldsVi.slice(0, 4).join('; '),
+    }));
+    for (const row of rows) {
+      const grp = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'truong_du_lieu',
           titleVi: grp.titleVi,
           categoryVi: `Trường dữ liệu • ${grp.moduleNameVi}`,
           summaryVi: grp.fieldsVi.slice(0, 4).join('; '),
           referenceId: grp.id,
           score: score + 8,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'screen') {
-    for (const sc of getScreens()) {
-      const score = scoreViMatch(
-        query,
-        tokens,
-        `${sc.screenNameVi} ${sc.featureGroupVi}`,
-        `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`,
-      );
+    const rows = getPreparedCatalog('screen', getScreens(), (sc) => {
+      const summary =
+        sc.requiredPermissionsVi.length > 0
+          ? `Yêu cầu quyền: ${sc.requiredPermissionsVi.join(', ')}`
+          : 'Màn hình tính năng';
+      return {
+        primary: `${sc.screenNameVi} ${sc.featureGroupVi}`,
+        secondary: `${sc.requiredPermissionsVi.join(' ')} ${sc.requiredModulesVi.join(' ')}`,
+        title: sc.screenNameVi,
+        focus: `${sc.screenNameVi} Màn hình • ${sc.featureGroupVi}`,
+        detail: summary,
+      };
+    });
+    for (const row of rows) {
+      const sc = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'man_hinh',
           titleVi: sc.screenNameVi,
           categoryVi: `Màn hình • ${sc.featureGroupVi}`,
@@ -1414,76 +1844,118 @@ function searchVietnameseLogicInternal(
               : 'Màn hình tính năng',
           referenceId: sc.id,
           score,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'automation') {
-    for (const auto of getAutomations()) {
-      const score = scoreViMatch(
-        query,
-        tokens,
-        `${auto.triggerEventVi} ${auto.moduleNameVi}`,
-        `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`,
-      );
+    const rows = getPreparedCatalog('automation', getAutomations(), (auto) => ({
+      primary: `${auto.triggerEventVi} ${auto.moduleNameVi}`,
+      secondary: `${auto.descriptionVi} ${auto.automaticActionsVi.join(' ')}`,
+      title: `Khi ${auto.triggerEventVi}`,
+      focus: `Khi ${auto.triggerEventVi} Xử lý tự động • ${auto.moduleNameVi}`,
+      detail: auto.automaticActionsVi.slice(0, 4).join('; '),
+    }));
+    for (const row of rows) {
+      const auto = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'tu_dong_hoa',
           titleVi: `Khi ${auto.triggerEventVi}`,
           categoryVi: `Xử lý tự động • ${auto.moduleNameVi}`,
           summaryVi: auto.automaticActionsVi.slice(0, 4).join('; '),
           referenceId: auto.id,
           score,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'doc') {
-    for (const d of (scope==='doc' ? getDiscoverableDocs() : getDocsIndex())) {
-      const score = isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi) ? 300 : scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`);
+    const docsKey = scope === 'doc' ? 'discoverable_docs' : 'docs';
+    const docsSource = scope === 'doc' ? getDiscoverableDocs() : getDocsIndex();
+    const rows = getPreparedCatalog(docsKey, docsSource, (d) => ({
+      primary: d.titleVi,
+      secondary: `${d.headingsVi.join(' ')} ${d.summaryVi}`,
+      title: d.titleVi,
+      focus: `${d.titleVi} ${d.categoryVi}`,
+      detail: d.summaryVi || d.headingsVi.slice(0, 4).join(' • '),
+    }));
+    for (const row of rows) {
+      const d = row.item;
+      const score = isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi)
+        ? 300
+        : scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'tai_lieu',
           titleVi: d.titleVi,
           categoryVi: d.categoryVi,
           summaryVi: d.summaryVi || d.headingsVi.slice(0, 4).join(' • '),
           referenceId: d.id,
           score: score + 10,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   if (scope === 'all' || scope === 'changelog') {
-    for (const cl of getChangelogsIndex()) {
-      const score = scoreViMatch(query, tokens, `${cl.date} ${cl.affectedModulesVi.join(' ')}`);
+    const rows = getPreparedCatalog('changelog', getChangelogsIndex(), (cl) => ({
+      primary: `${cl.date} ${cl.affectedModulesVi.join(' ')}`,
+      secondary: '',
+      title: `Cập nhật nghiệp vụ ngày ${cl.date}`,
+      focus: `Cập nhật nghiệp vụ ngày ${cl.date} Nhật ký cập nhật`,
+      detail: cl.affectedModulesVi.join(', ') || 'Cập nhật hệ thống',
+    }));
+    for (const row of rows) {
+      const cl = row.item;
+      const score = scorePreparedViMatch(qNorm, rawTokens, tokens, row.pNorm, row.sNorm, row.pWords, row.sWords);
       if (score > 0) {
-        hits.push({
+        const hit: SearchHitVi = {
           type: 'cap_nhat',
           titleVi: `Cập nhật nghiệp vụ ngày ${cl.date}`,
           categoryVi: 'Nhật ký cập nhật',
           summaryVi: cl.affectedModulesVi.join(', ') || 'Cập nhật hệ thống',
           referenceId: cl.markdownFile,
           score,
-        });
+        };
+        focusRecordByHit.set(hit, row.focusRecord);
+        hits.push(hit);
       }
     }
   }
 
   // Re-score older indexes on their actual customer-facing text to avoid
   // unrelated keyword or synonym overlap dominating aggregate results.
+  const intentBoost = scope === 'all' ? detectQueryIntentBoost(query) : () => 0;
+  const pqAllDirect = scope === 'all' ? prepareFocusQuery(query) : null;
+  const pqAllVariant = scope === 'all' && variant ? prepareFocusQuery(variant) : null;
   const relevant = scope !== 'all' ? hits : hits.flatMap((hit) => {
-    if (KNOWLEDGE_SCOPES.some((kind) => kind === hit.type)) return [hit];
-    const lexical = focusScore(query, {
+    if (KNOWLEDGE_SCOPES.some((kind) => kind === hit.type)) {
+      const boost = intentBoost(hit);
+      return [boost ? { ...hit, score: hit.score + boost } : hit];
+    }
+    const focusRec = focusRecordByHit.get(hit) ?? {
       title: hit.titleVi, focus: hit.titleVi + ' ' + hit.categoryVi, detail: hit.summaryVi,
-    });
+    };
+    const directLexical = focusScorePrepared(pqAllDirect, focusRec);
+    const variantLexical = pqAllVariant ? Math.max(0, focusScorePrepared(pqAllVariant, focusRec) - 6) : 0;
+    const lexical = Math.max(directLexical, variantLexical);
     const permissionExact = hit.type === 'phan_quyen' && hit.score >= PERMISSION_DIRECT_MATCH_FLOOR;
     const score = permissionExact ? Math.max(180, lexical) : lexical;
     if (!score) return [];
     const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
-    return [{ ...hit, score: score + weight }];
+    const rescored: SearchHitVi = { ...hit, score: score + weight };
+    const boost = intentBoost(rescored);
+    return [boost ? { ...rescored, score: rescored.score + boost } : rescored];
   });
   const sorted=rankEvidenceCandidates(query,filterNamedIntegration(query,relevant)
     .sort((a,b)=>b.score-a.score||a.titleVi.localeCompare(b.titleVi,'vi')||a.referenceId.localeCompare(b.referenceId)),limit);

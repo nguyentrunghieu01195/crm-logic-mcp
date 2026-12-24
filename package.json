@@ -12,7 +12,9 @@
     "start:tsx": "tsx src/mcp/http-server.ts",
     "typecheck": "tsc --noEmit",
     "dev:mcp": "tsx src/mcp/http-server.ts",
-    "test:mcp": "tsx src/mcp/smoke-test.ts"
+    "test:mcp": "tsx src/mcp/smoke-test.ts",
+    "test:formulas": "tsx src/mcp/formula-check.ts",
+    "benchmark": "tsx src/mcp/benchmark.ts"
   },
   "engines": {
     "node": ">=20.0.0"
