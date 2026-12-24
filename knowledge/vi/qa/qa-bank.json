@@ -74265,7 +74265,7 @@
     "moduleNameVi": "Nhật ký Email Marketing",
     "questionType": "Trạng thái",
     "questionVi": "Email gốc đã gửi thành công hết rồi, vì sao không có nút Gửi lại ở dòng đó?",
-    "answerVi": "Gửi lại email gốc cần còn email thất bại thuộc đợt và quyền phù hợp. Nếu tất cả đã gửi thành công, không dùng thao tác gửi lại chỉ để kiểm tra. Đối chiếu thống kê từng thư và chỉ xử lý các trường hợp thực sự cần.",
+    "answerVi": "Ở dòng Email gốc trong phạm vi được xem, nút Gửi lại xét bản ghi gốc còn hiệu lực, quyền Truy cập của Email Marketing và có thư con ở trạng thái Gửi thất bại hoặc Chờ gửi. Nếu toàn bộ thư con đã Gửi thành công thì không đạt phép kiểm trạng thái này. Khi thực hiện thao tác, hệ thống còn kiểm tra bản ghi và quyền; số ứng viên được đếm riêng là thư con còn hiệu lực thuộc nhóm Thất bại (gửi thất bại, bị chặn hoặc chờ gửi đã có dấu vết xử lý trước). Thư chờ lần đầu có thể đạt phép kiểm nút nhưng không thuộc nhóm đếm gửi lại; chỉ có thư bị chặn không đủ cho phép kiểm nút này. Số ứng viên không phải số đã gửi thành công hoặc tới hộp thư. Đối chiếu từng thư, nguyên nhân và trạng thái hủy nhận trước khi gửi lại.",
     "tags": [
       "Nhật ký Email Marketing",
       "tiếp thị",
