@@ -22,7 +22,7 @@ const FORMULA_PROBES: ReadonlyArray<FormulaProbe> = [
   {
     ruleId: 'quytac-dbf34bf70c5aa3eee36d',
     query: 'Công thức tính tồn quỹ hiện tại của quỹ tiền',
-    expectTokens: ['so du dau ky', 'phieu thu', 'phieu chi'],
+    expectTokens: ['so du dau ky', 'phieu thu', 'phieu chi', 'nhap so du dau ky tai khoan ke toan', 'khong tinh phieu bao huy trong nhanh nay'],
   },
   {
     ruleId: 'quytac-ad7a33974f52365b1de7',

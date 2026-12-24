@@ -1,7 +1,7 @@
 # Quỹ, thu chi và chuyển quỹ
 
 ## Số dư hiện tại khác báo cáo theo kỳ
-Khi tính lại số tiền hiện tại, lấy số dư đầu kỳ nếu có ngày chốt, cộng thu đã hoàn thành, trừ chi đã hoàn thành, cộng chuyển đến và trừ chuyển đi với phiếu chuyển hợp lệ đã duyệt. Nếu có ngày chốt, chỉ lấy phiếu có ngày sau mốc đó. Báo cáo lịch sử có cách chọn chứng từ theo trạng thái và khoảng ngày riêng, nên đừng lấy tổng tất cả các phiếu trên màn hình thay cho số hiện tại.
+Khi sửa quỹ, bước tính ban đầu lấy số dư đầu kỳ nếu có ngày chốt và chỉ lấy các phiếu còn hiệu lực: thu Đã thu cộng vào tồn, chi Đã chi trừ khỏi tồn, chuyển quỹ Đã duyệt thì cộng chuyển đến và trừ chuyển đi. Báo hủy chưa tính ở bước này. Sau khi lưu và tính lại thành công, phiếu Báo hủy còn hiệu lực cũng được tính. Khi có mốc chốt, phép tính lại chỉ lấy chứng từ có ngày/giờ sau mốc; khi không có mốc, phần số dư đầu kỳ bằng 0. Báo cáo lịch sử cũng gồm Báo hủy còn hiệu lực trong phạm vi kỳ, xét phát sinh sau ngày chốt từ ngày kế tiếp. Nhập số dư đầu kỳ tài khoản kế toán liên kết có nhánh tính riêng, không gồm Báo hủy. Không dùng số đang hiển thị hoặc tổng tất cả phiếu thay báo cáo theo kỳ; đối chiếu mốc chốt, số tồn sau lần tính lại và từng quỹ.
 
 ## Sáu vị trí của ngày chốt
 1. Chưa chốt: số trước kỳ là phát sinh trước ngày bắt đầu; phần trong kỳ là phát sinh từ đầu đến cuối kỳ.

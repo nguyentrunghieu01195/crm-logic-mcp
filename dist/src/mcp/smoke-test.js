@@ -3988,6 +3988,19 @@ function qaEvidenceProbes() {
         { tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required: [['Các điều kiện và phạm vi cần đối chiếu:'], ['Giữ nguyên: giữ các số công này đã lưu.'], [row.answerVi.slice(0, 75)]] }
     ];
 }
+function fundBalanceScopeProbes() {
+    // Canonical/alias probes of source-reviewed scope, not live balances.
+    const checks = [["vi-9535", ["chưa tính phiếu Báo hủy", "Sau khi lưu và tính lại thành công", "nhánh tính riêng, chưa gồm Báo hủy", "không tự xác định số ở một ô hay một dòng báo cáo"]], ["vi-9261", ["cùng ngày lịch", "ngày/giờ chứng từ lớn hơn chặt", "Bước xác nhận thu xét ngày chứng từ theo ngày lịch"]], ["vi-9378", ["phần số dư đầu kỳ bằng 0", "Báo hủy còn hiệu lực", "không gồm Báo hủy"]], ["vi-9379", ["bằng đúng mốc chốt", "Không đồng nhất cùng ngày lịch", "báo cáo theo kỳ xét ngày lịch"]]];
+    const out = [];
+    for (const [id, terms] of checks) {
+        const row = getQuestionAnswers().find(q => q.id === id);
+        assert.ok(row && row.alternativeQuestionsVi?.length);
+        const required = terms.map(term => [term]);
+        out.push({ tool: 'search_qa', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required });
+        out.push({ tool: 'search_logic', args: { query: normalizeVi(row.alternativeQuestionsVi[0]), limit: 1 }, firstTitleIncludes: row.questionVi, required });
+    }
+    return out;
+}
 function aliasProbes() {
     const out = [];
     for (const rows of getNewQaGroups().values()) {
@@ -4082,7 +4095,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...fundBalanceScopeProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {

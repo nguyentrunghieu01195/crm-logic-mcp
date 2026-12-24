@@ -40,8 +40,8 @@
       "aliasesVi": ["hủy phiếu thu", "hủy phiếu chi", "hủy phiếu chuyển quỹ", "quỹ tiền", "phiếu thu", "phiếu chi", "phiếu chuyển quỹ", "tồn quỹ"],
       "upstreamSourcesVi": ["Lập thủ công", "Đơn hàng bán / Đơn hàng mua", "Đề nghị thanh toán / Yêu cầu chi phí", "Đợt thanh toán đơn hàng"],
       "directImpactsVi": [
-        "Phiếu thu Đã thu / Phiếu chi Đã chi còn hiệu lực; Phiếu chuyển quỹ Đã duyệt còn hiệu lực. Nếu quỹ có mốc chốt số dư đầu kỳ, chỉ tính các chứng từ có ngày chứng từ sau mốc chốt.",
-        "Hủy phiếu thu/chi đã hoàn thành: hoàn lại số tiền vào tổng tồn quỹ hiện tại (nếu ngày chứng từ > ngày chốt), hoàn tác thanh toán đơn hàng liên kết, tháo gắn đợt thanh toán và ghi nhật ký quỹ."
+        "Khi lần tính lại tồn quỹ sau lưu sửa quỹ thành công, phiếu thu Đã thu, phiếu chi Đã chi, chuyển quỹ Đã duyệt và phiếu Báo hủy còn hiệu lực được tính trong phạm vi phù hợp; phiếu Chờ duyệt, Đã hủy hoặc đã xóa không tính. Có mốc chốt thì chỉ tính chứng từ có ngày/giờ sau mốc.",
+        "Khi xác nhận hủy thành công một phiếu còn hiệu lực đã được tính vào tồn quỹ, hoàn tác khoản tiền theo đúng hướng: thu bị hủy làm giảm tồn, chi đã ở Báo hủy trước khi xác nhận hủy làm tăng tồn; chuyển quỹ bị hủy làm tăng quỹ chuyển và giảm quỹ nhận theo mốc riêng từng quỹ. Chỉ xét khi khoản đã được ghi nhận và điều kiện ngày của từng bước áp dụng; không suy mọi lần báo hủy đều đổi tồn."
       ],
       "indirectImpactsVi": [
         "Cập nhật lại Công nợ phải thu/phải trả khách hàng, thống kê số tiền đã thanh toán của khách hàng và chi tiết Ngân sách liên kết",
@@ -49,16 +49,16 @@
       ],
       "configDependentImpactsVi": [
         "Nếu ngày chứng từ hạch toán rơi vào Kỳ kế toán đã khóa sổ thì thao tác xóa/sửa chứng từ hạch toán bị chặn",
-        "Khi phiếu mới chuyển sang trạng thái Báo hủy (chờ xác nhận hủy) thì tiền VẪN được tính trong tồn quỹ cho tới khi xác nhận hủy chính thức"
+        "Báo hủy khác Đã hủy. Bước tính ban đầu khi sửa quỹ và nhánh tính lại sau nhập số dư đầu kỳ tài khoản kế toán liên kết không tính Báo hủy; lần tính lại sau lưu thành công và báo cáo theo kỳ đã đối chiếu thì tính Báo hủy còn hiệu lực trong phạm vi thời gian phù hợp."
       ],
       "downstreamChainVi": [
-        "Phiếu thu Đã thu / Phiếu chi Đã chi còn hiệu lực; Phiếu chuyển quỹ Đã duyệt còn hiệu lực. Nếu quỹ có mốc chốt số dư đầu kỳ, chỉ tính các chứng từ có ngày chứng từ sau mốc chốt → Tồn quỹ hiện tại",
+        "Phiếu Đã thu/Đã chi/Chuyển quỹ Đã duyệt hoặc Báo hủy còn hiệu lực, đủ điều kiện thời gian → Tồn quỹ sau lần tính lại thành công; đối chiếu riêng báo cáo theo kỳ và số hiển thị hiện thời.",
         "Phiếu thu / Phiếu chi gắn đơn hàng → Công nợ phải thu / phải trả và Trạng thái thanh toán đơn hàng (hủy phiếu sẽ hoàn tác thanh toán và tháo đợt thanh toán)",
         "Phiếu thu / Phiếu chi / Phiếu chuyển quỹ → Chứng từ hạch toán trên Sổ nhật ký chung và chi tiết Ngân sách"
       ],
       "requiredPermissionsVi": ["Quyền duyệt/xác nhận hủy phiếu thu chi theo quy trình quỹ và vai trò thủ quỹ/quản lý quỹ"],
       "blockingConditionsVi": ["Chỉ cho phép sửa hoặc xóa trực tiếp khi phiếu ở trạng thái Chờ duyệt; phiếu đã hoàn thành phải đi qua quy trình hủy", "Kỳ kế toán đã khóa chặn xóa chứng từ hạch toán liên kết"],
-      "exceptionsVi": ["Phiếu có ngày chứng từ trước hoặc trùng đúng ngày chốt số dư đầu kỳ không làm đổi tồn quỹ hiện tại", "Phiếu đang Báo hủy chưa xác nhận vẫn còn nằm trong tồn quỹ"]
+      "exceptionsVi": ["Phép tính lại số tồn so ngày/giờ chứng từ lớn hơn chặt mốc chốt nếu có. Phép cập nhật thu/chi/chuyển quỹ theo xác nhận và báo cáo theo kỳ xét ngày; báo cáo lấy phát sinh sau ngày chốt từ ngày kế tiếp.", "Không thể kết luận số tồn tức thời khi chưa xác định bước tính lại đã hoàn tất, ngày chứng từ, trạng thái và quỹ. Báo hủy chưa đồng nghĩa Đã hủy."]
     },
     {
       "id": "impact-fund-cutoff-change",
@@ -67,23 +67,24 @@
       "aliasesVi": ["thay đổi ngày chốt quỹ", "đổi ngày chốt quỹ", "thay đổi số dư đầu kỳ", "số dư đầu kỳ", "ngày chốt quỹ", "quỹ tiền", "tồn quỹ quá khứ"],
       "upstreamSourcesVi": ["Thao tác chỉnh sửa cấu hình Số dư đầu kỳ và Ngày chốt trên phân hệ Quỹ tiền"],
       "directImpactsVi": [
-        "Ngay khi lưu thay đổi quỹ, hệ thống tự động kích hoạt tính lại toàn bộ tổng tồn quỹ hiện tại theo mốc số dư đầu kỳ và ngày chốt mới",
-        "Mọi phiếu thu/chi/chuyển quỹ có ngày chứng từ nhỏ hơn hoặc bằng ngày chốt mới bị loại khỏi tổng phát sinh tồn quỹ hiện tại"
+        "Khi lưu thay đổi quỹ thành công, hệ thống kích hoạt bước tính lại số tồn theo mốc số dư đầu kỳ và ngày chốt mới. Tồn ban đầu khi sửa quỹ và tồn sau lần tính lại thành công có phạm vi trạng thái khác nhau.",
+        "Khi lần tính lại hoàn tất, có mốc chốt hợp lệ thì chỉ cộng/trừ chứng từ có ngày/giờ sau mốc; phiếu Đã thu/Đã chi/Chuyển quỹ Đã duyệt và Báo hủy phải còn hiệu lực."
       ],
       "indirectImpactsVi": [
         "Làm thay đổi số liệu Tồn quỹ lịch sử theo 6 trường hợp mốc thời gian (kỳ lọc nằm hoàn toàn trước ngày chốt mới trả về 0)",
         "Tác động trực tiếp đến số dư hiển thị trên Báo cáo thu chi quỹ và đối chiếu dòng tiền nội bộ"
       ],
       "configDependentImpactsVi": [
-        "Nếu bỏ trống ngày chốt quỹ hợp lệ thì phần số dư đầu kỳ được tính bằng 0 khi tính lại tồn quỹ"
+        "Nếu chưa khai báo ngày chốt, phần số dư đầu kỳ được tính bằng 0 trong lần tính lại sau lưu.",
+        "Việc tính lại sau lưu thành công gồm Báo hủy còn hiệu lực, còn bước tính ban đầu chưa gồm Báo hủy. Không khẳng định số tức thời khi chưa đối chiếu kết quả tính lại."
       ],
       "downstreamChainVi": [
-        "Đổi Số dư đầu kỳ / Ngày chốt quỹ → Kích hoạt tính lại tồn quỹ hiện tại (chỉ cộng trừ chứng từ có ngày > ngày chốt)",
+        "Đổi Số dư đầu kỳ / Ngày chốt quỹ → Kích hoạt tính lại số tồn; đối chiếu kết quả sau khi hoàn tất và trạng thái, ngày/giờ chứng từ.",
         "Đổi Ngày chốt quỹ → Thay đổi kết quả báo cáo Tồn quỹ quá khứ theo 6 trường hợp so sánh mốc ngày chốt"
       ],
       "requiredPermissionsVi": ["Quyền sửa cấu hình quỹ tiền / quản lý quỹ"],
       "blockingConditionsVi": ["Không thể xóa quỹ đang còn số dư hoặc đã phát sinh chứng từ liên quan", "Người quản lý quỹ và Thủ quỹ là trường bắt buộc khi tạo/sửa quỹ"],
-      "exceptionsVi": ["Chứng từ trùng đúng ngày chốt không được cộng trừ vào tồn quỹ hiện tại vì so sánh chặt lớn hơn (>)"]
+      "exceptionsVi": ["Phép tính lại số tồn loại chứng từ có ngày/giờ bằng hoặc trước mốc. Báo cáo theo kỳ đối chiếu theo ngày, phần phát sinh sau ngày chốt từ ngày kế tiếp; không đồng nhất phép so mốc với từng báo cáo hoặc thao tác."]
     },
     {
       "id": "impact-customer-owner-change",

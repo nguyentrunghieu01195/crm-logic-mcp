@@ -91545,7 +91545,7 @@
     "moduleNameVi": "Quỹ, Phiếu thu, Phiếu chi và Chuyển quỹ",
     "questionType": "Công thức tính",
     "questionVi": "Phiếu thu ghi ngày chứng từ trùng đúng ngày chốt số dư đầu kỳ của quỹ có được cộng vào tồn quỹ hiện tại không?",
-    "answerVi": "Không. Khi quỹ đã khai báo ngày chốt số dư đầu kỳ, phép tính tồn quỹ hiện tại chỉ cộng trừ các phiếu có ngày chứng từ lớn hơn hẳn (sau) ngày chốt. Phiếu trùng hoặc trước ngày chốt được xem là đã nằm trong số dư đầu kỳ.",
+    "answerVi": "Không thể kết luận chỉ từ việc hai giá trị cùng ngày lịch. Phép tính lại số tồn khi có mốc chốt so ngày/giờ chứng từ lớn hơn chặt mốc đã lưu: bằng đúng mốc hoặc trước mốc không tính, sau mốc có thể tính nếu đủ trạng thái và hiệu lực. Bước xác nhận thu xét ngày chứng từ theo ngày lịch, không cộng tiền khi cùng ngày chốt; báo cáo theo kỳ chỉ lấy phát sinh từ ngày kế tiếp. Cần xác định màn hình và thời điểm được hỏi.",
     "tags": [
       "tồn quỹ hiện tại",
       "ngày chốt quỹ",
@@ -93491,7 +93491,7 @@
       "Có nhập số tiền số dư đầu kỳ nhưng để trống ngày chốt quỹ thì hệ thống có cộng số đó vào tồn quỹ không?",
       "Vì sao tồn quỹ hiện tại không cộng số dư đầu kỳ dù đã điền số tiền?"
     ],
-    "answerVi": "Khi ngày chốt số dư đầu kỳ bị để trống (null), hệ thống đưa phần số dư đầu kỳ về 0 khi tính tồn quỹ hiện tại, đồng thời cộng toàn bộ phiếu thu/chi đã hoàn thành và phiếu chuyển quỹ đã duyệt không kể mốc ngày. Muốn tính cả số dư đầu kỳ thì bắt buộc phải nhập ngày chốt số dư.",
+    "answerVi": "Khi chưa khai báo ngày chốt số dư đầu kỳ, phần số dư đầu kỳ bằng 0 trong lần tính lại số tồn sau lưu sửa quỹ; không có giới hạn sau mốc chốt. Lần tính lại đó lấy thu Đã thu, chi Đã chi, chuyển quỹ Đã duyệt và Báo hủy còn hiệu lực, cộng/trừ theo đúng chiều. Bước tính ban đầu khi sửa quỹ và phép tính lại sau nhập số dư đầu kỳ tài khoản kế toán liên kết không gồm Báo hủy. Không kết luận số tồn thực tế nếu chưa đối chiếu bước tính lại và chứng từ.",
     "tags": [
       "số dư đầu kỳ",
       "ngày chốt quỹ",
@@ -93508,7 +93508,7 @@
       "Phiếu thu hoặc chi lập trùng ngày chốt số dư đầu kỳ có làm tăng giảm tồn quỹ hiện tại không?",
       "Chứng từ thu chi lập trước hoặc đúng ngày chốt quỹ có làm thay đổi tồn quỹ hiện tại không?"
     ],
-    "answerVi": "Không được cộng thêm. Hệ thống so sánh chặt ngày chứng từ lớn hơn hẳn (>) ngày chốt số dư đầu kỳ. Mọi phiếu phát sinh trước hoặc đúng bằng ngày chốt được xem là đã phản ánh trong số dư đầu kỳ chốt cuối ngày hôm đó.",
+    "answerVi": "Tại phép tính lại số tồn, ngày/giờ chứng từ bằng đúng mốc chốt hoặc trước mốc không được cộng/trừ vào phần sau chốt; ngày/giờ sau mốc có thể tính nếu phiếu đủ điều kiện. Không đồng nhất cùng ngày lịch với bằng đúng mốc ngày/giờ. Phép cập nhật theo xác nhận chứng từ và báo cáo theo kỳ xét ngày lịch, không cộng phát sinh ngày chốt vào phần sau ngày chốt.",
     "tags": [
       "ngày chốt quỹ",
       "tồn quỹ",
@@ -96200,7 +96200,7 @@
       "Cách tính tồn quỹ tại một khoảng thời gian trong quá khứ theo 6 trường hợp ngày chốt số dư đầu kỳ là gì?",
       "Sửa ngày chứng từ, đổi số dư đầu kỳ/ngày chốt, phiếu Báo hủy, phiếu đã xóa và kỳ kế toán bị khóa ảnh hưởng tồn quỹ ra sao?"
     ],
-    "answerVi": "Quy tắc xử lý đầy đủ cho tồn quỹ hiện tại và tồn quỹ lịch sử trên Getfly CRM v6: (1) Tồn quỹ hiện tại: lấy Số dư đầu kỳ (chỉ cộng khi có ngày chốt hợp lệ; nếu bỏ trống ngày chốt thì phần đầu kỳ tính bằng 0) cộng tổng Phiếu thu và Chuyển quỹ đến, trừ tổng Phiếu chi và Chuyển quỹ đi có ngày chứng từ LỚN HƠN chặt ngày chốt (ngày chứng từ trước hoặc trùng đúng ngày chốt đều không cộng trừ). (2) Trạng thái phiếu tính vào tồn quỹ: chỉ tính các phiếu chưa bị xóa và ở trạng thái Hoàn thành (phiếu thu/chi) hoặc Đã duyệt (chuyển quỹ). Lưu ý quan trọng: phiếu đang ở trạng thái Báo hủy (chờ xác nhận hủy) VẪN còn được tính trong tồn quỹ cho tới khi xác nhận hủy chính thức sang Đã hủy; phiếu Chờ duyệt, Đã hủy và phiếu bị xóa đều không tính. (3) Tồn quỹ tại một khoảng thời gian trong quá khứ [Bắt đầu, Kết thúc] so với ngày chốt C chia 6 trường hợp: chưa có ngày chốt (tính bình thường toàn bộ chứng từ trước và trong kỳ); C nhỏ hơn ngày bắt đầu (đầu kỳ lọc = số dư đầu kỳ + phát sinh từ C+1 đến trước ngày bắt đầu); C trùng ngày bắt đầu hoặc nằm giữa kỳ (đầu kỳ lọc = 0, trong kỳ = số dư đầu kỳ + phát sinh từ C+1 đến ngày kết thúc); C trùng ngày kết thúc (đầu kỳ lọc = 0, trong kỳ = số dư đầu kỳ, không có chứng từ phát sinh sau C); toàn bộ kỳ lọc nằm trước ngày chốt C (cả đầu kỳ lẫn trong kỳ đều trả về 0). (4) Đổi số dư đầu kỳ hoặc ngày chốt quỹ: khi cập nhật quỹ, hệ thống tự kích hoạt tính lại toàn bộ tồn quỹ theo mốc mới. (5) Sửa ngày chứng từ và xóa phiếu: chỉ cho phép sửa hoặc xóa phiếu thu/chi/chuyển quỹ khi phiếu còn ở trạng thái Chờ duyệt và chưa bị xóa; phiếu đã duyệt/hoàn thành bị chặn sửa trực tiếp. (6) Kỳ kế toán bị khóa: khi ngày hạch toán rơi vào kỳ đã khóa sổ, hệ thống chặn lập, sửa, duyệt hoặc xóa các chứng từ hạch toán kế toán liên kết với phiếu quỹ.",
+    "answerVi": "Khi sửa quỹ, bước tính ban đầu chỉ lấy phiếu còn hiệu lực: thu Đã thu, chi Đã chi, chuyển quỹ Đã duyệt; chưa tính phiếu Báo hủy. Sau khi lưu và tính lại thành công, còn tính Báo hủy còn hiệu lực cùng các trạng thái trên. Báo cáo theo kỳ lấy cùng các trạng thái còn hiệu lực trong phạm vi ngày. Nhập số dư đầu kỳ tài khoản kế toán liên kết quỹ có nhánh tính riêng, chưa gồm Báo hủy: lấy thu Đã thu, chi Đã chi, chuyển quỹ Đã duyệt. Báo hủy khác Đã hủy. Khi có mốc chốt, hai bước tính trước và sau lưu chỉ cộng/trừ chứng từ có ngày/giờ lớn hơn chặt mốc đã lưu; không có mốc thì phần số dư đầu kỳ bằng 0. Tồn quỹ sau lần tính lại thành công = số dư đầu kỳ (nếu có mốc chốt) + thu + chuyển đến − chi − chuyển đi, từ các phiếu đủ điều kiện; phiếu Chờ duyệt, Đã hủy và phiếu bị xóa không tính trong phép tính lại này. Báo cáo theo kỳ dùng khoảng ngày, phần phát sinh sau ngày chốt từ ngày kế tiếp. Đây là điều kiện của phép tính, không tự xác định số ở một ô hay một dòng báo cáo; cần đối chiếu đúng báo cáo, quỹ, mốc ngày/giờ, trạng thái và kết quả tính lại. Xét từng quỹ và quỹ con còn hiệu lực theo mốc riêng: (1) chưa có ngày chốt: đầu kỳ lấy phát sinh trước ngày bắt đầu, trong kỳ lấy phát sinh giữa hai ngày lọc; (2) chốt trước kỳ: đầu kỳ = số dư chốt + phát sinh từ ngày sau chốt đến trước ngày bắt đầu, trong kỳ lấy phát sinh thuộc kỳ; (3) chốt trùng ngày bắt đầu hoặc (4) nằm giữa kỳ: đầu kỳ = 0, trong kỳ = số dư chốt + phát sinh từ ngày sau chốt đến hết kỳ; (5) chốt trùng ngày kết thúc và sau ngày bắt đầu: đầu kỳ = 0, trong kỳ = số dư chốt; (6) kỳ lọc kết thúc trước ngày chốt: cả đầu kỳ và trong kỳ bằng 0. Về sửa/xóa phiếu và khóa kỳ kế toán: (5) Sửa ngày chứng từ và xóa phiếu: chỉ cho phép sửa hoặc xóa phiếu thu/chi/chuyển quỹ khi phiếu còn ở trạng thái Chờ duyệt và chưa bị xóa; phiếu đã duyệt/hoàn thành bị chặn sửa trực tiếp. (6) Kỳ kế toán bị khóa: khi ngày hạch toán rơi vào kỳ đã khóa sổ, hệ thống chặn lập, sửa, duyệt hoặc xóa các chứng từ hạch toán kế toán liên kết với phiếu quỹ.",
     "tags": [
       "tồn quỹ quá khứ",
       "số dư đầu kỳ",

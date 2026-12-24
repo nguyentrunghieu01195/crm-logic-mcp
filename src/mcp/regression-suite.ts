@@ -524,8 +524,11 @@ async function run(): Promise<void> {
     const impactFund = await callToolText('explain_business_impact', { topic: 'Quỹ tiền và chứng từ thu chi' });
     check('Business graph [Tồn quỹ]: tách chứng từ thu/chi hoàn thành, chuyển quỹ đã duyệt và mốc chốt có điều kiện', () => {
       const fundSection = impactFund.split(/^## /m).find(t => t.startsWith('Quỹ tiền & Chứng từ thu chi / chuyển quỹ')) ?? '';
-      assert.match(fundSection, /Phiếu thu Đã thu \/ Phiếu chi Đã chi còn hiệu lực; Phiếu chuyển quỹ Đã duyệt còn hiệu lực\./);
-      assert.match(fundSection, /Nếu quỹ có mốc chốt số dư đầu kỳ, chỉ tính các chứng từ có ngày chứng từ sau mốc chốt/);
+      assert.ok(fundSection.includes("Khi lần tính lại tồn quỹ sau lưu sửa quỹ thành công, phiếu thu Đã thu, phiếu chi Đã chi, chuyển quỹ Đã duyệt và phiếu Báo hủy còn hiệu lực được tính trong phạm vi phù hợp; phiếu Chờ duyệt, Đã hủy hoặc đã xóa không tính. Có mốc chốt thì chỉ tính chứng từ có ngày/giờ sau mốc."));
+      assert.ok(fundSection.includes("Khi xác nhận hủy thành công một phiếu còn hiệu lực đã được tính vào tồn quỹ, hoàn tác khoản tiền theo đúng hướng: thu bị hủy làm giảm tồn, chi đã ở Báo hủy trước khi xác nhận hủy làm tăng tồn; chuyển quỹ bị hủy làm tăng quỹ chuyển và giảm quỹ nhận theo mốc riêng từng quỹ. Chỉ xét khi khoản đã được ghi nhận và điều kiện ngày của từng bước áp dụng; không suy mọi lần báo hủy đều đổi tồn."));
+      assert.ok(fundSection.includes("Báo hủy khác Đã hủy. Bước tính ban đầu khi sửa quỹ và nhánh tính lại sau nhập số dư đầu kỳ tài khoản kế toán liên kết không tính Báo hủy; lần tính lại sau lưu thành công và báo cáo theo kỳ đã đối chiếu thì tính Báo hủy còn hiệu lực trong phạm vi thời gian phù hợp."));
+      assert.ok(fundSection.includes("Phép tính lại số tồn so ngày/giờ chứng từ lớn hơn chặt mốc chốt nếu có. Phép cập nhật thu/chi/chuyển quỹ theo xác nhận và báo cáo theo kỳ xét ngày; báo cáo lấy phát sinh sau ngày chốt từ ngày kế tiếp."));
+      assert.ok(fundSection.includes("Không thể kết luận số tồn tức thời khi chưa xác định bước tính lại đã hoàn tất, ngày chứng từ, trạng thái và quỹ. Báo hủy chưa đồng nghĩa Đã hủy."));
       assert.doesNotMatch(fundSection, /Phiếu thu \/ Phiếu chi \/ Phiếu chuyển quỹ \(Đã duyệt/);
     });
 
@@ -543,7 +546,13 @@ async function run(): Promise<void> {
       limit: 3,
     });
     check('v6.0 Lock [Fund — 15 Scenarios]: 6 trường hợp quá khứ, Báo hủy, Xóa phiếu, Sửa ngày chứng từ, Khóa kỳ kế toán', () => {
-      assert.match(fundHist, /6 trường hợp/i);
+      assert.ok(fundHist.includes("Xét từng quỹ và quỹ con còn hiệu lực theo mốc riêng"));
+      assert.ok(fundHist.includes("(1) chưa có ngày chốt: đầu kỳ lấy phát sinh trước ngày bắt đầu"));
+      assert.ok(fundHist.includes("(2) chốt trước kỳ: đầu kỳ = số dư chốt + phát sinh từ ngày sau chốt"));
+      assert.ok(fundHist.includes("(3) chốt trùng ngày bắt đầu"));
+      assert.ok(fundHist.includes("(4) nằm giữa kỳ: đầu kỳ = 0, trong kỳ = số dư chốt"));
+      assert.ok(fundHist.includes("(5) chốt trùng ngày kết thúc và sau ngày bắt đầu: đầu kỳ = 0, trong kỳ = số dư chốt"));
+      assert.ok(fundHist.includes("(6) kỳ lọc kết thúc trước ngày chốt: cả đầu kỳ và trong kỳ bằng 0"));
       assert.match(fundHist, /Báo hủy/i);
       assert.match(fundHist, /Chờ duyệt/i);
       assert.match(fundHist, /khóa sổ|khóa kỳ kế toán/i);

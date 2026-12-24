@@ -437,11 +437,11 @@
   },
   {
     "id": "vi-9535",
-    "conditionsVi": "Phân biệt tồn quỹ hiện tại, 6 trường hợp tồn quỹ quá khứ theo mốc ngày chốt, trạng thái Báo hủy/Đã hủy/Đã xóa, sửa ngày chứng từ và khóa kỳ kế toán.",
-    "formulaVi": "Tồn hiện tại = (có ngày chốt ? số dư đầu kỳ : 0) + Thu + Chuyển đến − Chi − Chuyển đi (chứng từ ngày > ngày chốt, chưa xóa, Hoàn thành/Đã duyệt hoặc đang Báo hủy).",
-    "exceptionsVi": "Kỳ lọc quá khứ kết thúc trước ngày chốt trả về 0; sửa/xóa phiếu quỹ chỉ được ở trạng thái Chờ duyệt; kỳ kế toán khóa chặn tạo/sửa/xóa chứng từ hạch toán liên kết.",
-    "scopeVi": "Quỹ tiền, phiếu thu/chi/chuyển quỹ, báo cáo tồn quỹ lịch sử và khóa kỳ kế toán.",
-    "answerDigest": "8823934f89e1cbc762b8a32c252006e9aae8b7fc13466803da3bbc279e35273e"
+    "conditionsVi": "Phân biệt bước tính ban đầu khi sửa quỹ, lần tính lại tồn quỹ sau lưu thành công, báo cáo theo kỳ và lần tính riêng khi nhập số dư đầu kỳ tài khoản kế toán liên kết. Báo hủy khác Đã hủy.",
+    "formulaVi": "Tồn quỹ sau lần tính lại thành công = số dư đầu kỳ (nếu có mốc chốt) + thu + chuyển đến − chi − chuyển đi; phiếu còn hiệu lực Đã thu/Đã chi/Đã duyệt hoặc Báo hủy đủ phạm vi.",
+    "exceptionsVi": "Bước tính ban đầu khi sửa quỹ và khi nhập số dư đầu kỳ tài khoản kế toán không gồm Báo hủy. Khi tính số tồn so ngày/giờ chứng từ > mốc chốt; báo cáo theo kỳ xét theo ngày, từ ngày sau chốt. Kỳ lọc kết thúc trước ngày chốt của quỹ đang xét: phần đầu kỳ và trong kỳ của riêng quỹ đó bằng 0; quỹ con khác xét theo mốc riêng.",
+    "scopeVi": "Quỹ tiền và báo cáo tồn quỹ theo kỳ. Đây là các điều kiện của phép tính, không tự xác định số ở một ô hay một dòng báo cáo. Cần đối chiếu đúng báo cáo, quỹ, mốc ngày/giờ, trạng thái và kết quả tính lại. Không suy rộng sang mọi phép tính kế toán.",
+    "answerDigest": "ef8e84125b8419bdd0eba37572b12f96e5a8ea68efab0abdf8398f20c61e9248"
   },
   {
     "id": "vi-9536",

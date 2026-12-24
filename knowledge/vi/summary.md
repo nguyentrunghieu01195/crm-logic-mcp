@@ -7,7 +7,7 @@
 - Nguồn tạo và liên kết: 26 đối tượng.
 - Kiểm tra dữ liệu và tính toán: 271 quy tắc kiểm tra, 35 quy tắc tính toán, 141 cẩm nang.
 - Hỏi đáp: 6106 câu.
-- Nhật ký đối chiếu: 3 mục.
+- Nhật ký đối chiếu: 4 mục.
 
 ## Danh mục phân hệ
 
