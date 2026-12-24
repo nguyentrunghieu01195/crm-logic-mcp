@@ -96430,5 +96430,89 @@
       "bản nháp",
       "hẹn giờ"
     ]
+  },
+  {
+    "id": "vi-10062",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong kết quả ngân sách qua MCP, định mức đang chờ duyệt có làm thay đổi phần vượt và tỷ lệ đã dùng ngay không?",
+    "answerVi": "Không. Trong kết quả chi tiết ngân sách qua MCP, định mức hiện tại đã duyệt và định mức dương đang chờ duyệt là hai số riêng. Phần còn lại = định mức hiện tại − thực chi; phần vượt = lớn hơn giữa 0 và thực chi − định mức hiện tại; tỷ lệ đã dùng = thực chi ÷ định mức hiện tại × 100, làm tròn 2 chữ số. Không có tỷ lệ nếu định mức hiện tại bằng 0 hoặc âm. Tổng dự kiến sau duyệt chỉ là số giả định thay định mức hiện tại bằng mức chờ nếu mức chờ dương. Ví dụ hiện tại 100 triệu, đề nghị 150 triệu, thực chi 120 triệu: còn −20 triệu, vượt 20 triệu, đã dùng 120%, không phải còn 30 triệu và 80%. Tổng chỉ cộng mục gốc trong phạm vi lọc, không cộng lại mục con. Đây là cách đọc số liệu, không xác nhận đã duyệt.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "định mức đã duyệt",
+      "thực chi",
+      "tỷ lệ đã dùng"
+    ]
+  },
+  {
+    "id": "vi-10067",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "So sánh 2 ngân sách qua MCP thấy một bên không có hạng mục, có bằng chi 0 không?",
+    "answerVi": "Không. Khi so sánh qua MCP, hạng mục được ghép theo mã, không phân biệt hoa thường và bỏ khoảng trắng ở hai đầu; nếu thiếu mã mới ghép theo tên với cách chuẩn hóa tương tự. Một ngân sách không có mục tương ứng được biểu thị là không có mục, khác với có mục nhưng thực chi bằng 0. Có thể so từ 2 đến 5 ngân sách khác nhau mà tài khoản được phép xem; tổng chỉ cộng mục gốc. Cách này khác bảng thống kê web theo mẫu chung, không mặc định hai mục cùng tên nhưng khác mã là cùng một mục.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "so sánh",
+      "mã hạng mục",
+      "không có mục"
+    ]
+  },
+  {
+    "id": "vi-10071",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi so sánh ngân sách qua MCP, hai hạng mục trong cùng ngân sách có cùng mã nhưng chỉ một mục có đề nghị thay đổi thì số đề nghị trên hàng gộp tính thế nào?",
+    "answerVi": "Trong bảng so sánh qua MCP, các hạng mục cùng khóa so sánh trong một ngân sách được gộp thành một ô: cộng định mức hiện tại đã duyệt và thực chi đã ghi nhận của các mục đó. Nếu ít nhất một mục có định mức đề nghị dương, số đề nghị gộp lấy đề nghị của mục có đề nghị dương cộng định mức hiện tại của các mục còn lại. Nếu không có đề nghị dương nào, số đề nghị gộp để trống, không phải 0. Tỷ lệ đã dùng = tổng thực chi gộp ÷ tổng định mức hiện tại gộp × 100, làm tròn 2 chữ số, không lấy trung bình tỷ lệ từng mục; tổng định mức hiện tại không dương thì không có tỷ lệ. Ví dụ hai mục cùng mã có định mức 75 và 25 triệu, mục đầu đề nghị 90 triệu, mục kia không có đề nghị, thực chi 45 và 5 triệu: hiện tại 100 triệu, đề nghị gộp 115 triệu, thực chi 50 triệu, đã dùng 50%. Đây chỉ là gộp để so sánh, không tự gộp hồ sơ hoặc duyệt định mức.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "so sánh",
+      "hạng mục gộp",
+      "tỷ lệ đã dùng"
+    ]
+  },
+  {
+    "id": "vi-10072",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hai ngân sách dùng cùng mã hạng mục nhưng khác tên hoặc cấp, tại sao bảng so sánh qua MCP chỉ hiện một tên?",
+    "answerVi": "Bảng so sánh ghép theo mã đã bỏ khoảng trắng hai đầu và không phân biệt hoa thường; chỉ khi không có mã mới ghép theo tên cũng được chuẩn hóa như vậy. Khóa ghép không xét cấp hay đường dẫn cha. Với cùng một khóa, tên, mã và cấp hiển thị lấy từ hạng mục gặp đầu tiên khi xử lý các ngân sách theo thứ tự đã chọn; số liệu vẫn tách ô từng ngân sách. Một mục có mã và một mục không có mã không tự ghép chỉ vì cùng tên. Một nhãn chung không chứng minh tên hoặc cấp ở dữ liệu gốc giống nhau; rà chi tiết từng ngân sách được phép xem để đối chiếu đúng mục và cấp.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "mã hạng mục",
+      "tên hạng mục",
+      "cấp hạng mục"
+    ]
+  },
+  {
+    "id": "vi-10073",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chi tiết ngân sách qua MCP đang lọc các mục vượt định mức, sao tổng khác bảng so sánh ngân sách?",
+    "answerVi": "Hai kết quả có phạm vi khác nhau. Chi tiết có thể lọc tên hoặc chỉ mục vượt định mức; tổng chi tiết chỉ cộng các mục gốc thỏa điều kiện, không tự cộng mục con đang hiện vào tổng gốc. Bảng so sánh không có bộ lọc tên hoặc chỉ mục vượt như chi tiết; tổng riêng mỗi ngân sách cộng các mục gốc của cây hạng mục được đưa vào so sánh. Hàng so sánh có thể gộp cùng khóa mã/tên và gồm cả cha, con nên không cộng toàn bộ hàng để tính lại tổng gốc. Ví dụ gốc chưa vượt nhưng một con vượt, chi tiết lọc vượt có thể hiện con mà tổng gốc bằng 0; không suy ra ngân sách không có định mức hoặc toàn bộ đã vượt.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "so sánh",
+      "lọc vượt",
+      "tổng mục gốc"
+    ]
+  },
+  {
+    "id": "vi-10074",
+    "moduleNameVi": "Ngân sách",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảng so sánh ngân sách qua MCP bị giới hạn số dòng thì tổng ngân sách có chỉ tính các dòng đang trả về không?",
+    "answerVi": "Không. Bảng so sánh trả tối đa 200 hàng ghép hạng mục và báo còn hàng bị cắt; tổng từng ngân sách được tính từ mục gốc trước giới hạn này. Chi tiết qua MCP trả tối đa 300 hạng mục, báo cắt và số mục trả về, không phải số lượng toàn bộ khi đã cắt; tổng chi tiết tính các mục gốc khớp bộ lọc trước giới hạn. Vì vậy không lấy tổng các hàng đang trả về thay cho tổng do công cụ tính. Không suy số lượng mục còn thiếu hoặc kết quả của một ngân sách cụ thể chỉ từ giới hạn hiển thị.",
+    "tags": [
+      "MCP",
+      "ngân sách",
+      "giới hạn kết quả",
+      "hạng mục",
+      "tổng mục gốc"
+    ]
   }
 ]

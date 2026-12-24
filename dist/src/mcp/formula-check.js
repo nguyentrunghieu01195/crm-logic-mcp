@@ -184,6 +184,8 @@ const FORMULA_PROBES = [
         query: 'Công thức tính lương thực lĩnh sau tạm ứng và khấu trừ hoàn ứng trên bảng lương',
         expectTokens: ['tam ung', 'thu nhap sau thue', 'tong thanh toan'],
     },
+    { "ruleId": "quytac-0f0f6b95aed1b6efc7d4", "query": "Chi tiết ngân sách qua MCP: định mức đã duyệt, còn lại, vượt và tỷ lệ đã dùng", "expectTokens": ["định mức hiện tại", "thực chi", "tỷ lệ đã dùng"] },
+    { "ruleId": "quytac-9836a7e3f7f8c7979f8c", "query": "Cách gộp định mức, đề nghị và tỷ lệ đã dùng theo khóa hạng mục khi so sánh ngân sách qua MCP", "expectTokens": ["đề nghị", "định mức hiện tại", "thực chi"] },
 ];
 function run() {
     const allCalcs = getBusinessRulesIndex().filter((r) => r.category === 'calculation');
