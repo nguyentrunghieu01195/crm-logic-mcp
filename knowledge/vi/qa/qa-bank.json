@@ -91495,7 +91495,7 @@
     "moduleNameVi": "Tạm ứng lương và hoàn ứng",
     "questionType": "Công thức tính",
     "questionVi": "Khi lập phiếu tạm ứng lương chia nhiều kỳ hoàn ứng theo phần trăm thì có những ràng buộc số học nào bắt buộc đạt?",
-    "answerVi": "Có 3 ràng buộc bắt buộc: (1) Tỷ lệ hoàn ứng mỗi dòng nằm trong khoảng 0% đến 100% và nhân theo mức lương chính thức (không nhân trên số tiền tạm ứng); (2) Số tiền hoàn ứng mỗi kỳ phải lớn hơn 0; (3) Tổng số tiền tất cả các kỳ hoàn ứng phải bằng đúng tổng số tiền xin tạm ứng.",
+    "answerVi": "Có 3 ràng buộc số học: (1) Tỷ lệ hoàn ứng mỗi dòng từ 0% đến 100%. Khi tỷ lệ lớn hơn 0%, số tiền phải khớp lương chính thức × tỷ lệ ÷ 100, không tính trên số tiền tạm ứng; khi tỷ lệ bằng 0%, có thể nhập số tiền cố định dương nếu các điều kiện khác của phiếu đều đạt. (2) Số tiền hoàn ứng mỗi kỳ phải lớn hơn 0. (3) Tổng số tiền tất cả các kỳ phải bằng đúng số tiền xin tạm ứng. Đạt các điều kiện số học này không tự xác nhận phiếu đã lưu.",
     "tags": [
       "tạm ứng lương",
       "hoàn ứng",
@@ -94700,7 +94700,7 @@
       "Điền tỷ lệ hoàn ứng 10% trên phiếu tạm ứng lương 3 triệu khi lương chính thức 10 triệu thì mỗi kỳ trừ bao nhiêu?",
       "Điều kiện kiểm tra tổng các kỳ hoàn ứng khi lập phiếu tạm ứng lương?"
     ],
-    "answerVi": "Tỷ lệ phần trăm hoàn ứng trên mỗi kỳ (từ 0% đến 100%) được nhân trên mức lương chính thức của nhân viên, không nhân trên số tiền xin tạm ứng. Ví dụ lương chính thức 10.000.000, tạm ứng 3.000.000, hoàn ứng 10%/kỳ -> mỗi kỳ hoàn ứng 1.000.000 (3 kỳ = 3.000.000). Hệ thống bắt buộc mỗi kỳ hoàn ứng phải dương và tổng các kỳ phải bằng đúng số tiền xin tạm ứng.",
+    "answerVi": "Khi tỷ lệ hoàn ứng mỗi kỳ lớn hơn 0% (tối đa 100%), số tiền được đối chiếu theo lương chính thức × tỷ lệ ÷ 100, không nhân trên số tiền xin tạm ứng. Ví dụ lương chính thức 10.000.000, tạm ứng 3.000.000, hoàn ứng 10%/kỳ -> mỗi kỳ 1.000.000 (3 kỳ = 3.000.000). Nếu tỷ lệ bằng 0%, có thể nhập số tiền cố định dương khi đáp ứng các điều kiện khác. Mỗi kỳ phải có số tiền lớn hơn 0 và tổng các kỳ phải bằng đúng số tiền xin tạm ứng. Đây là cách kiểm tra số học khi lập/sửa phiếu, không xác nhận phiếu đã lưu hoặc tiền đã khấu trừ.",
     "tags": [
       "tạm ứng lương",
       "hoàn ứng",

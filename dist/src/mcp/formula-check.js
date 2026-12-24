@@ -142,7 +142,7 @@ const FORMULA_PROBES = [
     {
         ruleId: 'quytac-5e6f708192a3b4c5d6e7',
         query: 'Công thức tính số tiền hoàn ứng tạm ứng lương theo phần trăm lương chính thức',
-        expectTokens: ['luong chinh thuc', 'hoan ung'],
+        expectTokens: ['luong chinh thuc', 'hoan ung', 'ty le bang 0', 'so tien co dinh duong'],
     },
     {
         ruleId: 'quytac-6f708192a3b4c5d6e7f8',
