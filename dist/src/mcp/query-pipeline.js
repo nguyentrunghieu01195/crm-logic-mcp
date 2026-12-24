@@ -36,17 +36,51 @@ const BUSINESS_EN_VI_ALIASES = [
     [/\bwithholding\s+tax\b/g, 'thue khau tru vang lai'],
     [/\bcustom\s+fields?\b/g, 'truong tuy chinh'],
     [/\bcross\s+module\b/g, 'lien phan he'],
+    [/\bclosing\s+period\b/g, 'ky chot cong'],
+    [/\btimekeeping\b/g, 'cham cong'],
+    [/\battendance\b/g, 'cham cong'],
+    [/\bbefore\s+tax\b/g, 'truoc thue'],
+    [/\bafter\s+tax\b/g, 'sau thue'],
+    [/\brefund\s+month\b/g, 'thang hoan ung'],
+    [/\bdelivery\s+status\b/g, 'trang thai gui'],
+    [/\bdata\s+sources?\b/g, 'du lieu nguon'],
+    [/\bcall\s+center\b/g, 'tong dai'],
+    [/\bsocial\s+crm\b/g, 'social crm mang xa hoi'],
+    [/\buser\s+mapping\s+list\b/g, 'danh sach nhan vien dong bo'],
+    [/\buser\s+mapping\b/g, 'nhan vien dong bo'],
+    [/\bcustomer\s+profile\b/g, 'ho so khach hang'],
+    [/\bdiscount\b/g, 'chiet khau'],
+    [/\bformula\b/g, 'cong thuc'],
     [/\blifecycle\b/g, 'vong doi trang thai'],
     [/\b(?:states?|stages?)\b/g, 'trang thai'],
     [/\bpayroll\b/g, 'bang luong'],
     [/\binventory\b/g, 'kho hang ton kho'],
     [/\bquote\b/g, 'bao gia'],
     [/\bcontract\b/g, 'hop dong'],
-    [/\btask\b/g, 'cong viec'],
+    [/\borders?\b/g, 'don hang'],
+    [/\btasks?\b/g, 'cong viec'],
     [/\bproject\b/g, 'du an'],
     [/\bcampaign\b/g, 'chien dich'],
     [/\bopportunity\b/g, 'co hoi'],
-    [/\bcustomer\b/g, 'khach hang'],
+    [/\bcustomers?\b/g, 'khach hang'],
+    [/\bproducts?\b/g, 'san pham'],
+    [/\bpayments?\b/g, 'thanh toan'],
+    [/\breports?\b/g, 'bao cao'],
+    [/\bintegration\b/g, 'tich hop'],
+    [/\bomnichannel\b/g, 'da kenh'],
+    [/\bconversation\b/g, 'hoi thoai'],
+    [/\bsync\b/g, 'dong bo'],
+    [/\bcompleted\b/g, 'hoan thanh'],
+    [/\bediting\b/g, 'sua'],
+    [/\bsave\s+error\b/g, 'loi luu'],
+    [/\berror\b/g, 'loi'],
+    [/\bempty\b/g, 'trong'],
+    [/\bdetail\b/g, 'chi tiet'],
+    [/\bsent\b/g, 'da gui'],
+    [/\bopened\b/g, 'da mo'],
+    [/\bclicked\b/g, 'da nhap'],
+    [/\bbounced\b/g, 'gui loi'],
+    [/\blink\s+to\b/g, 'lien ket'],
     [/\bdeduction\b/g, 'khau tru'],
     [/\bapproval\b/g, 'duyet'],
     [/\btroubleshooting\b/g, 'xu ly loi'],
@@ -155,7 +189,7 @@ const BUSINESS_ENTITIES = [
     { canonicalVi: 'Automation & AutoFly', module: 'marketing_auto', strongRe: /\b(?:automation|tu dong hoa|autofly)\b/ },
     { canonicalVi: 'KiotViet / KiotViet Salon', module: 'integration_omnichannel', strongRe: /\b(?:kiotviet|kiotvietsalon)\b/ },
     { canonicalVi: 'Google Sheets', module: 'integration_omnichannel', strongRe: /\b(?:google sheets?|bang tinh google|dong sheet)\b/ },
-    { canonicalVi: 'Vận chuyển & Kế toán tích hợp', module: 'integration_omnichannel', strongRe: /\b(?:misa|safebooks|hilo|easyinvoice|ghn|ghtk|vnpost|viettel post|lalamove|shopee|haravan|nhanh vn|pancake|vietqr|sepay|vnpay|tong dai|cloudfone|stringee|zalo zns|google calendar|lich google|tai khoan google|van don|giao hang that bai|hoan hang|doi soat don giao hang)\b/ },
+    { canonicalVi: 'Vận chuyển & Kế toán tích hợp', module: 'integration_omnichannel', strongRe: /\b(?:misa|safebooks|hilo|easyinvoice|ghn|ghtk|vnpost|viettel post|lalamove|shopee|haravan|nhanh vn|pancake|vietqr|sepay|vnpay|tong dai|cloudfone|stringee|zalo zns|google calendar|lich google|tai khoan google|van don|giao hang that bai|hoan hang|doi soat don giao hang|social crm|mang xa hoi|da kenh)\b/ },
     { canonicalVi: 'Đi tuyến DMS & Tổ chức', module: 'dms_org_system', strongRe: /\b(?:di tuyen|dms|2fa|xac thuc hai lop|tai lieu noi bo|phong ban|phong kinh doanh|so do to chuc|cap chuc vu|truong tuy chinh|khao sat|tep dinh kem|file dinh kem|dinh kem chung tu|cau hinh he thong)\b/ },
     { canonicalVi: 'Khách hàng & Bảo mật', module: 'crm_account', strongRe: /\b(?:khach hang|khach rieng tu|nguoi lien he|moi quan he|du lieu nhay cam|bao mat thong tin|che dau sao|che so dien thoai|an so dien thoai|bi an so dien thoai|an email|che email)\b/ },
 ];
@@ -372,18 +406,21 @@ export function stripViDiacritics(input) {
         .replace(/\s+/g, ' ')
         .trim();
 }
-export function normalizeBusinessQuery(raw) {
-    const nfc = raw.normalize('NFC').trim();
-    const diacriticLower = nfc.toLowerCase().replace(/\s+/g, ' ');
-    const hasDiacritics = VIETNAMESE_DIACRITIC_RE.test(nfc);
-    const normalized = stripViDiacritics(nfc);
+export function expandBusinessAliases(normalized) {
     let expanded = normalized;
     for (const [re, replacement] of BUSINESS_EN_VI_ALIASES) {
         if (re.test(expanded)) {
             expanded = expanded.replace(re, replacement);
         }
     }
-    expanded = expanded.replace(/\s+/g, ' ').trim();
+    return expanded.replace(/\s+/g, ' ').trim();
+}
+export function normalizeBusinessQuery(raw) {
+    const nfc = raw.normalize('NFC').trim();
+    const diacriticLower = nfc.toLowerCase().replace(/\s+/g, ' ');
+    const hasDiacritics = VIETNAMESE_DIACRITIC_RE.test(nfc);
+    const normalized = stripViDiacritics(nfc);
+    const expanded = expandBusinessAliases(normalized);
     const negations = NEGATION_PATTERNS.filter((p) => p.re.test(normalized)).map((p) => p.label);
     const conditions = CONDITION_PATTERNS.filter((p) => p.re.test(normalized)).map((p) => p.label);
     return {
@@ -457,7 +494,7 @@ export function analyzeBusinessQuery(rawQuery) {
     else {
         if (baseIntent.has('formula'))
             intents.add('formula');
-        if (/\b(?:tinh ra|0 dong|ty le|nguong|muc|phan tram|cong thuc|cach tinh|tru vao|cong vao|chia|phan bo|don gia|ton cuoi ky|so du|ngay cong|thuc linh|tncn|bao hiem|phu cap|kpi|hoa hong|chiet khau)\b/.test(query.normalized) && /\b(?:tinh|bang|ra|bao nhieu|tru|cong|chia|ap|nguong|ty le|phan tram|0 dong|vuot|nhu the nao|ra sao)\b/.test(query.normalized)) {
+        if (/\b(?:tinh ra|0 dong|ty le|nguong|muc|phan tram|cong thuc|cach tinh|tru vao|cong vao|chia|phan bo|don gia|ton cuoi ky|so du|ngay cong|thuc linh|tncn|bao hiem|phu cap|kpi|hoa hong|chiet khau)\b/.test(query.expandedForSearch) && /\b(?:tinh|bang|ra|bao nhieu|tru|cong|chia|ap|nguong|ty le|phan tram|0 dong|vuot|nhu the nao|ra sao|cong thuc|truoc thue|sau thue)\b/.test(query.expandedForSearch)) {
             intents.add('formula');
         }
         if (baseIntent.has('permission'))
@@ -489,7 +526,7 @@ export function analyzeBusinessQuery(rawQuery) {
             intents.add('setting');
         if (baseIntent.has('guide'))
             intents.add('guide');
-        if (baseIntent.has('troubleshooting'))
+        if (baseIntent.has('troubleshooting') || /\b(?:loi|bao loi|khong luu duoc|khong sua duoc|bi chan)\b/.test(query.expandedForSearch))
             intents.add('troubleshooting');
         if (route.matched.some((m) => m.id === 'integration_omnichannel'))
             intents.add('integration');

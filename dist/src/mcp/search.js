@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 import { computeModuleBitmask, detectQueryIntent, } from './intent-router.js';
-import { analyzeBusinessQuery, computeEntityDisambiguationDelta, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
+import { analyzeBusinessQuery, computeEntityDisambiguationDelta, expandBusinessAliases, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
 import { GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
 import { getAutomations, getBusinessRulesIndex, getBusinessRulesByModule, getChangelogsIndex, getDataFieldGroups, getDiscoverableDocs, getDocContent, getDocsIndex, getPermissionRulesIndex, getPermissionRulesByModule, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
 export const SEARCH_SCOPES_VI = [
@@ -275,9 +275,10 @@ function prepareFocus(record) {
     return prepared;
 }
 function prepareFocusQuery(query, type) {
-    const full = normalizeVi(query);
-    if (!full)
+    const rawNorm = normalizeVi(query);
+    if (!rawNorm)
         return null;
+    const full = expandBusinessAliases(rawNorm);
     const focus = rewriteFocusedQuery(full, type).replace(/\s+/g, ' ').trim();
     const wanted = meaningfulTokenSet(focus);
     const ix = getQaIndex();
@@ -682,15 +683,19 @@ function directAnswerScoreDelta(ctx, titleAndAliasNorm, categoryNorm, answerNorm
 }
 function searchQaIndex(query, refine = false) {
     const ix = getQaIndex();
-    let q = qaField(query);
-    if (!q.normalized)
+    const rawQ = qaField(query);
+    if (!rawQ.normalized)
         return [];
-    const exact = ix.exact.get(q.normalized);
+    const exact = ix.exact.get(rawQ.normalized);
     if (exact?.length)
         return exact.map((i) => {
             const e = ix.entries[i];
-            return { ...e.hit, score: e.question.normalized === q.normalized ? 1000 : 950 };
+            return { ...e.hit, score: e.question.normalized === rawQ.normalized ? 1000 : 950 };
         });
+    // Expand standard EN->VI CRM aliases on the query side only so bilingual/English
+    // queries seamlessly retrieve verified Vietnamese Q&As without altering exact matches.
+    const aliasExpanded = expandBusinessAliases(normalizeVi(query));
+    let q = aliasExpanded !== normalizeVi(query) ? qaField(aliasExpanded) : rawQ;
     // Multiple pricing policies + an explicit choice is a priority question, not
     // a product quantity or a request to read a single price. Only reinterpret
     // after exact editorial matches, and never turn a numerical example about
@@ -1796,13 +1801,24 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
         return disambig > -35;
     })
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));
-    // Adaptive Result Count (Phase 4): when we have a strong direct hit on a single-scope or
-    // QA search, prune trailing low-relevance / relatedOnly noise instead of padding to limit.
+    // Adaptive Result Count (Phase 4 & 6): when we have a strong direct hit on a single-scope or
+    // QA search, prune low-relevance trailing hits instead of padding to limit (lifts TRUE Precision@5
+    // while preserving Top-1..Top-3 recall).
     let adaptiveSorted = sorted;
     if (sorted.length > 1 && limit > 1 && clauses.length === 0 && sorted[0].score >= 210 && !sorted[0].relatedOnly) {
         const topScore = sorted[0].score;
-        const floor = Math.max(120, Math.round(topScore * 0.52));
-        const pruned = sorted.filter((h, idx) => idx === 0 || (!h.relatedOnly && h.score >= floor));
+        const pruned = sorted.filter((h, idx) => {
+            if (idx === 0)
+                return true;
+            if (h.relatedOnly)
+                return false;
+            if (topScore >= 800)
+                return h.score >= 275;
+            // Progressive tail cutoff: keep close Top-2/Top-3 siblings, prune weaker rank #4-#5 noise
+            const ratio = topScore >= 260 ? (idx >= 3 ? 0.80 : idx >= 2 ? 0.74 : 0.68) : (idx >= 3 ? 0.74 : 0.64);
+            const minAbs = idx >= 3 ? 185 : 145;
+            return h.score >= Math.max(minAbs, Math.round(topScore * ratio));
+        });
         if (pruned.length > 0)
             adaptiveSorted = pruned;
     }

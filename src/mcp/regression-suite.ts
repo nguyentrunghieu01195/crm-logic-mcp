@@ -388,6 +388,49 @@ async function run(): Promise<void> {
       assert.match(orderOwner, /C3S|Shopee|API công khai/);
     });
 
+    // =========================================================================
+    // 8. Bilingual EN->VI Query Retrieval & Adaptive Precision Regressions
+    // =========================================================================
+    const enOrderDiscount = await callToolText('search_qa', {
+      query: 'Sales order discount before tax vs after tax VAT formula',
+      limit: 3,
+    });
+    check('Bilingual [EN->VI Formula]: Sales order discount before/after VAT truy xuất đúng quy tắc chiết khấu/VAT', () => {
+      assert.match(enOrderDiscount, /chiết khấu|VAT|thuế/i);
+    });
+
+    const enTimekeeping = await callToolText('ask_lifecycle', {
+      query: 'Timekeeping closing period lifecycle states',
+    });
+    check('Bilingual [EN->VI Lifecycle]: Timekeeping closing period truy xuất đúng Kỳ chốt công', () => {
+      assert.match(enTimekeeping, /chốt công|Đang mở|Đã chốt/i);
+    });
+
+    const enAdvanceErr = await callToolText('search_qa', {
+      query: 'Error editing refund month of completed salary advance detail',
+      limit: 3,
+    });
+    check('Bilingual [EN->VI Error]: Editing completed salary advance refund month trả đúng quy tắc tạm ứng', () => {
+      assert.match(enAdvanceErr, /tạm ứng|hoàn ứng/i);
+    });
+
+    const enOodAmazon = await callToolText('search_qa', {
+      query: 'Quy trình khiếu nại đơn hàng giao thiếu trên sàn thương mại điện tử Amazon',
+      limit: 3,
+    });
+    check('OOD [Non-CRM Marketplace]: Amazon bị từ chối OUT_OF_DOMAIN, không trả quy tắc đơn hàng Getfly', () => {
+      assert.match(enOodAmazon, /OUT_OF_DOMAIN|Không tìm thấy|ngoài phạm vi/i);
+    });
+
+    const adaptiveTight = await callToolText('search_qa', {
+      query: 'Công việc trên Getfly CRM có thể chọn không có người thực hiện được không?',
+      limit: 5,
+    });
+    check('Adaptive Precision@5: câu hỏi trường hẹp không nhồi thêm nhiều kết quả nhiễu cho đủ limit=5', () => {
+      const headings = adaptiveTight.split('\n').filter((l) => l.startsWith('## '));
+      assert.ok(headings.length >= 1 && headings.length <= 3, `Kỳ vọng 1..3 kết quả trọng tâm thay vì nhồi 5, thực tế ${headings.length}`);
+    });
+
     // Verify all 18 MCP tools are registered and intact
     const listed = await client.listTools();
     check('MCP Tools Contract: giữ nguyên tương thích đủ 18 MCP Tools', () => {
