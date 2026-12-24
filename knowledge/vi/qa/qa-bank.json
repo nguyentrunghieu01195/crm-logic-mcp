@@ -826,7 +826,7 @@
     "moduleNameVi": "Hạch toán và công nợ",
     "questionType": "Cài đặt",
     "questionVi": "Cài đặt khóa kỳ hạch toán hoạt động ra sao?",
-    "answerVi": "Khi bật, hệ thống lấy ngày cuối tháng, quý hoặc năm của ngày hạch toán rồi cộng số ngày cho phép. Đến ngày đó trở đi, sửa, xóa và duyệt chứng từ trong kỳ bị khóa.",
+    "answerVi": "Khi bật, hệ thống lấy ngày cuối tháng, quý hoặc năm của ngày hạch toán rồi cộng số ngày cho phép. Đến ngày đó trở đi, sửa, xóa và duyệt chứng từ trong kỳ bị khóa. Riêng luồng tạo bút toán Kết chuyển mới đã rà cũng kiểm ngày hạch toán có thuộc kỳ khóa hay không trước khi lưu. Quyền Thêm hạch toán không thay được điều kiện này.",
     "tags": [
       "hạch toán",
       "công nợ",
@@ -1141,7 +1141,7 @@
     "moduleNameVi": "Chỉ tiêu và kết quả KPI",
     "questionType": "Công thức tính",
     "questionVi": "Điểm KPI đóng góp sau trọng số tính như thế nào?",
-    "answerVi": "Lấy tỷ lệ hoàn thành nhân với trọng số rồi chia 100, làm tròn đến hai chữ số thập phân. Ví dụ hoàn thành 80%, trọng số 25% thì đóng góp 20 điểm phần trăm.",
+    "answerVi": "Lấy tỷ lệ hoàn thành nhân với trọng số rồi chia 100, làm tròn đến hai chữ số thập phân. Ví dụ hoàn thành 80%, trọng số 25% đóng góp 20 điểm phần trăm. Trong KPI v3, dùng tỷ lệ sau khi áp giới hạn nếu có và làm tròn điểm của từng chỉ tiêu trước khi cộng tổng. Ví dụ hai chỉ tiêu đều đạt 33,33% với trọng số mỗi chỉ tiêu 50%: từng điểm đóng góp là 16,67, tổng là 33,34, không phải 33,33.",
     "tags": [
       "KPI",
       "chỉ tiêu",
@@ -6854,7 +6854,7 @@
       "Có quyền sửa phiếu thì có nút áp dụng KPI không?",
       "Quyền tính lại KPI khác quyền sửa ở đâu?"
     ],
-    "answerVi": "Quyền sửa phiếu và quyền duyệt KPI là hai quyền khác nhau. Nhánh kiểm tra thao tác áp dụng và tính lại dùng quyền duyệt KPI; có quyền sửa không đủ để hiện hoặc thực hiện các thao tác đó.",
+    "answerVi": "Quyền sửa phiếu và quyền Duyệt KPI là hai quyền khác nhau. Trong luồng KPI v3, áp dụng và tính lại yêu cầu quyền Duyệt KPI; có quyền sửa không đủ cho các thao tác đó. Tính lại còn kiểm tra quyền truy cập KPI, phiếu hợp lệ, tháng/năm được cấu hình và điều kiện kỳ. Kỳ tương lai bị chặn; kỳ hiện tại cần phiếu đã áp dụng và đủ điều kiện tính trực tiếp. Không coi quyền duyệt là cho phép mọi phiếu hoặc mọi kỳ.",
     "tags": [
       "quyền duyệt KPI",
       "quyền sửa KPI"
@@ -7279,7 +7279,7 @@
       "KPI tháng sau tính lại bị chặn vì sao?",
       "Tính lại kỳ này có cần bật áp dụng phiếu KPI không?"
     ],
-    "answerVi": "Không tính lại kỳ tương lai. Với tháng hiện tại, phải dùng phiếu đã áp dụng và còn đủ điều kiện tính trực tiếp. Phiếu đã xóa hoặc không cấu hình tháng đã chọn cũng không tính lại được.",
+    "answerVi": "Không tính lại kỳ tương lai. Với tháng hiện tại, phải dùng phiếu đã áp dụng và còn đủ điều kiện tính trực tiếp. Phiếu đã xóa hoặc không cấu hình tháng đã chọn cũng không tính lại được. Riêng kỳ quá khứ, luồng tính lại không yêu cầu riêng phiếu đang áp dụng như tháng hiện tại, nhưng cần phiếu còn hiệu lực, tháng được cấu hình và có dữ liệu nhân viên từ chế độ được chọn. Kiểm tra quyền Duyệt KPI và quyền truy cập trước khi thao tác.",
     "tags": [
       "kỳ tương lai",
       "tính lại",
@@ -7295,7 +7295,7 @@
       "Muốn tính tháng cũ theo cấu hình mới phải chọn gì?",
       "Tính lại quá khứ có tự dùng cấu hình mới nhất không?"
     ],
-    "answerVi": "Mặc định kỳ quá khứ tính từ dữ liệu tạm đã lưu của kỳ đó; chế độ tính theo cấu hình mới dựng lại từ cấu hình của phiếu. Nếu cách chọn không có dữ liệu nhân viên để tính cho kỳ cũ, thao tác bị chặn.",
+    "answerVi": "Trong KPI v3, mặc định kỳ quá khứ tính từ dữ liệu tạm đã lưu đúng phiếu, tháng, năm. Chế độ tính theo cấu hình dựng lại đối tượng, chỉ tiêu và mục tiêu từ phiếu hiện có; số nhập tay được giữ nếu còn khớp đúng người, chỉ tiêu, phiếu và kỳ. Cả hai chế độ đều tính lại chỉ tiêu tự động từ dữ liệu nghiệp vụ của kỳ chọn, không phải chỉ sao chép điểm đã chốt cũ. Nếu cách chọn không có dữ liệu nhân viên để tính kỳ quá khứ, thao tác bị chặn. Tính lại chỉ cập nhật bản tạm, không thay bản chốt trong thao tác này.",
     "tags": [
       "kỳ quá khứ",
       "dữ liệu đã lưu",
@@ -20597,7 +20597,7 @@
     "moduleNameVi": "Đối soát chứng từ, ngân sách và công nợ",
     "questionType": "Cài đặt",
     "questionVi": "Lập bút toán kết chuyển có thể ghi chênh giữa hai bên bằng tiền thuế không?",
-    "answerVi": "Không. Khi lập bút toán kết chuyển, tiền tài khoản chính phải bằng tiền đối ứng, và luồng không nhận tài khoản thuế hay tiền thuế riêng. Ví dụ một bên 1.000.000 còn bên kia 900.000 không thể cân bằng bằng cách thêm 100.000 đồng thuế như ở loại hạch toán có thuế.",
+    "answerVi": "Không. Khi lập bút toán kết chuyển, tiền tài khoản chính phải bằng tiền đối ứng, và luồng không nhận tài khoản thuế hay tiền thuế riêng. Ví dụ một bên 1.000.000 còn bên kia 900.000 không thể cân bằng bằng cách thêm 100.000 đồng thuế như ở loại hạch toán có thuế. Khác với hạch toán có thuế hoặc Nguồn khác (so tiền chính với tổng đối ứng và thuế sau làm tròn 6 chữ số), nhánh Kết chuyển so sánh hai số tiền trực tiếp, không dùng bước làm tròn này.",
     "tags": [
       "hạch toán",
       "bút toán kết chuyển",
@@ -31747,7 +31747,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Công thức tính",
     "questionVi": "KPI theo ngày dùng số ngày theo lịch hay số ngày công thực tế để quy đổi mục tiêu tháng?",
-    "answerVi": "Hệ số tiến độ lấy số ngày theo lịch đã qua trong tháng chia số ngày lịch của tháng, không lấy công đi làm hay bỏ cuối tuần. Khi tới hoặc qua ngày cuối tháng, hệ số là 1. Cột này so số thực hiện của kỳ với mục tiêu đã quy đổi, không phải số phát sinh chỉ trong một ngày.",
+    "answerVi": "Hệ số tiến độ KPI v3 của tháng hiện tại lấy số ngày lịch chênh từ ngày 1 đến ngày hiện tại chia số ngày lịch của tháng, không xét công thực tế hoặc bỏ cuối tuần. Ngày 1 hệ số 0 nên tỷ lệ theo ngày là 0; ví dụ tháng 30 ngày, ngày 11 hệ số 10/30, chỉ tiêu tăng mục tiêu 90, thực hiện 30 thì tỷ lệ theo ngày 100% trước trọng số và giới hạn, tỷ lệ tháng là 33,33%. Khi tới hoặc qua ngày cuối tháng, hệ số là 1. Cột này không phải số phát sinh riêng hôm nay.",
     "tags": [
       "KPI theo ngày",
       "hệ số thời gian"
@@ -31837,7 +31837,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Công thức tính",
     "questionVi": "Trong biểu đồ từng chỉ tiêu KPI, mốc Trung bình mục tiêu có phải tổng chỉ tiêu của cả nhóm không?",
-    "answerVi": "Không. Mục tiêu trung bình là tổng mục tiêu của chỉ tiêu đó chia số người có kết quả trong lượt thống kê của cùng phiếu. Hai người được giao 40 và 60 đơn thì mốc Trung bình là 50 đơn, không phải 100 đơn. Tỷ lệ trung bình ở cột phần trăm là phép trung bình tỷ lệ riêng.",
+    "answerVi": "Không. Trong KPI v3, mục tiêu trung bình là tổng mục tiêu chỉ tiêu chia số người có trong tập kết quả của lượt thống kê cùng phiếu; hai người được giao 40 và 60 đơn thì mốc trung bình 50 đơn. Tỷ lệ hoàn thành trung bình là trung bình tỷ lệ của từng người, không lấy tổng thực hiện chia tổng mục tiêu; điểm có trọng số trung bình cũng lấy bình quân điểm của từng người. Ví dụ chỉ tiêu tăng cùng kỳ đầy đủ, A thực hiện 10/10 đạt 100%, B 50/100 đạt 50%, tỷ lệ bình quân 75% (không phải 60/110 = 54,55%), giả định không có giới hạn riêng.",
     "tags": [
       "KPI cá nhân",
       "mục tiêu trung bình"
@@ -75095,7 +75095,7 @@
     "moduleNameVi": "Hạch toán và Nhật ký chung",
     "questionType": "Trạng thái",
     "questionVi": "Bút toán kết chuyển mới lưu thành công có phải vào trạng thái chờ người duyệt như chứng từ gom nhiều phiếu không?",
-    "answerVi": "Không. Luồng tạo Kết chuyển thông thường mặc định kích hoạt ngay khi lưu hợp lệ. Chứng từ gom nhiều phiếu có vòng duyệt riêng; kiểm tra trạng thái trong Nhật ký chung để phân biệt, không duyệt lại Kết chuyển như chứng từ gom.",
+    "answerVi": "Không. Luồng tạo Kết chuyển thông thường mặc định kích hoạt ngay khi lưu hợp lệ. Chứng từ gom nhiều phiếu có vòng duyệt riêng; kiểm tra trạng thái trong Nhật ký chung để phân biệt, không duyệt lại Kết chuyển như chứng từ gom. Nguồn khác thông thường cũng mặc định kích hoạt khi lưu hợp lệ; không phải nguồn gom nhiều chứng từ cần duyệt. Kiểm tra cột Kích hoạt và hiệu lực, không coi đó là xác nhận đã phát sinh thu chi ngoài hệ thống.",
     "tags": [
       "phase12-ledger",
       "hạch toán",
@@ -75111,7 +75111,7 @@
     "moduleNameVi": "Hạch toán và Nhật ký chung",
     "questionType": "Cài đặt",
     "questionVi": "Khi chọn lập hạch toán Nguồn khác, có cần chọn một phiếu thu chi hoặc đơn hàng gốc không?",
-    "answerVi": "Không. Nguồn khác dùng ngày hạch toán tự chọn và các dòng tài khoản do người lập nhập, không yêu cầu chọn mã phiếu nguồn. Đây là kiểu chứng từ riêng, không dùng để thay chứng từ gắn nguồn khi cần đối chiếu thu chi hoặc đơn.",
+    "answerVi": "Không. Nguồn khác dùng ngày hạch toán tự chọn và các dòng tài khoản do người lập nhập, không yêu cầu chọn mã phiếu nguồn. Đây là kiểu chứng từ riêng, không dùng để thay chứng từ gắn nguồn khi cần đối chiếu thu chi hoặc đơn. Dòng Nguồn khác chuẩn ghi ngày hạch toán đã chọn, nhưng để trống mã và ngày chứng từ nguồn; không thấy các cột nguồn này không mặc nhiên là lỗi.",
     "tags": [
       "phase12-ledger",
       "hạch toán",
@@ -90229,6 +90229,294 @@
     "alternativeQuestionsVi": [
       "bảo hiểm cảnh báo ngăn thêm người theo nhóm",
       "Không thấy cảnh báo trong cửa sổ chọn nhân sự thì đã xử lý hết chưa?"
+    ]
+  },
+  {
+    "id": "vi-9181",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai người có mục tiêu KPI v3 khác nhau, người đạt số thực hiện cao hơn có chắc hạng chỉ tiêu cao hơn không?",
+    "answerVi": "Không. Hạng riêng của từng chỉ tiêu trong kết quả tạm KPI v3 xếp theo tỷ lệ hoàn thành của mỗi người sau giới hạn nếu có, trước trọng số, không xếp trực tiếp số thực hiện hoặc điểm tổng của phiếu. Ví dụ chỉ tiêu tăng cùng kỳ đầy đủ, A làm 10 trên mục tiêu 10 đạt 100%, B làm 50 trên mục tiêu 100 đạt 50%; A đứng trước B ở chỉ tiêu đó nếu không có giới hạn khác. Hai tỷ lệ bằng nhau đồng hạng, hạng kế tiếp tăng một bậc.",
+    "tags": [
+      "xếp hạng chỉ tiêu",
+      "mục tiêu từng người",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI v3 hạng của một chỉ tiêu so thực hiện hay phần trăm đạt mục tiêu?",
+      "Có doanh số cao hơn nhưng hạng riêng chỉ tiêu thấp hơn vì mục tiêu khác?"
+    ]
+  },
+  {
+    "id": "vi-9182",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã chốt KPI tháng này rồi bấm Tính lại KPI, số đã chốt có tự đổi theo bản tạm mới không?",
+    "answerVi": "Không trong thao tác Tính lại KPI đã rà. Tính lại ghi kết quả tạm và thống kê tạm của đúng phiếu/kỳ; bản chốt được sao từ bản tạm qua thao tác chốt riêng. Nếu cần dùng số mới cho bản chốt thì đối chiếu bản tạm và chốt lại theo quyền/quy trình. Riêng sửa và lưu cấu hình phiếu đang áp dụng có thể xóa bản chốt của tháng hiện tại, nên không đánh đồng hai thao tác.",
+    "tags": [
+      "tính lại",
+      "chốt lại",
+      "bản tạm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại khác chốt lại KPI tháng hiện tại như thế nào?",
+      "Tính lại điểm KPI v3 có ghi đè điểm chốt hay chỉ đổi bản tạm?"
+    ]
+  },
+  {
+    "id": "vi-9183",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số thứ tự trên danh sách nhân viên KPI v3 ở dạng bảng có phải hạng KPI đã lưu của người đó không?",
+    "answerVi": "Không. Dạng bảng nhân viên được sắp lại theo lựa chọn KPI theo ngày hoặc theo tháng, rồi đánh số thứ tự liên tục từ 1 cho danh sách đang hiển thị. Hạng KPI lưu trong phép tính lại xếp theo tổng tỷ lệ hoàn thành trước trọng số. Vì vậy đổi sắp xếp có thể đổi số thứ tự mà không thay hạng đã tính, và hai người đồng hạng có thể đứng hai dòng thứ tự khác nhau.",
+    "tags": [
+      "STT",
+      "hạng KPI",
+      "sắp xếp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi sắp xếp danh sách KPI làm số đầu dòng khác xếp hạng phải không?",
+      "Hai người đồng hạng KPI nhưng STT khác nhau trên bảng nhân viên là sao?"
+    ]
+  },
+  {
+    "id": "vi-9184",
+    "moduleNameVi": "KPI và KPI phiên bản mới",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KPI v3 đã chốt giữa tháng, số KPI theo ngày trên bản chốt có nhất thiết giữ nguyên tiến độ ở ngày chốt không?",
+    "answerVi": "Không nhất thiết. Khi đọc chi tiết kết quả cá nhân KPI v3 theo luồng đã đối chiếu, phần KPI theo ngày dùng số thực hiện của bản tạm hoặc chốt đang xem và hệ số ngày lịch tại lúc đọc; tổng theo ngày cộng điểm đóng góp theo hệ số đó. KPI theo tháng và hạng của bản chốt là số đã ghi. Ví dụ bản chốt một chỉ tiêu tăng có thực hiện 30, mục tiêu 90, trọng số 100%, tháng 30 ngày: ngày 11 tỷ lệ theo ngày 100%, ngày 16 còn 66,67% trong khi tỷ lệ tháng vẫn 33,33%, nếu không có giới hạn. Đây không phải tự chốt lại; không suy mọi màn báo cáo hoặc bản tải xuống đều dùng cùng phép hiển thị.",
+    "tags": [
+      "KPI theo ngày",
+      "bản chốt",
+      "hệ số ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI theo ngày của bản đã chốt có thể đổi khi qua ngày mới không?",
+      "Bản chốt KPI v3 giữ nguyên điểm tháng nhưng điểm tiến độ thay đổi vì sao?"
+    ]
+  },
+  {
+    "id": "vi-9185",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn nghỉ 30 phút trong buổi sáng hoặc chỉ nghỉ giữa hai buổi được ước tính bao nhiêu ngày?",
+    "answerVi": "Phép ước tính đơn thường đếm buổi giao với khoảng đề nghị: sáng 08:00–12:00 và chiều 13:30–17:30, mỗi buổi 0,5 ngày. Ví dụ 09:00–09:30 là 0,5 ngày dự kiến; chỉ từ 12:00 đến 13:30 thì 0 ngày dự kiến, vì hai mốc chạm biên không tính giao buổi. Đây không phải số công đã duyệt hoặc số phép chắc chắn bị trừ; kết quả duyệt theo ca có phép tính riêng.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ 30 phút sáng vì sao dự kiến nửa ngày?",
+      "Đơn chỉ từ 12h tới 13h30 có dự kiến nửa ngày không?"
+    ]
+  },
+  {
+    "id": "vi-9186",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Số ngày nghỉ dự kiến trên đơn kéo qua thứ Bảy, Chủ nhật có tự bỏ ngày nghỉ theo lịch ca không?",
+    "answerVi": "Không trong phép ước tính đơn thường đã rà: hệ thống duyệt từng ngày lịch, đếm buổi theo khung giờ cố định, không tra ca hay lịch lễ. Khi gợi ý công ở bước duyệt, ngày không làm theo ca đã chọn vẫn có thể hiện một dòng 0 công; thời gian giao giờ ca được tính riêng. Không suy số dự kiến thành công được ghi nhận hoặc số ngày phép bị trừ.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn nghỉ từ thứ Sáu đến thứ Hai có loại thứ Bảy Chủ nhật ngay khi dự tính số ngày không?",
+      "Ngày nghỉ theo ca có bị loại khỏi tổng số ngày đề nghị trước duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-9187",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Đơn đi muộn 08:00–08:45 hiện số 0,75 thì đó là ngày hay giờ?",
+    "answerVi": "Đây là giờ trong phép ước tính của quy trình đi muộn/về sớm: lấy độ chênh thời gian tính theo giây chia 3.600. Khoảng 08:00–08:45 là 45 phút = 0,75 giờ, không phải 0,75 ngày phép hoặc công. Kết quả duyệt và số lần vi phạm xét riêng.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Đi muộn 45 phút trên đơn tính theo giờ hay nửa buổi?",
+      "Số 0,75 ở đơn về sớm là số công hay số giờ?"
+    ]
+  },
+  {
+    "id": "vi-9188",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chọn Áp dụng cho tất cả khi duyệt đơn nghỉ nhiều ngày, vì sao số công tự gợi ý lại về 0 dù từng ngày có công?",
+    "answerVi": "Khi đã chọn ca và loại kết quả hợp lệ để lấy gợi ý, nếu hệ thống trả nhiều hơn một dòng ngày, chế độ Áp dụng cho tất cả gợi ý số công chung bằng 0 chứ không cộng hoặc lấy bình quân. Với Thiết lập riêng, gợi ý được lấy theo từng ngày. Số 0 trên biểu mẫu chưa phải kết quả đã duyệt; kiểm tra số công và ca trước khi xác nhận.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn nghỉ nhiều ngày chọn áp dụng chung sao gợi ý công bằng 0?",
+      "Gợi ý công nhiều ngày có tự lấy tổng rồi chia ngày không?"
+    ]
+  },
+  {
+    "id": "vi-9189",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao chọn loại kết quả làm thêm ngày lễ và ca nhưng bước duyệt không tự gợi ý số công làm thêm?",
+    "answerVi": "Bộ gợi ý công theo ca đã rà trả tổng 0 và không có danh sách công từng ngày cho các loại làm thêm, nghỉ không lương, đi muộn và về sớm. Riêng kết quả làm thêm không tự được gợi ý từ phép tính này, người duyệt cần đối chiếu thời gian thực tế và nhập kết quả hợp lệ. Không suy ô công đã nhập từ phản hồi gợi ý 0 hoặc tiền OT bằng 0.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn ca cho kết quả tăng ca mà ô công không tự nhảy số?",
+      "Bộ tính gợi ý có tự sinh công cho OT ngày thường cuối tuần ngày lễ không?"
+    ]
+  },
+  {
+    "id": "vi-9190",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Ô số công ở bước nhập kết quả duyệt đơn cho phép nhập bao nhiêu chữ số thập phân?",
+    "answerVi": "Ở giao diện nhập kết quả duyệt đã rà, ô Số công nhận số không âm với 4 chữ số thập phân cho loại được nhập công. Nghỉ không lương, đi muộn, về sớm khóa ô và đặt 0. Đây là cấu hình ô nhập, không khẳng định giới hạn phía máy chủ hoặc ứng dụng di động tương đương.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Số công duyệt đơn có nhập lẻ 0,3333 không?",
+      "Kết quả duyệt cho bao nhiêu chữ số sau dấu phẩy ở ô công?"
+    ]
+  },
+  {
+    "id": "vi-9191",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi duyệt kết quả làm thêm, giờ bắt đầu và kết thúc có được thay bằng giờ người duyệt nhập ở kết quả không?",
+    "answerVi": "Trong luồng duyệt làm thêm đã rà, hệ thống dùng khoảng bắt đầu và kết thúc của phiếu đã lưu. Kết quả duyệt chọn ngày, số công, loại kết quả và ca, không cập nhật khoảng giờ đề nghị gốc; thời gian OT của từng dòng kết quả lấy phần giao của khoảng giờ phiếu với ngày đó. Nếu giờ phiếu sai, đối chiếu quy trình sửa nội dung được phép trước khi duyệt.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập kết quả OT ở bước duyệt có ghi đè giờ xin tăng ca không?",
+      "Số công OT thay đổi khi duyệt có đổi luôn giờ bắt đầu và kết thúc trên phiếu không?"
+    ]
+  },
+  {
+    "id": "vi-9192",
+    "moduleNameVi": "Đơn từ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu quy trình làm thêm ngày lễ đã chọn kết quả ngày thường cho tất cả các ngày có được duyệt cuối không?",
+    "answerVi": "Không trong luồng duyệt cuối quy trình làm thêm ngày lễ. Phải có ít nhất một kết quả làm thêm ngày lễ đúng với lịch lễ áp dụng cho người tạo phiếu. Nếu ngày thuộc lịch lễ nhưng chọn loại OT ngày thường thì dòng đó cũng không hợp lệ; các ngày không phải lễ phải dùng loại kết quả OT thích hợp. Đối chiếu từng ngày theo lịch và quy trình; không đổi loại kết quả chỉ để qua kiểm tra.",
+    "tags": [
+      "hrm",
+      "đơn từ",
+      "chấm công"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn tạo theo quy trình OT lễ nhưng kết quả cuối toàn OT thường có hợp lệ không?",
+      "Duyệt phiếu làm thêm ngày lễ bắt buộc có ít nhất một ngày lễ đúng lịch không?"
+    ]
+  },
+  {
+    "id": "vi-9193",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi tạo Nguồn khác, nhập 1,1 triệu vào tài khoản chính có tự điền 1,1 triệu cho tài khoản đối ứng như Kết chuyển không?",
+    "answerVi": "Không trên biểu mẫu Nguồn khác đã rà. Ba ô tiền chính, đối ứng và thuế được nhập riêng; hệ thống không tự sao số chính sang đối ứng. Ví dụ Có 1,1 triệu, Nợ đối ứng 1 triệu, Nợ thuế 100 nghìn thì cân theo phép kiểm của dòng, với mã tài khoản phù hợp. Kết chuyển khác vì chỉ có hai bên bằng nhau.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tiền đối ứng của Nguồn khác sao không tự nhảy theo tiền chính?",
+      "Nhập nguồn khác có tự bù phần tiền thuế vào đối ứng không?"
+    ]
+  },
+  {
+    "id": "vi-9194",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong dòng Nguồn khác, tài khoản chính và tài khoản đối ứng được ghi chiều Nợ/Có nào ở Nhật ký chung?",
+    "answerVi": "Trong loại Nguồn khác đã rà, tài khoản chính ghi Có; tài khoản đối ứng và tài khoản thuế nếu có ghi Nợ. Khi nhập 1,1 triệu chính, 1 triệu đối ứng và 100 nghìn thuế, dòng ghi Có 1,1 triệu và tổng Nợ 1,1 triệu. Đây là quy tắc phân loại của Getfly; mã tài khoản cụ thể phải theo nghiệp vụ thực tế.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn khác ghi Có chính hay Nợ chính?",
+      "Bút toán nguồn khác có thuế thì thuế ghi ở phía nào?"
+    ]
+  },
+  {
+    "id": "vi-9195",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Một bút toán Kết chuyển ghi Nợ ở tài khoản chính, sửa thành hướng ghi Có thì số tiền xuất Excel thuộc cột nào?",
+    "answerVi": "Khi đổi hướng Kết chuyển hợp lệ, tài khoản chính chuyển sang phía Có, tài khoản đối ứng sang phía Nợ; chiều ghi nhận trước đó là ngược lại. Tệp Nhật ký chung phân cột Nợ/Có theo hướng nguồn đang lưu, chứ không dựa vào tên tài khoản hay tiền nhập dương/âm. Đối chiếu số và hướng thực tế sau lưu.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi Kết chuyển ghi Nợ sang ghi Có ảnh hưởng cột Excel nào?",
+      "Hướng kết chuyển quyết định tài khoản chính ở bên Nợ hay Có?"
+    ]
+  },
+  {
+    "id": "vi-9196",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khi sửa một bút toán Nguồn khác đã lưu, có được đổi ngày hạch toán ngay trên cùng form như Kết chuyển không?",
+    "answerVi": "Không trên màn sửa đã rà. Màn sửa Kết chuyển có ô ngày hạch toán và hướng ghi, còn phần sửa Nguồn khác dùng các tài khoản, tiền, mô tả và tệp, không có ô đổi ngày hạch toán. Nếu ghi sai ngày, nhờ người có quyền đối chiếu chứng từ và quy trình điều chỉnh kỳ; không đổi loại nguồn hoặc ngày chỉ để vượt khóa.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày hạch toán trong Nguồn khác sửa trực tiếp được như Kết chuyển không?",
+      "Mở sửa nguồn khác sao không thấy ô ngày hạch toán?"
+    ]
+  },
+  {
+    "id": "vi-9197",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhập nhiều dòng Nguồn khác, một dòng sai cân đối thì hệ thống có tiếp tục ghi các dòng hợp lệ khác không?",
+    "answerVi": "Trong bước kiểm tra chuẩn bị lưu đã rà, hệ thống kiểm từng dòng và tập hợp lỗi; nếu có lỗi cân đối ở một dòng, cả yêu cầu không qua bước chuẩn bị lưu. Đây là kiểm tra trước khi ghi, không phải cam kết mọi lỗi mạng, gián đoạn hoặc lỗi phát sinh sau kiểm tra đều hoàn tác toàn bộ. Kiểm tra danh sách thực tế trước khi thao tác lại.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Một dòng nguồn khác lệch Nợ Có làm các dòng đúng mất luôn không?",
+      "Kiểm tra dòng sai trong lưu nhiều bút toán nguồn khác xảy ra trước hay sau ghi?"
+    ]
+  },
+  {
+    "id": "vi-9198",
+    "moduleNameVi": "Hạch toán và Nhật ký chung",
+    "questionType": "Trạng thái",
+    "questionVi": "Một bút toán đã kích hoạt, chưa khóa kỳ và còn hiệu lực thì có bị cấm sửa chỉ vì đã kích hoạt không?",
+    "answerVi": "Trong luồng sửa đã rà, trạng thái đã kích hoạt riêng không phải lý do cấm sửa. Dòng phải còn hiệu lực, truy cập được, có quyền sửa và kỳ hiện tại của dòng chưa khóa; vẫn phải đáp ứng quy tắc cân đối và loại nguồn khi lưu. Người phụ trách kế toán cần rà ảnh hưởng của số đã ghi nhận, không coi việc có nút sửa là đủ để thực hiện mọi thay đổi.",
+    "tags": [
+      "hạch toán",
+      "nhật ký chung",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Kích hoạt hạch toán rồi có phải khóa sửa ngay không?",
+      "Bút toán đã ghi nhận còn được sửa khi kỳ chưa khóa nếu đủ quyền không?"
     ]
   }
 ]
