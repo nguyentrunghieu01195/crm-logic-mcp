@@ -39259,7 +39259,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin loại gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Loại gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trường này là loại hợp đồng: Mới, Gia hạn hoặc Phụ lục hợp đồng. Nó mô tả quan hệ nghiệp vụ của hợp đồng, khác lựa chọn phương pháp tự động gia hạn (đổi thời gian hợp đồng cũ hay tạo hợp đồng mới) và khác trạng thái Đã gia hạn. Khi đối soát hợp đồng con, kiểm tra loại và hợp đồng gốc đã liên kết.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39274,7 +39274,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin loại sử dụng hợp đồng không?",
-    "answerVi": "Có. Thông tin “Loại sử dụng hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Loại sử dụng hợp đồng có hai lựa chọn Sử dụng nhiều lần và Sử dụng một lần. Màn cài đặt tự động và tác vụ tự động đã rà có điều kiện riêng theo loại sử dụng; tác vụ chạy tự động chọn hợp đồng sử dụng nhiều lần. Không đồng nhất loại sử dụng với Mới/Gia hạn/Phụ lục hoặc số đơn đã phát sinh.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39289,7 +39289,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin mã báo giá không?",
-    "answerVi": "Có. Thông tin “Mã báo giá” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có nếu hợp đồng có báo giá liên kết. Mã báo giá được đọc từ báo giá tương ứng, không phải mã của hợp đồng và không mặc định có trên mọi hợp đồng. Màn chi tiết hợp đồng hiển thị trường báo giá. Khi cần đối chiếu nội dung, mở báo giá liên kết, so dòng sản phẩm và giá hợp đồng đã lưu riêng.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39304,7 +39304,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin mã hợp đồng không?",
-    "answerVi": "Có. Thông tin “Mã hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Mã hợp đồng do hệ thống sinh và lưu khi tạo, ưu tiên quy tắc tạo mã hợp đồng đã thiết lập; nếu không sinh theo quy tắc được thì sử dụng tiền tố HD và mã định danh, có kiểm tra tránh trùng. Mã này khác trường Số hợp đồng do người dùng nhập và khác Mã hợp đồng gốc.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39319,7 +39319,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin mã hợp đồng gốc không?",
-    "answerVi": "Có. Thông tin “Mã hợp đồng gốc” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có nếu đã gắn hợp đồng gốc. Hệ thống lấy mã từ hợp đồng gốc cùng loại hợp đồng được liên kết; khi sửa liên kết, kiểm tra không trỏ vào chính hợp đồng và điều kiện hợp đồng gốc đã duyệt. Mã hợp đồng gốc không phải mã của hợp đồng hiện tại hay toàn bộ danh sách hợp đồng liên quan.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39334,7 +39334,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin mã liên kết danh sách tệp đính kèm không?",
-    "answerVi": "Có. Thông tin “Mã liên kết danh sách tệp đính kèm” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có thông tin liên kết tệp trong dữ liệu lưu, dùng để gom các tệp đính kèm còn hiệu lực của đúng hợp đồng. Màn chi tiết cho người dùng có quyền xem hợp đồng mở danh sách tệp liên quan, không cần nhập hoặc tìm mã này. Đây là dữ liệu quản lý liên kết tệp, khác mã hợp đồng và số hợp đồng. Không coi trường mã là một quyền truy cập tệp.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39349,7 +39349,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin ngày bắt đầu có hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày bắt đầu có hiệu lực” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày bắt đầu có hiệu lực là ngày dự kiến được nhập ở thông tin hợp đồng và bắt buộc theo quy tắc tạo đã rà. Ngày này khác ngày lập, ngày duyệt và ngày thực tế bắt đầu. Khi đối soát hiệu lực, kiểm tra cả trạng thái và ngày hết hiệu lực, không suy trạng thái đã duyệt chỉ vì đã đến ngày dự kiến.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39364,7 +39364,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin ngày hết hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày hết hiệu lực” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày hết hiệu lực là mốc dự kiến cấu hình trên hợp đồng; khi tạo, kiểm tra ngày bắt đầu và ngày hết hạn theo quy tắc thời gian. Báo cáo còn dùng ngày hết hạn để tính số ngày còn lại. Đây không phải ngày thực tế kết thúc hay tự động nghĩa là đã thanh toán đủ, hoàn thành mọi đơn hoặc gia hạn thành công.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39379,7 +39379,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin ngày thực tế hợp dồng hết hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày thực tế hợp dồng hết hiệu lực” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày thực tế hợp đồng hết hiệu lực là trường thông tin riêng và có ô nhập khi sửa theo cấu hình hiển thị. Khác ngày hết hiệu lực dự kiến. Chưa đủ bằng chứng cho rằng mọi thao tác hủy, hoàn thành hoặc hết hạn tự điền trường này; kiểm tra trạng thái và giá trị thực tế đã lưu. Không dùng ngày thực tế thay ngày hết hạn dự kiến khi tra logic tự động nếu chưa có căn cứ.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39394,7 +39394,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin ngày thực tế hợp đồng bắt đầu có hiệu lực không?",
-    "answerVi": "Có. Thông tin “Ngày thực tế hợp đồng bắt đầu có hiệu lực” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Ngày thực tế bắt đầu có hiệu lực là trường riêng, có ô nhập khi sửa và được hiển thị trong thông tin hợp đồng. Nó có thể khác ngày có hiệu lực dự kiến. Không mặc định ngày duyệt hợp đồng chính là ngày bắt đầu thực tế hoặc hệ thống luôn tự điền lúc duyệt; cần kiểm tra dữ liệu đã ghi.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39409,7 +39409,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin số hợp đồng không?",
-    "answerVi": "Có. Thông tin “Số hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Số hợp đồng là trường người dùng có thể nhập trên màn thông tin hợp đồng, có ngữ cảnh kiểm tra trùng khi rời ô. Khác mã hợp đồng hệ thống sinh theo quy tắc. Nên đối chiếu số ghi trên chứng từ ký kết và mã CRM riêng khi tìm hợp đồng, không suy hai giá trị luôn giống hoặc có cùng quy tắc sinh.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39424,7 +39424,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin số lần tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Số lần tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Số lần tự động gia hạn là bộ đếm riêng: nhánh tự đổi thời gian tăng một lần khi cập nhật; nhánh tự tạo hợp đồng mới chỉ tăng trên hợp đồng được gia hạn sau khi tạo hợp đồng mới thành công. Đây không phải tổng số hợp đồng con, số lần sửa ngày thủ công hoặc lần yêu cầu tác vụ gia hạn chưa hoàn tất. Đối chiếu hợp đồng đã cập nhật hoặc hợp đồng mới phát sinh.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39439,7 +39439,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin sử dụng vat không?",
-    "answerVi": "Có. Thông tin “Sử dụng vat” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Quy tắc tính giá trị hợp đồng mặc định dùng VAT khi chưa có tùy chọn, tỷ lệ và tiền VAT mặc định 0; nếu tắt sử dụng VAT thì nhánh tính lại đặt VAT và tiền VAT cấp hợp đồng về 0. Không suy công tắc sẽ thay đổi thuế của mọi hóa đơn, chứng từ liên quan đã lập. Kiểm tra tổng và thuế trên hợp đồng thực tế.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39454,7 +39454,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin tên hình thức thanh toán hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tên hình thức thanh toán hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có nếu đã chọn hình thức thanh toán. Khi đọc hợp đồng, tên hình thức được tra trong danh mục hình thức thanh toán hợp đồng theo lựa chọn đã lưu, không phải tên giao dịch thu thực tế hay loại kỳ hạn. Nếu tên danh mục đổi, trường đọc có thể đổi theo nguồn liên kết; đối chiếu phiếu thu hoặc khoản tiền riêng trước khi xác nhận cách khách đã trả.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39469,7 +39469,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin tên hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tên hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên hợp đồng là thông tin bắt buộc khi tạo, hiển thị và có thể sửa theo quyền. Không phải mã hệ thống hoặc số hợp đồng do người dùng nhập. Dùng đồng thời tên, mã và bên mua để đối chiếu tránh nhầm các hợp đồng có tên tương tự; khi gia hạn tự tạo mới có thể có tùy chọn tên hợp đồng gia hạn riêng.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39484,7 +39484,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin tự động gia hạn hợp đồng không?",
-    "answerVi": "Có. Thông tin “Tự động gia hạn hợp đồng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tự động gia hạn là cờ bật/tắt độc lập với loại hợp đồng Mới/Gia hạn/Phụ lục; bật cờ chưa có nghĩa đã gia hạn. Tác vụ thiết lập tự động chọn hợp đồng sử dụng nhiều lần; khi đến điều kiện xử lý và chạy thành công, kết quả là thay ngày của hợp đồng hiện tại hoặc sinh hợp đồng mới theo phương pháp. So số lần tự động gia hạn và dữ liệu chứng từ đã phát sinh riêng.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39499,7 +39499,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin tự động tạo đơn hàng không?",
-    "answerVi": "Có. Thông tin “Tự động tạo đơn hàng” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Cờ tự động tạo đơn hàng khác cấu hình chi tiết thời điểm tạo đơn: khi duyệt hoặc khi hết hạn hợp đồng. Cờ cho biết có bật tính năng, không phải số đơn đã sinh. Để xác nhận đã tạo, kiểm tra chứng từ liên kết và trạng thái thực tế; không lấy cờ bật làm bằng chứng có đơn hoặc đã thanh toán.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39514,7 +39514,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin đã thực hiện không?",
-    "answerVi": "Có. Thông tin “Đã thực hiện” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Trường “Đã thực hiện” được lưu riêng; khi hiển thị dạng số, giá trị trống được đọc thành 0. Đây là trường có ô nhập riêng, khác Giá trị thực hiện. Chưa đủ căn cứ khẳng định là doanh thu thực thu hoặc phần trăm tiến độ được tự tính từ đơn hàng. Đối chiếu chứng từ phát sinh và giá trị hợp đồng riêng.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39529,7 +39529,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết hợp đồng bán có thông tin địa điểm dự án không?",
-    "answerVi": "Có. Thông tin “Địa điểm dự án” thuộc dữ liệu chi tiết hợp đồng bán. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Địa điểm dự án là trường thông tin văn bản được nhập trên hợp đồng và hiển thị cạnh tên dự án. Không đồng nghĩa địa chỉ của khách, kho xuất, địa chỉ giao hàng hay tọa độ đi tuyến. Có thể cấu hình bắt buộc nhập theo định nghĩa trường; đối chiếu địa điểm trên hợp đồng thực tế trước khi sử dụng cho nghiệp vụ khác.",
     "tags": [
       "hợp đồng bán",
       "dữ liệu nghiệp vụ"
@@ -39544,7 +39544,7 @@
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Tra dữ liệu chi tiết xuất xứ sản phẩm có thông tin tên xuất xứ không?",
-    "answerVi": "Có. Thông tin “Tên xuất xứ” thuộc dữ liệu chi tiết xuất xứ sản phẩm. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "answerVi": "Có. Tên xuất xứ là tên hiển thị trong danh mục Xuất xứ ở Cấu hình CRM > Sản phẩm; khi nhập tên giao diện tạo mã xuất xứ và hiển thị mã riêng. Khi lưu danh mục, kiểm tra tên/mã theo quy tắc tạo sửa và trùng mã. Không đồng nhất xuất xứ với kho hàng, nguồn khách hàng hoặc nhà cung cấp; đối chiếu xuất xứ đã gắn trên hồ sơ sản phẩm.",
     "tags": [
       "xuất xứ sản phẩm",
       "dữ liệu nghiệp vụ"
@@ -40428,300 +40428,300 @@
     "id": "vi-4339",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục ca làm việc thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục ca làm việc, kiểm tra quyền “Truy cập (nhân sự)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền Truy cập nhân sự có đủ để khôi phục ca làm việc đang còn hiệu lực không?",
+    "answerVi": "Không. Luồng khôi phục ca làm việc kiểm tra quyền Truy cập (nhân sự) và ca đã bị xóa; ca đang còn hiệu lực không khôi phục lại. Sau khi khôi phục thành công, kiểm tra lại người áp dụng, thời gian và bảng chấm công liên quan; không mặc định thao tác này sẽ tính lại lịch chấm công của các kỳ đã qua.",
     "tags": [
       "ca làm việc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục ca làm việc?",
-      "Tài khoản cần được phân quyền gì để khôi phục ca làm việc?"
+      "Muốn khôi phục ca làm việc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục ca làm việc?"
     ]
   },
   {
     "id": "vi-4340",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục cài đặt tiêu chí đánh giá thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục cài đặt tiêu chí đánh giá, kiểm tra quyền “Truy cập (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập chỉ tiêu hiệu suất thì khôi phục được tiêu chí đánh giá mặc định không?",
+    "answerVi": "Không. Khôi phục cài đặt tiêu chí đánh giá dùng quyền Truy cập (chỉ tiêu hiệu suất), nhưng tiêu chí mặc định bị loại khỏi thao tác này, và tiêu chí đang còn hiệu lực cũng không khôi phục lại. Chỉ xem xét tiêu chí không mặc định đã bị xóa. Khôi phục tiêu chí không mặc nhiên tính lại kết quả KPI của các kỳ.",
     "tags": [
       "cài đặt tiêu chí đánh giá",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục cài đặt tiêu chí đánh giá?",
-      "Tài khoản cần được phân quyền gì để khôi phục cài đặt tiêu chí đánh giá?"
+      "Muốn khôi phục cài đặt tiêu chí đánh giá thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục cài đặt tiêu chí đánh giá?"
     ]
   },
   {
     "id": "vi-4341",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục danh mục mẫu chỉ tiêu KPI thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục danh mục mẫu chỉ tiêu KPI, kiểm tra quyền “Xóa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập KPI nhưng không khôi phục được danh mục mẫu KPI v3, cần quyền nào?",
+    "answerVi": "Đối với luồng khôi phục danh mục mẫu KPI v3 đã rà, cần quyền Xóa (chỉ tiêu hiệu suất) và danh mục đang ở trạng thái đã xóa. Quyền Truy cập KPI không thay thế quyền này. Khôi phục danh mục khác khôi phục một mẫu KPI hoặc kỳ KPI; kiểm tra từng mẫu liên quan. Chưa xác nhận thao tác xuất hiện ở mọi giao diện KPI.",
     "tags": [
       "danh mục mẫu chỉ tiêu KPI",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục mẫu chỉ tiêu KPI?",
-      "Tài khoản cần được phân quyền gì để khôi phục danh mục mẫu chỉ tiêu KPI?"
+      "Muốn khôi phục danh mục mẫu chỉ tiêu KPI thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục mẫu chỉ tiêu KPI?"
     ]
   },
   {
     "id": "vi-4342",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục danh mục mẫu tự động hóa thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục danh mục mẫu tự động hóa, kiểm tra quyền “Truy cập (Tự động hóa)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập Tự động hóa thì có nút khôi phục danh mục mẫu tự động hóa đã xóa không?",
+    "answerVi": "Kiểm tra quyền Truy cập (Tự động hóa) nếu cần khôi phục danh mục mẫu tự động hóa. Quy tắc quyền và điều kiện danh mục đã xóa có tồn tại, nhưng chưa xác nhận được luồng khôi phục thông thường từ giao diện đang rà. Do đó chưa đủ căn cứ khẳng định cấp quyền này sẽ xuất hiện nút hoặc khôi phục thành công. Không nhầm với khôi phục nhóm hoặc chạy lại tự động hóa.",
     "tags": [
       "danh mục mẫu tự động hóa",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục mẫu tự động hóa?",
-      "Tài khoản cần được phân quyền gì để khôi phục danh mục mẫu tự động hóa?"
+      "Muốn khôi phục danh mục mẫu tự động hóa thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục mẫu tự động hóa?"
     ]
   },
   {
     "id": "vi-4343",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục danh mục nhóm chỉ tiêu thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục danh mục nhóm chỉ tiêu, kiểm tra quyền “Xóa (chỉ tiêu hiệu suất)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền nào dùng để khôi phục danh mục nhóm chỉ tiêu KPI đã xóa, có phải quyền sửa KPI không?",
+    "answerVi": "Luồng khôi phục danh mục nhóm chỉ tiêu kiểm tra quyền Xóa (chỉ tiêu hiệu suất), không phải quyền sửa KPI. Danh mục phải đang đã xóa; danh mục còn hiệu lực không khôi phục lại. Đây là khôi phục danh mục, không mặc định khôi phục mọi nhóm chỉ tiêu hay kết quả KPI. Chưa xác nhận thao tác xuất hiện trên tất cả màn KPI.",
     "tags": [
       "danh mục nhóm chỉ tiêu",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục nhóm chỉ tiêu?",
-      "Tài khoản cần được phân quyền gì để khôi phục danh mục nhóm chỉ tiêu?"
+      "Muốn khôi phục danh mục nhóm chỉ tiêu thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục nhóm chỉ tiêu?"
     ]
   },
   {
     "id": "vi-4344",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục danh mục sản phẩm thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục danh mục sản phẩm, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập cài đặt CRM nhưng khôi phục danh mục sản phẩm bị trùng mã hoặc mất danh mục cha thì sao?",
+    "answerVi": "Khôi phục danh mục sản phẩm cần quyền Truy cập cài đặt CRM và danh mục đã bị xóa. Nếu mã đã được danh mục còn hiệu lực khác sử dụng thì không khôi phục được. Nếu danh mục cha cũ không còn hợp lệ, hệ thống chuyển liên kết về danh mục gốc khi tìm được gốc. Kiểm tra lại vị trí sau khôi phục; không suy toàn bộ sản phẩm bên dưới tự được khôi phục.",
     "tags": [
       "danh mục sản phẩm",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục sản phẩm?",
-      "Tài khoản cần được phân quyền gì để khôi phục danh mục sản phẩm?"
+      "Muốn khôi phục danh mục sản phẩm thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh mục sản phẩm?"
     ]
   },
   {
     "id": "vi-4345",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục danh sách báo tăng bảo hiểm thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục danh sách báo tăng bảo hiểm, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền Truy cập cài đặt CRM có đảm bảo khôi phục danh sách báo tăng bảo hiểm đã xóa không?",
+    "answerVi": "Chưa đủ căn cứ để bảo đảm. Quy tắc quyền hiện có kiểm tra Truy cập cài đặt CRM và bản ghi báo tăng đã xóa; chưa xác nhận được thao tác khôi phục thông thường trên màn danh sách bảo hiểm ở nguồn đã rà. Nếu không thấy chức năng, kiểm tra phiên bản và nhờ quản trị viên xác minh; không mặc định cấp quyền này sẽ khôi phục danh sách hoặc số liệu bảo hiểm.",
     "tags": [
       "danh sách báo tăng bảo hiểm",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh sách báo tăng bảo hiểm?",
-      "Tài khoản cần được phân quyền gì để khôi phục danh sách báo tăng bảo hiểm?"
+      "Muốn khôi phục danh sách báo tăng bảo hiểm thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục danh sách báo tăng bảo hiểm?"
     ]
   },
   {
     "id": "vi-4346",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục giá trị thuộc tính biến thể thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục giá trị thuộc tính biến thể, kiểm tra quyền “Xóa (CRM sản phẩm)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Xóa sản phẩm thì khôi phục một giá trị biến thể từng bị xóa có khôi phục cả thuộc tính không?",
+    "answerVi": "Quyền Xóa (CRM sản phẩm) dùng cho khôi phục giá trị thuộc tính biến thể. Giá trị phải đã xóa và đúng thuộc tính đang quản lý. Thao tác khôi phục một giá trị không mặc nhiên khôi phục thuộc tính cha, các biến thể sản phẩm hoặc tồn kho. Kiểm tra thuộc tính và sản phẩm liên quan sau khi khôi phục.",
     "tags": [
       "giá trị thuộc tính biến thể",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục giá trị thuộc tính biến thể?",
-      "Tài khoản cần được phân quyền gì để khôi phục giá trị thuộc tính biến thể?"
+      "Muốn khôi phục giá trị thuộc tính biến thể thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục giá trị thuộc tính biến thể?"
     ]
   },
   {
     "id": "vi-4347",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục kho thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục kho, kiểm tra quyền “Chỉnh sửa (Quản lý kho)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Chỉnh sửa quản lý kho nhưng số lượng kho đã đạt giới hạn thì khôi phục kho được không?",
+    "answerVi": "Không trong luồng đã rà. Khôi phục cần quyền Chỉnh sửa (Quản lý kho), kho đã xóa và chưa chạm giới hạn số kho theo gói hoặc thiết lập hiện tại. Nếu đã đạt giới hạn, thao tác bị chặn dù quyền chỉnh sửa có đủ. Kiểm tra số kho và giới hạn trước; khôi phục kho không chứng minh số liệu tồn đã được phục hồi đầy đủ.",
     "tags": [
       "kho",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục kho?",
-      "Tài khoản cần được phân quyền gì để khôi phục kho?"
+      "Muốn khôi phục kho thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục kho?"
     ]
   },
   {
     "id": "vi-4348",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục liên hệ gia đình thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục liên hệ gia đình, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Quyền Truy cập cài đặt CRM có tự mở chức năng khôi phục liên hệ gia đình của nhân viên không?",
+    "answerVi": "Chưa xác nhận có thao tác khôi phục liên hệ gia đình thông thường đang hoạt động ở nguồn đã rà. Quy tắc quyền có đề cập Truy cập cài đặt CRM và liên hệ đã xóa, nhưng không đủ để khẳng định có nút khôi phục trên hồ sơ nhân viên. Kiểm tra phiên bản và liên hệ quản trị viên để xác minh, không suy cấp quyền sẽ phục hồi dữ liệu gia đình.",
     "tags": [
       "liên hệ gia đình",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục liên hệ gia đình?",
-      "Tài khoản cần được phân quyền gì để khôi phục liên hệ gia đình?"
+      "Muốn khôi phục liên hệ gia đình thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục liên hệ gia đình?"
     ]
   },
   {
     "id": "vi-4349",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục loại công việc thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục loại công việc, kiểm tra quyền “Truy cập quản trị”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền quản lý công việc nhưng không khôi phục được loại công việc đã xóa, phải kiểm tra quyền gì?",
+    "answerVi": "Khôi phục danh mục loại công việc dùng quyền Truy cập quản trị, không chỉ quyền truy cập quản lý công việc. Loại công việc phải đang đã xóa; loại còn hiệu lực không khôi phục lại được. Đây là khôi phục danh mục loại công việc, không phải khôi phục các công việc đã xóa mang loại đó.",
     "tags": [
       "loại công việc",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục loại công việc?",
-      "Tài khoản cần được phân quyền gì để khôi phục loại công việc?"
+      "Muốn khôi phục loại công việc thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục loại công việc?"
     ]
   },
   {
     "id": "vi-4350",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục lý do bảo hành thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục lý do bảo hành, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khôi phục lý do bảo hành đã xóa cần quyền gì, có khôi phục cả phiếu bảo hành đã hủy không?",
+    "answerVi": "Cần quyền Truy cập cài đặt CRM và lý do bảo hành đã xóa, không nhận lý do còn hiệu lực. Luồng khôi phục đưa lý do trở lại danh mục và xóa thông tin người xóa/ngày xóa hiện tại của lý do. Không mặc nhiên khôi phục phiếu bảo hành đã hủy hoặc thay đổi trạng thái phiếu từng dùng lý do đó.",
     "tags": [
       "lý do bảo hành",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục lý do bảo hành?",
-      "Tài khoản cần được phân quyền gì để khôi phục lý do bảo hành?"
+      "Muốn khôi phục lý do bảo hành thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục lý do bảo hành?"
     ]
   },
   {
     "id": "vi-4351",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục mẫu in thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục mẫu in, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền in chứng từ thì có khôi phục được mẫu in đã xóa không?",
+    "answerVi": "Không mặc định. Khôi phục mẫu in dùng quyền Truy cập cài đặt CRM và mẫu in đã xóa; quyền in chứng từ không thay thế quyền quản lý danh mục mẫu in. Thao tác khôi phục mẫu không đồng nghĩa tự in lại chứng từ cũ hay đổi mẫu mặc định. Kiểm tra lại mẫu hiển thị và cài đặt lựa chọn mẫu sau khi khôi phục.",
     "tags": [
       "mẫu in",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục mẫu in?",
-      "Tài khoản cần được phân quyền gì để khôi phục mẫu in?"
+      "Muốn khôi phục mẫu in thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục mẫu in?"
     ]
   },
   {
     "id": "vi-4352",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục mối quan hệ khách hàng thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục mối quan hệ khách hàng, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khôi phục mối quan hệ khách hàng cần quyền gì nếu giai đoạn cũ đã bị xóa hoặc đã hết giới hạn số mối quan hệ?",
+    "answerVi": "Cần quyền Truy cập cài đặt CRM, mối quan hệ đã xóa và chưa chạm giới hạn số mối quan hệ. Nếu giai đoạn liên kết cũ được xác định đã xóa, luồng khôi phục gán về giai đoạn mặc định. Vì vậy cần kiểm tra lại giai đoạn sau khôi phục; không suy mọi phân loại và khách hàng liên quan quay về như trước.",
     "tags": [
       "mối quan hệ khách hàng",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục mối quan hệ khách hàng?",
-      "Tài khoản cần được phân quyền gì để khôi phục mối quan hệ khách hàng?"
+      "Muốn khôi phục mối quan hệ khách hàng thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục mối quan hệ khách hàng?"
     ]
   },
   {
     "id": "vi-4353",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục nguồn khách hàng thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục nguồn khách hàng, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Truy cập cài đặt CRM nhưng khôi phục nguồn khách hàng bị báo trùng mã thì xử lý thế nào?",
+    "answerVi": "Khôi phục nguồn khách hàng cần quyền Truy cập cài đặt CRM và nguồn đã xóa. Nếu một nguồn khác đang còn hiệu lực dùng cùng mã không rỗng, hệ thống chặn khôi phục. Kiểm tra mã của nguồn đang dùng trước khi nhờ người quản trị xử lý theo nghiệp vụ. Khôi phục nguồn không mặc nhiên gán lại nguồn cho toàn bộ khách hàng cũ.",
     "tags": [
       "nguồn khách hàng",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nguồn khách hàng?",
-      "Tài khoản cần được phân quyền gì để khôi phục nguồn khách hàng?"
+      "Muốn khôi phục nguồn khách hàng thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nguồn khách hàng?"
     ]
   },
   {
     "id": "vi-4354",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục nguồn đơn hàng thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục nguồn đơn hàng, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Nguồn đơn hàng đã xóa có khôi phục khi mã nguồn được dùng cho một nguồn mới không?",
+    "answerVi": "Không trong luồng khôi phục đã rà. Cần quyền Truy cập cài đặt CRM, nguồn đơn đã xóa và không có nguồn còn hiệu lực dùng cùng mã. Kiểm tra mã nguồn đang dùng; quyền truy cập cài đặt không bỏ qua kiểm tra trùng. Khôi phục nguồn đơn không tự tái tạo hoặc cập nhật mọi đơn hàng cũ.",
     "tags": [
       "nguồn đơn hàng",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nguồn đơn hàng?",
-      "Tài khoản cần được phân quyền gì để khôi phục nguồn đơn hàng?"
+      "Muốn khôi phục nguồn đơn hàng thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nguồn đơn hàng?"
     ]
   },
   {
     "id": "vi-4355",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục nhóm khách hàng thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục nhóm khách hàng, kiểm tra quyền “Truy cập cài đặt CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khi khôi phục nhóm khách hàng đã xóa, nếu nhóm cha không còn hiệu lực hoặc mã nhóm bị trùng thì sao?",
+    "answerVi": "Cần quyền Truy cập cài đặt CRM và nhóm đã xóa. Nhóm không khôi phục được nếu mã đã tồn tại ở một nhóm còn hiệu lực. Nếu nhóm cha cũ không còn hợp lệ và hệ thống tìm được nhóm gốc, nhóm được gắn về gốc. Kiểm tra lại cây nhóm sau khôi phục; không mặc định khôi phục hết khách hàng hoặc nhóm con.",
     "tags": [
       "nhóm khách hàng",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nhóm khách hàng?",
-      "Tài khoản cần được phân quyền gì để khôi phục nhóm khách hàng?"
+      "Muốn khôi phục nhóm khách hàng thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nhóm khách hàng?"
     ]
   },
   {
     "id": "vi-4356",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục nhóm tự động hóa thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục nhóm tự động hóa, kiểm tra quyền “Truy cập CRM”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Khôi phục nhóm tự động hóa có cần quyền Truy cập CRM và có tự chạy lại các quy trình không?",
+    "answerVi": "Luồng khôi phục nhóm tự động hóa kiểm tra quyền Truy cập CRM và nhóm đã xóa. Đây là thao tác đổi tình trạng nhóm; không đủ căn cứ kết luận khôi phục nhóm sẽ tự chạy lại, kích hoạt lại hoặc tái tạo mọi quy trình trong nhóm. Kiểm tra từng cấu hình tự động hóa sau khi khôi phục; chưa xác nhận nút ở mọi giao diện.",
     "tags": [
       "nhóm tự động hóa",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nhóm tự động hóa?",
-      "Tài khoản cần được phân quyền gì để khôi phục nhóm tự động hóa?"
+      "Muốn khôi phục nhóm tự động hóa thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục nhóm tự động hóa?"
     ]
   },
   {
     "id": "vi-4357",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục phiếu chi thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục phiếu chi, kiểm tra quyền “Chỉnh sửa (Phiếu chi)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Chỉnh sửa phiếu chi thì có chắc khôi phục được phiếu chi đã xóa và số dư quỹ không?",
+    "answerVi": "Chưa đủ căn cứ khẳng định. Kiểm tra quyền Chỉnh sửa (Phiếu chi) vì đây là quyền được dùng ở phần kiểm tra khôi phục. Tuy nhiên chưa xác minh được toàn bộ luồng khôi phục phiếu chi từ thao tác người dùng đến ghi nhận quỹ. Không khẳng định cấp quyền sẽ khôi phục được phiếu hoặc tự hoàn lại số dư quỹ; cần đối soát chứng từ và nhờ quản trị viên xác minh phiên bản.",
     "tags": [
       "phiếu chi",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục phiếu chi?",
-      "Tài khoản cần được phân quyền gì để khôi phục phiếu chi?"
+      "Muốn khôi phục phiếu chi thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục phiếu chi?"
     ]
   },
   {
     "id": "vi-4358",
     "moduleNameVi": "Phân quyền theo thao tác",
     "questionType": "Phân quyền",
-    "questionVi": "Muốn khôi phục phiếu thu thì cần quyền hệ thống nào?",
-    "answerVi": "Để khôi phục phiếu thu, kiểm tra quyền “Chỉnh sửa (Phiếu thu)”. Đây là quyền cho thao tác này; không thay thế các điều kiện áp dụng trên từng bản ghi.",
+    "questionVi": "Có quyền Chỉnh sửa phiếu thu thì có chắc khôi phục được phiếu thu đã xóa và công nợ không?",
+    "answerVi": "Chưa đủ căn cứ khẳng định. Quyền Chỉnh sửa (Phiếu thu) xuất hiện trong kiểm tra quyền khôi phục, nhưng chưa xác nhận được toàn bộ luồng khôi phục thông thường ở phiên bản nguồn đang rà. Không suy thao tác sẽ làm phiếu thu xuất hiện lại, tăng số dư quỹ hoặc tự cập nhật công nợ. Kiểm tra chứng từ, số dư và quyền với quản trị viên trước khi kết luận.",
     "tags": [
       "phiếu thu",
       "quyền thao tác"
     ],
     "alternativeQuestionsVi": [
-      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục phiếu thu?",
-      "Tài khoản cần được phân quyền gì để khôi phục phiếu thu?"
+      "Muốn khôi phục phiếu thu thì cần quyền hệ thống nào?",
+      "Quản trị cần kiểm tra mục quyền nào cho thao tác khôi phục phiếu thu?"
     ]
   },
   {

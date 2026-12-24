@@ -16,6 +16,7 @@ const CUSTOMER_ONLY_INSTRUCTIONS = [
     '4. Khi giải thích công thức hoặc quy tắc dữ liệu, trình bày từng bước rõ ràng, dễ áp dụng thực tế.',
     '5. Chỉ trả lời dựa trên dữ liệu nghiệp vụ thực tế tra cứu được từ MCP, không tự suy đoán.',
     '6. Khi kho chưa ghi nhận điều kiện hoặc kết quả, nói rõ chưa có thông tin thay vì hiểu đó là được phép hoặc không xảy ra.',
+    '7. Nếu khách hỏi nhiều ý hoặc nêu nhiều điều kiện, trả lời tách từng ý, giữ đầy đủ đối tượng, điều kiện, trạng thái, công thức và ngoại lệ có trong bằng chứng. Đừng bỏ ý vì muốn trả lời ngắn. Nếu kết quả chỉ liên quan một phần hoặc còn thiếu ý, tra cứu bổ sung đúng phần thiếu (hoặc đọc cẩm nang đầy đủ), rồi chỉ kết luận theo thông tin đã xác minh; ghi rõ phần chưa đủ căn cứ.',
 ].join('\n');
 function textResult(text) {
     return {
@@ -267,6 +268,8 @@ export function createCrmLogicMcpServer() {
             return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}".`);
         }
         const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
+        if (hits.some(h => h.relatedOnly))
+            lines.push('Đối chiếu từng ý trong câu hỏi với các điều kiện trong kết quả; mục liên quan một phần chỉ là bằng chứng cho phần đó, cần tra thêm nếu còn thiếu.', '');
         for (let i = 0; i < hits.length; i += 1) {
             const h = hits[i];
             if (!h)
@@ -651,6 +654,8 @@ export function createCrmLogicMcpServer() {
                 return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + tool.hint);
             }
             const lines = ['# ' + tool.title, ''];
+            if (hits.some(hit => hit.relatedOnly))
+                lines.push('Kiểm tra từng ý và điều kiện của câu hỏi; tra cứu tiếp phần chưa đủ bằng chứng trước khi kết luận.', '');
             if (tool.name === 'ask_troubleshooting' && hits.length > 1 &&
                 new Set(hits.map((hit) => normalizeVi(hit.titleVi))).size < hits.length) {
                 lines.push('Thông báo giống nhau có thể xuất hiện ở nhiều thao tác. Hãy đối chiếu phần áp dụng đúng phân hệ trên màn hình.', '');
