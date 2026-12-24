@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 import { computeModuleBitmask, detectQueryIntent, } from './intent-router.js';
-import { analyzeBusinessQuery, computeEntityDisambiguationDelta, expandBusinessAliases, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
+import { analyzeBusinessQuery, prepareEntityDisambiguationScorer, expandBusinessAliases, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
 import { GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
 import { getAutomations, getBusinessRulesIndex, getBusinessRulesByModule, getChangelogsIndex, getDataFieldGroups, getDiscoverableDocs, getDocContent, getDocsIndex, getPermissionRulesIndex, getPermissionRulesByModule, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
 export const SEARCH_SCOPES_VI = [
@@ -450,6 +450,7 @@ function getQaIndex() {
             appendPosting(postings, word, entryIndex);
         entries.push({
             question,
+            titleAndAliasNorm: `${question.normalized} ${aliases.map(a => a.normalized).join(' ')}`,
             aliases,
             aliasWords: new Set(aliases.flatMap(a => [...a.words])),
             aliasPhrases: new Set(aliases.flatMap(a => [...a.phrases])),
@@ -615,9 +616,8 @@ const CHANNEL_HIT_RES = {
  * Evaluates how directly a candidate answers the user's actual entity, channel,
  * and question form (e.g. Yes/No execution vs indirect config/location question).
  */
-function directAnswerScoreDelta(ctx, titleAndAliasNorm, categoryNorm, answerNorm) {
-    const isComparison = ctx.intents.includes('comparison');
-    let delta = computeEntityDisambiguationDelta(ctx.query.expandedForSearch, isComparison, `${titleAndAliasNorm} ${categoryNorm}`);
+function directAnswerScoreDelta(ctx, titleAndAliasNorm, categoryNorm, answerNorm, scoreEntity) {
+    let delta = scoreEntity(`${titleAndAliasNorm} ${categoryNorm}`);
     // Channel facet alignment (e.g., Export Excel, Import Excel, AutoFly, PDF Print, Open API)
     for (const ch of ctx.channels) {
         const re = CHANNEL_HIT_RES[ch];
@@ -762,6 +762,7 @@ function searchQaIndex(query, refine = false) {
     const related = [];
     const queryAnchors = namedAnchorFlags(normalizeVi(query));
     const bizCtx = analyzeBusinessQuery(query);
+    const scoreEntity = prepareEntityDisambiguationScorer(bizCtx.query.expandedForSearch, bizCtx.intents.includes('comparison'));
     const route = bizCtx.route;
     const ungroundedQuery = route.primary === null && bizCtx.entities.length === 0;
     const rareDfCutoff = ix.entries.length * 0.025;
@@ -814,7 +815,7 @@ function searchQaIndex(query, refine = false) {
         const trigramMatches = [...q.trigrams].filter(tg => e.question.trigrams.has(tg) || e.aliasTrigrams.has(tg)).length;
         const trigramBonus = Math.min(18, trigramMatches * 9);
         const routeScore = route.scoreHitByMask(e.moduleMask);
-        const directDelta = directAnswerScoreDelta(bizCtx, `${e.question.normalized} ${e.aliases.map((a) => a.normalized).join(' ')}`, e.category.normalized, e.answer.normalized.slice(0, 500));
+        const directDelta = directAnswerScoreDelta(bizCtx, e.titleAndAliasNorm, e.category.normalized, e.answer.normalized.slice(0, 500), scoreEntity);
         const extraSpecPenalty = unmatchedSpecificityPenalty(e);
         const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
         // Long incidents often contain two different business conditions. Offer lower-confidence
@@ -1668,6 +1669,7 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
     const hits = [];
     const scopedCtx = analyzeBusinessQuery(query);
     const scopedRoute = scopedCtx.route;
+    const scoreScopedEntity = prepareEntityDisambiguationScorer(scopedCtx.query.expandedForSearch, false);
     const scopedBusinessScorer = businessTopicScorer(scopedCtx.query.expandedForSearch);
     const scopedNamedTopicScorer = softNamedTopicScorer(scopedCtx.query.expandedForSearch);
     const scopedOperationalScorer = operationalTopicScorer(scopedCtx.query.expandedForSearch);
@@ -1797,7 +1799,7 @@ function searchKnowledgeScopesInternal(query, scopes, limit, split = true) {
         .filter((h) => {
         if (h.score >= 800 || scopedCtx.intents.includes('comparison'))
             return true;
-        const disambig = computeEntityDisambiguationDelta(scopedCtx.query.expandedForSearch, false, normalizeVi(`${h.titleVi} ${h.categoryVi}`));
+        const disambig = scoreScopedEntity(normalizeVi(`${h.titleVi} ${h.categoryVi}`));
         return disambig > -35;
     })
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));

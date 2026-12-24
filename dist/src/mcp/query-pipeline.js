@@ -327,28 +327,34 @@ export const CONFUSABLE_ENTITY_GROUPS = [
         ],
     },
 ];
-export function computeEntityDisambiguationDelta(queryNorm, isComparisonQuery, hitTitleAndCategoryNorm) {
+/** Prepare the query-side matches once for a search; candidate scoring is unchanged. */
+export function prepareEntityDisambiguationScorer(queryNorm, isComparisonQuery) {
     if (isComparisonQuery)
-        return 0;
-    let delta = 0;
-    for (const group of CONFUSABLE_ENTITY_GROUPS) {
-        const matchedSides = group.sides.filter((s) => s.queryRe.test(queryNorm));
-        if (matchedSides.length !== 1)
-            continue;
-        const target = matchedSides[0];
-        const hitMatchesTarget = target.hitRe.test(hitTitleAndCategoryNorm);
-        const hitMatchesSibling = group.sides.some((s) => s !== target && s.hitRe.test(hitTitleAndCategoryNorm));
-        if (hitMatchesTarget && !hitMatchesSibling) {
-            delta += 24;
+        return () => 0;
+    const targeted = CONFUSABLE_ENTITY_GROUPS.flatMap(group => {
+        const matchedSides = group.sides.filter(s => s.queryRe.test(queryNorm));
+        return matchedSides.length === 1 ? [{ group, target: matchedSides[0] }] : [];
+    });
+    return (hitTitleAndCategoryNorm) => {
+        let delta = 0;
+        for (const { group, target } of targeted) {
+            const hitMatchesTarget = target.hitRe.test(hitTitleAndCategoryNorm);
+            const hitMatchesSibling = group.sides.some(s => s !== target && s.hitRe.test(hitTitleAndCategoryNorm));
+            if (hitMatchesTarget && !hitMatchesSibling) {
+                delta += 24;
+            }
+            else if (group.exclusiveSibling && hitMatchesSibling) {
+                delta -= hitMatchesTarget ? 38 : 42;
+            }
+            else if (!hitMatchesTarget && hitMatchesSibling) {
+                delta -= 20;
+            }
         }
-        else if (group.exclusiveSibling && hitMatchesSibling) {
-            delta -= hitMatchesTarget ? 38 : 42;
-        }
-        else if (!hitMatchesTarget && hitMatchesSibling) {
-            delta -= 20;
-        }
-    }
-    return Math.max(-60, Math.min(40, delta));
+        return Math.max(-60, Math.min(40, delta));
+    };
+}
+export function computeEntityDisambiguationDelta(queryNorm, isComparisonQuery, hitTitleAndCategoryNorm) {
+    return prepareEntityDisambiguationScorer(queryNorm, isComparisonQuery)(hitTitleAndCategoryNorm);
 }
 /**
  * Controlled cross-module neighborhood graph: ONLY semantically connected domains.

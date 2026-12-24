@@ -12,7 +12,7 @@ import {
 } from './intent-router.js';
 import {
   analyzeBusinessQuery,
-  computeEntityDisambiguationDelta,
+  prepareEntityDisambiguationScorer,
   expandBusinessAliases,
   hasSevereDiacriticCollision,
   isForeignModuleHit,
@@ -511,6 +511,7 @@ interface QaField { normalized: string; words: Set<string>; phrases: Set<string>
 interface QaEntry {
   hit: Omit<SearchHitVi, 'score'>;
   question: QaField;
+  titleAndAliasNorm: string;
   aliases: QaField[];
   aliasWords: Set<string>;
   aliasPhrases: Set<string>;
@@ -578,6 +579,7 @@ function getQaIndex(): QaIndex {
     for (const word of words) appendPosting(postings, word, entryIndex);
     entries.push({
       question,
+      titleAndAliasNorm: `${question.normalized} ${aliases.map(a => a.normalized).join(' ')}`,
       aliases,
       aliasWords: new Set(aliases.flatMap(a => [...a.words])),
       aliasPhrases: new Set(aliases.flatMap(a => [...a.phrases])),
@@ -724,13 +726,9 @@ function directAnswerScoreDelta(
   titleAndAliasNorm: string,
   categoryNorm: string,
   answerNorm: string,
+  scoreEntity: (hit: string) => number,
 ): number {
-  const isComparison = ctx.intents.includes('comparison');
-  let delta = computeEntityDisambiguationDelta(
-    ctx.query.expandedForSearch,
-    isComparison,
-    `${titleAndAliasNorm} ${categoryNorm}`,
-  );
+  let delta = scoreEntity(`${titleAndAliasNorm} ${categoryNorm}`);
 
   // Channel facet alignment (e.g., Export Excel, Import Excel, AutoFly, PDF Print, Open API)
   for (const ch of ctx.channels) {
@@ -856,6 +854,7 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const related: SearchHitVi[] = [];
   const queryAnchors = namedAnchorFlags(normalizeVi(query));
   const bizCtx = analyzeBusinessQuery(query);
+  const scoreEntity = prepareEntityDisambiguationScorer(bizCtx.query.expandedForSearch,bizCtx.intents.includes('comparison'));
   const route = bizCtx.route;
   const ungroundedQuery = route.primary === null && bizCtx.entities.length === 0;
   const rareDfCutoff = ix.entries.length * 0.025;
@@ -901,9 +900,10 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     const routeScore = route.scoreHitByMask(e.moduleMask);
     const directDelta = directAnswerScoreDelta(
       bizCtx,
-      `${e.question.normalized} ${e.aliases.map((a) => a.normalized).join(' ')}`,
+      e.titleAndAliasNorm,
       e.category.normalized,
       e.answer.normalized.slice(0, 500),
+      scoreEntity,
     );
     const extraSpecPenalty = unmatchedSpecificityPenalty(e);
     const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
@@ -1671,6 +1671,7 @@ function searchKnowledgeScopesInternal(
   const hits: SearchHitVi[] = [];
   const scopedCtx = analyzeBusinessQuery(query);
   const scopedRoute = scopedCtx.route;
+  const scoreScopedEntity=prepareEntityDisambiguationScorer(scopedCtx.query.expandedForSearch,false);
   const scopedBusinessScorer=businessTopicScorer(scopedCtx.query.expandedForSearch);
   const scopedNamedTopicScorer=softNamedTopicScorer(scopedCtx.query.expandedForSearch);
   const scopedOperationalScorer=operationalTopicScorer(scopedCtx.query.expandedForSearch);
@@ -1783,11 +1784,7 @@ function searchKnowledgeScopesInternal(
     .filter((h) => !(scopedRoute.isSingleModule && h.score < 800 && isForeignModuleHit(scopedRoute, h.titleVi, h.categoryVi)))
     .filter((h) => {
       if (h.score >= 800 || scopedCtx.intents.includes('comparison')) return true;
-      const disambig = computeEntityDisambiguationDelta(
-        scopedCtx.query.expandedForSearch,
-        false,
-        normalizeVi(`${h.titleVi} ${h.categoryVi}`),
-      );
+      const disambig = scoreScopedEntity(normalizeVi(`${h.titleVi} ${h.categoryVi}`));
       return disambig > -35;
     })
     .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));
