@@ -27457,7 +27457,7 @@
     "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
     "questionType": "Công thức tính",
     "questionVi": "Việc bắt đầu trước kỳ và kết thúc trong kỳ, vì sao xuất hiện trong báo cáo tương tác với ngày ngoài bộ lọc?",
-    "answerVi": "Phần Công việc lọc theo ngày bắt đầu hoặc ngày kết thúc rơi trong kỳ, còn ngày hiển thị trên dòng là ngày bắt đầu. Vì vậy việc bắt đầu tuần trước, kết thúc tuần này vẫn có thể xuất hiện với ngày của tuần trước nếu chưa hủy, có gắn khách và giao cho nhân viên đang xem.",
+    "answerVi": "Trong Khách hàng tương tác trong kỳ, phần Công việc lấy việc còn hiệu lực của người nhận đang xem, có khách liên kết và ngày bắt đầu hoặc kết thúc nằm trong kỳ, gồm cả hai đầu mốc. Dòng hiển thị ngày bắt đầu nên có thể ngoài kỳ. Riêng phép lọc trạng thái của bảng này loại trạng thái lưu tương ứng Hoàn thành chậm, không dùng cùng phép loại Hủy như phần Công việc của Tỷ lệ chuyển đổi. Cần đối chiếu trạng thái lưu và kết quả cụ thể; chưa đủ căn cứ nói mọi việc Hủy đều xuất hiện hoặc mọi nhãn Hoàn thành chậm đều bị loại.",
     "tags": [
       "hiệu suất công việc",
       "ngày công việc",
@@ -27473,7 +27473,7 @@
     "moduleNameVi": "Lịch chăm sóc, ghi nhận tương tác và kênh liên hệ",
     "questionType": "Nguồn tạo",
     "questionVi": "A tạo công việc gắn khách rồi giao B xử lý, mục Công việc của báo cáo tương tác ghi cho ai?",
-    "answerVi": "Dòng Công việc thuộc nhân viên nhận việc là B, không mặc định thuộc A là người tạo. Việc phải còn hiệu lực, chưa hủy, có gắn hồ sơ khách và có ngày bắt đầu hoặc kết thúc trong khoảng lọc.",
+    "answerVi": "Trong Khách hàng tương tác trong kỳ, dòng Công việc được xét theo người nhận B, không phải người tạo A. Việc cần còn hiệu lực, có khách liên kết và có ngày bắt đầu hoặc kết thúc trong kỳ. Riêng phép lọc trạng thái của bảng này loại trạng thái lưu tương ứng Hoàn thành chậm; khác điều kiện loại Hủy ở Tỷ lệ chuyển đổi. Không suy từ điều kiện riêng này rằng mọi việc Hủy sẽ hiện hoặc toàn bộ việc mang nhãn Hoàn thành chậm bị loại.",
     "tags": [
       "hiệu suất công việc",
       "giao việc",

@@ -141,7 +141,15 @@ function assertKnowledgeCoverage() {
     }
     const reviewedContentFamilyOldAnswer = "Dùng Marketing → Email Marketing → Mẫu email để quản lý nội dung mẫu. Danh sách Email dành cho các thư riêng; Chiến dịch email và Thống kê phục vụ theo dõi theo nhóm hoặc kết quả. Các mục này là đường điều hướng khác nhau, sửa mẫu không phải thao tác sửa một thư đã được liệt kê.";
     assert.equal(createHash('sha256').update(qa.find(r => r.id === 'vi-5634').answerVi).digest('hex'), "36b06680fe8970fc78501a9eeb8f0929894a06d20ef9ff2f653b9ffe4215d8e8");
-    const historicalQa = qa.map(r => { if (r.id === 'vi-5634')
+    // Exact peer-reviewed correction only; retain original historical prefix digests.
+    const reviewedReportAnswers = { "vi-2252": { "old": "Phần Công việc lọc theo ngày bắt đầu hoặc ngày kết thúc rơi trong kỳ, còn ngày hiển thị trên dòng là ngày bắt đầu. Vì vậy việc bắt đầu tuần trước, kết thúc tuần này vẫn có thể xuất hiện với ngày của tuần trước nếu chưa hủy, có gắn khách và giao cho nhân viên đang xem.", "newDigest": "2d616879c697fd870d1ed7979bd65ade15dadb37050556d32fe44e6f4ee0839e" }, "vi-2253": { "old": "Dòng Công việc thuộc nhân viên nhận việc là B, không mặc định thuộc A là người tạo. Việc phải còn hiệu lực, chưa hủy, có gắn hồ sơ khách và có ngày bắt đầu hoặc kết thúc trong khoảng lọc.", "newDigest": "d7255470381e7501e7cebdda4b0a70e594d156b692d3ee8d1f33845cd064ba28" } };
+    for (const [id, review] of Object.entries(reviewedReportAnswers)) {
+        const row = qa.find(r => r.id === id);
+        assert.ok(row);
+        assert.equal(createHash('sha256').update(row.answerVi).digest('hex'), review.newDigest);
+    }
+    const historicalQa = qa.map(r => { const report = reviewedReportAnswers[r.id]; if (report)
+        return { ...r, answerVi: report.old }; if (r.id === 'vi-5634')
         return { ...r, answerVi: reviewedContentFamilyOldAnswer }; const kpi = reviewedKpiRows[r.id]; if (kpi)
         return kpi.old; const review = reviewedHrmAnswers[r.id]; return review ? { ...r, answerVi: review.old } : r; });
     const relations = getEvidenceRelations();
@@ -4007,6 +4015,21 @@ function qaEvidenceProbes() {
         { tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required: [['Các điều kiện và phạm vi cần đối chiếu:'], ['Giữ nguyên: giữ các số công này đã lưu.'], [row.answerVi.slice(0, 75)]] }
     ];
 }
+function reportInteractionStatusProbes() {
+    const checks = [
+        ['vi-2252', ['Hoàn thành chậm', 'không dùng cùng phép loại Hủy', 'Dòng hiển thị ngày bắt đầu']],
+        ['vi-2253', ['người nhận B', 'Hoàn thành chậm', 'khác điều kiện loại Hủy']]
+    ];
+    const result = [];
+    for (const [id, terms] of checks) {
+        const row = getQuestionAnswers().find(q => q.id === id);
+        assert.ok(row);
+        const required = terms.map(t => [t]);
+        result.push({ tool: 'search_qa', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required });
+        result.push({ tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required });
+    }
+    return result;
+}
 function contentFamilyReviewedProbes() {
     const checks = [["vi-5634", ["Thống kê mở danh sách email gốc"]], ["vi-9710", ["tháng/năm và phòng ban áp dụng"]], ["vi-9711", ["Hiển thị thêm kết quả", "phạm vi theo quỹ cụ thể"]], ["vi-9712", ["quyền truy cập phân hệ Quỹ", "quỹ hợp lệ và mô tả dạng văn bản"]]];
     const result = [];
@@ -4153,7 +4176,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...fundBalanceScopeProbes(), ...p1SplitScopeProbes(), ...kpiLegacyReviewedProbes(), ...contentFamilyReviewedProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...phase5NextSourceProbes(), ...qaEvidenceProbes(), ...fundBalanceScopeProbes(), ...p1SplitScopeProbes(), ...kpiLegacyReviewedProbes(), ...contentFamilyReviewedProbes(), ...reportInteractionStatusProbes(), ...aliasProbes(), ...emailOriginalRetryProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {
