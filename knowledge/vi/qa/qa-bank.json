@@ -91395,7 +91395,7 @@
     "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
     "questionType": "Công thức tính",
     "questionVi": "Công thức tính đơn giá bình quân và trị giá tồn cuối kỳ trên bảng xuất nhập tồn theo tháng là gì?",
-    "answerVi": "Trên bảng xuất nhập tồn theo tháng: Đơn giá bình quân = (Trị giá tồn đầu kỳ + Trị giá nhập trong kỳ) ÷ (Số lượng tồn đầu kỳ + Số lượng nhập trong kỳ). Trị giá xuất = Số lượng xuất × Đơn giá bình quân. Trị giá tồn cuối kỳ = Trị giá đầu kỳ + Trị giá nhập − Trị giá xuất.",
+    "answerVi": "Trên bảng xuất nhập tồn tháng của từng sản phẩm/kho: kỳ đầu có lượng nhập dương thì giá bình quân bằng trị giá nhập ÷ lượng nhập, làm tròn theo thiết lập tiền tệ; nếu lượng nhập không dương thì giá bằng 0. Kỳ sau lấy tồn cuối kỳ trước làm đầu kỳ. Với đầu kỳ không âm và có nhập dương, giá bình quân = (trị giá đầu + nhập) ÷ (lượng đầu + nhập), rồi làm tròn tiền tệ; không có lượng nhập dương thì giữ giá kỳ trước, kể cả đầu kỳ bằng 0. Giá xuất bằng giá bình quân kỳ; trị giá xuất = lượng xuất × giá xuất (kỳ đầu làm tròn thêm, kỳ sau không làm tròn riêng tại phép nhân). Lượng cuối = lượng đầu + nhập − xuất; trị giá cuối = trị giá đầu + nhập − trị giá xuất. Nhánh tồn âm cũ chỉ tính lại khi tổng lượng đầu và nhập dương; nếu không giữ giá kỳ trước. Không suy đây là mọi phép tính giá vốn hay số đã lưu thực tế.",
     "tags": [
       "bảng xuất nhập tồn",
       "đơn giá bình quân",
@@ -91412,7 +91412,7 @@
     "moduleNameVi": "Kho hàng, xuất nhập, chuyển và kiểm kho",
     "questionType": "Công thức tính",
     "questionVi": "Nếu sản phẩm không có tồn đầu kỳ và không có phát sinh nhập trong tháng thì đơn giá bình quân xuất nhập tồn bằng bao nhiêu?",
-    "answerVi": "Khi tổng số lượng tồn đầu kỳ cộng số lượng nhập trong kỳ bằng 0 (mẫu số bằng 0), hệ thống không chia cho 0 mà trả đơn giá bình quân và trị giá xuất bằng 0.",
+    "answerVi": "Không nhất thiết bằng 0. Nếu là kỳ đầu tiên được tính và không có nhập dương thì đơn giá bằng 0. Nếu là kỳ sau, đầu kỳ và nhập đều bằng 0 thì hệ thống giữ đơn giá bình quân của kỳ trước, ví dụ giá trước 100 đồng thì kỳ này vẫn 100 đồng; không thực hiện phép chia cho 0. Trị giá xuất lấy lượng xuất nhân giá xuất; khi không có xuất thì trị giá xuất bằng 0, nhưng không suy đơn giá cũng bằng 0. Đối chiếu đúng sản phẩm, kho và kỳ đã tính lại; chưa xác nhận số ở bảng cụ thể.",
     "tags": [
       "bảng xuất nhập tồn",
       "mẫu số bằng 0",
@@ -93783,7 +93783,7 @@
       "Nếu tồn đầu kỳ và lượng nhập trong tháng đều bằng 0 thì đơn giá bình quân xuất nhập tồn ra bao nhiêu?",
       "Công thức đơn giá bình quân, trị giá xuất và trị giá tồn cuối kỳ trên bảng xuất nhập tồn?"
     ],
-    "answerVi": "Đơn giá bình quân = (Trị giá tồn đầu kỳ + Trị giá nhập trong kỳ) ÷ (Số lượng tồn đầu kỳ + Số lượng nhập trong kỳ). Khi tổng số lượng tồn đầu kỳ cộng số lượng nhập trong kỳ bằng 0, hệ thống trả về đơn giá bình quân bằng 0 và trị giá xuất bằng 0 để tránh chia cho 0.",
+    "answerVi": "Kỳ đầu tiên được tính của sản phẩm/kho, nếu lượng nhập không dương thì giá bình quân được đặt 0; nếu lượng nhập dương thì lấy trị giá nhập chia lượng nhập và làm tròn tiền tệ (giá tính ra cũng có thể bằng 0). Các kỳ sau, với tồn đầu không âm chỉ tính lại khi có nhập dương; không có lượng nhập dương thì dùng giá kỳ trước, không mặc định trả 0 dù tổng lượng đầu kỳ cộng nhập bằng 0. Nhánh tồn âm cũ chỉ tính lại khi tổng lượng đầu và nhập dương, còn lại giữ giá kỳ trước. Trị giá xuất = lượng xuất × giá xuất, kỳ đầu có bước làm tròn tiền tệ riêng. Không dùng mẫu số 0 để kết luận đồng loạt mọi kỳ có đơn giá và trị giá xuất bằng 0.",
     "tags": [
       "bảng xuất nhập tồn",
       "bình quân gia quyền",

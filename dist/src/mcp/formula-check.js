@@ -127,7 +127,7 @@ const FORMULA_PROBES = [
     {
         ruleId: 'quytac-2b3c4d5e6f708192a3b4',
         query: 'Công thức bảng xuất nhập tồn theo tháng đơn giá bình quân gia quyền',
-        expectTokens: ['binh quan', 'tri gia xuat', 'ton cuoi ky'],
+        expectTokens: ['binh quan', 'tri gia xuat', 'ton cuoi ky', 'chuyen tiep gia nhap binh quan cua thang truoc', 'thang dau lam tron them', 'khong co buoc lam tron rieng'],
     },
     {
         ruleId: 'quytac-3c4d5e6f708192a3b4c5',
