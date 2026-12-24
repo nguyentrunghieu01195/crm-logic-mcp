@@ -238,6 +238,19 @@ export function getEvidenceRelations():EvidenceRelationVi[]{
  return readJsonCached<EvidenceRelationVi[]>('qa/evidence-relations.json',[]);
 }
 
+/** Optional customer-facing conditions extracted from an existing reviewed
+ * answer; not a separate canonical Q&A or a ranking field. */
+export interface QaAnswerEvidenceVi {
+ id:string;
+ conditionsVi?:string;
+ formulaVi?:string;
+ exceptionsVi?:string;
+ scopeVi?:string;
+}
+export function getQaAnswerEvidence():QaAnswerEvidenceVi[]{
+ return readJsonCached<QaAnswerEvidenceVi[]>('qa/answer-evidence.json',[]);
+}
+
 export function getQuestionAnswers(): QuestionAnswerVi[] {
   ensureFreshCache();
   if (checkedQuestions) return checkedQuestions;

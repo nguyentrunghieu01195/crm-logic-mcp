@@ -173,6 +173,9 @@ let checkedQuestions;
 export function getEvidenceRelations() {
     return readJsonCached('qa/evidence-relations.json', []);
 }
+export function getQaAnswerEvidence() {
+    return readJsonCached('qa/answer-evidence.json', []);
+}
 export function getQuestionAnswers() {
     ensureFreshCache();
     if (checkedQuestions)

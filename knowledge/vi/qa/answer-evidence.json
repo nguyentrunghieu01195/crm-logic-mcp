@@ -1,0 +1,214 @@
+[
+  {
+    "id": "vi-2765",
+    "conditionsVi": "Tính lại dòng lương có lựa chọn Giữ nguyên công hoặc Làm mới công.",
+    "formulaVi": "Làm mới: nạp công chuẩn, công thường chính thức/thử việc từ thống kê kỳ. Giữ nguyên: giữ các số công này đã lưu.",
+    "exceptionsVi": "Giữ nguyên không giữ mọi khoản tiền; sáu dòng OT thường/cuối tuần/lễ theo thử việc/chính thức vẫn có thể đổi.",
+    "scopeVi": "Dòng lương nhân viên, đúng kỳ; chỉ các nhóm công đã nêu."
+  },
+  {
+    "id": "vi-2767",
+    "conditionsVi": "Dòng lương được phép tính lại.",
+    "exceptionsVi": "Chuyển về trạng thái chờ, bỏ mốc chốt cũ; không tự chốt lại.",
+    "scopeVi": "Tính lại thủ công; kiểm số mới rồi gửi/chốt theo nhu cầu."
+  },
+  {
+    "id": "vi-6362",
+    "conditionsVi": "Dòng hoàn thuộc người lập phiếu, đúng tháng/năm, Đã duyệt hoặc Hoàn thành.",
+    "formulaVi": "Tổng tạm ứng kỳ = tổng tiền hoàn của các dòng đủ điều kiện.",
+    "exceptionsVi": "Không lấy tổng tiền gốc của phiếu hoặc phần hoàn tháng sau.",
+    "scopeVi": "Một người và một kỳ lương."
+  },
+  {
+    "id": "vi-6364",
+    "formulaVi": "Tổng tiền thanh toán = Thu nhập sau thuế − Tổng tiền phạt.",
+    "exceptionsVi": "Không trừ tiền phạt lần thứ hai.",
+    "scopeVi": "Cột tổng cuối trên dòng lương, khác Thu nhập sau thuế."
+  },
+  {
+    "id": "vi-9001",
+    "conditionsVi": "Lập dòng mới chuẩn bị người và chỉ số ban đầu rồi tính từng người.",
+    "formulaVi": "Thứ tự khởi tạo ở bước tính lại đã rà: hợp đồng → quỹ nội bộ → công → KPI → phụ cấp → giảm trừ → thưởng → tạm ứng → bảo hiểm → phạt; sau đó nhóm phụ thuộc, thuế, thu nhập sau thuế, tổng thanh toán.",
+    "scopeVi": "Bước khởi tạo tính lại từng dòng; không suy từ thứ tự cột."
+  },
+  {
+    "id": "vi-9003",
+    "conditionsVi": "Tính lại một nhóm chỉ số vẫn chuẩn bị nguồn hợp đồng, công, KPI, phụ cấp, giảm trừ, thưởng và các nhóm liên quan.",
+    "formulaVi": "Một số chỉ số phụ thuộc được đưa vào tính lại; tổng thanh toán cập nhật cuối.",
+    "exceptionsVi": "Không bảo đảm mọi chỉ số không chọn được giữ nguyên.",
+    "scopeVi": "Đối chiếu trường mục tiêu và các tổng sau lưu."
+  },
+  {
+    "id": "vi-9004",
+    "conditionsVi": "Chọn tính lại nhóm phụ cấp hoặc tổng phụ cấp.",
+    "formulaVi": "Chuỗi chỉ số được đưa vào tính lại: tổng phụ cấp → thu nhập tính thuế tạm tính → thuế TNCN → thu nhập sau thuế.",
+    "exceptionsVi": "Có thể ảnh hưởng thuế và các tổng dù không chỉnh trực tiếp thuế.",
+    "scopeVi": "Kỳ và cấu hình thực tế; không thay cho kết luận pháp luật."
+  },
+  {
+    "id": "vi-9009",
+    "conditionsVi": "Khôi phục chỉ số lưu trước khi đọc nguồn KPI.",
+    "formulaVi": "Trong bước đọc KPI: v2 thiếu bảng hoặc chỉ tiêu đã chốt thì không cập nhật điểm; v3 thiếu bảng phù hợp cũng không cập nhật.",
+    "exceptionsVi": "V3 tìm được bảng nhưng thiếu bản chốt người dùng: bước đọc gán 0.",
+    "scopeVi": "Đối chiếu nguồn KPI và số đã lưu đúng kỳ."
+  },
+  {
+    "id": "vi-9016",
+    "conditionsVi": "Công chuẩn từng hợp đồng phải dương để phần hợp đồng đó tham gia.",
+    "formulaVi": "Với ví dụ chỉ có công thường: tổng (công thường từng hợp đồng đủ điều kiện × mức lương tương ứng) ÷ công chuẩn toàn tháng.",
+    "exceptionsVi": "Không chia theo chuẩn riêng từng hợp đồng; ví dụ không gồm khoản khác.",
+    "scopeVi": "Lương theo công, không phải thực lĩnh."
+  },
+  {
+    "id": "vi-9038",
+    "conditionsVi": "Cộng riêng năm tỷ lệ lưu của mỗi bên: hưu trí, ốm đau-thai sản, tai nạn lao động-bệnh nghề nghiệp, thất nghiệp, y tế.",
+    "formulaVi": "Tiền bảo hiểm mỗi bên = lương cơ bản × tổng tỷ lệ bên đó ÷ 100.",
+    "exceptionsVi": "Tỷ lệ trống/không có cấu hình phù hợp mặc định 0; không mượn tỷ lệ bên kia hay tỷ lệ luật định.",
+    "scopeVi": "Phép tính dòng lương, không xác nhận nghĩa vụ thực tế."
+  },
+  {
+    "id": "vi-9044",
+    "conditionsVi": "Khi tính lại vãng lai, có lựa chọn nghỉ áp dụng thì tra cấu hình hiệu lực tại ngày nghỉ; nếu không có lựa chọn nghỉ áp dụng thì tra đầu kỳ.",
+    "formulaVi": "Khi thu nhập đạt ngưỡng, dùng tỷ lệ hiệu lực đang tra.",
+    "exceptionsVi": "Không dùng cố định bản chụp cũ ở hồ sơ nghỉ; không có nghĩa bảng đã chốt tự đổi.",
+    "scopeVi": "Số đã áp dụng được lưu trên dòng lương."
+  },
+  {
+    "id": "vi-9047",
+    "conditionsVi": "Bậc lũy tiến phải khớp cả cận dưới và cận trên.",
+    "formulaVi": "Nếu bậc khớp: thu nhập tính thuế × thuế suất theo tỷ lệ − khoản giảm của bậc, tối thiểu 0.",
+    "exceptionsVi": "Không có bậc khớp thì trả 0, không chọn bậc gần nhất.",
+    "scopeVi": "Quy tắc phần mềm, không xác định nghĩa vụ thuế."
+  },
+  {
+    "id": "vi-9055",
+    "conditionsVi": "Dòng lương đã tồn tại, còn hiệu lực, từ tháng chứa ngày cần tính lại trở về sau.",
+    "exceptionsVi": "Bỏ dòng Hoàn thành; không tạo kỳ chưa có; không cam kết thời gian xử lý.",
+    "scopeVi": "Tự tính lại khi thay đổi thông tin nghỉ việc."
+  },
+  {
+    "id": "vi-9059",
+    "conditionsVi": "Duyệt phiếu thưởng chọn ghi nhận vào lương trong luồng đã rà.",
+    "formulaVi": "Nhóm thưởng tích lũy và các chỉ số phụ thuộc được tính lại: thu nhập tạm tính chịu thuế, thuế TNCN, thu nhập sau thuế.",
+    "exceptionsVi": "Giữ công nhập, phạt nhập tay và trạng thái dòng; chưa chứng minh chi tiền.",
+    "scopeVi": "Luồng tự tính lại do thưởng, không phải thao tác thủ công."
+  },
+  {
+    "id": "vi-9065",
+    "conditionsVi": "Khoản hoàn Đã duyệt, có người duyệt; tháng hoàn trùng kỳ và người lập thuộc tập dòng lương hợp lệ.",
+    "exceptionsVi": "Có thể chuyển Hoàn thành khi tạo/cập nhật bảng, không cần chờ chốt dòng; không chứng minh tiền thực tế đã trả.",
+    "scopeVi": "Luồng khoản hoàn tạm ứng, khác trạng thái bảng lương."
+  },
+  {
+    "id": "vi-9087",
+    "conditionsVi": "Có hợp đồng phủ ngày lễ.",
+    "formulaVi": "Có hợp đồng phủ ngày lễ: log có công OT lễ khác 0 thì ghi phần OT lễ, công nghỉ lễ hưởng lương của ngày đó = 0; OT lễ = 0 hoặc không có log thì công nghỉ lễ = 1.",
+    "scopeVi": "Phân loại công phần mềm, không phải mức lương luật định."
+  },
+  {
+    "id": "vi-9092",
+    "conditionsVi": "Mẫu số công chuẩn đầu vào bằng 0.",
+    "formulaVi": "Tra các dòng công chuẩn còn hiệu lực, gắn ca đang hoạt động của đúng người và tháng/năm rồi cộng.",
+    "exceptionsVi": "Nếu mẫu số vẫn không dương, tiền OT = 0; không tự lấy mẫu số cố định.",
+    "scopeVi": "Nhánh dự phòng trong phép tính tiền làm thêm."
+  },
+  {
+    "id": "vi-9079",
+    "conditionsVi": "Luồng xuất Excel đã rà lấy dòng lương còn hiệu lực trong kỳ.",
+    "formulaVi": "Ghi chỉ tiêu đã lưu vào Excel.",
+    "exceptionsVi": "Không tính lại theo cấu hình mới khi xuất.",
+    "scopeVi": "Đối chiếu/tính lại dòng theo quyền trước khi tải bản mới."
+  },
+  {
+    "id": "vi-9101",
+    "conditionsVi": "Trên giao diện quản lý đã rà, menu tải chỉ hiện khi được phép sửa đúng bảng lương.",
+    "exceptionsVi": "Không đồng nhất quyền nhìn thấy nút tải với quyền đọc trường nhạy cảm; kiểm tra kỳ và phạm vi người nhận riêng.",
+    "scopeVi": "Tải toàn bộ = bảng đang mở; tải cạnh phòng = phòng thuộc bảng, không toàn công ty."
+  },
+  {
+    "id": "vi-9102",
+    "conditionsVi": "Trong luồng đọc, in, xuất đã rà: quyền truy cập Bảng lương, bảng còn hiệu lực, phạm vi phù hợp (người tạo, người liên quan hoặc quyền xem tất cả tương ứng).",
+    "exceptionsVi": "Phòng/người phải thuộc bảng đang mở; quyền đọc trường nhạy cảm xét riêng.",
+    "scopeVi": "Luồng đọc, in, xuất; không suy quyền truy cập phân hệ mở mọi dữ liệu."
+  },
+  {
+    "id": "vi-9105",
+    "conditionsVi": "Mẫu Excel có cột phương pháp thuế, tỷ lệ khấu trừ vãng lai và ngưỡng.",
+    "formulaVi": "Đọc phương pháp, tỷ lệ và ngưỡng đã áp dụng lưu trên dòng lương.",
+    "exceptionsVi": "Lũy tiến không hiện ngưỡng vãng lai; không thay số lịch sử bằng cấu hình hôm nay; không suy mọi mẫu có cột giống nhau.",
+    "scopeVi": "Đúng mẫu và kỳ."
+  },
+  {
+    "id": "vi-9106",
+    "conditionsVi": "Mở Lịch sử chốt lương.",
+    "exceptionsVi": "Danh sách người có quyền chốt không phải danh sách đã chốt.",
+    "scopeVi": "Sự kiện loại/thời điểm/người thực hiện/đối tượng; đối chiếu sự kiện chốt thật và trạng thái đúng dòng/kỳ."
+  },
+  {
+    "id": "vi-9108",
+    "conditionsVi": "Luồng tạo ghi nhận bảng chính trước rồi xử lý các dòng lương, trao đổi và dữ liệu liên quan.",
+    "exceptionsVi": "Chưa có căn cứ bảo đảm lỗi sau sẽ tự xóa bảng chính; không tạo lại ngay.",
+    "scopeVi": "Đối chiếu bảng và từng dòng thực tế theo tháng/năm/phòng rồi xử lý phần thiếu."
+  },
+  {
+    "id": "vi-9112",
+    "conditionsVi": "Luồng gửi hàng loạt xử lý từng dòng đủ điều kiện: tạo tệp, đăng trao đổi, ghi nhận gửi và thông báo.",
+    "exceptionsVi": "Dòng trước có thể đã được xử lý; dòng Đã gửi có thể tham gia lượt mới nếu đủ điều kiện; không có cam kết chống trùng khi gián đoạn.",
+    "scopeVi": "Rà trạng thái, trao đổi, lịch sử từng người; chỉ gửi lại người cần."
+  },
+  {
+    "id": "vi-9121",
+    "conditionsVi": "Bước khởi tạo P3 của dòng lương mới đã rà; bản tỷ lệ quý theo phòng ban và phủ đủ tháng.",
+    "formulaVi": "P3 quý tháng = P3 theo hợp đồng × KPI tháng/100 × tỷ lệ P3 quý/100.",
+    "exceptionsVi": "Không có bản tỷ lệ phù hợp: tỷ lệ quý khởi tạo 0; không chứng minh đã chi thưởng.",
+    "scopeVi": "Khoản P3 quý ghi nhận của tháng, không phải số đã trả."
+  },
+  {
+    "id": "vi-9122",
+    "conditionsVi": "Bước khởi tạo lũy kế: các dòng lương hợp lệ cùng nhân viên từ đầu quý tới hết tháng trước.",
+    "formulaVi": "Cộng P3 quý lưu trên các dòng lương hợp lệ trong khoảng đó và P3 quý tháng đang tạo.",
+    "exceptionsVi": "Tháng 5 chỉ cộng tháng 4 và 5, không tháng 3.",
+    "scopeVi": "Khởi tạo lũy kế quý, không phải khoản đã thanh toán."
+  },
+  {
+    "id": "vi-9123",
+    "conditionsVi": "Luồng tính lại dòng lương hiện có trên màn đã rà.",
+    "formulaVi": "Luồng tính lại dùng P3 tháng và sáu tháng.",
+    "exceptionsVi": "Chưa xác nhận cập nhật P3 quý/lũy kế như khởi tạo; không khẳng định mọi thao tác/phiên bản giữ nguyên.",
+    "scopeVi": "So cấu hình tỷ lệ quý với số lưu và các tháng trong quý."
+  },
+  {
+    "id": "vi-9128",
+    "conditionsVi": "Mức ăn trưa bậc lương được đọc làm thông tin mức tối đa theo hợp đồng; phép tính thực tế xét khoản phụ cấp áp dụng và công chuẩn tháng dương.",
+    "formulaVi": "Mức phụ cấp ăn trưa áp dụng theo hợp đồng × tỷ lệ đủ điều kiện [(công thường − phép năm − công tác) / công chuẩn tháng], với tỷ lệ giới hạn 0–100%.",
+    "exceptionsVi": "Không mặc định mức bậc lương là tiền thực nhận hoặc mức miễn thuế; chưa xác minh tự cập nhật mọi dòng đã lưu.",
+    "scopeVi": "Mức miễn thuế là thiết lập riêng."
+  },
+  {
+    "id": "vi-9129",
+    "conditionsVi": "V3 Số khách tạo mới đã khai điều kiện người tạo/phòng người tạo; hồ sơ còn hiệu lực, ngày tạo thuộc kỳ.",
+    "exceptionsVi": "Không mặc định thêm người đang tính vào điều kiện người tạo đã khai.",
+    "scopeVi": "Phép thống kê, không cấp quyền đọc hồ sơ; rà bộ lọc riêng."
+  },
+  {
+    "id": "vi-9131",
+    "conditionsVi": "Số khách tương tác đủ điều kiện và tổng khách phụ trách hợp lệ.",
+    "formulaVi": "Tỷ lệ nguồn = số khách tương tác đủ điều kiện / tổng khách phụ trách hợp lệ × 100, làm tròn phần trăm nguyên.",
+    "exceptionsVi": "Mẫu số 0 thì trả 0.",
+    "scopeVi": "Số thực hiện chỉ tiêu, chưa phải hoàn thành KPI sau mục tiêu/trọng số."
+  },
+  {
+    "id": "vi-9134",
+    "conditionsVi": "Sửa số KPI nhập tay hợp lệ.",
+    "formulaVi": "KPI cũ chỉ cập nhật, ghi nhật ký và tính lại khi số mới khác số cũ; KPI v3 cập nhật hợp lệ tính lại bản tạm và có bước ghi nhật ký.",
+    "exceptionsVi": "Nhật ký v3 còn phụ thuộc dữ liệu nhật ký tương ứng; không suy số lượt sửa từ giá trị cuối hay cam kết đúng một lần khi đồng thời.",
+    "scopeVi": "Phân biệt phiên bản cũ và v3."
+  },
+  {
+    "id": "vi-9137",
+    "conditionsVi": "Tạo phiếu mới không dùng mẫu, thay số dòng chỉ tiêu.",
+    "formulaVi": "Gợi ý chia đều 100% cho tất cả dòng khi thay số dòng, làm tròn hai chữ số, phần chênh lệch vào dòng cuối.",
+    "exceptionsVi": "Tổng trọng số khi lưu/sang bước sau xét chính các dòng được chọn, không đồng nhất với gợi ý chia.",
+    "scopeVi": "Gợi ý ba dòng: 33,33%; 33,33%; 33,34%."
+  }
+]

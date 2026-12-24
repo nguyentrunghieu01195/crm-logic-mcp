@@ -23,6 +23,8 @@ import {
   getScreens,
   getStatuses,
   getSummaryMarkdown,
+  getQaAnswerEvidence,
+  type QaAnswerEvidenceVi,
 } from './loader.js';
 import {
   normalizeVi,
@@ -52,6 +54,18 @@ const CUSTOMER_ONLY_INSTRUCTIONS = [
   '7. Nếu khách hỏi nhiều ý hoặc nêu nhiều điều kiện, trả lời tách từng ý, giữ đầy đủ đối tượng, điều kiện, trạng thái, công thức và ngoại lệ có trong bằng chứng. Đừng bỏ ý vì muốn trả lời ngắn. Nếu kết quả chỉ liên quan một phần hoặc còn thiếu ý, tra cứu bổ sung đúng phần thiếu (hoặc đọc cẩm nang đầy đủ), rồi chỉ kết luận theo thông tin đã xác minh; ghi rõ phần chưa đủ căn cứ.',
 ].join('\n');
 
+function qaEvidenceLines(row:QaAnswerEvidenceVi|undefined,partial:boolean,indent:string=''):string[]{
+ if(!row)return [];
+ // Keep the canonical complete answer visible. These short, editorial
+ // business facts make conditions explicit, not new claims or rank signals.
+ const fields:[string,string|undefined][]=[
+   ['Điều kiện',row.conditionsVi],['Công thức hoặc trình tự',row.formulaVi],
+   ['Ngoại lệ hoặc giới hạn',row.exceptionsVi],['Phạm vi',row.scopeVi],
+ ];
+ const items=fields.filter(([,value])=>value?.trim());
+ if(!items.length)return [];
+ return [indent+(partial?'Các điều kiện của mục liên quan này (không kết luận cho toàn bộ câu hỏi):':'Các điều kiện và phạm vi cần đối chiếu:'),...items.map(([label,value])=>indent+'- '+label+': '+value)];
+}
 function textResult(text: string) {
   return {
     content: [{ type: 'text' as const, text }],
@@ -351,6 +365,7 @@ export function createCrmLogicMcpServer(): McpServer {
 
       const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
       if (hits.some(h=>h.relatedOnly)) lines.push('Đối chiếu từng ý trong câu hỏi với các điều kiện trong kết quả; mục liên quan một phần chỉ là bằng chứng cho phần đó, cần tra thêm nếu còn thiếu.', '');
+      const evidenceById=new Map(getQaAnswerEvidence().map(row=>[row.id,row]));
       for (let i = 0; i < hits.length; i += 1) {
         const h = hits[i];
         if (!h) continue;
@@ -358,6 +373,7 @@ export function createCrmLogicMcpServer(): McpServer {
         lines.push(`   - Nhóm: ${h.categoryVi}`);
         if(h.relatedOnly) lines.push('   - Mục liên quan một phần; chưa đủ căn cứ để trả lời toàn bộ tình huống.');
         if (h.summaryVi) lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
+        if(h.type==='qa_bank')lines.push(...qaEvidenceLines(evidenceById.get(h.referenceId),!!h.relatedOnly,'   '));
         if(h.type==='playbook') lines.push('   - Xem đầy đủ bằng read_doc: '+(h.referenceId.startsWith('cam-nang-')?h.referenceId:'cam-nang-'+h.referenceId.replace(/-\d+$/,'')));
       }
       return textResult(lines.join('\n'));
@@ -847,8 +863,10 @@ export function createCrmLogicMcpServer(): McpServer {
             '',
           );
         }
+        const evidenceById=new Map(getQaAnswerEvidence().map(row=>[row.id,row]));
         for (const hit of hits) {
           lines.push('## ' + hit.titleVi, hit.categoryVi, '', ...(hit.relatedOnly ? ['Mục liên quan một phần; cần đối chiếu điều kiện, không suy ra kết luận cho toàn bộ tình huống.',''] : []), hit.summaryVi.slice(0, 4000), '');
+          if(hit.type==='qa_bank')lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId),!!hit.relatedOnly),'');
           if(hit.type==='playbook') lines.push('Xem đầy đủ bằng read_doc: '+(hit.referenceId.startsWith('cam-nang-')?hit.referenceId:'cam-nang-'+hit.referenceId.replace(/-\d+$/,'')),'');
         }
         return textResult(lines.join('\n'));

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { clearKnowledgeCache } from './loader.js';
+import { clearKnowledgeCache, getQaAnswerEvidence } from './loader.js';
 import { searchVietnameseLogic } from './search.js';
 
 const before = process.cwd();
@@ -17,6 +17,7 @@ function writeFixture(n: number): void {
     tags:['phiếu tồn'],alternativeQuestionsVi:['Cách đối chiếu phiếu tồn sau lúc làm mới?','Kho nạp lại thì rà phiếu tồn bằng cách nào?'],
   }]));
   fs.writeFileSync(path.join(data,'playbooks','doi-chieu.md'),'# '+b+'\n\n## Phiếu tồn cần kiểm tra\nNội dung cẩm nang bản '+n+'\n');
+  fs.writeFileSync(path.join(data,'qa','answer-evidence.json'),JSON.stringify([{id:'vi-thu',conditionsVi:'Điều kiện mẫu bản '+n}]));
   fs.writeFileSync(path.join(data,'last.json'),JSON.stringify({fixture:n}));
   fs.renameSync(path.join(data,'last.json'),path.join(data,'manifest.json'));
 }
@@ -27,6 +28,7 @@ function check(n: number): void {
   hits[0]!.summaryVi='Không được làm bẩn cache';
   assert.match(searchVietnameseLogic(q,'all',1)[0]?.summaryVi ?? '',new RegExp('hỏi đáp bản '+n));
   assert.match(searchVietnameseLogic('Phiếu tồn cần kiểm tra','playbook',1)[0]?.summaryVi ?? '',new RegExp('cẩm nang bản '+n));
+  assert.equal(getQaAnswerEvidence().find(row=>row.id==='vi-thu')?.conditionsVi,'Điều kiện mẫu bản '+n);
 }
 try{
   fs.mkdirSync(path.join(data,'qa'),{recursive:true});fs.mkdirSync(path.join(data,'playbooks'),{recursive:true});
@@ -34,7 +36,7 @@ try{
   writeFixture(1);check(1);
   writeFixture(2);clearKnowledgeCache();check(2);
   writeFixture(3);await sleep(3100);check(3);
-  console.log('Đạt: nạp lại thủ công và theo manifest đều cập nhật hỏi đáp, cẩm nang và chỉ mục mà không khởi động lại.');
+  console.log('Đạt: nạp lại thủ công và theo manifest đều cập nhật hỏi đáp, cẩm nang, chú thích và chỉ mục mà không khởi động lại.');
 }finally{
   process.chdir(before);fs.rmSync(tmp,{recursive:true,force:true});
 }

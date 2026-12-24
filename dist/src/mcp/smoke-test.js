@@ -10,7 +10,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { verifyMcpAuth } from './auth.js';
-import { getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getEvidenceRelations, getSystemSettings, getTroubleshooting, resolveViKnowledgeRoot, } from './loader.js';
+import { getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getEvidenceRelations, getQaAnswerEvidence, getSystemSettings, getTroubleshooting, resolveViKnowledgeRoot, } from './loader.js';
 import { normalizeVi, searchKnowledgeScopes, searchVietnameseLogic } from './search.js';
 import { createCrmLogicMcpServer } from './server.js';
 async function postMcp(port, payload, authorized = true) {
@@ -134,6 +134,16 @@ function assertKnowledgeCoverage() {
         assert.equal(new Set(group.qaIds).size, group.qaIds.length, 'Trùng QA trong nhóm');
         assert.ok(group.qaIds.every(id => knownQa.has(id)), 'Liên kết QA không tồn tại');
         assert.ok(group.playbookSlugs.every(id => knownGuides.has(id)), 'Liên kết cẩm nang không tồn tại');
+    }
+    const qaAnnotations = getQaAnswerEvidence();
+    assert.equal(qaAnnotations.length, 32, 'Thiếu chú thích nghiệp vụ đã đối chiếu.');
+    assert.equal(new Set(qaAnnotations.map(row => row.id)).size, qaAnnotations.length, 'Trùng chú thích');
+    const qaIdsForAnnotations = new Set(qa.map(row => row.id));
+    const annotationKeys = new Set(['id', 'conditionsVi', 'formulaVi', 'exceptionsVi', 'scopeVi']);
+    for (const row of qaAnnotations) {
+        assert.ok(qaIdsForAnnotations.has(row.id), 'Chú thích không có câu hỏi gốc');
+        assert.ok(Object.keys(row).every(k => annotationKeys.has(k)), 'Không lưu dữ liệu nội bộ trong chú thích');
+        assert.ok(Object.entries(row).filter(([k]) => k !== 'id').every(([, v]) => typeof v === 'string' && v.trim().length > 0 && v.length <= 500), 'Chú thích phải ngắn và có nội dung');
     }
     assert.ok(qa.length >= 500, 'Cần ít nhất 500 cặp hỏi đáp.');
     const original = qa.filter((p) => /^vi-\d{3}$/.test(p.id) && Number(p.id.slice(3)) <= 121)
@@ -3936,6 +3946,13 @@ function phase5PayrollProbes() {
     }
     return out;
 }
+function qaEvidenceProbes() {
+    const row = getQuestionAnswers().find(r => r.id === 'vi-2765');
+    return [
+        { tool: 'search_qa', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required: [['Các điều kiện và phạm vi cần đối chiếu:'], ['Giữ nguyên: giữ các số công này đã lưu.'], [row.answerVi.slice(0, 75)]] },
+        { tool: 'search_logic', args: { query: row.questionVi, limit: 1 }, firstTitleIncludes: row.questionVi, required: [['Các điều kiện và phạm vi cần đối chiếu:'], ['Giữ nguyên: giữ các số công này đã lưu.'], [row.answerVi.slice(0, 75)]] }
+    ];
+}
 function aliasProbes() {
     const out = [];
     for (const rows of getNewQaGroups().values()) {
@@ -4016,7 +4033,7 @@ async function run() {
         }
         console.log('[PASS] Xác thực, bắt tay MCP và ' + tools.size + ' công cụ');
         const failed = [];
-        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...aliasProbes()];
+        const releaseProbes = [...probes, ...expansionProbes, ...matrixProbes, ...nicheProbes, ...finalNicheProbes, ...operationalProbes, ...bulkProbes, ...stockBatchProbes, ...catalogProbes, ...kiotAuditProbes, ...erpProbes, ...phase2Probes, ...deepAuditProbes, ...phase4AuditProbes, ...salonProbes, ...phase5Probes(), ...phase6Probes(), ...phase7Probes(), ...phase8Probes(), ...phase9Probes(), ...phase10Probes(), ...phase11Probes(), ...phase12Probes(), ...phase13Probes(), ...daily05Probes(), ...phase14Probes(), ...phase15Probes(), ...phase16Probes(), ...deepReauditProbes(), ...campaignQualityProbes(), ...phase3DeepProbes(), ...securityRegressionProbes(), ...round2QualityProbes(), ...round3QualityProbes(), ...round6QualityProbes(), ...round7QualityProbes(), ...round8QualityProbes(), ...phase4SecurityProbes(), ...phase5PayrollProbes(), ...qaEvidenceProbes(), ...aliasProbes()];
         for (const [index, probe] of releaseProbes.entries()) {
             const label = probe.tool + ' ' + JSON.stringify(probe.args);
             try {

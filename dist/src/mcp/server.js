@@ -5,7 +5,7 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, } from './loader.js';
+import { getAutomations, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getScreens, getStatuses, getSummaryMarkdown, getQaAnswerEvidence, } from './loader.js';
 import { normalizeVi, isKiotVietTopic, isKiotVietSalonTopic, matchesKiotVietScope, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
@@ -18,6 +18,20 @@ const CUSTOMER_ONLY_INSTRUCTIONS = [
     '6. Khi kho chưa ghi nhận điều kiện hoặc kết quả, nói rõ chưa có thông tin thay vì hiểu đó là được phép hoặc không xảy ra.',
     '7. Nếu khách hỏi nhiều ý hoặc nêu nhiều điều kiện, trả lời tách từng ý, giữ đầy đủ đối tượng, điều kiện, trạng thái, công thức và ngoại lệ có trong bằng chứng. Đừng bỏ ý vì muốn trả lời ngắn. Nếu kết quả chỉ liên quan một phần hoặc còn thiếu ý, tra cứu bổ sung đúng phần thiếu (hoặc đọc cẩm nang đầy đủ), rồi chỉ kết luận theo thông tin đã xác minh; ghi rõ phần chưa đủ căn cứ.',
 ].join('\n');
+function qaEvidenceLines(row, partial, indent = '') {
+    if (!row)
+        return [];
+    // Keep the canonical complete answer visible. These short, editorial
+    // business facts make conditions explicit, not new claims or rank signals.
+    const fields = [
+        ['Điều kiện', row.conditionsVi], ['Công thức hoặc trình tự', row.formulaVi],
+        ['Ngoại lệ hoặc giới hạn', row.exceptionsVi], ['Phạm vi', row.scopeVi],
+    ];
+    const items = fields.filter(([, value]) => value?.trim());
+    if (!items.length)
+        return [];
+    return [indent + (partial ? 'Các điều kiện của mục liên quan này (không kết luận cho toàn bộ câu hỏi):' : 'Các điều kiện và phạm vi cần đối chiếu:'), ...items.map(([label, value]) => indent + '- ' + label + ': ' + value)];
+}
 function textResult(text) {
     return {
         content: [{ type: 'text', text }],
@@ -270,6 +284,7 @@ export function createCrmLogicMcpServer() {
         const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
         if (hits.some(h => h.relatedOnly))
             lines.push('Đối chiếu từng ý trong câu hỏi với các điều kiện trong kết quả; mục liên quan một phần chỉ là bằng chứng cho phần đó, cần tra thêm nếu còn thiếu.', '');
+        const evidenceById = new Map(getQaAnswerEvidence().map(row => [row.id, row]));
         for (let i = 0; i < hits.length; i += 1) {
             const h = hits[i];
             if (!h)
@@ -280,6 +295,8 @@ export function createCrmLogicMcpServer() {
                 lines.push('   - Mục liên quan một phần; chưa đủ căn cứ để trả lời toàn bộ tình huống.');
             if (h.summaryVi)
                 lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
+            if (h.type === 'qa_bank')
+                lines.push(...qaEvidenceLines(evidenceById.get(h.referenceId), !!h.relatedOnly, '   '));
             if (h.type === 'playbook')
                 lines.push('   - Xem đầy đủ bằng read_doc: ' + (h.referenceId.startsWith('cam-nang-') ? h.referenceId : 'cam-nang-' + h.referenceId.replace(/-\d+$/, '')));
         }
@@ -660,8 +677,11 @@ export function createCrmLogicMcpServer() {
                 new Set(hits.map((hit) => normalizeVi(hit.titleVi))).size < hits.length) {
                 lines.push('Thông báo giống nhau có thể xuất hiện ở nhiều thao tác. Hãy đối chiếu phần áp dụng đúng phân hệ trên màn hình.', '');
             }
+            const evidenceById = new Map(getQaAnswerEvidence().map(row => [row.id, row]));
             for (const hit of hits) {
                 lines.push('## ' + hit.titleVi, hit.categoryVi, '', ...(hit.relatedOnly ? ['Mục liên quan một phần; cần đối chiếu điều kiện, không suy ra kết luận cho toàn bộ tình huống.', ''] : []), hit.summaryVi.slice(0, 4000), '');
+                if (hit.type === 'qa_bank')
+                    lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), !!hit.relatedOnly), '');
                 if (hit.type === 'playbook')
                     lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
             }
