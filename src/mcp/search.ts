@@ -59,6 +59,7 @@ export interface SearchHitVi {
   summaryVi: string;
   referenceId: string;
   score: number;
+  relatedOnly?: boolean;
 }
 
 const VI_SYNONYMS: Array<[string, string[]]> = [
@@ -252,21 +253,27 @@ function rewriteFocusedQuery(normalized: string, type?: KnowledgeScopeVi): strin
   }
 }
 
+const focusCache=new WeakMap<object,{primary:string;title:string;primaryTokens:Set<string>;detailTokens:Set<string>}>();
+let preparedPlaybooks:{source:ReturnType<typeof getPlaybookSections>;records:FocusedRecordVi[]}|undefined;
 function focusScore(
   query: string, record: Pick<FocusedRecordVi, 'title' | 'focus' | 'detail'> & { type?: KnowledgeScopeVi },
 ): number {
   const full = normalizeVi(query);
   if (!full) return 0;
-  const primary = normalizeVi(record.focus);
-  if (full.length >= 3 && full === normalizeVi(record.title)) return 205;
+  let prepared=focusCache.get(record);
+  if(!prepared){
+    const primary=normalizeVi(record.focus),title=normalizeVi(record.title);
+    prepared={primary,title,primaryTokens:meaningfulTokenSet(primary),detailTokens:meaningfulTokenSet(normalizeVi(record.detail))};
+    focusCache.set(record,prepared);
+  }
+  const {primary,title,primaryTokens,detailTokens}=prepared;
+  if (full.length >= 3 && full === title) return 205;
   if (full.length >= 4 && primary.includes(full)) return 145;
   const focus = rewriteFocusedQuery(full, record.type).replace(/\s+/g, ' ').trim();
-  if (focus.length >= 3 && focus === normalizeVi(record.title)) return 194;
+  if (focus.length >= 3 && focus === title) return 194;
   const wanted = meaningfulTokenSet(focus);
   if (wanted.size === 0) return 0;
 
-  const primaryTokens = meaningfulTokenSet(primary);
-  const detailTokens = meaningfulTokenSet(normalizeVi(record.detail));
   let primaryMatches = 0;
   let detailMatches = 0;
   for (const word of wanted) {
@@ -276,8 +283,10 @@ function focusScore(
   const matched = primaryMatches + detailMatches;
   if (matched / wanted.size < 0.65 || (primaryMatches === 0 && wanted.size < 3)) return 0;
   const adjacency = focus.length >= 4 && primary.includes(focus) ? 44 : 0;
-  return adjacency + Math.min(85, primaryMatches * 17) + Math.min(40, detailMatches * 8)
-    + Math.round(18 * matched / wanted.size);
+  // Long free-form scenarios are vulnerable to unrelated long documents sharing generic words.
+  const bodyOnlyPenalty = wanted.size >= 6 && primaryMatches < 2 ? 28 : 0;
+  return Math.max(0,adjacency + Math.min(85, primaryMatches * 17) + Math.min(40, detailMatches * 8)
+    + Math.round(18 * matched / wanted.size) - bodyOnlyPenalty);
 }
 
 // Prepared once per server process, not per request. Separate question and alias
@@ -365,7 +374,9 @@ function searchQaIndex(query: string): SearchHitVi[] {
   if (!q.words.size) return [];
   const candidates = new Set<number>();
   let allWeight = 0;
-  const weights = [...q.words].map((word) => {
+  const usableWords = q.words.size >= 6 ? [...q.words].filter(w=>ix.postings.has(w)) : [...q.words];
+  if(!usableWords.length||(q.words.size>=6 && usableWords.length/q.words.size<.70))return [];
+  const weights = usableWords.map((word) => {
     const rows = ix.postings.get(word) ?? [];
     for (const i of rows) candidates.add(i);
     const weight = 1 + Math.log((ix.entries.length + 1) / (rows.length + 1));
@@ -376,6 +387,7 @@ function searchQaIndex(query: string): SearchHitVi[] {
   // prefers an editorial Q&A that passed the same evidence thresholds below.
   const questionBonus = /[?？]/.test(query) || /\b(?:tai sao|vi sao|the nao|duoc khong)\b/.test(q.normalized) ? 6 : 0;
   const result: SearchHitVi[] = [];
+  const related: SearchHitVi[] = [];
   for (const index of candidates) {
     const e = ix.entries[index]!;
     let found = 0, covered = 0, fieldWeight = 0;
@@ -385,7 +397,19 @@ function searchQaIndex(query: string): SearchHitVi[] {
         : e.category.words.has(word) ? 0.22 : 0;
       if (value) { found++; covered += weight; fieldWeight += weight * value; }
     }
-    if (found / weights.length < 0.65 || covered / allWeight < 0.60) continue;
+    const strongCoverage = found / weights.length >= 0.65 && covered / allWeight >= 0.60;
+    // Long incidents often contain two different business conditions. Offer lower-confidence
+    // evidence on one condition only when there are multiple distinctive question/tag terms.
+    // Do not present this as an exact answer or relax the short-query / exact-answer threshold.
+    if (!strongCoverage) {
+      if (q.words.size < 6 || found < 3 || covered / allWeight < .27) continue;
+      const primary = weights.filter(({word}) => e.question.words.has(word) || e.aliases.some(a=>a.words.has(word)));
+      const distinct = primary.filter(({word}) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * .32);
+      if (primary.length < 2 || (distinct.length < 2 && (primary.length < 3 || distinct.length < 1))) continue;
+      const rareWeight = distinct.reduce((sum,t)=>sum+t.weight,0);
+      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight)});
+      continue;
+    }
     let close = 0, phrase = 0;
     for (const f of [e.question, ...e.aliases]) {
       if (!f.words.size) continue;
@@ -398,7 +422,7 @@ function searchQaIndex(query: string): SearchHitVi[] {
     const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase);
     result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus });
   }
-  return result;
+  return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
 }
 
 function listLabel(label: string, values: string[]): string {
@@ -458,14 +482,18 @@ function knowledgeRecords(scope: KnowledgeScopeVi): FocusedRecordVi[] {
         ),
       }));
     case 'qa_bank': return []; // Queried by the prepared field index.
-    case 'playbook':
-      return getPlaybookSections().map((item) => ({
+    case 'playbook': {
+      const source=getPlaybookSections();
+      if(preparedPlaybooks?.source===source)return preparedPlaybooks.records;
+      const records:FocusedRecordVi[]=source.map((item) => ({
         id: item.id, type: scope, title: item.headingVi + ' — ' + item.playbookTitleVi,
         category: 'Cẩm nang • ' + item.playbookTitleVi,
         focus: item.headingVi + ' ' + item.playbookTitleVi,
         detail: item.contentVi,
         answer: item.contentVi,
       }));
+      preparedPlaybooks={source,records};return records;
+    }
   }
 }
 
@@ -529,7 +557,13 @@ export function isKiotVietSalonTopic(input: string): boolean {
   return /\bkiotvietsalon\b/.test(normalized) || (isKiotVietTopic(input) && /\bsalon\b/.test(normalized));
 }
 
+function isKiotVietComparison(input:string):boolean {
+ const q=normalizeVi(input);
+ return isKiotVietSalonTopic(input)&& /\b(?:ban le|ban thuong|kiotviet thuong)\b/.test(q)
+  && /\b(?:so sanh|khac|phan biet|doi chieu|vs|versus|va|voi)\b/.test(q);
+}
 export function matchesKiotVietScope(query: string, label: string): boolean {
+  if (isKiotVietComparison(query)) return isKiotVietTopic(label) || isKiotVietSalonTopic(label);
   if (isKiotVietSalonTopic(query)) return isKiotVietSalonTopic(label);
   if (isKiotVietTopic(query)) return isKiotVietTopic(label) && !isKiotVietSalonTopic(label);
   return true;
@@ -666,17 +700,81 @@ function namedGuideOverview(query:string):SearchHitVi|undefined {
     referenceId:docId,summaryVi:summary+'\n\nXem cẩm nang đầy đủ bằng read_doc: '+docId,score:800};
 }
 
+// Brand anchoring is based on existing named knowledge. It prevents generic language about
+// shipments or imports from returning another provider's procedure.
+const BRAND_ANCHORS:RegExp[]=[
+ /\blala\s?move\b/,/\bshopee\b/,/\bhtsoft\b/,/\bharavan\b/,/\bnhanh\s?vn\b/,
+ /\b(?:ghn|giao hang nhanh)\b/,/\b(?:ghtk|giao hang tiet kiem)\b/,/\bahamove\b/,
+ /\bvn\s?post\b/,/\bviettel post\b/,/\bjt express\b/,/\bship60\b/,/\bpancake\b/,
+ /\bvietqr\b/,/\bsepay\b/,/\b(?:misa|safebooks|hilo)\b/,/\bladi\s?page\b/,
+ /\bstringee\b/,/\bcloudfone\b/,/\b(?:zalo zns|zns)\b/,/\b(?:facebook|fb)\b/
+];
 function filterNamedIntegration(query: string, hits: SearchHitVi[]): SearchHitVi[] {
   const kiot = isKiotVietTopic(query), sheet = isGoogleSheetTopic(query);
+  if(isKiotVietComparison(query)&&!sheet) return hits.filter(h=>matchesKiotVietScope(query,h.titleVi+' '+h.categoryVi));
   if (isKiotVietSalonTopic(query) && !sheet) return hits.filter(h => isKiotVietSalonTopic(h.titleVi + ' ' + h.categoryVi));
   if (kiot && !sheet) return hits.filter(h => matchesKiotVietHit(h) && !isKiotVietSalonTopic(h.titleVi + ' ' + h.categoryVi));
   if (sheet && !kiot) return hits.filter(h => isGoogleSheetTopic(h.titleVi + ' ' + h.categoryVi));
+  if(!kiot&&!sheet&&!getQaIndex().exact.has(qaField(query).normalized)){
+    const brands=BRAND_ANCHORS.filter(p=>p.test(normalizeVi(query)));
+    if(brands.length===1){
+      // Keep only items with a brand-specific title/category or content, plus explicit generic
+      // policy records that match directly. Do not replace a missing provider rule with another provider.
+      const p=brands[0]!;
+      const anchored=hits.filter(h=>p.test(normalizeVi(h.titleVi+' '+h.categoryVi)));
+      if(anchored.length) return anchored;
+      return hits.filter(h=>p.test(normalizeVi(h.summaryVi)));
+    }
+  }
   return hits;
 }
 
+function incidentClauses(query:string,limit:number):string[]{
+ if(limit<4||qaField(query).words.size<8||getQaIndex().exact.has(qaField(query).normalized)||isKiotVietComparison(query))return [];
+ const parts=query.split(/[;?!。]+|\.(?:\s|$)|,?\s+(?:đồng thời|cùng lúc|dong thoi|cung luc)\s+/iu)
+   .map(x=>x.trim()).filter(x=>qaField(x).words.size>=3);
+ if(parts.length<2)return [];
+ const q=normalizeVi(query);
+ const anchors=[
+  ...BRAND_ANCHORS.flatMap(p=>q.match(p)?.[0]??[]),
+  ...(isKiotVietSalonTopic(query)?['kiotviet salon']:isKiotVietTopic(query)?['kiotviet']:[]),
+  ...(isGoogleSheetTopic(query)?['google sheet']:[])
+ ];
+ return parts.slice(0,4).map(p=>{
+   const n=normalizeVi(p);
+   return [...anchors.filter(a=>!n.includes(a)),p].join(' ');
+ });
+}
+function joinIncidentEvidence(query:string,whole:SearchHitVi[],parts:SearchHitVi[][],limit:number):SearchHitVi[]{
+ const seen=new Map<string,SearchHitVi>();
+ const put=(hit:SearchHitVi,partial=false)=>{
+  if(seen.size>=limit)return;
+  if(!seen.has(hit.type+'|'+hit.referenceId))seen.set(hit.type+'|'+hit.referenceId,partial?{...hit,relatedOnly:true}:hit);
+ };
+ for(const hit of whole.slice(0,2))put(hit);
+ const focused=parts.map(hits=>filterNamedIntegration(query,hits));
+ for(let i=0;i<3;i++)for(const hits of focused)if(hits[i])put(hits[i]!,true);
+ for(const hit of whole)put(hit);
+ return [...seen.values()];
+}
 export function searchKnowledgeScopes(
-  query: string, scopes: readonly KnowledgeScopeVi[], limit: number,
+  query: string, scopes: readonly KnowledgeScopeVi[], limit: number, split=true,
 ): SearchHitVi[] {
+  const clauses=split?incidentClauses(query,limit):[];
+  if(clauses.length&&scopes.includes('qa_bank'))return joinIncidentEvidence(query,searchKnowledgeScopes(query,scopes,limit,false),clauses.map(q=>searchKnowledgeScopes(q,scopes,Math.min(limit,6),false)),limit);
+  if(limit>1 && isKiotVietComparison(query) && !getQaIndex().exact.has(qaField(query).normalized)){
+    const topic=normalizeVi(query).replace(/\b(?:kiotvietsalon|kiotviet|salon|ban le|ban thuong|thuong|so sanh|phan biet|doi chieu|khac nhau|vs|versus|va|voi)\b/g,' ').replace(/\s+/g,' ').trim();
+    const left=searchKnowledgeScopes('kiotviet '+topic,scopes,limit);
+    const right=searchKnowledgeScopes('kiotviet salon '+topic,scopes,limit);
+    // Each side gets a slot. The user requested a comparison, not a single Salon answer.
+    const distinct=new Map<string,SearchHitVi>();
+    const comparison=scopes.includes('playbook')?getDocContent('cam-nang-doi-chieu-kiotviet-ban-le-va-salon'):null;
+    if(comparison)distinct.set(comparison.entry.id,{type:'playbook',referenceId:comparison.entry.id,titleVi:comparison.entry.titleVi,categoryVi:'Cẩm nang • KiotViet bán lẻ và KiotViet Salon',summaryVi:comparison.content,score:850});
+    for(let i=0;i<Math.max(left.length,right.length);i++){
+      for(const hit of [left[i],right[i]])if(hit&&!distinct.has(hit.referenceId))distinct.set(hit.referenceId,hit);
+    }
+    return [...distinct.values()].slice(0,Math.max(1,Math.min(limit,40)));
+  }
   const hits: SearchHitVi[] = [];
   const overview = scopes.includes('playbook') ? (googleSheetOverviewHit(query) ?? salonOverviewHit(query) ?? namedGuideOverview(query)) : undefined;
   if (overview && !getQaIndex().exact.has(qaField(query).normalized)) hits.push(overview);
@@ -760,8 +858,11 @@ export function searchVietnameseLogic(
   if (scope === 'all' && limit === 1 && getQaIndex().exact.has(qaField(query).normalized)) {
     return searchKnowledgeScopes(query, ['qa_bank'], 1);
   }
+  if(scope==='all'&&limit>1&&isKiotVietComparison(query)&&!getQaIndex().exact.has(qaField(query).normalized)){
+    return searchKnowledgeScopes(query, KNOWLEDGE_SCOPES, limit);
+  }
   const activeKnowledge = KNOWLEDGE_SCOPES.filter((item) => scope === 'all' || scope === item);
-  const hits = searchKnowledgeScopes(query, activeKnowledge, limit);
+  const hits = searchKnowledgeScopes(query, activeKnowledge, limit,false);
 
   if (scope === 'all' || scope === 'permission') {
     for (const p of getPermissionRulesIndex()) {
@@ -928,8 +1029,10 @@ export function searchVietnameseLogic(
     const weight = hit.type === 'phan_quyen' ? 21 : hit.type === 'quy_tac_nghiep_vu' ? 14 : 8;
     return [{ ...hit, score: score + weight }];
   });
-  return filterNamedIntegration(query, relevant)
+  const sorted=filterNamedIntegration(query, relevant)
     .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') ||
       a.referenceId.localeCompare(b.referenceId))
     .slice(0, Math.max(1, Math.min(limit, 40)));
+  const clauses=scope==='all'?incidentClauses(query,limit):[];
+  return clauses.length?joinIncidentEvidence(query,sorted,clauses.map(q=>searchKnowledgeScopes(q,activeKnowledge,Math.min(limit,6),false)),limit):sorted;
 }

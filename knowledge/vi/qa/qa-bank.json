@@ -31896,7 +31896,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Công thức tính",
     "questionVi": "KPI Doanh thu khách hàng mua lần đầu có chỉ cộng đúng đơn mua đầu tiên không?",
-    "answerVi": "Không. Chỉ tiêu dùng lần mua đầu để xác định tập khách thuộc kỳ, rồi cộng doanh thu của các đơn bán đủ điều kiện của tập khách đó theo người hoặc phòng thực hiện. Ví dụ, cùng một khách mua lần đầu và có thêm một đơn đã duyệt trong cùng tháng, cả hai đơn phù hợp đều có thể đóng góp.",
+    "answerVi": "Không. Chỉ tiêu dùng thời điểm lần mua đầu trên hồ sơ để xác định tập khách thuộc kỳ, rồi cộng giá trị thực của các đơn bán còn hợp lệ, đã duyệt/đang giao/hoàn thành của tập khách đó theo người hoặc phòng phụ trách. Trong nhánh đã rà không thêm giới hạn ngày đơn của các đơn tiếp theo, nên có thể cộng cả đơn phát sinh sau kỳ mua lần đầu. Không coi đây là doanh thu chỉ của tháng hoặc đúng đơn đầu tiên.",
     "tags": [
       "KPI khách mua lần đầu",
       "doanh thu theo nhóm khách"
@@ -35868,165 +35868,165 @@
     "id": "vi-4035",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách khách hàng áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Danh sách khách hàng áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết chính sách giá liệt kê khách hàng cụ thể như thế nào, có phải toàn bộ khách đủ điều kiện không?",
+    "answerVi": "Danh sách này gồm mã và tên những khách được gắn trực tiếp vào chính sách. Trên chi tiết, nó chỉ hiện thành danh sách tên khi đối tượng là Một số khách hàng. Nếu chọn Tất cả khách hàng hoặc Nhóm khách hàng, không cần liệt kê từng hồ sơ tại đây. Đây là phạm vi cấu hình, không phải danh sách mọi khách đã mua theo giá ưu đãi; khi tính giá còn kiểm tra hiệu lực, nhân viên, sản phẩm và các điều kiện khác.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách khách hàng áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục danh sách khách hàng áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách khách hàng áp dụng chính sách giá không?",
+      "Tìm danh sách khách hàng áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4036",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách nhân viên áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Danh sách nhân viên áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết chính sách giá hiển thị tên những nhân viên được chọn từ đâu và có phải danh sách người đã áp dụng giá không?",
+    "answerVi": "Mục nhân viên áp dụng lấy tên hiển thị các nhân viên được gắn vào chính sách. Khi chọn Một số nhân viên, chi tiết liệt kê tên đã chọn; Tất cả nhân viên chỉ hiện nhãn chung. Danh sách không chứng minh nhân viên đã dùng chính sách trên đơn; với đơn hàng, quy tắc tính giá kiểm tra người phụ trách đơn, không mặc định người lập đơn.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách nhân viên áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục danh sách nhân viên áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách nhân viên áp dụng chính sách giá không?",
+      "Tìm danh sách nhân viên áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4037",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách nhóm khách hàng áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Danh sách nhóm khách hàng áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Danh sách nhóm khách hàng trên chi tiết chính sách giá có phải danh sách toàn bộ khách thuộc các nhóm đó không?",
+    "answerVi": "Không. Mục này liệt kê tên và dữ liệu tham chiếu của các nhóm được chọn khi phạm vi là Nhóm khách hàng, không bung ra từng hồ sơ. Khi xét giá, hệ thống kiểm tra khách trên đơn có thuộc ít nhất một nhóm đã chọn hay không. Ví dụ khách thuộc cả VIP và Đại lý, chính sách chỉ chọn VIP thì đạt điều kiện nhóm; vẫn cần đạt các điều kiện giá khác.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách nhóm khách hàng áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục danh sách nhóm khách hàng áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách nhóm khách hàng áp dụng chính sách giá không?",
+      "Tìm danh sách nhóm khách hàng áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4038",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách sản phẩm trên chính sách giá không?",
-    "answerVi": "Có. Thông tin “Danh sách sản phẩm trên chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Chi tiết chính sách giá có luôn hiện bảng từng mã sản phẩm và mức giá không?",
+    "answerVi": "Không. Chính sách theo từng sản phẩm hiển thị mã, tên, điều kiện số lượng, giá bán, phần trăm giảm, tiền giảm và mô tả của các dòng còn hiệu lực. Nếu dùng chiết khấu chung dương, màn chi tiết hiển thị tỷ lệ giảm và nhóm sản phẩm được chọn thay vì bảng từng mã. Nhánh giảm chung có thể áp dụng mọi nhóm khi không chọn nhóm nào; không kết luận thiếu danh sách sản phẩm là không có ưu đãi.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm danh sách sản phẩm trên chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục danh sách sản phẩm trên chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin danh sách sản phẩm trên chính sách giá không?",
+      "Tìm danh sách sản phẩm trên chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4039",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin thông tin người tạo chính sách giá không?",
-    "answerVi": "Có. Thông tin “Thông tin người tạo chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trường người tạo trong chi tiết chính sách giá có thay đổi sau khi nhân viên khác chỉnh sửa không?",
+    "answerVi": "Không theo luồng chỉnh sửa đã rà. Khi tạo chính sách, hệ thống lưu người tạo; khi sửa ghi nhận người sửa riêng. Chi tiết hiển thị tên người tạo lấy từ thông tin nhân viên hiện có. Nếu không có tham chiếu người tạo hoặc không tìm được hồ sơ tương ứng, thông tin có thể trống; không được tự coi người sửa cuối hoặc nhân viên được áp dụng chính sách là người tạo.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thông tin người tạo chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục thông tin người tạo chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin thông tin người tạo chính sách giá không?",
+      "Tìm thông tin người tạo chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4040",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin thời gian bắt đầu áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Thời gian bắt đầu áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày bắt đầu trong chi tiết chính sách giá là ngày nào và có tính ngay trong ngày đó không?",
+    "answerVi": "Đó là ngày bắt đầu hiệu lực được khai báo khi tạo, không phải ngày tạo bản ghi. Khi tính giá, Getfly dùng ngày hệ thống tại thời điểm xét và yêu cầu ngày bắt đầu không lớn hơn hôm nay. Ví dụ ngày bắt đầu 24/12 thì chính sách có thể được xét từ 24/12 nếu đã bật và thỏa phạm vi, không cần chờ sang 25/12. Không lấy ngày đơn nhập lùi làm ngày xét thay thế.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian bắt đầu áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục thời gian bắt đầu áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin thời gian bắt đầu áp dụng chính sách giá không?",
+      "Tìm thời gian bắt đầu áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4041",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin thời gian kết thúc áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Thời gian kết thúc áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Ngày kết thúc hiển thị trong chi tiết chính sách giá dùng để đối soát thời điểm nào hết ưu đãi?",
+    "answerVi": "Ngày kết thúc là cận bao gồm của khoảng áp dụng, so với ngày hệ thống khi xét giá. Ví dụ kết thúc 31/12 thì ngày 31/12 vẫn có thể đủ điều kiện; từ 01/01 thì không còn đủ điều kiện thời gian. Nếu bỏ trống ngày kết thúc thì không có cận trên theo luồng đã rà. Cần đối chiếu cùng ngày bắt đầu, cờ áp dụng và điều kiện đối tượng, không suy từ riêng ngày kết thúc ra trạng thái duyệt đơn.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm thời gian kết thúc áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục thời gian kết thúc áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin thời gian kết thúc áp dụng chính sách giá không?",
+      "Tìm thời gian kết thúc áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4042",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin tên chính sách giá không?",
-    "answerVi": "Có. Thông tin “Tên chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Tên chính sách giá trên chi tiết có được tự tạo lại khi mở bản sao hay phải đặt khi lập mới?",
+    "answerVi": "Tên là thông tin bắt buộc lúc tạo chính sách, màn chi tiết hiển thị tên đã lưu bằng kiểu chữ in hoa. Khi mở chức năng sao chép, màn tạo điền sẵn tên gốc kèm hậu tố để phân biệt bản sao; người dùng có thể sửa tên trên màn tạo trước khi lưu. Không coi hậu tố này là bảo đảm tên luôn duy nhất hoặc là một mã chính sách cố định.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm tên chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục tên chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin tên chính sách giá không?",
+      "Tìm tên chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4043",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin áp dụng/hủy áp dụng chính sách giá không?",
-    "answerVi": "Có. Thông tin “Áp dụng/hủy áp dụng chính sách giá” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Trên chi tiết chính sách giá, nhãn áp dụng/hủy áp dụng và trạng thái thời gian khác nhau như thế nào?",
+    "answerVi": "Cờ áp dụng cho biết chính sách đang được bật hay tắt. Chi tiết chỉ hiện công tắc trong thời hạn hiệu lực; ngoài thời hạn hiển thị nhãn thời gian riêng. Công tắc có thể bị vô hiệu hóa nếu người dùng không có khả năng sửa theo quyền. Bản ghi bật không có nghĩa mọi đơn đều được ưu đãi, và hủy áp dụng là đổi trạng thái, không phải xóa chính sách.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm áp dụng/hủy áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục áp dụng/hủy áp dụng chính sách giá không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin áp dụng/hủy áp dụng chính sách giá không?",
+      "Tìm áp dụng/hủy áp dụng chính sách giá thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4044",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin đối tượng nhân viên áp dụng không?",
-    "answerVi": "Có. Thông tin “Đối tượng nhân viên áp dụng” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đối tượng nhân viên áp dụng trên chi tiết chính sách giá có các lựa chọn nào khi đơn không có người phụ trách?",
+    "answerVi": "Có Tất cả nhân viên và Một số nhân viên. Lựa chọn thứ nhất không cần chọn từng người, còn lựa chọn thứ hai yêu cầu người phụ trách đơn nằm trong danh sách nhân viên được gắn. Nếu đơn không có người phụ trách, nhánh xét giá đã rà chỉ nhận chính sách dành cho Tất cả nhân viên. Ví dụ đơn nhập nền không gán nhân viên có thể không hưởng ưu đãi chỉ dành cho nhân viên A.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm đối tượng nhân viên áp dụng thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục đối tượng nhân viên áp dụng không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin đối tượng nhân viên áp dụng không?",
+      "Tìm đối tượng nhân viên áp dụng thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
     "id": "vi-4045",
     "moduleNameVi": "Tra cứu dữ liệu nghiệp vụ",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Tra dữ liệu chi tiết chính sách giá có thông tin đối tượng áp dụng không?",
-    "answerVi": "Có. Thông tin “Đối tượng áp dụng” thuộc dữ liệu chi tiết chính sách giá. Việc có giá trị hay không còn tùy bản ghi thực tế.",
+    "questionVi": "Đối tượng áp dụng trên chi tiết chính sách giá có khác điều kiện tổng giá trị đơn hàng không?",
+    "answerVi": "Màn hình hiện có Tất cả khách hàng, Nhóm khách hàng và Một số khách hàng. Điều kiện giá trị đơn hàng là lựa chọn thêm, không thay thế phạm vi đó: có thể không bật, dùng tổng giá trị lịch sử mua của khách hoặc giá trị đơn hiện tại. Ví dụ chọn nhóm VIP và đơn hiện tại >= 1 triệu thì khách thuộc VIP nhưng đơn chỉ 800.000 chưa đạt ngưỡng. Nếu thiếu giá trị đơn hiện tại thì không đạt nhánh yêu cầu giá trị đó.",
     "tags": [
       "chính sách giá",
       "dữ liệu nghiệp vụ"
     ],
     "alternativeQuestionsVi": [
-      "Tìm đối tượng áp dụng thì có tra được trong dữ liệu chi tiết chính sách giá không?",
-      "Dữ liệu chi tiết chính sách giá có hỗ trợ đọc mục đối tượng áp dụng không?"
+      "Tra dữ liệu chi tiết chính sách giá có thông tin đối tượng áp dụng không?",
+      "Tìm đối tượng áp dụng thì có tra được trong dữ liệu chi tiết chính sách giá không?"
     ]
   },
   {
@@ -49138,7 +49138,7 @@
     "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
     "questionType": "Công thức tính",
     "questionVi": "Tổng tiền đơn Getfly có luôn giữ nguyên tổng hóa đơn KiotViet không?",
-    "answerVi": "Không nên coi là sao chép nguyên giá trị. Dữ liệu nguồn đưa vào giá, lượng và giảm giá; khi lập đơn Getfly tính lại từ chi tiết và các khoản của đơn. Nếu lệch, đối chiếu từng dòng và chính sách giá Getfly có thể áp dụng. Chưa xác nhận mọi trường thuế và phí của KiotViet được ánh xạ đầy đủ.",
+    "answerVi": "Không. Trong luồng nhận hóa đơn và Đồng bộ ngay theo khoảng ngày, Getfly tính lại tiền từ chi tiết đã xử lý chính sách giá, số lượng, chiết khấu và các khoản riêng. Số lượng, giá, tỷ lệ, tiền hàng, giảm và VAT có bước làm tròn theo cấu hình. Giá trị toàn đơn còn được làm tròn đến số nguyên. VAT và phí vận chuyển không được đưa trực tiếp từ hóa đơn nguồn trong bước ghép đã rà. Đối chiếu từng dòng rồi tổng đơn, không so tổng nguồn một cách đơn giản.",
     "tags": [
       "KiotViet",
       "đồng bộ"
@@ -49183,7 +49183,7 @@
     "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
     "questionType": "Cài đặt",
     "questionVi": "Chọn riêng “Không có trạng thái vận đơn” có chắc KiotViet chỉ lấy nhóm đó không?",
-    "answerVi": "Không trong phiên bản đã đối chiếu. Khi chỉ chọn Không có trạng thái vận đơn, giá trị được đọc làm bước lọc không chạy đối với hóa đơn thường. Khi chọn cùng trạng thái khác, danh sách được áp dụng và có thể gồm cả hóa đơn thiếu trạng thái. Nên đối chiếu hóa đơn nguồn; chưa chạy trên dữ liệu thật.",
+    "answerVi": "Không trong phiên bản đã đối chiếu. Chỉ chọn Không có trạng thái vận đơn làm nhánh lọc không chạy với hóa đơn thường, dù giao diện hiển thị lựa chọn này. Kết quả phép lọc cục bộ với 8 dạng giá trị đầu vào đều qua khi chỉ chọn riêng nhóm này; khi chọn chung nhóm khác, phép lọc được áp dụng. Hóa đơn hủy xét riêng trước bước lọc. Chưa kiểm thử xuyên suốt trên môi trường Getfly thực tế; đối chiếu hóa đơn nguồn thay vì coi đây là giới hạn chắc chắn.",
     "tags": [
       "KiotViet",
       "đồng bộ"
@@ -49529,7 +49529,7 @@
     "moduleNameVi": "Tiếp thị, chiến dịch, Autofly và biểu mẫu",
     "questionType": "Trạng thái",
     "questionVi": "Quản lý chưa duyệt Autofly thì bước tiếp theo có phải đợi không?",
-    "answerVi": "Cần tách hai việc: áp dụng kết quả vào CRM có thể phải chờ duyệt; luồng tự động hóa sau khi nhận kết quả thành công vẫn có thể tiếp tục nếu đủ điều kiện. Nếu Autofly mới khởi động mà chưa trả kết quả thì không coi là đã đủ điều kiện chạy bước tiếp theo.",
+    "answerVi": "Cần tách việc áp dụng kết quả vào CRM và việc tiếp tục sơ đồ. Khi yêu cầu duyệt, kết quả đề xuất chưa được áp dụng cho đến khi người có quyền duyệt. Về bước phía sau, phiên bản đã rà có điểm chưa nhất quán: luồng nhận kết quả thành công yêu cầu tiếp tục, nhưng khâu kiểm tra trước khi lưu bước sau lại không chấp nhận trạng thái Chờ duyệt. Chưa đủ bằng chứng để khẳng định bước sau chạy ngay hoặc sẽ tự chạy sau khi duyệt; kiểm tra nhật ký đúng lần chạy và cấu hình trên môi trường kiểm thử trước khi thiết kế quy trình.",
     "tags": [
       "Autofly",
       "đối soát nghiệp vụ"
@@ -50472,7 +50472,7 @@
     "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Hai webhook KiotViet đến cùng lúc thì xử lý thế nào?",
-    "answerVi": "Đã xác minh luồng thông thường bỏ qua hóa đơn nếu tại lúc đối chiếu đã thấy đơn còn hiệu lực mang mã tương ứng. Chưa đủ bằng chứng để cam kết hai sự kiện đến đồng thời chỉ xử lý một lần hay luôn theo thứ tự. Khi nghi trùng, đối chiếu mã hóa đơn và chi nhánh với chứng từ Getfly trước khi nhập lại.",
+    "answerVi": "Đã xác minh nhập tuần tự hóa đơn KiotViet thường bỏ qua nếu tại lúc kiểm tra đã có đơn còn hiệu lực tương ứng; bước kiểm tra mã khi tạo đơn là điều kiện bổ sung. Đây không phải bằng chứng rằng hai sự kiện đồng thời luôn chỉ xử lý đúng một lần hoặc được xử lý theo thứ tự. Cần tách chống trùng khi đơn đã tồn tại với bảo đảm không trùng trong mọi lượt đồng thời, hoàn tác toàn bộ hoặc tự bù tiền. Khi nghi trùng, đối chiếu chứng từ thực tế theo mã hóa đơn và chi nhánh trước khi nhập lại.",
     "tags": [
       "KiotViet",
       "đối soát",
@@ -50840,7 +50840,7 @@
     "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
     "questionType": "Cài đặt",
     "questionVi": "Chọn nhiều trạng thái vận đơn KiotViet, hóa đơn không có trạng thái được xét ra sao?",
-    "answerVi": "Khi bộ lọc nhiều trạng thái hoạt động, hóa đơn thiếu hoặc không có giá trị trạng thái vận đơn được xếp vào nhóm Không có trạng thái vận đơn. Nhóm này chỉ qua bộ lọc nhiều trạng thái nếu được chọn. Trường hợp chỉ chọn riêng nhóm đó là ngoại lệ khác, không bật bộ lọc ở bản đã đối chiếu.",
+    "answerVi": "Khi bộ lọc nhiều trạng thái hoạt động, hóa đơn thiếu hẳn trường trạng thái hoặc có giá trị null được xét vào nhóm Không có trạng thái vận đơn; chỉ qua nếu nhóm đó được chọn. Chuỗi rỗng không được xử lý mặc định như null: thử điều kiện riêng trong kiểm tra cục bộ cho thấy chuỗi rỗng bị loại khi chọn Không có trạng thái cùng Chưa giao. Chỉ chọn riêng Không có trạng thái vận đơn là ngoại lệ khác: không bật bộ lọc trong bản đã rà. Chưa thử xuyên suốt trên môi trường thực tế.",
     "tags": [
       "KiotViet",
       "đối soát",
@@ -56425,7 +56425,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Trạng thái",
     "questionVi": "Ngắt kết nối KiotViet Salon có xóa luôn khách hàng và đơn đã nhập không?",
-    "answerVi": "Thao tác Ngắt kết nối đổi trạng thái cấu hình sang chưa kết nối. Không thấy nhánh xóa khách hàng hay đơn đã nhập trong thao tác này. Đối soát dữ liệu hiện có sau thao tác; chưa xác nhận toàn bộ yêu cầu đang xử lý dừng ngay.",
+    "answerVi": "Ngắt kết nối đổi trạng thái cấu hình sang chưa kết nối; không xóa khách, đơn đã nhập. Không coi thao tác này là xác nhận rằng mọi tiến trình đồng bộ đã dừng: luồng lấy và xử lý hóa đơn được rà chưa chứng minh dừng cả yêu cầu chờ. Sau khi ngắt, đối soát các mã đã nhận và liên hệ hỗ trợ nếu đơn mới vẫn xuất hiện; không xóa hoặc gửi lại hàng loạt.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -56458,7 +56458,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Xử lý lỗi",
     "questionVi": "Vì sao danh sách đơn KiotViet Salon chưa hiện đủ dù đã đến lịch xử lý?",
-    "answerVi": "Mỗi lượt xử lý lấy tối đa 50 yêu cầu chưa xử lý. Khối lượng vượt mức đó có thể cần lượt tiếp theo; mã đơn đã tồn tại hoặc dữ liệu không đáp ứng điều kiện tạo đơn cũng ảnh hưởng. So sánh từng mã đơn, không chỉ đếm số yêu cầu đã được nhận.",
+    "answerVi": "Phân biệt hai giới hạn: lấy dữ liệu nguồn theo trang 50 hóa đơn (có lấy tiếp các trang theo tổng nguồn), còn xử lý tối đa 50 yêu cầu chưa xử lý mỗi lượt. Nếu một trang nguồn không lấy được, có thể thiếu các trang sau; nếu mã đã tồn tại hoặc dữ liệu không đạt kiểm tra sẽ không có thêm đơn. So sánh từng mã đơn, không coi tổng yêu cầu hoặc nhãn thành công là tổng đơn đã tạo.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -56526,7 +56526,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Tự động hóa",
     "questionVi": "KiotViet Salon có đưa thông tin nhóm khách vào loại khách hàng Getfly không?",
-    "answerVi": "Ở nhánh xử lý khách chưa khớp mã, hệ thống lấy các nhóm của khách bên Salon, tìm hoặc tạo loại khách hàng tương ứng rồi đưa vào thông tin khách. Không coi đây là đồng bộ toàn bộ nhóm của mọi hồ sơ đã tồn tại.",
+    "answerVi": "Nếu chưa khớp mã khách, hệ thống gọi lấy các nhóm của khách bên Salon rồi tìm/tạo loại khách hàng tương ứng; việc tìm/tạo loại diễn ra trước bước đối chiếu email và điện thoại. Khách thật sự mới có thể nhận danh sách loại này; khách khớp email/điện thoại chỉ được điền các trường rỗng. Khách khớp mã bỏ qua cả luồng bổ sung này. Không mặc định loại khách đã có sẽ bị thay thế.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -56575,7 +56575,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Công thức tính",
     "questionVi": "Tiền chiết khấu mỗi dòng hóa đơn KiotViet Salon được chuyển sang Getfly như thế nào?",
-    "answerVi": "Với dòng có chiết khấu dương, tiền chiết khấu dòng = chiết khấu một đơn vị × số lượng; tỷ lệ chiết khấu = chiết khấu một đơn vị / đơn giá × 100 với đơn giá dương; thành tiền = số lượng × đơn giá − tiền chiết khấu dòng. Ví dụ 2 × 100.000, giảm 10.000 mỗi đơn vị: tiền giảm 20.000, tỷ lệ 10%, thành tiền 180.000.",
+    "answerVi": "Ở bước chuyển dòng hóa đơn, với chiết khấu mỗi đơn vị dương và đơn giá dương: tiền giảm = mức giảm × số lượng, tỷ lệ = mức giảm / đơn giá × 100, thành tiền = số lượng × đơn giá − tiền giảm. Ví dụ 2 × 100.000 giảm 10.000 mỗi chiếc cho ra 20.000 tiền giảm, 10%, thành tiền 180.000. Đây chưa phải giá lưu cuối cùng: bước tạo đơn Getfly tính lại chi tiết theo quy tắc giá và làm tròn hiện hành.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -56592,7 +56592,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Công thức tính",
     "questionVi": "Tổng trước giảm ở đơn lấy từ KiotViet Salon có căn cứ vào tổng và chiết khấu nào?",
-    "answerVi": "Luồng chuyển dữ liệu đầu đơn lấy tổng tiền ghi trên hóa đơn làm giá trị và giá trị thực của đơn, lấy khoản giảm giá ở cấp hóa đơn làm tiền chiết khấu, còn giá trị gốc dùng tổng tiền cộng khoản giảm đó. Đối chiếu chi tiết dòng riêng; không suy rằng mọi thuế hoặc phụ phí Salon được ánh xạ.",
+    "answerVi": "Ở bước nhận dữ liệu, tổng nguồn được chuyển làm giá trị đơn, chiết khấu cấp hóa đơn được chuyển làm tiền giảm, giá gốc tạm = tổng nguồn + khoản giảm. Tuy nhiên bước tạo đơn Getfly tính lại giá gốc bằng tổng số lượng × đơn giá đã xử lý; giá trị thực bằng tổng thành tiền từng dòng sau khi áp dụng quy tắc giá, thuế và phí nếu có, trừ chiết khấu cấp đơn, rồi làm tròn. Vì Salon không ánh xạ riêng thuế/phí nguồn, không bảo đảm tổng lưu bằng tổng hóa đơn nguồn. Ví dụ chi tiết 180.000, giảm cấp đơn 10.000, không thuế/phí: giá trị thực 170.000.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -56609,7 +56609,7 @@
     "moduleNameVi": "KiotViet Salon",
     "questionType": "Xử lý lỗi",
     "questionVi": "Khi nhập hóa đơn Salon, vì sao dòng giảm giá vượt đơn giá có thể làm đơn không được tạo?",
-    "answerVi": "Tỷ lệ giảm được tính từ mức giảm trên mỗi đơn vị so với đơn giá dương. Luồng sẽ không tiếp tục tạo đơn nếu một dòng có tỷ lệ giảm vượt 100%. Kiểm tra lại mức giảm, đơn giá và số lượng trên hóa đơn nguồn trước khi đối soát.",
+    "answerVi": "Luồng chuyển dòng có giảm dương tính tỷ lệ mức giảm / đơn giá × 100; nếu tỷ lệ >100% sẽ dừng tạo đơn. Nếu đơn giá 0 mà giảm dương thì phép chia không hợp lệ và có thể gián đoạn xử lý trước khi kiểm tra tỷ lệ. Dòng sản phẩm trước đó nếu đã được tạo có thể vẫn tồn tại. Kiểm tra từng dòng hóa đơn trước khi đối soát; không giả định cả lô đã lỗi.",
     "tags": [
       "KiotViet Salon",
       "tích hợp",
@@ -81324,6 +81324,3199 @@
     "alternativeQuestionsVi": [
       "Lalamove có mã vận đơn rồi mà CRM chưa cập nhật trạng thái thì rà mã nào?",
       "Đơn Getfly chưa lưu liên kết Lalamove có tự tìm theo tên khách khi hãng đổi trạng thái không?"
+    ]
+  },
+  {
+    "id": "vi-8301",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet tạo được sản phẩm thứ nhất nhưng mặt hàng thứ hai bị lỗi, danh mục thứ nhất có bị xóa không?",
+    "answerVi": "Không tự xóa theo luồng nhận hóa đơn bán lẻ. Mỗi sản phẩm mới được lưu riêng trước khi lập đơn. Nếu lỗi mặt hàng sau hoặc lỗi lập đơn, sản phẩm trước đã lưu có thể còn tồn tại; đối chiếu danh mục theo từng mã trước khi nhập lại, không xóa sản phẩm đã được sử dụng ở nghiệp vụ khác.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn KiotViet lỗi giữa các mặt hàng có thể để lại sản phẩm mới không?",
+      "Đồng bộ KiotViet không có đơn nhưng danh mục đã tăng vì sao?"
+    ]
+  },
+  {
+    "id": "vi-8302",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet nhận được khách mới nhưng đơn bị lỗi kiểm tra dữ liệu thì hồ sơ khách có còn không?",
+    "answerVi": "Có thể còn. Luồng bán lẻ ghép khách trước khi kiểm tra và lưu đơn bán; hồ sơ khách tạo mới hoặc bổ sung được ghi ở bước riêng. Lỗi lập đơn không có nhánh xóa lại hồ sơ khách đã lưu trước đó. Kiểm tra hồ sơ, đơn thực tế và mã hóa đơn trước khi chạy lại.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn KiotViet chưa tạo được nhưng lại thấy khách mới trong CRM có đúng luồng không?",
+      "Nếu tạo đơn KiotViet thất bại thì khách vừa tạo có bị hoàn tác cùng đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8303",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet tạo đơn có bắt buộc lấy được hồ sơ khách để hoàn tất không?",
+    "answerVi": "Không nhất thiết. Nếu luồng lấy hoặc ghép khách không trả về hồ sơ, bước chuẩn bị đơn vẫn tiếp tục với thông tin khách liên kết trống. Việc lưu còn phụ thuộc các kiểm tra nghiệp vụ khác. Khi thấy đơn không gắn khách, đối chiếu dữ liệu khách bên nguồn và hồ sơ Getfly trước khi xử lý công nợ.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách KiotViet không ghép được liệu có thể vẫn có đơn bán không?",
+      "Lỗi đọc hồ sơ khách KiotViet có chắc chắn làm cả hóa đơn bị bỏ không?"
+    ]
+  },
+  {
+    "id": "vi-8304",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao hóa đơn KiotViet có nhân viên bán đúng nhưng Getfly không tìm ra người phụ trách dù số điện thoại đã khớp?",
+    "answerVi": "Ngoài số điện thoại, luồng tra nhân viên bán lẻ hiện chỉ đọc một lượt danh sách tối đa 100 người dùng từ gian hàng, chưa thấy lặp lấy trang tiếp theo. Nếu nhân viên không có trong lượt trả về hoặc đọc danh sách thất bại, bước ghép có thể không tìm được người bán. Đối chiếu số điện thoại và kiểm tra trường Người phụ trách trên đơn thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet có hơn 100 nhân viên bán thì Getfly tìm người phụ trách thế nào?",
+      "Lỗi lấy danh sách nhân viên KiotViet ảnh hưởng gì đến người phụ trách đơn?"
+    ]
+  },
+  {
+    "id": "vi-8305",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet có dùng tên khách giống hệt số điện thoại làm tên hồ sơ mới không?",
+    "answerVi": "Trong luồng nền bán lẻ, nếu tên nguồn và số điện thoại giống hệt nhau và có số điện thoại, bước chuẩn bị hồ sơ bỏ giá trị tên này thay vì sao chép vào tên khách. Điều đó không bảo đảm hồ sơ lưu được: còn phải qua quy tắc tạo khách. Kiểm tra tên thật và thông tin khách nguồn khi hồ sơ chưa tạo hoặc thiếu tên.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách lẻ KiotViet dùng số điện thoại làm tên có sang tên khách Getfly không?",
+      "Vì sao tên khách bằng số điện thoại bên KiotViet không được sao nguyên?"
+    ]
+  },
+  {
+    "id": "vi-8306",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu không lấy được nhóm khách KiotViet thì có xóa các nhóm đã gắn trên Getfly không?",
+    "answerVi": "Không. Bước bổ sung nhóm chỉ hợp danh sách nhóm còn thiếu. Nếu lần đọc thông tin nhóm không có dữ liệu hoặc chưa nhận ra khách, không có nhóm mới để bổ sung; nhóm hiện hữu không bị gỡ bởi nhánh này. Đối chiếu tên nhóm nguồn và nhóm hiện tại, không xóa nhóm cũ để thử đồng bộ.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Không đọc được nhóm khách của KiotViet có làm mất nhóm CRM không?",
+      "KiotViet chưa trả nhóm về lần này thì các nhóm đã gắn có thay đổi không?"
+    ]
+  },
+  {
+    "id": "vi-8307",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao KiotViet có khách nhưng tên nhóm mới xuất hiện trước hồ sơ khách hàng?",
+    "answerVi": "Nhóm khách chưa có có thể được tạo và lưu riêng khi chuẩn bị hồ sơ. Nếu tạo hồ sơ khách sau đó thất bại, nhóm danh mục đã lưu có thể còn. Không hiểu có nhóm mới là chắc đã tạo đủ khách; tìm khách theo thông tin đối chiếu và xem lại yêu cầu trước khi chạy lại.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet tạo nhóm xong lỗi tạo khách thì nhóm có bị xóa không?",
+      "Danh mục nhóm KiotViet tăng nhưng chưa có khách liên kết, cần kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8308",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet trả về thông tin khách rỗng vì đọc nguồn lỗi thì hóa đơn có được dùng dữ liệu khách ghi sẵn không?",
+    "answerVi": "Có thể. Khi hóa đơn có thông tin nhận diện khách, bước chuẩn bị dùng các trường tên, mã, điện thoại, email, địa chỉ có trên hóa đơn nếu trường tương ứng không được trả về từ hồ sơ nguồn. Nếu hồ sơ trả trường có chuỗi rỗng, không mặc định lấy lại từ hóa đơn. Đơn vẫn phải qua kiểm tra khác; xem khách liên kết thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet lỗi lấy chi tiết khách có còn dùng tên trên hóa đơn được không?",
+      "Lỗi nguồn khách KiotViet có cơ chế dùng thông tin trên đơn thay thế không?"
+    ]
+  },
+  {
+    "id": "vi-8309",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet có thể sinh thêm phương thức thanh toán trong danh mục Getfly khi ghi khoản thu không?",
+    "answerVi": "Có. Khi phương thức từ hóa đơn bán lẻ được nhận diện có tên nhưng Getfly chưa có phương thức còn hiệu lực cùng tên, luồng ghi thanh toán có thể tạo phương thức trước khi lưu khoản thu. Không tạo phương thức mới cho mọi tên nguồn không nhận diện được. Kiểm tra danh mục phương thức và khoản tiền thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly chưa có hình thức Ví nhưng KiotViet đồng bộ khoản Ví thì sao?",
+      "Có phải tích hợp KiotViet chỉ được dùng phương thức thanh toán thiết lập trước không?"
+    ]
+  },
+  {
+    "id": "vi-8310",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet có thể đã thêm phương thức thanh toán mới nhưng khoản tiền vẫn chưa lưu hay không?",
+    "answerVi": "Có. Việc tìm hoặc tạo phương thức diễn ra trước kiểm tra đầy đủ dữ liệu khoản thu. Nếu khoản không hợp lệ hoặc ghi tiền thất bại, phương thức vừa tạo có thể còn dù đơn chưa ghi khoản tiền đó. Không dùng việc thấy thêm phương thức làm bằng chứng đã thu tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet xuất hiện hình thức trả tiền mới nhưng không có giao dịch là do đâu?",
+      "Phương thức vừa được sinh từ KiotViet có bị xóa nếu khoản trả lỗi không?"
+    ]
+  },
+  {
+    "id": "vi-8311",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "Giá trị đơn Getfly tính lại thấp hơn tổng tiền KiotViet đã thu thì có tự cắt số tiền thu bằng giá trị đơn không?",
+    "answerVi": "Không thấy nhánh tự giới hạn khoản trả tiền thông thường theo tổng đơn ở luồng này. Khoản dương được kiểm tra theo quy tắc thanh toán; kiểm tra trả tiền của đơn còn hiệu lực chưa hủy không chặn chỉ vì đã trả đủ. Ví dụ đơn sau tính lại 950.000 đồng, khoản nguồn 1.000.000 đồng có thể tạo chênh trả vượt 50.000 đồng nếu ghi thành công. Đối chiếu tiền thực tế đã ghi, không tự ghi hoàn tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn KiotViet giảm tổng sau tính lại có ghi nhiều hơn phải trả không?",
+      "KiotViet gửi số tiền lớn hơn giá trị đơn Getfly có luôn tự điều chỉnh nhỏ lại không?"
+    ]
+  },
+  {
+    "id": "vi-8312",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Đơn hàng KiotViet có tự lấy cơ hội và chiến dịch đang có của khách làm nguồn đơn hay không?",
+    "answerVi": "Luồng nhận hóa đơn bán lẻ chuẩn bị nguồn đơn KiotViet, thông tin khách và người phụ trách, không tự chọn một cơ hội trong dữ liệu bàn giao đơn. Quy tắc tự gắn chiến dịch theo cơ hội chỉ chạy nếu đã có cơ hội phù hợp của chính khách. Không dùng nguồn đơn KiotViet làm bằng chứng đơn đã liên kết một chiến dịch cụ thể; kiểm tra trường cơ hội, chiến dịch trên chứng từ.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Có khách KiotViet đang chạy chiến dịch thì đơn nhập tự gắn cơ hội nào không?",
+      "Đơn KiotViet gắn khách rồi có chắc tính doanh thu cho chiến dịch đang mở không?"
+    ]
+  },
+  {
+    "id": "vi-8313",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi đối soát KiotViet có số lượng và đơn giá lẻ, Getfly làm tròn trước hay sau nhân số lượng?",
+    "answerVi": "Ở phép tính dòng đơn bán chung, số lượng, đơn giá và tỷ lệ được làm tròn theo cấu hình tương ứng trước. Sau đó mới nhân số lượng với giá để ra tiền hàng, lại làm tròn tiền hàng, tiền giảm, VAT và thành tiền. Ví dụ cấu hình hai chữ số mỗi loại: 1,235 × 12,349 thành 1,24 × 12,35 = 15,31. Nếu không thuế, giảm hay chính sách giá khác, đó là thành tiền dòng đã tính; còn tổng đơn cuối là bước riêng.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet số lượng thập phân và đơn giá lẻ được làm tròn ở bước nào?",
+      "Vì sao nhân số lượng và giá KiotViet bằng máy tính ra số khác tiền dòng Getfly?"
+    ]
+  },
+  {
+    "id": "vi-8314",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng tiền hai dòng KiotViet có phần lẻ thì tổng đơn Getfly giữ nguyên phân số tiền không?",
+    "answerVi": "Trong quy tắc tổng đơn bán chung đã rà, sau khi tổng hợp các dòng và tiền thuế, giảm, phí, Getfly còn làm tròn giá trị cuối của đơn đến số nguyên. Ví dụ hai dòng đều 10,49, không thuế, giảm, phí hay chính sách khác, tổng trước bước cuối 20,98, giá trị đơn sau bước cuối là 21. Điều này khác làm tròn từng dòng theo cấu hình tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet mỗi dòng 10,49 thì tổng Getfly là 20,98 hay 21?",
+      "Đơn KiotViet lệch phần thập phân giữa tổng dòng và giá trị đơn do quy tắc nào?"
+    ]
+  },
+  {
+    "id": "vi-8315",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet có VAT trên hàng và chiết khấu theo tỷ lệ, số VAT Getfly tính trên tiền trước hay sau giảm dòng?",
+    "answerVi": "Nếu tỷ lệ VAT và giảm dòng thực sự được áp dụng ở Getfly, phép tính dòng lấy tiền hàng sau giảm làm cơ sở VAT. Ví dụ 3 × 100.000, giảm 10% = 30.000, VAT 8% × 270.000 = 21.600, thành tiền 291.600 đồng với cấu hình số tròn. Không mặc định VAT nguồn được chuyển vào: luồng ghép bán lẻ không mang VAT dòng một cách trực tiếp.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet giảm từng món 10% VAT 8% thì tiền thuế dòng Getfly tính thế nào?",
+      "Thuế dòng đơn KiotViet trong Getfly có nhân trên số tiền đã trừ chiết khấu không?"
+    ]
+  },
+  {
+    "id": "vi-8316",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet giảm cấp đơn nhưng Getfly có cả thuế và phí, tiền giảm tính trước VAT hay sau VAT?",
+    "answerVi": "Đơn bán mới mặc định giảm cấp đơn trước VAT và phí vận chuyển sau VAT khi chưa có thiết lập khác trong dữ liệu đơn. Công thức chung tính theo lựa chọn của đơn: nếu giảm trước VAT, VAT tính sau giảm; nếu giảm sau VAT, tiền giảm tỷ lệ tính cả VAT. Ví dụ tổng dòng 1.000, giảm 10%, VAT 10%, phí 5% sau VAT: giảm trước cho tiền giảm 100, VAT 90, phí 50, tổng 1.040; giảm sau cho giảm 110, VAT 100, phí 50, tổng 1.040. Đây là ví dụ tính chung, không khẳng định luồng KiotViet tự mang thuế và phí nguồn.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Mặc định đơn mới từ KiotViet xử lý chiết khấu toàn đơn ở trước hay sau thuế?",
+      "Khi tính lại đơn KiotViet vì sao tiền VAT có thể khác dù tổng cuối giống?"
+    ]
+  },
+  {
+    "id": "vi-8317",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "KiotViet áp dụng chính sách giá Getfly có luôn thay đơn giá khác với hóa đơn nguồn không?",
+    "answerVi": "Không luôn. Khi có chính sách giá phù hợp, nếu chính sách cho phép thay đổi thì phép tính vẫn dùng giá, tỷ lệ giảm và tiền giảm từ dòng đầu vào. Nếu không cho thay đổi, dùng giá/chiết khấu của chính sách tương ứng. Sau đó mới tính lại số tiền dòng. Đối chiếu chính sách giá và quyền thay đổi giá trước khi kết luận lệch tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet có khớp chính sách giá cho sửa giá thì giá nhập vẫn giữ được không?",
+      "Vì sao hai hóa đơn KiotViet ghép cùng sản phẩm nhưng chính sách Getfly làm lệch giá khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-8318",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Công thức tính",
+    "questionVi": "Số tổng giá trị hàng ban đầu của đơn KiotViet có phải bằng tổng hóa đơn nguồn cộng giảm cấp đơn không?",
+    "answerVi": "Dữ liệu chuẩn bị đơn ban đầu có thể dùng cách này, nhưng khi tính lại đơn Getfly tổng giá trị hàng ban đầu được ghi lại bằng tổng số lượng × đơn giá sau bước xác định giá của từng dòng, chưa trừ giảm. Không dùng tổng hóa đơn nguồn cộng giảm toàn đơn làm công thức cuối; nếu cần đối soát, xem từng dòng và các khoản giảm riêng.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet tổng trước chiết khấu trên đơn Getfly dựa vào tổng nguồn hay cộng dòng?",
+      "Chỉ tiêu giá trị hàng gốc của đơn KiotViet được tính lại theo đơn giá nào?"
+    ]
+  },
+  {
+    "id": "vi-8319",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "KiotViet tích hợp có tính điểm thưởng cho hóa đơn ngay khi chuẩn bị dòng hàng không?",
+    "answerVi": "Luồng lập đơn dùng phép tính điểm theo chính sách Getfly khi chính sách điểm được áp dụng. Quy tắc lấy mức điểm dựa trên sản phẩm, số lượng, thành tiền dòng, tiền giảm và khách liên kết, khác việc sao điểm thưởng nguồn. Điểm tính trên dòng chỉ là dữ liệu chuẩn bị; không coi là điểm đã cộng vào hồ sơ cho đến khi kiểm tra nghiệp vụ phát thưởng thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet đưa điểm thưởng nguồn sang Getfly hay tính lại theo chính sách CRM?",
+      "Đơn KiotViet có chỉ tiêu điểm thưởng trên dòng có chắc khách được cộng điểm không?"
+    ]
+  },
+  {
+    "id": "vi-8320",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet thiếu trạng thái vận đơn khác gì với trạng thái vận đơn trả về chuỗi rỗng?",
+    "answerVi": "Trong phép lọc đang áp dụng nhiều trạng thái, dữ liệu thiếu hẳn hoặc giá trị null được xử lý như nhóm Không có trạng thái vận đơn. Chuỗi rỗng không mặc nhiên là null; với bản kiểm tra cục bộ chạy phép so sánh cục bộ, chọn Không có trạng thái cùng Chưa giao vẫn loại chuỗi rỗng. Đây là kết quả kiểm tra riêng điều kiện lọc, chưa chạy xuyên suốt môi trường Getfly thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet vận đơn có ô trạng thái trống có luôn giống Không có trạng thái không?",
+      "Trạng thái KiotViet null và rỗng có cùng qua bộ lọc nhiều trạng thái không?"
+    ]
+  },
+  {
+    "id": "vi-8321",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet gửi trạng thái vận đơn dạng số và dạng chữ số thì có bị lọc khác nhau không?",
+    "answerVi": "Ở điều kiện lọc đã rà, lựa chọn trạng thái trên giao diện lưu dưới dạng văn bản. Phép đối chiếu cục bộ trong kiểm tra cục bộ cho thấy số 1 và chuỗi '1' đều qua danh sách chứa trạng thái 1; trạng thái ngoài danh sách bị loại nếu bộ lọc đang chạy. Không suy ra mọi dữ liệu sai cấu trúc đều được quy đổi hay hệ thống nguồn luôn gửi đúng.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet trạng thái Chưa giao dạng 1 số hoặc chữ số có cùng kết quả không?",
+      "Vận đơn KiotViet có giá trị trạng thái ngoài danh sách chọn thì có tạo đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8322",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "Thay đổi bộ lọc vận đơn KiotViet sau khi đã bấm Đồng bộ ngay có thể ảnh hưởng hóa đơn đang chờ không?",
+    "answerVi": "Có thể. Khi lấy hóa đơn theo khoảng ngày, bước đầu chỉ ghi dữ liệu từng hóa đơn để xử lý sau. Tại lúc xử lý hóa đơn thường mới đọc bộ lọc được lưu của gian hàng. Thay đổi bộ lọc trong khi còn dữ liệu chờ có thể làm kết quả khác lúc bấm đồng bộ. Hóa đơn hủy vẫn đi theo nhánh riêng; đối chiếu thời điểm đổi cấu hình và mã thực tế.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đang đồng bộ KiotViet rồi thay trạng thái giao hàng được phép thì bản ghi chưa xử lý dùng cấu hình nào?",
+      "KiotViet khóa bộ lọc ngay lúc bấm đồng bộ hay đọc lại lúc tạo đơn?"
+    ]
+  },
+  {
+    "id": "vi-8323",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet lấy đơn một ngày có phải chính nút Đồng bộ ngay theo khoảng ngày đang có trên giao diện không?",
+    "answerVi": "Không nên đồng nhất. Giao diện hiện dùng gian hàng, ngày bắt đầu và ngày kết thúc để xếp xử lý theo khoảng ngày mua. Bản đã đọc còn có nhánh lấy riêng một ngày theo ngày tạo ở phía xử lý, chỉ yêu cầu một lượt dữ liệu tối đa 100 hóa đơn; chưa có bằng chứng đây là chức năng hiện ra trên giao diện hiện tại. Không áp giới hạn của nhánh riêng cho nút Đồng bộ ngay.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly hiện có hai cách kéo hóa đơn KiotViet theo một ngày và theo khoảng ngày giống nhau không?",
+      "Giới hạn 100 hóa đơn khi lấy riêng theo ngày tạo có phải giới hạn nút Đồng bộ ngay KiotViet không?"
+    ]
+  },
+  {
+    "id": "vi-8324",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhánh KiotViet lấy riêng hóa đơn theo ngày tạo có mang đúng khoản thanh toán giống Đồng bộ ngay không?",
+    "answerVi": "Không nên áp dụng quy tắc giống nhau. Nhánh xử lý lấy riêng một ngày đã đọc chuẩn bị sản phẩm, khách và đơn nhưng không đưa danh sách khoản thanh toán sang bước ghi tiền của đơn; cũng không có nhánh lọc vận đơn và hủy hóa đơn như xử lý theo khoảng ngày. Không xác nhận người dùng có thể gọi nhánh này qua giao diện hiện tại. Đối soát trước hết bằng mã đơn và khoản tiền đã ghi.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet lấy một ngày theo ngày tạo có lưu tiền như lấy khoảng ngày mua không?",
+      "Cách lấy đơn một ngày cũ của KiotViet có dùng cùng bộ lọc và xử lý hủy với Đồng bộ ngay không?"
+    ]
+  },
+  {
+    "id": "vi-8325",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Trạng thái",
+    "questionVi": "Số thành công của nhánh lấy riêng một ngày KiotViet có chắc bằng số đơn mới đã sinh?",
+    "answerVi": "Không. Nhánh lấy riêng ngày tạo có thể đếm cả hóa đơn trả về đơn có sẵn; kết quả lỗi giảm dòng được trả về bình thường cũng có thể được xếp vào số lượt thành công thay vì lỗi phát sinh. Chưa xác minh nhánh này hiện có trên giao diện. Với bất kỳ báo cáo lấy đơn nào, không suy ra số đơn mới từ tổng lượt được xử lý; kiểm từng mã và khoản tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "nghiệp vụ tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo số thành công lấy đơn một ngày KiotViet nhưng ít đơn mới hơn có thể vì sao?",
+      "Đếm xử lý thành công nhánh KiotViet ngày tạo có bao gồm đơn đã tồn tại không?"
+    ]
+  },
+  {
+    "id": "vi-8326",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon báo đã kết nối nhưng có chắc kiểm tra được hóa đơn vừa bán không?",
+    "answerVi": "Không. Khi kết nối, thông tin bắt buộc và phép kiểm tra kết nối phải hợp lệ trước khi lưu trạng thái. Đồng bộ hóa đơn theo lịch riêng; trạng thái kết nối không chứng minh hóa đơn đã lấy, tạo đơn, duyệt hoặc thanh toán ở Getfly.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "kết nối",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Kết nối Salon thành công có phải mọi hóa đơn đã được kiểm tra?",
+      "Salon đã bật tích hợp mà chưa thấy hóa đơn có thể tách bước kiểm tra nào?"
+    ]
+  },
+  {
+    "id": "vi-8327",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "KiotViet Salon có lấy dữ liệu theo ngày thanh toán hay ngày mua hóa đơn?",
+    "answerVi": "Luồng lấy hóa đơn giới hạn cả đầu và cuối khoảng lấy theo cùng ngày mua được chọn, mặc định ngày hệ thống. Ngày đơn CRM lại lấy ngày tạo hóa đơn nguồn, bỏ phần giờ. Hai mốc không nhất thiết giống nhau; khi đối soát ngày hãy kiểm tra đúng mã hóa đơn và cả ngày mua, ngày tạo.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "ngày mua",
+      "ngày tạo",
+      "lịch"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon lọc hóa đơn ngày mua nhưng ngày đơn CRM có thể khác không?",
+      "Lịch đồng bộ Salon dùng ngày nào để chọn hóa đơn và ghi ngày đơn?"
+    ]
+  },
+  {
+    "id": "vi-8328",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Lấy hóa đơn KiotViet Salon được 50 rồi lỗi trang tiếp theo có nhập được phần đầu không?",
+    "answerVi": "Luồng lấy các trang gom dữ liệu đã nhận, nếu trang tiếp theo trả rỗng thì không tiếp tục lấy các trang còn lại; phần đã gom vẫn có thể được đưa vào xử lý. Không có căn cứ cam kết tự lấy bù từ trang lỗi. Lập danh sách mã có/thiếu để hỗ trợ đối soát, thay vì gửi lại toàn bộ.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "phân trang",
+      "thành công một phần"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỗi trang thứ hai khi kéo hóa đơn Salon ảnh hưởng những hóa đơn nào?",
+      "Có thể nhập một phần lô Salon nếu trang sau không lấy được không?"
+    ]
+  },
+  {
+    "id": "vi-8329",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "KiotViet Salon có nút tự nhập lại hóa đơn lịch sử trên màn hình không?",
+    "answerVi": "Màn cấu hình đã rà không có nút nhập ngày quá khứ. Luồng lấy dữ liệu có khả năng chọn một ngày cụ thể nhưng lịch thường lấy ngày hiện tại; chưa xác nhận có thao tác người dùng được hỗ trợ hoặc tự bù lịch sử sau sự cố. Yêu cầu hỗ trợ kiểm tra đúng giai đoạn và mã hóa đơn thiếu.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "lịch sử",
+      "khôi phục"
+    ],
+    "alternativeQuestionsVi": [
+      "Bỏ lỡ lần đồng bộ Salon hôm qua thì có tự lấy lại hôm qua?",
+      "Người dùng có thể bấm tải hóa đơn KiotViet Salon theo ngày cũ không?"
+    ]
+  },
+  {
+    "id": "vi-8330",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tại sao hóa đơn KiotViet Salon đã hủy không tự làm đơn Getfly hủy?",
+    "answerVi": "Luồng lấy nguồn áp dụng điều kiện trạng thái hóa đơn cố định, không phải đồng bộ toàn bộ trạng thái. Ở bước tạo, mã đã tồn tại bị bỏ qua, không có nhánh cập nhật hủy, trả hàng hoặc hoàn tiền theo thay đổi hóa đơn nguồn. Kiểm tra trạng thái đơn, chứng từ kho và thanh toán CRM riêng; không tự hủy nếu chưa đối soát.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "hủy hóa đơn",
+      "trả hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon sửa hóa đơn thành hủy thì CRM có tự hoàn tiền không?",
+      "Hủy hoặc trả hóa đơn Salon có đồng bộ trạng thái đơn cũ không?"
+    ]
+  },
+  {
+    "id": "vi-8331",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Cài đặt",
+    "questionVi": "Màn KiotViet Salon không có bộ lọc trạng thái vận chuyển thì có thể còn điều kiện lọc nào phía hệ thống không?",
+    "answerVi": "Có. Luồng lấy dữ liệu dùng một điều kiện trạng thái hóa đơn, luồng xử lý còn đọc cấu hình trạng thái nếu có; màn Salon hiện không hiển thị bộ chọn và nút cập nhật. Không coi việc ẩn giao diện là chắc chắn không còn lọc. Hỗ trợ cần kiểm tra cấu hình và trạng thái từng hóa đơn thất lạc.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "trạng thái",
+      "lọc"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn bộ lọc trạng thái Salon có đồng nghĩa tắt mọi điều kiện lọc không?",
+      "Salon không thấy lọc giao hàng mà một số trạng thái không được nhập vì sao?"
+    ]
+  },
+  {
+    "id": "vi-8332",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu dữ liệu Salon thiếu trạng thái hóa đơn thì có được nhập không?",
+    "answerVi": "Ở bước xử lý, nếu có danh sách trạng thái được thiết lập, hóa đơn thiếu trạng thái được xét như giá trị 0; không nằm trong danh sách thì bị bỏ qua. Nếu không có danh sách áp dụng thì không xét điều kiện này. Đây là kiểm tra trên yêu cầu đã nhận, chưa khẳng định nguồn gửi mọi hóa đơn thiếu trạng thái.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "trạng thái",
+      "ngoại lệ"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon thiếu trường trạng thái có bị loại khi lọc không?",
+      "Hóa đơn Salon không có trạng thái mà vẫn chưa về Getfly thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8333",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon nhận một yêu cầu không hợp lệ thì lần sau có tự xử lý lại yêu cầu đó không?",
+    "answerVi": "Mỗi yêu cầu xử lý trả kết quả bình thường, kể cả bị loại vì trạng thái hoặc trùng mã, được đánh dấu đã qua lượt xử lý. Lượt thông thường chỉ lấy yêu cầu chưa xử lý; không xác nhận cơ chế tự chạy lại yêu cầu đã bị loại. Hãy đối soát mã, điều kiện lọc và nguyên nhân trước khi yêu cầu hỗ trợ xử lý lại.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "retry",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Yêu cầu Salon bị bỏ qua lần trước có tự quay lại lượt tiếp theo không?",
+      "Sửa bộ lọc sau khi Salon đã xét hóa đơn có làm yêu cầu cũ tự chạy lại?"
+    ]
+  },
+  {
+    "id": "vi-8334",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Dữ liệu Salon đã qua xử lý nhưng đơn không tồn tại có chắc lỗi hiển thị số lượng không?",
+    "answerVi": "Nhãn kết quả của lượt không đủ để chứng minh đã tạo đơn; phân tích có trường hợp kết quả trả về là thông tin trùng mã hay từ chối trạng thái nhưng nhãn vẫn có thể bị ghi nhận là thành công. Cần tìm chính xác mã đơn trên CRM, đối chiếu trạng thái và giá trị; nếu thiếu, hỗ trợ kiểm tra kết quả chi tiết. Chưa tái hiện lỗi nhãn trên môi trường vận hành.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "kết quả",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo xử lý Salon thành công mà không có đơn nghĩa là gì?",
+      "Có thể dùng cờ thành công để thay cho số đơn thực tế được tạo từ Salon không?"
+    ]
+  },
+  {
+    "id": "vi-8335",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khi mã khách Salon chưa trùng, email và điện thoại trùng hai khách Getfly khác nhau thì ưu tiên khách nào?",
+    "answerVi": "Luồng thử email hồ sơ trước, sau đó kiểm tra điện thoại hồ sơ đã chuẩn hóa. Nếu cả hai khớp, kết quả theo điện thoại được ưu tiên. Mã khách khớp hiện hữu thì dùng mã trước mọi bước email/điện thoại. Không tự gộp hai hồ sơ; kiểm tra đúng khách liên kết với đơn.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "khách hàng",
+      "chống trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách Salon trùng email A nhưng điện thoại B thì Getfly lấy khách A hay B?",
+      "Thứ tự chống trùng mã, email và số điện thoại của khách KiotViet Salon là gì?"
+    ]
+  },
+  {
+    "id": "vi-8336",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Khách Salon khác mã nhưng trùng điện thoại Getfly có cập nhật mã và địa chỉ của hồ sơ cũ không?",
+    "answerVi": "Nếu không khớp mã nhưng khớp email hoặc điện thoại, luồng dùng hồ sơ đó và bổ sung các trường rỗng. Không thay địa chỉ hay mã đã có bằng thông tin mới; không lập thêm liên hệ tại nhánh này. Đơn dùng thông tin hồ sơ được chọn. Khi đối soát thay đổi, so mã CRM và mã Salon riêng.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "khách hàng",
+      "ghi đè"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon khách khác mã nhưng cùng email có tạo thêm hồ sơ không?",
+      "Khách Salon trùng điện thoại mà thiếu địa chỉ CRM có được bổ sung không?"
+    ]
+  },
+  {
+    "id": "vi-8337",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet Salon đối chiếu điện thoại tự chuẩn hóa hay so y nguyên chuỗi số?",
+    "answerVi": "Trong nhánh không khớp mã, điện thoại nguồn được chuẩn hóa theo cách xử lý số điện thoại của Getfly trước khi tìm trên trường điện thoại hồ sơ khách. Email không thấy bước chuẩn hóa riêng tại nhánh Salon. Chưa xác nhận mọi dạng số quốc tế hoặc trùng qua trường liên hệ phụ đều ghép được.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "khách hàng",
+      "điện thoại"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập hóa đơn Salon có dùng số điện thoại chuẩn hóa để tìm khách?",
+      "Email Salon có qua cùng quy tắc chuẩn hóa như số điện thoại không?"
+    ]
+  },
+  {
+    "id": "vi-8338",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Hóa đơn KiotViet Salon không có mã tham chiếu khách hàng có thể tạo đơn không gắn khách không?",
+    "answerVi": "Có nhánh xử lý không tìm khách nếu hóa đơn không có tham chiếu khách; dữ liệu khách và liên hệ trên đơn được để trống, quy tắc tạo đơn của nguồn này không bắt buộc khách như một số luồng nhập khác. Đơn vẫn phải có ngày và dòng hàng hợp lệ. Khi có đơn không gắn khách, kiểm tra hóa đơn nguồn trước khi tạo hồ sơ mới.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "khách hàng",
+      "đơn hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon bán cho khách lẻ không có khách hàng thì đơn CRM có được tạo?",
+      "Đơn Salon không gắn hồ sơ khách và liên hệ xảy ra khi nào?"
+    ]
+  },
+  {
+    "id": "vi-8339",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon đã đạt giới hạn số khách hàng Getfly có thể vẫn nhập đơn được không?",
+    "answerVi": "Nếu đang tạo khách mà gặp giới hạn số khách, luồng xử lý bắt riêng tình huống đó và không trả hồ sơ khách cho đơn. Bước tạo đơn vẫn tiếp tục nếu đáp ứng các kiểm tra còn lại. Có thể có đơn không gắn khách; kiểm tra giới hạn gói, mã đơn và hồ sơ thay vì kết luận toàn bộ lô không nhập.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "hạn mức",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Getfly hết hạn mức khách khi nhập Salon có dừng đơn luôn không?",
+      "Salon thiếu khách liên kết do vượt giới hạn hồ sơ thì kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8340",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "KiotViet Salon có tự gán người phụ trách đơn theo nhân viên đã làm dịch vụ không?",
+    "answerVi": "Luồng nhập không ánh xạ nhân viên Salon sang người phụ trách CRM; giá trị mặc định được truyền là không có người phụ trách, kể cả khi lập thông tin khách. Không kết luận nhân viên Salon được tính doanh thu/KPI cá nhân. Kiểm tra người phụ trách thực tế trên đơn và hồ sơ CRM, sau đó đối chiếu cấu hình báo cáo.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "người phụ trách",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon nhân viên A phục vụ khách có mặc định là người phụ trách đơn Getfly không?",
+      "Vì sao đơn từ Salon không có nhân viên chịu trách nhiệm trong CRM?"
+    ]
+  },
+  {
+    "id": "vi-8341",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Salon gửi giá mới của mặt hàng có sẵn thì giá niêm yết CRM bị sửa theo hóa đơn không?",
+    "answerVi": "Nhánh tìm theo mã sản phẩm dùng hồ sơ đã tồn tại, không có bước sửa giá niêm yết của hồ sơ ấy. Giá dòng hóa đơn được đưa vào chi tiết đơn; bước tính giá Getfly có thể áp dụng chính sách giá phù hợp. Phân biệt giá danh mục, giá dòng và giá thực đã tính.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "sản phẩm",
+      "giá"
+    ],
+    "alternativeQuestionsVi": [
+      "Giá dịch vụ thay đổi trên Salon thì Getfly có tự cập nhật giá danh mục?",
+      "Một hóa đơn Salon giá khác giá sản phẩm CRM có sửa giá bán mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-8342",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet Salon có tự nhận biết dòng là dịch vụ không quản lý kho hay hàng hóa không?",
+    "answerVi": "Nhánh tạo sản phẩm Salon chỉ chuyển mã, tên và giá từ dòng hóa đơn, không ánh xạ trực tiếp cờ phân loại dịch vụ. Với mã có sẵn, dùng sản phẩm hiện hữu; việc quản lý kho phụ thuộc loại sản phẩm trên Getfly. Đối soát phân loại sản phẩm trước khi kết luận đơn chỉ gồm dịch vụ.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "dịch vụ",
+      "kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Dòng chăm sóc tóc trên Salon có tự thành dịch vụ không qua kho trong CRM không?",
+      "Salon phân biệt hàng hóa và dịch vụ theo loại nào khi nhập Getfly?"
+    ]
+  },
+  {
+    "id": "vi-8343",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet Salon có chuyển số lượng quy đổi đơn vị hay biến thể từ hóa đơn sang CRM không?",
+    "answerVi": "Luồng chuyển dòng lấy số lượng, giá và mã sản phẩm, không thấy ánh xạ riêng hệ số quy đổi hoặc lựa chọn biến thể; Getfly vẫn kiểm tra biến thể theo cấu hình sản phẩm. Không coi số lượng nhập là số lượng tồn quy đổi đúng nếu đơn vị nguồn và CRM khác nhau. Đối chiếu cấu hình mã, biến thể, đơn vị trước.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "đơn vị tính",
+      "biến thể"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn Salon có gói dịch vụ hoặc biến thể liệu CRM tự quy đổi số lượng không?",
+      "Đổi đơn vị bán ở Salon có tự chuyển hệ số quy đổi vào CRM không?"
+    ]
+  },
+  {
+    "id": "vi-8344",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon nhập hóa đơn không có dòng chi tiết hoặc số lượng bằng 0 thì sao?",
+    "answerVi": "Bước tạo đơn CRM yêu cầu ngày đơn và danh sách dòng chi tiết; số lượng của dòng hợp lệ phải lớn hơn 0, giá không âm. Dòng thiếu số lượng được chuẩn bị như 0; không thể coi đó là hóa đơn đạt điều kiện tạo đơn. Nếu đã có sản phẩm được tạo trước, chúng có thể tồn tại độc lập.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "kiểm tra",
+      "số lượng"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon bán dòng số lượng 0 có được nhập thành đơn không?",
+      "Hóa đơn Salon thiếu chi tiết sản phẩm hoặc ngày tạo sẽ bị kiểm tra ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-8345",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet Salon gửi chiết khấu âm trên dòng hàng thì có cộng thêm vào giá không?",
+    "answerVi": "Không theo công thức chuyển dòng được rà. Dòng khởi tạo giảm tiền và tỷ lệ bằng 0; chỉ tính giảm khi giá trị nguồn dương. Do đó giá trị âm không được tự quy thành phụ thu. Bước tính chi tiết Getfly còn có thể áp dụng chính sách giá. Cần đối chiếu nếu tổng nguồn đã cộng phụ thu kiểu này.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "chiết khấu",
+      "phụ phí"
+    ],
+    "alternativeQuestionsVi": [
+      "Giảm giá âm ở một dịch vụ Salon có được Getfly tính là tăng giá không?",
+      "Dòng hóa đơn Salon ghi chiết khấu âm thì tiền giảm được nhận thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8346",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet Salon giảm 100% một dòng thì làm đơn không được tạo hay thành tiền bằng 0?",
+    "answerVi": "Bước chuyển dòng chỉ loại tỷ lệ lớn hơn 100%; nếu giá dương, số lượng hợp lệ và tỷ lệ đúng 100% thì dòng sau giảm có thành tiền 0. Ví dụ 2 × 100.000, giảm 100.000 mỗi chiếc -> 0. Vẫn còn các kiểm tra đơn và chính sách giá Getfly; không khẳng định toàn bộ đơn được tạo nếu điều kiện khác không đạt.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "chiết khấu",
+      "0 đồng"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon miễn phí hoàn toàn một dịch vụ có vượt kiểm tra chiết khấu không?",
+      "Dòng Salon giảm đúng một trăm phần trăm có giá thực bằng bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-8347",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Công thức tính",
+    "questionVi": "Tại sao giá trị thực đơn KiotViet Salon khác tổng hóa đơn dù cùng đơn giá gốc?",
+    "answerVi": "Đơn CRM không bật bỏ qua tính tiền chung. Sau khi nhận, Getfly tính lại chi tiết theo số lượng, giá, thuế và giảm; chính sách giá khớp có thể đổi đơn giá/giảm nếu không cho sửa. Tiền, phần trăm, số lượng còn được làm tròn theo cấu hình. So từng dòng, giảm cấp đơn và giá trị thực, không chỉ tổng nguồn.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "tổng tiền",
+      "chính sách giá"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon tổng 180.000 nhưng Getfly ra số khác dù cùng hóa đơn phải rà gì?",
+      "KiotViet Salon có bắt buộc giữ tổng tiền nguồn bất kể chính sách giá không?"
+    ]
+  },
+  {
+    "id": "vi-8348",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet Salon làm tròn tiền giảm dòng, phần trăm và giá trị thực đơn theo thứ tự nào?",
+    "answerVi": "Tại bước tính chung Getfly, số lượng, đơn giá, phần trăm giảm được làm tròn theo cài đặt riêng. Giá trị dòng trước giảm = số lượng × đơn giá; nếu tỷ lệ giảm dương, tiền giảm được tính lại từ tỷ lệ × giá trị dòng rồi làm tròn. Cộng các dòng, tính các phí/thuế/giảm cấp đơn, sau đó giá trị thực đơn còn làm tròn số nguyên. Ví dụ giá 100,335 làm tròn tiền 2 chữ số là 100,34; giá trị thực cuối với dòng đơn giản và không khoản khác là 100.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "làm tròn",
+      "tiền"
+    ],
+    "alternativeQuestionsVi": [
+      "Lệch vài đồng do làm tròn Salon và Getfly thì kiểm tra cấu hình nào?",
+      "Salon giảm phần trăm lẻ có được giữ nguyên tiền giảm nguồn khi tính lại không?"
+    ]
+  },
+  {
+    "id": "vi-8349",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Công thức tính",
+    "questionVi": "KiotViet Salon có lấy thuế, phí vận chuyển và điểm thưởng nguồn vào đơn CRM không?",
+    "answerVi": "Nhánh chuyển đơn Salon không thấy chuyển riêng thuế, phí vận chuyển, phí dịch vụ hay số dư điểm trên hóa đơn nguồn. Các khoản đã gộp trong tổng nguồn có thể không xuất hiện thành thành phần riêng khi Getfly tính lại tổng. Điểm CRM có quy tắc riêng; đối chiếu từng thành phần và không nhập bổ sung theo suy đoán.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "thuế",
+      "phí",
+      "điểm thưởng"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon có phụ phí trong tổng tiền nhưng Getfly không hiện phụ phí thì sao?",
+      "Điểm thưởng hoặc VAT trên hóa đơn Salon có được ánh xạ trực tiếp không?"
+    ]
+  },
+  {
+    "id": "vi-8350",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Trạng thái",
+    "questionVi": "Hóa đơn Salon đã hoàn tất thì đơn nhập vào Getfly có tự ở trạng thái Đã duyệt không?",
+    "answerVi": "Đơn ban đầu tạo theo trạng thái Chờ duyệt. Nhánh Salon không ép trạng thái duyệt; bộ xử lý chung tiếp theo có thể tự duyệt khi quy trình duyệt đơn không bật. Nếu quy trình duyệt đang bật, đơn không mặc định tự duyệt. Đối chiếu trạng thái cuối theo cấu hình Getfly, không bê trạng thái Salon sang.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "duyệt đơn",
+      "trạng thái"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon đã tính tiền nhưng đơn CRM Chờ duyệt có đúng không?",
+      "Khi nào đơn nhập KiotViet Salon được duyệt tự động?"
+    ]
+  },
+  {
+    "id": "vi-8351",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Trạng thái",
+    "questionVi": "KiotViet Salon nhập đơn toàn dịch vụ thì sau duyệt có thể thành Hoàn thành mà không có phiếu xuất không?",
+    "answerVi": "Bước duyệt chung xét trạng thái theo kho: nếu phân hệ kho bật, tổng số lượng hàng không phải dịch vụ bằng tổng số lượng kho thực ghi nhận thì có thể thành Hoàn thành; đơn chỉ có dịch vụ có thể đạt 0 = 0. Nếu kho không bật, nhánh kiểm tra kho không trả hoàn thành. Đối chiếu phân loại dịch vụ CRM và trạng thái thực, không hiểu Hoàn thành là đã thu tiền.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "dịch vụ",
+      "trạng thái",
+      "kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon bán toàn dịch vụ có thể duyệt xong ra hoàn thành dù chưa thu tiền không?",
+      "Hóa đơn Salon không có hàng quản lý kho vì sao có trạng thái hoàn thành sau duyệt?"
+    ]
+  },
+  {
+    "id": "vi-8352",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn KiotViet Salon đã tạo có tự sinh phiếu xuất kho như đơn POS Getfly không?",
+    "answerVi": "Không áp dụng mặc định cơ chế POS. Luồng Salon tạo đơn bán thông thường, không chuyển kho bán từ hóa đơn; nhánh tạo phiếu xuất ngay khi tạo đơn chỉ thực hiện cho đơn bán lẻ POS có kho. Phiếu xuất theo xử lý kho hoặc AutoFly riêng vẫn phải kiểm tra. Không kết luận tồn giảm chỉ vì đơn Salon xuất hiện.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "phiếu xuất",
+      "kho"
+    ],
+    "alternativeQuestionsVi": [
+      "Hóa đơn Salon có tự trừ tồn CRM ngay như bán lẻ POS không?",
+      "Nhận đơn Salon mà chưa có phiếu xuất thì phải đối chiếu nghiệp vụ kho nào?"
+    ]
+  },
+  {
+    "id": "vi-8353",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Salon đã thu tiền mặt và chuyển khoản thì Getfly có tự ghi hai giao dịch thanh toán không?",
+    "answerVi": "Trong luồng tạo đơn Salon đã rà không ánh xạ dữ liệu thanh toán, phương thức, số tiền đã trả hoặc danh sách thanh toán. Hai nhánh thanh toán tự động chung đòi hỏi thông tin thanh toán tương ứng, và nhánh POS không áp dụng cho đơn Salon. Ngay cả hóa đơn nguồn đã trả đủ vẫn cần đối chiếu lịch sử thanh toán CRM; không nhập thêm khoản thu trước khi kiểm tra.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "thanh toán",
+      "phương thức"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon thanh toán nhiều phương thức có tách thành các khoản trả trên Getfly không?",
+      "KiotViet Salon có đồng bộ tiền thực thu của hóa đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8354",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn đã thanh toán bên KiotViet Salon có tự sinh phiếu thu trong quỹ Getfly không?",
+    "answerVi": "Nhánh nhập Salon không cung cấp dữ liệu phiếu thu hoặc khoản thanh toán POS. Vì vậy không có căn cứ cho rằng nhập đơn sẽ tạo phiếu thu từ tiền Salon. Kiểm tra lịch sử thanh toán đơn và danh sách phiếu thu riêng; AutoFly hoặc xử lý khác có thể tạo chứng từ độc lập. Đối soát trước khi ghi nhận lần nữa.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "phiếu thu",
+      "quỹ"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet Salon đã thu tiền nhưng quỹ CRM chưa thấy phiếu là lỗi đồng bộ đơn không?",
+      "Tạo đơn Salon có trực tiếp tăng tồn quỹ bằng tổng hóa đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8355",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đơn Salon đã duyệt nhưng chưa có bản ghi thanh toán CRM thì công nợ khách xử lý thế nào?",
+    "answerVi": "Nếu duyệt đơn thành công và có hồ sơ khách, luồng chung khởi tạo công nợ nếu thiếu và tính lại công nợ theo nghiệp vụ duyệt đơn; không dùng trạng thái đã thanh toán bên Salon làm bằng chứng giảm nợ. Kiểm tra giá trị thực, lịch sử thanh toán và công nợ của khách trên CRM trước khi ghi bổ sung.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "công nợ",
+      "duyệt đơn"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon đã trả tiền mà Getfly có công nợ sau duyệt phải kiểm tra gì?",
+      "Duyệt đơn từ Salon có kích hoạt tính lại công nợ khách không?"
+    ]
+  },
+  {
+    "id": "vi-8356",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nếu nhập đơn KiotViet Salon có chính sách điểm thưởng trên Getfly thì có tính điểm không?",
+    "answerVi": "Bước tạo đơn không tắt quy tắc điểm của CRM; khi xử lý dòng, Getfly tính điểm thưởng hoặc tiền thưởng theo sản phẩm, số lượng, giá trị dòng, giảm và khách được chọn. Đây là khoản tính dự kiến trên đơn, không phải sao chép điểm Salon hoặc xác nhận đã cộng điểm vào hồ sơ. Cần kiểm tra chính sách và trạng thái thanh toán để đối soát điểm thực tế.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "điểm thưởng",
+      "tích điểm"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon có chương trình điểm riêng thì Getfly lấy điểm nguồn hay tính quy tắc của mình?",
+      "Dòng đơn Salon có thể có điểm thưởng CRM dù không chuyển điểm từ Salon không?"
+    ]
+  },
+  {
+    "id": "vi-8357",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "AutoFly có thể chạy khi tạo đơn hoặc duyệt đơn từ KiotViet Salon không?",
+    "answerVi": "Có đường sự kiện chung khi đơn bán được tạo và khi được duyệt thành công. Luồng Salon không tắt tự động hóa khi tạo đơn. Một AutoFly phù hợp có thể được kích hoạt ở từng sự kiện, nhưng còn điều kiện, cấu hình và kết quả thực thi riêng. Đối soát lịch sử AutoFly thay vì suy đoán mọi thông báo đã gửi.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "AutoFly",
+      "sự kiện"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo đơn Salon có khả năng chạy workflow Đơn hàng mới hay Duyệt đơn không?",
+      "AutoFly có tự động bỏ qua đơn phát sinh từ tích hợp Salon không?"
+    ]
+  },
+  {
+    "id": "vi-8358",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Vì sao tổng doanh thu hồ sơ khách tăng khi đơn KiotViet Salon mới được tạo nhưng chưa thu tiền?",
+    "answerVi": "Sự kiện tạo đơn có khách kích hoạt tính lại số đơn và tổng giá trị thực các đơn bán hợp lệ. Tổng doanh thu hồ sơ khách cộng các đơn Chờ duyệt, Đã duyệt, Đang giao và Hoàn thành còn hiệu lực theo phạm vi của phép tính; không phải tổng tiền thực thu. Nhánh không có khách không có tác động thống kê này. Thống kê có thể cập nhật sau xử lý nền.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "doanh thu",
+      "thống kê khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Khách Salon có tổng doanh thu tăng mà lịch sử thanh toán vẫn trống vì sao?",
+      "Đơn Salon chờ duyệt có góp vào tổng giá trị đơn bán của hồ sơ khách không?"
+    ]
+  },
+  {
+    "id": "vi-8359",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Tự động hóa",
+    "questionVi": "Ngày hoạt động cuối của khách Salon ghi ngày hóa đơn hay ngày Getfly xử lý?",
+    "answerVi": "Khi tạo đơn có khách, luồng chung cập nhật hoạt động gần nhất theo ngày hệ thống xử lý và ghi nhận mã đơn; không lấy nguyên thời gian giao dịch Salon làm ngày hoạt động. Đơn nhập muộn có thể làm ngày hoạt động và ngày đơn khác nhau. Kiểm tra lịch sử chăm sóc và ngày đơn riêng.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "lịch sử chăm sóc",
+      "ngày"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon nhập hóa đơn cũ có làm ngày hoạt động gần đây trên hồ sơ khách là hôm nay không?",
+      "Ngày đơn Salon và ngày hoạt động mới của khách Getfly vì sao lệch nhau?"
+    ]
+  },
+  {
+    "id": "vi-8360",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon tạo sản phẩm rồi lỗi giảm giá dòng tiếp theo thì sản phẩm đã tạo có mất không?",
+    "answerVi": "Không có căn cứ hoàn tác toàn bộ hóa đơn. Sản phẩm chưa có được tạo theo từng dòng trước khi tạo khách và đơn; nếu dòng sau không đạt điều kiện, các sản phẩm ở dòng trước đã lưu có thể còn lại, đơn chưa tạo. Đối soát danh mục theo từng mã, không xóa hàng loạt sản phẩm đã tạo.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "thành công một phần",
+      "sản phẩm"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon báo lỗi chiết khấu dòng cuối nhưng danh mục có sản phẩm mới vì sao?",
+      "Hóa đơn Salon lỗi giữa chừng có tạo một phần sản phẩm trước không?"
+    ]
+  },
+  {
+    "id": "vi-8361",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon tạo khách và sản phẩm xong nhưng tạo đơn thất bại có tự hoàn tác hồ sơ không?",
+    "answerVi": "Nhánh tạo loại khách, sản phẩm, khách và đơn được lưu ở các bước riêng. Nếu tạo đơn lỗi sau các bước trước, không thấy cơ chế hoàn tác toàn bộ khách/sản phẩm đã lưu. Khi xử lý lại, mã sản phẩm/khách đã lưu có thể được dùng lại. Không mặc định chạy lại an toàn cho mọi yêu cầu, nhất là đơn đã tồn tại.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "thành công một phần",
+      "rollback"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon đã có khách Getfly nhưng không tìm thấy đơn cùng mã thì đối soát ở đâu?",
+      "Dữ liệu khách và sản phẩm Salon đã nhập có bị rollback nếu CRM không lập đơn?"
+    ]
+  },
+  {
+    "id": "vi-8362",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet Salon nhập đơn đã có mã nhưng thiếu phiếu thu hoặc dòng hàng thì gửi lại có tự bổ sung không?",
+    "answerVi": "Bước tìm mã đơn diễn ra trước việc lập khách và dòng hàng; mã đã có thì bỏ qua nhánh tạo/cập nhật đơn. Gửi lại mã không phải cơ chế bổ sung phiếu thu, sửa chi tiết hoặc khôi phục hệ quả hậu xử lý. Kiểm tra chứng từ hiện hữu và nhờ hỗ trợ đối soát đúng phần thiếu, không xóa đơn để thử lại.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "khôi phục",
+      "idempotency"
+    ],
+    "alternativeQuestionsVi": [
+      "Chạy lại hóa đơn Salon đã tạo có sửa đơn thiếu chi tiết hoặc khoản thu?",
+      "Salon đồng bộ lại mã hóa đơn cũ có phục hồi công nợ hoặc AutoFly còn thiếu không?"
+    ]
+  },
+  {
+    "id": "vi-8363",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đơn Salon bị thiếu trong một đợt có nên lấy lại cả ngày ngay không?",
+    "answerVi": "Không nên dựa riêng vào tổng lượt. Lần lấy lại ngày có thể nhận lại yêu cầu đã lấy; nhánh tạo kiểm tra mã hiện hữu nhưng điều đó chỉ chứng minh chống trùng tuần tự, không chứng minh mọi lượt đồng thời hoặc hậu xử lý chạy đúng một lần. Đối soát mã đơn, chi tiết, thanh toán, trạng thái và hồ sơ trước; chuyển hỗ trợ xử lý trường hợp thiếu.",
+    "tags": [
+      "KiotViet Salon",
+      "tích hợp",
+      "chống trùng",
+      "khôi phục"
+    ],
+    "alternativeQuestionsVi": [
+      "Lấy lại ngày đồng bộ Salon có bảo đảm an toàn không trùng tuyệt đối không?",
+      "Khôi phục Salon sao cho không tạo trùng khi dữ liệu đã nhập một phần?"
+    ]
+  },
+  {
+    "id": "vi-8364",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Gian hàng KiotViet đang lỗi xác thực thì thao tác ngắt kết nối có chắc hoàn tất không?",
+    "answerVi": "Không. Việc ngắt gian hàng bán lẻ còn cần xử lý việc dừng nhận thông báo với phía KiotViet trước khi lưu trạng thái. Nếu không thể thực hiện do lỗi xác thực, thao tác ngắt có thể không hoàn tất. Nhờ quản trị kiểm tra lại trạng thái và thông báo lỗi; không gửi thông tin xác thực qua chat.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Không đăng nhập được KiotViet thì có chắc nhấn Ngắt kết nối thành công không?",
+      "Ngắt shop KiotViet báo lỗi xác thực thì cần kiểm tra trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-8365",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet báo lỗi khi ngắt kết nối giữa chừng thì các đăng ký thông báo vừa được gỡ có tự khôi phục không?",
+    "answerVi": "Không có căn cứ tự khôi phục toàn bộ. Việc dừng đăng ký với KiotViet và lưu cấu hình Getfly là hai bước riêng, nên nếu có lỗi giữa chừng, trạng thái kết nối và việc nhận thông báo có thể chưa nhất quán. Quản trị cần mở lại cấu hình và kiểm tra danh sách đăng ký của đúng gian hàng trước khi kết nối hoặc bật nhận lại.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet ngắt lỗi giữa lúc gỡ nhận thông báo thì các luồng đồng bộ có còn nguyên không?",
+      "Bấm ngắt shop KiotViet không thành công có cần kiểm tra lại đăng ký nhận đơn và khách không?"
+    ]
+  },
+  {
+    "id": "vi-8366",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "KiotViet kết nối lại gian hàng có tự đăng ký nhận khách và hóa đơn luôn không?",
+    "answerVi": "Việc kiểm tra và lưu kết nối khác việc bật nhận thông báo. Luồng kết nối bán lẻ không tự đăng ký nhận khách/hóa đơn ở bước đó. Sau khi kết nối lại, quản trị cần kiểm tra riêng công tắc nhận khách, công tắc đơn và danh sách đăng ký tương ứng; không chỉ nhìn nhãn Đã kết nối.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet vừa nối lại sao chưa đổ đơn mới tự động?",
+      "Sau khi đổi thông tin kết nối KiotViet có phải kiểm tra lại hai công tắc đồng bộ không?"
+    ]
+  },
+  {
+    "id": "vi-8367",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Cài đặt",
+    "questionVi": "KiotViet có đặt lại bộ lọc vận đơn của gian hàng khi ngắt rồi kết nối lại không?",
+    "answerVi": "Trong nhánh ngắt/kết nối đã rà không có bước xóa bộ lọc vận đơn. Bộ lọc được lưu theo gian hàng và có thao tác lưu riêng, nên không nên giả định kết nối lại đã xóa lựa chọn cũ. Mở đúng gian hàng, kiểm tra lại các trạng thái trước khi đồng bộ.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet ngắt rồi nối cùng gian hàng có phải chọn lại trạng thái vận đơn từ đầu không?",
+      "Kết nối lại KiotViet có mặc định lấy tất cả tình trạng giao hàng không?"
+    ]
+  },
+  {
+    "id": "vi-8368",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao danh sách đăng ký nhận thông báo KiotViet có thể hiện lỗi dù gian hàng vẫn ghi Đã kết nối?",
+    "answerVi": "Nhãn kết nối phản ánh cấu hình đã lưu. Việc đọc danh sách đăng ký cần thực hiện một lượt riêng với nguồn; khi lượt đó lỗi, hệ thống có thể báo không lấy được danh sách. Không coi lỗi đọc danh sách là bằng chứng đã ngắt hoặc không có đăng ký nào. Nhờ quản trị kiểm tra trạng thái và thử mở lại sau khi xử lý lỗi kết nối.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Đã kết nối KiotViet nhưng không xem được danh sách webhook thì có phải chưa đăng ký gì không?",
+      "Mở danh sách nhận thông báo KiotViet bị lỗi thì kiểm trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-8369",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Danh sách đăng ký nhận thông báo một gian hàng KiotViet có giới hạn hiển thị 100 mục đầu không?",
+    "answerVi": "Đường lấy danh sách đã rà đọc từng trang 100 mục và tiếp tục dựa trên tổng nguồn trả về; các mục lặp trong lần đọc được hợp nhất trước khi trả danh sách. Vì vậy 100 là cỡ trang đọc, không phải mức trần hiển thị cố định. Nếu nguồn lỗi hoặc trả dữ liệu thiếu, cần đối chiếu lại thay vì suy ra danh sách đầy đủ.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet nhiều webhook hơn 100 có lấy trang tiếp theo không?",
+      "Danh sách nhận thông báo KiotViet có gộp mục bị lặp trong lúc đọc nhiều trang không?"
+    ]
+  },
+  {
+    "id": "vi-8370",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Tự động hóa",
+    "questionVi": "KiotViet bán lẻ xử lý hàng chờ hóa đơn sau bao lâu và mỗi lượt được bao nhiêu yêu cầu?",
+    "answerVi": "Theo lịch đã rà, bước khởi chạy xử lý dữ liệu bán lẻ được gọi mỗi ba phút và mỗi lượt chọn tối đa 100 yêu cầu chưa xử lý. Một yêu cầu nhận thông báo có thể chứa nhiều hóa đơn, nên không quy đổi thành đúng 100 đơn tạo mới. Đây là lịch lập tác vụ và mức chọn dữ liệu, không phải cam kết hóa đơn xuất hiện trong ba phút.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet xử lý 100 yêu cầu mỗi 3 phút có nghĩa tạo được 100 đơn không?",
+      "Hóa đơn KiotViet đang chờ xử lý thường được đưa vào lịch nào?"
+    ]
+  },
+  {
+    "id": "vi-8371",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Yêu cầu hóa đơn KiotViet bị loại vì bộ lọc, sau khi đổi bộ lọc thì tự được chạy lại không?",
+    "answerVi": "Không mặc định. Yêu cầu trả kết quả bình thường dù không tạo đơn được đánh dấu đã qua lượt xử lý; lượt sau chọn dữ liệu chưa xử lý. Việc đổi bộ lọc không có bước tự đưa lại các yêu cầu đã kết thúc vào hàng chờ. Kiểm tra từng mã hóa đơn và dùng phạm vi Đồng bộ ngay phù hợp khi cần lấy lại, sau khi đối soát tránh trùng và thiếu khoản tiền.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet bị loại do trạng thái giao hàng có tự xử lý lại khi đổi lựa chọn không?",
+      "Thay bộ lọc KiotViet có làm các thông báo đã xử lý trở lại hàng chờ không?"
+    ]
+  },
+  {
+    "id": "vi-8372",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet đang ghi một hóa đơn mà tiến trình bị dừng, yêu cầu đó có được xử lý lại trong lịch sau không?",
+    "answerVi": "Có thể nếu yêu cầu chưa được ghi nhận kết thúc, vì lượt sau chọn dữ liệu chưa xử lý. Nhưng không bảo đảm chạy lại thành công hoặc nối đúng bước dừng: một số sản phẩm, khách, đơn hay khoản tiền có thể đã lưu trước. Đặc biệt, nếu đơn đã tồn tại, lần xử lý tiếp theo có thể bỏ qua hóa đơn thường và không tự bù khoản thiếu.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Lỗi ngắt bước tạo đơn KiotViet có làm yêu cầu tiếp tục xuất hiện trong hàng chờ không?",
+      "Worker KiotViet dừng giữa hóa đơn rồi chạy lại có chắc bổ sung đủ dữ liệu không?"
+    ]
+  },
+  {
+    "id": "vi-8373",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KiotViet đã tắt nhận thông báo thì các hóa đơn từng được tiếp nhận có chắc bị hủy xử lý không?",
+    "answerVi": "Không có căn cứ như vậy. Tắt nhận thông báo xử lý đăng ký và trạng thái cấu hình; chưa thấy bước xóa các yêu cầu đã được tiếp nhận trong thao tác này. Vì xử lý dữ liệu chờ là việc riêng, có thể còn hóa đơn đang đi qua nghiệp vụ. Đối soát thời điểm tắt và mã chứng từ trước khi kết luận hệ thống vẫn nhận dữ liệu mới.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tắt đồng bộ đơn KiotViet có hủy tất cả hóa đơn đang chờ không?",
+      "Sau khi tắt công tắc KiotViet còn đơn vừa được xử lý thì nên kiểm tra thời điểm nào?"
+    ]
+  },
+  {
+    "id": "vi-8374",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chống trùng hóa đơn KiotViet khi nhập lại tuần tự có bảo đảm an toàn khi Đồng bộ ngay trùng thời điểm nhận thông báo không?",
+    "answerVi": "Không đồng nhất. Đồng bộ ngay theo khoảng ngày và nhận thông báo cùng đưa hóa đơn bán lẻ vào quy trình xử lý. Nếu một lần đã có đơn còn hiệu lực thì lần sau thông thường bị bỏ qua, nhưng đối chiếu đơn có sẵn không chứng minh mọi lượt thực hiện đồng thời được gộp thành một lần. Khi nghi trùng hoặc thiếu, kiểm mã và chi nhánh, không nạp cả lô nhiều lần cùng lúc.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet vừa có thông báo hóa đơn vừa bấm Đồng bộ ngay thì chống trùng có chắc không?",
+      "Lượt nhập thủ công KiotViet chồng lượt tự động có bảo đảm đúng một lần không?"
+    ]
+  },
+  {
+    "id": "vi-8375",
+    "moduleNameVi": "KiotViet và đồng bộ hóa đơn",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "KiotViet lấy hóa đơn gặp lỗi mất mạng, máy chủ nguồn lỗi hoặc không thể đọc dữ liệu thì có tự thử lại cùng trang không?",
+    "answerVi": "Trong đường lấy hóa đơn đã rà, lỗi giao tiếp có thể trả dữ liệu rỗng cho bước phân trang, sau đó lượt lấy dừng; không thấy quy tắc thử lại riêng với từng lỗi mất mạng, lỗi máy chủ hoặc giới hạn yêu cầu trong đoạn này. Lịch chạy nền và khả năng thử lại ở hạ tầng là chuyện khác, chưa xác minh cấu hình thực tế. Đối chiếu mã còn thiếu và dùng phạm vi nhỏ khi cần lấy lại.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "KiotViet timeout lúc tải hóa đơn có chắc tự retry trang hiện tại không?",
+      "KiotViet lỗi máy chủ 500–503 thì lần đồng bộ tiếp tục hay dừng ở bước nào?"
+    ]
+  },
+  {
+    "id": "vi-8376",
+    "moduleNameVi": "KiotViet Salon",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lịch xử lý lại dữ liệu đang chờ KiotViet Salon có giống cam kết chạy lại lỗi của từng hóa đơn không?",
+    "answerVi": "Không. Salon có lượt xử lý định kỳ dành cho yêu cầu chưa kết thúc. Điều đó không khẳng định mỗi lỗi được thử lại đúng số lần, có khoảng chờ tăng dần, hay tự phục hồi đầy đủ. Một yêu cầu kết thúc bằng kết quả từ chối có thể không còn thuộc lượt thường; cần phân biệt còn chờ, đã xử lý nhưng không có đơn, và đơn có thật.",
+    "tags": [
+      "KiotViet",
+      "đối soát",
+      "vận hành tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Salon quét định kỳ có đồng nghĩa retry từng hóa đơn lỗi theo số lần cố định không?",
+      "KiotViet Salon có tự chờ backoff lỗi rồi đồng bộ đúng một lần không?"
+    ]
+  },
+  {
+    "id": "vi-8377",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Phân quyền",
+    "questionVi": "Các nhân viên cùng xem được đơn đang chờ duyệt có đều nhận thẻ Duyệt đơn hàng không?",
+    "answerVi": "Không. Gợi ý Duyệt đơn hàng xét người còn hiệu lực, có quyền xem đơn trong phạm vi của mình và quyền duyệt đúng loại đơn mua hoặc bán. Người lập đơn cũng chỉ thuộc nhóm này khi đủ quyền. Việc có thẻ không thay kiểm tra quyền khi thực hiện duyệt.",
+    "alternativeQuestionsVi": [
+      "Ai nhận đề xuất duyệt đơn trên Bảng việc cần làm?",
+      "Có quyền xem đơn mà thiếu quyền duyệt thì Action Feed nhắc duyệt không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "duyệt đơn",
+      "quyền xem",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8378",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn đã tự động duyệt khi lưu mới còn cần thẻ Duyệt đơn hàng trên Action Feed không?",
+    "answerVi": "Không ở trạng thái đã duyệt. Luồng cập nhật thẻ đọc lại đơn sau khi lưu và chỉ tạo đề xuất duyệt khi đơn còn hiệu lực ở Chờ duyệt. Vì vậy một đơn được tự động duyệt có thể chuyển thẳng sang các đề xuất kho hoặc thanh toán nếu đủ điều kiện tương ứng.",
+    "alternativeQuestionsVi": [
+      "Đơn auto duyệt có còn thông báo cần duyệt không?",
+      "Vì sao tạo đơn mới không thấy gợi ý duyệt nhưng có thẻ khác?"
+    ],
+    "tags": [
+      "Action Feed",
+      "tự động duyệt",
+      "chờ duyệt",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8379",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã ẩn thẻ Duyệt đơn hàng, khi sửa hoặc khôi phục đơn khiến phải duyệt lại thì thẻ có thể quay lại không?",
+    "answerVi": "Có. Thẻ duyệt nhận tình huống chờ duyệt mới theo mốc cập nhật của đơn (nếu thiếu thì dùng lúc tạo). Nếu thao tác làm đơn trở lại Chờ duyệt và mốc này thay đổi, việc ẩn trước đó không áp dụng cho tình huống mới. Kiểm tra trạng thái đơn thực sự; không phải mọi lần sửa đều làm phải duyệt lại.",
+    "alternativeQuestionsVi": [
+      "Thẻ duyệt đơn đã ẩn sao hiện lại sau khi sửa đơn?",
+      "Ẩn thẻ duyệt có vĩnh viễn qua lần khôi phục không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "ẩn thẻ",
+      "khôi phục",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8380",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Thẻ Duyệt đơn hàng chờ lâu được ưu tiên hơn có nghĩa là hệ thống sắp tự duyệt không?",
+    "answerVi": "Không. Thời gian chờ dùng để tăng mức độ ưu tiên của đề xuất Action Feed, với ngưỡng điểm thời gian tối đa mặc định sau 72 giờ. Đây không phải thời hạn bắt buộc duyệt hay lịch tự chuyển trạng thái đơn. Muốn xác nhận đã duyệt phải mở đơn.",
+    "alternativeQuestionsVi": [
+      "Đề xuất duyệt đơn 3 ngày có tự hết hạn không?",
+      "Điểm ưu tiên thẻ chờ duyệt có phải thời gian SLA không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "thời gian chờ",
+      "điểm ưu tiên",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8381",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Có hơn 100 đơn đang chờ duyệt, danh sách đề xuất Action Feed có dùng thay báo cáo toàn bộ được không?",
+    "answerVi": "Không. Khi dựng lại luồng đề xuất, phần duyệt đơn lấy tối đa 100 đơn hợp lệ thuộc phạm vi người xem và đủ quyền duyệt, ưu tiên theo thứ tự bản ghi mới. Số thẻ còn chịu cơ chế nhóm và phân trang. Muốn đếm đầy đủ, dùng danh sách đơn và bộ lọc Chờ duyệt.",
+    "alternativeQuestionsVi": [
+      "Action Feed có lấy toàn bộ đơn chờ duyệt khi mở lại không?",
+      "Có 120 đơn chờ duyệt nhưng ít thẻ, kiểm tra danh sách nào?"
+    ],
+    "tags": [
+      "Action Feed",
+      "giới hạn",
+      "bộ lọc",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8382",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Phân quyền",
+    "questionVi": "Thẻ Xuất kho đơn bán hoặc Nhập kho đơn mua dành cho người phụ trách đơn hay người có quyền kho?",
+    "answerVi": "Đề xuất kho xét người được xem đơn và có quyền lập phiếu xuất hoặc nhập đúng loại. Người phụ trách đơn không mặc nhiên đủ quyền kho. Kho phải đang bật, đơn còn ở trạng thái được phép nhập/xuất và có khả năng lập phiếu thực tế.",
+    "alternativeQuestionsVi": [
+      "Người quản lý đơn có tự nhận đề xuất xuất kho không?",
+      "Ai thấy thẻ nhập kho đơn mua trên Action Feed?"
+    ],
+    "tags": [
+      "Action Feed",
+      "xuất kho",
+      "nhập kho",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8383",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn mới duyệt, đang giao một phần và đã giao hết có cùng hiện thẻ Xuất kho đơn bán không?",
+    "answerVi": "Thẻ kho xét đơn đã duyệt hoặc đang nhập/xuất một phần, khi phân hệ kho hoạt động. Đơn đã xuất hết không còn thỏa trạng thái gợi ý; đơn dịch vụ không còn hàng xuất cũng bị lọc khi hệ thống biết khả năng lập phiếu hiện tại. Điều đó không đồng nghĩa đã thanh toán đủ.",
+    "alternativeQuestionsVi": [
+      "Xuất một phần hàng thì thẻ xuất kho còn không?",
+      "Xuất hết hàng nhưng chưa thu tiền có còn thẻ kho không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "xuất một phần",
+      "đã giao hết",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8384",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Vì sao đơn chỉ có dịch vụ đã duyệt nhưng không hiện đề xuất xuất kho?",
+    "answerVi": "Khi hiển thị thẻ, CRM kiểm tra khả năng lập phiếu hiện tại; đơn không có hàng hóa còn có thể nhập/xuất (ví dụ dịch vụ) không cần đề xuất kho. Không căn cứ riêng trạng thái đã duyệt để kết luận còn việc kho.",
+    "alternativeQuestionsVi": [
+      "Đơn dịch vụ đã duyệt không có thẻ giao hàng trong Action Feed?",
+      "Không còn dòng hàng xuất được thì đề xuất kho có xuất hiện không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "dịch vụ",
+      "khả năng lập phiếu",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8385",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật phân hệ Kho hôm nay có đưa toàn bộ đơn đã duyệt từ nhiều năm trước vào đề xuất nhập xuất kho không?",
+    "answerVi": "Không. Quy tắc mặc định giới hạn đơn duyệt trong khoảng 90 ngày tính từ đầu ngày hiện tại để nhắc kho. Đơn cũ vẫn cần đối soát ở danh sách đơn/phiếu kho nếu còn hàng chưa giao; thiếu thẻ không xóa đơn hay xóa nghĩa vụ nhập/xuất.",
+    "alternativeQuestionsVi": [
+      "Kho vừa bật có nhắc tất cả đơn cũ chưa xuất không?",
+      "Đơn duyệt quá 90 ngày vắng khỏi Action Feed có nghĩa đã nhập đủ?"
+    ],
+    "tags": [
+      "Action Feed",
+      "90 ngày",
+      "bật kho",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8386",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Vì sao thẻ Xuất kho đơn bán mất sau khi duyệt phiếu kho mà không sửa trực tiếp đơn hàng?",
+    "answerVi": "Phiếu kho gắn nguồn đơn bán có thể làm thay trạng thái nhập/xuất của chính đơn. Hệ thống có luồng rà lại đề xuất từ sự kiện phiếu kho, không cần người dùng chỉnh đơn. Khi đơn không còn khả năng lập phiếu, thẻ được bỏ; kiểm tra số thực xuất trên đơn và phiếu đã hoàn thành.",
+    "alternativeQuestionsVi": [
+      "Duyệt phiếu xuất có cập nhật gợi ý của đơn không?",
+      "Không bấm sửa đơn mà đề xuất xuất kho tự biến mất là vì sao?"
+    ],
+    "tags": [
+      "Action Feed",
+      "phiếu kho",
+      "hệ quả đơn",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8387",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Phân quyền",
+    "questionVi": "Thẻ Thanh toán đến hạn trên Action Feed gửi cho người lập, người duyệt hay người thực hiện đơn?",
+    "answerVi": "Đề xuất thanh toán đơn mua và bán được tính cho người đang được giao thực hiện đơn. Người lập và người duyệt không mặc nhiên nhận cùng thẻ nếu không phải người thực hiện. Đơn chưa có người thực hiện không thuộc tập nhắc này. Quyền thanh toán thực tế vẫn cần kiểm tra riêng.",
+    "alternativeQuestionsVi": [
+      "Ai nhận nhắc thu công nợ trên Action Feed?",
+      "Đơn chưa được phân công thì ai nhận thẻ thanh toán đến hạn?"
+    ],
+    "tags": [
+      "Action Feed",
+      "người thực hiện",
+      "thanh toán đến hạn",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8388",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn bán chờ duyệt đã có kỳ thu hôm nay thì Action Feed có nhắc Thanh toán đến hạn ngay không?",
+    "answerVi": "Không theo tập đề xuất này. Đơn phải còn hiệu lực, đã duyệt hoặc thuộc các trạng thái sau duyệt được phép xét thanh toán, có người thực hiện và còn số tiền dương chưa thanh toán. Kỳ đến hạn không bỏ qua điều kiện trạng thái.",
+    "alternativeQuestionsVi": [
+      "Đơn chưa duyệt có kỳ thu tới ngày sao không được nhắc?",
+      "Đơn hủy hoặc chờ duyệt có được đếm thẻ thanh toán không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "chờ duyệt",
+      "kỳ thu",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8389",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn bán tổng thực thu 1 triệu và đã ghi thanh toán 350 nghìn, thẻ Thanh toán đến hạn hiển thị Còn lại bao nhiêu?",
+    "answerVi": "650.000 đồng theo công thức Tổng giá trị thực của đơn trừ số đã thanh toán. Phần Còn lại là của toàn đơn, không phải phần tiền của riêng kỳ sớm nhất dùng để xác định ngày nhắc. Nếu đủ điều kiện khác, đơn còn số dương mới có đề xuất.",
+    "alternativeQuestionsVi": [
+      "Tiền còn lại trên thẻ thu nợ Action Feed tính từ tổng đơn hay từng kỳ?",
+      "Đơn một triệu thu 350 nghìn, Action Feed nhắc bao nhiêu?"
+    ],
+    "tags": [
+      "Action Feed",
+      "số còn phải thu",
+      "công thức",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8390",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn bán có ba kỳ chưa thanh toán vào ngày 25, 27 và 29, ngày nào quyết định thẻ Thanh toán đến hạn?",
+    "answerVi": "Ngày 25 nếu cả ba kỳ hợp lệ và đều chưa trả. CRM chọn kỳ chưa thanh toán sớm nhất có ngày hợp lệ; thẻ vẫn là một đề xuất cấp đơn. Không tạo ba thẻ độc lập từ ba kỳ theo quy tắc này.",
+    "alternativeQuestionsVi": [
+      "Kỳ nào được lấy làm ngày nhắc khi đơn có nhiều đợt thu?",
+      "Nhắc công nợ theo kỳ gần nhất hay kỳ sớm nhất chưa trả?"
+    ],
+    "tags": [
+      "Action Feed",
+      "nhiều kỳ",
+      "ngày đến hạn",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8391",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu đơn mua hoặc đơn bán không có kỳ chưa thanh toán hợp lệ, thẻ nhắc dùng ngày nào?",
+    "answerVi": "Ngày duyệt cộng số ngày nhắc dự kiến, mặc định một ngày tính theo ngày lịch. Nhánh xét kỳ chưa thanh toán áp dụng cho kỳ của đơn bán; với đơn mua dùng ngày duyệt. Ví dụ duyệt ngày 22, nếu còn tiền và đủ điều kiện, hạn mặc định là ngày 23. Không coi đây là ngày đến hạn đã thỏa thuận trong hợp đồng.",
+    "alternativeQuestionsVi": [
+      "Không khai lịch thanh toán thì Action Feed tính hạn ra sao?",
+      "Nhắc thanh toán đơn mua lấy ngày đặt hay ngày duyệt?"
+    ],
+    "tags": [
+      "Action Feed",
+      "ngày duyệt",
+      "hạn mặc định",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8392",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thẻ Thanh toán đến hạn không thấy khi khoản nợ đã quá hạn hơn ba tháng, có phải nợ đã xóa không?",
+    "answerVi": "Không. Mặc định đề xuất chỉ xét từ 90 ngày quá hạn đến mốc nhắc trước hạn (5 ngày mặc định). Nợ cũ vẫn có thể tồn tại trong đơn và báo cáo công nợ. Hãy lọc báo cáo theo khách và chứng từ, không lấy Action Feed làm sổ công nợ đầy đủ.",
+    "alternativeQuestionsVi": [
+      "Nợ quá 90 ngày sao mất nhắc Action Feed?",
+      "Không còn thẻ thanh toán đến hạn thì công nợ đã hết chưa?"
+    ],
+    "tags": [
+      "Action Feed",
+      "90 ngày",
+      "công nợ",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8393",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Ẩn thẻ Thanh toán đến hạn trước 5 ngày rồi, vì sao có thể được nhắc lại trước 3 hoặc 1 ngày?",
+    "answerVi": "Các mốc nhắc mặc định là 5, 3, 1 ngày trước hạn, đến hạn và quá hạn. Cùng một mốc có thể giữ tình trạng ẩn; khi chuyển mốc hoặc khi đến kỳ chưa trả tiếp theo, tình huống nhắc thay đổi và thẻ có thể xuất hiện lại. Đây là đề xuất của Action Feed chứ không đảm bảo có SMS/email.",
+    "alternativeQuestionsVi": [
+      "Ẩn nhắc thu tiền hôm nay sao đến gần hạn hiện lại?",
+      "Các mốc nhắc thanh toán đơn theo ngày là gì?"
+    ],
+    "tags": [
+      "Action Feed",
+      "mốc nhắc",
+      "ẩn thẻ",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8394",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Xác nhận một kỳ đã trả nhưng chưa ghi tiền trên đơn, thẻ nhắc Thanh toán đến hạn có chắc mất không?",
+    "answerVi": "Không. Đề xuất cần thấy số còn lại toàn đơn không dương mới loại vì đã trả đủ. Kỳ vừa được đánh dấu không còn là kỳ chưa trả sớm nhất; hạn có thể chuyển sang kỳ khác hoặc mốc ngày duyệt mặc định. Đối chiếu lịch sử thanh toán và chứng từ quỹ; đừng chỉ nhìn trạng thái kỳ.",
+    "alternativeQuestionsVi": [
+      "Kỳ báo đã trả mà Action Feed vẫn nhắc nợ là vì sao?",
+      "Thẻ thu nợ dựa trên số đã trả đơn hay trạng thái kỳ?"
+    ],
+    "tags": [
+      "Action Feed",
+      "đánh dấu kỳ",
+      "số đã thanh toán",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8395",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn đủ tiền đã mất thẻ nhắc thanh toán, xóa một khoản thanh toán có làm thẻ trở lại không?",
+    "answerVi": "Có thể. Việc tạo/xóa thanh toán là thay đổi khiến hệ thống rà lại đề xuất của đơn. Nếu sau xóa đơn còn số dương, đúng trạng thái, người thực hiện và hạn trong khoảng nhắc, thẻ có thể xuất hiện lại; không phải thao tác tạo một khoản nợ mới độc lập ngoài đơn.",
+    "alternativeQuestionsVi": [
+      "Xóa giao dịch thu tiền có tạo lại thẻ nhắc không?",
+      "Action Feed cập nhật khi lịch sử thanh toán thay đổi không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "xóa thanh toán",
+      "nhắc lại",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8396",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Duyệt đơn thành công nhưng Action Feed chưa kịp đổi thẻ, có cần bấm duyệt lần nữa không?",
+    "answerVi": "Không nên duyệt lại chỉ vì thẻ chưa đổi. Action Feed là phần đề xuất được cập nhật nền từ thay đổi của đơn; nếu yêu cầu cập nhật nền lỗi, luồng nghiệp vụ của đơn không mặc nhiên thất bại. Khi mở chi tiết có dữ liệu trạng thái, thẻ duyệt cũ bị lọc. Kiểm tra đơn thực tế và làm mới Action Feed.",
+    "alternativeQuestionsVi": [
+      "Duyệt xong thẻ đề xuất còn hiển thị thì có phải duyệt thất bại?",
+      "Lỗi cập nhật thẻ có rollback nghiệp vụ duyệt đơn không?"
+    ],
+    "tags": [
+      "Action Feed",
+      "cập nhật nền",
+      "đối soát",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8397",
+    "moduleNameVi": "Action Feed",
+    "questionType": "Công thức tính",
+    "questionVi": "Khoản nợ đơn lớn gấp mười lần khoản khác có chắc thẻ Thanh toán đến hạn xếp trên trong Action Feed không?",
+    "answerVi": "Không. Mức ảnh hưởng mặc định của thẻ này chưa được tính trọng số theo số tiền; tình trạng đến hạn/quá hạn, thời gian và ưu tiên khác còn ảnh hưởng thứ tự. Muốn thu nợ theo số tiền lớn nhất, dùng báo cáo hoặc danh sách có sắp xếp theo công nợ.",
+    "alternativeQuestionsVi": [
+      "Action Feed có ưu tiên đòi đơn còn tiền lớn nhất không?",
+      "Thẻ nợ ít tiền sao có thể đứng trước nợ nhiều?"
+    ],
+    "tags": [
+      "Action Feed",
+      "xếp ưu tiên",
+      "số tiền",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8398",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Trạng thái",
+    "questionVi": "Duyệt đồng thời 5 đơn bán, một đơn thiếu quyền duyệt thì có làm 4 đơn còn lại tự quay về Chờ duyệt không?",
+    "answerVi": "Không theo nhánh duyệt hàng loạt này. Hệ thống xét và duyệt từng đơn trong giao dịch riêng, gom số thành công, số lỗi và thông tin lỗi theo đơn. Các đơn đã duyệt không bị hoàn tác chỉ vì một đơn khác bị lỗi. Kiểm tra từng mã trước khi thử lại phần còn Chờ duyệt.",
+    "alternativeQuestionsVi": [
+      "Duyệt nhiều đơn bán một lỗi có rollback toàn bộ không?",
+      "Duyệt hàng loạt đơn bán thành công một phần thì xử lý gì?"
+    ],
+    "tags": [
+      "đơn bán",
+      "duyệt hàng loạt",
+      "thành công một phần",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8399",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kiểm tra trước thanh toán đơn bán thành công có xác nhận tiền đã được ghi vào lịch sử không?",
+    "answerVi": "Không. Bước kiểm tra xét quyền, xác thực dữ liệu, kỳ thanh toán và khả năng tạo khoản nhưng chưa ghi khoản thanh toán hay đánh dấu kỳ. Chỉ thao tác lưu thực tế mới xử lý tiền và công nợ. Giữa hai bước, dữ liệu có thể thay đổi, vì vậy kiểm tra không phải bảo đảm tất cả khoản sẽ lưu.",
+    "alternativeQuestionsVi": [
+      "Bước kiểm tra thanh toán trên đơn bán đã tạo giao dịch chưa?",
+      "Qua kiểm tra trước có đảm bảo thu tiền thành công không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "kiểm tra trước",
+      "lưu",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8400",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trong một lần thu trực tiếp nhiều khoản của đơn bán, chọn cùng một kỳ thanh toán hai lần thì có ghi dòng đúng trước không?",
+    "answerVi": "Không. Luồng kiểm tra và lưu đều rà toàn bộ danh sách kỳ trước khi ghi khoản; kỳ bị chọn trùng làm yêu cầu bị từ chối ở bước này. Chọn mỗi kỳ đúng một lần và so số tiền của từng dòng với kỳ. Đây khác lỗi phát sinh trong lúc ghi từng khoản sau khi qua kiểm tra.",
+    "alternativeQuestionsVi": [
+      "Thu nhiều dòng cùng một kỳ có tự cộng thành một giao dịch không?",
+      "Một kỳ thu được chọn lặp ở hai dòng thì có lưu phần trước không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "trùng kỳ",
+      "nhiều khoản",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8401",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn còn phải thu 500 nghìn, nhập hai dòng thu trực tiếp không gắn kỳ 300 và 400 nghìn, form chuẩn bị số tiền thế nào?",
+    "answerVi": "Màn thanh toán trực tiếp giới hạn từng dòng tiền thông thường theo số còn lại và cập nhật phần còn lại lần lượt. Với ví dụ, dòng đầu 300.000, dòng sau tối đa 200.000. Dòng gắn kỳ áp dụng ngoại lệ dùng đủ số tiền kỳ, không dùng cách cắt này. Kết quả form chưa phải khoản đã lưu.",
+    "alternativeQuestionsVi": [
+      "Nhập nhiều khoản không theo kỳ vượt tổng còn nợ thì giao diện chia tiền ra sao?",
+      "Thanh toán 300 và 400 cho đơn còn 500 có bị cắt dòng sau không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "số tiền còn lại",
+      "nhiều dòng",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8402",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã bật Quỹ, có thể thu trực tiếp một danh sách gồm một dòng gắn kỳ và một dòng không gắn kỳ của đơn bán không?",
+    "answerVi": "Không theo đường thanh toán trực tiếp này: ngoại lệ cho phép khi bật Quỹ đòi tất cả dòng đều gắn kỳ thanh toán. Nếu có một dòng không gắn kỳ, yêu cầu bị chặn; thanh toán qua phiếu thu là đường nghiệp vụ thông thường khi dùng Quỹ.",
+    "alternativeQuestionsVi": [
+      "Một phần thu theo kỳ và một phần không theo kỳ có thực hiện trực tiếp khi dùng Quỹ không?",
+      "Bật Quỹ có cho trộn khoản trực tiếp gắn kỳ với khoản thường không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "Quỹ",
+      "thanh toán trực tiếp",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8403",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kỳ thanh toán mới thuộc đơn khác nhưng số tiền giống hệt, có thể chọn nhầm kỳ ấy để ghi thu trực tiếp không?",
+    "answerVi": "Không. Luồng kiểm tra kỳ được gắn với khoản thu trực tiếp đòi kỳ còn hiệu lực, thuộc chính đơn đang thanh toán, chưa liên kết giao dịch hoặc phiếu quỹ khác và số tiền bằng kỳ. Cùng khách hoặc cùng số tiền không đủ.",
+    "alternativeQuestionsVi": [
+      "Thu tiền đơn A gắn kỳ của đơn B được không?",
+      "Kỳ cùng giá trị nhưng khác mã đơn vì sao không cho xác nhận?"
+    ],
+    "tags": [
+      "đơn bán",
+      "đúng đơn",
+      "liên kết kỳ",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8404",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Kỳ đã đánh dấu Đã thanh toán nhưng chưa liên kết khoản thu hay phiếu quỹ, màn thu trực tiếp có từ chối chỉ vì trạng thái kỳ không?",
+    "answerVi": "Không chỉ vì trạng thái đó. Kiểm tra trực tiếp chấp nhận kỳ Mới hoặc Đã thanh toán nếu kỳ còn hiệu lực, thuộc đúng đơn, chưa có giao dịch hoặc phiếu quỹ liên kết, số tiền bằng kỳ và thao tác đủ điều kiện. Đây là khả năng của luồng được rà, không phải khuyến nghị ghi thêm tiền nếu thực tế đã ghi nhận ở chỗ khác.",
+    "alternativeQuestionsVi": [
+      "Kỳ xác nhận tay rồi chưa có giao dịch có còn đủ điều kiện thu không?",
+      "Đã đánh dấu kỳ nhưng chưa nhập tiền trực tiếp có bị chặn tất cả không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "đã thanh toán",
+      "khoản thu chưa ghi",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8405",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Sau lần lưu thanh toán trực tiếp theo kỳ báo lỗi, kỳ có thể đã chuyển Đã thanh toán nhưng giao dịch chưa có không?",
+    "answerVi": "Có nguy cơ theo thứ tự xử lý: luồng đánh dấu kỳ trước, ghi giao dịch thanh toán trong bước riêng sau đó. Nếu lỗi xảy ra giữa hai bước, trạng thái kỳ có thể đã lưu còn khoản thu chưa có. Đây là nguy cơ xác định từ mã nguồn, chưa tái hiện lỗi thật. Đối chiếu kỳ, lịch sử thanh toán, phiếu quỹ và chứng từ ngân hàng trước khi xử lý lại riêng khoản thiếu.",
+    "alternativeQuestionsVi": [
+      "Thu theo kỳ lỗi mà trạng thái kỳ đã trả, tiền chưa tăng có thể từ đâu?",
+      "Lỗi giữa xác nhận kỳ và ghi khoản thu có để lại trạng thái lệch không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "thành công một phần",
+      "đối soát",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8406",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Màn thu nhiều khoản đơn bán báo có dòng lỗi sau khi đã qua bước kiểm tra, liệu các dòng trước có còn trong lịch sử không?",
+    "answerVi": "Có thể. Lưu thực tế xử lý từng khoản, mỗi khoản ghi tiền trong giao dịch riêng, rồi cập nhật công nợ khách và kết quả của khoản. Lỗi nghiệp vụ ở một dòng không mặc nhiên hoàn tác khoản đã lưu trước đó. Kiểm tra từng khoản và liên kết kỳ, không bấm lại cả danh sách khi chưa đối soát.",
+    "alternativeQuestionsVi": [
+      "Thu nhiều phương thức đơn bán bị lỗi một dòng có phải toàn bộ chưa ghi?",
+      "Mỗi khoản thu trực tiếp được lưu riêng hay cả danh sách cùng lúc?"
+    ],
+    "tags": [
+      "đơn bán",
+      "giao dịch riêng",
+      "nhiều phương thức",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8407",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Khoản thu đã có trong lịch sử đơn mà công nợ khách chưa thay đổi sau lần lưu nhiều dòng, có thể do khâu nào?",
+    "answerVi": "Luồng ghi nhiều khoản lưu giao dịch thanh toán trước rồi cập nhật công nợ của khách liên kết. Vì là các bước xử lý tiếp theo, cần đối chiếu khoản trong lịch sử, tổng đã thanh toán và nhật ký công nợ nếu có lỗi. Không kết luận chắc sai công nợ chỉ từ việc giao diện chưa tải lại; cũng không ghi khoản thu mới khi khoản cũ đã có.",
+    "alternativeQuestionsVi": [
+      "Thanh toán ghi rồi nhưng công nợ chưa đổi, cần rà khoản nào trước?",
+      "Lỗi cập nhật công nợ sau lưu thanh toán thì có ghi lại tiền không?"
+    ],
+    "tags": [
+      "đơn bán",
+      "công nợ",
+      "thành công một phần",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8408",
+    "moduleNameVi": "Đơn hàng, hàng hóa, thanh toán và luân chuyển kho",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Duyệt hàng loạt và thanh toán hàng loạt đơn bán có dùng cùng một kết quả thành công để xác nhận đơn đã trả đủ không?",
+    "answerVi": "Không. Duyệt hàng loạt xét quyền và chuyển trạng thái duyệt từng đơn; thanh toán hàng loạt trực tiếp lấy phần tổng thực của từng đơn trừ số đã trả và ghi khoản tiền khi đủ điều kiện, đồng thời chặn đường này nếu Quỹ bật. Đối chiếu riêng trạng thái duyệt và Lịch sử thanh toán.",
+    "alternativeQuestionsVi": [
+      "Nút duyệt loạt có ghi tiền hay chỉ duyệt đơn?",
+      "Có thông báo duyệt hàng loạt thành công thì đơn đã thanh toán chưa?"
+    ],
+    "tags": [
+      "đơn bán",
+      "duyệt hàng loạt",
+      "thanh toán hàng loạt",
+      "phase3-order-dependency"
+    ]
+  },
+  {
+    "id": "vi-8409",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI v3 Số lượng đơn hàng đã tăng mà Doanh thu chưa tăng dù cùng bộ lọc, có phải do chưa thu tiền?",
+    "answerVi": "Có thể do trạng thái đơn. Mặc định Số lượng đơn hàng nhận cả đơn Chờ duyệt hợp lệ; Doanh thu mặc định chỉ lấy Đã duyệt, Đang giao và Hoàn thành. Doanh thu lấy giá trị thực của đơn theo ngày đơn, không đợi tiền đã thu. Rà đúng danh sách trạng thái và các điều kiện riêng trước khi kết luận thiếu tiền.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI đếm đơn chờ duyệt nhưng chưa tính tiền doanh thu",
+      "Số đơn tăng trước chỉ số doanh thu KPI phiên bản mới vì sao?"
+    ]
+  },
+  {
+    "id": "vi-8410",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày đặt hàng chọn Tất cả trong KPI v3 có vẫn lọc theo tháng của phiếu không?",
+    "answerVi": "Với bộ lọc ngày đơn hỗ trợ Tất cả, luồng đã rà soát lấy các đơn có ngày đặt hàng, thay cho điều kiện ngày đặt nằm trong kỳ. Các điều kiện khác vẫn áp dụng. Trong kỳ mới giới hạn theo khoảng ngày của phiếu; cần lưu ý khi so hai tháng có cấu hình Tất cả.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI v3 chọn ngày đơn tất cả thời gian khác trong kỳ",
+      "Vì sao KPI tháng 7 cộng đơn tháng 6 khi chọn Tất cả ngày đặt?"
+    ]
+  },
+  {
+    "id": "vi-8411",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Doanh thu có lọc thêm Ngày thanh toán Trong kỳ thì chỉ cộng khoản tiền khách trả trong tháng không?",
+    "answerVi": "Không. Bộ lọc ngày thanh toán trên chỉ tiêu Doanh thu đơn tìm đơn có ít nhất một bản ghi thanh toán hợp lệ trong khoảng đã chọn. Chỉ tiêu vẫn cộng giá trị thực của cả đơn đáp ứng các điều kiện, kể cả điều kiện ngày đơn mặc định. Muốn cộng tiền trả từng lần theo ngày trả, chọn Tổng số tiền đã thanh toán.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI doanh thu lọc ngày thanh toán có lấy từng khoản thực thu không",
+      "Đơn 1 triệu trả 200 nghìn trong kỳ, doanh thu lọc ngày thanh toán xét cả đơn hay 200 nghìn?"
+    ]
+  },
+  {
+    "id": "vi-8412",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI v3 Số khách hàng theo đơn hàng có đếm số lượt đặt hàng lặp lại của cùng khách không?",
+    "answerVi": "Không, chỉ tiêu này đếm các khách gắn với đơn bán khác nhau theo hồ sơ khách, không đếm từng đơn. Ví dụ một khách có ba đơn đủ điều kiện chỉ đóng góp một. Bộ lọc mặc định yêu cầu đơn còn hiệu lực, có khách và đúng phạm vi ngày/người phụ trách; không tự thêm danh sách trạng thái như chỉ tiêu Số khách hàng mua hàng (trừ khách vãng lai).",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI số khách theo đơn hàng có đếm trùng khách đặt nhiều lần không",
+      "Chỉ tiêu Số khách hàng theo đơn hàng khác số đơn bán thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8413",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Doanh số khách hàng mua hàng lần đầu trong kỳ có tính các đơn phát sinh sau tháng mua lần đầu không?",
+    "answerVi": "Trong nhánh đã đối chiếu, mốc kỳ được áp vào ngày lần mua đầu trên hồ sơ khách để chọn một tập khách; không có bộ lọc ngày đơn riêng cho các đơn tiếp theo. Vì vậy các đơn bán hợp lệ đã duyệt, đang giao hoặc hoàn thành của tập khách đó do người hoặc phòng phù hợp có thể đóng góp kể cả đơn sau kỳ. Đây là nhóm khách lần đầu, không đồng nghĩa doanh số chỉ phát sinh trong tháng.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Chỉ tiêu doanh số cohort khách mua lần đầu có cộng các tháng sau không",
+      "Khách mua lần đầu tháng 6 rồi đặt đơn tháng 7, KPI doanh số lần đầu tháng 6 lấy gì?"
+    ]
+  },
+  {
+    "id": "vi-8414",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ tiêu Doanh thu theo sản phẩm KPI v3 để trống toàn bộ điều kiện có cộng tất cả sản phẩm không?",
+    "answerVi": "Không trong nhánh Doanh thu theo sản phẩm đã rà. Nếu không có bất kỳ điều kiện nào, phép tính trả tập đơn không khớp nên không thống kê theo kiểu tất cả. Kiểm tra đã đặt điều kiện sản phẩm phù hợp và cấu hình Giá trị tính theo trước khi đối chiếu số 0. Không suy cơ chế này giống mọi chỉ tiêu khác.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI doanh thu theo sản phẩm không có bộ lọc ra 0",
+      "Không chọn điều kiện nào cho chỉ tiêu doanh thu sản phẩm thì có tự tính toàn bộ không?"
+    ]
+  },
+  {
+    "id": "vi-8415",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn Chờ duyệt có thể làm KPI Doanh số theo sản phẩm tăng trước KPI Doanh thu theo sản phẩm không?",
+    "answerVi": "Có. Với bộ lọc mặc định, Doanh số theo sản phẩm nhận cả đơn Chờ duyệt hợp lệ; Doanh thu theo sản phẩm chỉ nhận Đã duyệt, Đang giao và Hoàn thành. Khi cả hai được đặt tính theo sản phẩm, doanh số cộng tiền gốc của dòng, doanh thu cộng thành tiền của dòng. Cần so lại cả trạng thái và trường tiền thay vì giả định luôn đồng kỳ.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI doanh số sản phẩm có đơn chờ duyệt còn doanh thu thì chưa có",
+      "Doanh số sản phẩm KPI lệch doanh thu theo sản phẩm từ đơn chờ duyệt"
+    ]
+  },
+  {
+    "id": "vi-8416",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Số lượng sản phẩm bán được có cộng quà tặng cùng mã sản phẩm không?",
+    "answerVi": "Không trong phép cộng số lượng theo dòng đã rà soát. Dòng quà tặng và dòng không còn hợp lệ đều bị loại. Nếu một đơn có 3 sản phẩm A tính bán và 2 A ghi là quà tặng, chỉ tiêu lấy 3 khi các điều kiện còn lại phù hợp. Đây là số lượng bán trên dòng đơn, không phải số đã xuất kho.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI số lượng sản phẩm bỏ qua dòng khuyến mại quà tặng",
+      "Bán A 3 cái tặng A 2 cái KPI ghi số lượng mấy?"
+    ]
+  },
+  {
+    "id": "vi-8417",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Số lượng sản phẩm bán được lấy số đặt hay số thực xuất kho?",
+    "answerVi": "Chỉ tiêu cộng số lượng ghi trên dòng hàng hợp lệ không phải quà tặng; không dùng lượng đã xuất kho. Đơn Chờ duyệt cũng thuộc tập trạng thái mặc định. Ví dụ đơn hợp lệ đặt 10, mới xuất 4, chỉ tiêu có thể ghi 10; hãy mở báo cáo kho nếu cần số xuất thực tế.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Số lượng sản phẩm KPI chưa xuất hết có tính theo lượng đặt không",
+      "Đơn đặt 10 món mới giao 4 thì chỉ tiêu sản phẩm bán được lấy mấy?"
+    ]
+  },
+  {
+    "id": "vi-8418",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Lọc Doanh số theo sản phẩm KPI v3 theo dòng hàng có trừ quà tặng không?",
+    "answerVi": "Trong chế độ Giá trị tính theo sản phẩm, cả Doanh số và Doanh thu theo sản phẩm đều bỏ các dòng quà tặng và dòng không còn hiệu lực. Doanh số lấy tổng tiền gốc, còn Doanh thu lấy thành tiền dòng theo điều kiện. Nếu đổi sang tính theo đơn, phép cộng chuyển sang tổng tiền ở đầu các đơn khớp; không còn là phép cộng riêng dòng hàng đó.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh số dòng SKU KPI có cộng dòng quà tặng không",
+      "Chỉ tiêu doanh số theo sản phẩm lọc dòng quà hay lấy tổng tiền đơn?"
+    ]
+  },
+  {
+    "id": "vi-8419",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Lợi nhuận tính thế nào khi bật nhập giá vốn trực tiếp trên dòng đơn bán?",
+    "answerVi": "Trong nhánh có giá vốn trực tiếp trên dòng đơn, lợi nhuận KPI cộng số lượng nhân (đơn giá bán trừ giá vốn dòng), sau đó trừ tổng tiền chiết khấu của đơn và cộng phí lắp đặt. Ví dụ dòng 2 món, giá 100.000, vốn 60.000, tổng giảm 10.000, lắp đặt 5.000 thì đóng góp 75.000. Nếu phân hệ Kho bật, vẫn cần điều kiện có phát sinh xuất kho hợp lệ của chỉ tiêu. Không đổi con số này thành tiền đã thu.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Công thức lợi nhuận KPI giá vốn dòng đơn bán",
+      "KPI lợi nhuận bán hai món giá 100 vốn 60 giảm 10 lắp đặt 5 ra bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-8420",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Lợi nhuận tính ra sao nếu không dùng Kho và cũng không bật giá vốn nhập trên đơn?",
+    "answerVi": "Ở nhánh không dùng Kho và không bật giá vốn dòng đơn, phép tính cộng số lượng nhân giá bán của các dòng hợp lệ, trừ tổng chiết khấu của đơn và cộng phí lắp đặt. Không tự lấy giá nhập danh mục để trừ. Ví dụ 2 món giá 100.000, giảm 10.000 và lắp đặt 5.000 thì 195.000. Đây là kết quả công thức của cấu hình đó, không phải lợi nhuận kế toán sau mọi chi phí.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Không dùng kho lợi nhuận KPI lấy giá vốn danh mục hay không",
+      "KPI lợi nhuận không bật giá vốn trực tiếp không có kho tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8421",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi bật Kho nhưng không dùng giá vốn trực tiếp trên đơn, nhập trả hàng ảnh hưởng phần giá vốn của KPI Lợi nhuận thế nào?",
+    "answerVi": "Trong nhánh lợi nhuận lấy theo Kho, phần giá vốn lấy số lượng nhân giá xuất của phát sinh xuất kho thường hợp lệ rồi giảm đi trị giá nhập trả hợp lệ; hiệu số này được trừ khỏi phần bán hàng và dịch vụ, cùng chiết khấu, phí lắp đặt theo công thức. Ví dụ giá vốn xuất 600.000 và nhập trả 120.000 thì phần giá vốn ròng là 480.000, nếu có phát sinh xuất thường. Không suy khách đã được hoàn tiền chỉ từ nhập trả kho.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI lợi nhuận kho trừ giá vốn nhập trả như thế nào",
+      "Trả hàng vào kho 120 nghìn từ vốn xuất 600 nghìn ảnh hưởng lợi nhuận KPI?"
+    ]
+  },
+  {
+    "id": "vi-8422",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Lợi nhuận của dịch vụ có trừ giá vốn khi đang dùng Kho không?",
+    "answerVi": "Phụ thuộc cấu hình giá vốn. Nếu không dùng giá vốn trực tiếp toàn đơn và đang dùng Kho, phần dịch vụ lấy số lượng nhân (giá bán trừ giá vốn dòng) khi bật giá vốn dịch vụ; nếu tắt thì chỉ số lượng nhân giá bán. Nếu bật giá vốn trực tiếp toàn đơn thì dùng nhánh công thức riêng áp cho mọi dòng hợp lệ. Điều kiện có phát sinh xuất kho hợp lệ vẫn áp ở chỉ tiêu Lợi nhuận nếu Kho bật, nên đơn thuần dịch vụ có thể không lọt vào tập tính.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính KPI lợi nhuận dịch vụ có giá vốn dịch vụ hoặc không",
+      "Đơn dịch vụ không có phiếu xuất kho có được đưa vào KPI lời không?"
+    ]
+  },
+  {
+    "id": "vi-8423",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tổng doanh số KPI v3 lọc riêng đơn mua bằng 0 bất thường trong khi Doanh số đơn mua có giá trị, nên kiểm tra gì?",
+    "answerVi": "Có điểm chưa nhất quán trong phiên bản đã đối chiếu: nhánh Tổng doanh số của đơn mua yêu cầu tổng doanh số gốc nhưng lại đọc tổng tiền thực tế khi trả kết quả. Không nên khẳng định số 0 là không có đơn. Đối chiếu chỉ tiêu Doanh số thông thường của đơn mua và số liệu đơn theo cùng bộ lọc; cần kiểm thử môi trường được phép để kết luận biểu hiện thực tế.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI tổng doanh số đơn mua lệch với chỉ tiêu doanh số mua",
+      "Tổng doanh số mua trả 0 trong khi chứng từ mua có số gốc"
+    ]
+  },
+  {
+    "id": "vi-8424",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai chỉ tiêu KPI v3 Tổng số tiền đã thanh toán và Số tiền đã thanh toán có nhất thiết có cùng số không?",
+    "answerVi": "Không nên coi là đồng nhất. Cả hai cộng bản ghi thanh toán hợp lệ theo ngày trả trong kỳ, nhưng Số tiền đã thanh toán còn mặc định yêu cầu đơn bán hợp lệ thuộc Chờ duyệt, Đã duyệt, Đang giao hoặc Hoàn thành. Tổng số tiền đã thanh toán không tự thêm hai điều kiện cấp đơn này trong nhánh đã rà; nó vẫn áp bộ lọc nhân viên/đơn đã thiết lập. Kiểm tra trạng thái chứng từ và giao dịch khi có chênh lệch.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI tổng số tiền đã thanh toán khác số tiền đã thanh toán ở đâu",
+      "Hai KPI thu tiền cùng tháng nhưng số khác nhau do trạng thái đơn?"
+    ]
+  },
+  {
+    "id": "vi-8425",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "KPI Doanh thu dựa trên phiếu thu thống kê theo ngày phiếu hay ngày đơn bán?",
+    "answerVi": "Ngày phiếu thu là mốc mặc định, phiếu phải hợp lệ và mặc định đã thu tiền vào quỹ. Đơn liên quan có thể đặt điều kiện riêng, kể cả người/phòng phụ trách; nếu không lọc ngày đơn thì ngày phiếu quyết định kỳ. Ví dụ đơn tháng 6, phiếu thu hợp lệ tháng 7, phần tiền đơn trên phiếu có thể vào KPI tháng 7 dù ngày đơn ở tháng 6.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI dựa phiếu thu tháng 7 của đơn tháng 6 vào tháng nào",
+      "Chỉ tiêu doanh thu phiếu thu lấy theo ngày phiếu thu hay ngày đặt hàng?"
+    ]
+  },
+  {
+    "id": "vi-8426",
+    "moduleNameVi": "KPI v3",
+    "questionType": "Công thức tính",
+    "questionVi": "Doanh thu theo phiếu thu KPI có lọc theo người lập phiếu thu hay người phụ trách đơn?",
+    "answerVi": "Trong luồng đã đối chiếu, điều kiện người/phòng mặc định được đưa vào đơn bán liên quan nếu không có điều kiện riêng, không lấy mặc định người lập phiếu thu. Nếu A phụ trách đơn và B lập phiếu, kiểm tra KPI của A theo điều kiện phiếu thu và ngày phiếu; quyền lập phiếu của B không làm B đương nhiên được ghi doanh thu này.",
+    "tags": [
+      "KPI v3",
+      "đối soát",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI phiếu thu ghi nhận nhân viên tạo phiếu hay phụ trách đơn",
+      "Tiền phiếu thu do kế toán lập thì doanh thu KPI tính cho nhân viên kinh doanh nào?"
+    ]
+  },
+  {
+    "id": "vi-8427",
+    "moduleNameVi": "Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tại sao nhập Excel đơn bán thành công nhưng không có Automation Thêm mới hoặc Cập nhật đơn hàng?",
+    "answerVi": "Màn nhập đơn hàng khởi tạo tùy chọn cho chạy tự động hóa ở trạng thái tắt. Luồng nhập đơn bán kiểm tra tùy chọn này khi tạo và cập nhật đơn; nếu tắt thì hai loại sự kiện tương ứng không được chuyển tới Automation. Nếu cần chạy cho lần nhập, bật tùy chọn trước khi nhập và so điều kiện quy trình; không nhập lại cả tệp chỉ để tạo sự kiện.",
+    "tags": [
+      "automation",
+      "nhập excel",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Import Excel đơn bán có mặc định chạy automation không",
+      "Nhập tệp đơn bán mà không có quy trình tự động chạy cần kiểm tra công tắc nào?"
+    ]
+  },
+  {
+    "id": "vi-8428",
+    "moduleNameVi": "Automation",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Nhập Excel đơn bán có tự thanh toán, tắt tự động hóa thì sự kiện Thanh toán đơn hàng có được gửi không?",
+    "answerVi": "Không đối với khoản tự thanh toán tạo từ chính luồng nhập đơn bán nếu tùy chọn tự động hóa tắt. Luồng dùng cùng tùy chọn để quyết định phát sự kiện cho khoản thanh toán. Khoản tiền vẫn là nghiệp vụ riêng được ghi nếu thành công; kiểm tra lịch sử thanh toán và nhật ký quy trình độc lập.",
+    "tags": [
+      "automation",
+      "nhập excel",
+      "thanh toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Import đơn có auto pay tắt automation có kích hoạt thanh toán không",
+      "Nhập đơn bán đã thu tiền nhưng không có Automation thanh toán"
+    ]
+  },
+  {
+    "id": "vi-8429",
+    "moduleNameVi": "Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhập đơn mua và bật tự thanh toán có tuân cùng tùy chọn Automation như khoản tự thanh toán của nhập đơn bán không?",
+    "answerVi": "Không nên coi hai nhánh giống hệt. Tạo/cập nhật đơn mua dùng tùy chọn tự động hóa khi nhập; khoản tự thanh toán đơn mua lại không sao chép tùy chọn đó trong luồng đã rà, trong khi khoản đơn bán có. Có nguy cơ sự kiện thanh toán đơn mua vẫn được xét dù đã tắt tùy chọn cho đơn. Đối chiếu lịch sử từng khoản và nhật ký quy trình; chưa có kiểm thử đầu-cuối để khẳng định kết quả mọi môi trường.",
+    "tags": [
+      "automation",
+      "nhập excel",
+      "đơn mua"
+    ],
+    "alternativeQuestionsVi": [
+      "Import đơn mua tự thanh toán vẫn chạy automation dù đã tắt công tắc?",
+      "Tắt tự động hóa nhập đơn mua có chắc chặn quy trình thanh toán không?"
+    ]
+  },
+  {
+    "id": "vi-8430",
+    "moduleNameVi": "Automation",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Tạo đơn bán qua màn bán lẻ POS có phát cùng sự kiện Thêm mới đơn hàng như tạo đơn bán thường không?",
+    "answerVi": "Không trong luồng tạo đơn bán lẻ đã đối chiếu: khi xác định là đơn bán lẻ, hệ thống tắt tự động hóa cho lần tạo đó. Tạo đơn thường không có điều kiện tắt này. Vì vậy một đơn POS đã lưu có thể không kích hoạt quy trình Thêm mới đơn hàng, khác với một đơn bán thường đáp ứng điều kiện. Không suy mọi tích hợp bên ngoài được coi là POS.",
+    "tags": [
+      "automation",
+      "POS",
+      "bán lẻ"
+    ],
+    "alternativeQuestionsVi": [
+      "POS tạo đơn bán lẻ không kích hoạt automation thêm mới đơn",
+      "Đơn bán lẻ ở điểm bán có kích hoạt giống đơn bán thường không?"
+    ]
+  },
+  {
+    "id": "vi-8431",
+    "moduleNameVi": "Automation",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Sao chép đơn bán lẻ POS sang một đơn mới có làm Automation Thêm mới đơn hàng chạy trở lại không?",
+    "answerVi": "Không chỉ vì sao chép. Luồng tạo qua sao chép vẫn tắt tự động hóa nếu đơn mới được xác định là bán lẻ. Việc sao chép thành công và việc phát sự kiện cho quy trình là hai kết quả khác nhau. Kiểm tra loại đơn mới và nhật ký Automation thay vì coi sao chép là cách chạy lại.",
+    "tags": [
+      "automation",
+      "POS",
+      "sao chép"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhân bản đơn POS có kích hoạt automation tạo đơn bán?",
+      "Copy đơn bán lẻ có mở lại sự kiện tạo đơn?"
+    ]
+  },
+  {
+    "id": "vi-8432",
+    "moduleNameVi": "Automation",
+    "questionType": "Trạng thái",
+    "questionVi": "Tắt một quy trình Automation khi đang có bước Chờ, bật lại thì các bước chờ cũ có chắc tiếp tục không?",
+    "answerVi": "Không. Khi lưu thay đổi từ đang bật sang tắt, luồng đã rà đánh dấu các lượt xử lý cũ của quy trình không còn hiệu lực; lịch tiếp tục chỉ lấy lượt còn hiệu lực. Bật lại không phải là phục hồi những bước chờ cũ. Tắt cũng không tự hoàn tác dữ liệu CRM hoặc thư đã gửi trước đó; kiểm tra nhật ký và xử lý cần thiết trên từng hồ sơ.",
+    "tags": [
+      "automation",
+      "delay",
+      "dừng quy trình"
+    ],
+    "alternativeQuestionsVi": [
+      "Dừng rồi bật lại Automation có phục hồi công việc hẹn giờ trước đó không",
+      "Tắt workflow trong lúc đang delay, lần chạy chờ có được giữ?"
+    ]
+  },
+  {
+    "id": "vi-8433",
+    "moduleNameVi": "Automation",
+    "questionType": "Trạng thái",
+    "questionVi": "Đã có phản hồi thành công AutoFly nhưng vừa tắt quy trình trước khi tạo bước sau, các hành động tiếp theo có được tạo không?",
+    "answerVi": "Trong nhánh tiếp tục luồng đã rà soát, trước khi lưu bước phía sau hệ thống kiểm tra lại quy trình còn hoạt động, tác vụ còn ở trạng thái được phép và lượt nguồn còn hiệu lực. Nếu quy trình đã tắt hoặc lượt nguồn không còn hiệu lực tại lần kiểm tra, không lưu bước mới. Hành động CRM đã thực hiện trước đó không được bảo đảm hoàn tác.",
+    "tags": [
+      "autofly",
+      "automation",
+      "điều kiện tiếp tục"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly trả kết quả khi Automation vừa dừng thì có tiếp tục nhánh sau không",
+      "Tắt quy trình khi AI đang chạy có tạo action tiếp theo?"
+    ]
+  },
+  {
+    "id": "vi-8434",
+    "moduleNameVi": "Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã lưu tác vụ AutoFly xong, phản hồi kết quả cũ được gửi lại có tự chạy kỹ năng và nhánh sau lần nữa không?",
+    "answerVi": "Với phản hồi đến sau khi tác vụ đã ở trạng thái đã xử lý, luồng đã kiểm tra bỏ qua kết quả lặp, không lưu hoặc chạy lại kỹ năng/nhánh sau từ phản hồi đó. Kiểm thử giả lập xác nhận các trạng thái Đã lỗi, Chờ duyệt, Đã duyệt, Từ chối, Tự động chấp nhận, Hoàn thành đều bị bỏ qua trong 5 loại phản hồi. Điều này không đồng nghĩa có bảo đảm xử lý đúng một lần khi hai phản hồi đến đồng thời.",
+    "tags": [
+      "autofly",
+      "chống trùng",
+      "phản hồi"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly phản hồi lặp sau hoàn thành có thực thi hai lần?",
+      "Kết quả AI đến lại sau khi duyệt có phát sinh action mới không?"
+    ]
+  },
+  {
+    "id": "vi-8435",
+    "moduleNameVi": "Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Trong cùng lượt AutoFly, hai đường nối hội tụ vào một bước sau có mặc định tạo hai lượt hành động của bước đó không?",
+    "answerVi": "Không trong cùng một lần tiếp tục sơ đồ đã rà: mỗi bước trên cùng quy trình được đánh dấu đã đi qua trong lần duyệt sơ đồ này nên nhánh hội tụ không tự tạo hai lần từ chính lượt đó. Không suy rằng hai lần kích hoạt riêng biệt hay phản hồi đồng thời cũng tuyệt đối không trùng; kiểm tra nhật ký theo từng lượt.",
+    "tags": [
+      "autofly",
+      "sơ đồ",
+      "chống trùng"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai nhánh autofly trỏ chung một block tạo trùng action không",
+      "Sơ đồ hai cổng hội tụ một bước xử lý có chạy đôi trong cùng lượt?"
+    ]
+  },
+  {
+    "id": "vi-8436",
+    "moduleNameVi": "Automation",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Duyệt một đề xuất AutoFly nhưng Action báo lỗi, vì sao vẫn có thể bị trừ lượt?",
+    "answerVi": "Luồng duyệt kiểm tra đủ lượt cho kỹ năng trước lúc thực hiện. Nếu gặp lỗi nghiệp vụ đã biết trong lúc thực hiện, kết quả lỗi vẫn có thể được ghi kèm số lượt tiêu hao; nếu gặp lỗi kỹ thuật không xử lý được, luồng đã rà hoàn lại lượt đã đặt trước và ghi 0 lượt. Vì vậy không lấy trạng thái lỗi để kết luận mọi lần đều miễn lượt; kiểm tra lý do lỗi và thống kê Action.",
+    "tags": [
+      "autofly",
+      "phê duyệt",
+      "hạn mức"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly duyệt action lỗi có hoàn lại lượt đã trừ không",
+      "Kỹ năng AutoFly lỗi nghiệp vụ và lỗi kỹ thuật khác nhau về lượt sử dụng thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8437",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Vì sao Tổng tương tác Tỷ lệ chuyển đổi không bằng tổng sáu cột Email, SMS, ZNS, Cuộc gọi, Công việc và Trao đổi?",
+    "answerVi": "Phiên bản đã rà tính Tổng tương tác bằng Email đủ điều kiện + SMS + Cuộc gọi + Công việc + Trao đổi. ZNS được đếm và hiện riêng nhưng không được cộng vào công thức tổng. Ví dụ 2 email, 3 SMS, 4 ZNS, 5 cuộc gọi, 6 việc và 7 trao đổi thì tổng đang tính là 23, không phải 27. Đây là điểm không nhất quán cần đối chiếu; chưa có kiểm thử màn hình thật.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "ZNS",
+      "báo cáo"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi tổng tương tác thiếu số ZNS",
+      "Tổng tương tác 23 thay vì 27 khi có 4 ZNS do công thức gì?"
+    ]
+  },
+  {
+    "id": "vi-8438",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Email đã gửi thành công nhưng khách chưa mở thư có vào Tương tác trong Tỷ lệ chuyển đổi không?",
+    "answerVi": "Không trong chỉ số Email của báo cáo đã đối chiếu. Email phải còn hợp lệ, có trạng thái gửi thành công, đã được ghi nhận đọc và ngày gửi thuộc kỳ. Trạng thái đã gửi không đồng nghĩa đã đọc. Nếu cần đếm số thư gửi thành công, đối chiếu riêng nhật ký Email Marketing hoặc chỉ tiêu KPI tương ứng.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "email",
+      "tương tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Báo cáo tương tác tỷ lệ chuyển đổi chỉ tính email đã đọc?",
+      "Gửi mail thành công chưa đọc mà cột email tỷ lệ chuyển đổi không tăng?"
+    ]
+  },
+  {
+    "id": "vi-8439",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Cuộc gọi đến, cuộc gọi đi bị nhỡ và cuộc gọi đi đã nghe máy cái nào được cộng ở Tỷ lệ chuyển đổi?",
+    "answerVi": "Chỉ tiêu Cuộc gọi của phần Tương tác nhận cuộc gọi đi đã được trả lời, hợp lệ, gắn khách và nằm trong khoảng ngày gọi. Cuộc gọi đến hoặc cuộc gọi đi chưa nghe máy không đáp ứng bộ lọc này. Đừng so trực tiếp với số cuộc gọi thô của tổng đài, vốn có thể chứa các loại khác.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "tổng đài",
+      "tương tác"
+    ],
+    "alternativeQuestionsVi": [
+      "Cuộc gọi nhỡ có tính tương tác trong tỷ lệ chuyển đổi",
+      "Tỷ lệ chuyển đổi ghi cuộc gọi đến hay chỉ cuộc gọi đi nghe máy?"
+    ]
+  },
+  {
+    "id": "vi-8440",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Một khách có ba cuộc gọi nghe máy và hai tin SMS thành công thì Tổng tương tác Tỷ lệ chuyển đổi là bao nhiêu?",
+    "answerVi": "Nếu năm bản ghi đều thỏa các bộ lọc, phần Cuộc gọi cộng 3, SMS cộng 2 và năm lượt đó đóng góp 5 vào tổng. Báo cáo này cộng số bản ghi tương tác theo kênh, không loại trùng theo khách như một số KPI đếm số khách được chăm sóc.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "tương tác",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi đếm lượt hay số hồ sơ khách tương tác",
+      "Một khách nhiều lần gọi nhắn báo cáo tương tác ghi bao nhiêu lần?"
+    ]
+  },
+  {
+    "id": "vi-8441",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Trao đổi hệ thống tự sinh và trao đổi của nhân viên trên hồ sơ khách có cùng được đếm trong Tỷ lệ chuyển đổi không?",
+    "answerVi": "Không. Phần Trao đổi xét trao đổi do người dùng thực hiện trên hồ sơ khách hợp lệ, có người tạo và trong khoảng ngày tạo trao đổi. Dòng nhật ký hệ thống tự sinh không đáp ứng cùng bộ lọc. Khi xem theo nhân viên hoặc phòng, phạm vi còn dựa vào người tạo trao đổi.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "trao đổi",
+      "khách hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhật ký hệ thống tự động có cộng vào số trao đổi tỷ lệ chuyển đổi?",
+      "Tỷ lệ chuyển đổi trao đổi khách lấy log hệ thống hay comment nhân viên?"
+    ]
+  },
+  {
+    "id": "vi-8442",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Công việc đang làm chưa hoàn thành có thể vào Tương tác của Tỷ lệ chuyển đổi không?",
+    "answerVi": "Có thể. Phần Tương tác xét công việc hợp lệ có thời gian xử lý phù hợp với kỳ và trạng thái khác Hủy, không chỉ các công việc đã hoàn thành. Khi giới hạn người/phòng, xét người nhận việc. Đối chiếu tiêu chí này trước khi so với chỉ tiêu KPI Số công việc đã hoàn thành.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "công việc",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi số công việc tương tác có chỉ lấy việc xong?",
+      "Đang làm việc có tính tương tác báo cáo chuyển đổi không?"
+    ]
+  },
+  {
+    "id": "vi-8443",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Chọn một nhân viên trong Tỷ lệ chuyển đổi, tại sao cuộc gọi, hợp đồng và đơn hàng không cùng ghi nhận theo người phụ trách khách?",
+    "answerVi": "Báo cáo phân biệt vai trò theo loại dữ liệu. Cuộc gọi theo nhân viên thực hiện; công việc theo người nhận; email/SMS/trao đổi theo người tạo; đơn bán theo người phụ trách đơn; hợp đồng theo người lập. Điều kiện hồ sơ khách có thể áp chung nhưng không thay thế người được ghi nhận trên từng nghiệp vụ. Ví dụ khách của A, hợp đồng do B lập, đơn do C phụ trách có thể vào các dòng khác nhau.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "người phụ trách",
+      "đơn hàng"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi lọc nhân viên theo ai ở hợp đồng đơn công việc cuộc gọi",
+      "Chủ hồ sơ khách khác người lập hợp đồng tại sao báo cáo nhân viên lệch?"
+    ]
+  },
+  {
+    "id": "vi-8444",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Chỉ số Hợp đồng đã gia hạn trên Tỷ lệ chuyển đổi đếm ngày hợp đồng gốc hay ngày hợp đồng gia hạn?",
+    "answerVi": "Chỉ số lấy các hợp đồng bán thuộc loại Gia hạn, hợp lệ, không bị hủy, theo ngày ghi trên hợp đồng gia hạn trong khoảng báo cáo. Khi lọc người/phòng, xét người lập hợp đồng. Không lấy ngày hết hạn của hợp đồng gốc thay cho ngày của hợp đồng gia hạn.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "hợp đồng",
+      "gia hạn"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi hợp đồng gia hạn lọc ngày nào?",
+      "Gia hạn hợp đồng tháng 7 từ hợp đồng gốc tháng 6 thì thống kê theo tháng nào?"
+    ]
+  },
+  {
+    "id": "vi-8445",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Chỉ số Số khách mua một lần ở Tỷ lệ chuyển đổi có nghĩa khách chỉ từng mua một lần từ trước tới nay không?",
+    "answerVi": "Không. Báo cáo gom đơn bán hợp lệ đúng kỳ và phạm vi theo hồ sơ khách còn hợp lệ. Một khách có đúng một đơn trong tập kỳ này thuộc nhóm mua một lần; có hơn một thuộc nhóm mua nhiều lần. Khách từng có đơn ở kỳ trước vẫn có thể nằm trong nhóm mua một lần của kỳ hiện tại.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "khách mua lại",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi khách mua 1 lần là trong kỳ hay cả đời",
+      "Khách tháng trước đã mua mà kỳ này mua 1 đơn sao vẫn vào nhóm mua một lần?"
+    ]
+  },
+  {
+    "id": "vi-8446",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ chuyển đổi Số đơn hàng / số khách mua tính sao với khách có nhiều đơn?",
+    "answerVi": "Mẫu số là số hồ sơ khách khác nhau gắn với đơn bán đủ điều kiện; tử số là tổng đơn bán đủ điều kiện trong kỳ. 5 đơn của 2 khách cho 2,5 đơn/khách, làm tròn 2 chữ số thập phân; khi không có khách phù hợp thì trả 0. Không nhầm với tỷ lệ phần trăm khách mua hoặc tỷ lệ số tiền thanh toán.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "tần suất mua",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi số đơn trên số khách mua tính sao",
+      "5 đơn 2 khách bình quân số đơn khách bao nhiêu trong báo cáo?"
+    ]
+  },
+  {
+    "id": "vi-8447",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ chuyển đổi đếm đơn đã thanh toán theo trạng thái Hoàn thành hay theo tổng tiền đã ghi nhận?",
+    "answerVi": "Theo số tiền trên đơn. Đơn có số đã thanh toán không thấp hơn giá trị thực được xếp nhóm đã thanh toán, còn lại vào chưa thanh toán. Tập đơn mặc định nhận cả Chờ duyệt, Đã duyệt, Đang giao và Hoàn thành còn hiệu lực trong kỳ. Đơn chưa giao vẫn có thể thuộc nhóm đã thanh toán nếu đủ tiền.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "đã thanh toán",
+      "đơn bán"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi số đơn đã trả tiền không cần hoàn thành đơn?",
+      "Đơn đang giao trả đủ có vào số đơn đã thanh toán báo cáo chuyển đổi?"
+    ]
+  },
+  {
+    "id": "vi-8448",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Cài đặt",
+    "questionVi": "Phiếu xuất kho chưa duyệt có thể xuất hiện trong số phiếu xuất ở Tỷ lệ chuyển đổi không?",
+    "answerVi": "Có thể. Chỉ số phiếu xuất/nhập kiểm tra phân hệ Kho đang bật, ngày ghi trên phiếu thuộc kỳ, phiếu hợp lệ và không ở trạng thái Hủy; không mặc định chỉ đếm phiếu hoàn tất. Khi tắt phân hệ Kho, nguồn chỉ số trả không có giá trị thay vì kết luận đã xuất 0. Đây là số phiếu, không phải số lượng hàng đã thực xuất.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "kho",
+      "phiếu xuất"
+    ],
+    "alternativeQuestionsVi": [
+      "Tỷ lệ chuyển đổi phiếu xuất chờ duyệt có được tính",
+      "Báo cáo chuyển đổi phiếu nhập xuất đã tạo khác số đã hoàn thành?"
+    ]
+  },
+  {
+    "id": "vi-8449",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong Tỷ lệ chuyển đổi theo nhân viên, doanh thu được chia 300.000 nhưng Đã thanh toán hiện 800.000 là do đâu?",
+    "answerVi": "Phần Doanh thu khi giới hạn người hoặc phòng dùng tiền doanh thu được chia, còn Đã thanh toán và Chưa thanh toán lấy tổng tiền đã trả và số còn lại của các đơn thuộc tập đó, không nhân tỷ lệ chia doanh thu. Ví dụ nếu tập phù hợp chỉ có một đơn giá trị 1 triệu, đã thu 800.000, chia cho nhân viên 300.000, báo cáo có thể hiện doanh thu 300.000 và thanh toán 800.000. Các tỷ lệ thanh toán chia theo tổng doanh thu trên màn vì vậy có thể vượt 100%.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "doanh thu được chia",
+      "thanh toán"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh thu được chia thấp hơn đã thanh toán trên tỷ lệ chuyển đổi",
+      "Tỷ lệ thanh toán nhân viên vượt 100 phần trăm do doanh thu chia hay số thu?"
+    ]
+  },
+  {
+    "id": "vi-8450",
+    "moduleNameVi": "Báo cáo Tỷ lệ chuyển đổi",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tỷ lệ chuyển đổi theo nguồn khách chỉ hiện các nguồn có doanh thu dương phải không?",
+    "answerVi": "Có trong nhóm doanh thu theo nguồn đã rà. Sau khi tổng hợp, nhóm nguồn không có doanh thu dương không được đưa vào danh sách, và các nguồn còn lại xếp giảm dần theo giá trị. Không thấy một nguồn ở phần doanh thu không có nghĩa chưa có khách hàng gắn nguồn đó; mở danh sách khách hoặc số khách theo nguồn để kiểm tra riêng.",
+    "tags": [
+      "tỷ lệ chuyển đổi",
+      "nguồn khách",
+      "doanh thu"
+    ],
+    "alternativeQuestionsVi": [
+      "Nguồn khách có khách nhưng không hiện trong doanh thu tỷ lệ chuyển đổi",
+      "Tại sao báo cáo doanh thu chuyển đổi thiếu nguồn có tổng bằng 0?"
+    ]
+  },
+  {
+    "id": "vi-8451",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Màn tích hợp ZNS khi mở lần đầu tự chọn nhà cung cấp nào?",
+    "answerVi": "Màn lấy danh sách nhà cung cấp và mở nhà cung cấp đã kết nối đầu tiên tìm được; nếu chưa có thì mặc định chọn Etelecom. Việc đang được chọn trên màn hình không đồng nghĩa đã kết nối. Kiểm tra trạng thái kết nối của đúng hãng doanh nghiệp dùng.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sao vào tích hợp ZNS lại thấy Etelecom dù chưa kết nối?",
+      "Mở cài đặt ZNS sẽ hiện hãng nào khi đã có hãng kết nối?"
+    ]
+  },
+  {
+    "id": "vi-8452",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn một OA khi soạn ZNS có tự điền thông tin nhà cung cấp tương ứng không?",
+    "answerVi": "Có. Khi chọn OA, giao diện dùng OA đó để điền danh tính người gửi, tên OA và nhà cung cấp. Cần kiểm tra mẫu thuộc đúng OA và nhà cung cấp đã chọn trước khi xác nhận.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Soạn ZNS phải chọn hãng riêng hay lấy theo OA đã chọn?",
+      "Đổi OA ở màn soạn thì thông tin bên gửi ZNS thay đổi theo gì?"
+    ]
+  },
+  {
+    "id": "vi-8453",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Chưa chọn OA hoặc chưa chọn mẫu, có thể xác nhận gửi ZNS từ danh sách khách sẵn không?",
+    "answerVi": "Không. Màn soạn kiểm tra OA trước, rồi kiểm tra mẫu, sau đó kiểm tra phạm vi khách. Có khách đã chọn không thay các điều kiện người gửi và mẫu. Hoàn tất đúng các mục trước khi xác nhận.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Có danh sách khách nhưng nút gửi ZNS báo chọn OA hoặc mẫu vì sao?",
+      "Thiếu OA ZNS có được lấy mẫu đã dùng và gửi luôn không?"
+    ]
+  },
+  {
+    "id": "vi-8454",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn một nhóm khách cho ZNS nhưng hệ thống vẫn báo phải chọn khách, điều gì được kiểm tra tiếp?",
+    "answerVi": "Sau khi kiểm tra có ít nhất một nguồn chọn khách, màn soạn gọi bước đếm dự kiến. Nếu kết quả đếm không dương thì dừng trước xác nhận gửi và báo chọn khách. Kiểm tra nhóm, bộ lọc, chiến dịch hoặc danh sách có khách phù hợp, không chỉ tên nhóm.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS đã chọn nhóm nhưng số gửi bằng 0 sao không xác nhận được?",
+      "Thông báo chọn khách ZNS có còn hiện khi danh sách đếm không có người phù hợp không?"
+    ]
+  },
+  {
+    "id": "vi-8455",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Chọn chế độ Gửi sau ZNS nhưng chưa chỉnh lại ngày giờ, hệ thống mặc định thời gian nào?",
+    "answerVi": "Khi chuyển từ Gửi ngay sang Gửi sau, giao diện điền thời điểm hiện tại vào ô lịch. Bạn cần chọn rõ ngày giờ mong muốn trước khi xác nhận; không coi mặc định này là một giờ gửi tương lai đã được lên lịch.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi sau ZNS mặc định mai hay giờ hiện tại?",
+      "Đổi nút gửi sau thì ngày giờ ZNS được khởi tạo thế nào?"
+    ]
+  },
+  {
+    "id": "vi-8456",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Đổi một ZNS đang soạn từ Gửi sau sang Gửi ngay có giữ lịch cũ không?",
+    "answerVi": "Không. Khi chọn Gửi ngay, màn soạn bỏ thời điểm hẹn trước đó. Khi tạo ZNS gốc theo chế độ gửi ngay, thời gian gửi được điền lúc xử lý tạo; trạng thái ban đầu vẫn là chờ gửi. Không suy rằng thao tác đồng nghĩa người nhận đã nhận ngay.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS đã hẹn giờ rồi tích Gửi ngay có còn giờ hẹn không?",
+      "Gửi ngay ZNS có tạo trạng thái thành công ngay từ đầu không?"
+    ]
+  },
+  {
+    "id": "vi-8457",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Mở soạn ZNS từ một khách hoặc danh sách khách đã chọn trước có cần chọn lại từng người không?",
+    "answerVi": "Khi vào từ chức năng chọn khách, màn tạo có thể nạp một khách hoặc danh sách khách đã chọn vào phần người nhận và tải thông tin hiển thị. Kiểm tra danh sách được điền thực tế rồi mới xác nhận, không bỏ qua bước kiểm tra đối tượng.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo ZNS từ danh sách khách hàng có điền sẵn khách không?",
+      "Mở form ZNS từ hồ sơ khách có phải nhập lại mã khách?"
+    ]
+  },
+  {
+    "id": "vi-8458",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Mã chiến dịch và mô tả điền trong màn tạo ZNS có tạo chiến dịch ZNS mới khi chưa có mã đó không?",
+    "answerVi": "Luồng tạo nhóm chiến dịch ZNS tìm theo mã đã điền. Nếu chưa thấy, có thể tạo nhóm với mã, mô tả và người tạo của ZNS gốc. Đây là nhóm của chiến dịch ZNS để thống kê, không tự tạo chiến dịch cơ hội bán hàng.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Tạo ZNS gốc nhập mã chiến dịch mới thì danh sách chiến dịch ZNS có thêm nhóm không?",
+      "Nhập mã nhóm ZNS lúc gửi có tạo chiến dịch marketing cơ hội không?"
+    ]
+  },
+  {
+    "id": "vi-8459",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Tự động hóa",
+    "questionVi": "Tạo đợt ZNS mới dùng mã chiến dịch ZNS đã có nhưng nhập mô tả khác, mô tả nhóm cũ có tự đổi không?",
+    "answerVi": "Nhánh tạo nhóm theo mã dừng khi tìm thấy nhóm đã tồn tại. Nó không dùng mô tả mới để cập nhật nhóm cũ ở bước này. Đối chiếu mô tả nhóm trên màn Chiến dịch ZNS thay vì coi việc nhập lại mã là sửa nhóm.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Nhập lại mã chiến dịch ZNS cũ có thay mô tả nhóm tự động không?",
+      "Hai đợt khác mô tả cùng mã ZNS, hệ thống có tạo thêm nhóm mới không?"
+    ]
+  },
+  {
+    "id": "vi-8460",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Sửa ZNS gốc đã bắt đầu xử lý có nhất thiết ghi đè đợt cũ không?",
+    "answerVi": "Không. Luồng cập nhật đã đối chiếu có nhánh tạo một ZNS gốc mới nếu đợt cũ đã có dấu bắt đầu xử lý; nhánh này cần quyền tạo và dữ liệu hợp lệ. Không xem sửa đợt cũ như hủy hoặc sửa tin đã gửi; kiểm tra danh sách ZNS gốc và từng tin trước khi thao tác tiếp.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa ZNS đã chạy sao xuất hiện đợt mới thay vì đổi đợt cũ?",
+      "Cập nhật tin ZNS gốc đã xử lý có thể tạo lại đợt mới không?"
+    ]
+  },
+  {
+    "id": "vi-8461",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "Người sửa được ZNS gốc có mặc định được gửi lại toàn đợt không?",
+    "answerVi": "Không. Cập nhật nội dung kiểm tra quyền sửa ZNS, còn gửi lại toàn đợt kiểm tra quyền tạo ZNS gốc. Giao diện còn hiển thị khả năng thao tác riêng cho từng dòng. Vì gửi lại có thể gửi trùng tin, phải đối soát trước khi xác nhận.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền sửa ZNS có thay cho quyền gửi lại đợt ZNS không?",
+      "Sao sửa được ZNS nhưng không được gửi lại toàn bộ đợt?"
+    ]
+  },
+  {
+    "id": "vi-8462",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Gửi lại một ZNS gốc có chỉ tác động các tin thất bại trong đợt không?",
+    "answerVi": "Không nên coi là chỉ gửi lại tin lỗi. Luồng gửi lại nguyên đợt đã đối chiếu đưa các tin thuộc đợt về chờ gửi và bỏ kết quả lần gửi trước, không lọc riêng trạng thái thất bại. Cần tra từng tin và cân nhắc phạm vi để tránh gửi lại người đã nhận.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Gửi lại toàn đợt ZNS có thể đưa cả tin đã thành công về chờ gửi không?",
+      "Nút resend ở ZNS gốc có tự chỉ chọn các số chưa gửi thành công không?"
+    ]
+  },
+  {
+    "id": "vi-8463",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa ZNS gốc có chắc đã thu hồi các tin khách nhận được không?",
+    "answerVi": "Không. Luồng xóa ZNS gốc đánh dấu bản ghi không còn hiệu lực và lưu thông tin xóa; không có hành vi thu hồi tin đã nhận trong luồng này. Không dùng việc biến mất trên danh sách làm chứng cứ khách chưa nhận tin.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa đợt ZNS trong Getfly có thu hồi tin trên Zalo không?",
+      "Tin ZNS gốc biến mất sau xóa thì tin bên khách có bị gỡ không?"
+    ]
+  },
+  {
+    "id": "vi-8464",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Trạng thái",
+    "questionVi": "Xóa một chiến dịch ZNS có đồng nghĩa xóa hết mọi tin gửi thuộc chiến dịch đó không?",
+    "answerVi": "Luồng xóa nhóm chiến dịch ZNS đánh dấu nhóm không còn hiệu lực; không thấy bước xóa các tin riêng lẻ trong thao tác này. Không dùng xóa nhóm để thay cho hủy lịch, thu hồi tin hoặc xóa lịch sử; đối chiếu từng đợt và tin riêng.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa nhóm chiến dịch ZNS có tự xóa các tin ZNS con không?",
+      "Chiến dịch ZNS bị xóa có đồng nghĩa lịch sử gửi tin bị xóa không?"
+    ]
+  },
+  {
+    "id": "vi-8465",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Công thức tính",
+    "questionVi": "Số Chưa gửi khi tính lại thống kê một ZNS gốc bao gồm cả tin đang gửi không?",
+    "answerVi": "Có. Phép tính lại thống kê đợt đếm tổng dòng tin thuộc đợt, tách thành công, thất bại và chưa gửi; nhóm chưa gửi gồm cả chờ gửi và đang gửi. Không hiểu chưa gửi chỉ là chưa đưa vào xử lý.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS chưa gửi trong thống kê có cộng các tin đang gửi không?",
+      "Tính lại số tin chưa gửi của đợt ZNS dùng trạng thái nào?"
+    ]
+  },
+  {
+    "id": "vi-8466",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tìm ZNS gốc đã tạo tháng trước nhưng hẹn gửi tháng sau, tại sao danh sách mặc định không hiện?",
+    "answerVi": "Danh sách ZNS gốc mặc định lọc tháng hiện tại theo thời gian gửi, không theo ngày tạo. Đổi khoảng ngày sang thời gian đã hẹn hoặc gửi rồi tìm lại. Không kết luận đợt mất chỉ vì ngày tạo nằm trong tháng đang xem.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS gốc lọc tháng theo ngày tạo hay ngày gửi dự kiến?",
+      "Tạo ZNS hôm nay hẹn tháng sau tìm đợt trên danh sách tháng nào?"
+    ]
+  },
+  {
+    "id": "vi-8467",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Mở lại ZNS gốc nhưng không thấy mẫu cũ còn được chọn, có thể do mẫu không còn khả dụng không?",
+    "answerVi": "Có. Khi tải chi tiết ZNS gốc, hệ thống kiểm tra mẫu của nhà cung cấp; nếu không còn hợp lệ theo kết quả kiểm tra thì trả về không có mẫu được chọn. Kiểm tra OA, nhà cung cấp và mẫu còn sử dụng trước khi cập nhật; không mặc định phải tạo lại mẫu từ đầu.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "ZNS đã lưu trước đó nhưng mở sửa bị mất lựa chọn mẫu là vì sao?",
+      "Mẫu ZNS cũ không còn hiện khi mở chi tiết đợt thì cần kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-8468",
+    "moduleNameVi": "Tiếp thị, chiến dịch, Autofly, biểu mẫu, trang đích và cửa hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Đang xem thống kê chiến dịch ZNS, làm cách nào mở riêng danh sách tin thành công hoặc thất bại?",
+    "answerVi": "Ở thẻ Chiến dịch ZNS, biểu tượng cạnh cột thành công hoặc thất bại mở danh sách tin với nhóm chiến dịch đang chọn và trạng thái tương ứng. Không cần xem mọi tin ở mọi chiến dịch để đối chiếu. Cột chưa gửi là số thống kê riêng.",
+    "tags": [
+      "ZNS",
+      "tin nhắn",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Chiến dịch ZNS có xem chi tiết số gửi thất bại theo nhóm không?",
+      "Bấm biểu tượng cạnh số thành công ZNS sẽ hiện dữ liệu nào?"
+    ]
+  },
+  {
+    "id": "vi-8469",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Đã lưu nhiều ngân hàng VietQR, nếu xóa ngân hàng đang đặt mặc định thì giao diện chọn ngân hàng khác kiểu gì?",
+    "answerVi": "Khi bỏ ngân hàng đang mặc định và còn ngân hàng khác, giao diện đặt ngân hàng đầu tiên còn lại làm mặc định. Thay đổi nằm ở danh sách đang sửa cho tới khi cập nhật. Kiểm tra đúng ngân hàng nhận tiền trước khi lưu, không mặc định hệ thống giữ ngân hàng cũ.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa tài khoản mặc định VietQR thì tài khoản nào được đánh mặc định?",
+      "VietQR bỏ dòng đang mặc định có tự chọn ngân hàng còn lại không?"
+    ]
+  },
+  {
+    "id": "vi-8470",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Thêm ngân hàng VietQR mới có tự đổi ngân hàng mặc định sang dòng mới không?",
+    "answerVi": "Không. Khi thêm dòng mới, giao diện khởi tạo nó không phải mặc định. Chọn nút mặc định của ngân hàng cần dùng sẽ bỏ đánh dấu trên các dòng khác. Cần lưu cấu hình và kiểm tra tài khoản nhận trước khi phát hành mã.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm VietQR ngân hàng mới có tự thay mặc định không?",
+      "Có thể đánh dấu hai ngân hàng mặc định cùng lúc trên màn VietQR không?"
+    ]
+  },
+  {
+    "id": "vi-8471",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Nội dung chuyển khoản VietQR có thể dùng các biến mã đơn và thông tin khách nào?",
+    "answerVi": "Cấu hình Nội dung chuyển khoản có danh sách biến mã đơn, mã khách và tên khách để chèn vào nội dung. Có thể kết hợp nội dung cố định với biến; dùng đúng biến được cung cấp và kiểm tra mã sinh ra cho đúng đơn. Đây là mã ở bước tạo ảnh, không xác nhận giao dịch đã xảy ra.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "VietQR có chèn mã khách tên khách cùng mã đơn vào nội dung thanh toán không?",
+      "Cài nội dung giao dịch VietQR có nút chọn biến CRM nào?"
+    ]
+  },
+  {
+    "id": "vi-8472",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Sửa mô tả đơn bán nhưng giữ nguyên tổng giá trị, Getfly có tạo lại ảnh QR của đơn ngay không?",
+    "answerVi": "Trong luồng lưu QR khi đơn được tạo hoặc sửa, nếu đã có QR và tổng giá trị thực không thay đổi, hệ thống bỏ qua bước tạo lại. Việc sửa ghi chú hay cấu hình ngân hàng không đủ đảm bảo ảnh cũ đổi ngay trong luồng này. Cần kiểm tra mã đang hiển thị trước khi dùng.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa đơn mà tiền không đổi thì QR VietQR cũ có giữ lại không?",
+      "Đổi chi tiết không làm đổi tổng tiền có tự sinh lại QR toàn đơn không?"
+    ]
+  },
+  {
+    "id": "vi-8473",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Đổi tài khoản VietQR mặc định rồi in lại đơn bán có mã QR, bản in dùng tài khoản cũ hay hiện tại?",
+    "answerVi": "Luồng in dùng biến ảnh QR của đơn đã đối chiếu tạo lại mã theo tài khoản mặc định hiện tại nếu kết nối kích hoạt. Khi tạo thành công, ảnh mới ghi vào đơn và dùng trên bản in. Nếu không tạo được, có thể dùng ảnh cũ; vì vậy luôn kiểm tra người nhận thực tế trên bản in trước khi cung cấp cho khách.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "In lại đơn có QR sau đổi ngân hàng mặc định dùng mã nào?",
+      "Mẫu in đơn bán VietQR có làm mới ảnh QR khi in không?"
+    ]
+  },
+  {
+    "id": "vi-8474",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Tắt VietQR hoặc tạo mã mới lỗi, mẫu in đơn có ảnh QR cũ vẫn in được không?",
+    "answerVi": "Luồng tạo lại ảnh khi in có thể dùng ảnh QR đã lưu nếu VietQR không kích hoạt hoặc yêu cầu mới thất bại. Nếu không có ảnh cũ hợp lệ để trả về thì mẫu có biến QR có thể báo không tạo được mã. Do ảnh cũ có thể chứa thông tin tài khoản trước đây, kiểm tra kỹ hoặc không sử dụng nếu chưa xác minh người nhận.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "Không kết nối VietQR nhưng bản in vẫn hiện ảnh QR cũ là sao?",
+      "In lại mẫu có QR lỗi tạo mã thì có giữ mã cũ hay báo lỗi?"
+    ]
+  },
+  {
+    "id": "vi-8475",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Công thức tính",
+    "questionVi": "Ảnh QR VietQR toàn đơn dùng số tiền còn nợ hay tổng giá trị đơn?",
+    "answerVi": "Luồng tạo ảnh QR cho toàn đơn dùng tổng giá trị thực của đơn bán. Không mặc định đó là tiền còn nợ sau các khoản đã thu; khác với mã của một kỳ thanh toán. Nếu đã trả một phần, kiểm tra số tiền cần thu và sử dụng đúng chứng từ hoặc kỳ đã cấu hình, không gửi nhầm mã toàn đơn.",
+    "tags": [
+      "VietQR",
+      "thanh toán",
+      "tích hợp"
+    ],
+    "alternativeQuestionsVi": [
+      "QR VietQR trên bản in đơn có trừ số tiền đã thanh toán không?",
+      "Mã QR toàn đơn và mã kỳ thanh toán lấy số tiền giống nhau không?"
+    ]
+  },
+  {
+    "id": "vi-8476",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Google Translate, Google Speech-to-Text và Gemini có phải cùng một màn cấu hình mô hình AI không?",
+    "answerVi": "Vào Cài đặt → Tích hợp → Tích hợp AI. Google Translate và Google Speech-to-Text mở ngăn riêng cho từng chức năng; Gemini dùng ngăn nhà cung cấp AI cùng kiểu với các nhà cung cấp mô hình khác. Đừng lấy việc kích hoạt chức năng dịch văn bản để kết luận chuyển giọng nói hoặc sinh nội dung đã hoạt động.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Bật dịch Google có thay cấu hình Gemini hoặc phiên âm không?",
+      "Ba tích hợp Google trên Getfly mở cùng form hay khác nhau?"
+    ]
+  },
+  {
+    "id": "vi-8477",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Google Speech-to-Text có hai mục Sử dụng và Tự động phiên âm, bật một mục có tự bật mục còn lại không?",
+    "answerVi": "Không. Hai lựa chọn độc lập và cần bấm Cập nhật để lưu. Với phiên âm tự động bản ghi cuộc gọi, luồng đã đối chiếu cần đồng thời bật Sử dụng và Tự động phiên âm, có bản ghi âm lưu hợp lệ. Bật một công tắc chưa bảo đảm tự phiên âm.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Speech To Text đã bật sử dụng nhưng không tự chuyển chữ vì sao?",
+      "Tự động phiên âm và kích hoạt nhận dạng giọng nói có phải một cài đặt không?"
+    ]
+  },
+  {
+    "id": "vi-8478",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Ngôn ngữ phiên âm mặc định của Google Speech-to-Text ở Getfly là gì khi mới mở cấu hình chưa có dữ liệu?",
+    "answerVi": "Giá trị khởi tạo ở giao diện là tiếng Việt (vi-VN). Ngôn ngữ thực tế lấy theo cấu hình đã lưu; quản trị chọn ngôn ngữ thích hợp với âm thanh và cập nhật. Đây không phải cam kết tự nhận diện mọi ngôn ngữ trong một cuộc gọi.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Google phiên âm cuộc gọi Getfly mặc định tiếng Việt hay tiếng Anh?",
+      "Chọn ngôn ngữ Google Speech-to-Text ở đâu khi cuộc gọi dùng tiếng khác?"
+    ]
+  },
+  {
+    "id": "vi-8479",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã bật tự động phiên âm cuộc gọi, vì sao có cuộc không sinh nội dung chữ?",
+    "answerVi": "Luồng phiên âm tự động chỉ chạy khi tích hợp và tự động phiên âm đều bật, có tên và tệp bản ghi âm, tệp tồn tại, loại âm thanh được hỗ trợ. Ngay cả khi đủ điều kiện, cần kết quả nhận dạng thực tế. Kiểm tra bản ghi có nghe được, loại tệp và cấu hình, không kết luận mất cuộc gọi vì thiếu chữ.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Một số cuộc gọi có audio nhưng không có transcript thì kiểm tra gì?",
+      "Tự động Speech-to-Text có cần tệp ghi âm đã lưu và định dạng phù hợp không?"
+    ]
+  },
+  {
+    "id": "vi-8480",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Phiên âm tự động Google Speech-to-Text kiểm tra những họ định dạng âm thanh nào?",
+    "answerVi": "Luồng bản ghi tự động đối chiếu loại âm thanh như WAV, FLAC, MP3, OGG, WebM, AMR, AMR-WB, audio basic và Speex. Tệp phải có loại âm thanh thực tế tương ứng; đổi tên đuôi không biến định dạng thành hợp lệ. Danh sách này không bảo đảm mọi mã hóa, độ dài hay chất lượng đều nhận dạng thành công.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Speech-to-Text tự động có đọc MP3 WAV OGG từ tổng đài không?",
+      "Bản ghi âm định dạng không hỗ trợ có tự phiên âm được trên Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-8481",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Mở lại phiên âm một cuộc gọi đã có nội dung chữ, hệ thống có nhất thiết nhận dạng lại toàn bộ bản ghi không?",
+    "answerVi": "Không. Luồng phiên âm đã đối chiếu có thể dùng lại nội dung đã lưu của chính cuộc gọi trước khi thực hiện nhận dạng mới. Đổi cấu hình ngôn ngữ không đồng nghĩa mọi transcript cũ được tự tạo lại; nếu kết quả sai, nhờ hỗ trợ xác minh cách cập nhật bản phiên âm của cuộc gọi.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem transcript cuộc gọi lần hai có chạy lại nhận diện âm thanh không?",
+      "Đã đổi ngôn ngữ Speech-to-Text nhưng cuộc gọi cũ vẫn chữ trước đây là sao?"
+    ]
+  },
+  {
+    "id": "vi-8482",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Phiên âm cuộc gọi ở Nhật ký tổng đài và tab Cuộc gọi trên hồ sơ khách có hiển thị từng đoạn kèm thời gian không?",
+    "answerVi": "Có. Hai màn lấy kết quả nhận dạng, chuyển mỗi đoạn thành nội dung chữ và mốc bắt đầu, rồi cập nhật dòng cuộc gọi đang xem. Đối chiếu đoạn tương ứng với âm thanh gốc; chữ nhận dạng không tự chứng minh lời nói chính xác tuyệt đối.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Transcript tổng đài có thể đối chiếu từng câu theo mốc bắt đầu không?",
+      "Trong khách hàng tab cuộc gọi, phiên âm có dữ liệu thời gian từng đoạn không?"
+    ]
+  },
+  {
+    "id": "vi-8483",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Có xem được nội dung phiên âm trên màn Nhật ký tổng đài thì có chắc ghi được nội dung đó vào hồ sơ cuộc gọi không?",
+    "answerVi": "Không. Bước lưu kết quả phiên âm vào bản ghi kiểm tra cuộc gọi phù hợp và quyền cập nhật bản ghi cuộc gọi của người thực hiện. Quyền xem hoặc thấy chữ trên màn không thay cho quyền sửa; khi mở lại thiếu nội dung, nhờ người có quyền hợp lệ đối chiếu.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Phiên âm hiện chữ nhưng mở lại không có nội dung đã lưu do quyền sửa không?",
+      "Quyền xem tổng đài có đủ để kết quả Speech-to-Text lưu vào nhật ký không?"
+    ]
+  },
+  {
+    "id": "vi-8484",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Ngôn ngữ trong ngăn Google Translate của Getfly là ngôn ngữ nguồn hay ngôn ngữ đích cần dịch sang?",
+    "answerVi": "Cài đặt này dùng làm ngôn ngữ đích của yêu cầu dịch. Giao diện khởi tạo tiếng Việt nếu chưa có dữ liệu, nhưng cấu hình đã lưu được nạp lại khi mở. Chọn ngôn ngữ cần nhận kết quả và bấm Cập nhật; khác với ngôn ngữ nhận dạng âm thanh của Speech-to-Text.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Google Translate chỉnh tiếng Việt nghĩa là dịch sang Việt hay chỉ dịch từ Việt?",
+      "Đổi ngôn ngữ đích dịch trên CRM ở đâu?"
+    ]
+  },
+  {
+    "id": "vi-8485",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Được xem hồ sơ khách trong Getfly thì có mặc định được xem và sửa cấu hình Google Translate không?",
+    "answerVi": "Không. Luồng đọc và cập nhật cấu hình đều kiểm tra quyền truy cập Google Translate. Quyền xem hồ sơ khách không thay cho quyền đó. Nếu mục thiết lập không có hoặc bị từ chối, nhờ quản trị đối chiếu quyền phù hợp.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Ai được mở cấu hình dịch Google của doanh nghiệp trong CRM?",
+      "Nhân viên bán hàng có thể tự thay đổi ngôn ngữ Google Translate chỉ nhờ quyền xem khách không?"
+    ]
+  },
+  {
+    "id": "vi-8486",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Đã chọn ngôn ngữ đích Google Translate nhưng chưa bật Sử dụng thì lời yêu cầu dịch mới có chạy không?",
+    "answerVi": "Không. Luồng dịch mới kiểm tra nội dung không trống và tích hợp đã kích hoạt; nếu chưa bật, báo tích hợp chưa hoạt động. Hoàn tất cấu hình và bấm Cập nhật, không chỉ chọn ngôn ngữ. Chưa xác minh mọi màn CRM đều tự dịch nội dung.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Chọn ngôn ngữ Google Translate xong nhưng báo chưa kích hoạt là sao?",
+      "Tắt tích hợp dịch thì yêu cầu dịch văn bản mới có thực hiện được không?"
+    ]
+  },
+  {
+    "id": "vi-8487",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Sau khi tích hợp Gemini thành công, có cần lưu lại cả ngăn cấu hình mỗi lần đổi mô hình mặc định không?",
+    "answerVi": "Ngăn nhà cung cấp AI hiển thị lựa chọn mô hình khi dịch vụ đang bật. Chọn mô hình sẽ thực hiện cập nhật mặc định riêng, rồi nạp lại cấu hình sau khi thành công. Kiểm tra thông báo và lựa chọn đã lưu; không chỉ nhìn tên Gemini trên thẻ tích hợp.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Gemini đổi model trong dropdown có tự cập nhật không?",
+      "Sao ngăn Gemini chưa kết nối thì chưa thấy danh sách model mặc định?"
+    ]
+  },
+  {
+    "id": "vi-8488",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên có thể dùng Gemini ở AutoFly thì có được đổi model mặc định hoặc bật tắt tích hợp AI của công ty không?",
+    "answerVi": "Không thể suy từ quyền dùng. Luồng đổi mô hình mặc định và bật tắt dịch vụ đều kiểm tra quyền sửa tích hợp AI. Nhờ quản trị viên thay đổi khi cần, vì cài đặt mặc định có thể ảnh hưởng tác vụ AI dùng mặc định của nhà cung cấp.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Quyền dùng AI AutoFly có cho đổi model công ty không?",
+      "Ai được bật tắt Gemini và cập nhật mô hình mặc định trong Getfly?"
+    ]
+  },
+  {
+    "id": "vi-8489",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thấy thẻ Gemini trong Tích hợp AI nhưng AutoFly không liệt kê để sử dụng thì kiểm tra gì?",
+    "answerVi": "Danh sách nhà cung cấp chia sẻ cho màn nghiệp vụ chỉ gồm các dịch vụ đang hoạt động. Thẻ tích hợp hiển thị chưa chứng minh đã bật dùng. Kiểm tra trạng thái dịch vụ và danh sách mô hình nhận được sau khi kết nối; không suy từ logo là đã dùng được.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "Gemini có card cài đặt nhưng không thấy trong lựa chọn AI AutoFly vì sao?",
+      "Tắt Gemini ở cấu hình thì còn xuất hiện trong danh sách AI đang hoạt động không?"
+    ]
+  },
+  {
+    "id": "vi-8490",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Tự động hóa",
+    "questionVi": "Nút cải thiện prompt trong AutoFly dùng model được chọn ở hành động hay model mặc định của nhà cung cấp AI?",
+    "answerVi": "Luồng cải thiện prompt đang đối chiếu gửi nội dung và nhà cung cấp đã chọn, sau đó dùng mô hình mặc định của nhà cung cấp để cải thiện. Không mặc định model riêng của hành động cũng được dùng ở bước này. Kết quả cải thiện có thể thay nội dung soạn, nên đọc lại trước khi lưu quy trình.",
+    "tags": [
+      "AI",
+      "tích hợp",
+      "AI"
+    ],
+    "alternativeQuestionsVi": [
+      "AutoFly chọn Gemini model khác mặc định nhưng Improve prompt gọi model nào?",
+      "Cải thiện câu lệnh AI có dùng model mặc định và thay nội dung ô prompt không?"
+    ]
+  },
+  {
+    "id": "vi-8491",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Cài đặt",
+    "questionVi": "Bật Sử dụng PiScale trong Tích hợp phần mềm khác có tự lưu khi gạt công tắc không?",
+    "answerVi": "Không. Vào Cài đặt → Tích hợp → Tích hợp phần mềm khác → PiScale, gạt Sử dụng rồi bấm Cập nhật. Khi lưu thành công màn tải lại và dùng trạng thái đã lưu. Không kết luận các hội thoại cũ được nhập hoặc mọi chức năng liên lạc đã hoạt động chỉ vì bật công tắc.",
+    "tags": [
+      "PiScale",
+      "tích hợp",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "PiScale chỉ cần bật công tắc hay phải cập nhật nữa?",
+      "Vì sao cấu hình Piscale tải lại trang sau lưu?"
+    ]
+  },
+  {
+    "id": "vi-8492",
+    "moduleNameVi": "Đa kênh, tổng đài, tích hợp, đi tuyến và bảo mật tài khoản",
+    "questionType": "Phân quyền",
+    "questionVi": "Được xem hội thoại PiScale có cho tự thay đổi công tắc tích hợp PiScale không?",
+    "answerVi": "Không thể suy như vậy. Luồng đọc và sửa cấu hình đều yêu cầu quyền sửa tích hợp PiScale; quyền mở hội thoại kiểm tra riêng. Nếu chưa có cấu hình, trạng thái mặc định trả về là tắt. Nhờ quản trị đối chiếu, không tạo lại kết nối theo suy đoán.",
+    "tags": [
+      "PiScale",
+      "tích hợp",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ai có quyền vào cấu hình bật tắt Piscale?",
+      "Xem được chat PiScale là đủ để đổi cấu hình tích hợp công ty không?"
+    ]
+  },
+  {
+    "id": "vi-8493",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Công thức tính",
+    "questionVi": "BKAV và eHoaDon Online có thêm dòng chiết khấu toàn hóa đơn khi chỉ nhập khoản giảm bằng tiền mà tỷ lệ giảm bằng 0 không?",
+    "answerVi": "Nhánh tạo dòng chiết khấu riêng của cả hai nhà cung cấp kiểm tra tỷ lệ giảm toàn đơn lớn hơn 0, rồi lấy số tiền giảm toàn đơn cho dòng. Nếu tỷ lệ thực tế bằng 0, nhánh đó không tạo dòng chiết khấu riêng dù có khoản giảm tiền. Kiểm tra tổng và dòng hóa đơn; không tự kết luận toàn bộ chiết khấu bị mất vì còn dữ liệu khác.",
+    "tags": [
+      "Hóa đơn",
+      "tích hợp",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "eHoaDon Online có dòng chiết khấu toàn hóa đơn khi giảm số tiền không giảm % không?",
+      "BKAV giảm tiền toàn đơn mà không có dòng chiết khấu riêng có thể do đâu?"
+    ]
+  },
+  {
+    "id": "vi-8494",
+    "moduleNameVi": "Tích hợp hóa đơn điện tử",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Thay thế hóa đơn BKAV mà không tìm thấy thông tin hóa đơn ban đầu thì Getfly xử lý thế nào?",
+    "answerVi": "Luồng chuẩn bị thay thế cần thông tin mẫu hóa đơn, ký hiệu và số hóa đơn đã liên kết để tham chiếu bản ban đầu; khi cả ba đều thiếu, hệ thống báo không tìm thấy hóa đơn ban đầu để thay thế. Kiểm tra chứng từ đã liên kết và dữ liệu bên BKAV; không thử lập hóa đơn gốc mới để xử lý lỗi thay thế.",
+    "tags": [
+      "Hóa đơn",
+      "tích hợp",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "BKAV báo không tìm thấy hóa đơn ban đầu để thay thế thì kiểm tra mục gì?",
+      "Hóa đơn BKAV thay thế cần tham chiếu số và ký hiệu bản cũ không?"
+    ]
+  },
+  {
+    "id": "vi-8495",
+    "moduleNameVi": "Đơn hàng, báo giá, hợp đồng và bán hàng",
+    "questionType": "Cài đặt",
+    "questionVi": "Tại sao ngăn tích hợp VNPT EContract không cho sửa các ô cấu hình khi đang kết nối?",
+    "answerVi": "Biểu mẫu VNPT EContract khóa các ô cấu hình khi trạng thái kết nối đang bật và nút thao tác chuyển sang Ngắt kết nối. Quản trị viên cần kiểm tra đúng kết nối đang dùng và chọn thời điểm phù hợp nếu cần thay đổi; không nên ngắt chỉ để thử. Không suy rằng ngắt sẽ hủy các hợp đồng đã gửi ký.",
+    "tags": [
+      "Hợp đồng",
+      "tích hợp",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "VNPT EContract đang hoạt động sao không chỉnh được thông tin cấu hình?",
+      "Đổi thông tin VNPT hợp đồng điện tử khi đã kết nối phải lưu như thế nào?"
     ]
   }
 ]

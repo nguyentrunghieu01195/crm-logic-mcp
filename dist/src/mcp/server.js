@@ -273,10 +273,12 @@ export function createCrmLogicMcpServer() {
                 continue;
             lines.push(`${i + 1}. **${h.titleVi}**`);
             lines.push(`   - Nhóm: ${h.categoryVi}`);
+            if (h.relatedOnly)
+                lines.push('   - Mục liên quan một phần; chưa đủ căn cứ để trả lời toàn bộ tình huống.');
             if (h.summaryVi)
                 lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
-            if (h.type === 'playbook' && h.referenceId.startsWith('cam-nang-'))
-                lines.push('   - Xem đầy đủ bằng read_doc: ' + h.referenceId);
+            if (h.type === 'playbook')
+                lines.push('   - Xem đầy đủ bằng read_doc: ' + (h.referenceId.startsWith('cam-nang-') ? h.referenceId : 'cam-nang-' + h.referenceId.replace(/-\d+$/, '')));
         }
         return textResult(lines.join('\n'));
     });
@@ -513,14 +515,19 @@ export function createCrmLogicMcpServer() {
         description: 'Tìm kiếm các tài liệu hướng dẫn và mô tả tính năng nghiệp vụ (đã lược bỏ mã kỹ thuật).',
         inputSchema: {
             query: z.string().optional(),
+            offset: z.number().int().min(0).optional(),
+            limit: z.number().int().min(1).max(100).optional(),
         },
-    }, async ({ query }) => {
+    }, async ({ query, offset, limit }) => {
         const docs = getDiscoverableDocs();
+        const start = offset ?? 0;
         if (!query || query.trim().length === 0) {
             const lines = [`# Danh sách tài liệu nghiệp vụ (${docs.length})`, ''];
-            for (const d of docs) {
+            for (const d of docs.slice(start, start + (limit ?? docs.length))) {
                 lines.push(`- \`${d.id}\` — **${d.titleVi}** _(${d.categoryVi})_`);
             }
+            if (start + (limit ?? docs.length) < docs.length)
+                lines.push('Gọi lại search_docs với offset=' + String(start + (limit ?? docs.length)));
             return textResult(lines.join('\n'));
         }
         const tokens = tokenizeVi(query);
@@ -530,17 +537,18 @@ export function createCrmLogicMcpServer() {
             score: isGoogleSheetTopic(query) && isGoogleSheetTopic(d.titleVi) ? 500 : scoreViMatch(query, tokens, d.titleVi, `${d.headingsVi.join(' ')} ${d.summaryVi}`),
         }))
             .filter((x) => x.score > 0 && (!isGoogleSheetTopic(query) || isGoogleSheetTopic(x.d.titleVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query, x.d.titleVi)))
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 15);
-        if (matches.length === 0) {
+            .sort((a, b) => b.score - a.score || a.d.id.localeCompare(b.d.id));
+        if (matches.length === 0 || start >= matches.length) {
             return textResult(`Không tìm thấy tài liệu nghiệp vụ phù hợp cho "${query}".`);
         }
         const lines = [`# Tài liệu nghiệp vụ liên quan đến "${query}"`, ''];
-        for (const { d } of matches) {
+        for (const { d } of matches.slice(start, start + (limit ?? 15))) {
             lines.push(`- \`${d.id}\` — **${d.titleVi}**`);
             if (d.summaryVi)
                 lines.push(`  - ${d.summaryVi}`);
         }
+        if (start + (limit ?? 15) < matches.length)
+            lines.push('Còn tài liệu liên quan; gọi lại search_docs với offset=' + String(start + (limit ?? 15)));
         return textResult(lines.join('\n'));
     });
     server.registerTool('read_doc', {
@@ -635,7 +643,7 @@ export function createCrmLogicMcpServer() {
             description: tool.description,
             inputSchema: {
                 query: z.string().trim().min(2).max(600).describe('Câu hỏi tiếng Việt hoặc tên đối tượng cần tra cứu'),
-                limit: z.number().int().min(1).max(10).optional(),
+                limit: z.number().int().min(1).max(tool.name === 'search_qa' ? 30 : 10).optional(),
             },
         }, async ({ query, limit }) => {
             const hits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
@@ -648,9 +656,9 @@ export function createCrmLogicMcpServer() {
                 lines.push('Thông báo giống nhau có thể xuất hiện ở nhiều thao tác. Hãy đối chiếu phần áp dụng đúng phân hệ trên màn hình.', '');
             }
             for (const hit of hits) {
-                lines.push('## ' + hit.titleVi, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
-                if (hit.type === 'playbook' && hit.referenceId.startsWith('cam-nang-'))
-                    lines.push('Xem đầy đủ bằng read_doc: ' + hit.referenceId, '');
+                lines.push('## ' + hit.titleVi, hit.categoryVi, '', ...(hit.relatedOnly ? ['Mục liên quan một phần; cần đối chiếu điều kiện, không suy ra kết luận cho toàn bộ tình huống.', ''] : []), hit.summaryVi.slice(0, 4000), '');
+                if (hit.type === 'playbook')
+                    lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
             }
             return textResult(lines.join('\n'));
         });

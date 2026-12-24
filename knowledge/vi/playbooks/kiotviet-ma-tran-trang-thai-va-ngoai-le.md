@@ -6,7 +6,7 @@
 |---|---|---|
 | Chưa cấu hình hoặc xóa hết lựa chọn | Không chạy bộ lọc vận đơn; điều kiện nghiệp vụ khác vẫn áp dụng. | Tìm đơn tương ứng và thử hủy theo điều kiện Getfly. |
 | Chỉ chọn một trạng thái có giá trị khác nhóm không trạng thái | Chỉ những hóa đơn có trạng thái đó qua bước lọc. | Nhánh hủy đi riêng, chạy trước bộ lọc này. |
-| Chọn nhiều trạng thái | Lọc theo danh sách; thiếu hoặc rỗng kiểu không có dữ liệu được xét như Không có trạng thái vận đơn. | Không bị bộ lọc hóa đơn thường loại trước bước xét hủy. |
+| Chọn nhiều trạng thái | Lọc theo danh sách; thiếu trường hoặc giá trị null được xét như Không có trạng thái vận đơn; chuỗi rỗng không mặc nhiên tương đương null (đã kiểm tra phép lọc cục bộ). | Không bị bộ lọc hóa đơn thường loại trước bước xét hủy. |
 | Chỉ chọn Không có trạng thái vận đơn | Trong bản đã đối chiếu, lựa chọn lưu được đọc theo dạng làm nhánh lọc không chạy. Đây là điểm không nhất quán với ý nghĩa lựa chọn trên giao diện. Không dùng nó như bảo đảm giới hạn một nhóm. | Không thay điều kiện hủy của Getfly. |
 | Trạng thái gửi đến không khớp danh sách | Khi bộ lọc đang chạy, hóa đơn bị loại ở bước này; không suy ra lỗi kết nối. | Rà mã đơn và kết quả thử hủy. |
 
