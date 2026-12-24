@@ -1059,12 +1059,16 @@
     "moduleNameVi": "Nhân sự, chấm công và tiền lương",
     "questionType": "Cài đặt",
     "questionVi": "Chưa có mức cơm trưa miễn thuế hiệu lực trong tháng thì sao?",
-    "answerVi": "Khi không tìm được cấu hình thích hợp, phần mềm theo cách xử lý hiện tại miễn toàn bộ phụ cấp cơm trưa. Kiểm tra ngày hiệu lực trước khi kết luận sai bảng lương.",
+    "answerVi": "Khi không tìm được cấu hình thích hợp, phần mềm theo cách xử lý hiện tại miễn toàn bộ phụ cấp cơm trưa. Kiểm tra ngày hiệu lực trước khi kết luận sai bảng lương. Điều này áp dụng cho kỳ lương chưa chốt; số thu nhập chịu thuế từ phụ cấp này bằng 0 khi không có mức cấu hình phù hợp, khác mức miễn được cấu hình bằng 0. Kỳ đã chốt giữ mức đã lưu. Đây là cách tính phần mềm, không phải quy định thuế.",
     "tags": [
       "nhân sự",
       "phép năm",
       "bảng lương",
       "cài đặt"
+    ],
+    "alternativeQuestionsVi": [
+      "Phụ cấp ăn trưa của kỳ chưa chốt không có cấu hình mức miễn thuế áp dụng thì phần chịu thuế bao nhiêu?",
+      "Không tìm thấy cấu hình miễn thuế tiền cơm vào cuối tháng lương thì Getfly tính thế nào?"
     ]
   },
   {
@@ -6143,9 +6147,10 @@
     "questionVi": "Tổng phụ cấp tháng gồm những khoản nào và làm tròn ở đâu?",
     "alternativeQuestionsVi": [
       "Phụ cấp ăn trưa và xăng xe có cộng vào cùng một tổng không?",
-      "Bảng lương làm tròn tổng phụ cấp mấy số lẻ?"
+      "Bảng lương làm tròn tổng phụ cấp mấy số lẻ?",
+      "Khi tổng phụ cấp được tính có cộng lại ăn trưa và xăng xe trong danh sách Phụ cấp khác không?"
     ],
-    "answerVi": "Phần mềm cộng phụ cấp ăn trưa, giữ trẻ, chuyên cần, xăng xe và các phụ cấp khác, rồi làm tròn tổng đến hai chữ số thập phân. Ví dụ lần lượt 500.000, 200.000, 100.000, 150.000 và 50.000 đồng thì tổng là 1.000.000 đồng.",
+    "answerVi": "Phần mềm cộng phụ cấp ăn trưa, giữ trẻ, chuyên cần, xăng xe và các phụ cấp khác, rồi làm tròn tổng đến hai chữ số thập phân. Ví dụ lần lượt 500.000, 200.000, 100.000, 150.000 và 50.000 đồng thì tổng là 1.000.000 đồng. Các khoản mặc định được tách khỏi danh sách Phụ cấp khác; không cộng các khoản đó lần hai khi đối soát.",
     "tags": [
       "tổng phụ cấp",
       "làm tròn"
@@ -6160,7 +6165,7 @@
       "Chuyên cần có chia theo công thực tế không?",
       "Mức chuyên cần 400 nghìn mà đi làm 18 trên 24 công thì được bao nhiêu?"
     ],
-    "answerVi": "Nếu hợp đồng có phụ cấp chuyên cần, lấy mức phụ cấp nhân tỷ lệ tổng công chính thức và thử việc được ghi nhận theo hợp đồng trên công chuẩn toàn tháng. Nếu áp dụng một hợp đồng, mức 400.000 đồng với 18 công trên 24 công chuẩn cho phần này là 300.000 đồng.",
+    "answerVi": "Nếu hợp đồng có phụ cấp chuyên cần, lấy mức phụ cấp nhân tỷ lệ tổng công chính thức và thử việc được ghi nhận theo hợp đồng trên công chuẩn toàn tháng. Nếu áp dụng một hợp đồng, mức 400.000 đồng với 18 công trên 24 công chuẩn cho phần này là 300.000 đồng. Khoản này không trừ riêng phép năm và công tác như ăn trưa; nhánh đang xét không giới hạn tỷ lệ ở 100% thông thường. Đối chiếu công nếu vượt chuẩn.",
     "tags": [
       "chuyên cần",
       "công thực tế"
@@ -6175,7 +6180,7 @@
       "Cách tính trợ cấp giữ trẻ khi có hai con đủ điều kiện?",
       "Phụ cấp giữ trẻ tính theo đầu người hay một mức cố định?"
     ],
-    "answerVi": "Nếu phụ cấp giữ trẻ đã được chọn trong thiết lập áp dụng cho dòng lương, lấy số người được đánh dấu hưởng và có ngày hết hạn còn hiệu lực đến cuối tháng lương nhân mức phụ cấp. Ví dụ 2 người đủ điều kiện và mức 250.000 đồng cho mỗi người thì ra 500.000 đồng.",
+    "answerVi": "Nếu phụ cấp giữ trẻ đã được chọn trong thiết lập áp dụng cho dòng lương, lấy số người được đánh dấu hưởng và có ngày hết hạn còn hiệu lực đến cuối tháng lương nhân mức phụ cấp. Ví dụ 2 người đủ điều kiện và mức 250.000 đồng cho mỗi người thì ra 500.000 đồng. Không chia theo ngày công và không dùng đánh dấu Người phụ thuộc thay cho đánh dấu Nhận phụ cấp.",
     "tags": [
       "giữ trẻ",
       "phụ cấp theo người"
@@ -6188,9 +6193,10 @@
     "questionVi": "Người thân đã được chọn hưởng giữ trẻ, sao tháng này vẫn không được cộng?",
     "alternativeQuestionsVi": [
       "Có đánh dấu phụ cấp giữ trẻ mà bảng lương không tính?",
-      "Hết hạn phụ cấp giữa tháng có được tính không?"
+      "Hết hạn phụ cấp giữa tháng có được tính không?",
+      "Người thân có đánh dấu nhận phụ cấp giữ trẻ nhưng hết hạn giữa tháng thì có tính theo số ngày còn lại không?"
     ],
-    "answerVi": "Với giữ trẻ, phải có ngày hết hạn và ngày đó còn hiệu lực đến cuối tháng lương. Nếu hết hạn giữa tháng hoặc để trống, người đó không được đếm vào phép tính này, dù đã đánh dấu hưởng. Kiểm tra thêm phụ cấp giữ trẻ đã áp dụng cho dòng lương.",
+    "answerVi": "Với giữ trẻ, phải có ngày hết hạn và ngày đó còn hiệu lực đến cuối tháng lương. Nếu hết hạn giữa tháng hoặc để trống, người đó không được đếm vào phép tính này, dù đã đánh dấu hưởng. Kiểm tra thêm phụ cấp giữ trẻ đã áp dụng cho dòng lương. Không chia tỷ lệ khoản giữ trẻ theo số ngày còn hiệu lực trong tháng.",
     "tags": [
       "ngày hết hạn",
       "giữ trẻ"
@@ -6234,9 +6240,10 @@
     "questionVi": "Số tiền bán hàng đã thanh toán đưa vào dòng lương lấy theo kỳ nào và của ai?",
     "alternativeQuestionsVi": [
       "Doanh số đã thu tính lương theo ngày tạo đơn hay ngày trả tiền?",
-      "Dòng đã thu của nhân viên tính theo người tạo đơn hay người phụ trách?"
+      "Dòng đã thu của nhân viên tính theo người tạo đơn hay người phụ trách?",
+      "Đơn bán lập tháng 3 nhưng thu tiền tháng 4 thì số đã thu bán hàng trong lương thuộc tháng nào?"
     ],
-    "answerVi": "Phần thống kê dùng các khoản thanh toán có ngày trả nằm trong tháng lương, gắn với đơn hàng do nhân viên đó phụ trách. Không lấy ngày tạo đơn để thay ngày thanh toán. Ví dụ đơn tháng 4, khách trả ngày 2 tháng 5, khoản đó vào thống kê tháng 5.",
+    "answerVi": "Phần thống kê dùng các khoản thanh toán có ngày trả nằm trong tháng lương, gắn với đơn hàng do nhân viên đó phụ trách. Không lấy ngày tạo đơn để thay ngày thanh toán. Ví dụ đơn tháng 4, khách trả ngày 2 tháng 5, khoản đó vào thống kê tháng 5. Không mặc định tính cho người trực tiếp ghi thanh toán; đối chiếu người phụ trách đơn. Số đã thu không phải tự động là lương bán hàng.",
     "tags": [
       "lương bán hàng",
       "ngày thanh toán",
@@ -6343,9 +6350,10 @@
     "questionVi": "Tiền làm thêm vượt qua mốc miễn thuế giữa một lượt được chia thế nào?",
     "alternativeQuestionsVi": [
       "Đã có 38 giờ, làm thêm 4 giờ thì tính thuế phần nào?",
-      "Lượt làm thêm đi qua giờ thứ 40 thì bị tính thuế cả lượt không?"
+      "Lượt làm thêm đi qua giờ thứ 40 thì bị tính thuế cả lượt không?",
+      "Đủ đúng 40 giờ OT trong tháng có phần tiền OT vượt mốc tính thu nhập chịu thuế không?"
     ],
-    "answerVi": "Trong phiên bản hiện tại, phần mềm cộng dồn theo thứ tự thời gian và miễn 40 giờ đầu tháng. Ví dụ đã có 38 giờ, lượt 4 giờ trị giá 400.000 đồng chỉ đưa 2 trên 4 giờ, tức 200.000 đồng, vào phần thu nhập chịu thuế. Đây là phép tính trong phần mềm, không phải mức luật định.",
+    "answerVi": "Trong phiên bản hiện tại, phần mềm cộng dồn theo thứ tự thời gian và miễn 40 giờ đầu tháng. Ví dụ đã có 38 giờ, lượt 4 giờ trị giá 400.000 đồng chỉ đưa 2 trên 4 giờ, tức 200.000 đồng, vào phần thu nhập chịu thuế. Đây là phép tính trong phần mềm, không phải mức luật định. Thứ tự phân bổ dựa trên ngày/giờ làm thêm, không phải lúc duyệt; tiền chịu thuế của dòng cắt mốc = tiền dòng × số giờ vượt / tổng giờ dòng. Đúng 40 giờ thì phần vượt bằng 0; mốc trong phép tính thuế không phải giới hạn đăng ký làm thêm. Nếu 39 giờ đầu đã dùng, dòng 2 giờ tiếp theo trị giá 300.000 đồng thì phần vượt là 150.000 đồng; dòng tiếp theo 1 giờ giá 100.000 đồng cộng thêm 100.000 đồng. Dùng tiền riêng mỗi dòng, không bình quân toàn tháng.",
     "tags": [
       "làm thêm",
       "40 giờ",
@@ -6421,9 +6429,10 @@
     "questionVi": "Nếu thu nhập vãng lai đúng bằng ngưỡng khấu trừ đã cài thì áp tỷ lệ nào?",
     "alternativeQuestionsVi": [
       "Đúng ngưỡng có bị khấu trừ không?",
-      "Đặt tỷ lệ riêng lúc nghỉ việc, nhưng thu nhập bằng ngưỡng, lấy tỷ lệ nào?"
+      "Đặt tỷ lệ riêng lúc nghỉ việc, nhưng thu nhập bằng ngưỡng, lấy tỷ lệ nào?",
+      "Ngưỡng khấu trừ vãng lai cài 0 đồng, thu nhập 1 triệu và cam kết hoặc tỷ lệ riêng 5%, tỷ lệ chung 10%, số phần mềm tính là bao nhiêu?"
     ],
-    "answerVi": "Nếu thu nhập chịu thuế bằng hoặc trên ngưỡng, phép tính ưu tiên tỷ lệ chung trong thiết lập, không dùng tỷ lệ riêng. Ví dụ giả định ngưỡng 5 triệu đồng và tỷ lệ chung 10%, thu nhập đúng 5 triệu thì số khấu trừ là 500.000 đồng.",
+    "answerVi": "Nếu thu nhập chịu thuế bằng hoặc trên ngưỡng, phép tính ưu tiên tỷ lệ chung trong thiết lập, không dùng tỷ lệ riêng. Ví dụ giả định ngưỡng 5 triệu đồng và tỷ lệ chung 10%, thu nhập đúng 5 triệu thì số khấu trừ là 500.000 đồng. Nếu ngưỡng được cấu hình bằng 0, mọi thu nhập tính thuế không âm đạt ngưỡng; ví dụ 1 triệu và tỷ lệ chung giả định 10% cho 100.000 đồng, kể cả có lựa chọn cam kết hoặc tỷ lệ riêng. Không coi ngưỡng bằng 0 là chưa cấu hình.",
     "tags": [
       "ngưỡng vãng lai",
       "tỷ lệ cài đặt"
@@ -27260,7 +27269,8 @@
     ],
     "alternativeQuestionsVi": [
       "Hợp đồng mới có hiệu lực ngày 16, hợp đồng cũ vẫn ghi đến ngày 25 thì phần tính lương cũ đến ngày nào?",
-      "Hai hợp đồng đang cùng hiệu lực trong một đoạn của tháng có tính cả hai cho cùng ngày không?"
+      "Hai hợp đồng đang cùng hiệu lực trong một đoạn của tháng có tính cả hai cho cùng ngày không?",
+      "Hai hợp đồng có ngày hiệu lực chồng nhau trong tháng thì ngày công được phân kỳ thế nào?"
     ]
   },
   {
@@ -31482,7 +31492,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Xử lý lỗi",
     "questionVi": "Đơn làm thêm đã duyệt và có số công, vì sao số tiền làm thêm vẫn bằng 0?",
-    "answerVi": "Ngoài kết quả đã duyệt, phép tính cần công chuẩn dương và một khoảng tính lương hợp đồng phủ trọn giờ bắt đầu, kết thúc của phiếu. Nếu phiếu đi qua mốc đổi hợp đồng và không khoảng nào phủ trọn, hoặc công chuẩn vẫn bằng 0, số tiền của dòng có thể bằng 0 dù có công làm thêm.",
+    "answerVi": "Ngoài kết quả đã duyệt, phép tính cần công chuẩn dương và một khoảng tính lương hợp đồng phủ trọn giờ bắt đầu, kết thúc của phiếu. Nếu phiếu đi qua mốc đổi hợp đồng và không khoảng nào phủ trọn, hoặc công chuẩn vẫn bằng 0, số tiền của dòng có thể bằng 0 dù có công làm thêm. Không chia tự động tiền một phiếu theo hai hợp đồng trong nhánh này.",
     "tags": [
       "lương làm thêm",
       "hợp đồng",
@@ -31490,7 +31500,8 @@
     ],
     "alternativeQuestionsVi": [
       "Tăng ca đúng lúc đổi hợp đồng, sao chi tiết lương vẫn thấy công nhưng không có tiền?",
-      "Phiếu làm thêm kéo qua ngày chuyển hợp đồng có thể không tìm được mức lương tính không?"
+      "Phiếu làm thêm kéo qua ngày chuyển hợp đồng có thể không tìm được mức lương tính không?",
+      "Sửa bảng lương nhưng phiếu OT không nằm trọn thời gian tính lương của hợp đồng thì vì sao tiền OT có thể bằng 0?"
     ]
   },
   {
@@ -31498,7 +31509,7 @@
     "moduleNameVi": "Số liệu kế toán, chấm công và báo cáo theo kỳ",
     "questionType": "Công thức tính",
     "questionVi": "Chi tiết lương làm thêm lấy tỷ lệ nhân từ ca làm hay từ quy trình duyệt đơn?",
-    "answerVi": "Phép tính lấy số công làm thêm ghi ở kết quả, nhân mức lương một công và nhân tỷ lệ tiền làm thêm của quy trình gắn với đơn. Mức lương một công lấy mức lương của hợp đồng dùng để tính chia công chuẩn kỳ. Khi đối chiếu, kiểm tra quy trình của cả hai đơn thay vì chỉ so loại ngày trên lịch ca.",
+    "answerVi": "Phép tính lấy số công làm thêm ghi ở kết quả, nhân mức lương một công và nhân tỷ lệ tiền làm thêm của quy trình gắn với đơn. Mức lương một công lấy mức lương của hợp đồng dùng để tính chia công chuẩn kỳ. Khi đối chiếu, kiểm tra quy trình của cả hai đơn thay vì chỉ so loại ngày trên lịch ca. Ví dụ lương 12 triệu, công chuẩn 24, công OT 0,5 và tỷ lệ quy trình 150% thì tiền 375.000 đồng; hệ số chỉ là dữ liệu giả định.",
     "tags": [
       "lương làm thêm",
       "hệ số",
@@ -31506,7 +31517,8 @@
     ],
     "alternativeQuestionsVi": [
       "Tỷ lệ trên dòng lương tăng ca đối chiếu ở thiết lập nào?",
-      "Có cùng số công làm thêm mà tiền khác thì kiểm tra hệ số nào trên Getfly?"
+      "Có cùng số công làm thêm mà tiền khác thì kiểm tra hệ số nào trên Getfly?",
+      "Tiền OT theo công dùng lương hợp đồng hay số giờ nhân trực tiếp một mức cố định?"
     ]
   },
   {
@@ -45214,7 +45226,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Giá trị của “Số tiền phụ cấp ăn trưa tối đa được miễn thuế” được dùng như thế nào?",
-    "answerVi": "Với bảng lương chưa chốt, hệ thống chọn mức miễn thuế đang có hiệu lực vào ngày cuối tháng của kỳ lương. Phần chịu thuế theo phép tính của phần mềm là phụ cấp ăn trưa trừ mức miễn, nhưng không nhỏ hơn 0.",
+    "answerVi": "Với bảng lương chưa chốt, hệ thống chọn mức miễn thuế đang có hiệu lực vào ngày cuối tháng của kỳ lương. Phần chịu thuế theo phép tính của phần mềm là phụ cấp ăn trưa trừ mức miễn, nhưng không nhỏ hơn 0. Ví dụ giả định phụ cấp 900.000 đồng và mức miễn được cấu hình bằng 0 thì cả 900.000 là phần chịu thuế trong phép tính; khác với trường hợp chưa cấu hình mức áp dụng. Đây không phải tư vấn thuế.",
     "tags": [
       "Nhân sự – Tiền lương",
       "cấu hình"
@@ -46354,7 +46366,7 @@
     "moduleNameVi": "Tra cứu thiết lập quản trị",
     "questionType": "Cài đặt",
     "questionVi": "Giá trị của “Cài đặt phần trăm lương P3” được dùng như thế nào?",
-    "answerVi": "Chọn phòng ban và khoảng hiệu lực phủ toàn bộ tháng lương. Getfly nhân P3 theo hợp đồng với tỷ lệ KPI tháng, rồi nhân tỷ lệ P3 tháng hoặc tỷ lệ P3 sáu tháng tương ứng.",
+    "answerVi": "Chọn phòng ban và khoảng hiệu lực phủ toàn bộ tháng lương. Getfly nhân P3 theo hợp đồng với tỷ lệ KPI tháng, rồi nhân tỷ lệ P3 tháng hoặc tỷ lệ P3 sáu tháng tương ứng. Nếu không tìm được cấu hình đúng phòng ban phủ trọn tháng, cả hai tỷ lệ bằng 0. Ví dụ giả định P3 nguồn 2.000.000, KPI 75%, tỷ lệ tháng 60%, sáu tháng 40%: 900.000 và 600.000 đồng; khoản ghi nhận sáu tháng chưa phải tiền đã thực chi.",
     "tags": [
       "Nhân sự – Tiền lương",
       "cấu hình"
@@ -65370,7 +65382,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Trạng thái",
     "questionVi": "Khi mới tạo bảng lương, mọi dòng nhân viên được tạo có hiện mặc định không?",
-    "answerVi": "Không. Với những người đủ điều kiện để tạo dòng, hồ sơ Đang làm việc hoặc Thử việc được bật hiển thị mặc định. Các trạng thái còn lại không mặc nhiên hiện, dù có thể đã có dòng. Trước khi thêm lại, kiểm tra Cài đặt hiển thị của đúng phòng và kỳ.",
+    "answerVi": "Không. Với những người đủ điều kiện để tạo dòng, hồ sơ Đang làm việc hoặc Thử việc được bật hiển thị mặc định. Các trạng thái còn lại không mặc nhiên hiện, dù có thể đã có dòng. Trước khi thêm lại, kiểm tra Cài đặt hiển thị của đúng phòng và kỳ. Luồng lập bảng lấy tài khoản còn hiệu lực, kích hoạt HRM và thuộc các phòng chọn; ẩn dòng không đồng nghĩa chưa tạo hoặc không xuất hiện ở báo cáo.",
     "tags": [
       "bang-luong",
       "hien-thi",
@@ -65378,7 +65390,8 @@
     ],
     "alternativeQuestionsVi": [
       "Có dòng lương nhưng vừa lập bảng không thấy nhân viên, trạng thái hồ sơ ảnh hưởng thế nào?",
-      "Nhân viên nào được bật Hiển thị mặc định ngay khi sinh dòng lương?"
+      "Nhân viên nào được bật Hiển thị mặc định ngay khi sinh dòng lương?",
+      "Những người có tài khoản HRM nhưng không ở trạng thái làm việc hoặc thử việc khi lập bảng được xử lý thế nào?"
     ]
   },
   {
@@ -65562,7 +65575,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Xử lý lỗi",
     "questionVi": "Bậc lương mới có giá trị nhưng P1/P2 của tháng vẫn bằng 0, cần kiểm tra ngày nào?",
-    "answerVi": "Kiểm tra đúng bảng/bậc lương được gắn vào hợp đồng và khoảng hiệu lực của bảng bậc lương. Luồng lấy P1, P2, P3 của kỳ yêu cầu bảng được gắn còn hiệu lực và phủ từ đầu đến hết tháng, sau đó mới đối chiếu bậc cụ thể. Nếu bảng mới bắt đầu giữa tháng hoặc không tìm thấy bậc khớp, nguồn này trả giá trị mặc định 0.",
+    "answerVi": "Kiểm tra đúng bảng/bậc lương được gắn vào hợp đồng và khoảng hiệu lực của bảng bậc lương. Luồng lấy P1, P2, P3 của kỳ yêu cầu bảng được gắn còn hiệu lực và phủ từ đầu đến hết tháng, sau đó mới đối chiếu bậc cụ thể. Nếu bảng mới bắt đầu giữa tháng hoặc không tìm thấy bậc khớp, nguồn này trả giá trị mặc định 0. Mức ăn trưa lấy từ cùng dòng bậc lương cũng khởi tạo 0 nếu không có nguồn phù hợp.",
     "tags": [
       "bang-luong",
       "bac-luong",
@@ -65570,7 +65583,8 @@
     ],
     "alternativeQuestionsVi": [
       "Tại sao bậc lương bắt đầu ngày 15 không cấp P1 P2 cho bảng lương tháng đó?",
-      "Luồng lấy P1/P2 yêu cầu bậc trên hợp đồng và bảng hiệu lực đủ cả tháng thế nào?"
+      "Luồng lấy P1/P2 yêu cầu bậc trên hợp đồng và bảng hiệu lực đủ cả tháng thế nào?",
+      "Vì sao hợp đồng mới có ngạch lương nhưng lương theo công của kỳ lại bằng 0 khi ngạch chỉ hiệu lực nửa tháng?"
     ]
   },
   {
@@ -65578,7 +65592,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Phân biệt khái niệm",
     "questionVi": "Cột Lương cơ bản lấy từ đâu khi một nhân viên có hai hợp đồng giao với tháng?",
-    "answerVi": "Trong nhánh này, Lương cơ bản lấy trên hợp đồng cuối theo thứ tự ngày hiệu lực của các hợp đồng còn hợp lệ giao với kỳ. Nó khác mức lương P1/P2 tổng hợp theo công chuẩn từng hợp đồng. Khi đối chiếu khoản lấy Lương cơ bản làm căn cứ, xem hợp đồng sau cùng thay vì lấy trung bình hai mức.",
+    "answerVi": "Trong nhánh này, Lương cơ bản lấy trên hợp đồng cuối theo thứ tự ngày hiệu lực của các hợp đồng còn hợp lệ giao với kỳ. Nó khác mức lương P1/P2 tổng hợp theo công chuẩn từng hợp đồng. Khi đối chiếu khoản lấy Lương cơ bản làm căn cứ, xem hợp đồng sau cùng thay vì lấy trung bình hai mức. Căn cứ bảo hiểm cả hai bên dùng mức cơ bản này, với điều kiện có ít nhất một hợp đồng chính thức giao kỳ và cấu hình mỗi bên hợp lệ; không bình quân mức 9 và 12 triệu nếu mức 12 triệu thuộc hợp đồng hiệu lực sau.",
     "tags": [
       "bang-luong",
       "luong-co-ban",
@@ -65586,7 +65600,8 @@
     ],
     "alternativeQuestionsVi": [
       "Có nhiều hợp đồng trong tháng thì Lương cơ bản là mức bình quân hay mức của hợp đồng sau?",
-      "Lương cơ bản trên dòng lương có cùng phép gộp như lương theo công không?"
+      "Lương cơ bản trên dòng lương có cùng phép gộp như lương theo công không?",
+      "Tháng có hợp đồng chính thức lương cơ bản 9 triệu rồi hợp đồng khác hiệu lực muộn hơn 12 triệu, bảo hiểm có tính bình quân hai mức không?"
     ]
   },
   {
@@ -65594,7 +65609,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Công thức tính",
     "questionVi": "Phụ cấp ăn trưa dùng đủ số công trên phiếu hay gạt ngày phép và công tác ra khỏi phép tính?",
-    "answerVi": "Phần ăn trưa tự tính chỉ xét hợp đồng có áp dụng khoản này. Getfly cộng công chính thức và thử việc, trừ công nghỉ phép năm và công tác của hợp đồng, chia tổng công chuẩn của tháng rồi giới hạn tỷ lệ từ 0 đến 100%. Ví dụ mức 1,2 triệu, 20 công gồm 1 phép và 1 công tác trên 24 công chuẩn thì số tính là 900.000 đồng. Đây là số phụ cấp trong phần mềm, không phải ngưỡng miễn thuế.",
+    "answerVi": "Phần ăn trưa tự tính chỉ xét hợp đồng có áp dụng khoản này. Getfly cộng công chính thức và thử việc, trừ công nghỉ phép năm và công tác của hợp đồng, chia tổng công chuẩn của tháng rồi giới hạn tỷ lệ từ 0 đến 100%. Ví dụ mức 1,2 triệu, 20 công gồm 1 phép và 1 công tác trên 24 công chuẩn thì số tính là 900.000 đồng. Đây là số phụ cấp trong phần mềm, không phải ngưỡng miễn thuế. Khi công chuẩn toàn tháng bằng 0, nhánh tự tính không thực hiện phép chia.",
     "tags": [
       "bang-luong",
       "phu-cap",
@@ -65610,7 +65625,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Công thức tính",
     "questionVi": "Phụ cấp xăng xe và ăn trưa có cùng bị chặn ở đúng mức phụ cấp tháng không?",
-    "answerVi": "Không nên mặc định giống nhau. Cả hai đều lấy công thường sau khi bỏ phần nghỉ phép năm và công tác, chia công chuẩn của tháng theo hợp đồng áp dụng. Riêng ăn trưa chặn tỷ lệ từ 0 đến 100%; nhánh xăng xe trong bản đối chiếu không chặn ở 100%. Ví dụ 22 công hợp lệ trên 20 công chuẩn cho tỷ lệ xăng 110%, còn ăn trưa tối đa 100%.",
+    "answerVi": "Không nên mặc định giống nhau. Cả hai đều lấy công thường sau khi bỏ phần nghỉ phép năm và công tác, chia công chuẩn của tháng theo hợp đồng áp dụng. Riêng ăn trưa chặn tỷ lệ từ 0 đến 100%; nhánh xăng xe trong bản đối chiếu không chặn ở 100%. Ví dụ 22 công hợp lệ trên 20 công chuẩn cho tỷ lệ xăng 110%, còn ăn trưa tối đa 100%. Chi tiết: giới hạn tối đa trong phép tính xăng xe là số nhân 100, không phải số nhân 1; không có chặn dưới 0 ở nhánh này. Mức giả định 600.000 đồng với 22/20 công cho 660.000 đồng xăng xe, còn ăn trưa tối đa 600.000 đồng. Nếu kết quả vượt hoặc ngược dấu, kiểm tra nguồn công.",
     "tags": [
       "bang-luong",
       "phu-cap",
@@ -65642,7 +65657,7 @@
     "moduleNameVi": "Bảng lương và đối soát",
     "questionType": "Trạng thái",
     "questionVi": "Phụ cấp khác nhập tay có mất khi bấm tính lại bảng lương không?",
-    "answerVi": "Khoản đúng loại Nhập tay lấy lại số đã lưu của cùng phụ cấp trên dòng, nếu khoản đó vẫn thuộc cấu hình áp dụng. Nếu mới xuất hiện và chưa có giá trị cũ, mặc định là 0. Khoản dạng Cố định và Theo công không dùng cơ chế giữ số nhập tay này.",
+    "answerVi": "Khoản đúng loại Nhập tay lấy lại số đã lưu của cùng phụ cấp trên dòng, nếu khoản đó vẫn thuộc cấu hình áp dụng. Nếu mới xuất hiện và chưa có giá trị cũ, mặc định là 0. Khoản dạng Cố định và Theo công không dùng cơ chế giữ số nhập tay này. Chỉ loại Nhập tay được đánh dấu cho sửa số tiền; vẫn cần quyền và trạng thái phù hợp. Nếu khoản không còn áp dụng, không mặc định số cũ còn xuất hiện.",
     "tags": [
       "bang-luong",
       "phu-cap",
@@ -65818,7 +65833,7 @@
     "moduleNameVi": "Báo cáo bảo hiểm nhân sự",
     "questionType": "Công thức tính",
     "questionVi": "Đổi mức lương đóng nhưng tiền tôi nhập tay không đổi khi một bên chưa có tỷ lệ cấu hình, có đúng không?",
-    "answerVi": "Có. Trong lúc chỉnh dòng ở mẫu mới, nếu tỷ lệ của một bên được trả về là 0 thì giao diện giữ nguyên số tiền của bên đó, không tự ghi đè thành 0. Bên có tỷ lệ khác 0 được tính lại. Phân biệt với dòng gợi ý mới, nơi thiếu cấu hình có thể cho số tiền ban đầu bằng 0.",
+    "answerVi": "Có. Trong lúc chỉnh dòng ở mẫu mới, nếu tỷ lệ của một bên được trả về là 0 thì giao diện giữ nguyên số tiền của bên đó, không tự ghi đè thành 0. Bên có tỷ lệ khác 0 được tính lại. Phân biệt với dòng gợi ý mới, nơi thiếu cấu hình có thể cho số tiền ban đầu bằng 0. Riêng nhóm Báo giảm trên báo cáo bảo hiểm mẫu mới không có khoản tiền đóng trong bước tính lại này. Không áp quy tắc giữ số nhập tay của thao tác chỉnh báo cáo để suy tiền bảo hiểm khởi tạo trên bảng lương.",
     "tags": [
       "bảo hiểm",
       "chỉnh dòng",
@@ -65826,7 +65841,8 @@
     ],
     "alternativeQuestionsVi": [
       "Sửa lương đóng khi tỷ lệ doanh nghiệp là 0 có xóa tiền doanh nghiệp đã nhập không?",
-      "Tại sao đổi mức lương đóng chỉ làm thay đổi số của người lao động mà không đổi số doanh nghiệp?"
+      "Tại sao đổi mức lương đóng chỉ làm thay đổi số của người lao động mà không đổi số doanh nghiệp?",
+      "Trên báo cáo bảo hiểm chỉnh tiền lương đóng, tỷ lệ một bên bằng 0 thì giữ số đã nhập thế nào, nhóm Báo giảm có tính lại không?"
     ]
   },
   {
@@ -88041,6 +88057,1281 @@
     "alternativeQuestionsVi": [
       "Ô tiền bảo mật có được tính vào tổng tại cuối bảng đang xem không?",
       "Có nên đối soát toàn bộ doanh số bằng tổng các dòng còn nhìn thấy?"
+    ]
+  },
+  {
+    "id": "vi-9001",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi lập bảng lương mới, hệ thống lấy công, hợp đồng và KPI theo thứ tự nào trước khi ra thực lĩnh?",
+    "answerVi": "Luồng lập dòng lương chuẩn bị dữ liệu người và các chỉ số ban đầu, sau đó tính lại cho từng người. Thứ tự khởi tạo của bước tính lại: mức lương từ hợp đồng, quỹ nội bộ, công, KPI, phụ cấp, giảm trừ, thưởng, tạm ứng, bảo hiểm và phạt. Sau đó xử lý các chỉ số phụ thuộc, thuế, thu nhập sau thuế và tổng thanh toán. Không dùng thứ tự cột hiển thị để suy thứ tự tính toán.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Thứ tự xử lý chỉ số trong bảng lương mới là gì?",
+      "Tính hợp đồng, công, KPI và thực lĩnh theo trình tự nào?"
+    ]
+  },
+  {
+    "id": "vi-9002",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Lập bảng lương lần đầu và cập nhật danh sách nhân viên vào bảng lương có đều nạp lại công từ chấm công không?",
+    "answerVi": "Không mặc định như nhau. Khi lập mới, bước tính lại từng dòng được yêu cầu nạp lại công; khi cập nhật danh sách, dòng đã tồn tại được ghép lại thông tin đã nhập trước đó và gọi tính lại mà không bật yêu cầu nạp công theo cùng cách. Kiểm tra chức năng tính lại công và số công của dòng sau cập nhật, đừng coi mọi lần lưu đều thay số công. Khi sửa danh sách phòng ban, chuẩn bị lại phạm vi người; ưu tiên giá trị đã lưu của dòng cũ rồi tính lại, đối chiếu cả dòng cũ và mới trước khi gửi.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Thêm người vào bảng lương có nạp công giống lập mới không?",
+      "Cập nhật danh sách bảng lương có tự tính lại công cũ không?",
+      "Thêm phòng ban vào một bảng lương đã tồn tại có làm lại toàn bộ ngày công của người cũ không?"
+    ]
+  },
+  {
+    "id": "vi-9003",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bấm tính lại một hạng mục trong dòng lương có chắc mọi chỉ số khác được giữ nguyên không?",
+    "answerVi": "Không. Tính lại một nhóm chỉ số vẫn chuẩn bị các nguồn hợp đồng, công, KPI, phụ cấp, giảm trừ, thưởng và các nhóm liên quan; một số chỉ số phụ thuộc được đưa vào tính lại. Tổng thanh toán luôn được cập nhật ở cuối bước tính. Kiểm tra cả chỉ số mục tiêu và các tổng liên quan sau khi lưu.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại một cột lương có thay tổng thanh toán không?",
+      "Tính lại một nhóm chỉ số có chạy các phép liên quan không?"
+    ]
+  },
+  {
+    "id": "vi-9004",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi tính lại phụ cấp, vì sao thu nhập tính thuế và thuế TNCN cũng thay đổi?",
+    "answerVi": "Trong luồng tính lại đã rà, chọn nhóm phụ cấp hoặc tổng phụ cấp sẽ bổ sung chuỗi phụ thuộc: tổng phụ cấp, thu nhập tính thuế tạm tính, thuế TNCN, thu nhập sau thuế. Vì vậy sửa phụ cấp có thể ảnh hưởng các tổng đó ngay cả khi không chỉnh trực tiếp thuế. Số tiền cuối cùng cần đối chiếu theo cấu hình và dữ liệu thực tế của kỳ, không suy theo công thức pháp luật chung.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa phụ cấp có tính lại thu nhập chịu thuế không?",
+      "Tính lại phụ cấp kéo theo các cột thuế nào?"
+    ]
+  },
+  {
+    "id": "vi-9005",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Hai hợp đồng giao với cùng tháng có P3 lần lượt 2 triệu và 3 triệu thì P3 nguồn kỳ có cộng cả hai không?",
+    "answerVi": "Không trong bước khởi tạo hợp đồng của bộ tính lại đã rà. Hợp đồng hợp lệ giao kỳ được lấy theo ngày hiệu lực tăng dần; P3 nguồn kỳ được gán theo từng hợp đồng và giá trị cuối là P3 của hợp đồng cuối được xử lý, không cộng hai P3 hay chia theo số công. Trong ví dụ giả lập, nếu hợp đồng 3 triệu hiệu lực sau thì nguồn là 3 triệu. Khi trùng ngày hiệu lực chưa có quy tắc ưu tiên phụ được xác minh.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "3P"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi hợp đồng giữa tháng thì P3 theo hợp đồng cuối hay tổng cả hai?",
+      "Nguồn P3 của kỳ có chia theo công từng hợp đồng không?"
+    ]
+  },
+  {
+    "id": "vi-9006",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ hưởng lương 80% trên hợp đồng có tự giảm P3 nguồn theo hợp đồng còn 80% trước khi nhân KPI không?",
+    "answerVi": "Không trong khởi tạo bộ tính lại đã rà. Tỷ lệ hưởng áp dụng cho tổng P1 và P2 dùng tính theo công; P3 nguồn được lấy riêng trực tiếp từ bậc lương. Sau đó P3 thực tế tháng và phần ghi nhận sáu tháng được tính theo KPI tháng và tỷ lệ P3 cấu hình. Đừng nhân thêm tỷ lệ hưởng lương vào P3 nếu đang đối chiếu đúng phép tính này.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "3P"
+    ],
+    "alternativeQuestionsVi": [
+      "P3 có nhân tỷ lệ hưởng hợp đồng trước khi KPI không?",
+      "Hưởng 80% trên hợp đồng có giảm P3 giống P1 P2 không?"
+    ]
+  },
+  {
+    "id": "vi-9008",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Nếu P3 nguồn 2 triệu, KPI tháng 120% và tỷ lệ P3 tháng 100% thì phép nhân tự giới hạn ở 2 triệu không?",
+    "answerVi": "Ở bước nhân P3 với tỷ lệ KPI và tỷ lệ tháng đã rà không thấy phép giới hạn tối đa riêng tại bước này. Nếu KPI đầu vào thực sự là 120% và tỷ lệ tháng 100%, ví dụ toán học cho 2,4 triệu. Điều kiện tính và giới hạn của KPI nguồn hoặc cấu hình tỷ lệ cần xác minh riêng; không suy mọi kỳ cho phép KPI vượt 100%. Điều kiện hệ thống lấy tỷ lệ là cấu hình đúng phòng ban và phủ toàn bộ tháng lương; nếu không có bản phù hợp, cả hai tỷ lệ P3 đều bằng 0.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "3P"
+    ],
+    "alternativeQuestionsVi": [
+      "KPI vượt 100 phần trăm có làm P3 vượt P3 gốc trong phép tính không?",
+      "Bước nhân P3 có trần riêng bằng P3 hợp đồng không?"
+    ]
+  },
+  {
+    "id": "vi-9009",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khi kỳ lương đã có KPI tháng lưu trước đó, nhưng tính lại không còn tìm được bảng KPI phù hợp thì có luôn về 0 không?",
+    "answerVi": "Không thể mặc định. Bộ tính lại khôi phục các chỉ số đã lưu trước khi đọc KPI. Nhánh KPI v2 không tìm được bảng hoặc chỉ tiêu đã chốt thì không cập nhật điểm trong bước đó; nhánh KPI v3 không tìm được bảng phù hợp cũng không cập nhật. Nếu v3 tìm được bảng nhưng thiếu bản chốt người dùng, bước đó gán 0. Đối chiếu bản KPI nguồn và giá trị đã lưu trước khi kết luận nguyên nhân.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "Không tìm được KPI đã chốt khi tính lại lương thì điểm cũ có luôn bị xóa?",
+      "Thiếu bảng KPI hoặc thiếu bản chốt v3 khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9010",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Bảng lương dùng cả điểm KPI v2 và KPI v3 rồi cộng lại khi doanh nghiệp đổi phiên bản KPI không?",
+    "answerVi": "Không. Bộ tính lại chọn nhánh KPI v2 hoặc KPI v3 theo cấu hình phiên bản hiện tại. V2 đọc chỉ tiêu đã chốt của nhân viên và kỳ; v3 đọc tổng điểm từ bản chốt nhân viên của kỳ. Không có phép cộng hai phiên bản trong bước này. Khi đổi cấu hình, xác minh kỳ lịch sử có nguồn chốt phù hợp và kết quả tính lại.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "Khi chuyển KPI v2 sang v3 có cộng điểm hai hệ vào bảng lương không?",
+      "Bảng lương chọn một hay cả hai nguồn KPI?"
+    ]
+  },
+  {
+    "id": "vi-9011",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "KPI v3 đã chốt kỳ trước, nhân viên đổi chức danh tháng này thì khi tính lại lương kỳ trước có mặc định lấy bảng KPI chức danh hiện tại không?",
+    "answerVi": "Không nên mặc định. Luồng xác định bảng KPI v3 kỳ quá khứ dựa vào bản chốt của nhân viên theo kỳ và bảng KPI còn hợp lệ; kỳ hiện tại có nhánh xác định theo chức danh và bảng áp dụng. Kiểm tra bản chốt đúng kỳ, không suy chức danh hiện tại quyết định mọi bảng lương lịch sử.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "KPI"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại lương kỳ trước sau khi đổi chức danh dùng KPI nào?",
+      "KPI đã chốt tháng cũ có tra theo chức danh mới không?"
+    ]
+  },
+  {
+    "id": "vi-9012",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng thưởng trước thuế của bộ tính lại có cộng P3 sáu tháng của mỗi kỳ trực tiếp vào tiền thưởng tháng không?",
+    "answerVi": "Tổng thưởng trước thuế trong bước tổng thưởng tích lũy cộng lương doanh số, hoàn trả, thưởng hoa hồng, P3 thực tế tháng, khen thưởng và khoản tích lũy được tính riêng. Không có căn cứ cộng trực tiếp toàn bộ cột P3 sáu tháng vào mỗi tháng như một khoản chi thực tế. Đối chiếu khoản tích lũy và lịch ghi nhận riêng.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "3P"
+    ],
+    "alternativeQuestionsVi": [
+      "P3 sáu tháng kỳ hiện tại có tính như thưởng thực trả ngay không?",
+      "Tổng thưởng tháng có cộng mọi P3 sáu tháng không?"
+    ]
+  },
+  {
+    "id": "vi-9013",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Số thu nhập tháng trước hiển thị trên bảng lương là mức P1 P2 tháng trước hay cộng tiền thực lĩnh các dòng lương tháng trước?",
+    "answerVi": "Luồng đã rà lấy các dòng lương hợp lệ của nhân viên ở tháng liền trước và cộng trường tổng thanh toán. Nếu đang tính tháng 1 thì kỳ trước là tháng 12 năm trước. Không lấy mức P1/P2 hay lương chính thức thay cho số tổng thanh toán này.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu nhập tháng trước lấy cột nào của dòng lương?",
+      "Tháng một lấy thu nhập tháng mười hai năm nào?"
+    ]
+  },
+  {
+    "id": "vi-9014",
+    "moduleNameVi": "Nhân sự, chấm công và tiền lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Sau thuế có 100.000 nhưng tổng phạt 150.000 thì cột Tổng thanh toán của phép tính cuối có tự chặn về 0 không?",
+    "answerVi": "Ở bước cuối đã rà, tổng thanh toán bằng thu nhập sau thuế trừ tổng tiền phạt; không thấy chặn tối thiểu tại bước này. Ví dụ giả lập 100.000 − 150.000 = −50.000. Thu nhập sau thuế có phép chặn tối thiểu riêng ở bước trước. Không suy số âm là yêu cầu thu tiền từ nhân viên; kiểm tra nghiệp vụ và các chứng từ liên quan.",
+    "tags": [
+      "lương",
+      "tính lương",
+      "Engine"
+    ],
+    "alternativeQuestionsVi": [
+      "Tiền phạt vượt thu nhập sau thuế tổng thanh toán có âm không?",
+      "Tổng thanh toán âm được chặn ở bước cuối không?"
+    ]
+  },
+  {
+    "id": "vi-9016",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Lương theo công của hai hợp đồng chia cho công chuẩn riêng từng hợp đồng hay công chuẩn tổng tháng?",
+    "answerVi": "Công chuẩn từng hợp đồng phải lớn hơn 0 để tham gia; mẫu số tính tiền lại là công chuẩn toàn tháng. Ví dụ tổng 20, hợp đồng A 8 công thường mức 10 triệu, B 10 công thường mức 14 triệu, không có khoản khác: lương theo công = (8×10 + 10×14)/20 = 11 triệu. Đây không phải thực lĩnh.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Mỗi hợp đồng 10 công chuẩn thì lấy 10 hay 20 làm mẫu số lương?",
+      "Tính lương theo công nhiều hợp đồng dùng mẫu số chung nào?"
+    ]
+  },
+  {
+    "id": "vi-9018",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày có công thực tế nhưng không nằm trong thời gian hợp đồng nào của tháng có tự bị loại khỏi thống kê công không?",
+    "answerVi": "Không mặc định. Trong nhánh thống kê công ngày làm việc đã rà, nếu không tìm được hợp đồng chứa ngày, công vẫn được tính vào nhóm chính thức; nếu có hợp đồng cuối trong tập xét thì phần thống kê theo hợp đồng được gắn vào hợp đồng đó. Đây là quy tắc thống kê, không chứng minh quyền hưởng lương theo luật hoặc tự xác nhận công hợp lệ.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày công sau hết hạn hợp đồng còn được đưa vào thống kê không?",
+      "Ngày không khớp kỳ hợp đồng thì công bị bỏ hay vẫn thống kê?"
+    ]
+  },
+  {
+    "id": "vi-9019",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng ngày công hiển thị trên bảng lương có phải công quy đổi đã nhân hệ số ngày nghỉ tuần và lễ không?",
+    "answerVi": "Không. Chỉ tiêu tổng ngày công cộng công chính thức, thử việc, công làm ngày nghỉ tuần và ngày lễ của hai loại rồi làm tròn 2 chữ số; không nhân hệ số 2 tại chỉ tiêu này. Công nghỉ lễ hưởng lương là thành phần riêng của tiền theo công. Ví dụ 15 công thường + 1 công ngày nghỉ tuần + 1 công ngày lễ = 17 công, không phải 19.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Vì sao tổng ngày công không gấp đôi ngày làm lễ?",
+      "Số công tổng hợp và công quy đổi ra tiền khác nhau thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9020",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi số công trên bảng lương khác thống kê chấm công, hệ thống đối chiếu lệch đến bao nhiêu chữ số?",
+    "answerVi": "Ở thống kê công chi tiết của lương, hệ thống đối chiếu số công chính thức và thử việc đang lưu với kết quả tính từ chấm công sau khi làm tròn từng bên đến 2 chữ số thập phân. Ví dụ 10,001 và 10,004 đều là 10,00; không báo lệch theo phép so sánh này. Không đồng nghĩa dữ liệu gốc giống hoàn toàn.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Công lệch 0,001 có bị đánh dấu khác thống kê không?",
+      "Đối soát công bảng lương so theo số gốc hay làm tròn hai số?"
+    ]
+  },
+  {
+    "id": "vi-9021",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Công thức tính",
+    "questionVi": "Chi tiết thống kê công từ bảng lương lấy một ca đang xem hay tổng các ca của nhân viên trong tháng?",
+    "answerVi": "Luồng thống kê chi tiết lương gọi thống kê cả các ca của đúng nhân viên và kỳ tháng/năm của dòng lương, không giới hạn theo một ca đang xem. Vì vậy khi đối soát với bảng công một ca, cần tổng hợp đúng các ca và kiểm tra số đã lưu hoặc sửa trên lương.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Xem công chi tiết bảng lương sao khác số ở một ca?",
+      "Nhân viên làm nhiều ca thì thống kê chi tiết lương lấy ca nào?"
+    ]
+  },
+  {
+    "id": "vi-9022",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Phân quyền",
+    "questionVi": "Nhân viên xem công trên lương cá nhân có sửa trực tiếp số công trên lương của mình được không?",
+    "answerVi": "Màn lương cá nhân trả thống kê dưới quyền chỉ xem, không cho chỉnh trực tiếp công từ màn này. Nếu có sai lệch, đối chiếu bảng công và gửi yêu cầu cho người có quyền xử lý; màn quản lý lương xét riêng quyền sửa.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Mở chi tiết công từ lương cá nhân có nút sửa công không?",
+      "Quyền xem công lương của mình có đồng thời sửa lương không?"
+    ]
+  },
+  {
+    "id": "vi-9023",
+    "moduleNameVi": "Bảng lương và đối soát",
+    "questionType": "Trạng thái",
+    "questionVi": "Sau khi sửa một lượt chấm công hợp lệ, vì sao kỳ theo ca báo Chưa chốt trở lại?",
+    "answerVi": "Trong các luồng cập nhật chấm công hoặc đơn từ có ảnh hưởng giờ công đã được xử lý thành công, hệ thống đặt lại trạng thái chốt công theo đúng nhân viên, tháng của ngày chấm vào và ca. Không phải mọi chỉnh sửa đều được phép, đặc biệt khi đã hoàn tất; cần kiểm tra quyền và quy trình điều chỉnh rồi rà lại trạng thái.",
+    "tags": [
+      "hợp đồng lao động",
+      "bảng công",
+      "bảng lương"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa công được duyệt làm bảng công phải chốt lại theo ca nào?",
+      "Một ngày công đổi thì trạng thái chốt của kỳ nào được cập nhật?"
+    ]
+  },
+  {
+    "id": "vi-9024",
+    "moduleNameVi": "Bảng lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Công chuẩn toàn tháng bằng 0 thì ăn trưa, xăng xe và chuyên cần tự tính được bao nhiêu?",
+    "answerVi": "Trong nhánh tự tính đã rà, cả ba khoản khởi đầu bằng 0 và chỉ chia công khi công chuẩn lớn hơn 0. Vì thế cần kiểm tra dữ liệu công chuẩn trước; không nhập số 0 để thay một khoản thực tế phải đối chiếu.",
+    "tags": [
+      "nhân sự",
+      "bảng lương",
+      "OT"
+    ],
+    "alternativeQuestionsVi": [
+      "Phụ cấp theo công không lên khi công chuẩn bằng 0?",
+      "Thiếu công chuẩn làm các khoản ăn trưa và xăng xe tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9025",
+    "moduleNameVi": "Bảng lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Một kỳ có hai hợp đồng đều nhận ăn trưa thì giới hạn 100% áp dụng cho từng hợp đồng hay cả tháng?",
+    "answerVi": "Phép tính ăn trưa chặn tỷ lệ từng hợp đồng riêng rồi cộng tiền các hợp đồng áp dụng. Ví dụ công chuẩn 20, mỗi hợp đồng có 10 công hợp lệ và mức 1 triệu, mỗi phần 500.000đ; tổng 1 triệu. Chưa thấy giới hạn tổng tháng riêng sau bước cộng này.",
+    "tags": [
+      "nhân sự",
+      "bảng lương",
+      "OT"
+    ],
+    "alternativeQuestionsVi": [
+      "Phụ cấp ăn trưa có hai hợp đồng chia như nào?",
+      "Ăn trưa chặn tỷ lệ trước hay sau cộng hợp đồng?"
+    ]
+  },
+  {
+    "id": "vi-9026",
+    "moduleNameVi": "Bảng lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Phụ cấp khác theo công được làm tròn theo từng hợp đồng rồi mới cộng không?",
+    "answerVi": "Nhánh theo công cộng mức × tỷ lệ công của từng hợp đồng áp dụng, với mẫu số công chuẩn toàn tháng. Không thấy làm tròn riêng từng hợp đồng tại phép cộng này; tổng phụ cấp sau khi cộng các khoản được làm tròn 2 chữ số thập phân. Định dạng hiển thị có thể khác.",
+    "tags": [
+      "nhân sự",
+      "bảng lương",
+      "phụ cấp"
+    ],
+    "alternativeQuestionsVi": [
+      "Phụ cấp theo công lẻ thập phân làm tròn ở bước nào?",
+      "Tổng phụ cấp khác có làm tròn từng phần trước cộng không?"
+    ]
+  },
+  {
+    "id": "vi-9033",
+    "moduleNameVi": "Bảng lương",
+    "questionType": "Công thức tính",
+    "questionVi": "Phiếu OT qua đêm 20h đến 2h sáng, có hai dòng kết quả thì số giờ được tính thế nào để đối chiếu mốc tháng?",
+    "answerVi": "Đối với phiếu đã tách theo ngày, giờ mỗi dòng là phần giao thời gian phiếu với ngày kết quả: ngày đầu 4 giờ, ngày sau 2 giờ. Dữ liệu cũ chỉ có một dòng thì tính đủ thời lượng 6 giờ. Kiểm tra cấu trúc kết quả phiếu, không cộng nguyên 6 giờ cho cả hai dòng.",
+    "tags": [
+      "nhân sự",
+      "bảng lương",
+      "OT"
+    ],
+    "alternativeQuestionsVi": [
+      "OT qua đêm hai ngày bị nhân đôi giờ không?",
+      "Phiếu làm thêm qua 0h tính theo từng dòng ngày thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9036",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Cùng một nhân viên có lương P1+P2 là 18 triệu, lương cơ bản hợp đồng 8 triệu, phần doanh nghiệp đóng lấy căn cứ nào?",
+    "answerVi": "Phần doanh nghiệp đóng = lương cơ bản hợp đồng 8 triệu nhân tổng các tỷ lệ doanh nghiệp áp dụng chia 100. Không dùng tổng P1+P2 18 triệu, P3, phụ cấp hay lương theo công làm căn cứ. Điều kiện có hợp đồng chính thức trong kỳ và cấu hình tỷ lệ phủ tháng.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Doanh nghiệp đóng bảo hiểm dựa trên P1 P2 hay lương cơ bản?",
+      "Mức đóng của công ty có tính cả phụ cấp và lương hiệu quả không?"
+    ]
+  },
+  {
+    "id": "vi-9037",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Bảng lương có cấu hình bảo hiểm người lao động phủ tháng nhưng cấu hình doanh nghiệp bắt đầu giữa tháng, hai khoản có cùng bằng 0 không?",
+    "answerVi": "Không nhất thiết. Hai bên được tra cấu hình độc lập. Nếu có hợp đồng chính thức trong tháng, bảng người lao động phủ đủ kỳ vẫn cho khoản tương ứng, còn phía doanh nghiệp không tìm được cấu hình phủ tháng thì tỷ lệ phía đó bằng 0. Đây là logic của phiên bản Getfly, không phải xác nhận nghĩa vụ đóng.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Một bên thiếu bảng tỷ lệ bảo hiểm có làm bên còn lại bằng 0?",
+      "Cấu hình phía công ty hết hạn còn bảng phía nhân viên hợp lệ thì tính thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9038",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Trong phép tính bảo hiểm của dòng lương, có những nhóm tỷ lệ nào được cộng và phần bỏ trống tính ra sao?",
+    "answerVi": "Cộng riêng năm tỷ lệ lưu của mỗi bên: hưu trí, ốm đau-thai sản, tai nạn lao động-bệnh nghề nghiệp, thất nghiệp, y tế. Tỷ lệ bỏ trống hoặc không tìm thấy cấu hình phù hợp mặc định 0 trong phép tính. Nhân tổng phần trăm với lương cơ bản và chia 100; không tự lấy tỷ lệ phía còn lại hoặc tỷ lệ luật định.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Bảng lương cộng những khoản phần trăm bảo hiểm nào?",
+      "Ô tỷ lệ bảo hiểm trống có tự lấy mức khác làm mặc định không?"
+    ]
+  },
+  {
+    "id": "vi-9039",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Nhân viên có lương cơ bản 5.333.333 đồng và tổng tỷ lệ 10,5%, vì sao tiền bảo hiểm trên mẫu báo cáo có thể là 560.000 khác dòng lương?",
+    "answerVi": "Trong phép tính gợi ý báo cáo bảo hiểm, khoản theo tổng tỷ lệ mỗi bên được làm tròn tới đồng: 559.999,965 thành 560.000. Phép tính bảo hiểm trong bộ tính dòng lương nhân tỷ lệ trực tiếp, chưa có bước làm tròn cùng kiểu tại phép tính này. Không kết luận số lưu hoặc hiển thị cuối cùng luôn giữ toàn bộ chữ số; đối chiếu quy tắc của đúng màn và định dạng.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Làm tròn tiền đóng bảo hiểm ở báo cáo và bảng lương có giống nhau không?",
+      "Khoản bảo hiểm tính ra số lẻ đồng tại sao báo cáo khác phần tính lương?"
+    ]
+  },
+  {
+    "id": "vi-9040",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Kỳ lương không còn hợp đồng giao thời gian nào, lương cơ bản có lấy hợp đồng đã hết hạn ở kỳ trước không?",
+    "answerVi": "Không trong phép lấy nguồn hợp đồng: chỉ lấy hợp đồng chưa xóa giao với kỳ, ngày hết hạn không trước đầu tháng và ngày hiệu lực không sau cuối tháng. Nếu tập rỗng thì lương cơ bản, mức thử việc/chính thức và giảm trừ cá nhân ở nhánh khởi tạo được đặt 0; không lấy hợp đồng cũ đã hết hạn thay thế.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tháng không có hợp đồng còn giao kỳ thì lấy lương cơ bản nào?",
+      "Hợp đồng hết hạn trước tháng lương có tự tiếp tục làm căn cứ không?"
+    ]
+  },
+  {
+    "id": "vi-9041",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Hợp đồng bắt đầu đúng ngày cuối tháng hoặc hết hạn đúng ngày đầu tháng có được xét là giao kỳ không?",
+    "answerVi": "Có. Hai đầu mút được xét bao gồm: hiệu lực nhỏ hơn hoặc bằng cuối kỳ, hết hạn lớn hơn hoặc bằng đầu kỳ, hợp đồng chưa bị xóa. Nếu loại chính thức, có thể làm kỳ được đánh dấu có hợp đồng chính thức. Không suy số công hay tiền được trả chỉ từ việc hợp đồng giao kỳ.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Hợp đồng chỉ giao một ngày ranh giới tháng có được lấy vào phép tính lương?",
+      "Hợp đồng chính thức có hiệu lực ngày cuối tháng có được xét loại hợp đồng trong kỳ?"
+    ]
+  },
+  {
+    "id": "vi-9042",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Có hợp đồng chính thức ghi nhận trong kỳ nhưng nghỉ trước kỳ lương theo lựa chọn nghỉ việc, có tự chuyển PIT sang vãng lai không?",
+    "answerVi": "Không chỉ vì nghỉ việc. Lựa chọn thuế khi nghỉ của hợp đồng chính thức chỉ được áp dụng khi chọn Sau kỳ lương (và ngày nghỉ thuộc phạm vi xét). Chính thức nghỉ Trước kỳ lương vẫn dùng lũy tiến khi có hợp đồng chính thức giao kỳ. Hãy xem ngày, loại hợp đồng, lựa chọn nghỉ và phương pháp hiển thị trên dòng lương.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ trước kỳ lương với hợp đồng chính thức có bị khấu trừ vãng lai không?",
+      "Vì sao nghỉ việc rồi nhưng bảng lương vẫn dùng thuế lũy tiến?"
+    ]
+  },
+  {
+    "id": "vi-9043",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Nhân viên cộng tác viên đã nghỉ có chọn thuế vãng lai, nhưng ngày nghỉ ở tháng sau kỳ đang tính, lựa chọn đã áp dụng cho tháng trước chưa?",
+    "answerVi": "Lựa chọn thuế nghỉ việc được tra theo sự kiện nghỉ đến ngày cuối kỳ lương; nếu ngày nghỉ ở kỳ sau thì chưa áp lựa chọn nghỉ đó cho kỳ trước. Khi kỳ trước không có hợp đồng chính thức, vẫn theo nhánh vãng lai thông thường với thiết lập hiệu lực đầu kỳ.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Ngày nghỉ sau cuối kỳ có áp lựa chọn thuế nghỉ cho kỳ trước không?",
+      "Cộng tác viên nghỉ tháng sau có đổi chế độ khấu trừ tháng đang xem ngay không?"
+    ]
+  },
+  {
+    "id": "vi-9044",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tỷ lệ vãng lai đã lưu khi nghỉ việc đổi từ 8% lên 10% theo cấu hình hiệu lực tại ngày nghỉ, tính lại lấy tỷ lệ cũ hay mới?",
+    "answerVi": "Nhánh tính lại tra cấu hình đang có hiệu lực tại ngày nghỉ (hoặc đầu kỳ nếu không có lựa chọn nghỉ áp dụng), không cố định theo bản chụp cũ ở hồ sơ nghỉ. Ví dụ nếu thu nhập đạt ngưỡng và mức hiệu lực hiện tra là 10%, dùng 10%. Số áp dụng được lưu trên chính dòng lương sau tính; không có nghĩa tự đổi bảng đã chốt.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại thuế nghỉ việc có dùng bản chụp tỷ lệ đã chọn lúc nghỉ không?",
+      "Đổi cấu hình thuế có hiệu lực hồi mốc nghỉ, dòng lương được tính lại theo gì?"
+    ]
+  },
+  {
+    "id": "vi-9046",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Dòng lương tính theo lũy tiến có giữ thông tin ngưỡng và tỷ lệ vãng lai của lần tính trước không?",
+    "answerVi": "Khi áp lũy tiến, dòng ghi phương pháp lũy tiến và đặt các thông tin vãng lai đã áp dụng về 0 (tỷ lệ, ngưỡng, cách chọn, mã thiết lập, tỷ lệ riêng). Không dùng thông tin lần tính cũ để giải thích khoản lũy tiến hiện tại. Khi áp vãng lai, các giá trị đã áp dụng được ghi riêng trên dòng.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi từ khấu trừ vãng lai sang lũy tiến, bảng còn lưu ngưỡng cũ không?",
+      "Các giá trị đã áp dụng trên lương khi đổi cách tính PIT được cập nhật thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9047",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Thu nhập tính thuế rơi ngoài tất cả khoảng bậc lũy tiến được cấu hình thì Getfly tự chọn bậc gần nhất không?",
+    "answerVi": "Không trong phép tính đã rà. Khi không thấy bậc thỏa cả cận dưới và cận trên, kết quả thuế trả 0. Khoảng bậc khớp dùng tỷ lệ nhân thu nhập trừ khoản giảm của bậc và chặn thấp nhất 0. Kiểm tra khoảng cấu hình để không hiểu 0 là nghĩa vụ thuế thực tế.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Thu nhập không khớp bậc thuế nào thì phần mềm tính ra sao?",
+      "Khoảng thuế có lỗ hổng, có tự lấy bậc gần nhất không?"
+    ]
+  },
+  {
+    "id": "vi-9048",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Mức giảm trừ cá nhân mới chỉ hiệu lực từ ngày 15 của tháng, có tự tính một nửa mức trong kỳ không?",
+    "answerVi": "Phép tính giảm trừ cá nhân tìm bản còn hiệu lực có ngày bắt đầu không sau đầu tháng, ngày kết thúc không trước cuối tháng. Không tự chia một nửa theo ngày. Nếu không có bản phủ đủ tháng thì mức cá nhân bằng 0; mức người phụ thuộc có nguồn riêng. Chỉ xét đây là logic phần mềm.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Giảm trừ gia cảnh bản thân thay đổi giữa tháng lương có tự chia ngày?",
+      "Mức giảm trừ cá nhân không phủ trọn tháng thì bảng lương lấy bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-9049",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Mức người phụ thuộc có ngày bắt đầu/kết thúc trong cài đặt, bảng lương có tra mức lịch sử đúng tháng như giảm trừ cá nhân không?",
+    "answerVi": "Không nên suy hai nguồn giống nhau. Nhánh tính người phụ thuộc lấy mức đang lưu trong thiết lập chung (không truyền tháng vào bước lấy mức), nhân số hồ sơ người thân còn hiệu lực đánh dấu phụ thuộc. Nhánh giảm trừ cá nhân tra bản phủ trọn kỳ. Vì vậy cần giữ bản đối chiếu và lưu ý khi tính lại kỳ cũ; chưa xác minh mọi phiên bản lịch sử.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Giảm trừ người phụ thuộc có tự lấy mức theo ngày đầu kỳ như cá nhân?",
+      "Sửa mức người phụ thuộc hiện tại rồi tính lại kỳ trước có dùng nguồn lịch sử không?"
+    ]
+  },
+  {
+    "id": "vi-9050",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Bảng lương vãng lai có hiển thị số giảm trừ cá nhân nhưng tại sao tổng giảm trừ thuế không cộng số đó?",
+    "answerVi": "Trong nhánh vãng lai, phép tính tổng giảm trừ không cộng gia cảnh hoặc bảo hiểm người lao động, dù khâu tính lại có thể đọc lại mức giảm trừ cá nhân đang cấu hình. Các khoản khác được xét riêng gồm chênh lệch làm thêm cuối tuần/lễ/đêm và hoàn khoản giữ lại hợp đồng. Kiểm tra phương pháp thuế, tổng giảm trừ và thu nhập tính thuế; không cộng lại chỉ vì thấy một cột có số. Khoản hoàn phạt hợp đồng dùng trong nhóm giảm trừ và chênh lệch OT vẫn được xét trong nhánh vãng lai; không đồng nhất với khoản hoàn tiền đã giữ đầu năm của Tổng thu nhập.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Vãng lai có số giảm trừ cá nhân tại sao không hạ thu nhập tính thuế?",
+      "Cột gia cảnh có số nhưng phương pháp vãng lai không dùng số đó?",
+      "Tính thuế vãng lai có tự loại khoản hoàn phạt hợp đồng khỏi Tổng giảm trừ không?"
+    ]
+  },
+  {
+    "id": "vi-9051",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Cả thu nhập trước thuế và tổng giảm trừ đều có số lẻ, phần mềm làm tròn tổng giảm trừ trước hay sau khi tính PIT?",
+    "answerVi": "Trong phép tính dòng lương, tổng giảm trừ được làm tròn hai chữ số thập phân trước khi dùng trừ khỏi thu nhập trước thuế. Thu nhập chịu thuế được chặn tối thiểu 0; số thuế tính từ tỷ lệ/giảm trừ của bậc hoặc tỷ lệ vãng lai, không thấy bước làm tròn tới đồng ngay tại phép tính thuế này. Định dạng hiển thị và lưu cuối cần đối chiếu riêng.",
+    "tags": [
+      "bảng lương",
+      "thuế",
+      "bảo hiểm",
+      "logic phần mềm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng giảm trừ lương làm tròn mấy số trước khi tính thuế?",
+      "Có thể coi tiền PIT luôn làm tròn đồng tại công thức tính thuế Getfly không?"
+    ]
+  },
+  {
+    "id": "vi-9052",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Tự động hóa",
+    "questionVi": "Chốt công sau khi đã sửa ngày công trên dòng lương có tự ghi đè ngày công đó không?",
+    "answerVi": "Trong luồng cập nhật sau khi tạo hoặc sửa kết quả chốt công, hệ thống tính lại các chỉ tiêu chấm công và làm thêm nhưng giữ ngày công đã điều chỉnh trên dòng lương. Chỉ cập nhật dòng chưa Hoàn thành tìm được đúng kỳ. Đây không phải thao tác Cập nhật làm mới công.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chốt công có làm mất công nhập tay không?",
+      "Sau xác nhận công, công lương đã chỉnh có bị đổi không?"
+    ]
+  },
+  {
+    "id": "vi-9053",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Chốt công sau khi lương đã Hoàn thành có tự mở lại dòng lương không?",
+    "answerVi": "Không trong luồng tự cập nhật sau chốt công đã rà: dòng Hoàn thành được bỏ qua. Nếu cần thay đổi số lương đã chốt, người có quyền phải đối chiếu nguồn công và thực hiện nghiệp vụ chỉnh hoặc tính lại phù hợp. Không coi chốt công và chốt lương là cùng một thao tác.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chốt công muộn có tự tính lại lương đã chốt không?",
+      "Lương đã hoàn thành có bị mở khi xác nhận bảng công không?"
+    ]
+  },
+  {
+    "id": "vi-9054",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nhân viên đã chuyển phòng sau khi lập bảng lương, vì sao chốt công không cập nhật được dòng lương kỳ đó?",
+    "answerVi": "Luồng tự cập nhật khi chốt công tìm bảng lương theo phòng ban hiện tại của nhân viên và tháng/năm chốt công. Nếu không tìm được bảng hoặc dòng phù hợp thì không cập nhật. Kiểm tra đúng kỳ, phòng ban và dòng lương hiện có; không kết luận mọi trường hợp chuyển phòng sẽ gặp lỗi.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Chốt công sau điều chuyển phòng phải đối soát lương ở đâu?",
+      "Lương kỳ cũ chưa đổi số sau chốt công và chuyển phòng, kiểm tra gì?"
+    ]
+  },
+  {
+    "id": "vi-9055",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Tự động hóa",
+    "questionVi": "Thay đổi thông tin nghỉ việc của nhân sự có tự tính lại các kỳ lương đã có không?",
+    "answerVi": "Luồng xử lý thay đổi nghỉ việc tính lại dòng lương còn hiệu lực từ tháng chứa ngày cần tính lại trở về sau, nhưng bỏ dòng Hoàn thành. Không tự tạo kỳ lương chưa có. Đối chiếu ngày thay đổi, kỳ lương và trạng thái; chưa xác minh thời gian hoàn thành trên từng hệ thống.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật nghỉ việc ảnh hưởng những kỳ lương nào?",
+      "Sửa thông tin nghỉ việc có chạy lại các kỳ lương cũ chưa chốt không?"
+    ]
+  },
+  {
+    "id": "vi-9056",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Khi thay đổi thông tin nghỉ việc, hệ thống có tự làm mới ngày công và xóa tiền phạt nhập tay không?",
+    "answerVi": "Luồng tự tính lại do thay đổi nghỉ việc chọn các chỉ tiêu thu nhập tạm tính chịu thuế, thuế thu nhập cá nhân và thu nhập sau thuế, không yêu cầu làm mới ngày công. Nó giữ tiền phạt nhập tay và trạng thái dòng. Không đồng nhất với bấm tính lại thủ công toàn bộ.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ việc tự tính lại thuế có mất phạt đã nhập không?",
+      "Điều chỉnh nghỉ việc tự làm mới công lương hay chỉ điều chỉnh phần thuế?"
+    ]
+  },
+  {
+    "id": "vi-9057",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một kỳ tính lương do thay đổi nghỉ việc bị lỗi thì có dừng mọi kỳ khác không?",
+    "answerVi": "Không trong luồng đã rà: lỗi một kỳ được ghi nhận và luồng vẫn xử lý các kỳ khác. Nhu cầu tính lại chưa thành công được giữ cho lần thử lại. Không coi thông báo thay đổi nghỉ việc thành công là xác nhận mọi kỳ đã tính xong; đối chiếu từng kỳ và nhờ hỗ trợ nếu chưa cập nhật.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Một tháng lương lỗi khi cập nhật nghỉ việc có làm các tháng khác dừng không?",
+      "Sửa nghỉ việc nhưng vài kỳ chưa tính lại, kiểm tra thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9058",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Tự động hóa",
+    "questionVi": "Duyệt phiếu thưởng ghi nhận vào lương khi nhân viên đã chuyển phòng thì tìm dòng lương theo phòng nào?",
+    "answerVi": "Luồng tự tính lại thưởng tìm dòng lương hiện có của người nhận theo tháng và năm của phiếu, không dựa vào phòng ban hiện tại để tìm ban đầu. Nếu không có dòng hoặc bảng hợp lệ thì không tính lại ở lượt này. Kiểm tra đúng kỳ và người nhận.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Thưởng đã duyệt cho người chuyển phòng có cập nhật dòng lương kỳ cũ không?",
+      "Tính lại thưởng tìm theo kỳ và nhân viên hay phòng hiện tại?"
+    ]
+  },
+  {
+    "id": "vi-9059",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Duyệt khen thưởng vào lương có tự tính lại thuế hay chỉ tăng tiền thưởng?",
+    "answerVi": "Luồng duyệt phiếu ghi nhận vào lương tính lại nhóm thưởng tích lũy và các chỉ tiêu phụ thuộc: thu nhập tạm tính chịu thuế, thuế thu nhập cá nhân, thu nhập sau thuế. Giữ ngày công đã nhập, tiền phạt nhập tay và trạng thái dòng; không xác nhận phát sinh chi tiền chỉ vì số lương đổi.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Duyệt thưởng lương có cập nhật thuế TNCN không?",
+      "Khen thưởng qua bảng lương có làm lại tiền thực lĩnh không?"
+    ]
+  },
+  {
+    "id": "vi-9060",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Duyệt phiếu thưởng ghi nhận vào lương có tự chuyển dòng Hoàn thành về Cần gửi lại không?",
+    "answerVi": "Không theo luồng tự tính lại thưởng đã đối chiếu. Luồng cập nhật thưởng và thuế giữ trạng thái dòng, khác thao tác tính lại thủ công đưa dòng về chờ. Vì thế nhãn Hoàn thành không bảo đảm số tiền không đổi do mọi nghiệp vụ khác; đối soát dòng và bản phiếu đã gửi trước khi sử dụng.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Thưởng duyệt sau khi chốt lương có tự mở lại dòng không?",
+      "Phiếu thưởng vào lương có reset trạng thái đã chốt không?"
+    ]
+  },
+  {
+    "id": "vi-9061",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Phiếu khen thưởng đã duyệt nhưng một người không đổi số lương, có phải mọi người chưa được cập nhật không?",
+    "answerVi": "Không kết luận như vậy. Luồng tính lại đi từng người nhận đúng kỳ lương; lỗi của một người không chặn những người khác. Trường hợp không có dòng lương hợp lệ cũng không tính lại tại lượt đó. Kiểm tra từng người, tháng, năm và loại ghi nhận thưởng trước khi báo hỗ trợ.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Một người lỗi khi duyệt thưởng có chặn tất cả người nhận không?",
+      "Khen thưởng đã duyệt nhưng lương vài người không đổi, vì sao?"
+    ]
+  },
+  {
+    "id": "vi-9064",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Khi tính lại dòng lương từng được nhân viên xác nhận, có giữ mốc xác nhận cũ không?",
+    "answerVi": "Trong luồng tính lại thủ công đưa dòng về trạng thái chờ, mốc xác nhận cũ không được giữ như mốc của phiên bản mới. Mốc xác nhận được giữ ở trạng thái nhân viên xác nhận hoặc Hoàn thành. Điều đó không đồng nghĩa xóa toàn bộ lịch sử trao đổi. Kiểm tra và gửi lại theo quy trình.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Tính lại lương đã xác nhận có còn ngày xác nhận cũ không?",
+      "Sửa lương sau nhân viên chốt thì mốc xác nhận còn hiệu lực không?"
+    ]
+  },
+  {
+    "id": "vi-9065",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Dòng hoàn tạm ứng có thể chuyển Hoàn thành trước khi quản lý chốt dòng lương không?",
+    "answerVi": "Có theo luồng tạo hoặc cập nhật bảng lương: hệ thống tìm khoản hoàn đã duyệt, có người duyệt, đúng tháng hoàn ứng và người lập thuộc tập dòng lương hợp lệ, rồi chuyển trạng thái khoản hoàn. Không cần lấy nhãn Hoàn thành của cả bảng hoặc từng dòng lương làm chứng từ xác nhận trả tiền thực tế.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Phải đợi chốt dòng lương thì hoàn ứng mới hoàn thành không?",
+      "Lập và sửa bảng lương có thể tự hoàn thành khoản hoàn ứng đã duyệt không?"
+    ]
+  },
+  {
+    "id": "vi-9066",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Xóa bảng lương có tự hủy các khoản hoàn ứng đã hoàn thành hoặc đảo phiếu quỹ không?",
+    "answerVi": "Đã đối chiếu luồng xóa bảng lương xử lý các dòng lương theo phạm vi phòng ban và kỳ của bảng. Chưa có căn cứ từ luồng này để kết luận tự đảo khoản hoàn ứng, phiếu chi, phiếu thu hoặc giao dịch tiền. Trước khi xóa cần đối soát riêng chứng từ tài chính và trạng thái hoàn ứng với người có quyền.",
+    "tags": [
+      "bảng lương",
+      "trạng thái",
+      "tính lại",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Xóa bảng lương có hoàn nguyên phiếu tạm ứng không?",
+      "Xóa lương có tự hoàn tiền hoặc đảo quỹ không?"
+    ]
+  },
+  {
+    "id": "vi-9067",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Vì sao bảng lương có khoản Quỹ nội bộ nhưng không tìm thấy tab cấu hình Quỹ nội bộ?",
+    "answerVi": "Phiên bản đã rà vẫn có phép tính Quỹ nội bộ và cấu hình tương ứng, nhưng tab này không nằm trong danh sách mục nhân sự đang hiển thị ở giao diện đã đối chiếu. Không suy từ cột lương rằng mọi tài khoản đều có menu cài đặt. Nhờ quản trị hoặc hỗ trợ xác nhận phiên bản và quyền.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Không thấy mục quỹ nội bộ dù lương có số quỹ, kiểm tra gì?",
+      "Quỹ nội bộ còn có phép tính nhưng không hiện cài đặt phải làm sao?"
+    ]
+  },
+  {
+    "id": "vi-9068",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Khi cấu hình đổi Quỹ nội bộ từ phần trăm sang số tiền, giá trị cũ có được tự quy đổi không?",
+    "answerVi": "Không trong biểu mẫu cấu hình đã rà. Đổi loại tính đặt giá trị đang nhập về 0; phải nhập giá trị mới theo đơn vị đã chọn rồi cập nhật. Chưa xác nhận biểu mẫu này được cung cấp trong mọi phiên bản hoặc tài khoản.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Đổi kiểu tính quỹ nội bộ có giữ số cũ không?",
+      "Chuyển từ tiền sang phần trăm quỹ nội bộ có tự quy đổi giá trị không?"
+    ]
+  },
+  {
+    "id": "vi-9069",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Quỹ nội bộ chưa có loại tính đã lưu thì phần mềm hiểu là theo tiền hay tỷ lệ?",
+    "answerVi": "Trong luồng đọc cấu hình Quỹ nội bộ đã rà, khi thiếu loại tính, hệ thống mặc định theo phần trăm. Không tự suy giá trị phần trăm là một mức cố định; cần đối chiếu số được thiết lập.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Không lưu kiểu tính quỹ nội bộ thì mặc định thế nào?",
+      "Mặc định loại quỹ nội bộ là tiền hay %?"
+    ]
+  },
+  {
+    "id": "vi-9070",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Khấu trừ Quỹ nội bộ trên bảng lương có xác nhận đã phát sinh phiếu thu hoặc chuyển quỹ không?",
+    "answerVi": "Không thể kết luận như vậy. Khoản này được đưa vào phép tính thu nhập sau thuế, trừ một lần trước khi cộng khoản thưởng sau thuế và tiền làm thêm. Luồng tính đã rà không chứng minh nghiệp vụ thu tiền hoặc chuyển quỹ thực tế. Đối chiếu phiếu quỹ riêng với người có quyền.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Có số quỹ nội bộ trên lương thì tiền đã chuyển vào quỹ chưa?",
+      "Trừ quỹ nội bộ khi tính lương có tự sinh giao dịch quỹ không?"
+    ]
+  },
+  {
+    "id": "vi-9073",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Đổi giá trị khoản phạt cố định trong danh mục rồi sửa số lần phạt trên bảng lương, dùng mức nào?",
+    "answerVi": "Khi thêm hoặc sửa chi tiết phạt trong bảng lương, nếu danh mục phạt cố định còn hiệu lực được chọn, hệ thống tính số tiền theo mức cấu hình hiện tại nhân số lần. Các dòng phạt đã lưu được cộng theo số tiền đã lưu khi tính tổng; không suy tất cả dòng cũ tự đổi ngay khi sửa danh mục.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Sửa số lần phạt cố định dùng mức phạt mới hay cũ?",
+      "Đổi mức phạt danh mục có tự thay toàn bộ số tiền trên dòng lương cũ không?"
+    ]
+  },
+  {
+    "id": "vi-9074",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Cài đặt",
+    "questionVi": "Số lần phạt và số tiền phạt trên chi tiết lương có được nhập âm hoặc số lần lẻ không?",
+    "answerVi": "Luồng thêm và sửa chi tiết phạt đã kiểm tra số lần là số nguyên không âm, số tiền là số không âm. Không nhập số âm để bù trừ khoản phạt. Nếu cần điều chỉnh, đối soát dòng gốc với người có quyền sửa bảng lương.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Có nhập phạt âm hoặc 1,5 lần trên bảng lương được không?",
+      "Điều kiện số lần và tiền của khoản phạt nội quy là gì?"
+    ]
+  },
+  {
+    "id": "vi-9075",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Trạng thái",
+    "questionVi": "Lưu lại danh sách nhiều khoản phạt của một người có giữ những khoản đã bỏ khỏi danh sách không?",
+    "answerVi": "Luồng lưu cả danh sách phạt thay tập các dòng có hiệu lực của đúng người và kỳ bằng danh sách được gửi lưu; dòng bỏ ra không còn tham gia tổng ở luồng này. Khác thao tác thêm hoặc sửa một khoản, chỉ tác động dòng được chọn. Kiểm tra lại danh sách trước và sau lưu.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Cập nhật tất cả khoản phạt có giữ dòng đã bỏ chọn không?",
+      "Lưu danh sách phạt theo lô khác với sửa một khoản như thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9076",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Nếu lưu khoản phạt thành công nhưng tổng tiền thanh toán chưa đổi thì có nên thêm khoản phạt lần nữa không?",
+    "answerVi": "Không nên thêm lại ngay. Lưu chi tiết và tính lại dòng lương là hai bước xử lý riêng trong luồng đã rà; chưa xác nhận toàn bộ luôn thành công hoặc hoàn tác cùng nhau. Mở lại danh sách phạt và tổng thanh toán của đúng người, kỳ, rồi báo hỗ trợ nếu chưa đồng nhất.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Lưu phạt rồi tổng lương chưa đổi, xử lý tránh nhập trùng thế nào?",
+      "Phạt đã tồn tại nhưng thực lĩnh chưa cập nhật có nên nhập lại không?"
+    ]
+  },
+  {
+    "id": "vi-9078",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Khoản hoàn phạt hợp đồng ở nhóm giảm trừ thuế và hoàn tiền phạt hợp đồng đã thu đầu năm ở Tổng thu nhập có phải cùng một chỉ tiêu không?",
+    "answerVi": "Không nên đồng nhất. Một khoản được đưa vào Tổng giảm trừ trong phép tính thuế; khoản hoàn tiền phạt đã thu đầu năm được cộng riêng vào Tổng thu nhập sau khi tính thu nhập sau thuế. Đối chiếu đúng từng ô, không tự cộng trùng hoặc coi một khoản nhập tự điền khoản kia.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Hai khoản hoàn phạt hợp đồng trên bảng lương có cùng công thức không?",
+      "Hoàn phạt hợp đồng tính giảm trừ khác khoản trả phạt đầu năm thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9079",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Nguồn tạo",
+    "questionVi": "Tải Excel bảng lương có tự tính lại số lương theo cấu hình mới trước khi xuất không?",
+    "answerVi": "Luồng xuất Excel bảng lương đã rà lấy các dòng lương còn hiệu lực trong kỳ rồi ghi các chỉ tiêu đã lưu vào tệp, không chạy lại phép tính lương tại bước xuất. Nếu vừa sửa cấu hình, kiểm tra lại dòng lương theo quy trình có quyền trước khi tải lại tệp.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Xuất Excel tự cập nhật số mới theo cấu hình không?",
+      "Tải bảng lương có phải là tính lại lương không?"
+    ]
+  },
+  {
+    "id": "vi-9080",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Xử lý lỗi",
+    "questionVi": "Một người bị tắt Hiển thị trên bảng lương, file Excel có chắc chắn bỏ dòng đó không?",
+    "answerVi": "Không bảo đảm. Luồng xuất bảng lương đã rà lấy dòng còn hiệu lực theo phòng, kỳ và bộ lọc người nếu có, không lọc riêng cờ Hiển thị. Kiểm tra phạm vi người nhận và nội dung file theo quyền trước khi chia sẻ. Không khẳng định mọi mẫu xuất áp dụng giống nhau.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Ẩn dòng lương có tự ẩn khỏi Excel không?",
+      "File lương có còn dòng không bật hiển thị không?"
+    ]
+  },
+  {
+    "id": "vi-9081",
+    "moduleNameVi": "Bảng lương và nghiệp vụ nhân sự",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Vì sao số thứ tự trong Excel bảng lương quay lại 1 khi sang phòng khác?",
+    "answerVi": "Mẫu xuất bảng lương đã rà tạo từng phần theo phòng ban có dòng phù hợp, đánh số thứ tự bắt đầu từ 1 mỗi phần. Phòng không có dòng phù hợp bị bỏ qua. Số thứ tự không phải mã nhân viên hay tổng số người toàn bảng.",
+    "tags": [
+      "bảng lương",
+      "quỹ nội bộ",
+      "đối soát"
+    ],
+    "alternativeQuestionsVi": [
+      "Excel lương đánh số thứ tự theo phòng hay toàn công ty?",
+      "Số thứ tự lặp lại giữa các phòng trong file lương có phải lỗi không?"
+    ]
+  },
+  {
+    "id": "vi-9082",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Một đơn nghỉ phép đã duyệt ở ca A, nhân viên có cả ca B trong ngày đó, kết quả nghỉ có tự tính cho cả hai ca không?",
+    "answerVi": "Không mặc định. Thống kê tháng lấy kết quả đơn đã duyệt theo người tạo đơn, ngày kết quả trong kỳ và mã ca đang xét. Kết quả gắn ca A không tự đưa vào tập kết quả ca B. Kiểm tra ca được ghi trên từng dòng kết quả và ngày trước khi đối soát lương.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn nghỉ một ca có tự áp cho tất cả ca cùng ngày không?",
+      "Ngày có hai ca nghỉ phép gắn ca A thì công ca B dùng kết quả nào?"
+    ]
+  },
+  {
+    "id": "vi-9083",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Ngày đã có kết quả nghỉ hưởng công mà không có bản ghi chấm công, liệu công theo kết quả bị mất vì chưa check-in không?",
+    "answerVi": "Không trong nhánh tính công theo kết quả đơn. Với kết quả ngày đang xét khác Nghỉ không lương và không có log, hệ thống cộng số công kết quả; một log thiếu check-out cũng đi nhánh cộng số công kết quả. Phải là kết quả đơn phù hợp đã duyệt của đúng ngày/ca. Không suy ra thêm giờ vào/ra hoặc số giờ làm thực tế.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ phép duyệt nhưng không chấm vào ra có còn công theo đơn?",
+      "Log thiếu ra có làm mất số công đã ghi trong kết quả nghỉ hưởng công không?"
+    ]
+  },
+  {
+    "id": "vi-9084",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Có đơn nghỉ không lương nửa ngày nhưng nửa còn lại đã chấm công, có phải cả ngày bị coi bằng 0 công không?",
+    "answerVi": "Không nhất thiết. Kết quả Nghỉ không lương không tự cộng công; nếu có log cùng ngày, nhánh tính chuẩn bị phần giờ chấm thực tế với công nghỉ bằng 0. Khi chỉ có một phần nghỉ, phần thời gian còn lại có thể được tính theo ca. Cần kiểm tra log và điều kiện ca, không lấy số công đề nghị nghỉ không lương làm công hưởng lương.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ không lương buổi sáng nhưng làm buổi chiều có tính toàn bộ bằng 0?",
+      "Công nghỉ không lương bằng 0 có loại luôn công đã chấm trong cùng ca?"
+    ]
+  },
+  {
+    "id": "vi-9085",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Ca chấm công nghiêm ngặt có một đơn nghỉ nửa buổi và đi làm nửa còn lại, tại sao hệ thống vẫn có thể tính công theo giờ thay vì chặn thiếu đủ ca?",
+    "answerVi": "Nhánh xử lý đúng một kết quả nghỉ một phần khi có log sử dụng phần giờ còn lại và công theo kết quả; nếu ca nghiêm ngặt, phép tính tạm xử lý phần giờ theo kiểu tự do rồi áp giới hạn công của phép tính. Không phải thao tác đổi cấu hình ca chung. Cần kiểm tra đúng kết quả đơn và log ngày đó.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Nghỉ nửa ca có xin duyệt được tính công làm nửa còn lại dù ca nghiêm ngặt?",
+      "Khi có một đơn nghỉ nửa buổi thì công giờ còn lại có bắt buộc đủ giờ toàn ca?"
+    ]
+  },
+  {
+    "id": "vi-9086",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Đơn đã duyệt đi muộn hoặc về sớm có được cộng số công như kết quả nghỉ phép trong phép cộng công theo đơn không?",
+    "answerVi": "Không trong nhánh gom kết quả tính công nghỉ. Kết quả Đi muộn/Về sớm được loại khỏi nhóm này; các kết quả khác được xét theo ngày. Chấm công theo giờ và xét vi phạm có thao tác riêng. Không dùng đơn đi muộn/về sớm để nhân thêm số công như đơn nghỉ hưởng công.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đơn đi muộn đã duyệt có thêm công ngày giống đơn nghỉ phép không?",
+      "Chi tiết công theo đơn có cộng kết quả về sớm vào công nghỉ hưởng lương không?"
+    ]
+  },
+  {
+    "id": "vi-9087",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Thống kê ngày lễ có chấm làm thêm lễ dương, ngày đó có cộng đồng thời một công nghỉ lễ hưởng lương không?",
+    "answerVi": "Trong phép tổng hợp ngày lễ, nếu có hợp đồng phủ ngày lễ và log có công OT lễ khác 0, phần công OT lễ được ghi và công nghỉ lễ hưởng lương của ngày đó bằng 0. Nếu log OT lễ bằng 0 hoặc không có log mà có hợp đồng phủ ngày, công nghỉ lễ được cộng 1. Đây là phân loại công của phần mềm, không phải tỷ lệ lương luật định.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Đi làm thêm lễ có được cộng thêm một ngày nghỉ lễ hưởng lương ở bảng công?",
+      "Ngày lễ có hợp đồng và công OT lễ 0 khác ngày OT dương thế nào?"
+    ]
+  },
+  {
+    "id": "vi-9088",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Lương theo công có cộng trực tiếp cột công làm việc ngoài văn phòng và công tác một lần nữa ngoài công thường không?",
+    "answerVi": "Không trong công thức lương theo công đang xét. Công thức dùng công thường chính thức/thử việc, công nghỉ lễ hưởng lương và các trường công làm việc ngày nghỉ tuần/ngày lễ theo hợp đồng. Các chỉ tiêu công tác, làm ngoài văn phòng, nghỉ phép được thống kê riêng từ kết quả; không cộng lại các cột này vào tiền lương theo công. Đối chiếu chúng đã phản ánh vào công thường như thế nào.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Công tác và làm việc ngoài văn phòng có nhân lương thêm lần nữa ngoài tổng công thường?",
+      "Bảng có cột công phép và công tác thì có cộng trực tiếp hai cột vào công lương không?"
+    ]
+  },
+  {
+    "id": "vi-9089",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Số công nghỉ không lương trong thống kê tháng có phải chỉ đếm số ngày của đơn nghỉ không lương đã duyệt không?",
+    "answerVi": "Không. Nhánh tính công không lương dùng chênh công chuẩn với công thường hiện tại theo từng nhóm chính thức/thử việc, không âm. Nếu tổng công thường hiện tại lớn hơn chuẩn tháng thì hai giá trị công không lương được đặt 0. Vì vậy chỉ tiêu này không phải tổng số ngày một loại đơn; cần tra kết quả đơn và công thiếu riêng.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Công không lương có tính từ công chuẩn trừ công hiện tại hay từ số đơn nghỉ?",
+      "Nếu công hiện tại vượt số công chuẩn thì công không lương có âm không?"
+    ]
+  },
+  {
+    "id": "vi-9090",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng công hưởng lương trong thống kê và số ngày đã chấm đủ vào ra có phải luôn cùng một số không?",
+    "answerVi": "Không. Tổng ngày đã làm được xác định qua tập ngày có log vào và ra, còn công hưởng lương dùng công thường chính thức/thử việc và phần ngày lễ được xử lý riêng. Số ngày có log không phản ánh số công lẻ từ kết quả đơn. Nên tra từng cột và dữ liệu ngày, không dùng một số thay số kia.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Số ngày có đủ check-in checkout có giống tổng công hưởng lương không?",
+      "Công hưởng lương có thể khác số ngày đã làm ghi trên thống kê?"
+    ]
+  },
+  {
+    "id": "vi-9091",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Thống kê công hưởng lương có 18 công thường, 2 ngày nghỉ lễ và 0,5 công OT lễ, phép tính phần mềm cho bao nhiêu?",
+    "answerVi": "Trong hàm tổng công hưởng lương đã rà, lấy công thường chính thức+thử việc cộng phần lễ. Nếu OT lễ dương, phần lễ = trị tuyệt đối của ngày nghỉ lễ hưởng lương trừ công OT lễ, nên 18+|2−0,5| = 19,5. Đây là phép tính chỉ tiêu thống kê, không dùng thay công thức lương tiền hay nghĩa vụ trả lễ.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng công hưởng lương có trừ công OT lễ khỏi phần ngày lễ không?",
+      "18 công thường, 2 công lễ, OT lễ nửa công thì tổng chỉ tiêu công hưởng lương là bao nhiêu?"
+    ]
+  },
+  {
+    "id": "vi-9092",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Mẫu số công chuẩn truyền vào phép tính tiền làm thêm bằng 0, Getfly có tự tra lại công chuẩn đã ghi cho các ca không?",
+    "answerVi": "Có nhánh dự phòng: nếu công chuẩn truyền vào bằng 0, tìm dữ liệu công chuẩn của người và tháng/năm tương ứng, chỉ các dòng còn hiệu lực gắn ca đang hoạt động, rồi cộng công chuẩn. Nếu sau đó vẫn không dương thì tiền OT giữ 0. Không tự dùng một giá trị cố định để thay công chuẩn thiếu.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Công chuẩn 0 lúc tính OT có tra bảng công ca làm lại không?",
+      "Tiền làm thêm dùng mẫu số công chuẩn nào nếu dòng lương chưa có số chuẩn?"
+    ]
+  },
+  {
+    "id": "vi-9093",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Làm thêm ngày thường, ngày nghỉ tuần và ngày lễ có luôn tự áp ba hệ số cố định khác nhau trong phép tính tiền OT của bảng lương không?",
+    "answerVi": "Không theo phép tính chi tiết tiền OT đã rà. Ba nhóm kết quả OT được phân riêng, nhưng mỗi dòng lấy số công của kết quả nhân lương theo ngày (lương hợp đồng phù hợp chia công chuẩn) và tỷ lệ OT lấy từ cấu hình quy trình. Không tự gán các hệ số luật định hoặc một hệ số đêm riêng chỉ vì giờ bắt đầu ban đêm. Kiểm tra quy trình đã cấu hình và số công kết quả.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Làm thêm ban đêm có tự nhân hệ số riêng trong chi tiết tiền OT nếu chưa cấu hình quy trình?",
+      "Cấu hình nhóm OT ngày lễ có tự thay tỷ lệ trả lương theo giờ làm thêm không?"
+    ]
+  },
+  {
+    "id": "vi-9094",
+    "moduleNameVi": "Tiền lương, thuế, bảo hiểm và phúc lợi",
+    "questionType": "Công thức tính",
+    "questionVi": "Tổng giờ làm trên thống kê tháng của một log vào 8h ra 17h, trong ca có nghỉ trưa 1 giờ, có chắc bằng 8 giờ không?",
+    "answerVi": "Chỉ tiêu tổng giờ làm trong nhánh đã rà tính chênh lệch giờ ra trừ giờ vào của log, mỗi log làm tròn hai chữ số rồi cộng; ví dụ 8h đến 17h là 9 giờ ở chỉ tiêu này. Log thiếu giờ ra cho 0. Tính số công theo ca có quy tắc giờ nghỉ riêng, không suy tổng giờ thô là số giờ công hưởng lương.",
+    "tags": [
+      "chấm công",
+      "bảng lương",
+      "nghỉ phép",
+      "làm thêm"
+    ],
+    "alternativeQuestionsVi": [
+      "Tổng giờ làm trên thống kê tháng có tự trừ thời gian nghỉ giữa ca không?",
+      "Log chấm vào 8h ra 17h nghỉ trưa 1h thì chỉ tiêu giờ thô và công có cùng nghĩa không?"
     ]
   }
 ]

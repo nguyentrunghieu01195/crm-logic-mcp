@@ -363,6 +363,34 @@ function getQaIndex(): QaIndex {
   preparedQa = { source, entries, postings, exact,phraseDf,tagDf };
   return preparedQa;
 }
+/** Soft topic-intent anchoring for payroll calculation queries. A scenario may mention
+ * P1/P2/P3, insurance and contracts together while asking about a different document.
+ * Use named business objects/conditions from the title, not an ID, numerical example,
+ * or a blanket HRM filter. Never change exact matches or create unsupported evidence. */
+function payrollIntentScorer(query:string):(title:string)=>number{
+  const advance=/\b(?:tam ung|hoan ung|ung luong|ngay ung|ty le ung)\b/;
+  const compensation=/\b(?:luong|p1|p2|p3|hop dong lao dong)\b/;
+  const setup=/\b(?:cau hinh|thiet lap|cai dat|ty le)\b/;
+  const period=/\b(?:phu|hieu luc|het han|bat dau|tron thang|dau thang|cuoi thang|giua thang)\b/;
+  const activeAdvance=advance.test(query)&&compensation.test(query);
+  const activeP3=/\bp3\b/.test(query)&&setup.test(query);
+  const activeInsurance=/\bbao hiem\b/.test(query)&&setup.test(query)&&period.test(query);
+  // A report edit is a different business object from the payroll calculator.
+  // Softly prioritize named report questions, not every title mentioning rates.
+  const report=/\bbao cao\b/;
+  const activeHrReport=report.test(query)&&/\b(?:bao hiem|cham cong|nhan su|bang luong|tien luong)\b/.test(query);
+
+  // Compile query intent only once for every search, rather than repeatedly
+  // matching unrelated titles in all modules. Equivalent ranking on V4 rules.
+  if(!activeAdvance&&!activeP3&&!activeInsurance&&!activeHrReport)return ()=>0;
+  return title=>{
+   if(activeAdvance&&advance.test(title))return 44;
+   if(activeP3&&/\bp3\b/.test(title)&&setup.test(title))return 32;
+   if(activeHrReport&&report.test(title))return 34;
+   if(activeInsurance&&/\bbao hiem\b/.test(title)&&period.test(title))return 28;
+   return 0;
+  };
+}
 function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const ix = getQaIndex();
   let q = qaField(query);
@@ -428,6 +456,8 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
   const result: SearchHitVi[] = [];
   const related: SearchHitVi[] = [];
   const queryAnchors=namedAnchorFlags(normalizeVi(query));
+  const payrollScorer=payrollIntentScorer(q.normalized);
+  const payrollIntent=(entry:QaEntry)=>payrollScorer(entry.question.normalized);
   for (const index of candidates) {
     const e = ix.entries[index]!;
     let found = 0, covered = 0, fieldWeight = 0;
@@ -451,7 +481,7 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
       const distinct = primary.filter(({word}) => (ix.postings.get(word)?.length ?? 0) < ix.entries.length * .32);
       if (primary.length < 2 || (distinct.length < 2 && (primary.length < 3 || distinct.length < 1))) continue;
       const rareWeight = distinct.reduce((sum,t)=>sum+t.weight,0);
-      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight+(rarePhrase?18*phraseEvidence:0)+20*tagFit)});
+      related.push({...e.hit,relatedOnly:true,score:Math.round(24 + 50 * covered/allWeight + 35 * fieldWeight/allWeight + 40 * rareWeight/allWeight+(rarePhrase?18*phraseEvidence:0)+20*tagFit+payrollIntent(e))});
       continue;
     }
     let close = 0, phrase = 0;
@@ -469,7 +499,7 @@ function searchQaIndex(query: string,refine=false): SearchHitVi[] {
     }
     if (fieldWeight / allWeight < 0.44 || (q.words.size < 3 && close === 0)) continue;
     const score = Math.round(60 * covered / allWeight + 58 * fieldWeight / allWeight + 64 * close + phrase+(refine?32:22)*phraseEvidence+24*tagFit);
-    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors,e.anchorFlags) });
+    result.push({ ...e.hit, score: score + KNOWLEDGE_WEIGHTS.qa_bank + questionBonus - specificityPenalty(queryAnchors,e.anchorFlags) + payrollIntent(e) });
   }
   return [...result,...related.sort((a,b)=>b.score-a.score||a.referenceId.localeCompare(b.referenceId)).slice(0,20)];
 }
@@ -841,6 +871,14 @@ function naturalQueryVariant(query:string):string|undefined {
  if(qaField(query).words.size<=5 && !/\bcot\b|\bbinh luan\b|\bco hoi\b|\bmenu\b/.test(original)) {
    variant=variant.replace(/\ban (email|so dien thoai|truong du lieu|thong tin)\b/g,'che $1');
  }
+ // Payroll advance shorthand is only expanded when the request names
+ // compensation or contract pay components. Retain the original retrieval.
+ if(/\b(?:tam ung|hoan ung|ung luong|ngay ung|ty le ung)\b/.test(variant)&&/\b(?:luong|p1|p2|p3)\b/.test(variant)){
+   variant=variant.replace(/\bngay ung\b/g,'ngay tam ung').replace(/\bty le ung\b/g,'ty le tam ung').replace(/\bhoan thang\b/g,'hoan ung thang').replace(/\bhd\b/g,'hop dong').replace(/\bluong goc\b/g,'luong chinh thuc');
+ }
+ if(/\b(?:bao hiem|bao cao bao hiem)\b/.test(variant)){
+   variant=variant.replace(/\bnld\b/g,'nguoi lao dong').replace(/\bdn\b/g,'doanh nghiep').replace(/\bty le(?=\d)/g,'ty le ');
+ }
  return variant!==original?variant:undefined;
 }
 
@@ -975,6 +1013,9 @@ function incidentClauses(query:string,limit:number):string[]{
   ...BRAND_ANCHORS.flatMap(p=>q.match(p)?.[0]??[]),
   ...(isKiotVietSalonTopic(query)?['kiotviet salon']:isKiotVietTopic(query)?['kiotviet']:[]),
   ...(isGoogleSheetTopic(query)?['google sheet']:[]),
+  // An explicitly named payroll P3 concept remains the subject of an
+  // otherwise underspecified follow-up about settings or calculation.
+  ...(/\bp3\b/.test(q)&&!/\b(?:tam ung|hoan ung|bao hiem|thue tncn|pit|quy noi bo|phu cap)\b/.test(q)?['p3']:[]),
   ...(topic?[topic]:[])
  ];
  return parts.slice(0,4).map(p=>{
