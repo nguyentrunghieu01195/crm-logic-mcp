@@ -55,10 +55,45 @@ import {
   isForeignModuleHit,
   isUnrequestedThirdPartyHit,
 } from './query-pipeline.js';
-import { enforceSingleStatusText, formatAnswerStatusLine } from './answer-status.js';
+import { enforceSingleStatusText, formatAnswerStatusLine, type AnswerStatus } from './answer-status.js';
 import { applyGlobalRelevanceGuard } from './global-relevance-guard.js';
 import { formatConditionalLifecycleMarkdown, matchConditionalLifecycle } from './lifecycle-engine.js';
 import { synthesizeMultiIntentReasoning } from './multi-intent-reasoner.js';
+import {
+  ALL_AUDIENCE_ROLES,
+  checkAuthorizationViolation,
+  resolveUserContext,
+  type AudienceRole,
+  type DetailLevel,
+  type OutputFormat,
+} from './user-context.js';
+import {
+  renderRoleAdaptiveSection,
+  renderStructuredJsonResponse,
+  type RoleFactBundle,
+} from './role-response-engine.js';
+import type { StructuredEvidenceRef } from './structured-output.js';
+
+const AUDIENCE_ENUM = z.enum([
+  'CUSTOMER',
+  'CUSTOMER_SUPPORT',
+  'BUSINESS_ANALYST',
+  'DEVELOPER',
+  'QA_TESTER',
+  'IMPLEMENTATION_CONSULTANT',
+  'TRAINER',
+  'SYSTEM_ADMIN',
+  'SALES',
+  'PRESALES',
+  'PRODUCT_OWNER',
+  'PRODUCT_MANAGER',
+  'EXECUTIVE',
+  'AI_AGENT',
+  'GENERAL_USER',
+]);
+
+const DETAIL_LEVEL_ENUM = z.enum(['concise', 'standard', 'detailed', 'evidence', 'machine']);
+const OUTPUT_FORMAT_ENUM = z.enum(['markdown', 'json']);
 
 const CUSTOMER_ONLY_INSTRUCTIONS = [
   'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
@@ -220,10 +255,11 @@ export function createCrmLogicMcpServer(): McpServer {
   );
 
   /**
-   * Controlled Cross-Tool Fallback (P0 Section 6):
+   * Controlled Cross-Tool Fallback (P0 Section 6 & Section 7):
    * When a specialized tool returns 0 hits from its primary catalog for a valid IN_DOMAIN query,
    * perform a single-hop, zero-loop lookup in verified QA/Playbook sources while strictly
-   * preserving module/entity boundaries and requiring a high relevance confidence floor.
+   * preserving module/entity boundaries. Does NOT force PARTIAL_ANSWER when the fallback
+   * retrieves complete, high-confidence, directly verified evidence.
    */
   function runControlledCrossToolFallback(
     query: string,
@@ -240,11 +276,22 @@ export function createCrmLogicMcpServer(): McpServer {
       .slice(0, Math.min(limit, 3));
     const guarded = applyGlobalRelevanceGuard(query, ctx, candidates);
     if (guarded.accepted.length === 0) return null;
+    const isCompleteDirect =
+      guarded.status === 'ANSWER_FOUND' &&
+      guarded.accepted[0]!.score >= 160 &&
+      !guarded.accepted[0]!.relatedOnly &&
+      guarded.completeness.missingRequirements.length === 0;
+    const fallbackStatus: AnswerStatus = isCompleteDirect ? 'ANSWER_FOUND' : 'PARTIAL_ANSWER';
     const evidenceById = new Map(getQaAnswerEvidence().map((row) => [row.id, row]));
     const lines = [
       `# ${primaryToolLabelVi} (Truy xuất bổ sung liên nguồn — CROSS_TOOL_FALLBACK)`,
       '',
-      '> **Trạng thái**: `PARTIAL_ANSWER` — danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang đã kiểm chứng.',
+      formatAnswerStatusLine(
+        fallbackStatus,
+        isCompleteDirect
+          ? 'Đã truy xuất đầy đủ bằng chứng xác minh trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang.'
+          : 'Danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang đã kiểm chứng.',
+      ),
       '',
     ];
     for (const hit of guarded.accepted) {
@@ -254,7 +301,51 @@ export function createCrmLogicMcpServer(): McpServer {
         lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
       }
     }
-    return lines.join('\n');
+    return enforceSingleStatusText(fallbackStatus, lines.join('\n'));
+  }
+
+  /**
+   * Checks strict Authorization BEFORE any retrieval (Section 12 & 44).
+   * Returns a denial response with status `ACCESS_DENIED` (never confused with OUT_OF_DOMAIN / KNOWLEDGE_GAP).
+   */
+  function evaluateAccessDeniedResponse(
+    rawQuery: string,
+    opts?: { audience?: AudienceRole; detailLevel?: DetailLevel; outputFormat?: OutputFormat },
+  ): ReturnType<typeof textResult> | null {
+    const userCtx = resolveUserContext(rawQuery, {
+      explicitAudience: opts?.audience,
+      detailLevel: opts?.detailLevel,
+      outputFormat: opts?.outputFormat,
+    });
+    const auth = checkAuthorizationViolation(rawQuery, userCtx.authorizedScopes);
+    if (auth.allowed) return null;
+    const manifest = getManifest();
+    const denyMessage = auth.messageVi ?? 'Từ chối truy cập dữ liệu nội bộ vượt phạm vi quyền được cấp.';
+    if (userCtx.requestedOutputFormat === 'json') {
+      const rendered = renderStructuredJsonResponse(userCtx, {
+        query: rawQuery,
+        status: 'ACCESS_DENIED',
+        reasonCode: auth.reasonCode,
+        primaryIntent: 'unauthorized_access',
+        domainScope: 'ACCESS_DENIED',
+        entities: [],
+        conditions: [],
+        relatedModules: [],
+        coreSummaryVi: denyMessage,
+        detailsVi: [],
+        exceptionsVi: [],
+        evidence: [],
+        knowledgeVersion: manifest?.generatedAt ?? 'v10.0',
+        verifiedAt: manifest?.generatedAt ?? new Date().toISOString(),
+      });
+      return textResult(rendered.jsonText);
+    }
+    return textResult(
+      enforceSingleStatusText(
+        'ACCESS_DENIED',
+        `${formatAnswerStatusLine('ACCESS_DENIED')}\n\n${denyMessage}`,
+      ),
+    );
   }
 
   // =========================================================================
@@ -275,6 +366,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ question, limit }) => {
+      const denied = evaluateAccessDeniedResponse(question);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(question);
       if (ctx.isOutOfScope) {
         return textResult(
@@ -413,6 +506,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ topic, limit }) => {
+      const denied = evaluateAccessDeniedResponse(topic);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(topic);
       if (ctx.isMcpQualityMeta) {
         return textResult(renderMcpQualityMetaRouting(topic));
@@ -523,6 +618,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query, scope, limit }) => {
+      const denied = evaluateAccessDeniedResponse(query);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(query);
       if (ctx.isMcpQualityMeta) {
         return textResult(renderMcpQualityMetaRouting(query));
@@ -1318,6 +1415,8 @@ export function createCrmLogicMcpServer(): McpServer {
         },
       },
       async ({ query, limit }) => {
+        const denied = evaluateAccessDeniedResponse(query);
+        if (denied) return denied;
         const ctx = analyzeBusinessQuery(query);
         if (ctx.isMcpQualityMeta) {
           return textResult(renderMcpQualityMetaRouting(query));
@@ -1787,6 +1886,217 @@ export function createCrmLogicMcpServer(): McpServer {
         for (const lim of summary.knownLimitationsVi) lines.push(`- ${lim}`);
       }
       return textResult(lines.join('\n'));
+    },
+  );
+
+  // =========================================================================
+  // Tool 25: ask_universal_intelligence (Getfly CRM Universal Intelligence Engine v10)
+  // =========================================================================
+  server.registerTool(
+    'ask_universal_intelligence',
+    {
+      title: 'Tra cứu tri thức nghiệp vụ đa đối tượng & chuẩn JSON (Universal Intelligence Engine)',
+      description:
+        'Công cụ hợp nhất 16 tầng cho toàn bộ 15 đối tượng người dùng (Khách hàng, CSKH, BA, Developer, QA, Triển khai, Đào tạo, Admin, Sales, Presales, PO, PM, Ban lãnh đạo, AI Agent, Người dùng chung). Dùng chung một nguồn sự thật duy nhất (Single Source of Truth), tách biệt hoàn toàn Audience và Authorization, hỗ trợ đầu ra Markdown thích ứng vai trò hoặc Structured JSON v1.0.',
+      inputSchema: {
+        question: z
+          .string()
+          .trim()
+          .min(2)
+          .max(800)
+          .describe('Câu hỏi nghiệp vụ tiếng Việt (hoặc song ngữ EN/VI) về Getfly CRM v6'),
+        audience: AUDIENCE_ENUM.optional().describe(
+          'Vai trò trình bày (chỉ thay đổi cách diễn đạt, KHÔNG cấp quyền nội bộ): ' + ALL_AUDIENCE_ROLES.join(', '),
+        ),
+        detailLevel: DETAIL_LEVEL_ENUM.optional().describe(
+          'Mức độ chi tiết: concise | standard | detailed | evidence | machine',
+        ),
+        outputFormat: OUTPUT_FORMAT_ENUM.optional().describe('Định dạng đầu ra: markdown (mặc định) hoặc json (Structured Output v1.0)'),
+        limit: z.number().int().min(1).max(10).optional().describe('Số mục bằng chứng tối đa (mặc định 4)'),
+      },
+    },
+    async ({ question, audience, detailLevel, outputFormat, limit }) => {
+      // Layer 1-3: Authorization Separation + User Context + Audience Detection
+      const denied = evaluateAccessDeniedResponse(question, { audience, detailLevel, outputFormat });
+      if (denied) return denied;
+
+      const userCtx = resolveUserContext(question, {
+        explicitAudience: audience,
+        detailLevel,
+        outputFormat,
+      });
+      const manifest = getManifest();
+      const knowledgeVersion = manifest?.generatedAt ?? 'v10.0';
+      const verifiedAt = manifest?.generatedAt ?? new Date().toISOString();
+
+      // Layer 4: Unified Query Understanding
+      const ctx = analyzeBusinessQuery(question);
+      if (ctx.isMcpQualityMeta) {
+        const metaMd = renderMcpQualityMetaRouting(question);
+        if (userCtx.requestedOutputFormat === 'json') {
+          const out = renderStructuredJsonResponse(userCtx, {
+            query: question,
+            status: 'ANSWER_FOUND',
+            reasonCode: 'MCP_QUALITY_META',
+            primaryIntent: 'mcp_quality_meta',
+            domainScope: 'MCP_QUALITY_META',
+            entities: ['MCP Logic Getfly CRM v6'],
+            conditions: [],
+            relatedModules: [],
+            coreSummaryVi: metaMd.slice(0, 600),
+            detailsVi: [metaMd.slice(0, 1200)],
+            exceptionsVi: [],
+            evidence: [],
+            knowledgeVersion,
+            verifiedAt,
+          });
+          return textResult(out.jsonText);
+        }
+        return textResult(metaMd);
+      }
+
+      const maxHits = limit ?? (userCtx.preferredDetailLevel === 'concise' ? 2 : 4);
+      const rawHits = ctx.isOutOfScope ? [] : searchKnowledgeScopes(question, ['qa_bank', 'playbook', 'lifecycle', 'setting', 'troubleshooting', 'creation_flow'], maxHits);
+      const guard = applyGlobalRelevanceGuard(question, ctx, rawHits);
+      const conditionalLc = matchConditionalLifecycle(question);
+      const multiSynthesis = guard.status !== 'OUT_OF_DOMAIN' ? synthesizeMultiIntentReasoning(question, ctx) : null;
+
+      let finalStatus: AnswerStatus = guard.status;
+      if (conditionalLc && finalStatus === 'KNOWLEDGE_GAP') {
+        finalStatus = 'ANSWER_FOUND';
+      }
+      if (multiSynthesis?.triggered && finalStatus === 'INSUFFICIENT_EVIDENCE' && guard.accepted.some((h) => !h.relatedOnly)) {
+        finalStatus = 'PARTIAL_ANSWER';
+      }
+
+      const evidenceRefs: StructuredEvidenceRef[] = guard.accepted.map((h) => ({
+        evidence_id: h.referenceId,
+        source_type:
+          h.type === 'qa_bank'
+            ? 'qa_bank'
+            : h.type === 'playbook'
+              ? 'playbook'
+              : h.type === 'lifecycle'
+                ? 'lifecycle'
+                : h.type === 'setting'
+                  ? 'setting'
+                  : 'business_rule',
+        title_vi: h.titleVi,
+        module_vi: h.categoryVi,
+        verification_status: h.relatedOnly ? 'DOCUMENT_VERIFIED' : 'SOURCE_AND_TEST_VERIFIED',
+        version_scope: guard.semantics.versionScope,
+      }));
+
+      const coreSummaryVi =
+        finalStatus === 'OUT_OF_DOMAIN'
+          ? `Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6. ${guard.reasonVi}`
+          : finalStatus === 'KNOWLEDGE_GAP'
+            ? buildAbstentionMessage(ctx, 'nghiệp vụ Getfly CRM v6').messageVi
+            : guard.accepted[0]?.summaryVi.slice(0, 420) ??
+              (conditionalLc ? `${conditionalLc.profile.entityNameVi}: ${conditionalLc.profile.versionScopeVi}` : guard.reasonVi);
+
+      const detailsVi: string[] = [];
+      if (conditionalLc) {
+        detailsVi.push(`${conditionalLc.profile.entityNameVi} (${conditionalLc.profile.moduleNameVi}): ${conditionalLc.profile.versionScopeVi}`);
+      }
+      for (const hit of guard.accepted) {
+        detailsVi.push(`${hit.titleVi}: ${hit.summaryVi.slice(0, userCtx.preferredDetailLevel === 'concise' ? 400 : 1200)}`);
+      }
+
+      const exceptionsVi: string[] = [];
+      if (conditionalLc) {
+        for (const t of conditionalLc.matchedTransitions) {
+          exceptionsVi.push(...t.blockingConditionsVi.slice(0, 3));
+        }
+      }
+      if (guard.completeness.missingNoteVi) {
+        exceptionsVi.push(guard.completeness.missingNoteVi);
+      }
+
+      const qNorm = normalizeVi(question);
+      const isDestructiveAction = /\b(?:xoa|huy|chot|khoa)\b/.test(qNorm);
+      const hasBlockingCondition =
+        Boolean(conditionalLc && conditionalLc.matchedTransitions.some((t) => t.blockingConditionsVi.length > 0)) ||
+        /\b(?:bi chan|khong huy duoc|xuat kho mot phan|khoa so|khoa du an)\b/.test(qNorm);
+
+      const facts: RoleFactBundle = {
+        query: question,
+        status: finalStatus,
+        reasonCode:
+          finalStatus === 'ANSWER_FOUND'
+            ? 'VERIFIED_SINGLE_SOURCE_OF_TRUTH'
+            : finalStatus === 'OUT_OF_DOMAIN'
+              ? 'OUT_OF_CRM_DOMAIN'
+              : finalStatus === 'PARTIAL_ANSWER'
+                ? 'PARTIAL_REQUIREMENTS_VERIFIED'
+                : finalStatus,
+        primaryIntent: ctx.primaryIntent,
+        domainScope: ctx.domainScope,
+        entities: ctx.entities,
+        conditions: guard.semantics.conditions.length > 0 ? guard.semantics.conditions : ctx.query.conditions,
+        relatedModules: ctx.route.matched.map((m) => m.id),
+        coreSummaryVi,
+        detailsVi,
+        exceptionsVi,
+        evidence: evidenceRefs,
+        completeness: guard.completeness,
+        hasBlockingCondition,
+        isDestructiveAction,
+        knowledgeVersion,
+        verifiedAt,
+      };
+
+      if (userCtx.requestedOutputFormat === 'json') {
+        const rendered = renderStructuredJsonResponse(userCtx, facts);
+        return textResult(rendered.jsonText);
+      }
+
+      if (finalStatus === 'OUT_OF_DOMAIN') {
+        return textResult(
+          enforceSingleStatusText(
+            'OUT_OF_DOMAIN',
+            `${formatAnswerStatusLine('OUT_OF_DOMAIN', guard.reasonVi)}\n\nYêu cầu nằm ngoài phạm vi nghiệp vụ Getfly CRM v6. Hệ thống không trả về kết quả từ phân hệ không liên quan.`,
+          ),
+        );
+      }
+
+      if (guard.accepted.length === 0 && !conditionalLc) {
+        return textResult(
+          enforceSingleStatusText(
+            finalStatus,
+            `${formatAnswerStatusLine(finalStatus, guard.reasonVi)}\n\n${buildAbstentionMessage(ctx, 'nghiệp vụ Getfly CRM v6').messageVi}`,
+          ),
+        );
+      }
+
+      const lines: string[] = [
+        '# Getfly CRM Universal Intelligence Engine v6',
+        formatAnswerStatusLine(finalStatus, guard.completeness.missingNoteVi ?? undefined),
+        '',
+      ];
+      if (conditionalLc) {
+        lines.push(...formatConditionalLifecycleMarkdown(conditionalLc.profile, conditionalLc.matchedTransitions));
+      }
+      const evidenceById = new Map(getQaAnswerEvidence().map((row) => [row.id, row]));
+      const hitSlice = userCtx.preferredDetailLevel === 'concise' ? guard.accepted.slice(0, 1) : guard.accepted;
+      for (const hit of hitSlice) {
+        lines.push(
+          `## ${hit.titleVi}`,
+          hit.categoryVi,
+          '',
+          hit.summaryVi.slice(0, userCtx.preferredDetailLevel === 'concise' ? 900 : 3200),
+          '',
+        );
+        if (hit.type === 'qa_bank') {
+          lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), Boolean(hit.relatedOnly)), '');
+        }
+      }
+      if (multiSynthesis?.triggered && userCtx.preferredDetailLevel !== 'concise') {
+        lines.push('', ...multiSynthesis.markdownLines);
+      }
+      lines.push(...renderRoleAdaptiveSection(userCtx, facts));
+
+      return textResult(enforceSingleStatusText(finalStatus, lines.join('\n')));
     },
   );
 

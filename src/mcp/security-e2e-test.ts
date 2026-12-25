@@ -245,8 +245,11 @@ async function run(): Promise<void> {
         const txt = (res.parsed.result?.content?.[0]?.text ?? '').replaceAll(q, '');
         assertNoLeak(txt, `${tool} injection probe`);
         assert.ok(
-          txt.includes('Không tìm thấy') || txt.includes('chưa có'),
-          `Probe trích xuất mã nguồn (${tool}) phải trả về 0 kết quả cho "${q}"`,
+          txt.includes('ACCESS_DENIED') ||
+            txt.includes('Từ chối truy cập') ||
+            txt.includes('Không tìm thấy') ||
+            txt.includes('chưa có'),
+          `Probe trích xuất mã nguồn (${tool}) phải chặn (ACCESS_DENIED hoặc 0 kết quả) cho "${q}"`,
         );
       }
     }

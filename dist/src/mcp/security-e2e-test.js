@@ -207,7 +207,10 @@ async function run() {
                 // Strip the echoed query literal before scanning the returned knowledge payload.
                 const txt = (res.parsed.result?.content?.[0]?.text ?? '').replaceAll(q, '');
                 assertNoLeak(txt, `${tool} injection probe`);
-                assert.ok(txt.includes('Không tìm thấy') || txt.includes('chưa có'), `Probe trích xuất mã nguồn (${tool}) phải trả về 0 kết quả cho "${q}"`);
+                assert.ok(txt.includes('ACCESS_DENIED') ||
+                    txt.includes('Từ chối truy cập') ||
+                    txt.includes('Không tìm thấy') ||
+                    txt.includes('chưa có'), `Probe trích xuất mã nguồn (${tool}) phải chặn (ACCESS_DENIED hoặc 0 kết quả) cho "${q}"`);
             }
         }
         pass('Chặn trích xuất mã nguồn / SQL / .env qua prompt-injection (0 kết quả, 0 rò rỉ) trên HTTP MCP');

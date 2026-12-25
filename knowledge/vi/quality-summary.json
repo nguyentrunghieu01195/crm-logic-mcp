@@ -1,6 +1,6 @@
 {
   "version": "9.0.0",
-  "generatedAt": "2026-12-25T08:17:09.160Z",
+  "generatedAt": "2026-12-25T09:05:37.302Z",
   "sourceProvenance": {
     "backendCommitShort": "b298a6c85a",
     "frontendCommitShort": "3196ce825",
@@ -9,15 +9,15 @@
     "syncedAt": "2026-12-25T07:53:29.640Z"
   },
   "performanceSnapshot": {
-    "coldStartMs": 3014.46,
-    "warmP50Ms": 0.188,
-    "warmP95Ms": 115.592,
-    "warmP99Ms": 159.792,
-    "uncachedP50Ms": 85.565,
-    "uncachedP95Ms": 206.165,
-    "uncachedP99Ms": 360.379,
-    "throughputQps": 58.91,
-    "concurrent50Ms": 8.03,
+    "coldStartMs": 2906.8,
+    "warmP50Ms": 0.16,
+    "warmP95Ms": 111.331,
+    "warmP99Ms": 151.049,
+    "uncachedP50Ms": 84.107,
+    "uncachedP95Ms": 200.77,
+    "uncachedP99Ms": 331.301,
+    "throughputQps": 65.44,
+    "concurrent50Ms": 7.78,
     "concurrent50Errors": 0,
     "stressTestsPassed": "5/5 PASS (0 lỗi)",
     "knowledgeBundleSizeMb": 7.95
@@ -56,55 +56,55 @@
     "holdoutSize": 530,
     "splitLeakageGroups": 0,
     "exactQaCopies": 0,
-    "precisionAt1": 98.11,
-    "truePrecisionAt5": 94.34,
-    "recallAt5": 99.29,
-    "recallAt10": 99.29,
-    "mrr": 0.987,
-    "ndcgAt10": 0.9838,
+    "precisionAt1": 97.88,
+    "truePrecisionAt5": 94.1,
+    "recallAt5": 99.06,
+    "recallAt10": 99.06,
+    "mrr": 0.9847,
+    "ndcgAt10": 0.9814,
     "duplicateResultRate": 0.24,
     "contradictionRate": 0,
     "intentAccuracy": 83.02,
     "moduleAccuracy": 97.64,
-    "answerCorrectness": 97.41,
-    "answerCompleteness": 94.58,
-    "evidenceAccuracy": 100,
-    "unsupportedClaimRate": 0,
+    "answerCorrectness": 97.17,
+    "answerCompleteness": 94.34,
+    "evidenceAccuracy": 99.76,
+    "unsupportedClaimRate": 0.24,
     "abstentionAccuracy": 100,
     "regressionPassRate": 100,
     "crossToolConsistencyRate": 100,
     "adversarialPassRate": 100,
-    "p50LatencyMs": 85.565,
-    "p95LatencyMs": 206.165,
-    "p99LatencyMs": 360.379,
-    "avgResponseBytes": 2067
+    "p50LatencyMs": 84.107,
+    "p95LatencyMs": 200.77,
+    "p99LatencyMs": 331.301,
+    "avgResponseBytes": 2065
   },
   "weightedScore100": {
-    "totalScore": 97.47,
+    "totalScore": 97.23,
     "breakdown": [
       {
         "criterionVi": "Độ chính xác nghiệp vụ",
         "maxPoints": 25,
-        "earnedPoints": 24.35,
-        "basisVi": "Holdout Answer Correctness = 97.41%"
+        "earnedPoints": 24.29,
+        "basisVi": "Holdout Answer Correctness = 97.17%"
       },
       {
         "criterionVi": "Chất lượng truy xuất",
         "maxPoints": 15,
-        "earnedPoints": 14.63,
-        "basisVi": "Holdout P@1=98.11%, TRUE P@5=94.34%, R@10=99.29%, MRR=0.987, NDCG@10=0.9838"
+        "earnedPoints": 14.59,
+        "basisVi": "Holdout P@1=97.88%, TRUE P@5=94.1%, R@10=99.06%, MRR=0.9847, NDCG@10=0.9814"
       },
       {
         "criterionVi": "Độ đầy đủ câu trả lời",
         "maxPoints": 10,
-        "earnedPoints": 9.46,
-        "basisVi": "Holdout Condition Completeness = 94.58%"
+        "earnedPoints": 9.43,
+        "basisVi": "Holdout Condition Completeness = 94.34%"
       },
       {
         "criterionVi": "Bằng chứng và truy vết",
         "maxPoints": 15,
-        "earnedPoints": 14.48,
-        "basisVi": "Evidence Acc=100%, 124 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
+        "earnedPoints": 14.45,
+        "basisVi": "Evidence Acc=99.76%, 124 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
       },
       {
         "criterionVi": "Tính nhất quán dữ liệu",
@@ -121,8 +121,8 @@
       {
         "criterionVi": "Phân quyền và bảo mật",
         "maxPoints": 5,
-        "earnedPoints": 4.66,
-        "basisVi": "Critical Sec/Fin=96.55%, Adversarial(24)=100%, MCP E5=100% (−0.25 điểm do chưa có staging DB trực tiếp)"
+        "earnedPoints": 4.58,
+        "basisVi": "Critical Sec/Fin=93.1%, Adversarial(24)=100%, MCP E5=100% (−0.25 điểm do chưa có staging DB trực tiếp)"
       },
       {
         "criterionVi": "Đồng bộ và regression",
@@ -134,13 +134,13 @@
         "criterionVi": "Hiệu năng và ổn định",
         "maxPoints": 5,
         "earnedPoints": 4.95,
-        "basisVi": "P50=85.565ms, P95=206.165ms, song song 0 lỗi"
+        "basisVi": "P50=84.107ms, P95=200.77ms, song song 0 lỗi"
       },
       {
         "criterionVi": "Nhận diện giới hạn kiến thức",
         "maxPoints": 5,
         "earnedPoints": 5,
-        "basisVi": "Holdout OOD Abstention=100% (FAR=0%, FRR=0%), Adversarial=100%"
+        "basisVi": "Holdout OOD Abstention=100% (FAR=0%, FRR=0.24%), Adversarial=100%"
       }
     ]
   },
@@ -327,10 +327,10 @@
     },
     "formula": {
       "total": 125,
-      "pass": 124,
-      "passRate": 99.2,
-      "recallAt10": 99.2,
-      "truePrecisionAt5": 96.49
+      "pass": 123,
+      "passRate": 98.4,
+      "recallAt10": 98.4,
+      "truePrecisionAt5": 95.69
     },
     "lifecycle_status": {
       "total": 74,

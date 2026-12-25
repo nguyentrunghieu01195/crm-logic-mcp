@@ -33,6 +33,10 @@ const STATUS_DESCRIPTIONS = {
         labelVi: 'Có mục liên quan gián tiếp nhưng chưa đủ bằng chứng để kết luận trực tiếp',
         guidanceVi: 'Các kết quả tìm được chỉ cung cấp ngữ cảnh tham khảo hoặc thuộc kênh khác, chưa đủ căn cứ khẳng định trực tiếp cho câu hỏi.',
     },
+    ACCESS_DENIED: {
+        labelVi: 'Từ chối truy cập dữ liệu nội bộ vượt phạm vi quyền được cấp',
+        guidanceVi: 'Vai trò trình bày (Audience) không cấp quyền truy cập mã nguồn nội bộ, cấu trúc bảo mật, thông tin xác thực hoặc dữ liệu nhạy cảm của hệ thống.',
+    },
     INVALID_QUERY: {
         labelVi: 'Truy vấn không hợp lệ hoặc quá ngắn',
         guidanceVi: 'Vui lòng nhập câu hỏi nghiệp vụ tiếng Việt có nghĩa (tối thiểu 2 ký tự chữ/số).',
@@ -68,6 +72,7 @@ export function enforceSingleStatusText(authoritativeStatus, bodyText) {
         'AMBIGUOUS_QUERY',
         'CONFLICTING_EVIDENCE',
         'INSUFFICIENT_EVIDENCE',
+        'ACCESS_DENIED',
         'INVALID_QUERY',
         'SYSTEM_ERROR',
     ];

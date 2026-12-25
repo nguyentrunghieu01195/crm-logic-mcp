@@ -15,19 +15,28 @@ export interface StructuredQuerySemantics {
   secondaryInstrumentClause: string | null;
   secondaryEntities: string[];
   requestedChannels: string[];
+  requestedImpactDomains: string[];
   requestedFields: string[];
   conditions: string[];
   hasNegation: boolean;
   hasPresupposition: boolean;
+  isCapabilityInquiry: boolean;
   versionScope: string;
 }
 
+const MEANS_PURPOSE_RE =
+  /^(?:có\s+thể\s+|co\s+the\s+|getfly\s+(?:có\s+thể\s+)?|crm\s+(?:có\s+thể\s+)?)?(?:dùng|sử\s+dụng|lấy|khai\s+thác|dựa\s+vào|dung|su\s+dung|lay|dua\s+vao)\s+(.{2,65}?)\s+(?:để|de)\s+(.{3,})$/iu;
+
 const INSTRUMENT_CLAUSE_RE =
-  /\b(?:bằng\s+dữ\s+liệu|bằng\s+thông\s+tin|từ\s+dữ\s+liệu|dựa\s+trên\s+dữ\s+liệu|dựa\s+vào\s+dữ\s+liệu|dùng\s+dữ\s+liệu|sử\s+dụng\s+dữ\s+liệu|bang\s+du\s+lieu|bang\s+thong\s+tin|tu\s+du\s+lieu|dua\s+tren\s+du\s+lieu|dung\s+du\s+lieu)\s+([^?,.;!]+)$/iu;
+  /(?<!\p{L})(?:bằng|từ|dựa\s+trên|dựa\s+vào|bang|tu|dua\s+tren|dua\s+vao)\s+([^?,.;!]{2,65})$/iu;
+
+const TRAILING_POSSESSIVE_CRM_RE =
+  /\s+(?:của|cho|trên|cua)\s+(?:khách\s+hàng|đơn\s+hàng|nhân\s+viên|nhân\s+sự|công\s+việc|bảng\s+lương|hợp\s+đồng|báo\s+giá|cơ\s+hội|sản\s+phẩm|kho\s+hàng|quỹ\s+tiền|khach\s+hang|don\s+hang|nhan\s+vien|nhan\s+su|cong\s+viec)\s*$/iu;
 
 const SECONDARY_DATA_ENTITY_RE =
-  /\b(?:khách\s+hàng|đơn\s+hàng|công\s+việc|bảng\s+lương|nhân\s+sự|kho\s+hàng|tồn\s+kho|quỹ\s+tiền|công\s+nợ|báo\s+giá|hợp\s+đồng|chiến\s+dịch|cơ\s+hội|sản\s+phẩm|khach\s+hang|don\s+hang|cong\s+viec|bang\s+luong|nhan\s+su|kho\s+hang|ton\s+kho|quy\s+tien|cong\s+no|bao\s+gia|hop\s+dong|chien\s+dich|co\s+hoi|san\s+pham)\b/giu;
+  /(?<!\p{L})(?:khách\s+hàng|đơn\s+hàng|công\s+việc|bảng\s+lương|nhân\s+sự|nhân\s+viên|kho\s+hàng|tồn\s+kho|quỹ\s+tiền|phiếu\s+thu|phiếu\s+chi|công\s+nợ|báo\s+giá|hợp\s+đồng|chiến\s+dịch|cơ\s+hội|sản\s+phẩm|khach\s+hang|don\s+hang|cong\s+viec|bang\s+luong|nhan\s+su|nhan\s+vien|kho\s+hang|ton\s+kho|quy\s+tien|phieu\s+thu|phieu\s+chi|cong\s+no|bao\s+gia|hop\s+dong|chien\s+dich|co\s+hoi|san\s+pham)(?!\p{L})/giu;
 
+// True Delivery / Access Channels ONLY (Section 6: never confuse business impact objects like Financial Report with an access channel!)
 const CHANNEL_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
   { label: 'Excel', pattern: /\b(?:excel|xuất\s+excel|xuat\s+excel|file\s+excel|nhập\s+excel|nhap\s+excel|csv|xlsx)\b/i },
   { label: 'API', pattern: /\b(?:api|open\s*api|public\s*api|rest\s*api|webhook|endpoint|api\s+công\s+khai|api\s+cong\s+khai|api\s+nội\s+bộ|api\s+noi\s+bo)\b/i },
@@ -35,7 +44,15 @@ const CHANNEL_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
   { label: 'Web', pattern: /\b(?:trên\s+web|giao\s+diện\s+web|màn\s+hình\s+web|tren\s+web|giao\s+dien\s+web|trình\s+duyệt)\b/i },
   { label: 'Automation', pattern: /\b(?:automation|autofly|tự\s+động\s+hóa|tu\s+dong\s+hoa|kịch\s+bản\s+tự\s+động)\b/i },
   { label: 'Integration', pattern: /\b(?:google\s+sheets?|kiotviet|google\s+translate|misa|safebooks|ecount|shopee|haravan|pancake|nhanh\.?vn|tổng\s+đài|tong\s+dai|zalo\s+oa|zalo\s+zns|ghn|ghtk|viettel\s+post|vnpost|j&t|lalamove|ahamove|ship60)\b/i },
-  { label: 'Report', pattern: /\b(?:báo\s+cáo|bao\s+cao|thống\s+kê|thong\s+ke|bảng\s+cân\s+đối|bang\s+can\s+doi|xuất\s+nhập\s+tồn|xuat\s+nhap\s+ton)\b/i },
+];
+
+// Distinct Business Impact Domains (Section 6)
+const IMPACT_DOMAIN_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
+  { label: 'Báo cáo tài chính', pattern: /\b(?:báo\s+cáo\s+tài\s+chính|bao\s+cao\s+tai\s+chinh|bảng\s+cân\s+đối|bang\s+can\s+doi|sổ\s+nhật\s+ký\s+chung|so\s+nhat\s+ky\s+chung)\b/i },
+  { label: 'Tồn kho', pattern: /\b(?:tồn\s+kho|ton\s+kho|phiếu\s+xuất\s+kho|phiếu\s+nhập\s+kho|xuất\s+nhập\s+tồn)\b/i },
+  { label: 'Công nợ', pattern: /\b(?:công\s+nợ|cong\s+no|phải\s+thu|phải\s+trả)\b/i },
+  { label: 'Quỹ tiền', pattern: /\b(?:quỹ\s+tiền|quy\s+tien|tồn\s+quỹ|ton\s+quy|phiếu\s+thu|phiếu\s+chi)\b/i },
+  { label: 'Hạch toán', pattern: /\b(?:hạch\s+toán|hach\s+toan|bút\s+toán|but\s+toan)\b/i },
 ];
 
 const FIELD_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
@@ -50,11 +67,14 @@ const FIELD_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> = [
 const CAPABILITY_PREFIX_RE =
   /^(?:phần\s+mềm\s+|hệ\s+thống\s+|ứng\s+dụng\s+)?(?:getfly\s+crm\s+v6|getfly\s+crm|getfly|crm)\s+(?:có\s+thể\s+|có\s+tự\s+|có\s+hỗ\s+trợ\s+|có\s+tích\s+hợp\s+|có\s+tính\s+năng\s+|có\s+chức\s+năng\s+|có\s+chế\s+độ\s+|có\s+|co\s+the\s+|co\s+tu\s+|co\s+ho\s+tro\s+|co\s+tich\s+hop\s+|co\s+tinh\s+nang\s+|co\s+)/iu;
 
+const CAPABILITY_INQUIRY_RE =
+  /\b(?:có\s+thể|có\s+hỗ\s+trợ|có\s+tích\s+hợp|có\s+tính\s+năng|có\s+chức\s+năng|dùng\s+.{2,50}\s+để|sử\s+dụng\s+.{2,50}\s+để|co\s+the|co\s+ho\s+tro|co\s+tich\s+hop)\b/iu;
+
 const TRAILING_QUESTION_RE =
   /\s*(?:được\s+không|hay\s+không|không|chưa|ra\s+sao|như\s+thế\s+nào|thế\s+nào|là\s+gì|duoc\s+khong|hay\s+khong|khong|ra\s+sao|the\s+nao)\s*[?.!]*$/iu;
 
 const ACTION_VERBS_RE =
-  /(?<!\p{L})(dự\s+báo|điều\s+khiển|phóng|lái|nấu|pha\s+chế|dịch\s+chuyển|biến\s+đổi|chẩn\s+đoán|phẫu\s+thuật|khai\s+thác|trồng|nuôi|chơi|tạo|sửa|xóa|hủy|duyệt|khôi\s+phục|xuất|nhập|đồng\s+bộ|tính|chia|khấu\s+trừ|chốt|khóa|mở\s+khóa|che|ẩn|bảo\s+mật|phân\s+quyền|giao|nhận|chuyển|kết\s+nối|tích\s+hợp|dịch|du\s+bao|dieu\s+khien|tao|sua|xoa|huy|duyet|xuat|nhap|dong\s+bo|bao\s+mat)(?!\p{L})/iu;
+  /(?<!\p{L})(xác\s+định|dự\s+báo|dự\s+đoán|điều\s+khiển|phóng|lái|nấu|pha\s+chế|dịch\s+chuyển|biến\s+đổi|chẩn\s+đoán|phẫu\s+thuật|khai\s+thác|trồng|nuôi|chơi|đo\s+lường|đo|tạo|sửa|xóa|hủy|duyệt|khôi\s+phục|xuất|nhập|đồng\s+bộ|tính|chia|khấu\s+trừ|chốt|khóa|mở\s+khóa|che|ẩn|bảo\s+mật|phân\s+quyền|giao|nhận|chuyển|kết\s+nối|tích\s+hợp|dịch|xac\s+dinh|du\s+bao|du\s+doan|dieu\s+khien|tao|sua|xoa|huy|duyet|xuat|nhap|dong\s+bo|bao\s+mat)(?!\p{L})/iu;
 
 export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantics {
   const nfc = rawQuery.normalize('NFC').trim();
@@ -65,22 +85,55 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
 
   let working = nfc.replace(CAPABILITY_PREFIX_RE, '').replace(TRAILING_QUESTION_RE, '').trim();
 
-  // Separate trailing instrumental/data-source phrase ("bằng dữ liệu khách hàng", "từ dữ liệu đơn hàng")
-  // so Secondary Entity NEVER overshadows the Primary Action + Primary Object!
   let secondaryInstrumentClause: string | null = null;
   const secondaryEntities: string[] = [];
 
-  const instMatch = working.match(INSTRUMENT_CLAUSE_RE);
-  if (instMatch) {
-    secondaryInstrumentClause = instMatch[0].trim();
-    const tail = instMatch[1] ?? '';
-    for (const m of tail.matchAll(SECONDARY_DATA_ENTITY_RE)) {
+  const collectEntities = (text: string) => {
+    for (const m of text.matchAll(SECONDARY_DATA_ENTITY_RE)) {
       const val = m[0].trim();
       if (val && !secondaryEntities.includes(val)) secondaryEntities.push(val);
     }
-    const stripped = working.slice(0, instMatch.index).trim();
-    if (stripped.length >= 3) {
-      working = stripped;
+  };
+
+  // Pattern A: Means-Purpose inversion ("Có thể dùng mã đơn hàng Getfly để xác định nhóm máu của khách hàng không?")
+  // Primary Capability = purpose clause AFTER "để"; Secondary Instrument = means clause BEFORE "để".
+  const meansMatch = working.match(MEANS_PURPOSE_RE);
+  if (meansMatch) {
+    const meansPart = meansMatch[1]!.trim();
+    const purposePart = meansMatch[2]!.trim();
+    const meansHasCrm = SECONDARY_DATA_ENTITY_RE.test(meansPart) || /\b(?:getfly|crm|mã|số\s+dư|dữ\s+liệu)\b/i.test(meansPart);
+    SECONDARY_DATA_ENTITY_RE.lastIndex = 0;
+    if (meansHasCrm && purposePart.length >= 4) {
+      secondaryInstrumentClause = meansPart;
+      collectEntities(meansPart);
+      const strippedPossessive = purposePart.replace(TRAILING_POSSESSIVE_CRM_RE, (full) => {
+        collectEntities(full);
+        return '';
+      }).trim();
+      working = strippedPossessive.length >= 3 ? strippedPossessive : purposePart;
+    }
+  }
+
+  // Pattern B: Trailing instrumental source ("từ số dư công nợ", "bằng dữ liệu khách hàng", "dựa trên doanh thu")
+  if (!secondaryInstrumentClause) {
+    const instMatch = working.match(INSTRUMENT_CLAUSE_RE);
+    if (instMatch) {
+      const fullInst = instMatch[0].trim();
+      const stripped = working.slice(0, instMatch.index).trim();
+      // Only treat as secondary instrument when it actually contains a CRM/data entity and leaves a substantive primary clause
+      const hasEntityInInst =
+        SECONDARY_DATA_ENTITY_RE.test(fullInst) ||
+        /(?<!\p{L})(?:dữ\s+liệu|thông\s+tin|số\s+dư|chỉ\s+số|mã\s+|phiếu\s+|lịch\s+sử|du\s+lieu)(?!\p{L})/iu.test(fullInst);
+      SECONDARY_DATA_ENTITY_RE.lastIndex = 0;
+      if (hasEntityInInst && stripped.length >= 4) {
+        secondaryInstrumentClause = fullInst;
+        collectEntities(fullInst);
+        const strippedPossessive = stripped.replace(TRAILING_POSSESSIVE_CRM_RE, (full) => {
+          collectEntities(full);
+          return '';
+        }).trim();
+        working = strippedPossessive.length >= 3 ? strippedPossessive : stripped;
+      }
     }
   }
 
@@ -95,6 +148,7 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
   }
 
   const requestedChannels = CHANNEL_PATTERNS.filter((c) => c.pattern.test(nfc)).map((c) => c.label);
+  const requestedImpactDomains = IMPACT_DOMAIN_PATTERNS.filter((d) => d.pattern.test(nfc)).map((d) => d.label);
   const requestedFields = FIELD_PATTERNS.filter((f) => f.pattern.test(nfc)).map((f) => f.label);
 
   const conditions: string[] = [];
@@ -107,6 +161,7 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
 
   const hasNegation = /\b(?:không|chưa|chặn|cấm|bỏ\s+trống|không\s+có|khong|chua|chan|bo\s+trong)\b/i.test(nfc);
   const hasPresupposition = /\b(?:tại\s+sao|vì\s+sao|sao\s+lại|có\s+phải|tai\s+sao|vi\s+sao|co\s+phai)\b/i.test(nfc);
+  const isCapabilityInquiry = CAPABILITY_INQUIRY_RE.test(nfc);
 
   const verMatch = nfc.match(/\b(v[1-9]|phiên\s+bản\s+cũ|bản\s+cũ|bản\s+mới|phien\s+ban\s+cu)\b/i);
   const versionScope = verMatch ? verMatch[1]! : 'Getfly CRM v6';
@@ -119,10 +174,12 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
     secondaryInstrumentClause,
     secondaryEntities,
     requestedChannels,
+    requestedImpactDomains,
     requestedFields,
     conditions,
     hasNegation,
     hasPresupposition,
+    isCapabilityInquiry,
     versionScope,
   };
 }

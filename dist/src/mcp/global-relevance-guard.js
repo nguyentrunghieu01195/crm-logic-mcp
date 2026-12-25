@@ -26,6 +26,7 @@ const GENERIC_BIGRAM_WORDS = new Set([
     'thoi', 'gian', 'du', 'lieu', 'thong', 'tin', 'he', 'thong', 'phan', 'mem',
     'ket', 'qua', 'tinh', 'nang', 'chuc', 'quy', 'trinh', 'cong', 'cu', 'tu', 'dong',
     'so', 'luong', 'muc', 'do', 'phuong', 'phap', 'dieu', 'kien', 'xu', 'ly', 'ho', 'tro',
+    'xac', 'dinh', 'toan', 'kiem', 'tra', 'loai', 'tim', 'bao', 'doan',
 ]);
 function isNonGenericStrongBigram(bg, bigramDf) {
     if ((bigramDf.get(bg) ?? 0) < 15)
@@ -111,15 +112,18 @@ export function assessUngroundedFeatureSubject(rawQuery, normalizedQuery, hasMat
     // evaluate the PRIMARY CAPABILITY CLAUSE independently ("dự báo động đất", "điều khiển vệ tinh", ...)
     // so Secondary Entity NEVER masks an ungrounded Primary Intent!
     if (sem.secondaryInstrumentClause && sem.primaryCapabilityClause) {
-        const prim = extractSubjectTokens(sem.primaryCapabilityClause);
+        const targetPhrase = sem.primaryObject && sem.primaryObject.length >= 3 ? sem.primaryObject : sem.primaryCapabilityClause;
+        const prim = extractSubjectTokens(targetPhrase);
         const pWordDf = prim.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
         const pBigramDf = prim.hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
         const pOov = prim.subjectTokens.filter((t) => (pWordDf.get(t) ?? 0) === 0);
         const pZeroBgs = prim.subjectBigrams.filter((bg) => (pBigramDf.get(bg) ?? 0) === 0);
         const pNonGenericStrongBgs = prim.subjectBigrams.filter((bg) => isNonGenericStrongBigram(bg, pBigramDf));
         const pZeroRatio = prim.subjectBigrams.length > 0 ? pZeroBgs.length / prim.subjectBigrams.length : 0;
-        if (pNonGenericStrongBgs.length === 0 &&
-            (pOov.length >= 1 || (prim.subjectBigrams.length >= 2 && pZeroBgs.length >= 2 && pZeroRatio >= 0.5))) {
+        if ((pNonGenericStrongBgs.length === 0 &&
+            (pOov.length >= 1 || (prim.subjectBigrams.length >= 2 && pZeroBgs.length >= 2 && pZeroRatio >= 0.5))) ||
+            pOov.length >= 2 ||
+            (pZeroBgs.length >= 2 && pZeroRatio >= 0.65 && pNonGenericStrongBgs.length <= 1)) {
             return {
                 isUngroundedOutOfDomain: true,
                 zeroDfBigramCount: pZeroBgs.length,
@@ -263,14 +267,15 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
             ungroundedPrimaryObjectTokens = objSubj.subjectTokens;
         }
     }
-    // Verb-independent OOV-pair guard for completely novel unrelated domains combined with a CRM entity
-    // (e.g. "Bảng lương có hỗ trợ điêu khắc tượng đá không?"): applies to accented Vietnamese queries
-    // (skipping pure-English bilingual EN->VI alias-expanded CRM queries) when >= 2 adjacent OOV tokens exist.
+    // Verb-independent OOV-pair & Capability-OOV guard for novel non-CRM domains combined with a CRM entity
+    // (e.g. "Bảng lương có hỗ trợ điêu khắc tượng đá không?", "Có thể xác định nhóm máu khách hàng không?"):
+    // Applies strictly to accented Vietnamese queries so bilingual EN->VI alias-expanded queries are untouched.
     if (ungroundedPrimaryObjectTokens.length === 0 && hasMatchedModuleOrEntity) {
-        const allSubj = extractSubjectTokens(rawQuery);
+        const allSubj = extractSubjectTokens(cleanQuery);
         const wDf = allSubj.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
+        const bgDf = allSubj.hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
         const oovSubst = allSubj.hasDiacritics
-            ? allSubj.subjectTokens.filter((t) => t.length >= 3 && (wDf.get(t) ?? 0) === 0)
+            ? allSubj.subjectTokens.filter((t) => t.length >= 3 && (wDf.get(t) ?? 0) === 0 && /[^\u0000-\u007f]/.test(t))
             : [];
         if (oovSubst.length >= 2) {
             let adjacentOovPair = false;
@@ -284,6 +289,22 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
             }
             if (adjacentOovPair) {
                 ungroundedPrimaryObjectTokens = oovSubst;
+            }
+        }
+        // Single accented-Vietnamese OOV noun inside primaryObject of an explicit capability inquiry
+        // ("có thể ... không?", "dùng ... để ...") where ALL incident bigrams around that OOV token have DF=0
+        // -> require candidates to ground that concept (scoped to primaryObject so colloquial preambles never trigger false positives).
+        if (ungroundedPrimaryObjectTokens.length === 0 && semantics.isCapabilityInquiry && semantics.primaryObject) {
+            const objOnly = extractSubjectTokens(semantics.primaryObject);
+            const objOov = objOnly.hasDiacritics
+                ? objOnly.subjectTokens.filter((t) => t.length >= 3 && (wDf.get(t) ?? 0) === 0 && /[^\u0000-\u007f]/.test(t))
+                : [];
+            const isolatedOov = objOov.filter((tok) => {
+                const incident = objOnly.subjectBigrams.filter((bg) => bg.startsWith(`${tok} `) || bg.endsWith(` ${tok}`));
+                return incident.length > 0 && incident.every((bg) => (bgDf.get(bg) ?? 0) === 0);
+            });
+            if (isolatedOov.length >= 1) {
+                ungroundedPrimaryObjectTokens = isolatedOov;
             }
         }
     }

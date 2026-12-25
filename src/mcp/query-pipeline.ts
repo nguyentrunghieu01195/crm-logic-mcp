@@ -591,19 +591,26 @@ export function expandBusinessAliases(normalized: string): string {
 }
 
 const CONVERSATIONAL_PREAMBLE_RE =
-  /^(?:trên\s+getfly(?:\s+crm)?(?:\s+v6)?|khách(?:\s+hàng)?\s+hỏi|kiểm\s+tra\s+(?:quy\s+tắc\s+)?nghiệp\s+vụ|giải\s+đáp\s+(?:giúp\s+)?(?:trường\s+hợp\s+sau|câu\s+hỏi(?:\s+sau)?|tình\s+huống(?:\s+sau)?)|trong\s+vận\s+hành\s+thực\s+tế|cho\s+(?:tôi|mình|em)\s+(?:xác\s+nhận(?:\s+lại)?|hỏi(?:\s+lại)?)|cskh\s+(?:cần\s+)?trả\s+lời(?:\s+câu\s+hỏi)?|hỏi\s+nghiệp\s+vụ(?:\s+getfly(?:\s+crm)?)?|theo\s+logic\s+hệ\s+thống(?:\s+hiện\s+tại)?|tình\s+huống\s+thực\s+tế)\s*[:,-]+\s*/iu;
+  /^(?:trên\s+getfly(?:\s+crm)?(?:\s+v6)?|khách(?:\s+hàng)?\s+(?:hỏi|thắc\s+mắc|phản\s+ánh)|kiểm\s+tra\s+(?:quy\s+tắc\s+)?nghiệp\s+vụ|giải\s+(?:đáp|thích)\s+(?:giúp\s+)?(?:trường\s+hợp\s+sau|câu\s+hỏi(?:\s+sau)?|tình\s+huống(?:\s+sau)?|quy\s+tắc)?|trong\s+vận\s+hành\s+thực\s+tế|cho\s+(?:tôi|mình|em)\s+(?:xác\s+nhận(?:\s+lại)?|hỏi(?:\s+lại)?)|cho\s+hỏi(?:\s+trên\s+getfly(?:\s+crm)?(?:\s+v6)?)?|cskh\s+(?:cần\s+)?trả\s+lời(?:\s+câu\s+hỏi)?|hỏi\s+(?:nhanh\s+)?nghiệp\s+vụ(?:\s+getfly(?:\s+crm)?)?|nghiệp\s+vụ\s+chuẩn(?:\s+getfly(?:\s+crm)?)?|theo\s+logic\s+hệ\s+thống(?:\s+hiện\s+tại)?|(?:tình\s+huống|trường\s+hợp)\s+thực\s+tế(?:\s+trên\s+crm)?|xin\s+xác\s+minh(?:\s+giúp)?|xác\s+nhận\s+nghiệp\s+vụ(?:\s+v6)?|đối\s+chiếu\s+giúp(?:\s+câu\s+hỏi\s+này)?)\s*[:,-]+\s*/iu;
+
+const GENERIC_COLON_INQUIRY_PREAMBLE_RE =
+  /^[^:?]{4,48}\b(?:hỏi|thắc\s+mắc|phản\s+ánh|xác\s+minh|xác\s+nhận|giải\s+đáp|giải\s+thích|đối\s+chiếu|nghiệp\s+vụ|tình\s+huống|trường\s+hợp|cskh)\b[^:?]{0,24}:\s+/iu;
 
 const PARENTHETICAL_NEGATION_RE =
   /\(\s*(?:không\s+phải|khong\s+phai|không\s+tính|khong\s+tinh|không\s+bao\s+gồm|khong\s+bao\s+gom|ngoại\s+trừ|ngoai\s+tru|trừ)\b[^)]{1,80}\)/giu;
 
 /**
  * Strips leading conversational CSKH/customer wrappers (e.g. "CSKH cần trả lời câu hỏi:",
- * "Khách hỏi:", "Kiểm tra quy tắc nghiệp vụ:") so wrapper words never hijack module routing
+ * "Khách hàng thắc mắc:", "Kiểm tra quy tắc nghiệp vụ:") so wrapper words never hijack module routing
  * or dilute lexical coverage. Preserves original text if remaining core would be too short.
  */
 export function stripConversationalPreamble(raw: string): string {
   const nfc = raw.normalize('NFC').trim();
-  const stripped = nfc.replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
+  let stripped = nfc.replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
+  if (stripped === nfc) {
+    const colonStripped = nfc.replace(GENERIC_COLON_INQUIRY_PREAMBLE_RE, '').trim();
+    if (colonStripped.length >= 10) stripped = colonStripped;
+  }
   return stripped.length >= 6 ? stripped : nfc;
 }
 
