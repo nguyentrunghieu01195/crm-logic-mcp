@@ -6,6 +6,7 @@
  *              ambiguity detection — NOT a static blacklist.
  */
 import { getAutomations, getBusinessRulesIndex, getCreationFlows, getDataFieldGroups, getDiscoverableDocs, getLifecycles, getPermissionRulesIndex, getQuestionAnswers, getScreens, getStatuses, getSystemSettings, getTroubleshooting, } from './loader.js';
+import { assessUngroundedFeatureSubject } from './global-relevance-guard.js';
 /**
  * Common Vietnamese function/action/generic words that appear in both CRM and
  * non-CRM questions. They carry ZERO domain-grounding signal by themselves.
@@ -393,43 +394,23 @@ export function classifyDomainScope(rawQuery, normalizedQuery, expandedQuery, ro
             disambiguationHintVi: null,
         };
     }
-    //    5d. General Bigram Ungrounded Feature Guard (catches fictional/absurd feature
-    //        queries even when prefixed with "Getfly có tích hợp / có tính năng ... không?" — ZERO hardcoding!).
-    //        Applies ONLY when ZERO CRM modules AND ZERO CRM entities matched.
-    //        Uses diacritic-preserved bigrams when the query has Vietnamese diacritics, and
-    //        accentless corpus bigrams (`vocab.bigramDf`) when the query is unaccented Vietnamese/ASCII
-    //        so accentless CRM queries (e.g. "tiep thi lien ket hoa hong", "khong hien thong bao chuong")
-    //        are NEVER falsely rejected against accented corpus bigrams.
-    if (route.matched.length === 0 &&
-        entities.length === 0 &&
-        !vocab.exactQaSet.has(normalizedQuery)) {
-        const hasDiacritics = /[^\u0000-\u007f]/.test(rawQuery.normalize('NFC'));
-        const framingStop = hasDiacritics
-            ? FRAMING_DIA_STOP
-            : new Set([...FRAMING_DIA_STOP].map((w) => stripForVocab(w)));
-        const featureTokens = (hasDiacritics ? tokenizeDiaForVocab(rawQuery) : rawTokens).filter((w) => !framingStop.has(w) && !/^\d+$/.test(w));
-        const activeBigramDf = hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
-        if (featureTokens.length >= 3) {
-            const featureBigrams = [];
-            for (let i = 0; i + 1 < featureTokens.length; i++) {
-                featureBigrams.push(`${featureTokens[i]} ${featureTokens[i + 1]}`);
-            }
-            const zeroDfBigrams = featureBigrams.filter((bg) => (activeBigramDf.get(bg) ?? 0) === 0);
-            const zeroDfRatio = featureBigrams.length > 0 ? zeroDfBigrams.length / featureBigrams.length : 0;
-            if (featureBigrams.length >= 2 && (zeroDfRatio >= 0.7 || (zeroDfBigrams.length >= 3 && zeroDfRatio >= 0.65))) {
-                return {
-                    scope: 'OUT_OF_DOMAIN',
-                    confidence: 0.94,
-                    reasonVi: 'Đối tượng hoặc tính năng được hỏi không tồn tại trong hệ thống từ vựng và kho kiến thức nghiệp vụ Getfly CRM v6',
-                    hasCrmProductAnchor,
-                    contentTokens,
-                    oovContentTokens,
-                    crmBigramHits,
-                    genericRatio,
-                    disambiguationHintVi: null,
-                };
-            }
-        }
+    //    5d. General Statistical Subject Grounding Guard (delegated to Global Relevance Guard;
+    //        catches fictional/absurd feature queries even with "Getfly có tích hợp..." / "CRM có tự..."
+    //        with ZERO hardcoded noun blacklists, handling both accented & accentless Vietnamese cleanly).
+    const ungrounded = assessUngroundedFeatureSubject(rawQuery, normalizedQuery, route.matched.length > 0 || entities.length > 0);
+    if (ungrounded.isUngroundedOutOfDomain) {
+        return {
+            scope: 'OUT_OF_DOMAIN',
+            confidence: 0.94,
+            reasonVi: ungrounded.reasonVi ??
+                'Đối tượng hoặc tính năng được hỏi không tồn tại trong hệ thống từ vựng và kho kiến thức nghiệp vụ Getfly CRM v6',
+            hasCrmProductAnchor,
+            contentTokens,
+            oovContentTokens,
+            crmBigramHits,
+            genericRatio,
+            disambiguationHintVi: null,
+        };
     }
     // 6. Ambiguous short query even if it triggered a broad module (e.g., bare "khách hàng", "đơn hàng", "bảng lương")
     const directAmbig = AMBIGUOUS_SINGLE_CONCEPTS[normalizedQuery];

@@ -1,0 +1,58 @@
+/**
+ * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
+ * @description Standardized 9-class Answer Status specification for all MCP Logic tools.
+ *              Strictly distinguishes OUT_OF_DOMAIN vs KNOWLEDGE_GAP vs INSUFFICIENT_EVIDENCE
+ *              vs PARTIAL_ANSWER vs AMBIGUOUS_QUERY vs CONFLICTING_EVIDENCE while staying
+ *              100% backward-compatible with existing MCP clients.
+ */
+const STATUS_DESCRIPTIONS = {
+    ANSWER_FOUND: {
+        labelVi: 'Đã tìm thấy kiến thức nghiệp vụ phù hợp',
+        guidanceVi: 'Kết luận dựa trên quy tắc nghiệp vụ đã được đối chiếu trong kho kiến thức Getfly CRM v6.',
+    },
+    PARTIAL_ANSWER: {
+        labelVi: 'Trả lời được một phần hoặc truy xuất bổ sung liên nguồn',
+        guidanceVi: 'Hệ thống chỉ xác minh được một phần câu hỏi hoặc truy xuất từ nguồn bổ sung cùng phân hệ; cần đối chiếu thêm điều kiện còn thiếu trước khi kết luận toàn bộ.',
+    },
+    KNOWLEDGE_GAP: {
+        labelVi: 'Thuộc phạm vi Getfly CRM nhưng kho kiến thức chưa có dữ liệu xác minh',
+        guidanceVi: 'Chưa tìm thấy quy tắc xác minh trực tiếp trong kho kiến thức; không suy diễn rằng tính năng chắc chắn tồn tại hay không tồn tại.',
+    },
+    OUT_OF_DOMAIN: {
+        labelVi: 'Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6',
+        guidanceVi: 'Nội dung hỏi không thuộc nghiệp vụ phần mềm Getfly CRM v6; hệ thống từ chối trả về quy tắc không liên quan.',
+    },
+    AMBIGUOUS_QUERY: {
+        labelVi: 'Câu hỏi mơ hồ, cần làm rõ phạm vi hoặc đối tượng nghiệp vụ',
+        guidanceVi: 'Vui lòng bổ sung tên phân hệ, chứng từ hoặc màn hình thao tác cụ thể để hệ thống trả lời chính xác.',
+    },
+    CONFLICTING_EVIDENCE: {
+        labelVi: 'Phát hiện nguồn bằng chứng có khác biệt cần đối chiếu phạm vi/phiên bản',
+        guidanceVi: 'Các nguồn hiện có mô tả khác nhau theo phiên bản hoặc màn hình; cần xác định đúng phiên bản/luồng đang dùng.',
+    },
+    INSUFFICIENT_EVIDENCE: {
+        labelVi: 'Có mục liên quan gián tiếp nhưng chưa đủ bằng chứng để kết luận trực tiếp',
+        guidanceVi: 'Các kết quả tìm được chỉ cung cấp ngữ cảnh tham khảo, chưa đủ căn cứ khẳng định trực tiếp cho điều kiện trong câu hỏi.',
+    },
+    INVALID_QUERY: {
+        labelVi: 'Truy vấn không hợp lệ hoặc quá ngắn',
+        guidanceVi: 'Vui lòng nhập câu hỏi nghiệp vụ tiếng Việt có nghĩa (tối thiểu 2 ký tự chữ/số).',
+    },
+    SYSTEM_ERROR: {
+        labelVi: 'Lỗi xử lý nội bộ khi tra cứu kho kiến thức',
+        guidanceVi: 'Đã phát sinh lỗi tạm thời trong quá trình xử lý truy vấn; vui lòng thử lại.',
+    },
+};
+export function describeAnswerStatus(status) {
+    const info = STATUS_DESCRIPTIONS[status];
+    return {
+        status,
+        labelVi: info.labelVi,
+        guidanceVi: info.guidanceVi,
+    };
+}
+export function formatAnswerStatusLine(status, extraNoteVi) {
+    const info = STATUS_DESCRIPTIONS[status];
+    const suffix = extraNoteVi ? ` ${extraNoteVi}` : '';
+    return `> **Trạng thái trả lời**: \`${status}\` — ${info.labelVi}.${suffix}`;
+}

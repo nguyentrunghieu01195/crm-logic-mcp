@@ -529,11 +529,11 @@
   },
   {
     "id": "vi-10076",
-    "conditionsVi": "Tích hợp Google Sheets v2 (Service Account, tối đa 50 dòng/lô) và cấu hình chống trùng SĐT/Email khách hàng.",
-    "formulaVi": "Đồng bộ 1 chiều từ Google Sheets về Getfly CRM. Khi khách hàng trùng: nếu có gắn chiến dịch thì tạo Cơ hội trên khách hàng cũ (ưu tiên Email rồi SĐT); nếu không có chiến dịch thì không tạo khách trùng.",
-    "exceptionsVi": "Không hỗ trợ tự động ghi ngược thay đổi từ Getfly ra bảng tính Google Sheets.",
-    "scopeVi": "Tích hợp Google Sheets v2 và cấu hình chống trùng Khách hàng.",
-    "answerDigest": "5ecef160c38657b79978501c2df7dbeb427813123728e9d1f76921c6fcebdb1e"
+    "conditionsVi": "Phân biệt rõ Google Sheets v1 (Apps Script / Webhook, hỗ trợ gắn chiến dịch tạo cơ hội) và Google Sheets v2 (Service Account, tối đa 50 dòng/tab/lượt, khóa 120 giây, chỉ tạo khách hàng, không tạo cơ hội).",
+    "formulaVi": "Chiều đồng bộ: 1 chiều Sheet → Getfly. Kiểm tra trùng theo cấu hình duy nhất của Email và SĐT văn phòng. V1 + trùng + có chiến dịch (hiệu lực, chưa khóa, hợp lệ chống trùng cơ hội) → tạo cơ hội trên KH cũ (ưu tiên Email trước SĐT). V1 không chiến dịch hoặc V2 (mọi trường hợp trùng khi chặn trùng) → bỏ qua, không tạo khách trùng và không tạo cơ hội.",
+    "exceptionsVi": "Nếu bật cho phép trùng Email/SĐT thì cả v1, v2 và thao tác đặt lại con trỏ đồng bộ lại đều tạo khách hàng mới; v1 và v2 cấu hình độc lập nhưng ghi chung vào bảng Khách hàng.",
+    "scopeVi": "Tích hợp Google Sheets v1, Google Sheets v2, Khách hàng và Chiến dịch/Cơ hội.",
+    "answerDigest": "d0ad44212b7aa7f1724f49c232dd7e4e87a439ecd3522ab52e87db0084850165"
   },
   {
     "id": "vi-10077",
@@ -566,5 +566,13 @@
     "exceptionsVi": "Chưa bật Sử dụng (kể cả đã điền API key và ngôn ngữ đích) sẽ bị máy chủ chặn và không thực hiện dịch.",
     "scopeVi": "Tích hợp Google Translate.",
     "answerDigest": "2f53f5bd6cd3a52c069473ae4fcbbbbaa9ca64199d39959e649ddd691b6b3fe7"
+  },
+  {
+    "id": "vi-10081",
+    "conditionsVi": "Áp dụng cho Đơn hàng bán ở trạng thái Chờ duyệt hoặc Đã duyệt, có quyền hủy/xóa đơn hàng bán và phạm vi xem hợp lệ.",
+    "formulaVi": "Kiểm tra trạng thái (chặn Đang giao hàng, Đã hoàn thành, Đã hủy) → Kiểm tra kho/hoàn trả (chặn khi xuất một phần hoặc đã xuất nhưng chưa nhập hoàn trả) → Nếu hợp lệ: tự hủy phiếu kho chờ duyệt, cập nhật công nợ (nếu hủy từ Đã duyệt), cập nhật điểm & lịch chăm sóc, hủy vận đơn GHN nếu có.",
+    "exceptionsVi": "Không tự động hủy phiếu thu đã thu trong Quỹ tiền và không tự hủy hóa đơn điện tử đã phát hành; đơn Đã hủy có thể khôi phục về Chờ duyệt.",
+    "scopeVi": "Phân hệ Đơn hàng bán, Kho hàng, Quỹ tiền, Công nợ, Giao vận GHN và Hóa đơn điện tử.",
+    "answerDigest": "9f07d072d23077fb9abce3ea678d141e970297dba665d74a318428227bf9a7f1"
   }
 ]

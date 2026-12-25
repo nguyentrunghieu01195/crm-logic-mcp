@@ -96538,18 +96538,22 @@
     "id": "vi-10076",
     "moduleNameVi": "Tích hợp & Đa kênh",
     "questionType": "Phân biệt khái niệm",
-    "questionVi": "Google Sheets có đồng bộ hai chiều không và xử lý khách hàng trùng thế nào?",
+    "questionVi": "Google Sheets v1 và v2 có đồng bộ hai chiều không và xử lý khách hàng trùng khác nhau thế nào?",
     "alternativeQuestionsVi": [
-      "Tích hợp Google Sheets v2 trên Getfly đồng bộ một chiều hay hai chiều?",
-      "Khi Google Sheets đọc dòng có số điện thoại hoặc email trùng khách hàng cũ trên Getfly thì hệ thống xử lý ra sao?"
+      "Tích hợp Google Sheets v1 và v2 trên Getfly đồng bộ một chiều hay hai chiều?",
+      "Google Sheets v1 và v2 gặp khách hàng trùng email hoặc số điện thoại thì bản nào tạo cơ hội, bản nào bỏ qua?",
+      "Google Sheets gặp email và số điện thoại khớp hai khách hàng khác nhau hoặc đồng bộ lại thì xử lý ra sao?"
     ],
-    "answerVi": "Tách rõ 2 ý đã kiểm chứng trên phân hệ tích hợp Google Sheets v2 của Getfly CRM v6: (1) Chiều đồng bộ: Google Sheets v2 chỉ đồng bộ MỘT CHIỀU từ bảng tính Google Sheets về Getfly CRM (đọc các dòng mới theo từng lô tối đa 50 dòng qua Service Account để tạo khách hàng và/hoặc cơ hội trong chiến dịch), KHÔNG tự ghi ngược thay đổi từ Getfly ra bảng tính Google Sheets. (2) Xử lý khách hàng trùng: hệ thống kiểm tra trùng dựa trên cấu hình không cho phép trùng của trường Số điện thoại văn phòng và Email trên phân hệ Khách hàng. Nếu phát hiện khách hàng đã tồn tại và cấu hình tích hợp CÓ gắn chiến dịch tạo cơ hội, hệ thống lấy lại hồ sơ khách hàng cũ (ưu tiên khớp theo email rồi đến số điện thoại) để tạo Cơ hội mới vào chiến dịch và trả về thành công; ngược lại nếu KHÔNG cấu hình tạo cơ hội trong chiến dịch thì dòng khách hàng trùng sẽ không tạo mới khách hàng trùng lặp.",
+    "answerVi": "Cần tách rõ sự khác biệt giữa hai phiên bản Google Sheets trên Getfly CRM v6 (đều đồng bộ MỘT CHIỀU từ bảng tính về Getfly CRM, KHÔNG tự ghi ngược từ Getfly ra bảng tính): (1) Google Sheets bản cũ (v1 — dùng Google Apps Script gọi Webhook có X-API-KEY): cho phép cấu hình chiến dịch và trạng thái cơ hội. Khi gặp khách hàng trùng (Email hoặc Số điện thoại văn phòng bật không cho phép trùng và đã có hồ sơ hợp lệ): nếu CÓ cấu hình chiến dịch, hệ thống dùng hồ sơ đang có (hồ sơ khách hàng cũ) (ưu tiên khớp theo Email trước, sau đó mới đến Số điện thoại nếu hai trường khớp hai khách hàng khác nhau) để tạo Cơ hội mới vào chiến dịch (kiểm tra chiến dịch còn hiệu lực, chưa bị khóa, và chưa trùng cơ hội nếu chiến dịch không cho phép trùng) rồi trả về thành công; nếu KHÔNG cấu hình chiến dịch thì không tạo khách trùng và trả về không thành công. (2) Google Sheets v2 (dùng Service Account đọc định kỳ hoặc nút Đồng bộ ngay theo lô tối đa 50 dòng/tab/lượt, có khóa chống chạy chồng chéo 120 giây và con trỏ dòng đã đọc riêng từng tab): CHỈ tạo khách hàng mới, KHÔNG hỗ trợ chọn chiến dịch và KHÔNG tạo cơ hội trực tiếp (kể cả khách mới lẫn khách trùng). Khi gặp khách hàng trùng (Email/SĐT không cho phép trùng), v2 luôn bỏ qua không tạo khách trùng và không tạo cơ hội; nếu trường Email/SĐT được cấu hình cho phép trùng thì tạo khách hàng mới. (3) Đồng bộ lại & chạy song song: khi đặt lại con trỏ v2 (last_synced_row >= 1), dòng đọc lại vẫn đi qua đúng kiểm tra trùng Email/SĐT (không tạo trùng nếu bật chống trùng; sẽ tạo mới nếu cho phép trùng). Bản v1 và v2 lưu cấu hình độc lập nhưng dùng chung bảng Khách hàng và quy tắc chống trùng Email/SĐT.",
     "tags": [
       "google sheets",
-      "đồng bộ hai chiều",
+      "google sheets v1",
+      "google sheets v2",
       "đồng bộ một chiều",
       "khách hàng trùng",
+      "cơ hội",
       "chiến dịch",
+      "đồng bộ lại",
       "tích hợp"
     ]
   },
@@ -96628,6 +96632,31 @@
       "dịch ngôn ngữ",
       "cấu hình google translate",
       "tích hợp"
+    ]
+  },
+  {
+    "id": "vi-10081",
+    "moduleNameVi": "Đơn hàng bán",
+    "questionType": "Trạng thái",
+    "questionVi": "Đơn hàng bán đã xuất kho một phần, xuất hết, đã thanh toán hoặc có vận đơn thì có hủy được không và ảnh hưởng tồn kho, công nợ, quỹ tiền thế nào?",
+    "alternativeQuestionsVi": [
+      "Đơn hàng đã xuất kho có được hủy không?",
+      "Đơn hàng đã duyệt, xuất kho một phần, khách đã thanh toán một phần muốn hủy đơn thì tồn kho, công nợ, quỹ tiền và báo cáo tài chính thay đổi thế nào?",
+      "Hủy đơn hàng đã xuất kho hoàn trả hàng hoặc có phiếu thu và hóa đơn điện tử xử lý ra sao?"
+    ],
+    "answerVi": "Khi xét hủy Đơn hàng bán trên Getfly CRM v6, hệ thống kiểm tra quyền và điều kiện chặn TRƯỚC khi xét các tác động liên phân hệ: (1) Quyền & trạng thái được phép: người thao tác phải có quyền hủy/xóa đơn hàng bán và đơn nằm trong phạm vi được xem; chỉ được hủy khi đơn đang ở trạng thái Chờ duyệt hoặc Đã duyệt. Các trạng thái Đang giao hàng, Đã hoàn thành và Đã hủy đều BỊ CHẶN hủy trực tiếp. (2) Điều kiện xuất kho và hoàn trả hàng: nếu đơn chưa xuất kho thì được phép hủy (toàn bộ phiếu xuất/nhập kho đang ở trạng thái Chờ duyệt gắn đơn sẽ tự động bị từ chối/hủy). Nếu đơn đã xuất kho MỘT PHẦN hoặc đã xuất kho HẾT nhưng chưa lập phiếu nhập hoàn trả hàng về kho thì hệ thống BỊ CHẶN HỦY; bắt buộc phải hoàn tất phiếu nhập kho hoàn trả hàng đúng điều kiện trước khi hủy. (3) Thanh toán, phiếu thu, quỹ tiền, công nợ, vận đơn và hóa đơn điện tử khi hủy thành công: hủy đơn từ trạng thái Đã duyệt sẽ tự động cập nhật giảm công nợ phải thu khách hàng, cập nhật lại điểm tích lũy, thống kê đơn hàng, hủy lịch chăm sóc đang chờ, tự hủy vận đơn Giao Hàng Nhanh (GHN) nếu có mã vận đơn GHN và kích hoạt Automation hủy đơn. Tuy nhiên, hủy đơn KHÔNG tự động hủy phiếu thu đã thu tiền trong Quỹ tiền (tồn quỹ chỉ đổi khi lập phiếu chi hoàn tiền hoặc yêu cầu hủy phiếu thu theo quy trình Quỹ) và KHÔNG tự hủy hóa đơn điện tử đã phát hành; nếu đơn đã thanh toán đủ và chuyển sang Đã hoàn thành thì đã bị chặn hủy ở bước kiểm tra trạng thái. (4) Khôi phục: đơn Đã hủy có thể được khôi phục về Chờ duyệt (hoặc tự duyệt lại nếu tắt duyệt đơn) bởi người có quyền hủy/khôi phục đơn hàng bán.",
+    "tags": [
+      "hủy đơn hàng",
+      "đơn hàng đã xuất kho",
+      "xuất kho một phần",
+      "hoàn trả hàng",
+      "phiếu thu",
+      "tồn kho",
+      "công nợ",
+      "quỹ tiền",
+      "vận đơn",
+      "hóa đơn điện tử",
+      "vòng đời"
     ]
   }
 ]

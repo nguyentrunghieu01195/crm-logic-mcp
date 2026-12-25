@@ -708,6 +708,66 @@ async function run(): Promise<void> {
       assert.doesNotMatch(p0TranslateSetting, /KNOWLEDGE_GAP/i);
     });
 
+    // =========================================================================
+    // 13. v8.0 Global Relevance Guard, Google Sheets v1/v2, Unified Module Guide & Conditional Lifecycle
+    // =========================================================================
+    for (const v8OodQuery of [
+      'Getfly có tích hợp máy dịch chuyển thời gian không?',
+      'CRM có tự điều khiển vệ tinh Sao Hỏa không?',
+      'Getfly có hỗ trợ lái tàu ngầm hạt nhân không?',
+      'Getfly có tính năng dịch chuyển tức thời không?',
+    ]) {
+      const qaOut = await callToolText('search_qa', { query: v8OodQuery, limit: 3 });
+      const logicOut = await callToolText('search_logic', { query: v8OodQuery, limit: 3 });
+      check(`v8.0 Global Relevance Guard: từ chối nhất quán "${v8OodQuery}" trên search_qa & search_logic`, () => {
+        assert.match(qaOut, /OUT_OF_DOMAIN/);
+        assert.match(logicOut, /OUT_OF_DOMAIN/);
+        assert.doesNotMatch(qaOut, /Đơn hàng bán|Google Sheets|phân chia cơ hội/i);
+        assert.doesNotMatch(logicOut, /Đơn hàng bán|Google Sheets|phân chia cơ hội/i);
+      });
+    }
+
+    const v8GsV1V2 = await callToolText('search_qa', {
+      query: 'Google Sheets v1 và v2 xử lý khách hàng trùng khác nhau thế nào?',
+      limit: 3,
+    });
+    check('v8.0 Google Sheets v1/v2 Contradiction Lock: v1 có thể tạo cơ hội trên KH trùng, v2 chỉ tạo KH không tạo cơ hội', () => {
+      assert.match(v8GsV1V2, /v1|bản cũ/i);
+      assert.match(v8GsV1V2, /v2/i);
+      assert.match(v8GsV1V2, /KHÔNG tạo cơ hội|không tạo cơ hội trực tiếp/i);
+      assert.match(v8GsV1V2, /ưu tiên.*Email.*Số điện thoại|Email trước/i);
+    });
+
+    const v8FinGuide = await callToolText('get_module_guide', {
+      moduleName: 'Báo cáo tài chính',
+    });
+    check('v8.0 Unified Module Guide: get_module_guide("Báo cáo tài chính") tổng hợp đầy đủ công thức 6 cấp & nguồn Sổ nhật ký chung', () => {
+      assert.match(v8FinGuide, /Sổ nhật ký chung/i);
+      assert.match(v8FinGuide, /6 cấp|cấp 1.*cấp 6|chia cho 0/i);
+      assert.match(v8FinGuide, /Single Source of Truth|tổng hợp/i);
+    });
+
+    const v8OrderLc = await callToolText('ask_lifecycle', {
+      query: 'Đơn hàng đã xuất kho có được hủy không?',
+    });
+    check('v8.0 Conditional Lifecycle Engine: ask_lifecycle giải thích rõ chặn hủy khi xuất một phần / xuất hết chưa hoàn trả', () => {
+      assert.match(v8OrderLc, /Vòng đời có điều kiện/i);
+      assert.match(v8OrderLc, /xuất kho MỘT PHẦN|BỊ CHẶN HỦY/i);
+      assert.match(v8OrderLc, /hoàn trả/i);
+      assert.match(v8OrderLc, /Phiếu thu|Quỹ tiền/i);
+    });
+
+    const v8MultiIntent = await callToolText('search_qa', {
+      query: 'Nếu đơn hàng đã duyệt, xuất kho một phần, khách đã thanh toán một phần và sau đó muốn hủy đơn thì tồn kho, công nợ, quỹ tiền và báo cáo tài chính thay đổi thế nào?',
+      limit: 3,
+    });
+    check('v8.0 Multi-Intent Reasoning: kiểm tra điều kiện CHẶN hủy đơn trước khi phân tích tác động tồn kho, công nợ, quỹ, BCTC', () => {
+      assert.match(v8MultiIntent, /Multi-Intent Reasoning|suy luận đa ý định/i);
+      assert.match(v8MultiIntent, /BỊ CHẶN HỦY/i);
+      assert.match(v8MultiIntent, /Công nợ/i);
+      assert.match(v8MultiIntent, /Quỹ tiền/i);
+    });
+
     // Verify all 18 legacy MCP tools remain intact + 6 specialized tools = 24 MCP Tools
     const listed = await client.listTools();
     check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 6 tool chuyên biệt (tổng 24 MCP Tools)', () => {

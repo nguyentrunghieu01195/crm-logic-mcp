@@ -5,9 +5,13 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { getAutomations, getBusinessGraph, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getQualitySummary, getQuestionAnswers, getScreens, getStatuses, getSummaryMarkdown, getQaAnswerEvidence, } from './loader.js';
+import { getAutomations, getBusinessGraph, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getCreationFlows, getDataFieldGroups, getDocContent, getDiscoverableDocs, getLifecycles, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getQualitySummary, getQuestionAnswers, getScreens, getStatuses, getSummaryMarkdown, getSystemSettings, getTroubleshooting, getQaAnswerEvidence, } from './loader.js';
 import { normalizeVi, isKiotVietTopic, isKiotVietSalonTopic, matchesKiotVietScope, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
 import { analyzeBusinessQuery, buildAbstentionMessage, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
+import { formatAnswerStatusLine } from './answer-status.js';
+import { applyGlobalRelevanceGuard } from './global-relevance-guard.js';
+import { formatConditionalLifecycleMarkdown, matchConditionalLifecycle } from './lifecycle-engine.js';
+import { synthesizeMultiIntentReasoning } from './multi-intent-reasoner.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
     'QUY TẮC TRẢ LỜI:',
@@ -158,12 +162,14 @@ export function createCrmLogicMcpServer() {
     function runControlledCrossToolFallback(query, ctx, primaryToolLabelVi, limit) {
         if (ctx.isOutOfScope || ctx.isMcpQualityMeta)
             return null;
+        const hasAnchoredModuleAndEntity = ctx.route.matched.length > 0 && ctx.entities.length > 0;
         const candidates = searchKnowledgeScopes(query, ['qa_bank', 'playbook'], Math.max(limit, 4))
-            .filter((h) => !h.relatedOnly && h.score >= 125)
+            .filter((h) => (!h.relatedOnly && h.score >= 115) || (hasAnchoredModuleAndEntity && h.score >= 95))
             .filter((h) => !isForeignModuleHit(ctx.route, h.titleVi, h.categoryVi))
             .filter((h) => !isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi))
             .slice(0, Math.min(limit, 3));
-        if (candidates.length === 0)
+        const guarded = applyGlobalRelevanceGuard(query, ctx, candidates);
+        if (guarded.accepted.length === 0)
             return null;
         const evidenceById = new Map(getQaAnswerEvidence().map((row) => [row.id, row]));
         const lines = [
@@ -172,7 +178,7 @@ export function createCrmLogicMcpServer() {
             '> **Trạng thái**: `PARTIAL_ANSWER` — danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang đã kiểm chứng.',
             '',
         ];
-        for (const hit of candidates) {
+        for (const hit of guarded.accepted) {
             lines.push(`## ${hit.titleVi}`, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
             if (hit.type === 'qa_bank')
                 lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), false), '');
@@ -198,7 +204,7 @@ export function createCrmLogicMcpServer() {
     }, async ({ question, limit }) => {
         const ctx = analyzeBusinessQuery(question);
         if (ctx.isOutOfScope) {
-            return textResult(buildAbstentionMessage(ctx, 'phân quyền').messageVi);
+            return textResult(`${formatAnswerStatusLine('OUT_OF_DOMAIN')}\n\n${buildAbstentionMessage(ctx, 'phân quyền').messageVi}`);
         }
         const searchText = ctx.query.expandedForSearch || question;
         const index = getPermissionRulesIndex().filter(item => (!isGoogleSheetTopic(question) || isGoogleSheetTopic(item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)) && (!isKiotVietSalonTopic(question) || matchesKiotVietScope(question, item.titleVi + ' ' + item.moduleNameVi + ' ' + item.entityVi)));
@@ -225,11 +231,20 @@ export function createCrmLogicMcpServer() {
         const scored = ranked
             .filter((row) => (direct ? row.score >= PERMISSION_DIRECT_MATCH_FLOOR : row.score >= topScore * 0.55))
             .slice(0, limit ?? 6);
-        if (scored.length === 0) {
-            const fb = runControlledCrossToolFallback(question, ctx, 'Quy tắc phân quyền & điều kiện thực hiện', limit ?? 4);
-            if (fb)
-                return textResult(fb);
-            return textResult(`Chưa tìm thấy quy tắc phân quyền trực tiếp cho "${question}". Hãy thử từ khóa ngắn hơn như tên đối tượng + hành động (VD: "sửa công việc", "tạo đơn hàng", "xóa quỹ").`);
+        const guardedScored = applyGlobalRelevanceGuard(question, ctx, scored.map((row) => ({
+            ...row,
+            titleVi: row.item.titleVi,
+            categoryVi: row.item.moduleNameVi,
+            summaryVi: `${row.item.actionVi} ${row.item.entityVi} ${row.item.summaryVi}`,
+        })));
+        if (guardedScored.accepted.length === 0) {
+            if (guardedScored.status !== 'OUT_OF_DOMAIN') {
+                const fb = runControlledCrossToolFallback(question, ctx, 'Quy tắc phân quyền & điều kiện thực hiện', limit ?? 4);
+                if (fb)
+                    return textResult(fb);
+            }
+            return textResult(`${formatAnswerStatusLine(guardedScored.status, guardedScored.reasonVi)}\n\n` +
+                `Chưa tìm thấy quy tắc phân quyền trực tiếp cho "${question}". Hãy thử từ khóa ngắn hơn như tên đối tượng + hành động (VD: "sửa công việc", "tạo đơn hàng", "xóa quỹ").`);
         }
         const modCache = new Map();
         const getModPerms = (modId) => {
@@ -240,10 +255,14 @@ export function createCrmLogicMcpServer() {
             modCache.set(modId, loaded);
             return loaded;
         };
-        const lines = [`# Quy tắc phân quyền & điều kiện thực hiện cho: "${question}"`, ''];
+        const lines = [
+            `# Quy tắc phân quyền & điều kiện thực hiện cho: "${question}"`,
+            formatAnswerStatusLine(guardedScored.status),
+            '',
+        ];
         const entities = new Set();
         const modules = new Set();
-        for (const { item } of scored) {
+        for (const { item } of guardedScored.accepted) {
             const list = getModPerms(item.moduleId);
             const full = list.find((p) => p.id === item.id);
             if (!full)
@@ -327,11 +346,26 @@ export function createCrmLogicMcpServer() {
         const scored = ranked
             .filter((x) => x.score >= Math.max(42, topScore * 0.58))
             .slice(0, limit ?? 6);
-        if (scored.length === 0) {
-            return textResult(buildAbstentionMessage(ctx, 'quy tắc tính toán hoặc kiểm tra dữ liệu').messageVi);
+        const guardedRules = applyGlobalRelevanceGuard(topic, ctx, scored.map((row) => ({
+            ...row,
+            titleVi: row.item.titleVi,
+            categoryVi: row.item.moduleNameVi,
+            summaryVi: `${row.item.entityVi} ${row.item.searchKeywordsVi} ${row.item.summaryVi}`,
+        })));
+        if (guardedRules.accepted.length === 0) {
+            if (guardedRules.status !== 'OUT_OF_DOMAIN') {
+                const fb = runControlledCrossToolFallback(topic, ctx, 'Quy tắc tính toán & kiểm tra dữ liệu', limit ?? 4);
+                if (fb)
+                    return textResult(fb);
+            }
+            return textResult(`${formatAnswerStatusLine(guardedRules.status, guardedRules.reasonVi)}\n\n${buildAbstentionMessage(ctx, 'quy tắc tính toán hoặc kiểm tra dữ liệu').messageVi}`);
         }
-        const lines = [`# Quy tắc nghiệp vụ liên quan đến: "${topic}"`, ''];
-        for (const { item } of scored) {
+        const lines = [
+            `# Quy tắc nghiệp vụ liên quan đến: "${topic}"`,
+            formatAnswerStatusLine(guardedRules.status),
+            '',
+        ];
+        for (const { item } of guardedRules.accepted) {
             const list = getBusinessRulesByModule(item.moduleId);
             const full = list.find((r) => r.id === item.id);
             if (!full)
@@ -361,11 +395,17 @@ export function createCrmLogicMcpServer() {
         if (ctx.isOutOfScope) {
             return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp. ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`);
         }
-        const hits = searchVietnameseLogic(query, scope ?? 'all', limit ?? 12);
+        const rawHits = searchVietnameseLogic(query, scope ?? 'all', limit ?? 12);
+        const guard = applyGlobalRelevanceGuard(query, ctx, rawHits);
+        const hits = guard.accepted;
         if (hits.length === 0) {
-            return textResult(`Không tìm thấy thông tin nghiệp vụ phù hợp cho "${query}". ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`);
+            return textResult(`${formatAnswerStatusLine(guard.status, guard.reasonVi)}\n\nKhông tìm thấy thông tin nghiệp vụ phù hợp cho "${query}". ${buildAbstentionMessage(ctx, 'logic nghiệp vụ').messageVi}`);
         }
-        const lines = [`Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`, ''];
+        const lines = [
+            `Tìm thấy ${hits.length} kết quả nghiệp vụ cho "${query}":`,
+            formatAnswerStatusLine(guard.status),
+            '',
+        ];
         if (ctx.domainScope === 'AMBIGUOUS' && ctx.domain.disambiguationHintVi) {
             lines.push('> **Lưu ý làm rõ phạm vi (AMBIGUOUS)**: ' + ctx.domain.disambiguationHintVi, '');
         }
@@ -386,6 +426,10 @@ export function createCrmLogicMcpServer() {
                 lines.push(...qaEvidenceLines(evidenceById.get(h.referenceId), !!h.relatedOnly, '   '));
             if (h.type === 'playbook')
                 lines.push('   - Xem đầy đủ bằng read_doc: ' + (h.referenceId.startsWith('cam-nang-') ? h.referenceId : 'cam-nang-' + h.referenceId.replace(/-\d+$/, '')));
+        }
+        const multiSynthesis = synthesizeMultiIntentReasoning(query, ctx);
+        if (multiSynthesis.triggered) {
+            lines.push('', ...multiSynthesis.markdownLines);
         }
         return textResult(lines.join('\n'));
     });
@@ -418,33 +462,70 @@ export function createCrmLogicMcpServer() {
         return textResult(lines.join('\n'));
     });
     // =========================================================================
-    // Tool 6: get_module_guide
+    // Tool 6: get_module_guide (Unified Single-Source-of-Truth Aggregator)
     // =========================================================================
     server.registerTool('get_module_guide', {
-        title: 'Xem toàn bộ quy tắc nghiệp vụ của 1 phân hệ',
-        description: 'Xem tổng hợp phân quyền, điều kiện trạng thái, công thức tính toán và kiểm tra dữ liệu của một phân hệ cụ thể (VD: "Quản lý Quỹ tiền", "Quản lý Công việc", "Đơn hàng").',
+        title: 'Xem toàn bộ quy tắc nghiệp vụ tổng hợp của 1 phân hệ',
+        description: 'Tổng hợp từ nguồn chuẩn duy nhất (Single Source of Truth) gồm phân quyền, quy tắc dữ liệu, công thức tính toán, vòng đời trạng thái, cài đặt, nguồn tạo, tác động tự động, xử lý lỗi, trường dữ liệu, cẩm nang và hỏi đáp đã kiểm chứng của một phân hệ (VD: "Báo cáo tài chính", "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương", "Google Sheets").',
         inputSchema: {
-            moduleName: z.string().min(1).describe('Tên phân hệ tiếng Việt (VD: "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương")'),
+            moduleName: z.string().min(1).describe('Tên phân hệ hoặc chủ đề nghiệp vụ tiếng Việt (VD: "Báo cáo tài chính", "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương")'),
             keyword: z.string().optional().describe('Từ khóa lọc chi tiết trong phân hệ'),
+            section: z
+                .enum(['all', 'overview', 'permissions', 'rules', 'lifecycle', 'creation_flows', 'settings', 'troubleshooting', 'automations', 'data_fields', 'statuses', 'qa', 'playbooks', 'impact'])
+                .optional()
+                .describe('Chọn mục cần xem (mặc định: all)'),
+            page: z.number().int().min(1).max(20).optional().describe('Trang phân trang (mặc định: 1)'),
+            pageSize: z.number().int().min(2).max(20).optional().describe('Số mục mỗi nhóm/trang (mặc định: 6)'),
+            maxChars: z.number().int().min(2000).max(24000).optional().describe('Giới hạn độ dài phản hồi (mặc định: 14000)'),
         },
-    }, async ({ moduleName, keyword }) => {
+    }, async ({ moduleName, keyword, section, page, pageSize, maxChars }) => {
         const qNorm = normalizeVi(moduleName);
+        const selectedSection = section ?? 'all';
+        const curPage = page ?? 1;
+        const perPage = pageSize ?? 6;
+        const charCap = maxChars ?? 14000;
+        const slicePage = (arr) => arr.slice((curPage - 1) * perPage, curPage * perPage);
         if (isKiotVietSalonTopic(moduleName + ' ' + (keyword ?? ''))) {
             const doc = getDocContent('cam-nang-huong-dan-kiotviet-salon');
             if (doc)
-                return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, 4000) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
+                return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, Math.min(4000, charCap)) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
         }
         if (isGoogleSheetTopic(moduleName + ' ' + (keyword ?? ''))) {
             const doc = getDocContent('cam-nang-huong-dan-tich-hop-google-sheets');
-            if (doc)
-                return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, 4000) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
+            const gsQas = getQuestionAnswers().filter((q) => normalizeVi(`${q.moduleNameVi} ${q.questionVi} ${q.tags.join(' ')}`).includes('google sheet'));
+            const out = [
+                doc ? `# ${doc.entry.titleVi}\n\n${doc.content.slice(0, 4500)}` : `# Cẩm nang tích hợp Google Sheets`,
+                '',
+                `## Hỏi đáp trọng tâm Google Sheets v1 & v2 (${gsQas.length})`,
+                ...slicePage(gsQas).map((q) => `- **${q.questionVi}**: ${q.answerVi.slice(0, 420)}`),
+                ...(doc ? ['', `Dùng read_doc với mã: ${doc.entry.id}`] : []),
+            ].join('\n');
+            return textResult(out.slice(0, charCap));
         }
         const mods = getModulesDirectory().filter(m => !isKiotVietTopic(moduleName) || matchesKiotVietScope(moduleName, m.nameVi));
-        const matched = mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
+        let matched = mods.find((m) => normalizeVi(m.nameVi) === qNorm) ??
             mods.find((m) => normalizeVi(`${m.nameVi} ${m.groupVi}`).includes(qNorm));
-        // This stable ordinary-KiotViet key used to fall through to its cẩm nang.
-        // Preserve that guide contract after correcting the catalog display name.
-        // Old 'Tiện ích chung' still resolves through the existing group alias.
+        // Smart alias resolution when moduleName names a specific submodule (e.g. "Báo cáo tài chính" -> Kế toán/Tài chính)
+        let effectiveKwNorm = keyword ? normalizeVi(keyword) : '';
+        if (!matched) {
+            const aliasMap = [
+                { re: /\b(?:bao cao tai chinh|can doi tai khoan|nhat ky chung|hach toan|ke toan)\b/, targetRe: /\b(?:bao cao tai chinh|ke toan|tai chinh|hach toan)\b/ },
+                { re: /\b(?:bang luong|tinh luong|tam ung luong|thue tncn)\b/, targetRe: /\b(?:bang luong|luong|nhan su)\b/ },
+                { re: /\b(?:don hang|ban le|pos)\b/, targetRe: /\b(?:don hang|ban hang)\b/ },
+                { re: /\b(?:quy tien|phieu thu|phieu chi|chuyen quy)\b/, targetRe: /\b(?:quy)\b/ },
+                { re: /\b(?:kho hang|ton kho|xuat nhap ton|chuyen kho|kiem kho)\b/, targetRe: /\b(?:kho)\b/ },
+                { re: /\b(?:cong viec|du an)\b/, targetRe: /\b(?:cong viec|du an)\b/ },
+            ];
+            for (const a of aliasMap) {
+                if (a.re.test(qNorm)) {
+                    matched = mods.find((m) => a.targetRe.test(normalizeVi(`${m.nameVi} ${m.groupVi} ${m.subFeaturesVi.join(' ')}`)));
+                    if (matched && !effectiveKwNorm)
+                        effectiveKwNorm = qNorm;
+                    break;
+                }
+            }
+        }
+        // Preserve stable ordinary-KiotViet guide contract
         const ordinaryKiotGuide = matched?.id === 'nhom-f4423145157c3648b2ff' && isKiotVietTopic(moduleName);
         if (!matched || ordinaryKiotGuide || isKiotVietTopic(keyword ?? '')) {
             const term = keyword ? normalizeVi(keyword) : '';
@@ -456,29 +537,149 @@ export function createCrmLogicMcpServer() {
                     ...guides.slice(0, 5).map((d) => `- **${d.titleVi}** (mã: ${d.id})`),
                     '', 'Dùng read_doc với mã cẩm nang để xem điều kiện và hướng dẫn đã đối chiếu.'].join('\n'));
             }
-            return textResult(`Không tìm thấy phân hệ "${moduleName}". Gọi công cụ list_modules để xem danh sách phân hệ hiện có.`);
+            return textResult(`${formatAnswerStatusLine('KNOWLEDGE_GAP')}\n\nKhông tìm thấy phân hệ "${moduleName}". Gọi công cụ list_modules để xem danh sách phân hệ hiện có.`);
         }
-        const kwNorm = keyword ? normalizeVi(keyword) : '';
-        const perms = getPermissionRulesByModule(matched.id).filter((p) => !kwNorm || normalizeVi(`${p.titleVi} ${p.descriptionVi} ${p.mustSatisfyAllVi.join(' ')} ${p.satisfyAnyOfVi.join(' ')}`).includes(kwNorm));
-        const rules = getBusinessRulesByModule(matched.id).filter((r) => !kwNorm || normalizeVi(`${r.titleVi} ${r.descriptionVi} ${r.rulesVi.join(' ')} ${r.formulaVi.join(' ')}`).includes(kwNorm));
+        const modNameNorm = normalizeVi(matched.nameVi);
+        const matchTokens = [...new Set([...modNameNorm.split(' '), ...(effectiveKwNorm ? effectiveKwNorm.split(' ') : [])])].filter((w) => w.length >= 2);
+        const allowSalon = isKiotVietSalonTopic(`${moduleName} ${keyword ?? ''}`);
+        const noSalonLeak = (text) => allowSalon || !isKiotVietSalonTopic(text);
+        const matchesModuleText = (text) => {
+            if (!noSalonLeak(text) || !matchesKiotVietScope(`${moduleName} ${keyword ?? ''}`, text))
+                return false;
+            const t = normalizeVi(text);
+            if (effectiveKwNorm && t.includes(effectiveKwNorm))
+                return true;
+            if (t.includes(modNameNorm))
+                return true;
+            const hits = matchTokens.filter((w) => t.includes(w)).length;
+            return hits >= Math.min(2, matchTokens.length);
+        };
+        const perms = getPermissionRulesByModule(matched.id).filter((p) => noSalonLeak(`${p.titleVi} ${p.descriptionVi} ${p.entityVi}`) &&
+            (!effectiveKwNorm || normalizeVi(`${p.titleVi} ${p.descriptionVi} ${p.mustSatisfyAllVi.join(' ')} ${p.satisfyAnyOfVi.join(' ')}`).includes(effectiveKwNorm)));
+        const moduleRules = getBusinessRulesByModule(matched.id).filter((r) => noSalonLeak(`${r.titleVi} ${r.descriptionVi} ${r.entityVi}`) &&
+            (!effectiveKwNorm || normalizeVi(`${r.titleVi} ${r.descriptionVi} ${r.rulesVi.join(' ')} ${r.formulaVi.join(' ')}`).includes(effectiveKwNorm)));
+        // Also pull cross-indexed calculation/business rules matching moduleName/keyword (e.g., Financial Reports in Kế toán)
+        const extraRuleIdx = getBusinessRulesIndex().filter((r) => r.moduleId !== matched.id && matchesModuleText(`${r.titleVi} ${r.entityVi} ${r.moduleNameVi} ${r.searchKeywordsVi}`));
+        const extraRules = [];
+        for (const ri of extraRuleIdx.slice(0, 6)) {
+            const full = getBusinessRulesByModule(ri.moduleId).find((x) => x.id === ri.id);
+            if (full)
+                extraRules.push(full);
+        }
+        const allRules = [...moduleRules, ...extraRules];
+        const lifecycles = getLifecycles().filter((lc) => matchesModuleText(`${lc.moduleNameVi} ${lc.entityNameVi}`));
+        const creationFlows = getCreationFlows().filter((cf) => matchesModuleText(`${cf.moduleNameVi} ${cf.entityNameVi}`));
+        const settings = getSystemSettings().filter((st) => matchesModuleText(`${st.moduleNameVi} ${st.settingNameVi} ${st.effectWhenEnabledVi}`));
+        const troubles = getTroubleshooting().filter((tr) => matchesModuleText(`${tr.moduleNameVi} ${tr.errorMessageVi} ${tr.causeVi}`));
+        const automations = getAutomations().filter((au) => matchesModuleText(`${au.moduleNameVi} ${au.triggerEventVi} ${au.descriptionVi}`));
+        const dataFields = getDataFieldGroups().filter((df) => matchesModuleText(`${df.moduleNameVi} ${df.titleVi} ${df.descriptionVi}`));
+        const statuses = getStatuses().filter((st) => matchesModuleText(`${st.groupVi} ${st.labelVi}`));
+        const qaMatches = searchKnowledgeScopes(effectiveKwNorm ? `${matched.nameVi} ${keyword ?? moduleName}` : matched.nameVi, ['qa_bank'], Math.max(perPage * curPage, 8)).filter((h) => !h.relatedOnly && h.score >= 70 && matchesKiotVietScope(`${moduleName} ${keyword ?? ''}`, `${h.titleVi} ${h.summaryVi}`));
+        const playbooks = getDiscoverableDocs().filter((d) => matchesModuleText(`${d.titleVi} ${d.categoryVi} ${d.headingsVi.join(' ')}`));
+        const graphFlows = getBusinessGraph().flows.filter((f) => matchesModuleText(`${f.sourceEntityVi} ${f.moduleVi} ${f.aliasesVi.join(' ')}`));
+        const condLc = matchConditionalLifecycle(`${moduleName} ${keyword ?? ''}`);
         const lines = [
             `# Cẩm nang nghiệp vụ: ${matched.nameVi} (${matched.groupVi})`,
-            `- Nhóm chức năng con: ${matched.subFeaturesVi.join(', ') || 'Chung'}`,
+            formatAnswerStatusLine('ANSWER_FOUND'),
+            `- **Phạm vi phiên bản**: Getfly CRM v6 hiện hành (tổng hợp tự động từ Single Source of Truth trên toàn bộ 14 nguồn kho kiến thức).`,
+            `- **Nhóm chức năng con**: ${matched.subFeaturesVi.join(', ') || 'Chung'}`,
+            `- **Tổng quan kho liên kết**: ${perms.length} phân quyền | ${allRules.length} quy tắc/công thức | ${lifecycles.length} vòng đời | ${creationFlows.length} nguồn tạo | ${settings.length} cài đặt | ${troubles.length} xử lý lỗi | ${automations.length} tự động hóa | ${dataFields.length} nhóm trường | ${statuses.length} trạng thái | ${qaMatches.length} hỏi đáp trọng tâm | ${playbooks.length} cẩm nang`,
             '',
         ];
-        if (perms.length > 0) {
-            lines.push(`## Quy tắc phân quyền (${perms.length})`, '');
-            for (const p of perms.slice(0, 12)) {
+        if ((selectedSection === 'all' || selectedSection === 'permissions') && perms.length > 0) {
+            lines.push(`## Quy tắc phân quyền (${perms.length} — trang ${curPage})`, '');
+            for (const p of slicePage(perms)) {
                 lines.push(...formatPermissionRule(p), '');
             }
         }
-        if (rules.length > 0) {
-            lines.push(`## Quy tắc tính toán & kiểm tra dữ liệu (${rules.length})`, '');
-            for (const r of rules.slice(0, 12)) {
+        if ((selectedSection === 'all' || selectedSection === 'rules') && allRules.length > 0) {
+            lines.push(`## Quy tắc tính toán, công thức & kiểm tra dữ liệu (${allRules.length} — trang ${curPage})`, '');
+            for (const r of slicePage(allRules)) {
                 lines.push(...formatBusinessRule(r), '');
             }
         }
-        return textResult(lines.join('\n'));
+        if ((selectedSection === 'all' || selectedSection === 'qa') && qaMatches.length > 0) {
+            lines.push(`## Kiến thức & công thức nghiệp vụ trọng tâm đã kiểm chứng (${qaMatches.length} — trang ${curPage})`, '');
+            for (const q of slicePage(qaMatches)) {
+                lines.push(`### ${q.titleVi}`, q.summaryVi.slice(0, 1200), '');
+            }
+        }
+        if ((selectedSection === 'all' || selectedSection === 'lifecycle') && (condLc || lifecycles.length > 0)) {
+            lines.push(`## Vòng đời trạng thái & điều kiện chuyển (${lifecycles.length})`, '');
+            if (condLc) {
+                lines.push(...formatConditionalLifecycleMarkdown(condLc.profile, condLc.matchedTransitions));
+            }
+            for (const lc of slicePage(lifecycles)) {
+                lines.push(`- **${lc.entityNameVi}**: ${lc.statesVi.join(' → ')}`);
+                if (lc.transitionsVi.length > 0)
+                    lines.push(`  - Chuyển trạng thái: ${lc.transitionsVi.join(' ')}`);
+                if (lc.blockedWhenVi.length > 0)
+                    lines.push(`  - Điều kiện chặn: ${lc.blockedWhenVi.join(' ')}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'settings') && settings.length > 0) {
+            lines.push(`## Cài đặt liên quan (${settings.length})`, '');
+            for (const st of slicePage(settings)) {
+                lines.push(`- **${st.settingNameVi}**: Khi bật: ${st.effectWhenEnabledVi}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'creation_flows') && creationFlows.length > 0) {
+            lines.push(`## Nguồn tạo & đối tượng liên kết (${creationFlows.length})`, '');
+            for (const cf of slicePage(creationFlows)) {
+                lines.push(`- **${cf.entityNameVi}**: Tạo từ [${cf.sourcesVi.join(', ')}] → Tạo/liên kết [${cf.createsVi.join(', ')}]`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'automations') && automations.length > 0) {
+            lines.push(`## Tác động tự động (${automations.length})`, '');
+            for (const au of slicePage(automations)) {
+                lines.push(`- **Khi ${au.triggerEventVi}**: ${au.automaticActionsVi.slice(0, 4).join('; ')}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'troubleshooting') && troubles.length > 0) {
+            lines.push(`## Lỗi thường gặp & cách xử lý (${troubles.length})`, '');
+            for (const tr of slicePage(troubles)) {
+                lines.push(`- **${tr.errorMessageVi}**: ${tr.causeVi.slice(0, 300)}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'data_fields') && dataFields.length > 0) {
+            lines.push(`## Trường dữ liệu chính (${dataFields.length} nhóm)`, '');
+            for (const df of slicePage(dataFields)) {
+                lines.push(`- **${df.titleVi}**: ${df.fieldsVi.slice(0, 8).join(', ')}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'statuses') && statuses.length > 0) {
+            lines.push(`## Phân loại & mã trạng thái (${statuses.length})`, '');
+            for (const st of slicePage(statuses)) {
+                lines.push(`- **${st.labelVi}** _(${st.groupVi}, mã: ${st.value})_`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'impact') && graphFlows.length > 0) {
+            lines.push(`## Đồ thị tác động liên phân hệ (${graphFlows.length})`, '');
+            for (const gf of graphFlows.slice(0, 3)) {
+                lines.push(`- **${gf.sourceEntityVi}**: ${gf.downstreamChainVi.join(' → ')}`);
+            }
+            lines.push('');
+        }
+        if ((selectedSection === 'all' || selectedSection === 'playbooks') && playbooks.length > 0) {
+            lines.push(`## Cẩm nang liên quan (${playbooks.length} — dùng read_doc để đọc trọn vẹn)`, '');
+            for (const pb of slicePage(playbooks)) {
+                lines.push(`- \`${pb.id}\` — **${pb.titleVi}**`);
+            }
+            lines.push('');
+        }
+        lines.push('## Phạm vi chưa xác minh & lưu ý phân trang', '- Các hành vi phụ thuộc cấu hình riêng từng doanh nghiệp hoặc gói dịch vụ cần đối chiếu trực tiếp trên cài đặt hệ thống thực tế.', `- Có thể truyền \`section\` (\`permissions\`, \`rules\`, \`qa\`, \`lifecycle\`, \`settings\`, \`troubleshooting\`, \`automations\`, \`impact\`, \`playbooks\`), \`keyword\`, \`page\` hoặc \`maxChars\` để xem chi tiết không vượt giới hạn ngữ cảnh.`);
+        const fullText = lines.join('\n');
+        if (fullText.length > charCap) {
+            return textResult(`${fullText.slice(0, charCap)}\n\n---\n_[Đã rút gọn ở ${charCap} ký tự. Gọi lại get_module_guide với section cụ thể hoặc page=${curPage + 1} để xem tiếp]_`);
+        }
+        return textResult(fullText);
     });
     // =========================================================================
     // Tool 7: search_statuses
@@ -817,25 +1018,39 @@ export function createCrmLogicMcpServer() {
                 return textResult(renderMcpQualityMetaRouting(query));
             }
             if (ctx.isOutOfScope) {
-                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi);
+                return textResult(`${formatAnswerStatusLine('OUT_OF_DOMAIN')}\n\nKho kiến thức chưa có mục phù hợp trực tiếp. ` +
+                    buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi);
             }
             const rawHits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
-            const hits = tool.name === 'search_qa'
+            const filteredHits = tool.name === 'search_qa'
                 ? rawHits
                 : rawHits.filter((h) => !isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi));
+            const guard = applyGlobalRelevanceGuard(query, ctx, filteredHits);
+            const hits = guard.accepted;
+            // Conditional Lifecycle Engine enrichment for ask_lifecycle (Section VIII)
+            const conditionalLc = tool.name === 'ask_lifecycle' ? matchConditionalLifecycle(query) : null;
             const weakPrimaryHits = tool.name !== 'search_qa' &&
+                !conditionalLc &&
+                guard.status !== 'OUT_OF_DOMAIN' &&
                 (hits.length === 0 || (hits[0].score < 68 && hits.every((h) => h.score < 68 || h.relatedOnly)));
             if (weakPrimaryHits) {
                 const fb = runControlledCrossToolFallback(query, ctx, tool.title, limit ?? 3);
                 if (fb)
                     return textResult(fb);
             }
-            if (hits.length === 0) {
-                return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi + ' ' + tool.hint);
+            if (hits.length === 0 && !conditionalLc) {
+                return textResult(`${formatAnswerStatusLine(guard.status, guard.reasonVi)}\n\nKho kiến thức chưa có mục phù hợp trực tiếp. ` +
+                    buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi +
+                    ' ' +
+                    tool.hint);
             }
-            const lines = ['# ' + tool.title, ''];
+            const resolvedStatus = conditionalLc && guard.status === 'KNOWLEDGE_GAP' ? 'ANSWER_FOUND' : guard.status;
+            const lines = ['# ' + tool.title, formatAnswerStatusLine(resolvedStatus), ''];
             if (ctx.domainScope === 'AMBIGUOUS' && ctx.domain.disambiguationHintVi) {
                 lines.push('> **Lưu ý làm rõ phạm vi (AMBIGUOUS)**: ' + ctx.domain.disambiguationHintVi, '');
+            }
+            if (conditionalLc) {
+                lines.push(...formatConditionalLifecycleMarkdown(conditionalLc.profile, conditionalLc.matchedTransitions));
             }
             if (hits.some(hit => hit.relatedOnly))
                 lines.push('Kiểm tra từng ý và điều kiện của câu hỏi; tra cứu tiếp phần chưa đủ bằng chứng trước khi kết luận.', '');
@@ -850,6 +1065,12 @@ export function createCrmLogicMcpServer() {
                     lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), !!hit.relatedOnly), '');
                 if (hit.type === 'playbook')
                     lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
+            }
+            if (tool.name === 'search_qa') {
+                const multiSynthesis = synthesizeMultiIntentReasoning(query, ctx);
+                if (multiSynthesis.triggered) {
+                    lines.push('', ...multiSynthesis.markdownLines);
+                }
             }
             return textResult(lines.join('\n'));
         });
