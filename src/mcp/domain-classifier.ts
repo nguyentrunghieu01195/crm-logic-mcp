@@ -84,6 +84,7 @@ interface CorpusVocab {
   diaWordDf: Map<string, number>;
   diaBigramDf: Map<string, number>;
   exactQaSet: Set<string>;
+  moduleLabels: Set<string>;
 }
 
 let cachedVocab: CorpusVocab | undefined;
@@ -173,6 +174,7 @@ export function getCorpusVocabulary(): CorpusVocab {
   const diaWordDf = new Map<string, number>();
   const diaBigramDf = new Map<string, number>();
   const exactQaSet = new Set<string>();
+  const moduleLabels = new Set(qaSource.map(item => stripForVocab(item.moduleNameVi)));
 
   for (const item of qaSource) {
     exactQaSet.add(stripForVocab(item.questionVi));
@@ -219,7 +221,7 @@ export function getCorpusVocabulary(): CorpusVocab {
     addDocToVocab(`${d.titleVi} ${d.categoryVi} ${d.headingsVi.join(' ')} ${d.summaryVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
 
-  cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, diaWordDf, diaBigramDf, exactQaSet };
+  cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, diaWordDf, diaBigramDf, exactQaSet, moduleLabels };
   return cachedVocab;
 }
 

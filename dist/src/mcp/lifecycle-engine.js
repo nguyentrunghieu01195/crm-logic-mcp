@@ -1,9 +1,4 @@
-/**
- * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
- * @description Conditional Lifecycle Engine (Section VIII) — source-verified state-transition,
- *              permission, precondition, blocking condition, side-effect & rollback rules
- *              for Getfly CRM v6 core business objects.
- */
+import { businessText } from './business-focus.js';
 export const CONDITIONAL_LIFECYCLE_PROFILES = [
     {
         lifecycleId: 'don-hang-ban',
@@ -83,7 +78,7 @@ export const CONDITIONAL_LIFECYCLE_PROFILES = [
         moduleNameVi: 'Đơn hàng',
         aliases: ['don hang mua', 'don mua', 'purchase order'],
         statesVi: ['Chờ duyệt', 'Đã duyệt', 'Đang giao hàng', 'Đã hoàn thành', 'Đã hủy', 'Đã nhập hết'],
-        versionScopeVi: 'Getfly CRM v6 hiện hành (đã đối chiếu đầy đủ quy tắc kiểm tra trạng thái và nhập/trả kho khi hủy/khôi phục đơn hàng mua)',
+        versionScopeVi: 'Getfly CRM v6 hiện hành (cần đối chiếu riêng khi đã nhập đủ)',
         transitions: [
             {
                 requestedActionVi: 'Hủy đơn hàng mua',
@@ -97,7 +92,7 @@ export const CONDITIONAL_LIFECYCLE_PROFILES = [
                 ],
                 blockingConditionsVi: [
                     'Đơn mua đang ở trạng thái Đã hủy, Đã hoàn thành hoặc Đang giao hàng → CHẶN.',
-                    'Đơn mua đã nhập kho một phần hoặc đã nhập hết nhưng chưa trả hàng → BỊ CHẶN HỦY.',
+                    'Đơn mua nhập một phần bị chặn. Khi đã nhập đủ và chưa trả, cần xác minh điều kiện trên từng dòng.',
                 ],
                 relatedObjectsVi: ['Phiếu nhập kho', 'Phiếu xuất trả nhà cung cấp', 'Phiếu chi & Quỹ tiền', 'Công nợ phải trả'],
                 sideEffectsVi: ['Cập nhật lại công nợ phải trả và trạng thái đơn mua; phiếu chi đã chi tiền trong Quỹ cần xử lý riêng theo quy trình Quỹ.'],
@@ -198,7 +193,7 @@ function normSimple(input) {
         .trim();
 }
 export function matchConditionalLifecycle(query) {
-    const qNorm = normSimple(query);
+    const qNorm = normSimple(businessText(query));
     // Prevent matching "đơn hàng" when user asks specifically about "đơn từ" / "đơn xin nghỉ"
     if (/\bdon\s+(?:tu|xin\s+nghi|nghi\s+phep|tang\s+ca)\b/.test(qNorm)) {
         return null;
@@ -227,6 +222,17 @@ export function matchConditionalLifecycle(query) {
     }
     if (!bestProfile || bestScore === 0)
         return null;
+    if (bestProfile.lifecycleId.startsWith('don-hang-')) {
+        if (/\b(?:kiotviet|hoa don|van don|huy phieu|don hang mua va don hang ban)\b/.test(qNorm))
+            return null;
+        const action = /\bhuy\b/.test(qNorm) ? 'huy' : /\bduyet\b/.test(qNorm) ? 'duyet' : '';
+        if (!action && !/\b(?:vong doi|cac trang thai|lifecycle)\b/.test(qNorm))
+            return null;
+        if (action) {
+            const selected = bestProfile.transitions.filter(t => normSimple(t.requestedActionVi).startsWith(action + ' '));
+            return selected.length ? { profile: bestProfile, matchedTransitions: selected } : null;
+        }
+    }
     const matchedTransitions = bestProfile.transitions.filter((tr) => tr.actionKeywords.some((kw) => qNorm.includes(normSimple(kw))));
     return {
         profile: bestProfile,

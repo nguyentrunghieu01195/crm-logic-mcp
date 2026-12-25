@@ -81,9 +81,9 @@ export function synthesizeMultiIntentReasoning(rawQuery, ctx) {
     }
     // Knowledge Graph 2.0 Conditional Blocking Priority (Section 9):
     // Detect if the user's scenario already contains a known blocking state (e.g. "xuất kho một phần" + "hủy")
-    const hasOrderPartialShipBlock = /\bdon\s+hang\b/.test(qNorm) &&
+    const hasOrderPartialShipBlock = lifecycleMatch?.profile.lifecycleId === 'don-hang-ban' &&
         /\bhuy\b/.test(qNorm) &&
-        /\b(?:xuat\s+kho\s+mot\s+phan|da\s+xuat\s+kho|dang\s+giao\s+hang|da\s+hoan\s+thanh)\b/.test(qNorm) &&
+        /\b(?:xuat\s+kho\s+mot\s+phan|dang\s+giao\s+hang|da\s+hoan\s+thanh)\b/.test(qNorm) &&
         !/\bda\s+hoan\s+tra\b/.test(qNorm);
     const subIntents = [
         'Bước 1: Kiểm tra điều kiện chặn thao tác trước khi suy diễn hệ quả',

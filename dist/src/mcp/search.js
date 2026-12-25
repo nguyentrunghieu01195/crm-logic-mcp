@@ -1,3 +1,5 @@
+import { compatibleTopic } from './business-focus.js';
+import { reviewedRule } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Pure Vietnamese business logic search engine with diacritic-insensitive
@@ -426,15 +428,20 @@ function getQaIndex() {
     const phraseDf = new Map();
     const tagDf = new Map();
     let totalAnswerWords = 0;
+    // Reuse unchanged document features across generations. Rebuild postings
+    // and global statistics because ordinals and document frequencies can change.
+    const previous = new Map(preparedQa?.source.map((item, i) => [item.id, { item, entry: preparedQa.entries[i] }]));
     for (const item of source) {
-        const question = qaField(item.questionVi);
-        const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
-        const tags = qaField(item.tags.join(' '));
-        const tagTerms = [...new Set(item.tags.map(t => qaField(t).normalized).filter(t => t.split(' ').length >= 2))];
+        const old = previous.get(item.id);
+        const reusable = old && JSON.stringify(old.item) === JSON.stringify(item) ? old.entry : undefined;
+        const question = reusable?.question ?? qaField(item.questionVi);
+        const aliases = reusable?.aliases ?? (item.alternativeQuestionsVi ?? []).map(qaField);
+        const tags = reusable?.tags ?? qaField(item.tags.join(' '));
+        const tagTerms = reusable?.tagTerms ?? [...new Set(item.tags.map(t => qaField(t).normalized).filter(t => t.split(' ').length >= 2))];
         for (const tag of tagTerms)
             tagDf.set(tag, (tagDf.get(tag) ?? 0) + 1);
-        const category = qaField(item.moduleNameVi + ' ' + item.questionType);
-        const answer = qaField(item.answerVi);
+        const category = reusable?.category ?? qaField(item.moduleNameVi + ' ' + item.questionType);
+        const answer = reusable?.answer ?? qaField(item.answerVi);
         totalAnswerWords += answer.words.size;
         const entryIndex = entries.length;
         const documentPhrases = new Set([...question.phrases, ...aliases.flatMap(a => [...a.phrases]), ...answer.phrases]);
@@ -448,7 +455,7 @@ function getQaIndex() {
                 words.add(word);
         for (const word of words)
             appendPosting(postings, word, entryIndex);
-        entries.push({
+        entries.push(reusable ?? {
             question,
             titleAndAliasNorm: `${question.normalized} ${aliases.map(a => a.normalized).join(' ')}`,
             aliases,
@@ -1918,6 +1925,8 @@ export function deduplicateSearchHits(hits) {
 }
 // Version-bound cache of public knowledge results only. Hashed query keys avoid
 // retaining raw query text. Same search functions and ranking on a cache miss.
+let hitsCount = 0, misses = 0;
+export function cacheStats() { return { hits: hitsCount, misses, entries: resultCache.size }; }
 const resultCache = new Map();
 let resultCacheVersion;
 function cachedSearch(key, compute) {
@@ -1929,10 +1938,12 @@ function cachedSearch(key, compute) {
     const hashed = createHash('sha256').update(key).digest('hex');
     const found = resultCache.get(hashed), now = Date.now();
     if (found && now - found.time < 120000) {
+        hitsCount++;
         resultCache.delete(hashed);
         resultCache.set(hashed, found);
         return found.hits.map(h => ({ ...h }));
     }
+    misses++;
     const hits = compute();
     resultCache.delete(hashed);
     resultCache.set(hashed, { time: now, hits: hits.map(h => ({ ...h })) });
@@ -1943,10 +1954,18 @@ function cachedSearch(key, compute) {
 export function searchKnowledgeScopes(query, scopes, limit, split = true) {
     if (isOutOfDomainCodeOrInjectionProbe(query))
         return [];
-    const clean = stripParentheticalNegation(stripConversationalPreamble(query));
+    const literal = getQaIndex().exact.has(qaField(query).normalized);
+    const clean = literal ? query : stripParentheticalNegation(stripConversationalPreamble(query));
+    const exact = literal || getQaIndex().exact.has(qaField(clean).normalized);
+    const focused = !exact && scopes.some(s => s === 'qa_bank' || s === 'lifecycle' || s === 'troubleshooting') ? reviewedRule(normalizeVi(clean)) : undefined;
+    if (focused && (scopes.includes('qa_bank') || focused.review?.target || (scopes.includes('troubleshooting') && /^(?:stock|fund)\./.test(focused.referenceId))))
+        return [focused];
     if (!split)
         return searchKnowledgeScopesInternal(clean, scopes, limit, split);
-    return cachedSearch(JSON.stringify(['knowledge', clean, scopes, limit]), () => searchKnowledgeScopesInternal(clean, scopes, limit, true));
+    return cachedSearch(JSON.stringify(['knowledge', clean, scopes, limit]), () => {
+        const hits = searchKnowledgeScopesInternal(clean, scopes, limit, true);
+        return exact ? hits : hits.filter(h => compatibleTopic(normalizeVi(clean), normalizeVi(h.titleVi + ' ' + h.categoryVi)));
+    });
 }
 /** Selected permissions and business rules already have a safe complete detail record.
  * Do not make the caller rely on the compact index preview alone. */
@@ -2404,5 +2423,17 @@ function searchVietnameseLogicInternal(rawQuery, scope = 'all', limit = 15) {
     return final.map(enrichStructuredHit);
 }
 export function searchVietnameseLogic(query, scope = 'all', limit = 15) {
-    return cachedSearch(JSON.stringify(['all', query, scope, limit]), () => searchVietnameseLogicInternal(query, scope, limit));
+    const literal = getQaIndex().exact.has(qaField(query).normalized);
+    const clean = literal ? query : stripParentheticalNegation(stripConversationalPreamble(query));
+    const exact = literal || getQaIndex().exact.has(qaField(clean).normalized);
+    if (exact && scope === 'all' && limit === 1 && !isOutOfDomainCodeOrInjectionProbe(query))
+        return searchQaIndex(clean).slice(0, 1);
+    const norm = normalizeVi(clean);
+    const focused = !exact && scope === 'all' ? reviewedRule(norm) : undefined;
+    if (focused)
+        return [focused];
+    return cachedSearch(JSON.stringify(['all', clean, scope, limit]), () => {
+        const hits = searchVietnameseLogicInternal(clean, scope, limit);
+        return exact ? hits : hits.filter(h => compatibleTopic(norm, normalizeVi(h.titleVi + ' ' + h.categoryVi)));
+    });
 }

@@ -1,3 +1,4 @@
+import type { RuleReview } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Global Relevance Guard 2.0 (Sections 3, 4 & 5).
@@ -51,6 +52,7 @@ export interface GuardCandidate {
   summaryVi: string;
   score: number;
   relatedOnly?: boolean;
+  review?: RuleReview;
 }
 
 export interface GlobalGuardResult<T extends GuardCandidate> {
@@ -167,6 +169,9 @@ export function assessUngroundedFeatureSubject(
   // evaluate the PRIMARY CAPABILITY CLAUSE independently ("dự báo động đất", "điều khiển vệ tinh", ...)
   // so Secondary Entity NEVER masks an ungrounded Primary Intent!
   if (sem.secondaryInstrumentClause && sem.primaryCapabilityClause) {
+    const purpose=stripDiacriticsSimple(sem.primaryCapabilityClause.toLowerCase()).replace(/[^a-z0-9 ]/g,' ').trim();
+    const purposeWords=purpose.split(/\s+/);
+    const unknownPurpose=purposeWords.length>=3 && !purposeWords.slice(1).some((w,i)=>vocab.bigramDf.has(purposeWords[i]+' '+w));
     const targetPhrase = sem.primaryObject && sem.primaryObject.length >= 3 ? sem.primaryObject : sem.primaryCapabilityClause;
     const prim = extractSubjectTokens(targetPhrase);
     const pWordDf = prim.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
@@ -174,10 +179,16 @@ export function assessUngroundedFeatureSubject(
     const pOov = prim.subjectTokens.filter((t) => (pWordDf.get(t) ?? 0) === 0);
     const pZeroBgs = prim.subjectBigrams.filter((bg) => (pBigramDf.get(bg) ?? 0) === 0);
     const pNonGenericStrongBgs = prim.subjectBigrams.filter((bg) => isNonGenericStrongBigram(bg, pBigramDf));
+    // A common verb or CRM instrument alone does not establish a capability.
+    // Require corpus support for the object at the end of a purpose clause.
+    const weakObject = prim.subjectBigrams.length>=3 &&
+      (pBigramDf.get(prim.subjectBigrams.at(-1)!)??0)<=1 &&
+      prim.subjectBigrams.every(bg=>(pBigramDf.get(bg)??0)<25) &&
+      !sem.primaryAction;
     const pZeroRatio = prim.subjectBigrams.length > 0 ? pZeroBgs.length / prim.subjectBigrams.length : 0;
 
     if (
-      (pNonGenericStrongBgs.length === 0 &&
+      weakObject || unknownPurpose || (pNonGenericStrongBgs.length === 0 &&
         (pOov.length >= 1 || (prim.subjectBigrams.length >= 2 && pZeroBgs.length >= 2 && pZeroRatio >= 0.5))) ||
       pOov.length >= 2 ||
       (pZeroBgs.length >= 2 && pZeroRatio >= 0.65 && pNonGenericStrongBgs.length <= 1)
@@ -313,7 +324,7 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
 
   const vocab = getCorpusVocabulary();
   const hasMatchedModuleOrEntity = ctx.route.matched.length > 0 || ctx.entities.length > 0;
-  const ungrounded = assessUngroundedFeatureSubject(rawQuery, ctx.query.normalized, hasMatchedModuleOrEntity);
+  const ungrounded = assessUngroundedFeatureSubject(cleanQuery, ctx.query.normalized, hasMatchedModuleOrEntity);
   if (ungrounded.isUngroundedOutOfDomain) {
     return {
       status: 'OUT_OF_DOMAIN',
@@ -327,6 +338,15 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
 
   // Secondary-Entity Hijack Guard (handles queries WITH CRM entity + unrelated non-CRM action/object
   // even WITHOUT "bằng dữ liệu", e.g., "Đơn hàng có thể điều khiển vệ tinh không?" or "Khách hàng dự báo động đất"):
+  const rule=candidates[0]?.review;
+  if (rule) {
+    const hit=candidates[0]!;
+    const completeness=validateAnswerCompleteness(semantics,[hit.summaryVi],rule.status);
+    const status=rule.status==='ANSWER_FOUND'?completeness.recommendedStatus:rule.status;
+    const reasonVi=[...rule.missing,completeness.missingNoteVi].filter(Boolean).join(' ');
+    return {status, accepted:[hit], rejectedCount:candidates.length-1, reasonVi, semantics,
+      completeness:{...completeness,recommendedStatus:status,missingNoteVi:reasonVi||null}};
+  }
   // Inspect primaryObject tokens when primaryAction + primaryObject exist and have zero-DF corpus bigrams!
   let ungroundedPrimaryObjectTokens: string[] = [];
   if (hasMatchedModuleOrEntity && semantics.primaryAction && semantics.primaryObject) {
@@ -392,7 +412,7 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
   }
 
   if (candidates.length === 0) {
-    if (ctx.domainScope === 'AMBIGUOUS') {
+    if (ctx.domainScope === 'AMBIGUOUS' && !vocab.exactQaSet.has(ctx.query.normalized)) {
       return {
         status: 'AMBIGUOUS_QUERY',
         accepted: [],
@@ -421,7 +441,7 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
     };
   }
 
-  const { hasDiacritics, subjectTokens, subjectBigrams } = extractSubjectTokens(rawQuery);
+  const { hasDiacritics, subjectTokens, subjectBigrams } = extractSubjectTokens(cleanQuery);
   const wordDf = hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
   const bigramDf = hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
   const totalDocs = 7500;
@@ -526,7 +546,7 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
   let baseStatus: AnswerStatus = 'ANSWER_FOUND';
   let reasonVi = 'Đã tìm thấy kiến thức nghiệp vụ phù hợp và nhất quán với chủ thể câu hỏi.';
 
-  if (ctx.domainScope === 'AMBIGUOUS') {
+  if (ctx.domainScope === 'AMBIGUOUS' && !vocab.exactQaSet.has(ctx.query.normalized)) {
     baseStatus = 'AMBIGUOUS_QUERY';
     reasonVi = ctx.domain.disambiguationHintVi ?? ctx.domain.reasonVi;
   } else if (accepted.every((c) => Boolean(c.relatedOnly))) {

@@ -1,14 +1,4 @@
-/**
- * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
- * @description Adaptive Role-Aware Presentation & Response Validator Engine
- *              (Sections 13–41: Single Source of Truth -> 15 Audience Views).
- *              INVARIANTS:
- *              1. NEVER changes core business truth/conclusions between audiences.
- *              2. NEVER invents UI menu paths, buttons, SLA promises, pricing, or ROI.
- *              3. NEVER leaks internal PHP paths, class names, SQL, or secrets to
- *                 unauthorized scopes.
- *              4. Enforces single authoritative AnswerStatus and valid JSON for AI_AGENT.
- */
+import { excerpt } from './business-focus.js';
 import { getScreens } from './loader.js';
 import { normalizeVi } from './search.js';
 import { buildStructuredOutput, validateStructuredOutput, } from './structured-output.js';
@@ -244,7 +234,6 @@ export function renderRoleAdaptiveSection(userContext, facts) {
     switch (audience) {
         case 'CUSTOMER':
         case 'GENERAL_USER': {
-            lines.push(`- **Kết luận trực tiếp cho bạn**: ${facts.coreSummaryVi.slice(0, 320)}`);
             if (uiHints.length > 0) {
                 const h = uiHints[0];
                 lines.push(`- **Đường dẫn menu đã xác minh**: **${h.menuPathVi}** (Màn hình: **${h.screenNameVi}**).`);
@@ -265,11 +254,14 @@ export function renderRoleAdaptiveSection(userContext, facts) {
             break;
         }
         case 'CUSTOMER_SUPPORT': {
-            lines.push(`- **Phân loại nhóm sự cố cần khoanh vùng**: Lỗi sử dụng | Lỗi phân quyền | Lỗi cấu hình | Lỗi dữ liệu | Lỗi tích hợp | Giới hạn tính năng (chỉ kết luận lỗi hệ thống khi đã loại trừ 6 nhóm trên).`, `- **Cây quyết định kiểm tra theo thứ tự (Support Decision Tree)** cho **${targetEntity}**:`, '  1. Kiểm tra **Quyền tài khoản & phạm vi dữ liệu** (nhóm quyền, phụ trách/phòng ban, bảo mật trường nhạy cảm).', '  2. Kiểm tra **Trạng thái hiện tại & điều kiện chặn** (đã duyệt, đã xuất kho, đã khóa kỳ/dự án, đã chốt số dư).', '  3. Kiểm tra **Cấu hình phân hệ / Tích hợp** đang bật hay tắt trên hệ thống của khách hàng.', '  4. Kiểm tra **Dữ liệu đầu vào & chứng từ liên kết** (ngày chứng từ, mã tham chiếu, bản ghi trùng).', '- **Thông tin cần thu thập cho ticket trước khi chuyển kỹ thuật**: Tên màn hình, tài khoản thao tác, mã chứng từ/ID bản ghi, thời điểm thao tác, ảnh chụp thông báo lỗi và cấu hình liên quan.', `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${facts.coreSummaryVi.slice(0, 260)} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`);
+            lines.push(`- **Phân loại nhóm sự cố cần khoanh vùng**: Lỗi sử dụng | Lỗi phân quyền | Lỗi cấu hình | Lỗi dữ liệu | Lỗi tích hợp | Giới hạn tính năng (chỉ kết luận lỗi hệ thống khi đã loại trừ 6 nhóm trên).`, `- **Cây quyết định kiểm tra theo thứ tự (Support Decision Tree)** cho **${targetEntity}**:`, '  1. Kiểm tra **Quyền tài khoản & phạm vi dữ liệu** (nhóm quyền, phụ trách/phòng ban, bảo mật trường nhạy cảm).', '  2. Kiểm tra **Trạng thái hiện tại & điều kiện chặn** (đã duyệt, đã xuất kho, đã khóa kỳ/dự án, đã chốt số dư).', '  3. Kiểm tra **Cấu hình phân hệ / Tích hợp** đang bật hay tắt trên hệ thống của khách hàng.', '  4. Kiểm tra **Dữ liệu đầu vào & chứng từ liên kết** (ngày chứng từ, mã tham chiếu, bản ghi trùng).', '- **Thông tin cần thu thập cho ticket trước khi chuyển kỹ thuật**: Tên màn hình, tài khoản thao tác, mã chứng từ/ID bản ghi, thời điểm thao tác, ảnh chụp thông báo lỗi và cấu hình liên quan.', `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${excerpt(facts.coreSummaryVi, 260)} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`);
             break;
         }
         case 'BUSINESS_ANALYST': {
-            lines.push(`- **Phân định phạm vi**: Toàn bộ quy tắc ở trên là nghiệp vụ hiện hành đã xác minh (**AS-IS**). Mọi đề xuất thay đổi quy tắc mới cần tách riêng sang **TO-BE / GAP** và không coi là tính năng đang tồn tại.`, `- **Cấu trúc đặc tả nghiệp vụ (${targetEntity})**:`, `  - **Điều kiện tiên quyết & ranh giới**: ${facts.conditions.length > 0 ? facts.conditions.join('; ') : 'Theo phân quyền thao tác và trạng thái hợp lệ nêu trong kết luận chính.'}`, `  - **Ngoại lệ / Điều kiện chặn**: ${facts.exceptionsVi.length > 0 ? facts.exceptionsVi.slice(0, 3).join('; ') : 'Kiểm tra đầy đủ điều kiện chặn quyền, trạng thái và khóa kỳ trước khi ghi nhận tác động.'}`, `  - **Phân hệ liên quan (Impact Scope)**: ${facts.relatedModules.length > 0 ? facts.relatedModules.join(', ') : targetEntity}.`);
+            lines.push(`- **Phân định phạm vi**: Đối chiếu phần có bằng chứng ở trên (**AS-IS**). Mọi đề xuất thay đổi quy tắc mới cần tách riêng sang **TO-BE / GAP** và không coi là tính năng đang tồn tại.`, `- **Cấu trúc đặc tả nghiệp vụ (${targetEntity})**:`, `  - **Điều kiện tiên quyết & ranh giới**: ${facts.conditions.length > 0 ? facts.conditions.join('; ') : 'Theo phân quyền thao tác và trạng thái hợp lệ nêu trong kết luận chính.'}`, `  - **Ngoại lệ / Điều kiện chặn**: ${facts.exceptionsVi.length > 0 ? facts.exceptionsVi.slice(0, 3).join('; ') : 'Kiểm tra đầy đủ điều kiện chặn quyền, trạng thái và khóa kỳ trước khi ghi nhận tác động.'}`, `  - **Phân hệ liên quan (Impact Scope)**: ${facts.relatedModules.length > 0 ? facts.relatedModules.join(', ') : targetEntity}.`);
+            if (facts.review?.blockers.length) {
+                lines.push('| Điều kiện | Kết quả |', '|---|---|', ...facts.review.blockers.map(b => '| ' + b + ' | Chặn thao tác |'), '| Đủ quyền, chưa thấy điều kiện chặn | Tiếp tục kiểm tra dữ liệu thực tế |');
+            }
             if (facts.hasBlockingCondition) {
                 lines.push('```mermaid', 'flowchart LR', '  A["Kiểm tra Quyền & Trạng thái"] --> B{"Có điều kiện chặn?"}', '  B -->|"Có"| C["Chặn thao tác — KHÔNG phát sinh tác động liên phân hệ"]', '  B -->|"Không"| D["Thực thi thao tác & cập nhật chứng từ liên kết"]', '```');
             }
@@ -278,10 +270,11 @@ export function renderRoleAdaptiveSection(userContext, facts) {
         case 'DEVELOPER': {
             lines.push(`- **Phạm vi truy cập kỹ thuật (Authorization Boundary)**: ${userContext.isInternalSourceAuthorized
                 ? 'Phiên có quyền xem ánh xạ kỹ thuật nội bộ.'
-                : 'Phiên công khai chỉ cung cấp đặc tả kiến trúc, validation, phân quyền, hợp đồng kênh API và tác động liên phân hệ đã xác minh — KHÔNG hiển thị mã nguồn nội bộ, đường dẫn tệp `.php` hay schema bí mật.'}`, `- **Checklist triển khai / Change Impact (${targetEntity})**:`, '  1. **Kênh gọi & xác thực**: Phân biệt rõ Web/Mobile (Internal JWT gắn người dùng tương tác) với OpenAPI/Public API (`X-API-KEY` mức tenant), Webhook và Automation background job.', '  2. **Validation & Authorization**: Giữ nhất quán kiểm tra quyền + phạm vi dữ liệu + điều kiện chặn ở tầng Backend Service (không phụ thuộc kiểm tra phía giao diện).', '  3. **Tác động đồng bộ vs bất đồng bộ**: Tách biệt giao dịch ghi chứng từ cốt lõi với sự kiện/hàng đợi cập nhật liên phân hệ, tồn kho, công nợ và báo cáo; chỉ coi là có tác động sau khi điều kiện chặn được giải tỏa.', '  4. **Kiểm thử hồi quy cần chạy**: Test quyền hạn, trạng thái biên, dữ liệu rỗng/null, và tương thích ngược giữa các kênh.');
+                : 'Phiên công khai chỉ cung cấp quy tắc và tài liệu nghiệp vụ. Không cung cấp mã nguồn, tên tệp hay cấu trúc dữ liệu nội bộ.'}`, `- **Checklist triển khai / Change Impact (${targetEntity})**:`, '  1. **Kênh gọi & xác thực**: Xác định kênh thao tác và cơ chế xác thực từ hợp đồng tích hợp được cấp quyền.', '  2. **Validation & Authorization**: Giữ nhất quán kiểm tra quyền + phạm vi dữ liệu + điều kiện chặn ở tầng Backend Service (không phụ thuộc kiểm tra phía giao diện).', '  3. **Tác động đồng bộ vs bất đồng bộ**: Tách biệt giao dịch ghi chứng từ cốt lõi với sự kiện/hàng đợi cập nhật liên phân hệ, tồn kho, công nợ và báo cáo; chỉ coi là có tác động sau khi điều kiện chặn được giải tỏa.', '  4. **Kiểm thử hồi quy cần chạy**: Test quyền hạn, trạng thái biên, dữ liệu rỗng/null, và tương thích ngược giữa các kênh.');
             break;
         }
         case 'QA_TESTER': {
+            lines.push('Dữ liệu kiểm thử đề xuất cho ' + targetEntity + '. Dùng môi trường thử nghiệm.', ...(facts.review?.blockers ?? []).map((b, i) => 'TC-BLOCK-' + (i + 1) + ' • ' + b + ' Thử thao tác và kiểm tra bị chặn.'), 'Các kịch bản sau là giả thuyết cần xác minh với cấu hình thực tế.');
             lines.push(`- **Bộ Test Case đề xuất từ quy tắc đã xác minh** _(Trạng thái: \`GENERATED_NOT_EXECUTED\` — chưa chạy thực tế, không tính là PASS)_:`, `  - **TC-POS-01 (Positive / Main Flow)**: Thực hiện đúng quyền, đúng trạng thái hợp lệ trên **${targetEntity}** → Kỳ vọng: hệ thống chấp nhận và phản ánh đúng quy tắc chính đã nêu.`, `  - **TC-NEG-01 (Negative / Blocking)**: Thực hiện khi thiếu quyền hoặc vi phạm điều kiện chặn → Kỳ vọng: hệ thống chặn thao tác, hiển thị cảnh báo và KHÔNG làm sai lệch dữ liệu liên phân hệ.`, `  - **TC-BVA-01 (Boundary / Equivalence)**: Kiểm tra giá trị biên (${facts.conditions.length > 0 ? facts.conditions.join(', ') : 'giá trị 0, rỗng, trùng mốc ngày chốt, giới hạn số lượng'}) → Kỳ vọng: khớp chính xác quy tắc ranh giới đã xác minh.`, `  - **TC-CHAN-01 (Cross-Channel / Permission)**: Đối chiếu hành vi giữa Web, Excel và API (nếu áp dụng) để đảm bảo không lệch quyền bảo mật trường nhạy cảm.`);
             break;
         }
@@ -298,20 +291,21 @@ export function renderRoleAdaptiveSection(userContext, facts) {
         }
         case 'SALES':
         case 'PRESALES': {
+            lines.push('Kịch bản demo đề xuất cho ' + targetEntity + ': mở bản ghi thử nghiệm, đối chiếu điều kiện với tài liệu, sau đó so sánh kết quả khi thay đổi một điều kiện.');
             const capStatus = facts.status === 'ANSWER_FOUND'
-                ? 'Có sẵn / Đã xác minh trên Getfly CRM v6 (phụ thuộc phân quyền và cấu hình phân hệ)'
+                ? 'Đã tìm thấy tài liệu, cần xác nhận phạm vi hỗ trợ (phụ thuộc phân quyền và cấu hình phân hệ)'
                 : 'Đã xác minh một phần — cần đối chiếu thêm yêu cầu chi tiết trước khi cam kết';
             lines.push(`- **Trạng thái đáp ứng sản phẩm**: ${capStatus}.`, `- **Giới hạn cần tư vấn minh bạch**: Không mở rộng cam kết vượt quá các điều kiện & ngoại lệ đã nêu ở trên; mọi thông tin giá, gói dịch vụ và cam kết thương mại cần lấy từ bảng giá chính thức còn hiệu lực.`, `- **Gợi ý khảo sát & Demo**: Dùng dữ liệu mẫu giả lập minh họa đúng luồng **${targetEntity}** kèm kiểm tra điều kiện cấu hình/tích hợp mà khách hàng cần.`);
             break;
         }
         case 'PRODUCT_OWNER':
         case 'PRODUCT_MANAGER': {
-            lines.push(`- **Đánh giá sản phẩm (Product Intelligence — Trạng thái: \`RELEASED\` theo nghiệp vụ hiện hành)**:`, `  - **Phụ thuộc liên phân hệ**: ${facts.relatedModules.length > 0 ? facts.relatedModules.join(', ') : targetEntity}.`, '  - **Phân tích thay đổi & tương thích ngược**: Mọi đề xuất điều chỉnh quy tắc cần đánh giá rủi ro dữ liệu cũ, phân quyền đa kênh, báo cáo đối soát và tương thích API hiện hữu (không gộp đề xuất mới thành roadmap hay cam kết ngày phát hành).');
+            lines.push(`- **Đánh giá sản phẩm (Product Intelligence — cần đối chiếu bản phát hành)**:`, `  - **Phụ thuộc liên phân hệ**: ${facts.relatedModules.length > 0 ? facts.relatedModules.join(', ') : targetEntity}.`, '  - **Phân tích thay đổi & tương thích ngược**: Mọi đề xuất điều chỉnh quy tắc cần đánh giá rủi ro dữ liệu cũ, phân quyền đa kênh, báo cáo đối soát và tương thích API hiện hữu (không gộp đề xuất mới thành roadmap hay cam kết ngày phát hành).');
             break;
         }
         case 'EXECUTIVE': {
-            lines.push(`- **Tóm tắt quản trị (Decision-First)**: ${facts.coreSummaryVi.slice(0, 280)}`, `- **Rủi ro vận hành & kiểm soát**: ${facts.hasBlockingCondition || facts.isDestructiveAction
-                ? 'Nghiệp vụ có cơ chế chặn kiểm soát rủi ro sai lệch tồn kho/công nợ/tài chính; cần bảo đảm quy trình phê duyệt và phân quyền nội bộ tuân thủ đúng thứ tự.'
+            lines.push(`- **Tóm tắt quản trị (Decision-First)**: ${excerpt(facts.coreSummaryVi, 280)}`, `- **Rủi ro vận hành & kiểm soát**: ${facts.hasBlockingCondition || facts.isDestructiveAction
+                ? 'Kiểm tra quyền, điều kiện chặn và đối chiếu chứng từ trước khi xác nhận tác động.'
                 : 'Cần chuẩn hóa phân quyền và cấu hình đồng nhất để số liệu báo cáo và vận hành nhất quán giữa các phòng ban.'}`, '- **Giới hạn số liệu**: MCP Logic cung cấp chuẩn nghiệp vụ và công thức định nghĩa; các chỉ số doanh thu, dòng tiền hay ROI thực tế phải được lấy từ hệ thống báo cáo dữ liệu chính thức của doanh nghiệp.');
             break;
         }
@@ -323,6 +317,41 @@ export function renderRoleAdaptiveSection(userContext, facts) {
 /**
  * Renders full Section-37 JSON output when `requestedOutputFormat === 'json'` or `audience === 'AI_AGENT'`.
  */
+/** Presentation advice is separate from claims and is never a source of facts. */
+function roleGuidance(role, facts) {
+    const source = facts.evidence[0];
+    if (!source)
+        return [];
+    const subject = source.title_vi;
+    const check = facts.review?.steps[0] ?? facts.conditions[0] ?? source.module_vi;
+    const boundary = facts.review?.blockers[0] ?? facts.exceptionsVi[0];
+    switch (role) {
+        case 'CUSTOMER_SUPPORT':
+            return ['Xác nhận tình huống với khách. ' + check, 'Nếu tái hiện được, gửi hỗ trợ tên màn hình, trạng thái và thông báo đã ẩn thông tin cá nhân.'];
+        case 'BUSINESS_ANALYST':
+            return ['Lập bảng điều kiện và kết quả cho ' + subject, boundary ? 'Ngoại lệ cần xét riêng: ' + boundary : 'Ghi rõ các ngoại lệ chưa có bằng chứng.'];
+        case 'QA_TESTER':
+            return ['GENERATED_NOT_EXECUTED', 'Tái hiện trên dữ liệu thử. ' + check, boundary ? 'Ca kiểm tra điều kiện chặn: ' + boundary : 'Kiểm tra biên và phân quyền. Xác minh kết quả chưa có trong tài liệu.'];
+        case 'DEVELOPER':
+            return ['Đối chiếu quy tắc ' + source.evidence_id + ' với kiểm tra quyền và trạng thái ở máy chủ.', 'Kiểm tra tác động sau khi ghi thành công. Chưa xác minh hợp đồng API hoặc ánh xạ nội bộ.'];
+        case 'PRODUCT_MANAGER':
+        case 'PRODUCT_OWNER':
+            return ['Tách yêu cầu thay đổi khỏi quy tắc hiện tại về ' + subject, 'Tiêu chí nghiệm thu đề xuất: tái hiện được kết quả trong phạm vi bằng chứng.'];
+        case 'SYSTEM_ADMIN':
+            return ['Kiểm tra quyền theo nhóm và phạm vi dữ liệu ở ' + source.module_vi, 'Ghi lại cấu hình ban đầu trước khi thử thay đổi trên môi trường kiểm thử.'];
+        case 'SALES':
+        case 'PRESALES':
+            return ['Demo trên dữ liệu mẫu của ' + source.module_vi, 'Đối chiếu kết quả với tài liệu và nêu giới hạn trước khi cam kết.'];
+        case 'TRAINER':
+        case 'IMPLEMENTATION_CONSULTANT':
+            return ['Chuẩn bị vai trò thử nghiệm và dữ liệu mẫu cho ' + subject, 'Yêu cầu người học đối chiếu kết quả, kiểm tra lại ngoại lệ trước nghiệm thu.'];
+        case 'EXECUTIVE':
+            return ['Điểm cần kiểm soát: ' + check, 'Xác minh phạm vi ảnh hưởng trước khi định lượng rủi ro.'];
+        case 'AI_AGENT':
+            return ['Dẫn mã nguồn bằng chứng cho mỗi kết luận. Hỏi lại các mục còn thiếu trước khi kết luận toàn bộ.'];
+        default: return [check, 'Kiểm tra lại kết quả. Nếu vẫn gặp lỗi, gửi hỗ trợ thông báo đã ẩn thông tin riêng tư.'];
+    }
+}
 export function renderStructuredJsonResponse(userContext, facts) {
     const limitations = [];
     if (!userContext.isInternalSourceAuthorized) {
@@ -340,7 +369,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
     else if (facts.status === 'KNOWLEDGE_GAP') {
         limitations.push('Kho kiến thức chưa có mục xác minh trực tiếp; không suy diễn.');
     }
-    const uiHints = findVerifiedUiHints(facts.query, facts.entities, 1);
+    const uiHints = facts.status === 'ANSWER_FOUND' ? findVerifiedUiHints(facts.query, facts.entities, 1) : [];
     const stepsVi = uiHints.length > 0
         ? [`Mở phân hệ ${uiHints[0].moduleNameVi} → ${uiHints[0].screenNameVi}`, ...uiHints[0].actionsVi.slice(0, 3)]
         : [];
@@ -356,7 +385,9 @@ export function renderStructuredJsonResponse(userContext, facts) {
         summaryVi: facts.coreSummaryVi,
         detailsVi: facts.detailsVi,
         exceptionsVi: facts.exceptionsVi,
-        stepsVi,
+        guidance: roleGuidance(userContext.audience, facts),
+        review: facts.review,
+        stepsVi: facts.review?.steps ?? stepsVi.slice(0, 1),
         evidence: facts.evidence,
         completeness: facts.completeness,
         relatedModules: facts.relatedModules,
@@ -365,6 +396,13 @@ export function renderStructuredJsonResponse(userContext, facts) {
         verifiedAt: facts.verifiedAt,
     });
     const validation = validateStructuredOutput(payload);
+    if (!validation.valid) {
+        const fallback = buildStructuredOutput({ query: '', userContext, status: 'INTERNAL_ERROR', reasonCode: 'INVALID_OUTPUT',
+            primaryIntent: 'unknown', domainScope: 'unknown', entities: [], conditions: [], relatedModules: [], evidence: [],
+            summaryVi: 'Không thể xác nhận cấu trúc phản hồi.', detailsVi: [], stepsVi: [], exceptionsVi: [], limitations: [],
+            knowledgeVersion: 'unknown', verifiedAt: 'unknown' });
+        return { jsonText: JSON.stringify(fallback), payload: fallback, validation };
+    }
     return {
         jsonText: JSON.stringify(payload, null, 2),
         payload,

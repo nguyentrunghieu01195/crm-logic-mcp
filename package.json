@@ -18,14 +18,19 @@
     "test:regression": "tsx src/mcp/regression-suite.ts",
     "test:all": "npm run typecheck && npm run build && npm run test:regression && npm run test:security && npm run test:formulas && npm run test:mcp && tsx src/mcp/knowledge-reload-test.ts && npm run benchmark:500 -- --gate",
     "benchmark": "tsx src/mcp/benchmark.ts",
-    "benchmark:500": "tsx src/mcp/benchmark-500.ts"
+    "benchmark:500": "tsx src/mcp/benchmark-500.ts",
+    "test:contracts": "node evaluation/contracts.mjs --gate",
+    "test:knowledge": "node evaluation/coverage.mjs --check",
+    "benchmark:5000": "bash evaluation/batch.sh",
+    "test:memory": "npm run build && MCP_TEST_MEMORY=1 bash evaluation/check.sh"
   },
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
-    "zod": "^3.24.2"
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

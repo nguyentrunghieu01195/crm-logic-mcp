@@ -10,8 +10,14 @@ import { verifyMcpAuth } from '../src/mcp/auth.js';
 import { getManifest } from '../src/mcp/loader.js';
 import { createCrmLogicMcpServer } from '../src/mcp/server.js';
 
-function applyCorsHeaders(res: VercelResponse): void {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function applyCorsHeaders(req: VercelRequest, res: VercelResponse): boolean {
+  const origins=(process.env.MCP_ALLOWED_ORIGINS??'').split(',').map(x=>x.trim()).filter(Boolean);
+  const origin=req.headers.origin;
+  if(origins.length && !origins.includes('*')){
+    res.setHeader('Vary','Origin');
+    if(origin && !origins.includes(origin)){res.status(403).json({error:'Origin not allowed.'});return false;}
+    if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
+  }else res.setHeader('Access-Control-Allow-Origin','*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
@@ -22,10 +28,11 @@ function applyCorsHeaders(res: VercelResponse): void {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cache-Control', 'no-store');
+  return true;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  applyCorsHeaders(res);
+  if(!applyCorsHeaders(req,res))return;
 
   if (req.method === 'OPTIONS') {
     res.status(204).end();
@@ -89,8 +96,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     await server.connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Internal MCP server error';
-    console.error('[api/mcp] Error handling request:', err);
+    const message = 'Internal MCP server error';
     if (!res.headersSent) {
       res.status(500).json({
         jsonrpc: '2.0',

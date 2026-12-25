@@ -31,10 +31,10 @@ jobs:
       - name: End-to-End Security Suite
         run: npm run test:security
 
-      - name: Formula Retrieval Verification (28 rules)
+      - name: Formula Retrieval Verification
         run: npm run test:formulas
 
-      - name: Full Smoke & Retrieval Suite (1440 probes + 17k QA checks)
+      - name: Full Smoke & Retrieval Suite
         run: npm run test:mcp
 
       - name: Hot-Reload Cache Verification
@@ -42,3 +42,11 @@ jobs:
 
       - name: Independent 550-Query Benchmark Gate
         run: npm run benchmark:500 -- --gate
+
+      - name: Check knowledge, evidence, JSON and tool compatibility
+        run: |
+          npm run test:knowledge
+          npm run test:contracts
+          node evaluation/modules.mjs --gate > "$RUNNER_TEMP/modules.json"
+          node evaluation/probes.mjs > "$RUNNER_TEMP/probes.json"
+          node -e "const a=require(process.argv[1]); if(a.length!==56 || a.some(x=>x.result!=='PASS'))process.exit(1)" "$RUNNER_TEMP/probes.json"

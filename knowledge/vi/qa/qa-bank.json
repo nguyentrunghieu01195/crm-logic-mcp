@@ -95214,7 +95214,7 @@
       "Sửa tay số công OT trên dòng lương khác gì so với số công OT lấy từ đơn làm thêm đã duyệt?",
       "Khi đã sửa tay một chỉ tiêu công trên dòng lương rồi bấm tính lại thì giá trị sửa tay xử lý thế nào?"
     ],
-    "answerVi": "Chi tiết công trên bảng lương cho phép quản trị lương điều chỉnh trực tiếp các trường được mở sửa tay để xử lý ngoại lệ cuối kỳ, trong khi tiền OT chi tiết mặc định được tính tự động từ các đơn OT đã duyệt. Khi bấm tính lại một phần, hệ thống có cơ chế bảo toàn các trường đã đánh dấu giữ giá trị nhập tay để không làm mất số liệu điều chỉnh.",
+    "answerVi": "Chi tiết công trên bảng lương cho phép quản trị lương điều chỉnh trực tiếp các trường được mở sửa tay để xử lý ngoại lệ cuối kỳ, trong khi tiền OT chi tiết mặc định được tính tự động từ các đơn OT đã duyệt. Riêng các ô số công OT ngày thường, ngày nghỉ tuần và ngày lễ trong chi tiết công trên web đều chỉ đọc ở cả giai đoạn thử việc và chính thức. Không thể suy ra tài khoản thiếu quyền từ các ô này. Khi bấm tính lại một phần, hệ thống có cơ chế bảo toàn các trường đã đánh dấu giữ giá trị nhập tay để không làm mất số liệu điều chỉnh.",
     "tags": [
       "công ot",
       "sửa tay dòng lương",

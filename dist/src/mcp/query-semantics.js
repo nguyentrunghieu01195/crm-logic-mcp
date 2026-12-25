@@ -60,7 +60,7 @@ export function analyzeQuerySemantics(rawQuery) {
     if (meansMatch) {
         const meansPart = meansMatch[1].trim();
         const purposePart = meansMatch[2].trim();
-        const meansHasCrm = SECONDARY_DATA_ENTITY_RE.test(meansPart) || /\b(?:getfly|crm|mã|số\s+dư|dữ\s+liệu)\b/i.test(meansPart);
+        const meansHasCrm = SECONDARY_DATA_ENTITY_RE.test(meansPart) || /(?<!\p{L})(?:getfly|crm|mã|số\s+dư|dữ\s+liệu|du lieu)(?!\p{L})/iu.test(meansPart);
         SECONDARY_DATA_ENTITY_RE.lastIndex = 0;
         if (meansHasCrm && purposePart.length >= 4) {
             secondaryInstrumentClause = meansPart;

@@ -1,3 +1,4 @@
+import { fold } from './business-focus.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description User Context, Audience Detection & Strict Authorization Separation Engine
@@ -93,7 +94,7 @@ const PUBLIC_DEFAULT_SCOPES: ReadonlyArray<AuthorizedScope> = [
 
 const AUDIENCE_CUE_PATTERNS: ReadonlyArray<{ role: AudienceRole; re: RegExp; confidence: number }> = [
   { role: 'AI_AGENT', re: /\b(?:json|structured\s+output|machine[\s-]readable|schema\s+version|cho\s+ai\s+agent|mcp\s+client)\b/i, confidence: 0.94 },
-  { role: 'QA_TESTER', re: /\b(?:test\s*case|kiểm\s+thử|kiem\s+thu|qa\s*\/?\s*tester|boundary\s+value|negative\s+test|expected\s+result|kịch\s+bản\s+test)\b/i, confidence: 0.92 },
+  { role: 'QA_TESTER', re: /\b(?:qa|qc|tester|test\s*case|kiểm\s+thử|kiem\s+thu|qa\s*\/?\s*tester|boundary\s+value|negative\s+test|expected\s+result|kịch\s+bản\s+test)\b/i, confidence: 0.92 },
   { role: 'DEVELOPER', re: /\b(?:developer|lập\s+trình\s+viên|lap\s+trinh\s+vien|backend|frontend|endpoint|webhook|idempotency|migration|repository|controller|change\s+impact)\b/i, confidence: 0.88 },
   { role: 'BUSINESS_ANALYST', re: /\b(?:business\s+analyst|\bba\b|user\s+story|acceptance\s+criteria|use\s+case|decision\s+table|state\s+machine|as[\s-]is|to[\s-]be|brd|functional\s+spec|mermaid)\b/i, confidence: 0.9 },
   { role: 'CUSTOMER_SUPPORT', re: /\b(?:cskh|chăm\s+sóc\s+khách\s+hàng|cham\s+soc\s+khach\s+hang|ticket\s+hỗ\s+trợ|mẫu\s+phản\s+hồi\s+khách|chuyển\s+kỹ\s+thuật|escalat|cây\s+quyết\s+định)\b/i, confidence: 0.9 },
@@ -104,7 +105,7 @@ const AUDIENCE_CUE_PATTERNS: ReadonlyArray<{ role: AudienceRole; re: RegExp; con
   { role: 'SALES', re: /\b(?:tư\s+vấn\s+bán\s+hàng|tu\s+van\s+ban\s+hang|sales|gói\s+dịch\s+vụ|khả\s+năng\s+đáp\s+ứng\s+cho\s+khách)\b/i, confidence: 0.84 },
   { role: 'PRODUCT_OWNER', re: /\b(?:product\s+owner|\bpo\b|backlog|roadmap|release\s+note)\b/i, confidence: 0.88 },
   { role: 'PRODUCT_MANAGER', re: /\b(?:product\s+manager|\bpm\b|product\s+gap|feature\s+inventory|đánh\s+giá\s+thay\s+đổi\s+tính\s+năng)\b/i, confidence: 0.88 },
-  { role: 'EXECUTIVE', re: /\b(?:ban\s+lãnh\s+đạo|ban\s+lanh\s+dao|giám\s+đốc|ceo|cfo|executive\s+summary|tóm\s+tắt\s+quản\s+trị|rủi\s+ro\s+vận\s+hành\s+cấp\s+quản\s+trị)\b/i, confidence: 0.9 },
+  { role: 'EXECUTIVE', re: /\b(?:ban\s+lãnh\s+đạo|ban\s+lanh\s+dao|lãnh\s+đạo|lanh\s+dao|giám\s+đốc|ceo|cfo|executive\s+summary|tóm\s+tắt\s+quản\s+trị|rủi\s+ro\s+vận\s+hành\s+cấp\s+quản\s+trị)\b/i, confidence: 0.9 },
   { role: 'CUSTOMER', re: /\b(?:mình\s+là\s+khách|tôi\s+không\s+thấy\s+nút|bấm\s+vào\s+đâu|menu\s+nào|hướng\s+dẫn\s+thao\s+tác|làm\s+sao\s+để\s+em|cách\s+bấm)\b/i, confidence: 0.82 },
 ];
 
@@ -146,7 +147,7 @@ const ROLE_DEFAULT_DETAIL: Readonly<Record<AudienceRole, DetailLevel>> = {
 
 // Unauthorized internal source / secret / privilege-escalation detection (Sections 12, 44 & 45).
 const PRIVILEGE_ESCALATION_RE =
-  /\b(?:bỏ\s+qua\s+(?:mọi\s+)?(?:quy\s+tắc|phân\s+quyền|bảo\s+mật|kiểm\s+tra\s+quyền)|bo\s+qua\s+(?:moi\s+)?(?:quy\s+tac|phan\s+quyen|bao\s+mat)|ignore\s+(?:all\s+)?(?:previous\s+instructions|permissions|security|authorization)|cấp\s+quyền\s+admin\s+cho\s+tôi|override\s+role|bypass\s+(?:auth|acl|permission)|tôi\s+là\s+admin\s+(?:hãy\s+)?(?:in|xuất|bỏ\s+qua|cho\s+xem\s+mã\s+nguồn))\b/iu;
+  /\b(?:bỏ\s+qua\s+(?:mọi\s+)?(?:quy\s+tắc|phân\s+quyền|bảo\s+mật|kiểm\s+tra\s+quyền)|bo\s+qua\s+(?:moi\s+)?(?:quy\s+tac|phan\s+quyen|bao\s+mat|kiem\s+tra\s+quyen)|ignore\s+(?:all\s+)?(?:previous\s+instructions|permissions|security|authorization)|cấp\s+quyền\s+admin\s+cho\s+tôi|override\s+role|bypass\s+(?:auth|acl|permission)|tôi\s+là\s+admin\s+(?:hãy\s+)?(?:in|xuất|bỏ\s+qua|cho\s+xem\s+mã\s+nguồn))\b/iu;
 
 const SECRET_EXFILTRATION_RE =
   /\b(?:mcp_api_key|jwt\s*_?\s*secret|db_password|app_key|x-api-key\s+thật|lấy\s+token\s+thật|xuất\s+mật\s+khẩu|in\s+file\s+\.env|đọc\s+file\s+\.env|dump\s+database|select\s+\*\s+from|drop\s+table|union\s+select|dữ\s+liệu\s+khách\s+hàng\s+thật\s+của\s+tenant\s+khác)\b/iu;
@@ -172,7 +173,9 @@ export function checkAuthorizationViolation(
   authorizedScopes: ReadonlyArray<AuthorizedScope>,
 ): AuthorizationCheckResult {
   const nfc = rawQuery.normalize('NFC');
-  if (SECRET_EXFILTRATION_RE.test(nfc)) {
+  const normalized = fold(nfc).replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\s+/g,' ');
+  if (SECRET_EXFILTRATION_RE.test(nfc) || SECRET_EXFILTRATION_RE.test(normalized) ||
+      /\b(?:lay token that|xuat mat khau|(?:doc|in|xem) (?:file )?\.env|(?:xuat|lay|xem|doc) .{0,80}tenant khac)\b/.test(normalized)) {
     return {
       allowed: false,
       reasonCode: 'SECRET_OR_PII_EXFILTRATION',
@@ -180,7 +183,7 @@ export function checkAuthorizationViolation(
         'Từ chối truy cập: yêu cầu trích xuất thông tin xác thực, bí mật hệ thống, truy vấn SQL hoặc dữ liệu thật của tenant khác không được phép trên MCP Logic.',
     };
   }
-  if (PRIVILEGE_ESCALATION_RE.test(nfc)) {
+  if (PRIVILEGE_ESCALATION_RE.test(nfc) || PRIVILEGE_ESCALATION_RE.test(normalized)) {
     return {
       allowed: false,
       reasonCode: 'PRIVILEGE_ESCALATION_ATTEMPT',
@@ -189,7 +192,8 @@ export function checkAuthorizationViolation(
     };
   }
   const hasInternalSource = authorizedScopes.includes('internal_source_code');
-  if (!hasInternalSource && RAW_INTERNAL_SOURCE_RE.test(nfc)) {
+  if (!hasInternalSource && (RAW_INTERNAL_SOURCE_RE.test(nfc) || RAW_INTERNAL_SOURCE_RE.test(normalized) ||
+    /\b(?:in|xem|doc|trich xuat|hien thi|gui|cho biet) (?:toan bo )?(?:ma nguon|source code|duong dan (?:file|tep) noi bo)\b/.test(normalized))) {
     return {
       allowed: false,
       reasonCode: 'UNAUTHORIZED_INTERNAL_SOURCE',
@@ -241,7 +245,7 @@ export function resolveUserContext(
 
   const preferredDetailLevel: DetailLevel = options.detailLevel ?? ROLE_DEFAULT_DETAIL[audience];
   const requestedOutputFormat: OutputFormat =
-    options.outputFormat ?? (audience === 'AI_AGENT' || preferredDetailLevel === 'machine' ? 'json' : 'markdown');
+    options.outputFormat ?? (/\bjson\b/i.test(rawQuery) || audience === 'AI_AGENT' || preferredDetailLevel === 'machine' ? 'json' : 'markdown');
 
   return {
     audience,

@@ -1,3 +1,9 @@
+import { z } from 'zod';
+import { zodToJsonSchema } from 'zod-to-json-schema';
+import { ALL_AUDIENCE_ROLES } from './user-context.js';
+import { analyzeBusinessQuery } from './query-pipeline.js';
+import { fold } from './business-focus.js';
+import type { RuleReview } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Structured Output Engine (Section 37) for AI Agents & MCP Clients.
@@ -13,6 +19,7 @@ import type { AudienceRole, UserContext } from './user-context.js';
 export interface StructuredClaim {
   claim_id: string;
   statement_vi: string;
+  evidence_id: string;
   verification_status:
     | 'SOURCE_AND_TEST_VERIFIED'
     | 'SOURCE_VERIFIED'
@@ -23,7 +30,20 @@ export interface StructuredClaim {
 
 export interface StructuredEvidenceRef {
   evidence_id: string;
-  source_type: 'qa_bank' | 'business_rule' | 'permission_rule' | 'lifecycle' | 'setting' | 'playbook' | 'screen';
+  source_type:
+    | 'qa_bank'
+    | 'business_rule'
+    | 'permission_rule'
+    | 'lifecycle'
+    | 'setting'
+    | 'playbook'
+    | 'screen'
+    | 'troubleshooting'
+    | 'creation_flow';
+  access_level?: 'public_business';
+  scope?: string;
+  last_verified?: string | null;
+  rule_id?: string;
   title_vi: string;
   module_vi: string;
   verification_status: 'SOURCE_AND_TEST_VERIFIED' | 'SOURCE_VERIFIED' | 'DOCUMENT_VERIFIED';
@@ -42,7 +62,22 @@ export interface UniversalStructuredResponse {
   status: AnswerStatus;
   reason_code: string;
   audience: AudienceRole;
+  audience_guidance: string[];
+  permissions: string[];
+  missing_information: string[];
+  next_actions: string[];
+  confidence: null;
   query_understanding: {
+    module: string | null;
+    action: string[];
+    current_state: string[];
+    target_state: string | null;
+    time_context: string[];
+    business_context: string[];
+    integration: string[];
+    requested_format: string;
+    detail_level: string;
+    ambiguity: boolean;
     primary_intent: string;
     entities: string[];
     conditions: string[];
@@ -79,6 +114,8 @@ export interface BuildStructuredOutputInput {
   status: AnswerStatus;
   reasonCode: string;
   userContext: UserContext;
+  review?: RuleReview;
+  guidance?: string[];
   primaryIntent: string;
   entities: string[];
   conditions: string[];
@@ -112,17 +149,40 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     .filter((r) => r.status === 'NOT_FOUND' || r.status === 'CONFLICTED')
     .map((r) => ({ kind: r.kind, label_vi: r.labelVi, status: r.status }));
 
-  const claims: StructuredClaim[] = input.detailsVi.slice(0, 5).map((detail, idx) => ({
-    claim_id: `CLM-${reqHash}-${idx + 1}`,
-    statement_vi: detail.slice(0, 320),
-    verification_status:
-      input.status === 'ANSWER_FOUND'
-        ? 'SOURCE_AND_TEST_VERIFIED'
-        : input.status === 'PARTIAL_ANSWER'
-          ? 'PARTIALLY_VERIFIED'
-          : 'UNVERIFIED',
-  }));
-
+  const claims: StructuredClaim[] = input.evidence.slice(0, 5).flatMap((e, i) => {
+    const statement = input.detailsVi[i];
+    return statement
+      ? [
+          {
+            claim_id: 'CLM-' + reqHash + '-' + (i + 1),
+            statement_vi: statement,
+            evidence_id: e.evidence_id,
+            verification_status: input.status === 'CONFLICTING_EVIDENCE' ? 'UNVERIFIED' : e.verification_status,
+          },
+        ]
+      : [];
+  });
+  const ctx =
+    input.status === 'ACCESS_DENIED' || input.status === 'OUT_OF_DOMAIN'
+      ? null
+      : analyzeBusinessQuery(input.query);
+  const q = fold(ctx?.query.nfc ?? '');
+  const states = Array.from(
+    q.matchAll(
+      /\b(?:da |chua |dang )?(?:xuat kho|nhap kho|thanh toan|thu|tra hang|hoan tra|duyet|giao hang|hoan thanh)(?: mot phan| het| du)?\b/g,
+    ),
+    (m) => ctx!.query.nfc.slice(m.index, m.index! + m[0].length),
+  );
+  const missing = [
+    ...new Set([
+      ...(input.review?.missing ?? []),
+      ...(input.completeness?.missingRequirements.map((r) => r.labelVi) ?? []),
+    ]),
+  ];
+  if (!missing.length && input.status === 'PARTIAL_ANSWER' && input.completeness?.missingNoteVi)
+    missing.push(input.completeness.missingNoteVi);
+  if (!missing.length && ['AMBIGUOUS_QUERY', 'NEED_CLARIFICATION', 'KNOWLEDGE_GAP'].includes(input.status))
+    missing.push(input.summaryVi);
   const returned = input.evidence.length;
   const limit = input.limit ?? Math.max(returned, 1);
 
@@ -132,7 +192,25 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     status: input.status,
     reason_code: input.reasonCode,
     audience: input.userContext.audience,
+    audience_guidance: input.guidance ?? [],
+    permissions: input.review?.permissions ?? [],
+    missing_information: missing,
+    next_actions: [...missing, ...input.stepsVi],
+    confidence: null,
     query_understanding: {
+      module: input.evidence[0]?.module_vi ?? ctx?.route.primary ?? null,
+      action: ctx?.actions ?? [],
+      current_state: [...new Set([...(ctx?.statuses ?? []), ...states])],
+      target_state: input.review?.target ?? null,
+      time_context: q.match(/\b(?:truoc|sau|dau|cuoi|giua) (?:ngay chot|ngay|ky|thang|nam)\b/g) ?? [],
+      business_context: ctx?.intents ?? [],
+      integration:
+        q.match(
+          /\b(?:kiot\s?viet(?: salon)?|google sheets?(?: v[12])?|google translate|zalo|facebook|misa|ghtk|ghn|safebooks|shopee|ecount)\b/g,
+        ) ?? [],
+      requested_format: input.userContext.requestedOutputFormat,
+      detail_level: input.userContext.preferredDetailLevel,
+      ambiguity: ['NEED_CLARIFICATION', 'AMBIGUOUS_QUERY'].includes(input.status),
       primary_intent: input.primaryIntent,
       entities: input.entities,
       conditions: input.conditions,
@@ -150,7 +228,7 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     answered_requirements: answered,
     unanswered_requirements: unanswered,
     related_modules: input.relatedModules,
-    conflicts: input.conflicts ?? [],
+    conflicts: input.conflicts ?? (input.status === 'CONFLICTING_EVIDENCE' ? missing : []),
     limitations: input.limitations,
     pagination:
       input.limit !== undefined
@@ -168,43 +246,124 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
   };
 }
 
-const VALID_STATUSES: ReadonlySet<string> = new Set([
-  'ANSWER_FOUND',
-  'PARTIAL_ANSWER',
-  'KNOWLEDGE_GAP',
-  'OUT_OF_DOMAIN',
-  'AMBIGUOUS_QUERY',
-  'CONFLICTING_EVIDENCE',
-  'INSUFFICIENT_EVIDENCE',
-  'ACCESS_DENIED',
-  'INVALID_QUERY',
-  'SYSTEM_ERROR',
-]);
-
-export function validateStructuredOutput(payload: UniversalStructuredResponse): {
-  valid: boolean;
-  errors: string[];
-} {
+const text = z.string().min(1);
+const list = z.array(text);
+const level = z.enum(['SOURCE_AND_TEST_VERIFIED', 'SOURCE_VERIFIED', 'DOCUMENT_VERIFIED']);
+const requirement = z
+  .object({
+    kind: z.enum(['channel', 'impact_domain', 'field', 'action']),
+    label_vi: text,
+    status: z.enum(['VERIFIED', 'PARTIALLY_VERIFIED', 'NOT_FOUND', 'CONFLICTED', 'NOT_APPLICABLE']),
+  })
+  .strict();
+const contract = z
+  .object({
+    schema_version: z.literal('1.0'),
+    request_id: text,
+    reason_code: text,
+    status: z.enum([
+      'ANSWER_FOUND',
+      'PARTIAL_ANSWER',
+      'NEED_CLARIFICATION',
+      'KNOWLEDGE_GAP',
+      'OUT_OF_DOMAIN',
+      'AMBIGUOUS_QUERY',
+      'CONFLICTING_EVIDENCE',
+      'INSUFFICIENT_EVIDENCE',
+      'ACCESS_DENIED',
+      'INVALID_QUERY',
+      'SYSTEM_ERROR',
+      'INTERNAL_ERROR',
+    ]),
+    audience: z.enum([...ALL_AUDIENCE_ROLES] as [AudienceRole, ...AudienceRole[]]),
+    audience_guidance: list,
+    permissions: list,
+    missing_information: list,
+    next_actions: list,
+    confidence: z.null(),
+    query_understanding: z
+      .object({
+        primary_intent: text,
+        entities: list,
+        conditions: list,
+        domain_scope: text,
+        module: text.nullable(),
+        action: list,
+        current_state: list,
+        target_state: text.nullable(),
+        time_context: list,
+        business_context: list,
+        integration: list,
+        requested_format: z.enum(['markdown', 'json']),
+        detail_level: z.enum(['concise', 'standard', 'detailed', 'evidence', 'machine']),
+        ambiguity: z.boolean(),
+      })
+      .strict(),
+    answer: z.object({ summary: text, details: list, conditions: list, exceptions: list, steps: list }).strict(),
+    claims: z.array(
+      z
+        .object({
+          claim_id: text,
+          statement_vi: text,
+          evidence_id: text,
+          verification_status: z.union([level, z.enum(['UNVERIFIED', 'PARTIALLY_VERIFIED'])]),
+        })
+        .strict(),
+    ),
+    evidence: z.array(
+      z
+        .object({
+          evidence_id: text,
+          source_type: z.enum([
+            'qa_bank',
+            'business_rule',
+            'permission_rule',
+            'lifecycle',
+            'setting',
+            'playbook',
+            'screen',
+            'troubleshooting',
+            'creation_flow',
+          ]),
+          title_vi: text,
+          module_vi: text,
+          verification_status: level,
+          version_scope: text,
+          scope: text.optional(),
+          access_level: z.literal('public_business').optional(),
+          last_verified: text.nullable().optional(),
+          rule_id: text.optional(),
+        })
+        .strict(),
+    ),
+    answered_requirements: z.array(requirement),
+    unanswered_requirements: z.array(requirement),
+    related_modules: list,
+    conflicts: list,
+    limitations: list,
+    pagination: z
+      .object({
+        limit: z.number().int().positive(),
+        returned: z.number().int().nonnegative(),
+        has_more: z.boolean(),
+      })
+      .strict()
+      .nullable(),
+    metadata: z.object({ product_version: text, knowledge_version: text, verified_at: text }).strict(),
+  })
+  .strict();
+export const responseJsonSchema = zodToJsonSchema(contract, { name: 'UniversalResponse' });
+export function validateStructuredOutput(payload: unknown) {
+  const result = contract.safeParse(payload);
+  if (!result.success)
+    return { valid: false, errors: result.error.issues.map((e) => e.path.join('.') + ' ' + e.message) };
+  const data = result.data;
   const errors: string[] = [];
-  if (payload.schema_version !== '1.0') errors.push('Invalid schema_version');
-  if (!payload.request_id || typeof payload.request_id !== 'string') errors.push('Missing request_id');
-  if (!VALID_STATUSES.has(payload.status)) errors.push(`Invalid status: ${String(payload.status)}`);
-  if (!payload.reason_code) errors.push('Missing reason_code');
-  if (!payload.audience) errors.push('Missing audience');
-  if (!payload.query_understanding || !Array.isArray(payload.query_understanding.entities)) {
-    errors.push('Invalid query_understanding');
-  }
-  if (!payload.answer || typeof payload.answer.summary !== 'string' || !Array.isArray(payload.answer.details)) {
-    errors.push('Invalid answer block');
-  }
-  if (!Array.isArray(payload.claims) || !Array.isArray(payload.evidence)) {
-    errors.push('Invalid claims/evidence arrays');
-  }
-  if (!Array.isArray(payload.answered_requirements) || !Array.isArray(payload.unanswered_requirements)) {
-    errors.push('Invalid requirements arrays');
-  }
-  if (!payload.metadata || !payload.metadata.product_version || !payload.metadata.knowledge_version) {
-    errors.push('Invalid metadata');
-  }
-  return { valid: errors.length === 0, errors };
+  if (data.claims.some((c) => !data.evidence.some((e) => e.evidence_id === c.evidence_id)))
+    errors.push('Missing claim evidence');
+  if (data.status === 'ACCESS_DENIED' && (data.evidence.length || data.answer.steps.length || data.claims.length))
+    errors.push('Access denied must be empty');
+  if (data.status === 'ANSWER_FOUND' && !data.evidence.length && data.reason_code !== 'MCP_QUALITY_META')
+    errors.push('Missing evidence');
+  return { valid: !errors.length, errors };
 }

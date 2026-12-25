@@ -51,6 +51,18 @@ try {
     writeFixture(4);
     await sleep(3100);
     check(4);
+    fs.writeFileSync(path.join(data, 'qa', 'qa-bank.json'), '[');
+    assert.throws(() => clearKnowledgeCache());
+    check(4);
+    writeFixture(5);
+    const file = path.join(data, 'qa', 'qa-bank.json');
+    const [row] = JSON.parse(fs.readFileSync(file, 'utf8'));
+    fs.writeFileSync(file, JSON.stringify([row, { ...row, id: 'changed', answerVi: 'Khác biệt.' }]));
+    assert.throws(() => clearKnowledgeCache());
+    check(4);
+    writeFixture(6);
+    clearKnowledgeCache();
+    check(6);
     console.log('Đạt: nạp lại thủ công và theo manifest đều cập nhật hỏi đáp, cẩm nang, chú thích và chỉ mục mà không khởi động lại.');
 }
 finally {

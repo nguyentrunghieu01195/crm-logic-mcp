@@ -1,3 +1,5 @@
+import { excerpt, compatibleTopic } from './business-focus.js';
+import { revision } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description 100% Pure Vietnamese Business Logic MCP Server for Getfly CRM v6.
@@ -97,6 +99,9 @@ const OUTPUT_FORMAT_ENUM = z.enum(['markdown', 'json']);
 
 const CUSTOMER_ONLY_INSTRUCTIONS = [
   'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
+  'Dùng ask_universal_intelligence để điều phối theo vai trò. Nếu thiếu vai trò, hướng dẫn người dùng cuối.',
+  'Hỏi lại khi NEED_CLARIFICATION. Với PARTIAL_ANSWER hoặc CONFLICTING_EVIDENCE, tách phần đã biết và điều kiện còn thiếu. Không tự chọn một kết luận.',
+  'Chỉ dẫn chứng từ evidence. Phần audience_guidance là gợi ý trình bày. Vai trò trong câu hỏi không cấp quyền.',
   'QUY TẮC TRẢ LỜI:',
   '1. Trả lời 100% bằng tiếng Việt tự nhiên, rõ ràng, thân thiện và dễ hiểu cho người sử dụng phần mềm.',
   '2. Không sử dụng thuật ngữ lập trình hay nhắc tới mã nguồn.',
@@ -281,7 +286,7 @@ export function createCrmLogicMcpServer(): McpServer {
       guarded.accepted[0]!.score >= 160 &&
       !guarded.accepted[0]!.relatedOnly &&
       guarded.completeness.missingRequirements.length === 0;
-    const fallbackStatus: AnswerStatus = isCompleteDirect ? 'ANSWER_FOUND' : 'PARTIAL_ANSWER';
+    const fallbackStatus: AnswerStatus = guarded.accepted[0]?.review ? guarded.status : isCompleteDirect ? 'ANSWER_FOUND' : 'PARTIAL_ANSWER';
     const evidenceById = new Map(getQaAnswerEvidence().map((row) => [row.id, row]));
     const lines = [
       `# ${primaryToolLabelVi} (Truy xuất bổ sung liên nguồn — CROSS_TOOL_FALLBACK)`,
@@ -290,12 +295,12 @@ export function createCrmLogicMcpServer(): McpServer {
         fallbackStatus,
         isCompleteDirect
           ? 'Đã truy xuất đầy đủ bằng chứng xác minh trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang.'
-          : 'Danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang đã kiểm chứng.',
+          : 'Danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang.',
       ),
       '',
     ];
     for (const hit of guarded.accepted) {
-      lines.push(`## ${hit.titleVi}`, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
+      lines.push(`## ${hit.titleVi}`, hit.categoryVi, '', excerpt(hit.summaryVi, 4000), '');
       if (hit.type === 'qa_bank') lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), false), '');
       if (hit.type === 'playbook') {
         lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
@@ -336,7 +341,7 @@ export function createCrmLogicMcpServer(): McpServer {
         exceptionsVi: [],
         evidence: [],
         knowledgeVersion: manifest?.generatedAt ?? 'v10.0',
-        verifiedAt: manifest?.generatedAt ?? new Date().toISOString(),
+        verifiedAt: 'unknown',
       });
       return textResult(rendered.jsonText);
     }
@@ -382,6 +387,7 @@ export function createCrmLogicMcpServer(): McpServer {
       const tokens = tokenizeVi(searchText);
 
       const ranked = index
+        .filter(item=>compatibleTopic(ctx.query.normalized,normalizeVi(item.titleVi+' '+item.moduleNameVi)))
         .filter((item) => !isForeignModuleHit(ctx.route, `${item.titleVi} ${item.entityVi}`, item.moduleNameVi))
         .map((item) => {
           let score = scorePermissionMatch(searchText, tokens, item.titleVi, item.actionVi, item.entityVi, item.summaryVi);
@@ -668,7 +674,7 @@ export function createCrmLogicMcpServer(): McpServer {
         lines.push(`${i + 1}. **${h.titleVi}**`);
         lines.push(`   - Nhóm: ${h.categoryVi}`);
         if(h.relatedOnly) lines.push('   - Mục liên quan một phần; chưa đủ căn cứ để trả lời toàn bộ tình huống.');
-        if (h.summaryVi) lines.push(`   - Nội dung: ${h.summaryVi.slice(0, 1500)}`);
+        if (h.summaryVi) lines.push(`   - Nội dung: ${excerpt(h.summaryVi, 1500)}`);
         if(h.type==='qa_bank')lines.push(...qaEvidenceLines(evidenceById.get(h.referenceId),!!h.relatedOnly,'   '));
         if(h.type==='playbook') lines.push('   - Xem đầy đủ bằng read_doc: '+(h.referenceId.startsWith('cam-nang-')?h.referenceId:'cam-nang-'+h.referenceId.replace(/-\d+$/,'')));
       }
@@ -705,6 +711,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ groupKeyword }) => {
+      const denied = evaluateAccessDeniedResponse(groupKeyword ?? '');
+      if (denied) return denied;
       const filter = groupKeyword ? normalizeVi(groupKeyword) : '';
       const mods = getModulesDirectory().filter(
         (m) => !filter || normalizeVi(`${m.groupVi} ${m.nameVi} ${m.subFeaturesVi.join(' ')}`).includes(filter),
@@ -732,7 +740,7 @@ export function createCrmLogicMcpServer(): McpServer {
     {
       title: 'Xem toàn bộ quy tắc nghiệp vụ tổng hợp của 1 phân hệ',
       description:
-        'Tổng hợp từ nguồn chuẩn duy nhất (Single Source of Truth) gồm phân quyền, quy tắc dữ liệu, công thức tính toán, vòng đời trạng thái, cài đặt, nguồn tạo, tác động tự động, xử lý lỗi, trường dữ liệu, cẩm nang và hỏi đáp đã kiểm chứng của một phân hệ (VD: "Báo cáo tài chính", "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương", "Google Sheets").',
+        'Tổng hợp từ nguồn chuẩn duy nhất (Single Source of Truth) gồm phân quyền, quy tắc dữ liệu, công thức tính toán, vòng đời trạng thái, cài đặt, nguồn tạo, tác động tự động, xử lý lỗi, trường dữ liệu, cẩm nang và hỏi đáp của một phân hệ (VD: "Báo cáo tài chính", "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương", "Google Sheets").',
       inputSchema: {
         moduleName: z.string().min(1).describe('Tên phân hệ hoặc chủ đề nghiệp vụ tiếng Việt (VD: "Báo cáo tài chính", "Quỹ tiền", "Công việc", "Đơn hàng", "Bảng lương")'),
         keyword: z.string().optional().describe('Từ khóa lọc chi tiết trong phân hệ'),
@@ -750,6 +758,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ moduleName, keyword, section, mode, page, pageSize, maxChars }) => {
+      const denied = evaluateAccessDeniedResponse(moduleName+' '+(keyword??''));
+      if (denied) return denied;
       const qNorm = normalizeVi(moduleName);
       const selectedSection = section ?? 'all';
       const selectedMode = mode ?? 'DETAILED';
@@ -758,21 +768,24 @@ export function createCrmLogicMcpServer(): McpServer {
       const charCap = maxChars ?? 14000;
       const slicePage = <T,>(arr: readonly T[]): T[] => arr.slice((curPage - 1) * perPage, curPage * perPage);
 
-      if (isKiotVietSalonTopic(moduleName + ' ' + (keyword ?? ''))) {
+      // A catalog overview must use the same metadata for ordinary modules
+      // and integrations. Keep specialized document views for guide requests.
+      const overview = selectedSection === 'overview' && !keyword;
+      if (!overview && isKiotVietSalonTopic(moduleName + ' ' + (keyword ?? ''))) {
         const doc = getDocContent('cam-nang-huong-dan-kiotviet-salon');
-        if (doc) return textResult('# ' + doc.entry.titleVi + '\n\n' + doc.content.slice(0, Math.min(4000, charCap)) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
+        if (doc) return textResult('# ' + doc.entry.titleVi + '\n\n' + excerpt(doc.content, Math.min(4000, charCap)) + '\n\nDùng read_doc với mã: ' + doc.entry.id);
       }
-      if (isGoogleSheetTopic(moduleName + ' ' + (keyword ?? ''))) {
+      if (!overview && isGoogleSheetTopic(moduleName + ' ' + (keyword ?? ''))) {
         const doc = getDocContent('cam-nang-huong-dan-tich-hop-google-sheets');
         const gsQas = getQuestionAnswers().filter((q) => normalizeVi(`${q.moduleNameVi} ${q.questionVi} ${q.tags.join(' ')}`).includes('google sheet'));
         const out = [
-          doc ? `# ${doc.entry.titleVi}\n\n${doc.content.slice(0, 4500)}` : `# Cẩm nang tích hợp Google Sheets`,
+          doc ? `# ${doc.entry.titleVi}\n\n${excerpt(doc.content, 4500)}` : `# Cẩm nang tích hợp Google Sheets`,
           '',
           `## Hỏi đáp trọng tâm Google Sheets v1 & v2 (${gsQas.length})`,
-          ...slicePage(gsQas).map((q) => `- **${q.questionVi}**: ${q.answerVi.slice(0, 420)}`),
+          ...slicePage(gsQas).map((q) => `- **${q.questionVi}**: ${excerpt(q.answerVi, 420)}`),
           ...(doc ? ['', `Dùng read_doc với mã: ${doc.entry.id}`] : []),
         ].join('\n');
-        return textResult(out.slice(0, charCap));
+        return textResult(excerpt(out, charCap));
       }
 
       const mods = getModulesDirectory().filter(m => !isKiotVietTopic(moduleName) || matchesKiotVietScope(moduleName, m.nameVi));
@@ -801,7 +814,7 @@ export function createCrmLogicMcpServer(): McpServer {
       }
 
       // Preserve stable ordinary-KiotViet guide contract
-      const ordinaryKiotGuide = matched?.id === 'nhom-f4423145157c3648b2ff' && isKiotVietTopic(moduleName);
+      const ordinaryKiotGuide = !overview && matched?.id === 'nhom-f4423145157c3648b2ff' && isKiotVietTopic(moduleName);
       if (!matched || ordinaryKiotGuide || isKiotVietTopic(keyword ?? '')) {
         const term = keyword ? normalizeVi(keyword) : '';
         const guides = qNorm.length >= 4 ? getDiscoverableDocs().filter((d) =>
@@ -912,9 +925,9 @@ export function createCrmLogicMcpServer(): McpServer {
       }
 
       if ((selectedSection === 'all' || selectedSection === 'qa') && qaMatches.length > 0) {
-        lines.push(`## Kiến thức & công thức nghiệp vụ trọng tâm đã kiểm chứng (${qaMatches.length} — trang ${curPage})`, '');
+        lines.push(`## Kiến thức & công thức nghiệp vụ trọng tâm (${qaMatches.length} — trang ${curPage})`, '');
         for (const q of slicePage(qaMatches)) {
-          lines.push(`### ${q.titleVi}`, q.summaryVi.slice(0, 1200), '');
+          lines.push(`### ${q.titleVi}`, excerpt(q.summaryVi, 1200), '');
         }
       }
 
@@ -958,7 +971,7 @@ export function createCrmLogicMcpServer(): McpServer {
       if ((selectedSection === 'all' || selectedSection === 'troubleshooting') && troubles.length > 0) {
         lines.push(`## Lỗi thường gặp & cách xử lý (${troubles.length})`, '');
         for (const tr of slicePage(troubles)) {
-          lines.push(`- **${tr.errorMessageVi}**: ${tr.causeVi.slice(0, 300)}`);
+          lines.push(`- **${tr.errorMessageVi}**: ${excerpt(tr.causeVi, 300)}`);
         }
         lines.push('');
       }
@@ -1004,7 +1017,7 @@ export function createCrmLogicMcpServer(): McpServer {
       const fullText = lines.join('\n');
       if (fullText.length > charCap) {
         return textResult(
-          `${fullText.slice(0, charCap)}\n\n---\n_[Đã rút gọn ở ${charCap} ký tự. Gọi lại get_module_guide với section cụ thể hoặc page=${curPage + 1} để xem tiếp]_`,
+          `${excerpt(fullText, charCap)}\n\n---\n_[Đã rút gọn ở ${charCap} ký tự. Gọi lại get_module_guide với section cụ thể hoặc page=${curPage + 1} để xem tiếp]_`,
         );
       }
       return textResult(fullText);
@@ -1025,6 +1038,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query, limit }) => {
+      const denied = evaluateAccessDeniedResponse(query);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(query);
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'phân loại / trạng thái').messageVi);
@@ -1072,6 +1087,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query, limit }) => {
+      const denied = evaluateAccessDeniedResponse(query);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(query);
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'trường dữ liệu').messageVi);
@@ -1130,6 +1147,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query, limit }) => {
+      const denied = evaluateAccessDeniedResponse(query);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(query);
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'tác động tự động').messageVi);
@@ -1189,6 +1208,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query, limit }) => {
+      const denied = evaluateAccessDeniedResponse(query);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(query);
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'màn hình truy cập').messageVi);
@@ -1196,6 +1217,7 @@ export function createCrmLogicMcpServer(): McpServer {
       const searchText = ctx.query.expandedForSearch || query;
       const tokens = tokenizeVi(searchText);
       const ranked = getScreens()
+        .filter(sc=>compatibleTopic(ctx.query.normalized,normalizeVi(sc.screenNameVi)))
         .filter(sc => (!isGoogleSheetTopic(query) || isGoogleSheetTopic(sc.screenNameVi)) && (!isKiotVietSalonTopic(query) || matchesKiotVietScope(query,sc.screenNameVi)))
         .filter((sc) => !isForeignModuleHit(ctx.route, sc.screenNameVi, sc.featureGroupVi))
         .map((sc) => {
@@ -1249,6 +1271,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ query,offset,limit }) => {
+      const denied = evaluateAccessDeniedResponse(query ?? '');
+      if (denied) return denied;
       const docs = getDiscoverableDocs();
       const start=offset??0;
       if (!query || query.trim().length === 0) {
@@ -1306,6 +1330,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ docId, offset, maxChars }) => {
+      const denied = evaluateAccessDeniedResponse(docId);
+      if (denied) return denied;
       const result = getDocContent(docId);
       if (!result) {
         return textResult(`Không tìm thấy tài liệu "${docId}".`);
@@ -1397,7 +1423,7 @@ export function createCrmLogicMcpServer(): McpServer {
     {
       name: 'search_qa',
       title: 'Tìm câu hỏi đáp và cẩm nang nghiệp vụ',
-      description: 'Tìm trong câu hỏi, cách hỏi tương đương, chủ đề, câu trả lời đã kiểm chứng và các mục cẩm nang nghiệp vụ. Hỗ trợ tiếng Việt không dấu.',
+      description: 'Tìm trong câu hỏi, cách hỏi tương đương, chủ đề, câu trả lời trong kho và các mục cẩm nang nghiệp vụ. Hỗ trợ tiếng Việt không dấu.',
       hint: 'Hãy thử lại với tên phân hệ, đối tượng và hành động cần hỏi.',
       scopes: ['qa_bank', 'playbook'],
     },
@@ -1439,7 +1465,8 @@ export function createCrmLogicMcpServer(): McpServer {
         const hits = guard.accepted;
 
         // Conditional Lifecycle Engine enrichment for ask_lifecycle (Section VIII)
-        const conditionalLc = tool.name === 'ask_lifecycle' ? matchConditionalLifecycle(query) : null;
+        const review = hits[0]?.review;
+        const conditionalLc = tool.name === 'ask_lifecycle' && !review && hits.length ? matchConditionalLifecycle(query) : null;
 
         const weakPrimaryHits =
           tool.name !== 'search_qa' &&
@@ -1469,8 +1496,8 @@ export function createCrmLogicMcpServer(): McpServer {
             ),
           );
         }
-        const multiSynthesis = tool.name === 'search_qa' ? synthesizeMultiIntentReasoning(query, ctx) : null;
-        let resolvedStatus = conditionalLc && guard.status === 'KNOWLEDGE_GAP' ? 'ANSWER_FOUND' : guard.status;
+        const multiSynthesis = tool.name === 'search_qa' && !review ? synthesizeMultiIntentReasoning(query, ctx) : null;
+        let resolvedStatus = guard.status;
         if (multiSynthesis?.triggered && resolvedStatus === 'INSUFFICIENT_EVIDENCE' && hits.some((h) => !h.relatedOnly)) {
           resolvedStatus = 'PARTIAL_ANSWER';
         }
@@ -1481,6 +1508,11 @@ export function createCrmLogicMcpServer(): McpServer {
         ];
         if (ctx.domainScope === 'AMBIGUOUS' && ctx.domain.disambiguationHintVi) {
           lines.push('> **Lưu ý làm rõ phạm vi (AMBIGUOUS)**: ' + ctx.domain.disambiguationHintVi, '');
+        }
+        if (review) {
+          if (tool.name==='ask_lifecycle') lines.push('### Vòng đời có điều kiện', ...review.blockers);
+          if (tool.name==='ask_troubleshooting') lines.push(...review.steps.map((step,i)=>(i+1)+'. '+step));
+          if (review.related.length>1 && ctx.intents.includes('cross_module')) lines.push('### Tổng hợp suy luận đa ý định',review.related.join(' • '));
         }
         if (conditionalLc) {
           lines.push(...formatConditionalLifecycleMarkdown(conditionalLc.profile, conditionalLc.matchedTransitions));
@@ -1495,7 +1527,7 @@ export function createCrmLogicMcpServer(): McpServer {
         }
         const evidenceById=new Map(getQaAnswerEvidence().map(row=>[row.id,row]));
         for (const hit of hits) {
-          lines.push('## ' + hit.titleVi, hit.categoryVi, '', ...(hit.relatedOnly ? ['Mục liên quan một phần; cần đối chiếu điều kiện, không suy ra kết luận cho toàn bộ tình huống.',''] : []), hit.summaryVi.slice(0, 4000), '');
+          lines.push('## ' + hit.titleVi, hit.categoryVi, '', ...(hit.relatedOnly ? ['Mục liên quan một phần; cần đối chiếu điều kiện, không suy ra kết luận cho toàn bộ tình huống.',''] : []), excerpt(hit.summaryVi, 4000), '');
           if(hit.type==='qa_bank')lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId),!!hit.relatedOnly),'');
           if(hit.type==='playbook') lines.push('Xem đầy đủ bằng read_doc: '+(hit.referenceId.startsWith('cam-nang-')?hit.referenceId:'cam-nang-'+hit.referenceId.replace(/-\d+$/,'')),'');
         }
@@ -1526,6 +1558,8 @@ export function createCrmLogicMcpServer(): McpServer {
       },
     },
     async ({ topic }) => {
+      const denied = evaluateAccessDeniedResponse(topic);
+      if (denied) return denied;
       const ctx = analyzeBusinessQuery(topic);
       if (ctx.isOutOfScope) {
         return textResult(buildAbstentionMessage(ctx, 'tác động liên phân hệ').messageVi);
@@ -1905,6 +1939,10 @@ export function createCrmLogicMcpServer(): McpServer {
           .min(2)
           .max(800)
           .describe('Câu hỏi nghiệp vụ tiếng Việt (hoặc song ngữ EN/VI) về Getfly CRM v6'),
+        context: z.string().trim().max(600).optional().describe('Ngữ cảnh nghiệp vụ lượt trước, không cấp quyền.'),
+        response_format: OUTPUT_FORMAT_ENUM.optional(),
+        detail_level: DETAIL_LEVEL_ENUM.optional(),
+        include_related_modules: z.boolean().optional(),
         audience: AUDIENCE_ENUM.optional().describe(
           'Vai trò trình bày (chỉ thay đổi cách diễn đạt, KHÔNG cấp quyền nội bộ): ' + ALL_AUDIENCE_ROLES.join(', '),
         ),
@@ -1915,7 +1953,10 @@ export function createCrmLogicMcpServer(): McpServer {
         limit: z.number().int().min(1).max(10).optional().describe('Số mục bằng chứng tối đa (mặc định 4)'),
       },
     },
-    async ({ question, audience, detailLevel, outputFormat, limit }) => {
+    async ({ question:turn, context, audience, detailLevel, detail_level, outputFormat, response_format, include_related_modules, limit }) => {
+      const question = context ? context+' '+turn : turn;
+      detailLevel ??= detail_level;
+      outputFormat ??= response_format;
       // Layer 1-3: Authorization Separation + User Context + Audience Detection
       const denied = evaluateAccessDeniedResponse(question, { audience, detailLevel, outputFormat });
       if (denied) return denied;
@@ -1927,7 +1968,7 @@ export function createCrmLogicMcpServer(): McpServer {
       });
       const manifest = getManifest();
       const knowledgeVersion = manifest?.generatedAt ?? 'v10.0';
-      const verifiedAt = manifest?.generatedAt ?? new Date().toISOString();
+      const verifiedAt = 'unknown';
 
       // Layer 4: Unified Query Understanding
       const ctx = analyzeBusinessQuery(question);
@@ -1943,8 +1984,8 @@ export function createCrmLogicMcpServer(): McpServer {
             entities: ['MCP Logic Getfly CRM v6'],
             conditions: [],
             relatedModules: [],
-            coreSummaryVi: metaMd.slice(0, 600),
-            detailsVi: [metaMd.slice(0, 1200)],
+            coreSummaryVi: excerpt(metaMd, 600),
+            detailsVi: [excerpt(metaMd, 1200)],
             exceptionsVi: [],
             evidence: [],
             knowledgeVersion,
@@ -1958,33 +1999,35 @@ export function createCrmLogicMcpServer(): McpServer {
       const maxHits = limit ?? (userCtx.preferredDetailLevel === 'concise' ? 2 : 4);
       const rawHits = ctx.isOutOfScope ? [] : searchKnowledgeScopes(question, ['qa_bank', 'playbook', 'lifecycle', 'setting', 'troubleshooting', 'creation_flow'], maxHits);
       const guard = applyGlobalRelevanceGuard(question, ctx, rawHits);
-      const conditionalLc = matchConditionalLifecycle(question);
-      const multiSynthesis = guard.status !== 'OUT_OF_DOMAIN' ? synthesizeMultiIntentReasoning(question, ctx) : null;
-
-      let finalStatus: AnswerStatus = guard.status;
-      if (conditionalLc && finalStatus === 'KNOWLEDGE_GAP') {
-        finalStatus = 'ANSWER_FOUND';
+      const incomplete=/…$|\.{3}$/.test(turn);
+      const review=incomplete?undefined:guard.accepted[0]?.review;
+      const ambiguousLeave=/\bluong\b/.test(ctx.query.normalized) && /\bnghi (?:giua|trong|cuoi|dau) (?:ky|thang)\b/.test(ctx.query.normalized);
+      const riskRequest=/\brui ro\b/.test(normalizeVi(turn)) && !/\brui ro\b/.test(ctx.query.normalized);
+      if (ambiguousLeave || (riskRequest && guard.status==='ANSWER_FOUND')) {
+        guard.completeness.missingNoteVi=ambiguousLeave
+          ? 'Bạn đang hỏi nghỉ việc, nghỉ không lương hay nghỉ có hưởng lương?'
+          : 'Cần đối chiếu trạng thái và chứng từ thực tế để đánh giá rủi ro. Chưa có số liệu thiệt hại.';
+        if (ambiguousLeave) guard.accepted=[];
+        guard.status=ambiguousLeave?'NEED_CLARIFICATION':'PARTIAL_ANSWER';
       }
-      if (multiSynthesis?.triggered && finalStatus === 'INSUFFICIENT_EVIDENCE' && guard.accepted.some((h) => !h.relatedOnly)) {
-        finalStatus = 'PARTIAL_ANSWER';
-      }
-
+      const conditionalLc = !review && !incomplete && guard.accepted.length && guard.status==='ANSWER_FOUND' && ctx.primaryIntent==='lifecycle'
+        ? matchConditionalLifecycle(ctx.query.nfc) : null;
+      const multiSynthesis = !review && !incomplete && !conditionalLc && guard.status==='ANSWER_FOUND'
+        ? synthesizeMultiIntentReasoning(ctx.query.nfc, ctx) : null;
+      const finalStatus: AnswerStatus = incomplete && !ctx.isOutOfScope ? 'NEED_CLARIFICATION' : guard.status;
+      if (incomplete) guard.accepted=[];
       const evidenceRefs: StructuredEvidenceRef[] = guard.accepted.map((h) => ({
-        evidence_id: h.referenceId,
-        source_type:
-          h.type === 'qa_bank'
-            ? 'qa_bank'
-            : h.type === 'playbook'
-              ? 'playbook'
-              : h.type === 'lifecycle'
-                ? 'lifecycle'
-                : h.type === 'setting'
-                  ? 'setting'
-                  : 'business_rule',
-        title_vi: h.titleVi,
-        module_vi: h.categoryVi,
-        verification_status: h.relatedOnly ? 'DOCUMENT_VERIFIED' : 'SOURCE_AND_TEST_VERIFIED',
-        version_scope: guard.semantics.versionScope,
+        evidence_id:h.referenceId,
+        source_type:h.type==='quy_tac_nghiep_vu'?'business_rule':
+          h.type==='phan_quyen'?'permission_rule':
+          h.type==='qa_bank'||h.type==='playbook'||h.type==='lifecycle'||h.type==='setting'||h.type==='creation_flow'||h.type==='troubleshooting'?h.type:'business_rule',
+        title_vi:h.titleVi, module_vi:h.categoryVi,
+        verification_status:h.review?.verified?'SOURCE_VERIFIED':'DOCUMENT_VERIFIED',
+        version_scope:'Getfly CRM v6',
+        access_level:'public_business',
+        scope:h.review?.scope??h.categoryVi,
+        rule_id:h.review?h.referenceId:undefined,
+        last_verified:h.review?.verified?revision.date:null,
       }));
 
       const coreSummaryVi =
@@ -1992,26 +2035,13 @@ export function createCrmLogicMcpServer(): McpServer {
           ? `Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6. ${guard.reasonVi}`
           : finalStatus === 'KNOWLEDGE_GAP'
             ? buildAbstentionMessage(ctx, 'nghiệp vụ Getfly CRM v6').messageVi
-            : guard.accepted[0]?.summaryVi.slice(0, 420) ??
+            : incomplete ? 'Câu hỏi còn dang dở. Vui lòng bổ sung đối tượng và điều kiện cần kiểm tra.' :
+              ambiguousLeave ? guard.completeness.missingNoteVi! :
+              guard.accepted[0] ? excerpt(guard.accepted[0].summaryVi,review?900:420) :
               (conditionalLc ? `${conditionalLc.profile.entityNameVi}: ${conditionalLc.profile.versionScopeVi}` : guard.reasonVi);
 
-      const detailsVi: string[] = [];
-      if (conditionalLc) {
-        detailsVi.push(`${conditionalLc.profile.entityNameVi} (${conditionalLc.profile.moduleNameVi}): ${conditionalLc.profile.versionScopeVi}`);
-      }
-      for (const hit of guard.accepted) {
-        detailsVi.push(`${hit.titleVi}: ${hit.summaryVi.slice(0, userCtx.preferredDetailLevel === 'concise' ? 400 : 1200)}`);
-      }
-
-      const exceptionsVi: string[] = [];
-      if (conditionalLc) {
-        for (const t of conditionalLc.matchedTransitions) {
-          exceptionsVi.push(...t.blockingConditionsVi.slice(0, 3));
-        }
-      }
-      if (guard.completeness.missingNoteVi) {
-        exceptionsVi.push(guard.completeness.missingNoteVi);
-      }
+      const detailsVi=guard.accepted.map(hit=>hit.titleVi+': '+excerpt(hit.summaryVi, userCtx.preferredDetailLevel==='concise'?500:1600));
+      const exceptionsVi=[...(review?.blockers??[]),...(guard.completeness.missingNoteVi?[guard.completeness.missingNoteVi]:[])];
 
       const qNorm = normalizeVi(question);
       const isDestructiveAction = /\b(?:xoa|huy|chot|khoa)\b/.test(qNorm);
@@ -2020,11 +2050,12 @@ export function createCrmLogicMcpServer(): McpServer {
         /\b(?:bi chan|khong huy duoc|xuat kho mot phan|khoa so|khoa du an)\b/.test(qNorm);
 
       const facts: RoleFactBundle = {
-        query: question,
+        review,
+        query: ctx.query.nfc,
         status: finalStatus,
         reasonCode:
           finalStatus === 'ANSWER_FOUND'
-            ? 'VERIFIED_SINGLE_SOURCE_OF_TRUTH'
+            ? 'MATCHED_EVIDENCE'
             : finalStatus === 'OUT_OF_DOMAIN'
               ? 'OUT_OF_CRM_DOMAIN'
               : finalStatus === 'PARTIAL_ANSWER'
@@ -2032,18 +2063,18 @@ export function createCrmLogicMcpServer(): McpServer {
                 : finalStatus,
         primaryIntent: ctx.primaryIntent,
         domainScope: ctx.domainScope,
-        entities: ctx.entities,
+        entities: review?[review.scope]:ctx.entities,
         conditions: guard.semantics.conditions.length > 0 ? guard.semantics.conditions : ctx.query.conditions,
-        relatedModules: ctx.route.matched.map((m) => m.id),
+        relatedModules: include_related_modules===false?[]:review?.related??ctx.route.matched.map((m) => m.id),
         coreSummaryVi,
         detailsVi,
         exceptionsVi,
         evidence: evidenceRefs,
         completeness: guard.completeness,
-        hasBlockingCondition,
+        hasBlockingCondition: Boolean(review?.blockers.length)||hasBlockingCondition,
         isDestructiveAction,
         knowledgeVersion,
-        verifiedAt,
+        verifiedAt:review?.verified?revision.date:verifiedAt,
       };
 
       if (userCtx.requestedOutputFormat === 'json') {
@@ -2060,6 +2091,7 @@ export function createCrmLogicMcpServer(): McpServer {
         );
       }
 
+      if (ambiguousLeave || incomplete) return textResult(formatAnswerStatusLine(finalStatus, coreSummaryVi));
       if (guard.accepted.length === 0 && !conditionalLc) {
         return textResult(
           enforceSingleStatusText(
@@ -2084,7 +2116,7 @@ export function createCrmLogicMcpServer(): McpServer {
           `## ${hit.titleVi}`,
           hit.categoryVi,
           '',
-          hit.summaryVi.slice(0, userCtx.preferredDetailLevel === 'concise' ? 900 : 3200),
+          excerpt(hit.summaryVi, userCtx.preferredDetailLevel === 'concise' ? 900 : 3200),
           '',
         );
         if (hit.type === 'qa_bank') {
@@ -2094,6 +2126,7 @@ export function createCrmLogicMcpServer(): McpServer {
       if (multiSynthesis?.triggered && userCtx.preferredDetailLevel !== 'concise') {
         lines.push('', ...multiSynthesis.markdownLines);
       }
+      if (review) lines.push(...review.steps.map((step,i)=>(i+1)+'. '+step),'', 'Nguồn quy tắc '+evidenceRefs[0]!.evidence_id+' · '+review.scope);
       lines.push(...renderRoleAdaptiveSection(userCtx, facts));
 
       return textResult(enforceSingleStatusText(finalStatus, lines.join('\n')));

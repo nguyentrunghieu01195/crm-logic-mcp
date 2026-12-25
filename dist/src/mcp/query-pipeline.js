@@ -1,3 +1,4 @@
+import { businessText } from './business-focus.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Unified Query Understanding & Abstention Pipeline (Phase 2 & 3)
@@ -11,7 +12,7 @@
  *              - Diacritic homonym collision guard + Out-of-Scope & Abstention classification
  */
 import { computeModuleBitmask, detectQueryIntent, detectTargetModules, } from './intent-router.js';
-import { classifyDomainScope, } from './domain-classifier.js';
+import { classifyDomainScope, getCorpusVocabulary, } from './domain-classifier.js';
 const VIETNAMESE_DIACRITIC_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const BUSINESS_EN_VI_ALIASES = [
     [/\bsalary\s+advance\s+ticket\s+lifecycle\b/g, 'phieu tam ung luong vong doi'],
@@ -149,13 +150,14 @@ const CONDITION_PATTERNS = [
     { label: 'sau', re: /\bsau\b/ },
 ];
 const ACTION_PATTERNS = [
+    { label: 'lưu', re: /\b(?:luu|ghi nhan|ghi lai)\b/ },
     { label: 'tạo mới', re: /\b(?:tao|them moi|lap|khoi tao)\b/ },
     { label: 'chỉnh sửa', re: /\b(?:sua|chinh sua|cap nhat|doi)\b/ },
     { label: 'xóa', re: /\b(?:xoa|go bo)\b/ },
     { label: 'duyệt', re: /\b(?:duyet|phe duyet)\b/ },
     { label: 'hủy', re: /\b(?:huy|tu choi)\b/ },
     { label: 'khôi phục', re: /\bkhoi phuc\b/ },
-    { label: 'tính toán', re: /\b(?:tinh|cong thuc|tru|cong|chia)\b/ },
+    { label: 'tính toán', re: /\b(?:tinh|cong thuc|tru di|cong them|chia cho)\b/ },
     { label: 'cập nhật tồn quỹ', re: /\bcap nhat ton quy\b/ },
     { label: 'chốt', re: /\b(?:chot|khoa)\b/ },
     { label: 'đồng bộ', re: /\bdong bo\b/ },
@@ -447,8 +449,45 @@ const PARENTHETICAL_NEGATION_RE = /\(\s*(?:không\s+phải|khong\s+phai|không\s
  * "Khách hàng thắc mắc:", "Kiểm tra quy tắc nghiệp vụ:") so wrapper words never hijack module routing
  * or dilute lexical coverage. Preserves original text if remaining core would be too short.
  */
+function repairTransposition(raw) {
+    // Correct one adjacent swap only when it yields one unambiguous full alias.
+    const vocab = getCorpusVocabulary();
+    const key = stripViDiacritics(raw);
+    if (vocab.exactQaSet.has(key) || key.length < 12 || key.length > 240)
+        return raw;
+    const results = new Set();
+    for (const m of key.matchAll(/\b[a-z]{3,}\b/g)) {
+        if (vocab.wordDf.has(m[0]))
+            continue;
+        for (let k = m.index; k < m.index + m[0].length - 1; k++) {
+            const candidate = key.slice(0, k) + key[k + 1] + key[k] + key.slice(k + 2);
+            if (vocab.exactQaSet.has(candidate))
+                results.add(candidate);
+        }
+    }
+    return results.size === 1 ? [...results][0] : raw;
+}
 export function stripConversationalPreamble(raw) {
-    const nfc = raw.normalize('NFC').trim();
+    const vocab = getCorpusVocabulary();
+    // A pasted heading is context, not another action. Only detach a known
+    // heading when the remaining text has a complete, unique catalog match.
+    let title = raw;
+    for (const separator of raw.matchAll(/\s+[—–-]\s+|:\s+|\n+/gu)) {
+        const offset = separator.index;
+        if (offset > 120)
+            break;
+        if (offset < 2 || !vocab.moduleLabels.has(stripViDiacritics(raw.slice(0, offset))))
+            continue;
+        const remainder = raw.slice(offset + separator[0].length).trim();
+        if (vocab.exactQaSet.has(stripViDiacritics(remainder))) {
+            title = remainder;
+            break;
+        }
+    }
+    const repaired = repairTransposition(title);
+    if (vocab.exactQaSet.has(stripViDiacritics(repaired)))
+        return repaired;
+    const nfc = repairTransposition(businessText(repaired));
     let stripped = nfc.replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
     if (stripped === nfc) {
         const colonStripped = nfc.replace(GENERIC_COLON_INQUIRY_PREAMBLE_RE, '').trim();

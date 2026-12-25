@@ -15,6 +15,8 @@ export type AnswerStatus =
   | 'INSUFFICIENT_EVIDENCE'
   | 'ACCESS_DENIED'
   | 'INVALID_QUERY'
+  | 'NEED_CLARIFICATION'
+  | 'INTERNAL_ERROR'
   | 'SYSTEM_ERROR';
 
 export interface AnswerStatusMeta {
@@ -60,6 +62,8 @@ const STATUS_DESCRIPTIONS: Readonly<Record<AnswerStatus, { labelVi: string; guid
     labelVi: 'Truy vấn không hợp lệ hoặc quá ngắn',
     guidanceVi: 'Vui lòng nhập câu hỏi nghiệp vụ tiếng Việt có nghĩa (tối thiểu 2 ký tự chữ/số).',
   },
+  NEED_CLARIFICATION: { labelVi:'Cần bổ sung thông tin', guidanceVi:'Xác định rõ đối tượng và trạng thái.' },
+  INTERNAL_ERROR: { labelVi:'Lỗi xử lý nội bộ', guidanceVi:'Vui lòng thử lại.' },
   SYSTEM_ERROR: {
     labelVi: 'Lỗi xử lý nội bộ khi tra cứu kho kiến thức',
     guidanceVi: 'Đã phát sinh lỗi tạm thời trong quá trình xử lý truy vấn; vui lòng thử lại.',
@@ -96,6 +100,8 @@ export function enforceSingleStatusText(authoritativeStatus: AnswerStatus, bodyT
     'INSUFFICIENT_EVIDENCE',
     'ACCESS_DENIED',
     'INVALID_QUERY',
+    'NEED_CLARIFICATION',
+    'INTERNAL_ERROR',
     'SYSTEM_ERROR',
   ];
   let out = bodyText;

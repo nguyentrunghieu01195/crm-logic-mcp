@@ -36,28 +36,82 @@ function invalidateKnowledgeCaches() {
     checkedAnswerEvidence = undefined;
     playbookSections = undefined;
 }
-export function clearKnowledgeCache() {
+// Prepare a complete candidate before replacing any live cache. A rejected
+// generation leaves the last good snapshot (including already parsed QA) intact.
+function stageKnowledge(root) {
+    const json = new Map(), text = new Map();
+    function collect(dir) {
+        for (const file of fs.readdirSync(dir, { withFileTypes: true })) {
+            const name = path.join(dir, file.name);
+            if (file.isSymbolicLink())
+                throw Error('Unexpected knowledge link');
+            if (file.isDirectory())
+                collect(name);
+            else if (file.name.endsWith('.json'))
+                json.set(name, JSON.parse(fs.readFileSync(name, 'utf8')));
+            else if (file.name.endsWith('.md'))
+                text.set(name, fs.readFileSync(name, 'utf8'));
+        }
+    }
+    collect(root);
+    const manifest = json.get(path.join(root, 'manifest.json'));
+    const rows = json.get(path.join(root, 'qa/qa-bank.json'));
+    if (!manifest || !Array.isArray(rows) || !rows.length || (manifest.stats && rows.length !== manifest.stats.qaCount))
+        throw Error('Incomplete knowledge');
+    if (manifest.stats) {
+        for (const key of ['modules.json', 'permissions/index.json', 'rules/index.json', 'lifecycles/index.json', 'troubleshooting/errors.json', 'features/screens.json']) {
+            if (!Array.isArray(json.get(path.join(root, key))))
+                throw Error('Incomplete catalog');
+        }
+    }
+    const ids = new Set(), phrases = new Set();
+    for (const row of rows) {
+        const aliases = row.alternativeQuestionsVi;
+        if (!row.id || ids.has(row.id) || !row.answerVi?.trim() || !row.moduleNameVi?.trim() || !Array.isArray(row.tags) ||
+            (aliases !== undefined && (!Array.isArray(aliases) || aliases.length < 2 || aliases.length > 3)))
+            throw Error('Invalid QA');
+        ids.add(row.id);
+        for (const question of [row.questionVi, ...aliases ?? []]) {
+            const key = question.normalize('NFD').toLowerCase().replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+            if (!key || phrases.has(key))
+                throw Error('Duplicate question or conflicting answer');
+            phrases.add(key);
+        }
+    }
+    return { json, text };
+}
+function refreshSnapshot(force) {
+    const root = resolveViKnowledgeRoot();
+    const stat = fs.statSync(path.join(root, 'manifest.json'));
+    const version = [stat.ino, stat.mtimeMs, stat.ctimeMs, stat.size].join(':');
+    if (!force && version === lastManifestVersion)
+        return;
+    const staged = stageKnowledge(root);
     invalidateKnowledgeCaches();
-    lastManifestVersion = undefined;
-    lastFreshnessCheckMs = 0;
+    for (const [key, value] of staged.json)
+        jsonCache.set(key, value);
+    for (const [key, value] of staged.text)
+        textCache.set(key, value);
+    lastManifestVersion = version;
+}
+export function clearKnowledgeCache() {
+    refreshSnapshot(true);
+    lastFreshnessCheckMs = Date.now();
 }
 function ensureFreshCache() {
     const now = Date.now();
-    if (now - lastFreshnessCheckMs < 3000) {
+    if (now - lastFreshnessCheckMs < 3000)
         return;
-    }
     lastFreshnessCheckMs = now;
-    const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
     try {
-        const stat = fs.statSync(manifestPath);
-        const version = [stat.ino, stat.mtimeMs, stat.ctimeMs, stat.size].join(':');
-        if (lastManifestVersion !== undefined && lastManifestVersion !== version) {
-            invalidateKnowledgeCaches();
-        }
-        lastManifestVersion = version;
+        refreshSnapshot(false);
     }
     catch {
-        // Ignore when manifest is absent
+        if (!lastManifestVersion) {
+            lastFreshnessCheckMs = 0;
+            throw Error('No valid knowledge snapshot');
+        }
+        console.warn('Rejected new knowledge generation. Keeping previous snapshot.');
     }
 }
 function resolveSafeKnowledgePath(relativePath) {
@@ -78,7 +132,7 @@ function readJsonCached(relativePath, fallback) {
     if (jsonCache.has(fullPath)) {
         return jsonCache.get(fullPath);
     }
-    if (!fs.existsSync(fullPath)) {
+    if (lastManifestVersion || !fs.existsSync(fullPath)) {
         return fallback;
     }
     const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
@@ -94,7 +148,7 @@ function readTextCached(relativePath) {
     if (textCache.has(fullPath)) {
         return textCache.get(fullPath) ?? null;
     }
-    if (!fs.existsSync(fullPath)) {
+    if (lastManifestVersion || !fs.existsSync(fullPath)) {
         return null;
     }
     const content = fs.readFileSync(fullPath, 'utf-8');
@@ -102,6 +156,15 @@ function readTextCached(relativePath) {
     return content;
 }
 export function getManifest() {
+    // The Vercel health function deliberately ships only the manifest.
+    if (!lastManifestVersion && !fs.existsSync(path.join(resolveViKnowledgeRoot(), 'qa/qa-bank.json'))) {
+        try {
+            return JSON.parse(fs.readFileSync(path.join(resolveViKnowledgeRoot(), 'manifest.json'), 'utf8'));
+        }
+        catch {
+            return null;
+        }
+    }
     return readJsonCached('manifest.json', null);
 }
 export function getSummaryMarkdown() {
@@ -231,11 +294,10 @@ export function getPlaybookSections() {
     if (playbookSections)
         return playbookSections;
     const root = path.join(resolveViKnowledgeRoot(), 'playbooks');
-    if (!fs.existsSync(root))
-        return [];
     const result = [];
-    for (const entry of fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-        if (!entry.isFile() || !/^[a-z0-9-]+\.md$/.test(entry.name))
+    for (const file of [...textCache.keys()].filter(k => path.dirname(k) === root).sort((a, b) => a.localeCompare(b))) {
+        const entry = { name: path.basename(file) };
+        if (!/^[a-z0-9-]+\.md$/.test(entry.name))
             continue;
         const markdown = readTextCached('playbooks/' + entry.name);
         if (!markdown)

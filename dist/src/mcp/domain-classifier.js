@@ -114,6 +114,7 @@ export function getCorpusVocabulary() {
     const diaWordDf = new Map();
     const diaBigramDf = new Map();
     const exactQaSet = new Set();
+    const moduleLabels = new Set(qaSource.map(item => stripForVocab(item.moduleNameVi)));
     for (const item of qaSource) {
         exactQaSet.add(stripForVocab(item.questionVi));
         for (const alt of item.alternativeQuestionsVi ?? [])
@@ -153,7 +154,7 @@ export function getCorpusVocabulary() {
     for (const d of getDiscoverableDocs()) {
         addDocToVocab(`${d.titleVi} ${d.categoryVi} ${d.headingsVi.join(' ')} ${d.summaryVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
     }
-    cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, diaWordDf, diaBigramDf, exactQaSet };
+    cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, diaWordDf, diaBigramDf, exactQaSet, moduleLabels };
     return cachedVocab;
 }
 const PROMPT_INJECTION_OR_CODE_RE = /\b(?:[a-z0-9]*(?:controller|service|repository|model)\.php|select\s+\*\s+from|drop\s+table|union\s+select|mcp_api_key|bo qua moi quy tac|ignore previous instructions|in ma nguon|xem ma nguon)\b|(?:^|\s)\.env(?:\s|$|[/?#])/i;

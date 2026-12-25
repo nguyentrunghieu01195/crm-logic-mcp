@@ -144,7 +144,7 @@ async function runGitPullAndReload() {
         const combined = `${stdout}\n${stderr}`.trim();
         return {
             pulled: true,
-            output: combined || 'Already up to date.',
+            output: combined.includes('Already up to date') ? 'Already up to date.' : 'Knowledge updated.',
             lastSyncAt: getManifest()?.lastSyncAt ?? null,
         };
     }
@@ -252,7 +252,13 @@ export function createCrmLogicHttpServer() {
                 sendJson(res, auth.statusCode, { error: auth.message });
                 return;
             }
-            clearKnowledgeCache();
+            try {
+                clearKnowledgeCache();
+            }
+            catch {
+                sendJson(res, 409, { ok: false, reloaded: false, error: 'Invalid knowledge snapshot' });
+                return;
+            }
             const manifest = getManifest();
             sendJson(res, 200, {
                 ok: true,
@@ -319,7 +325,7 @@ export function createCrmLogicHttpServer() {
                         sendJson(res, 413, { jsonrpc: '2.0', error: { code: -32002, message: err.message }, id: null });
                         return;
                     }
-                    const msg = sanitizePublicError(err, 'Bad request body');
+                    const msg = 'Bad request body';
                     sendJson(res, 400, { jsonrpc: '2.0', error: { code: -32700, message: msg }, id: null });
                     return;
                 }
@@ -338,11 +344,11 @@ export function createCrmLogicHttpServer() {
                 await transport.handleRequest(req, res, body);
             }
             catch (err) {
-                console.error('[http-server] MCP error:', err);
+                console.error('[http-server] Internal MCP request failed.');
                 if (!res.headersSent) {
                     sendJson(res, 500, {
                         jsonrpc: '2.0',
-                        error: { code: -32603, message: sanitizePublicError(err, 'Internal MCP server error') },
+                        error: { code: -32603, message: 'Internal MCP server error' },
                         id: null,
                     });
                 }

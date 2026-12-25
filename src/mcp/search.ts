@@ -1,3 +1,5 @@
+import { compatibleTopic } from './business-focus.js';
+import { reviewedRule, type RuleReview } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Pure Vietnamese business logic search engine with diacritic-insensitive
@@ -81,6 +83,7 @@ export interface SearchHitVi {
   referenceId: string;
   score: number;
   relatedOnly?: boolean;
+  review?: RuleReview;
 }
 
 const VI_SYNONYMS: Array<[string, string[]]> = [
@@ -563,14 +566,19 @@ function getQaIndex(): QaIndex {
   const phraseDf = new Map<string, number>();
   const tagDf = new Map<string, number>();
   let totalAnswerWords = 0;
+  // Reuse unchanged document features across generations. Rebuild postings
+  // and global statistics because ordinals and document frequencies can change.
+  const previous=new Map(preparedQa?.source.map((item,i)=>[item.id,{item,entry:preparedQa!.entries[i]!}]));
   for (const item of source) {
-    const question = qaField(item.questionVi);
-    const aliases = (item.alternativeQuestionsVi ?? []).map(qaField);
-    const tags = qaField(item.tags.join(' '));
-    const tagTerms = [...new Set(item.tags.map(t => qaField(t).normalized).filter(t => t.split(' ').length >= 2))];
+    const old=previous.get(item.id);
+    const reusable=old && JSON.stringify(old.item)===JSON.stringify(item)?old.entry:undefined;
+    const question = reusable?.question??qaField(item.questionVi);
+    const aliases = reusable?.aliases??(item.alternativeQuestionsVi ?? []).map(qaField);
+    const tags = reusable?.tags??qaField(item.tags.join(' '));
+    const tagTerms = reusable?.tagTerms??[...new Set(item.tags.map(t => qaField(t).normalized).filter(t => t.split(' ').length >= 2))];
     for (const tag of tagTerms) tagDf.set(tag, (tagDf.get(tag) ?? 0) + 1);
-    const category = qaField(item.moduleNameVi + ' ' + item.questionType);
-    const answer = qaField(item.answerVi);
+    const category = reusable?.category??qaField(item.moduleNameVi + ' ' + item.questionType);
+    const answer = reusable?.answer??qaField(item.answerVi);
     totalAnswerWords += answer.words.size;
     const entryIndex = entries.length;
     const documentPhrases = new Set([...question.phrases, ...aliases.flatMap(a => [...a.phrases]), ...answer.phrases]);
@@ -579,7 +587,7 @@ function getQaIndex(): QaIndex {
     const words = new Set<string>();
     for (const field of [question, ...aliases, tags, category, answer]) for (const word of field.words) words.add(word);
     for (const word of words) appendPosting(postings, word, entryIndex);
-    entries.push({
+    entries.push(reusable??{
       question,
       titleAndAliasNorm: `${question.normalized} ${aliases.map(a => a.normalized).join(' ')}`,
       aliases,
@@ -1905,6 +1913,8 @@ export function deduplicateSearchHits(hits: readonly SearchHitVi[]): SearchHitVi
 
 // Version-bound cache of public knowledge results only. Hashed query keys avoid
 // retaining raw query text. Same search functions and ranking on a cache miss.
+let hitsCount=0, misses=0;
+export function cacheStats() { return { hits:hitsCount, misses, entries:resultCache.size }; }
 const resultCache=new Map<string,{time:number;hits:SearchHitVi[]}>();
 let resultCacheVersion:ReturnType<typeof getQuestionAnswers>|undefined;
 function cachedSearch(key:string,compute:()=>SearchHitVi[]):SearchHitVi[]{
@@ -1912,7 +1922,8 @@ function cachedSearch(key:string,compute:()=>SearchHitVi[]):SearchHitVi[]{
  if(resultCacheVersion!==version){resultCache.clear();resultCacheVersion=version;}
  const hashed=createHash('sha256').update(key).digest('hex');
  const found=resultCache.get(hashed),now=Date.now();
- if(found&&now-found.time<120000){resultCache.delete(hashed);resultCache.set(hashed,found);return found.hits.map(h=>({...h}));}
+ if(found&&now-found.time<120000){hitsCount++;resultCache.delete(hashed);resultCache.set(hashed,found);return found.hits.map(h=>({...h}));}
+ misses++;
  const hits=compute();
  resultCache.delete(hashed);
  resultCache.set(hashed,{time:now,hits:hits.map(h=>({...h}))});
@@ -1921,9 +1932,16 @@ function cachedSearch(key:string,compute:()=>SearchHitVi[]):SearchHitVi[]{
 }
 export function searchKnowledgeScopes(query:string,scopes:readonly KnowledgeScopeVi[],limit:number,split=true):SearchHitVi[]{
  if(isOutOfDomainCodeOrInjectionProbe(query))return [];
- const clean=stripParentheticalNegation(stripConversationalPreamble(query));
+ const literal=getQaIndex().exact.has(qaField(query).normalized);
+ const clean=literal?query:stripParentheticalNegation(stripConversationalPreamble(query));
+ const exact=literal||getQaIndex().exact.has(qaField(clean).normalized);
+ const focused = !exact && scopes.some(s=>s==='qa_bank'||s==='lifecycle'||s==='troubleshooting') ? reviewedRule(normalizeVi(clean)) : undefined;
+ if (focused && (scopes.includes('qa_bank') || focused.review?.target || (scopes.includes('troubleshooting') && /^(?:stock|fund)\./.test(focused.referenceId)))) return [focused];
  if(!split)return searchKnowledgeScopesInternal(clean,scopes,limit,split);
- return cachedSearch(JSON.stringify(['knowledge',clean,scopes,limit]),()=>searchKnowledgeScopesInternal(clean,scopes,limit,true));
+ return cachedSearch(JSON.stringify(['knowledge',clean,scopes,limit]),()=>{
+   const hits=searchKnowledgeScopesInternal(clean,scopes,limit,true);
+   return exact?hits:hits.filter(h=>compatibleTopic(normalizeVi(clean),normalizeVi(h.titleVi+' '+h.categoryVi)));
+ });
 }
 
 /** Selected permissions and business rules already have a safe complete detail record.
@@ -2384,5 +2402,15 @@ function searchVietnameseLogicInternal(
 }
 
 export function searchVietnameseLogic(query:string,scope:SearchScopeVi='all',limit=15):SearchHitVi[]{
- return cachedSearch(JSON.stringify(['all',query,scope,limit]),()=>searchVietnameseLogicInternal(query,scope,limit));
+ const literal=getQaIndex().exact.has(qaField(query).normalized);
+ const clean=literal?query:stripParentheticalNegation(stripConversationalPreamble(query));
+ const exact=literal||getQaIndex().exact.has(qaField(clean).normalized);
+ if (exact && scope==='all' && limit===1 && !isOutOfDomainCodeOrInjectionProbe(query)) return searchQaIndex(clean).slice(0,1);
+ const norm=normalizeVi(clean);
+ const focused=!exact && scope==='all'?reviewedRule(norm):undefined;
+ if(focused)return [focused];
+ return cachedSearch(JSON.stringify(['all',clean,scope,limit]),()=>{
+   const hits=searchVietnameseLogicInternal(clean,scope,limit);
+   return exact?hits:hits.filter(h=>compatibleTopic(norm,normalizeVi(h.titleVi+' '+h.categoryVi)));
+ });
 }

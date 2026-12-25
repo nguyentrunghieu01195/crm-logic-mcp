@@ -63,28 +63,71 @@ function invalidateKnowledgeCaches(): void {
   playbookSections = undefined;
 }
 
-export function clearKnowledgeCache(): void {
+// Prepare a complete candidate before replacing any live cache. A rejected
+// generation leaves the last good snapshot (including already parsed QA) intact.
+function stageKnowledge(root: string) {
+  const json=new Map<string,unknown>(), text=new Map<string,string>();
+  function collect(dir:string) {
+    for(const file of fs.readdirSync(dir,{withFileTypes:true})){
+      const name=path.join(dir,file.name);
+      if(file.isSymbolicLink())throw Error('Unexpected knowledge link');
+      if(file.isDirectory())collect(name);
+      else if(file.name.endsWith('.json'))json.set(name,JSON.parse(fs.readFileSync(name,'utf8')));
+      else if(file.name.endsWith('.md'))text.set(name,fs.readFileSync(name,'utf8'));
+    }
+  }
+  collect(root);
+  const manifest=json.get(path.join(root,'manifest.json')) as VietnameseManifest;
+  const rows=json.get(path.join(root,'qa/qa-bank.json')) as QuestionAnswerVi[];
+  if(!manifest || !Array.isArray(rows) || !rows.length || (manifest.stats && rows.length!==manifest.stats.qaCount))throw Error('Incomplete knowledge');
+  if(manifest.stats){
+    for(const key of ['modules.json','permissions/index.json','rules/index.json','lifecycles/index.json','troubleshooting/errors.json','features/screens.json']){
+      if(!Array.isArray(json.get(path.join(root,key)))) throw Error('Incomplete catalog');
+    }
+  }
+  const ids=new Set<string>(), phrases=new Set<string>();
+  for(const row of rows){
+    const aliases=row.alternativeQuestionsVi;
+    if(!row.id||ids.has(row.id)||!row.answerVi?.trim()||!row.moduleNameVi?.trim()||!Array.isArray(row.tags)||
+       (aliases!==undefined&&(!Array.isArray(aliases)||aliases.length<2||aliases.length>3)))throw Error('Invalid QA');
+    ids.add(row.id);
+    for(const question of [row.questionVi,...aliases??[]]){
+      const key=question.normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+      if(!key||phrases.has(key))throw Error('Duplicate question or conflicting answer');
+      phrases.add(key);
+    }
+  }
+  return {json,text};
+}
+
+function refreshSnapshot(force: boolean): void {
+  const root=resolveViKnowledgeRoot();
+  const stat=fs.statSync(path.join(root,'manifest.json'));
+  const version=[stat.ino,stat.mtimeMs,stat.ctimeMs,stat.size].join(':');
+  if (!force && version===lastManifestVersion)return;
+  const staged=stageKnowledge(root);
   invalidateKnowledgeCaches();
-  lastManifestVersion = undefined;
-  lastFreshnessCheckMs = 0;
+  for(const [key,value] of staged.json)jsonCache.set(key,value);
+  for(const [key,value] of staged.text)textCache.set(key,value);
+  lastManifestVersion=version;
+}
+
+export function clearKnowledgeCache(): void {
+  refreshSnapshot(true);
+  lastFreshnessCheckMs=Date.now();
 }
 
 function ensureFreshCache(): void {
-  const now = Date.now();
-  if (now - lastFreshnessCheckMs < 3000) {
-    return;
-  }
-  lastFreshnessCheckMs = now;
-  const manifestPath = path.join(resolveViKnowledgeRoot(), 'manifest.json');
-  try {
-    const stat = fs.statSync(manifestPath);
-    const version = [stat.ino, stat.mtimeMs, stat.ctimeMs, stat.size].join(':');
-    if (lastManifestVersion !== undefined && lastManifestVersion !== version) {
-      invalidateKnowledgeCaches();
+  const now=Date.now();
+  if(now-lastFreshnessCheckMs<3000)return;
+  lastFreshnessCheckMs=now;
+  try { refreshSnapshot(false); }
+  catch {
+    if(!lastManifestVersion) {
+      lastFreshnessCheckMs=0;
+      throw Error('No valid knowledge snapshot');
     }
-    lastManifestVersion = version;
-  } catch {
-    // Ignore when manifest is absent
+    console.warn('Rejected new knowledge generation. Keeping previous snapshot.');
   }
 }
 
@@ -107,7 +150,7 @@ function readJsonCached<T>(relativePath: string, fallback: T): T {
   if (jsonCache.has(fullPath)) {
     return jsonCache.get(fullPath) as T;
   }
-  if (!fs.existsSync(fullPath)) {
+  if (lastManifestVersion || !fs.existsSync(fullPath)) {
     return fallback;
   }
   const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8')) as T;
@@ -124,7 +167,7 @@ function readTextCached(relativePath: string): string | null {
   if (textCache.has(fullPath)) {
     return textCache.get(fullPath) ?? null;
   }
-  if (!fs.existsSync(fullPath)) {
+  if (lastManifestVersion || !fs.existsSync(fullPath)) {
     return null;
   }
   const content = fs.readFileSync(fullPath, 'utf-8');
@@ -133,6 +176,11 @@ function readTextCached(relativePath: string): string | null {
 }
 
 export function getManifest(): VietnameseManifest | null {
+  // The Vercel health function deliberately ships only the manifest.
+  if(!lastManifestVersion && !fs.existsSync(path.join(resolveViKnowledgeRoot(),'qa/qa-bank.json'))){
+    try {return JSON.parse(fs.readFileSync(path.join(resolveViKnowledgeRoot(),'manifest.json'),'utf8')) as VietnameseManifest;}
+    catch {return null;}
+  }
   return readJsonCached<VietnameseManifest | null>('manifest.json', null);
 }
 
@@ -307,10 +355,10 @@ export function getPlaybookSections(): PlaybookSectionVi[] {
   ensureFreshCache();
   if (playbookSections) return playbookSections;
   const root = path.join(resolveViKnowledgeRoot(), 'playbooks');
-  if (!fs.existsSync(root)) return [];
   const result: PlaybookSectionVi[] = [];
-  for (const entry of fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isFile() || !/^[a-z0-9-]+\.md$/.test(entry.name)) continue;
+  for (const file of [...textCache.keys()].filter(k=>path.dirname(k)===root).sort((a,b)=>a.localeCompare(b))) {
+    const entry={name:path.basename(file)};
+    if (!/^[a-z0-9-]+\.md$/.test(entry.name)) continue;
     const markdown = readTextCached('playbooks/' + entry.name);
     if (!markdown) continue;
     const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim();
