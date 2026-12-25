@@ -574,5 +574,13 @@
     "exceptionsVi": "Không tự động hủy phiếu thu đã thu trong Quỹ tiền và không tự hủy hóa đơn điện tử đã phát hành; đơn Đã hủy có thể khôi phục về Chờ duyệt.",
     "scopeVi": "Phân hệ Đơn hàng bán, Kho hàng, Quỹ tiền, Công nợ, Giao vận GHN và Hóa đơn điện tử.",
     "answerDigest": "9f07d072d23077fb9abce3ea678d141e970297dba665d74a318428227bf9a7f1"
+  },
+  {
+    "id": "vi-10082",
+    "conditionsVi": "Áp dụng khi bật phân hệ Dữ liệu nhạy cảm Khách hàng/Đơn hàng và đánh dấu trường nhạy cảm; phân tách rõ kênh đăng nhập người dùng (Web/Mobile/Excel/Tổng đài/AutoFly AI) với kênh không có ngữ cảnh người dùng (OpenAPI/Public API và Automation nền).",
+    "formulaVi": "Web/Mobile nội bộ & Xuất Excel toàn bộ trường & Đơn hàng & Tổng đài (có gắn KH) & AutoFly AI → CÓ che theo quyền người dùng (giữ 3 ký tự cuối). OpenAPI/Public API (X-API-KEY) & Automation nền & đẩy vận đơn sang hãng vận chuyển → KHÔNG che theo người dùng.",
+    "exceptionsVi": "Cuộc gọi tổng đài chưa gắn khách hàng không che; SĐT/Email khách hàng trên Đơn hàng kiểm tra theo quyền nhạy cảm Khách hàng chứ không phải quyền nhạy cảm Đơn hàng.",
+    "scopeVi": "Phân hệ Khách hàng, Liên hệ, Đơn hàng bán, Xuất Excel, OpenAPI/Public API, Mobile, Tổng đài, Giao vận và Automation.",
+    "answerDigest": "1237e1da7f8910168c93b8977605207f2fac61f725a8951a8858747843cf30b7"
   }
 ]

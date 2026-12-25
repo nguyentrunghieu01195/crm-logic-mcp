@@ -1,29 +1,29 @@
 {
-  "version": "8.0.0",
-  "generatedAt": "2026-12-25T05:00:30.986Z",
+  "version": "9.0.0",
+  "generatedAt": "2026-12-25T08:17:09.160Z",
   "sourceProvenance": {
     "backendCommitShort": "b298a6c85a",
     "frontendCommitShort": "3196ce825",
-    "evidenceDigestShort": "e6bbf022ba23",
-    "verifiedAnchorFilesCount": 120,
-    "syncedAt": "2026-12-25T04:58:07.763Z"
+    "evidenceDigestShort": "be7960164896",
+    "verifiedAnchorFilesCount": 124,
+    "syncedAt": "2026-12-25T07:53:29.640Z"
   },
   "performanceSnapshot": {
-    "coldStartMs": 3213.7,
-    "warmP50Ms": 0.005,
-    "warmP95Ms": 120.597,
-    "warmP99Ms": 164.11,
-    "uncachedP50Ms": 88.061,
-    "uncachedP95Ms": 216,
-    "uncachedP99Ms": 383.307,
-    "throughputQps": 61.47,
-    "concurrent50Ms": 0.35,
+    "coldStartMs": 3014.46,
+    "warmP50Ms": 0.188,
+    "warmP95Ms": 115.592,
+    "warmP99Ms": 159.792,
+    "uncachedP50Ms": 85.565,
+    "uncachedP95Ms": 206.165,
+    "uncachedP99Ms": 360.379,
+    "throughputQps": 58.91,
+    "concurrent50Ms": 8.03,
     "concurrent50Errors": 0,
     "stressTestsPassed": "5/5 PASS (0 lỗi)",
-    "knowledgeBundleSizeMb": 7.94
+    "knowledgeBundleSizeMb": 7.95
   },
   "regressionSummary": {
-    "permanentRegression": "135/135 PASS (bao gồm v8.0 Global Relevance Guard, Google Sheets v1/v2, Module Guide, Conditional Lifecycle & 30/30 dual-tool)",
+    "permanentRegression": "145/145 PASS (bao gồm v9.0 Global Relevance Guard 2.0, Status Resolver 2.0, Completeness Validator, API Security, Module Scope Isolation & Adaptive Multi-Intent)",
     "formulaTests": "37/37 PASS",
     "financialPropertyTests": "15/15 PASS (+ 500 trials + PHP 8 Oracle)",
     "mcpSecurityTests": "11/11 PASS",
@@ -35,8 +35,8 @@
   },
   "knowledgeSnapshot": {
     "modulesCount": 52,
-    "qaCount": 6128,
-    "reviewedAnswerEvidenceCount": 74,
+    "qaCount": 6129,
+    "reviewedAnswerEvidenceCount": 75,
     "permissionRulesCount": 857,
     "validationRulesCount": 271,
     "calculationRulesCount": 37,
@@ -45,7 +45,7 @@
     "settingsCount": 54,
     "troubleshootingCount": 192,
     "playbooksCount": 141,
-    "verifiedSourceAnchorsCount": 120,
+    "verifiedSourceAnchorsCount": 124,
     "verifiedFieldGroupsCount": 28,
     "exactDuplicatesCount": 0,
     "trueContradictionsCount": 0
@@ -57,11 +57,11 @@
     "splitLeakageGroups": 0,
     "exactQaCopies": 0,
     "precisionAt1": 98.11,
-    "truePrecisionAt5": 94.29,
+    "truePrecisionAt5": 94.34,
     "recallAt5": 99.29,
     "recallAt10": 99.29,
     "mrr": 0.987,
-    "ndcgAt10": 0.9837,
+    "ndcgAt10": 0.9838,
     "duplicateResultRate": 0.24,
     "contradictionRate": 0,
     "intentAccuracy": 83.02,
@@ -74,13 +74,13 @@
     "regressionPassRate": 100,
     "crossToolConsistencyRate": 100,
     "adversarialPassRate": 100,
-    "p50LatencyMs": 88.061,
-    "p95LatencyMs": 216,
-    "p99LatencyMs": 383.307,
-    "avgResponseBytes": 2015
+    "p50LatencyMs": 85.565,
+    "p95LatencyMs": 206.165,
+    "p99LatencyMs": 360.379,
+    "avgResponseBytes": 2067
   },
   "weightedScore100": {
-    "totalScore": 97.46,
+    "totalScore": 97.47,
     "breakdown": [
       {
         "criterionVi": "Độ chính xác nghiệp vụ",
@@ -91,8 +91,8 @@
       {
         "criterionVi": "Chất lượng truy xuất",
         "maxPoints": 15,
-        "earnedPoints": 14.62,
-        "basisVi": "Holdout P@1=98.11%, TRUE P@5=94.29%, R@10=99.29%, MRR=0.987, NDCG@10=0.9837"
+        "earnedPoints": 14.63,
+        "basisVi": "Holdout P@1=98.11%, TRUE P@5=94.34%, R@10=99.29%, MRR=0.987, NDCG@10=0.9838"
       },
       {
         "criterionVi": "Độ đầy đủ câu trả lời",
@@ -104,7 +104,7 @@
         "criterionVi": "Bằng chứng và truy vết",
         "maxPoints": 15,
         "earnedPoints": 14.48,
-        "basisVi": "Evidence Acc=100%, 120 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
+        "basisVi": "Evidence Acc=100%, 124 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
       },
       {
         "criterionVi": "Tính nhất quán dữ liệu",
@@ -134,7 +134,7 @@
         "criterionVi": "Hiệu năng và ổn định",
         "maxPoints": 5,
         "earnedPoints": 4.95,
-        "basisVi": "P50=88.061ms, P95=216ms, song song 0 lỗi"
+        "basisVi": "P50=85.565ms, P95=206.165ms, song song 0 lỗi"
       },
       {
         "criterionVi": "Nhận diện giới hạn kiến thức",
@@ -154,8 +154,8 @@
       },
       {
         "dimensionVi": "Hỏi đáp nghiệp vụ chuẩn",
-        "coveredCount": 6128,
-        "noteVi": "74 mục có chú thích điều kiện kiểm chứng SHA-256"
+        "coveredCount": 6129,
+        "noteVi": "75 mục có chú thích điều kiện kiểm chứng SHA-256"
       },
       {
         "dimensionVi": "Quy tắc phân quyền",
@@ -190,16 +190,16 @@
     ]
   },
   "freshness": {
-    "lastSyncedAt": "2026-12-25T04:55:54.161Z",
+    "lastSyncedAt": "2026-12-25T07:53:29.640Z",
     "incrementalSyncStatusVi": "Đã kích hoạt bộ phát hiện thay đổi gia tăng tự động khoanh vùng phân hệ và quy tắc bị ảnh hưởng.",
     "outdatedRulesCount": 0,
     "searchIndexStatusVi": "Sẵn sàng (chỉ mục hợp nhất 24 MCP Tools, khử trùng ngữ nghĩa, phân loại 8 lớp gồm MCP_QUALITY_META).",
-    "regressionStatusVi": "PASS 100% (135/135 permanent regression + 30/30 hồi quy bắt buộc dual-tool + 37 công thức + 15 bất biến tài chính + 24 đối kháng + 24/24 nhất quán chéo)."
+    "regressionStatusVi": "PASS 100% (145/145 permanent regression + 30/30 hồi quy bắt buộc dual-tool + 37 công thức + 15 bất biến tài chính + 24 đối kháng + 24/24 nhất quán chéo)."
   },
   "knowledgeGaps": {
-    "totalScanned": 16,
+    "totalScanned": 17,
     "trueKnowledgeGaps": 5,
-    "retrievalRankingErrors": 11,
+    "retrievalRankingErrors": 12,
     "topClusters": [
       {
         "moduleVi": "dms_org_system",
@@ -226,6 +226,14 @@
         "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
       },
       {
+        "moduleVi": "fund",
+        "gapType": "RETRIEVAL_RANKING_ERROR",
+        "count": 3,
+        "severity": "high",
+        "priorityScore": 150,
+        "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
+      },
+      {
         "moduleVi": "quote_contract",
         "gapType": "RETRIEVAL_RANKING_ERROR",
         "count": 2,
@@ -240,14 +248,6 @@
         "severity": "high",
         "priorityScore": 80,
         "recommendedActionVi": "Đối chiếu trực tiếp source code BE/FE cho phân hệ này để bổ sung Canonical Rule + answer-evidence.json (không tự suy diễn)."
-      },
-      {
-        "moduleVi": "fund",
-        "gapType": "RETRIEVAL_RANKING_ERROR",
-        "count": 2,
-        "severity": "medium",
-        "priorityScore": 80,
-        "recommendedActionVi": "Kiểm tra từ đồng nghĩa / ngưỡng chấm điểm / kiểm thử điều kiện tìm kiếm (dữ liệu đã có trong kho)."
       },
       {
         "moduleVi": "fund",
@@ -351,7 +351,7 @@
       "pass": 148,
       "passRate": 98.67,
       "recallAt10": 100,
-      "truePrecisionAt5": 95.61
+      "truePrecisionAt5": 95.74
     },
     "out_of_domain": {
       "total": 150,

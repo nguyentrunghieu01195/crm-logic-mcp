@@ -102,6 +102,7 @@ const BUSINESS_EN_VI_ALIASES = [
     [/\bauto\s?fly\b/g, 'autofly'],
     [/\bkiot\s+viet\b/g, 'kiotviet'],
     [/\bgg\s+sheets?\b/g, 'google sheet'],
+    [/\bgoogle\s+spreadsheets?\b/g, 'google sheet'],
     [/\bsdt\b/g, 'so dien thoai'],
     [/\bmst\b/g, 'ma so thue'],
     [/\bcskh\b/g, 'cham soc khach hang'],
@@ -438,17 +439,39 @@ export function expandBusinessAliases(normalized) {
     }
     return expanded.replace(/\s+/g, ' ').trim();
 }
+const CONVERSATIONAL_PREAMBLE_RE = /^(?:trên\s+getfly(?:\s+crm)?(?:\s+v6)?|khách(?:\s+hàng)?\s+hỏi|kiểm\s+tra\s+(?:quy\s+tắc\s+)?nghiệp\s+vụ|giải\s+đáp\s+(?:giúp\s+)?(?:trường\s+hợp\s+sau|câu\s+hỏi(?:\s+sau)?|tình\s+huống(?:\s+sau)?)|trong\s+vận\s+hành\s+thực\s+tế|cho\s+(?:tôi|mình|em)\s+(?:xác\s+nhận(?:\s+lại)?|hỏi(?:\s+lại)?)|cskh\s+(?:cần\s+)?trả\s+lời(?:\s+câu\s+hỏi)?|hỏi\s+nghiệp\s+vụ(?:\s+getfly(?:\s+crm)?)?|theo\s+logic\s+hệ\s+thống(?:\s+hiện\s+tại)?|tình\s+huống\s+thực\s+tế)\s*[:,-]+\s*/iu;
+const PARENTHETICAL_NEGATION_RE = /\(\s*(?:không\s+phải|khong\s+phai|không\s+tính|khong\s+tinh|không\s+bao\s+gồm|khong\s+bao\s+gom|ngoại\s+trừ|ngoai\s+tru|trừ)\b[^)]{1,80}\)/giu;
+/**
+ * Strips leading conversational CSKH/customer wrappers (e.g. "CSKH cần trả lời câu hỏi:",
+ * "Khách hỏi:", "Kiểm tra quy tắc nghiệp vụ:") so wrapper words never hijack module routing
+ * or dilute lexical coverage. Preserves original text if remaining core would be too short.
+ */
+export function stripConversationalPreamble(raw) {
+    const nfc = raw.normalize('NFC').trim();
+    const stripped = nfc.replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
+    return stripped.length >= 6 ? stripped : nfc;
+}
+/**
+ * Strips explicit parenthetical contrastive exclusions (e.g. "(không phải phiếu kho)",
+ * "(không tính chiết khấu KiotViet)") before routing & candidate matching so negated
+ * distractors never trigger foreign module routing.
+ */
+export function stripParentheticalNegation(raw) {
+    const stripped = raw.replace(PARENTHETICAL_NEGATION_RE, ' ').replace(/\s+/g, ' ').trim();
+    return stripped.length >= 6 ? stripped : raw;
+}
 export function normalizeBusinessQuery(raw) {
     const nfc = raw.normalize('NFC').trim();
-    const diacriticLower = nfc.toLowerCase().replace(/\s+/g, ' ');
-    const hasDiacritics = VIETNAMESE_DIACRITIC_RE.test(nfc);
-    const normalized = stripViDiacritics(nfc);
+    const core = stripParentheticalNegation(stripConversationalPreamble(nfc));
+    const diacriticLower = core.toLowerCase().replace(/\s+/g, ' ');
+    const hasDiacritics = VIETNAMESE_DIACRITIC_RE.test(core);
+    const normalized = stripViDiacritics(core);
     const expanded = expandBusinessAliases(normalized);
     const negations = NEGATION_PATTERNS.filter((p) => p.re.test(normalized)).map((p) => p.label);
     const conditions = CONDITION_PATTERNS.filter((p) => p.re.test(normalized)).map((p) => p.label);
     return {
         raw,
-        nfc,
+        nfc: core,
         diacriticLower,
         hasDiacritics,
         normalized,
@@ -683,7 +706,7 @@ const EXCLUSIVE_THIRD_PARTY_BRANDS = [
     /\bkiotvietsalon\b/,
     /\bkiotviet\b/,
     /\bgoogle\s+sheets?\b|\bbang tinh google\b/,
-    /\bgoogle\s+calendar\b|\blich\s+google\b/,
+    /\bgoogle\s+calendar\b/,
     /\bshopee\b/,
     /\blala\s?move\b/,
     /\bhtsoft\b/,
@@ -707,13 +730,16 @@ const GENERIC_INTEGRATION_QUERY_RE = /\b(?:tich hop|ket noi ben ngoai|phan mem b
  * Shopee, Lalamove, MISA) from polluting Top results when the user asked about core CRM.
  */
 export function isUnrequestedThirdPartyHit(rawQuery, titleVi, categoryVi) {
-    const qNorm = stripViDiacritics(rawQuery);
+    const qNorm = expandBusinessAliases(stripViDiacritics(rawQuery));
     if (GENERIC_INTEGRATION_QUERY_RE.test(qNorm))
         return false;
     const cleanCategory = categoryVi.replace(/•\s*(?:Tự động hóa|Phân quyền|Trạng thái|Xử lý lỗi|Công thức tính|Cài đặt|Nguồn tạo|Phân biệt khái niệm)\s*$/i, '');
+    const titleNorm = stripViDiacritics(titleVi);
     const hitNorm = stripViDiacritics(`${titleVi} ${cleanCategory}`);
     for (const brandRe of EXCLUSIVE_THIRD_PARTY_BRANDS) {
-        if (brandRe.test(hitNorm) && !brandRe.test(qNorm)) {
+        // Only reject if the brand appears in the title itself (or in a single-brand category, not a multi-brand list)
+        const brandInHit = brandRe.test(titleNorm) || (cleanCategory.split(',').length <= 2 && brandRe.test(hitNorm));
+        if (brandInHit && !brandRe.test(qNorm)) {
             return true;
         }
     }

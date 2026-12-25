@@ -1,9 +1,8 @@
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
- * @description Standardized 9-class Answer Status specification for all MCP Logic tools.
- *              Strictly distinguishes OUT_OF_DOMAIN vs KNOWLEDGE_GAP vs INSUFFICIENT_EVIDENCE
- *              vs PARTIAL_ANSWER vs AMBIGUOUS_QUERY vs CONFLICTING_EVIDENCE while staying
- *              100% backward-compatible with existing MCP clients.
+ * @description Answer Status Resolver 2.0 (Section 4).
+ *              Guarantees ONE single, consistent authoritative AnswerStatus per response
+ *              across ALL MCP tools (preventing OUT_OF_DOMAIN + KNOWLEDGE_GAP contradictions).
  */
 const STATUS_DESCRIPTIONS = {
     ANSWER_FOUND: {
@@ -12,7 +11,7 @@ const STATUS_DESCRIPTIONS = {
     },
     PARTIAL_ANSWER: {
         labelVi: 'Trả lời được một phần hoặc truy xuất bổ sung liên nguồn',
-        guidanceVi: 'Hệ thống chỉ xác minh được một phần câu hỏi hoặc truy xuất từ nguồn bổ sung cùng phân hệ; cần đối chiếu thêm điều kiện còn thiếu trước khi kết luận toàn bộ.',
+        guidanceVi: 'Hệ thống chỉ xác minh được một phần yêu cầu trong câu hỏi; cần đối chiếu thêm phần chưa xác minh trước khi kết luận toàn bộ.',
     },
     KNOWLEDGE_GAP: {
         labelVi: 'Thuộc phạm vi Getfly CRM nhưng kho kiến thức chưa có dữ liệu xác minh',
@@ -20,7 +19,7 @@ const STATUS_DESCRIPTIONS = {
     },
     OUT_OF_DOMAIN: {
         labelVi: 'Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6',
-        guidanceVi: 'Nội dung hỏi không thuộc nghiệp vụ phần mềm Getfly CRM v6; hệ thống từ chối trả về quy tắc không liên quan.',
+        guidanceVi: 'Ý định chính của câu hỏi không thuộc nghiệp vụ phần mềm Getfly CRM v6; hệ thống từ chối trả về quy tắc không liên quan.',
     },
     AMBIGUOUS_QUERY: {
         labelVi: 'Câu hỏi mơ hồ, cần làm rõ phạm vi hoặc đối tượng nghiệp vụ',
@@ -32,7 +31,7 @@ const STATUS_DESCRIPTIONS = {
     },
     INSUFFICIENT_EVIDENCE: {
         labelVi: 'Có mục liên quan gián tiếp nhưng chưa đủ bằng chứng để kết luận trực tiếp',
-        guidanceVi: 'Các kết quả tìm được chỉ cung cấp ngữ cảnh tham khảo, chưa đủ căn cứ khẳng định trực tiếp cho điều kiện trong câu hỏi.',
+        guidanceVi: 'Các kết quả tìm được chỉ cung cấp ngữ cảnh tham khảo hoặc thuộc kênh khác, chưa đủ căn cứ khẳng định trực tiếp cho câu hỏi.',
     },
     INVALID_QUERY: {
         labelVi: 'Truy vấn không hợp lệ hoặc quá ngắn',
@@ -55,4 +54,30 @@ export function formatAnswerStatusLine(status, extraNoteVi) {
     const info = STATUS_DESCRIPTIONS[status];
     const suffix = extraNoteVi ? ` ${extraNoteVi}` : '';
     return `> **Trạng thái trả lời**: \`${status}\` — ${info.labelVi}.${suffix}`;
+}
+/**
+ * Sanitizes any abstention/body text so it NEVER contains a second conflicting
+ * AnswerStatus token (e.g., never emits KNOWLEDGE_GAP inside an OUT_OF_DOMAIN response).
+ */
+export function enforceSingleStatusText(authoritativeStatus, bodyText) {
+    const allStatuses = [
+        'ANSWER_FOUND',
+        'PARTIAL_ANSWER',
+        'KNOWLEDGE_GAP',
+        'OUT_OF_DOMAIN',
+        'AMBIGUOUS_QUERY',
+        'CONFLICTING_EVIDENCE',
+        'INSUFFICIENT_EVIDENCE',
+        'INVALID_QUERY',
+        'SYSTEM_ERROR',
+    ];
+    let out = bodyText;
+    for (const other of allStatuses) {
+        if (other === authoritativeStatus)
+            continue;
+        // Strip conflicting parenthetical or bold status tags emitted by lower-level helpers
+        out = out.replace(new RegExp(`\\s*\\(\\*\\*${other}\\*\\*\\)`, 'g'), '');
+        out = out.replace(new RegExp(`\\*\\*${other}\\*\\*`, 'g'), `**${authoritativeStatus}**`);
+    }
+    return out;
 }

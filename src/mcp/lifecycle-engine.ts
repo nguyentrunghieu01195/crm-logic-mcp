@@ -35,7 +35,7 @@ export const CONDITIONAL_LIFECYCLE_PROFILES: ReadonlyArray<ConditionalLifecycleP
     moduleNameVi: 'Đơn hàng',
     aliases: ['don hang ban', 'don ban', 'don hang', 'sales order', 'sale order'],
     statesVi: ['Chờ duyệt', 'Đã duyệt', 'Đang giao hàng', 'Đã hoàn thành', 'Đã hủy', 'Đã xuất hết'],
-    versionScopeVi: 'Getfly CRM v6 hiện hành (đối chiếu BE SaleOrderAbilityCalculatorService, SQLSaleOrderRepository, SaleOrderEventStoreSubscriber)',
+    versionScopeVi: 'Getfly CRM v6 hiện hành (đã đối chiếu đầy đủ quy tắc kiểm tra trạng thái, xuất/nhập kho hoàn trả và các tác động liên phân hệ khi hủy/khôi phục đơn hàng bán)',
     transitions: [
       {
         requestedActionVi: 'Hủy đơn hàng bán',
@@ -107,7 +107,7 @@ export const CONDITIONAL_LIFECYCLE_PROFILES: ReadonlyArray<ConditionalLifecycleP
     moduleNameVi: 'Đơn hàng',
     aliases: ['don hang mua', 'don mua', 'purchase order'],
     statesVi: ['Chờ duyệt', 'Đã duyệt', 'Đang giao hàng', 'Đã hoàn thành', 'Đã hủy', 'Đã nhập hết'],
-    versionScopeVi: 'Getfly CRM v6 hiện hành (đối chiếu BE PurchaseOrderAbilityCalculatorService & SQLPurchaseOrderRepository)',
+    versionScopeVi: 'Getfly CRM v6 hiện hành (đã đối chiếu đầy đủ quy tắc kiểm tra trạng thái và nhập/trả kho khi hủy/khôi phục đơn hàng mua)',
     transitions: [
       {
         requestedActionVi: 'Hủy đơn hàng mua',

@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 import { computeModuleBitmask, detectQueryIntent, } from './intent-router.js';
-import { analyzeBusinessQuery, prepareEntityDisambiguationScorer, expandBusinessAliases, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
+import { analyzeBusinessQuery, prepareEntityDisambiguationScorer, expandBusinessAliases, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, stripConversationalPreamble, stripParentheticalNegation, } from './query-pipeline.js';
 import { GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
 import { getAutomations, getBusinessRulesIndex, getBusinessRulesByModule, getChangelogsIndex, getDataFieldGroups, getDiscoverableDocs, getDocContent, getDocsIndex, getPermissionRulesIndex, getPermissionRulesByModule, getScreens, getStatuses, getCreationFlows, getLifecycles, getPlaybookSections, getQuestionAnswers, getSystemSettings, getTroubleshooting, } from './loader.js';
 export const SEARCH_SCOPES_VI = [
@@ -1941,9 +1941,12 @@ function cachedSearch(key, compute) {
     return hits;
 }
 export function searchKnowledgeScopes(query, scopes, limit, split = true) {
+    if (isOutOfDomainCodeOrInjectionProbe(query))
+        return [];
+    const clean = stripParentheticalNegation(stripConversationalPreamble(query));
     if (!split)
-        return searchKnowledgeScopesInternal(query, scopes, limit, split);
-    return cachedSearch(JSON.stringify(['knowledge', query, scopes, limit]), () => searchKnowledgeScopesInternal(query, scopes, limit, true));
+        return searchKnowledgeScopesInternal(clean, scopes, limit, split);
+    return cachedSearch(JSON.stringify(['knowledge', clean, scopes, limit]), () => searchKnowledgeScopesInternal(clean, scopes, limit, true));
 }
 /** Selected permissions and business rules already have a safe complete detail record.
  * Do not make the caller rely on the compact index preview alone. */
@@ -2115,9 +2118,10 @@ function detectQueryIntentBoost(query) {
         return bonus;
     };
 }
-function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
-    if (isOutOfDomainCodeOrInjectionProbe(query))
+function searchVietnameseLogicInternal(rawQuery, scope = 'all', limit = 15) {
+    if (isOutOfDomainCodeOrInjectionProbe(rawQuery))
         return [];
+    const query = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
     const tokens = tokenizeVi(query);
     if (tokens.length === 0 && query.trim().length === 0)
         return [];
@@ -2390,6 +2394,7 @@ function searchVietnameseLogicInternal(query, scope = 'all', limit = 15) {
     });
     const filteredRelevant = relevant
         .filter((h) => !hasSevereDiacriticCollision(query, `${h.titleVi} ${h.categoryVi} ${h.summaryVi.slice(0, 500)}`))
+        .filter((h) => !(h.type !== 'tai_lieu' && h.type !== 'playbook' && isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi)))
         .filter((h) => !(allRoute?.isSingleModule && h.score < 800 && isForeignModuleHit(allRoute, h.titleVi, h.categoryVi)));
     const sortedRaw = filterNamedIntegration(query, filteredRelevant)
         .sort((a, b) => b.score - a.score || a.titleVi.localeCompare(b.titleVi, 'vi') || a.referenceId.localeCompare(b.referenceId));

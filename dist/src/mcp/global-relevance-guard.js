@@ -1,12 +1,41 @@
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
- * @description Global Relevance Guard shared across ALL retrieval MCP tools.
- *              Combines corpus-statistical subject grounding (diacritic-aware IDF & bigram DF)
- *              with post-retrieval substantive token coverage verification — ZERO hardcoded
- *              topic/noun blacklists. Ensures consistent OUT_OF_DOMAIN vs KNOWLEDGE_GAP vs
- *              INSUFFICIENT_EVIDENCE vs PARTIAL_ANSWER vs ANSWER_FOUND resolution.
+ * @description Global Relevance Guard 2.0 (Sections 3, 4 & 5).
+ *              Combines:
+ *              1. Semantic Query Structure Analysis (Primary Action/Object vs Secondary Entity/Instrument)
+ *                 so a secondary CRM entity ("bằng dữ liệu khách hàng", "từ đơn hàng") NEVER overrides
+ *                 an ungrounded/non-CRM primary capability ("dự báo động đất", "điều khiển vệ tinh", ...).
+ *              2. Corpus Statistical Vocabulary Grounding (diacritic-aware IDF & bigram DF — ZERO hardcoded
+ *                 OOD topic blacklists).
+ *              3. Candidate-Level Relevance Validation (drops candidates matching only boilerplate or
+ *                 only secondary entities while missing the primary action/object).
+ *              4. Answer Completeness Validation (prevents ANSWER_FOUND when an explicit channel/field
+ *                 requirement such as API is missing from retrieved evidence).
  */
+import { validateAnswerCompleteness } from './answer-completeness.js';
 import { getCorpusVocabulary, GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
+import { stripConversationalPreamble, stripParentheticalNegation, } from './query-pipeline.js';
+import { analyzeQuerySemantics } from './query-semantics.js';
+/**
+ * Ultra-generic Vietnamese function/meta words that can form high-DF corpus bigrams
+ * (e.g. "thời gian", "dữ liệu", "hệ thống", "kết quả", "thông tin") even inside a
+ * completely non-CRM query. A bigram composed exclusively of these generic words
+ * MUST NOT by itself vouch for CRM domain grounding.
+ */
+const GENERIC_BIGRAM_WORDS = new Set([
+    'thoi', 'gian', 'du', 'lieu', 'thong', 'tin', 'he', 'thong', 'phan', 'mem',
+    'ket', 'qua', 'tinh', 'nang', 'chuc', 'quy', 'trinh', 'cong', 'cu', 'tu', 'dong',
+    'so', 'luong', 'muc', 'do', 'phuong', 'phap', 'dieu', 'kien', 'xu', 'ly', 'ho', 'tro',
+]);
+function isNonGenericStrongBigram(bg, bigramDf) {
+    if ((bigramDf.get(bg) ?? 0) < 15)
+        return false;
+    const parts = bg.split(' ').map((w) => stripDiacriticsSimple(w));
+    if (parts.length === 2 && GENERIC_BIGRAM_WORDS.has(parts[0]) && GENERIC_BIGRAM_WORDS.has(parts[1])) {
+        return false;
+    }
+    return true;
+}
 const FRAMING_PHRASES_DIA = [
     /\b(?:làm\s+sao|tại\s+sao|vì\s+sao|ra\s+sao|như\s+thế\s+nào|thế\s+nào|có\s+thể|có\s+phải|có\s+được|được\s+không|hay\s+không|là\s+gì|tích\s+hợp|tính\s+năng|chức\s+năng|hỗ\s+trợ|hệ\s+thống|phần\s+mềm|ứng\s+dụng|công\s+cụ|hướng\s+dẫn\s+cách|hướng\s+dẫn|quy\s+trình\s+thực\s+hiện|chi\s+tiết\s+từng\s+bước|từng\s+bước|getfly\s+crm\s+v6|getfly\s+crm|getfly|crm)\b/giu,
 ];
@@ -17,7 +46,7 @@ const FRAMING_SINGLE_DIA = new Set([
     'đang', 'phải', 'cần', 'muốn', 'hãy', 'giúp', 'tôi', 'mình', 'em', 'anh', 'chị', 'bạn',
     'tích', 'hợp', 'tính', 'năng', 'chức', 'hỗ', 'trợ', 'hệ', 'thống', 'phần', 'mềm',
     'cách', 'làm', 'dùng', 'chạy', 'dữ', 'liệu', 'thông', 'tin', 'người', 'hiện', 'tại',
-    'hướng', 'dẫn', 'chi', 'tiết', 'từng', 'bước', 'thực',
+    'hướng', 'dẫn', 'chi', 'tiết', 'từng', 'bước', 'thực', 'bằng',
 ]);
 function stripDiacriticsSimple(input) {
     return input
@@ -59,13 +88,13 @@ export function extractSubjectTokens(rawQuery) {
     return { hasDiacritics, subjectTokens, subjectBigrams };
 }
 /**
- * Purely statistical, zero-blacklist assessment of whether an unrouted query
- * (no matched CRM module & no matched CRM entity) refers to an ungrounded/fictional
- * feature outside Getfly CRM v6's corpus vocabulary.
+ * Purely statistical, zero-blacklist assessment of whether a query's PRIMARY CAPABILITY
+ * (with any secondary instrumental CRM data clause stripped!) refers to an ungrounded/non-CRM
+ * capability outside Getfly CRM v6's corpus vocabulary.
  */
 export function assessUngroundedFeatureSubject(rawQuery, normalizedQuery, hasMatchedModuleOrEntity) {
     const vocab = getCorpusVocabulary();
-    if (hasMatchedModuleOrEntity || vocab.exactQaSet.has(normalizedQuery)) {
+    if (vocab.exactQaSet.has(normalizedQuery)) {
         return {
             isUngroundedOutOfDomain: false,
             zeroDfBigramCount: 0,
@@ -75,7 +104,44 @@ export function assessUngroundedFeatureSubject(rawQuery, normalizedQuery, hasMat
             reasonVi: null,
         };
     }
-    const { hasDiacritics, subjectTokens, subjectBigrams } = extractSubjectTokens(rawQuery);
+    const cleanRaw = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
+    const sem = analyzeQuerySemantics(cleanRaw);
+    // CRITICAL v9.0 UPGRADE (Section 3.2):
+    // If the query has a secondary instrumental clause ("bằng dữ liệu khách hàng", "từ dữ liệu đơn hàng", ...)
+    // evaluate the PRIMARY CAPABILITY CLAUSE independently ("dự báo động đất", "điều khiển vệ tinh", ...)
+    // so Secondary Entity NEVER masks an ungrounded Primary Intent!
+    if (sem.secondaryInstrumentClause && sem.primaryCapabilityClause) {
+        const prim = extractSubjectTokens(sem.primaryCapabilityClause);
+        const pWordDf = prim.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
+        const pBigramDf = prim.hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
+        const pOov = prim.subjectTokens.filter((t) => (pWordDf.get(t) ?? 0) === 0);
+        const pZeroBgs = prim.subjectBigrams.filter((bg) => (pBigramDf.get(bg) ?? 0) === 0);
+        const pNonGenericStrongBgs = prim.subjectBigrams.filter((bg) => isNonGenericStrongBigram(bg, pBigramDf));
+        const pZeroRatio = prim.subjectBigrams.length > 0 ? pZeroBgs.length / prim.subjectBigrams.length : 0;
+        if (pNonGenericStrongBgs.length === 0 &&
+            (pOov.length >= 1 || (prim.subjectBigrams.length >= 2 && pZeroBgs.length >= 2 && pZeroRatio >= 0.5))) {
+            return {
+                isUngroundedOutOfDomain: true,
+                zeroDfBigramCount: pZeroBgs.length,
+                ultraRareBigramCount: pZeroBgs.length,
+                totalBigrams: prim.subjectBigrams.length,
+                oovSubjectTokenCount: pOov.length,
+                reasonVi: `Ý định chính ("${sem.primaryCapabilityClause}") không thuộc phạm vi nghiệp vụ Getfly CRM v6 (dù có nhắc tới dữ liệu phụ "${sem.secondaryEntities.join(', ') || sem.secondaryInstrumentClause}")`,
+            };
+        }
+    }
+    // Standard unrouted check when no CRM module/entity matched
+    if (hasMatchedModuleOrEntity) {
+        return {
+            isUngroundedOutOfDomain: false,
+            zeroDfBigramCount: 0,
+            ultraRareBigramCount: 0,
+            totalBigrams: 0,
+            oovSubjectTokenCount: 0,
+            reasonVi: null,
+        };
+    }
+    const { hasDiacritics, subjectTokens, subjectBigrams } = extractSubjectTokens(cleanRaw);
     const wordDf = hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
     const bigramDf = hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
     const oovSubjectTokens = subjectTokens.filter((t) => (wordDf.get(t) ?? 0) === 0);
@@ -83,9 +149,7 @@ export function assessUngroundedFeatureSubject(rawQuery, normalizedQuery, hasMat
     const ultraRareBigrams = subjectBigrams.filter((bg) => (bigramDf.get(bg) ?? 0) <= 3);
     const totalBigrams = subjectBigrams.length;
     const zeroRatio = totalBigrams > 0 ? zeroDfBigrams.length / totalBigrams : 0;
-    const ultraRareRatio = totalBigrams > 0 ? ultraRareBigrams.length / totalBigrams : 0;
-    // Case 1: Multiple OOV substantive subject tokens with no CRM module/entity and no strong CRM bigram
-    const strongBigrams = subjectBigrams.filter((bg) => (bigramDf.get(bg) ?? 0) >= 8).length;
+    const strongBigrams = subjectBigrams.filter((bg) => isNonGenericStrongBigram(bg, bigramDf)).length;
     if (oovSubjectTokens.length >= 2 && strongBigrams === 0) {
         return {
             isUngroundedOutOfDomain: true,
@@ -96,12 +160,12 @@ export function assessUngroundedFeatureSubject(rawQuery, normalizedQuery, hasMat
             reasonVi: 'Đối tượng hoặc tính năng được hỏi không tồn tại trong hệ thống từ vựng nghiệp vụ Getfly CRM v6',
         };
     }
-    // Case 2 (Strict pre-retrieval): Short feature-style query (<= 8 subject tokens) where >= 3 adjacent bigrams
-    //         have DF=0 (>= 70% zero-DF) and 0 strong CRM bigrams — e.g. "điều khiển vệ tinh Sao Hỏa" (4/5 = 80%),
-    //         "lái tàu ngầm hạt nhân" (100%), "biến đổi gen cây trồng" (100%).
-    //         Borderline cases (like "máy dịch chuyển thời gian" 2/4 = 50% or "dịch chuyển tức thời") are handled
-    //         precisely in post-retrieval `applyGlobalRelevanceGuard` using actual candidate coverage + score!
-    if (subjectTokens.length <= 8 && totalBigrams >= 3 && zeroDfBigrams.length >= 3 && zeroRatio >= 0.7 && strongBigrams === 0) {
+    const ultraRareRatio = totalBigrams > 0 ? ultraRareBigrams.length / totalBigrams : 0;
+    if (subjectTokens.length <= 8 &&
+        totalBigrams >= 3 &&
+        strongBigrams === 0 &&
+        ((zeroDfBigrams.length >= 3 && zeroRatio >= 0.65) ||
+            (zeroDfBigrams.length >= 2 && ultraRareBigrams.length >= 3 && ultraRareRatio >= 0.75))) {
         return {
             isUngroundedOutOfDomain: true,
             zeroDfBigramCount: zeroDfBigrams.length,
@@ -126,18 +190,33 @@ function tokenizeDocForGuard(text, preserveDiacritics) {
         : stripDiacriticsSimple(text);
     return new Set(norm.split(/\s+/).filter((w) => w.length >= 2));
 }
+const EMPTY_COMPLETENESS = {
+    requirements: [],
+    verifiedCount: 0,
+    missingRequirements: [],
+    coverageRatio: 0,
+    recommendedStatus: 'OUT_OF_DOMAIN',
+    missingNoteVi: null,
+};
 /**
- * Post-Retrieval Global Relevance Guard applied uniformly across all retrieval tools.
- * Drops spurious boilerplate-only matches (matched only on "Getfly", "CRM", "tích hợp", "thời gian"...)
- * and resolves the exact standardized AnswerStatus.
+ * Post-Retrieval Global Relevance Guard 2.0 applied uniformly across all retrieval tools.
+ * Enforces:
+ * 1. Primary Intent / Primary Action-Object Grounding (even when Secondary CRM Entity is present).
+ * 2. Candidate-Level Substantive Overlap Validation (rejects boilerplate-only & secondary-entity-only hits).
+ * 3. Answer Completeness Validation (downgrades ANSWER_FOUND -> PARTIAL_ANSWER / INSUFFICIENT_EVIDENCE
+ *    whenever an explicit channel/field requirement in the query is unverified in accepted candidates).
  */
 export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
+    const cleanQuery = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
+    const semantics = analyzeQuerySemantics(cleanQuery);
     if (!rawQuery || rawQuery.trim().length < 2) {
         return {
             status: 'INVALID_QUERY',
             accepted: [],
             rejectedCount: candidates.length,
             reasonVi: 'Câu hỏi quá ngắn hoặc không hợp lệ.',
+            semantics,
+            completeness: { ...EMPTY_COMPLETENESS, recommendedStatus: 'INVALID_QUERY' },
         };
     }
     if (ctx.isOutOfScope) {
@@ -146,6 +225,8 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
             accepted: [],
             rejectedCount: candidates.length,
             reasonVi: ctx.domain.reasonVi || 'Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6.',
+            semantics,
+            completeness: EMPTY_COMPLETENESS,
         };
     }
     const vocab = getCorpusVocabulary();
@@ -157,7 +238,54 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
             accepted: [],
             rejectedCount: candidates.length,
             reasonVi: ungrounded.reasonVi ?? 'Câu hỏi nằm ngoài phạm vi nghiệp vụ Getfly CRM v6.',
+            semantics,
+            completeness: EMPTY_COMPLETENESS,
         };
+    }
+    // Secondary-Entity Hijack Guard (handles queries WITH CRM entity + unrelated non-CRM action/object
+    // even WITHOUT "bằng dữ liệu", e.g., "Đơn hàng có thể điều khiển vệ tinh không?" or "Khách hàng dự báo động đất"):
+    // Inspect primaryObject tokens when primaryAction + primaryObject exist and have zero-DF corpus bigrams!
+    let ungroundedPrimaryObjectTokens = [];
+    if (hasMatchedModuleOrEntity && semantics.primaryAction && semantics.primaryObject) {
+        const objSubj = extractSubjectTokens(`${semantics.primaryAction} ${semantics.primaryObject}`);
+        const objWordDf = objSubj.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
+        const objBigramDf = objSubj.hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
+        const objZeroWords = objSubj.subjectTokens.filter((t) => (objWordDf.get(t) ?? 0) === 0);
+        const objZeroBgs = objSubj.subjectBigrams.filter((bg) => (objBigramDf.get(bg) ?? 0) === 0);
+        const objStrongBgs = objSubj.subjectBigrams.filter((bg) => isNonGenericStrongBigram(bg, objBigramDf));
+        if (objSubj.subjectTokens.length <= 7 &&
+            objStrongBgs.length === 0 &&
+            (objZeroWords.length >= 2 ||
+                (objZeroWords.length >= 1 && objZeroBgs.length >= 2) ||
+                (objSubj.subjectBigrams.length >= 2 &&
+                    objZeroBgs.length >= 2 &&
+                    objZeroBgs.length / objSubj.subjectBigrams.length >= 0.6))) {
+            ungroundedPrimaryObjectTokens = objSubj.subjectTokens;
+        }
+    }
+    // Verb-independent OOV-pair guard for completely novel unrelated domains combined with a CRM entity
+    // (e.g. "Bảng lương có hỗ trợ điêu khắc tượng đá không?"): applies to accented Vietnamese queries
+    // (skipping pure-English bilingual EN->VI alias-expanded CRM queries) when >= 2 adjacent OOV tokens exist.
+    if (ungroundedPrimaryObjectTokens.length === 0 && hasMatchedModuleOrEntity) {
+        const allSubj = extractSubjectTokens(rawQuery);
+        const wDf = allSubj.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
+        const oovSubst = allSubj.hasDiacritics
+            ? allSubj.subjectTokens.filter((t) => t.length >= 3 && (wDf.get(t) ?? 0) === 0)
+            : [];
+        if (oovSubst.length >= 2) {
+            let adjacentOovPair = false;
+            for (let i = 0; i + 1 < allSubj.subjectTokens.length; i++) {
+                const a = allSubj.subjectTokens[i];
+                const b = allSubj.subjectTokens[i + 1];
+                if (a.length >= 3 && b.length >= 3 && (wDf.get(a) ?? 0) === 0 && (wDf.get(b) ?? 0) === 0) {
+                    adjacentOovPair = true;
+                    break;
+                }
+            }
+            if (adjacentOovPair) {
+                ungroundedPrimaryObjectTokens = oovSubst;
+            }
+        }
     }
     if (candidates.length === 0) {
         if (ctx.domainScope === 'AMBIGUOUS') {
@@ -166,21 +294,26 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
                 accepted: [],
                 rejectedCount: 0,
                 reasonVi: ctx.domain.disambiguationHintVi ?? ctx.domain.reasonVi,
+                semantics,
+                completeness: { ...EMPTY_COMPLETENESS, recommendedStatus: 'AMBIGUOUS_QUERY' },
             };
         }
+        const emptyStatus = ungroundedPrimaryObjectTokens.length > 0
+            ? 'OUT_OF_DOMAIN'
+            : hasMatchedModuleOrEntity || ctx.domain.hasCrmProductAnchor
+                ? 'KNOWLEDGE_GAP'
+                : 'OUT_OF_DOMAIN';
         return {
-            status: hasMatchedModuleOrEntity || ctx.domain.hasCrmProductAnchor ? 'KNOWLEDGE_GAP' : 'OUT_OF_DOMAIN',
+            status: emptyStatus,
             accepted: [],
             rejectedCount: 0,
-            reasonVi: hasMatchedModuleOrEntity
+            reasonVi: emptyStatus === 'KNOWLEDGE_GAP'
                 ? 'Câu hỏi thuộc phạm vi nghiệp vụ Getfly CRM v6 nhưng kho kiến thức hiện chưa có mục xác minh trực tiếp.'
-                : 'Không tìm thấy đối tượng hoặc phân hệ nghiệp vụ Getfly CRM v6 phù hợp.',
+                : 'Không tìm thấy đối tượng hoặc khả năng nghiệp vụ Getfly CRM v6 phù hợp với ý định chính của câu hỏi.',
+            semantics,
+            completeness: { ...EMPTY_COMPLETENESS, recommendedStatus: emptyStatus },
         };
     }
-    // Post-retrieval substantive subject overlap guard (ONLY runs when NO CRM module/entity matched).
-    // Separates genuine colloquial CRM questions (which match distinguishing tokens in top candidates)
-    // from fictional/ungrounded feature queries ("máy dịch chuyển thời gian", "dịch chuyển tức thời",
-    // "vệ tinh Sao Hỏa") whose candidates only match boilerplate framing words ("Getfly", "tích hợp", "thời gian").
     const { hasDiacritics, subjectTokens, subjectBigrams } = extractSubjectTokens(rawQuery);
     const wordDf = hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
     const bigramDf = hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
@@ -207,12 +340,18 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
     let rejectedCount = 0;
     for (const cand of candidates) {
         const docText = `${cand.titleVi} ${cand.categoryVi} ${cand.summaryVi}`;
+        const docWords = tokenizeDocForGuard(docText, hasDiacritics);
+        const docAsciiWords = tokenizeDocForGuard(docText, false);
+        // Candidate-Level Primary Action/Object Grounding (blocks Secondary-Entity Hijack!)
+        if (ungroundedPrimaryObjectTokens.length > 0) {
+            const objHits = ungroundedPrimaryObjectTokens.filter((t) => hasDiacritics ? docWords.has(t) : docAsciiWords.has(t)).length;
+            const objCov = objHits / ungroundedPrimaryObjectTokens.length;
+            if (objCov < 0.6) {
+                rejectedCount += 1;
+                continue;
+            }
+        }
         if (!hasMatchedModuleOrEntity && (isSuspectUngrounded || distinguishingTokens.length >= 2)) {
-            const docWords = tokenizeDocForGuard(docText, hasDiacritics);
-            const docAsciiWords = tokenizeDocForGuard(docText, false);
-            // For suspect ungrounded short feature queries (like "máy dịch chuyển thời gian" / "dịch chuyển tức thời"),
-            // only reject candidates whose retrieval score is below the exact/high-confidence floor (< 260) AND
-            // fail to match any rare subject bigram or >= 70% of subject tokens!
             if (isSuspectUngrounded && cand.score < 260) {
                 const docNormForBg = hasDiacritics
                     ? docText.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ')
@@ -250,43 +389,44 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
         accepted.push(cand);
     }
     if (accepted.length === 0) {
+        const rejStatus = ungroundedPrimaryObjectTokens.length > 0 || !hasMatchedModuleOrEntity ? 'OUT_OF_DOMAIN' : 'KNOWLEDGE_GAP';
         return {
-            status: hasMatchedModuleOrEntity ? 'KNOWLEDGE_GAP' : 'OUT_OF_DOMAIN',
+            status: rejStatus,
             accepted: [],
             rejectedCount,
-            reasonVi: hasMatchedModuleOrEntity
-                ? 'Các kết quả tìm được không khớp trực tiếp chủ thể câu hỏi; kho kiến thức chưa có đủ bằng chứng xác minh.'
-                : 'Các kết quả chỉ trùng từ khóa chung (như Getfly/CRM/tích hợp/thời gian) nhưng không chứa chủ thể câu hỏi — nằm ngoài phạm vi nghiệp vụ Getfly CRM v6.',
+            reasonVi: rejStatus === 'OUT_OF_DOMAIN'
+                ? 'Ý định và đối tượng hành động chính của câu hỏi không thuộc phạm vi nghiệp vụ Getfly CRM v6; hệ thống đã loại bỏ các kết quả chỉ trùng từ khóa hoặc thực thể phụ.'
+                : 'Các kết quả tìm được không khớp trực tiếp chủ thể câu hỏi; kho kiến thức chưa có đủ bằng chứng xác minh.',
+            semantics,
+            completeness: { ...EMPTY_COMPLETENESS, recommendedStatus: rejStatus },
         };
     }
+    let baseStatus = 'ANSWER_FOUND';
+    let reasonVi = 'Đã tìm thấy kiến thức nghiệp vụ phù hợp và nhất quán với chủ thể câu hỏi.';
     if (ctx.domainScope === 'AMBIGUOUS') {
-        return {
-            status: 'AMBIGUOUS_QUERY',
-            accepted,
-            rejectedCount,
-            reasonVi: ctx.domain.disambiguationHintVi ?? ctx.domain.reasonVi,
-        };
+        baseStatus = 'AMBIGUOUS_QUERY';
+        reasonVi = ctx.domain.disambiguationHintVi ?? ctx.domain.reasonVi;
     }
-    if (accepted.every((c) => Boolean(c.relatedOnly))) {
-        return {
-            status: 'INSUFFICIENT_EVIDENCE',
-            accepted,
-            rejectedCount,
-            reasonVi: 'Chỉ có mục liên quan gián tiếp, chưa đủ bằng chứng trực tiếp để kết luận toàn bộ câu hỏi.',
-        };
+    else if (accepted.every((c) => Boolean(c.relatedOnly))) {
+        baseStatus = 'INSUFFICIENT_EVIDENCE';
+        reasonVi = 'Chỉ có mục liên quan gián tiếp, chưa đủ bằng chứng trực tiếp để kết luận toàn bộ câu hỏi.';
     }
-    if (accepted.some((c) => Boolean(c.relatedOnly))) {
-        return {
-            status: 'PARTIAL_ANSWER',
-            accepted,
-            rejectedCount,
-            reasonVi: 'Đã tìm thấy kiến thức liên quan, trong đó có mục chỉ bao phủ một phần tình huống.',
-        };
+    else if (accepted.some((c) => Boolean(c.relatedOnly))) {
+        baseStatus = 'PARTIAL_ANSWER';
+        reasonVi = 'Đã tìm thấy kiến thức liên quan, trong đó có mục chỉ bao phủ một phần tình huống.';
+    }
+    // Run Answer Completeness Validator (Section 5) on accepted candidates
+    const completeness = validateAnswerCompleteness(semantics, accepted.map((c) => `${c.titleVi} ${c.categoryVi} ${c.summaryVi}`), baseStatus);
+    const finalStatus = completeness.recommendedStatus;
+    if (completeness.missingNoteVi && finalStatus !== baseStatus) {
+        reasonVi = completeness.missingNoteVi;
     }
     return {
-        status: 'ANSWER_FOUND',
+        status: finalStatus,
         accepted,
         rejectedCount,
-        reasonVi: 'Đã tìm thấy kiến thức nghiệp vụ phù hợp và nhất quán với chủ thể câu hỏi.',
+        reasonVi,
+        semantics,
+        completeness,
     };
 }

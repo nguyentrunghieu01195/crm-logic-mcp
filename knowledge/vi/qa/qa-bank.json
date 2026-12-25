@@ -96658,5 +96658,29 @@
       "hóa đơn điện tử",
       "vòng đời"
     ]
+  },
+  {
+    "id": "vi-10082",
+    "moduleNameVi": "Bảo mật thông tin khách hàng",
+    "questionType": "Phân quyền",
+    "questionVi": "API công khai (OpenAPI) và API nội bộ có áp dụng bảo mật dữ liệu nhạy cảm số điện thoại, email khách hàng khi xuất Excel và gọi API không?",
+    "alternativeQuestionsVi": [
+      "API có áp dụng bảo mật số điện thoại khách hàng không?",
+      "Bảo mật số điện thoại khách hàng khi xuất Excel và API hoạt động khác nhau thế nào?",
+      "Ẩn email và số điện thoại khách hàng trên Web, Mobile, Excel, OpenAPI, Tổng đài và Automation khác nhau ra sao?"
+    ],
+    "answerVi": "Cơ chế bảo mật và che số điện thoại, email nhạy cảm của khách hàng trên Getfly CRM v6 hoạt động khác nhau theo từng kênh truy cập (dựa trên 3 yếu tố: bật phân hệ Dữ liệu nhạy cảm, đánh dấu trường nhạy cảm, và quyền xem/sửa dữ liệu nhạy cảm cùng tùy chọn cho phép người phụ trách xem trường nhạy cảm của khách mình phụ trách; quy cách che giữ 3 ký tự cuối và thay phần đầu bằng dấu sao): (1) Giao diện Web và ứng dụng Mobile (API nội bộ đăng nhập theo tài khoản người dùng): ÁP DỤNG che số điện thoại, email trên hồ sơ Khách hàng, danh sách Liên hệ đi kèm và trên Đơn hàng bán (lưu ý: SĐT/Email khách hàng trên Đơn hàng kiểm tra theo quyền dữ liệu nhạy cảm Khách hàng, còn trường nhạy cảm riêng của Đơn hàng kiểm tra theo quyền dữ liệu nhạy cảm Đơn hàng). (2) API công khai / OpenAPI (xác thực bằng khóa API toàn doanh nghiệp, không gắn tài khoản nhân viên cụ thể): KHÔNG áp dụng cơ chế che số điện thoại và email theo từng người dùng; dữ liệu Khách hàng, Liên hệ và Đơn hàng trả qua API công khai ở dạng nguyên bản chưa che và thao tác cập nhật qua API công khai không áp dụng khóa chặn sửa trường nhạy cảm theo từng nhân viên. Do đó khóa API công khai chỉ nên cấp cho hệ thống tích hợp tin cậy. (3) Xuất Excel Khách hàng và Đơn hàng bán: Yêu cầu quyền xuất dữ liệu riêng; dòng Khách hàng chính (cả mẫu xuất thường và xuất toàn bộ trường) và Đơn hàng bán đều áp dụng che SĐT/Email theo quyền dữ liệu nhạy cảm của người xuất. Tuy nhiên ở mẫu xuất toàn bộ trường khách hàng có áp dụng che đồng bộ cả liên hệ phụ, còn một số báo cáo tổng hợp riêng cần kiểm tra đối chiếu thêm theo quyền truy cập báo cáo. (4) Tổng đài, Tích hợp giao vận và Automation: Tổng đài áp dụng che SĐT theo quyền nhạy cảm Khách hàng trên danh sách, popup và xuất Excel cuộc gọi (ngoại lệ cuộc gọi chưa gắn khách hàng thì không che). Các hãng vận chuyển tích hợp (GHN, GHTK, Viettel Post, J&T Express, EMS, AhaMove, Lalamove, Ship60) chủ động lấy SĐT thật phía máy chủ để tạo vận đơn giao hàng. Automation nền tiêu chuẩn chạy theo hệ thống dùng SĐT/Email thật để gửi SMS/Email/ZNS/Webhook; riêng AutoFly AI áp dụng che trường nhạy cảm theo người dùng tương tác.",
+    "tags": [
+      "bảo mật api",
+      "api công khai",
+      "openapi",
+      "số điện thoại",
+      "email",
+      "dữ liệu nhạy cảm",
+      "mobile",
+      "tổng đài",
+      "automation",
+      "autofly"
+    ]
   }
 ]

@@ -17,6 +17,8 @@ import {
   hasSevereDiacriticCollision,
   isForeignModuleHit,
   isUnrequestedThirdPartyHit,
+  stripConversationalPreamble,
+  stripParentheticalNegation,
   type ChannelType,
   type ExtractedBusinessContext,
 } from './query-pipeline.js';
@@ -1918,8 +1920,10 @@ function cachedSearch(key:string,compute:()=>SearchHitVi[]):SearchHitVi[]{
  return hits;
 }
 export function searchKnowledgeScopes(query:string,scopes:readonly KnowledgeScopeVi[],limit:number,split=true):SearchHitVi[]{
- if(!split)return searchKnowledgeScopesInternal(query,scopes,limit,split);
- return cachedSearch(JSON.stringify(['knowledge',query,scopes,limit]),()=>searchKnowledgeScopesInternal(query,scopes,limit,true));
+ if(isOutOfDomainCodeOrInjectionProbe(query))return [];
+ const clean=stripParentheticalNegation(stripConversationalPreamble(query));
+ if(!split)return searchKnowledgeScopesInternal(clean,scopes,limit,split);
+ return cachedSearch(JSON.stringify(['knowledge',clean,scopes,limit]),()=>searchKnowledgeScopesInternal(clean,scopes,limit,true));
 }
 
 /** Selected permissions and business rules already have a safe complete detail record.
@@ -2080,11 +2084,12 @@ function detectQueryIntentBoost(query: string): (hit: SearchHitVi) => number {
 }
 
 function searchVietnameseLogicInternal(
-  query: string,
+  rawQuery: string,
   scope: SearchScopeVi = 'all',
   limit = 15,
 ): SearchHitVi[] {
-  if (isOutOfDomainCodeOrInjectionProbe(query)) return [];
+  if (isOutOfDomainCodeOrInjectionProbe(rawQuery)) return [];
+  const query = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
   const tokens = tokenizeVi(query);
   if (tokens.length === 0 && query.trim().length === 0) return [];
 
@@ -2368,6 +2373,7 @@ function searchVietnameseLogicInternal(
   });
   const filteredRelevant = relevant
     .filter((h) => !hasSevereDiacriticCollision(query, `${h.titleVi} ${h.categoryVi} ${h.summaryVi.slice(0, 500)}`))
+    .filter((h) => !(h.type !== 'tai_lieu' && h.type !== 'playbook' && isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi)))
     .filter((h) => !(allRoute?.isSingleModule && h.score < 800 && isForeignModuleHit(allRoute, h.titleVi, h.categoryVi)));
   const sortedRaw = filterNamedIntegration(query, filteredRelevant)
     .sort((a,b)=>b.score-a.score||a.titleVi.localeCompare(b.titleVi,'vi')||a.referenceId.localeCompare(b.referenceId));

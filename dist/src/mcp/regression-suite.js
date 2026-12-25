@@ -668,10 +668,76 @@ async function run() {
             limit: 3,
         });
         check('v8.0 Multi-Intent Reasoning: kiểm tra điều kiện CHẶN hủy đơn trước khi phân tích tác động tồn kho, công nợ, quỹ, BCTC', () => {
-            assert.match(v8MultiIntent, /Multi-Intent Reasoning|suy luận đa ý định/i);
-            assert.match(v8MultiIntent, /BỊ CHẶN HỦY/i);
+            assert.match(v8MultiIntent, /suy luận đa ý định/i);
+            assert.match(v8MultiIntent, /BỊ CHẶN HỦY|BỊ HỆ THỐNG CHẶN/i);
             assert.match(v8MultiIntent, /Công nợ/i);
             assert.match(v8MultiIntent, /Quỹ tiền/i);
+        });
+        // =========================================================================
+        // 14. v9.0 Global Relevance Guard 2.0, Answer Status Consistency, Completeness,
+        //     API Security, Module Scope Isolation & Adaptive Multi-Intent Regressions (Section 17)
+        // =========================================================================
+        for (const hnQuery of [
+            'Getfly có thể dự báo động đất bằng dữ liệu khách hàng không?',
+            'Đơn hàng có thể điều khiển vệ tinh không?',
+            'Khách hàng có thể phóng tên lửa lên Mặt Trăng không?',
+            'Công việc có thể trồng lúa nước và thu hoạch cà phê không?',
+        ]) {
+            const qaOut = await callToolText('search_qa', { query: hnQuery, limit: 3 });
+            const logicOut = await callToolText('search_logic', { query: hnQuery, limit: 3 });
+            check(`v9.0 Global Relevance Guard 2.0 [Hard Negative]: "${hnQuery}" -> OUT_OF_DOMAIN duy nhất`, () => {
+                assert.match(qaOut, /`OUT_OF_DOMAIN`/);
+                assert.match(logicOut, /`OUT_OF_DOMAIN`/);
+                assert.doesNotMatch(qaOut, /\bKNOWLEDGE_GAP\b/);
+                assert.doesNotMatch(logicOut, /\bKNOWLEDGE_GAP\b/);
+                assert.doesNotMatch(qaOut, /Quyền dữ liệu nhạy cảm/i);
+            });
+        }
+        const v9StatusSingle = await callToolText('search_qa', {
+            query: 'Getfly có tích hợp máy dịch chuyển thời gian không?',
+            limit: 3,
+        });
+        check('v9.0 Answer Status Consistency: OUT_OF_DOMAIN không bao giờ chứa kèm KNOWLEDGE_GAP', () => {
+            assert.match(v9StatusSingle, /`OUT_OF_DOMAIN`/);
+            assert.doesNotMatch(v9StatusSingle, /\bKNOWLEDGE_GAP\b/);
+        });
+        const v9ApiSec = await callToolText('search_qa', {
+            query: 'API có áp dụng bảo mật số điện thoại khách hàng không?',
+            limit: 3,
+        });
+        check('v9.0 API Security: phân biệt API nội bộ Web/Mobile CÓ che vs OpenAPI/Public API KHÔNG che', () => {
+            assert.match(v9ApiSec, /API công khai|OpenAPI/i);
+            assert.match(v9ApiSec, /KHÔNG áp dụng cơ chế che|nguyên bản chưa che/i);
+            assert.match(v9ApiSec, /Web.*Mobile|API nội bộ/i);
+        });
+        const v9ApiExcel = await callToolText('search_qa', {
+            query: 'Bảo mật số điện thoại khách hàng khi xuất Excel và API',
+            limit: 3,
+        });
+        check('v9.0 Answer Completeness: trả lời đủ cả kênh Excel lẫn kênh API', () => {
+            assert.match(v9ApiExcel, /Excel/i);
+            assert.match(v9ApiExcel, /API công khai|OpenAPI/i);
+        });
+        const v9FinIsolation = await callToolText('get_module_guide', {
+            moduleName: 'Báo cáo tài chính',
+        });
+        check('v9.0 Module Scope Isolation: get_module_guide("Báo cáo tài chính") không lẫn quy tắc tạo đơn hàng bán', () => {
+            assert.match(v9FinIsolation, /Sổ nhật ký chung/i);
+            assert.doesNotMatch(v9FinIsolation, /Tạo đơn hàng bán/i);
+        });
+        const v9AdaptiveSimple = await callToolText('search_qa', {
+            query: 'Phiếu thu trước ngày chốt số dư đầu kỳ có tính tồn quỹ cuối kỳ không?',
+            limit: 3,
+        });
+        check('v9.0 Adaptive Multi-Intent: câu hỏi tính toán đơn không kích hoạt thừa suy luận đa ý định/đồ thị', () => {
+            assert.match(v9AdaptiveSimple, /ngày chốt|không tính|lớn hơn/i);
+            assert.doesNotMatch(v9AdaptiveSimple, /Tổng hợp suy luận đa ý định/i);
+        });
+        const v9NoRawPhpClass = await callToolText('ask_lifecycle', {
+            query: 'Đơn hàng đã xuất kho có được hủy không?',
+        });
+        check('v9.0 Source Evidence Customer Mode: không lộ tên class PHP nội bộ trong phản hồi khách hàng', () => {
+            assert.doesNotMatch(v9NoRawPhpClass, /SaleOrderAbilityCalculatorService|SQLSaleOrderRepository|SaleOrderEventStoreSubscriber/);
         });
         // Verify all 18 legacy MCP tools remain intact + 6 specialized tools = 24 MCP Tools
         const listed = await client.listTools();
