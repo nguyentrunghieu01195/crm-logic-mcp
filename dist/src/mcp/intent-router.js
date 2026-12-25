@@ -245,11 +245,11 @@ const MODULE_FAMILIES = [
     {
         id: 'integration_omnichannel',
         queryPatterns: [
-            { re: /\b(?:kiotviet|kiotvietsalon|google sheets?|google spreadsheets?|bang tinh google|dong sheet|google calendar|lich google|tai khoan google|ghn|giao hang nhanh|ghtk|vnpost|viettel post|ahamove|spx|lalamove|ems|nhat tin|van don|giao hang that bai|hoan hang|doi soat don giao hang)\b/, weight: 3.6 },
+            { re: /\b(?:kiotviet|kiotvietsalon|google sheets?|google spreadsheets?|bang tinh google|dong sheet|google calendar|lich google|tai khoan google|google translate|dich tu dong|ghn|giao hang nhanh|ghtk|vnpost|viettel post|ahamove|spx|lalamove|ems|nhat tin|ship60|j t express|jt express|van don|giao van|hang giao van|don vi van chuyen|giao hang that bai|hoan hang|doi soat don giao hang)\b/, weight: 3.6 },
             { re: /\b(?:misa|safebooks|hilo|easyinvoice|minvoice|wininvoice|hoa don dien tu|ecount|nhanh vn|haravan|pancake|shopee|htsoft|vietqr|sepay|vnpay|google drive|dropbox)\b/, weight: 3.6 },
             { re: /\b(?:tong dai|cuoc goi nho|cuoc goi lo|cloudfone|stringee|omicall|zalo zns|zns|zalo oa|whatsapp|subiz|insider|bluesea|hoi thoai da kenh)\b/, weight: 3.4 },
         ],
-        hitMatchRe: /\b(?:kiotviet|salon|google sheets?|google spreadsheets?|bang tinh google|google calendar|lich google|ghn|ghtk|vnpost|viettel post|ahamove|spx|lalamove|van don|misa|safebooks|hilo|easyinvoice|minvoice|wininvoice|hoa don dien tu|ecount|nhanh vn|haravan|pancake|shopee|htsoft|vietqr|sepay|vnpay|tong dai|cuoc goi|cloudfone|stringee|omicall|zalo zns|zns|zalo oa|whatsapp|subiz|insider|bluesea|hoi thoai da kenh)\b/,
+        hitMatchRe: /\b(?:kiotviet|salon|google sheets?|google spreadsheets?|bang tinh google|google calendar|lich google|google translate|ghn|giao hang nhanh|ghtk|vnpost|viettel post|ahamove|spx|lalamove|ems|nhat tin|ship60|j t express|jt express|van don|giao van|misa|safebooks|hilo|easyinvoice|minvoice|wininvoice|hoa don dien tu|ecount|nhanh vn|haravan|pancake|shopee|htsoft|vietqr|sepay|vnpay|tong dai|cuoc goi|cloudfone|stringee|omicall|zalo zns|zns|zalo oa|whatsapp|subiz|insider|bluesea|hoi thoai da kenh)\b/,
     },
     {
         id: 'dms_org_system',
@@ -318,9 +318,9 @@ export function detectTargetModules(query) {
         if (i > 0)
             secondaryMask |= bit;
     }
-    const crmAccountIdx = MODULE_FAMILIES.findIndex((s) => s.id === 'crm_account');
-    const crmAccountBit = crmAccountIdx >= 0 ? 1 << crmAccountIdx : 0;
-    const foreignMask = ~matchedMask & ~crmAccountBit;
+    // Strictly treat crm_account-only hits as foreign when another single module is targeted.
+    // Hits belonging to BOTH the primary module and crm_account already match (hitMask & primaryBit) !== 0 above.
+    const foreignMask = ~matchedMask;
     const primaryBonus = topScore >= 3.2 ? 20 : 14;
     const scoreHitByMask = (hitMask) => {
         if (scored.length === 0 || hitMask === 0)

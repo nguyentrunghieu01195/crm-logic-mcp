@@ -518,5 +518,53 @@
     "exceptionsVi": "Không hiển thị thẻ dùng gần đây trong ngăn chọn mẫu phiên bản cũ đã rà.",
     "scopeVi": "Giao diện được đối chiếu, không kết luận tình trạng mẫu hoặc phiên bản của doanh nghiệp.",
     "answerDigest": "b9893ce321b19f8eb2682ea1a37d7871bd683550f03763d173f709ec556bfd8a"
+  },
+  {
+    "id": "vi-10075",
+    "conditionsVi": "Phân biệt vai trò trên Công việc (Người giao việc, Người thực hiện, Người liên quan) với Người phụ trách ở Khách hàng/Cơ hội/Đơn hàng và Người quản lý Dự án.",
+    "formulaVi": "Tạo công việc thường: không bắt buộc Người thực hiện (chọn Chưa có người thực hiện). Automation: bắt buộc. Áp dụng mẫu: chặn bỏ trống, chấp nhận Chưa có người thực hiện. API thiếu trường: tự gán người tạo.",
+    "exceptionsVi": "Tạo nhanh thu gọn trên Kanban/Lịch chưa có lựa chọn Chưa có người thực hiện.",
+    "scopeVi": "Phân hệ Công việc, Dự án, Mẫu quy trình, Automation và API tạo công việc.",
+    "answerDigest": "f281ae0787de32c0f7fda21c3e80f1c850c27ee198ed0c51e1018eac1403167d"
+  },
+  {
+    "id": "vi-10076",
+    "conditionsVi": "Tích hợp Google Sheets v2 (Service Account, tối đa 50 dòng/lô) và cấu hình chống trùng SĐT/Email khách hàng.",
+    "formulaVi": "Đồng bộ 1 chiều từ Google Sheets về Getfly CRM. Khi khách hàng trùng: nếu có gắn chiến dịch thì tạo Cơ hội trên khách hàng cũ (ưu tiên Email rồi SĐT); nếu không có chiến dịch thì không tạo khách trùng.",
+    "exceptionsVi": "Không hỗ trợ tự động ghi ngược thay đổi từ Getfly ra bảng tính Google Sheets.",
+    "scopeVi": "Tích hợp Google Sheets v2 và cấu hình chống trùng Khách hàng.",
+    "answerDigest": "5ecef160c38657b79978501c2df7dbeb427813123728e9d1f76921c6fcebdb1e"
+  },
+  {
+    "id": "vi-10077",
+    "conditionsVi": "Danh sách đối tác giao vận tích hợp trong hệ thống và khác biệt giữa tạo từng vận đơn với tạo vận đơn hàng loạt.",
+    "formulaVi": "Hỗ trợ GHN, GHTK, Viettel Post v1/v2, VNPost v1/v2, AhaMove, Lalamove, EMS, J&T Express, Nhất Tín, SPX Express, Ship60; hộp Tạo vận đơn hàng loạt chỉ hỗ trợ J&T Express.",
+    "exceptionsVi": "Các hãng không xuất hiện trong hộp tạo hàng loạt cần thao tác tạo từng vận đơn trên chi tiết đơn hàng.",
+    "scopeVi": "Tích hợp đối tác vận chuyển và màn hình tạo vận đơn đơn hàng bán.",
+    "answerDigest": "e5080d51e1babe023d93f26d742458cd1035f20ce3a913f4c7810f09e4fe55ab"
+  },
+  {
+    "id": "vi-10078",
+    "conditionsVi": "Báo cáo tài chính mặc định, Báo cáo tài chính tự thiết lập và Bảng cân đối tài khoản trên phân hệ Kế toán.",
+    "formulaVi": "Nguồn: Sổ nhật ký chung (valid=1, active=1) + Hệ thống tài khoản (gom cả tài khoản con). Tính 6 cấp tuần tự (CAL_TYPE_1..6); lỗi/chia 0/vô cực/NaN trả 0; năm trước lùi đúng 1 năm.",
+    "exceptionsVi": "Nếu ngày chốt số dư đầu kỳ tài chính nằm sau ngày kết thúc kỳ lọc thì Bảng cân đối trả rỗng.",
+    "scopeVi": "Phân hệ Kế toán — Báo cáo tài chính và Bảng cân đối tài khoản.",
+    "answerDigest": "4558843646a093314d9ec375b88c222ee565e3fd1eba5a82f46cc5384695b053"
+  },
+  {
+    "id": "vi-10079",
+    "conditionsVi": "Kỳ bảng lương nhân sự có công chuẩn > 0 và phát sinh ngày nghỉ không hưởng lương trong tháng.",
+    "formulaVi": "Tổng công hưởng lương = công thực tế + lễ/phép hưởng lương (không cộng ngày nghỉ không lương). Lương theo ngày công = tổng(công hưởng lương × mức lương theo giai đoạn HĐ + công ngày nghỉ tuần/lễ × 2) / công chuẩn.",
+    "exceptionsVi": "Ngày nghỉ không lương không cộng vào tử số công hưởng lương nên tự động giảm lương tương ứng, không bị trừ hai lần.",
+    "scopeVi": "Phân hệ Bảng lương nhân sự — tính lương theo ngày công.",
+    "answerDigest": "cbc419eb723d8cc29cd7be7164ab6d129268863771b53acc9a7c11db748c3796"
+  },
+  {
+    "id": "vi-10080",
+    "conditionsVi": "Cấu hình tích hợp Google Translate (API key, ngôn ngữ đích, trạng thái Sử dụng) và quyền truy cập.",
+    "formulaVi": "Yêu cầu quyền truy cập Google Translate để xem/cập nhật; khi dịch bắt buộc chuỗi không rỗng và trạng thái Sử dụng đang BẬT.",
+    "exceptionsVi": "Chưa bật Sử dụng (kể cả đã điền API key và ngôn ngữ đích) sẽ bị máy chủ chặn và không thực hiện dịch.",
+    "scopeVi": "Tích hợp Google Translate.",
+    "answerDigest": "2f53f5bd6cd3a52c069473ae4fcbbbbaa9ca64199d39959e649ddd691b6b3fe7"
   }
 ]

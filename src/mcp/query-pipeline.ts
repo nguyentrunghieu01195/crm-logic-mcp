@@ -234,6 +234,9 @@ const BUSINESS_EN_VI_ALIASES: ReadonlyArray<[RegExp, string]> = [
   [/\bbo trong nguoi nhan viec\b/g, 'chua co nguoi thuc hien tao cong viec'],
   [/\bkhong chon nhan vien\b/g, 'chua co nguoi thuc hien khong chon nguoi'],
   [/\bkhong co nguoi phu trach\b(?=(?:.*cong viec)|$)/g, 'khong co nguoi phu trach chua co nguoi thuc hien'],
+  [/\bcong viec\b([^.?!]{0,60})\bnguoi phu trach\b/g, 'cong viec$1nguoi phu trach nguoi thuc hien'],
+  [/\blay du lieu tu dau\b/g, 'lay du lieu so lieu tu dau'],
+  [/\bnhanh hoi tu\b/g, 'nhanh hoi tu hai duong noi hoi tu'],
 ];
 
 const NEGATION_PATTERNS: ReadonlyArray<{ label: string; re: RegExp }> = [
@@ -323,7 +326,8 @@ const BUSINESS_ENTITIES: ReadonlyArray<BusinessEntityMatch> = [
   { canonicalVi: 'Automation & AutoFly', module: 'marketing_auto', strongRe: /\b(?:automation|tu dong hoa|autofly)\b/ },
   { canonicalVi: 'KiotViet / KiotViet Salon', module: 'integration_omnichannel', strongRe: /\b(?:kiotviet|kiotvietsalon)\b/ },
   { canonicalVi: 'Google Sheets', module: 'integration_omnichannel', strongRe: /\b(?:google sheets?|bang tinh google|dong sheet)\b/ },
-  { canonicalVi: 'Vận chuyển & Kế toán tích hợp', module: 'integration_omnichannel', strongRe: /\b(?:misa|safebooks|hilo|easyinvoice|ghn|ghtk|vnpost|viettel post|lalamove|shopee|haravan|nhanh vn|pancake|vietqr|sepay|vnpay|tong dai|cloudfone|stringee|zalo zns|google calendar|lich google|tai khoan google|van don|giao hang that bai|hoan hang|doi soat don giao hang|social crm|mang xa hoi|da kenh)\b/ },
+  { canonicalVi: 'Google Translate', module: 'integration_omnichannel', strongRe: /\b(?:google translate|dich tu dong)\b/ },
+  { canonicalVi: 'Vận chuyển & Kế toán tích hợp', module: 'integration_omnichannel', strongRe: /\b(?:misa|safebooks|hilo|easyinvoice|ghn|giao hang nhanh|ghtk|vnpost|viettel post|lalamove|ahamove|ems|nhat tin|spx|ship60|j t express|jt express|giao van|hang giao van|don vi van chuyen|shopee|haravan|nhanh vn|pancake|vietqr|sepay|vnpay|tong dai|cloudfone|stringee|zalo zns|google calendar|lich google|tai khoan google|van don|giao hang that bai|hoan hang|doi soat don giao hang|social crm|mang xa hoi|da kenh)\b/ },
   { canonicalVi: 'Đi tuyến DMS & Tổ chức', module: 'dms_org_system', strongRe: /\b(?:di tuyen|dms|2fa|xac thuc hai lop|tai lieu noi bo|phong ban|phong kinh doanh|so do to chuc|cap chuc vu|truong tuy chinh|khao sat|tep dinh kem|file dinh kem|dinh kem chung tu|cau hinh he thong)\b/ },
   { canonicalVi: 'Khách hàng & Bảo mật', module: 'crm_account', strongRe: /\b(?:khach hang|khach rieng tu|nguoi lien he|moi quan he|du lieu nhay cam|bao mat thong tin|che dau sao|che so dien thoai|an so dien thoai|bi an so dien thoai|an email|che email)\b/ },
 ];

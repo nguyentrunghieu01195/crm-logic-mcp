@@ -660,6 +660,54 @@ async function run(): Promise<void> {
       assert.doesNotMatch(metaQueryRes, /nằm ngoài phạm vi kiến thức nghiệp vụ/i);
     });
 
+    // =========================================================================
+    // 9. v7.0 P0 Regression Locks (Entity Disambiguation, Fictional Feature OOD, Cross-Tool Fallback)
+    // =========================================================================
+    const p0TaskPerm = await callToolText('ask_business_permission', {
+      question: 'Công việc có bắt buộc người phụ trách không?',
+      limit: 3,
+    });
+    check('v7.0 P0-1 [ask_business_permission]: "Công việc có bắt buộc người phụ trách không?" không lẫn sang bảo mật Khách hàng', () => {
+      assert.match(p0TaskPerm, /Công việc|Người thực hiện|Chưa có người thực hiện/i);
+      assert.doesNotMatch(p0TaskPerm, /Bảo mật thông tin khách hàng và dữ liệu nhạy cảm/i);
+    });
+
+    const p0TaskQa = await callToolText('search_qa', {
+      query: 'Công việc có bắt buộc người phụ trách không?',
+      limit: 3,
+    });
+    check('v7.0 P0-1 [search_qa]: "Công việc có bắt buộc người phụ trách không?" ưu tiên Công việc, không xếp Khách hàng lên #1', () => {
+      const headings = p0TaskQa.split('\n').filter((l) => l.startsWith('## '));
+      assert.ok(headings.length >= 1);
+      assert.match(headings[0]!, /công việc|người thực hiện/i, `Top-1 sai: ${headings[0]}`);
+      assert.doesNotMatch(headings[0]!, /Khách hàng trên Getfly CRM/i);
+    });
+
+    for (const absurdQuery of [
+      'Getfly có tích hợp máy dịch chuyển thời gian lượng tử không?',
+      'Getfly có tính năng điều khiển vệ tinh Sao Hỏa không?',
+      'Getfly có tích hợp máy in 3D năng lượng hạt nhân không?',
+    ]) {
+      const qaOut = await callToolText('search_qa', { query: absurdQuery, limit: 3 });
+      const logicOut = await callToolText('search_logic', { query: absurdQuery, limit: 3 });
+      check(`v7.0 P0-2 [General Fictional Feature OOD]: từ chối "${absurdQuery}" (0 kết quả CRM giả)`, () => {
+        assert.match(qaOut, /OUT_OF_DOMAIN|ngoài phạm vi|chưa có mục phù hợp/i);
+        assert.match(logicOut, /OUT_OF_DOMAIN|ngoài phạm vi|Không tìm thấy/i);
+        assert.doesNotMatch(qaOut, /Đơn hàng bán|Google Sheets|Biểu mẫu Getfly/i);
+        assert.doesNotMatch(logicOut, /Đơn hàng bán|Google Sheets|Biểu mẫu Getfly/i);
+      });
+    }
+
+    const p0TranslateSetting = await callToolText('ask_system_setting', {
+      query: 'Google Translate chưa bật sử dụng thì có dịch được không?',
+      limit: 3,
+    });
+    check('v7.0 P0-3 [Cross-Tool Fallback]: ask_system_setting trả đúng kiến thức Google Translate thay vì KNOWLEDGE_GAP', () => {
+      assert.match(p0TranslateSetting, /Google Translate/i);
+      assert.match(p0TranslateSetting, /chưa bật|Sử dụng|kích hoạt|chặn/i);
+      assert.doesNotMatch(p0TranslateSetting, /KNOWLEDGE_GAP/i);
+    });
+
     // Verify all 18 legacy MCP tools remain intact + 6 specialized tools = 24 MCP Tools
     const listed = await client.listTools();
     check('MCP Tools Contract: giữ nguyên 100% 18 tool gốc + 6 tool chuyên biệt (tổng 24 MCP Tools)', () => {

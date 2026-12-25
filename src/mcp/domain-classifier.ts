@@ -80,10 +80,31 @@ interface CorpusVocab {
   sourceRef: unknown;
   wordDf: Map<string, number>;
   bigramDf: Map<string, number>;
+  diaWordDf: Map<string, number>;
+  diaBigramDf: Map<string, number>;
   exactQaSet: Set<string>;
 }
 
 let cachedVocab: CorpusVocab | undefined;
+
+const FRAMING_DIA_STOP: ReadonlySet<string> = new Set([
+  'getfly', 'crm', 'v6', 'có', 'không', 'tích', 'hợp', 'tính', 'năng', 'hỗ', 'trợ',
+  'hệ', 'thống', 'trong', 'phần', 'mềm', 'là', 'gì', 'thế', 'nào', 'như', 'được',
+  'những', 'các', 'cho', 'với', 'của', 'và', 'hay', 'để', 'khi', 'làm', 'sao',
+  'cách', 'tại', 'vì', 'một', 'bên', 'trên', 'này', 'đó', 'về', 'từ', 'ra', 'vào',
+  'bị', 'có thể', 'phải', 'chưa', 'đã', 'sẽ', 'đang', 'nếu', 'thì', 'mà', 'hoặc',
+]);
+
+function tokenizeDiaForVocab(input: string): string[] {
+  return input
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter((w) => w.length >= 2);
+}
 
 function stripForVocab(input: string): string {
   return input
@@ -98,7 +119,13 @@ function stripForVocab(input: string): string {
     .trim();
 }
 
-function addDocToVocab(text: string, wordDf: Map<string, number>, bigramDf: Map<string, number>): void {
+function addDocToVocab(
+  text: string,
+  wordDf: Map<string, number>,
+  bigramDf: Map<string, number>,
+  diaWordDf: Map<string, number>,
+  diaBigramDf: Map<string, number>,
+): void {
   const words = stripForVocab(text).split(' ').filter((w) => w.length >= 2);
   const seenW = new Set<string>();
   const seenB = new Set<string>();
@@ -117,6 +144,23 @@ function addDocToVocab(text: string, wordDf: Map<string, number>, bigramDf: Map<
       }
     }
   }
+  const diaWords = tokenizeDiaForVocab(text);
+  const seenDW = new Set<string>();
+  const seenDB = new Set<string>();
+  for (let i = 0; i < diaWords.length; i++) {
+    const dw = diaWords[i]!;
+    if (!seenDW.has(dw)) {
+      seenDW.add(dw);
+      diaWordDf.set(dw, (diaWordDf.get(dw) ?? 0) + 1);
+    }
+    if (i + 1 < diaWords.length) {
+      const dbg = `${dw} ${diaWords[i + 1]!}`;
+      if (!seenDB.has(dbg)) {
+        seenDB.add(dbg);
+        diaBigramDf.set(dbg, (diaBigramDf.get(dbg) ?? 0) + 1);
+      }
+    }
+  }
 }
 
 export function getCorpusVocabulary(): CorpusVocab {
@@ -125,6 +169,8 @@ export function getCorpusVocabulary(): CorpusVocab {
 
   const wordDf = new Map<string, number>();
   const bigramDf = new Map<string, number>();
+  const diaWordDf = new Map<string, number>();
+  const diaBigramDf = new Map<string, number>();
   const exactQaSet = new Set<string>();
 
   for (const item of qaSource) {
@@ -134,43 +180,45 @@ export function getCorpusVocabulary(): CorpusVocab {
       `${item.questionVi} ${(item.alternativeQuestionsVi ?? []).join(' ')} ${item.tags.join(' ')} ${item.moduleNameVi} ${item.answerVi}`,
       wordDf,
       bigramDf,
+      diaWordDf,
+      diaBigramDf,
     );
   }
   for (const r of getBusinessRulesIndex()) {
-    addDocToVocab(`${r.titleVi} ${r.entityVi} ${r.moduleNameVi} ${r.searchKeywordsVi} ${r.summaryVi}`, wordDf, bigramDf);
+    addDocToVocab(`${r.titleVi} ${r.entityVi} ${r.moduleNameVi} ${r.searchKeywordsVi} ${r.summaryVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const p of getPermissionRulesIndex()) {
-    addDocToVocab(`${p.titleVi} ${p.actionVi} ${p.entityVi} ${p.moduleNameVi} ${p.summaryVi}`, wordDf, bigramDf);
+    addDocToVocab(`${p.titleVi} ${p.actionVi} ${p.entityVi} ${p.moduleNameVi} ${p.summaryVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const lc of getLifecycles()) {
-    addDocToVocab(`${lc.entityNameVi} ${lc.moduleNameVi} ${lc.statesVi.join(' ')} ${lc.transitionsVi.join(' ')}`, wordDf, bigramDf);
+    addDocToVocab(`${lc.entityNameVi} ${lc.moduleNameVi} ${lc.statesVi.join(' ')} ${lc.transitionsVi.join(' ')}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const cf of getCreationFlows()) {
-    addDocToVocab(`${cf.entityNameVi} ${cf.moduleNameVi} ${cf.sourcesVi.join(' ')} ${cf.createsVi.join(' ')}`, wordDf, bigramDf);
+    addDocToVocab(`${cf.entityNameVi} ${cf.moduleNameVi} ${cf.sourcesVi.join(' ')} ${cf.createsVi.join(' ')}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const st of getSystemSettings()) {
-    addDocToVocab(`${st.settingNameVi} ${st.moduleNameVi} ${st.effectWhenEnabledVi}`, wordDf, bigramDf);
+    addDocToVocab(`${st.settingNameVi} ${st.moduleNameVi} ${st.effectWhenEnabledVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const tr of getTroubleshooting()) {
-    addDocToVocab(`${tr.errorMessageVi} ${tr.moduleNameVi} ${tr.causeVi}`, wordDf, bigramDf);
+    addDocToVocab(`${tr.errorMessageVi} ${tr.moduleNameVi} ${tr.causeVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const sc of getScreens()) {
-    addDocToVocab(`${sc.screenNameVi} ${sc.featureGroupVi}`, wordDf, bigramDf);
+    addDocToVocab(`${sc.screenNameVi} ${sc.featureGroupVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const au of getAutomations()) {
-    addDocToVocab(`${au.triggerEventVi} ${au.moduleNameVi} ${au.descriptionVi}`, wordDf, bigramDf);
+    addDocToVocab(`${au.triggerEventVi} ${au.moduleNameVi} ${au.descriptionVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const df of getDataFieldGroups()) {
-    addDocToVocab(`${df.titleVi} ${df.moduleNameVi} ${df.descriptionVi}`, wordDf, bigramDf);
+    addDocToVocab(`${df.titleVi} ${df.moduleNameVi} ${df.descriptionVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const st of getStatuses()) {
-    addDocToVocab(`${st.groupVi} ${st.labelVi}`, wordDf, bigramDf);
+    addDocToVocab(`${st.groupVi} ${st.labelVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
   for (const d of getDiscoverableDocs()) {
-    addDocToVocab(`${d.titleVi} ${d.categoryVi} ${d.headingsVi.join(' ')} ${d.summaryVi}`, wordDf, bigramDf);
+    addDocToVocab(`${d.titleVi} ${d.categoryVi} ${d.headingsVi.join(' ')} ${d.summaryVi}`, wordDf, bigramDf, diaWordDf, diaBigramDf);
   }
 
-  cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, exactQaSet };
+  cachedVocab = { sourceRef: qaSource, wordDf, bigramDf, diaWordDf, diaBigramDf, exactQaSet };
   return cachedVocab;
 }
 
@@ -464,6 +512,49 @@ export function classifyDomainScope(
       genericRatio,
       disambiguationHintVi: null,
     };
+  }
+
+  //    5d. General Bigram Ungrounded Feature Guard (catches fictional/absurd feature
+  //        queries even when prefixed with "Getfly có tích hợp / có tính năng ... không?" — ZERO hardcoding!).
+  //        Applies ONLY when ZERO CRM modules AND ZERO CRM entities matched.
+  //        Uses diacritic-preserved bigrams when the query has Vietnamese diacritics, and
+  //        accentless corpus bigrams (`vocab.bigramDf`) when the query is unaccented Vietnamese/ASCII
+  //        so accentless CRM queries (e.g. "tiep thi lien ket hoa hong", "khong hien thong bao chuong")
+  //        are NEVER falsely rejected against accented corpus bigrams.
+  if (
+    route.matched.length === 0 &&
+    entities.length === 0 &&
+    !vocab.exactQaSet.has(normalizedQuery)
+  ) {
+    const hasDiacritics = /[^\u0000-\u007f]/.test(rawQuery.normalize('NFC'));
+    const framingStop = hasDiacritics
+      ? FRAMING_DIA_STOP
+      : new Set([...FRAMING_DIA_STOP].map((w) => stripForVocab(w)));
+    const featureTokens = (hasDiacritics ? tokenizeDiaForVocab(rawQuery) : rawTokens).filter(
+      (w) => !framingStop.has(w) && !/^\d+$/.test(w),
+    );
+    const activeBigramDf = hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;
+    if (featureTokens.length >= 3) {
+      const featureBigrams: string[] = [];
+      for (let i = 0; i + 1 < featureTokens.length; i++) {
+        featureBigrams.push(`${featureTokens[i]!} ${featureTokens[i + 1]!}`);
+      }
+      const zeroDfBigrams = featureBigrams.filter((bg) => (activeBigramDf.get(bg) ?? 0) === 0);
+      const zeroDfRatio = featureBigrams.length > 0 ? zeroDfBigrams.length / featureBigrams.length : 0;
+      if (featureBigrams.length >= 2 && (zeroDfRatio >= 0.7 || (zeroDfBigrams.length >= 3 && zeroDfRatio >= 0.65))) {
+        return {
+          scope: 'OUT_OF_DOMAIN',
+          confidence: 0.94,
+          reasonVi: 'Đối tượng hoặc tính năng được hỏi không tồn tại trong hệ thống từ vựng và kho kiến thức nghiệp vụ Getfly CRM v6',
+          hasCrmProductAnchor,
+          contentTokens,
+          oovContentTokens,
+          crmBigramHits,
+          genericRatio,
+          disambiguationHintVi: null,
+        };
+      }
+    }
   }
 
   // 6. Ambiguous short query even if it triggered a broad module (e.g., bare "khách hàng", "đơn hàng", "bảng lương")

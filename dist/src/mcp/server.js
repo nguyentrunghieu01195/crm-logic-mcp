@@ -7,7 +7,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { getAutomations, getBusinessGraph, getBusinessRulesByModule, getBusinessRulesIndex, getChangelogContent, getChangelogsIndex, getDataFieldGroups, getDocContent, getDiscoverableDocs, getManifest, getModulesDirectory, getPermissionRulesByModule, getPermissionRulesIndex, getQualitySummary, getQuestionAnswers, getScreens, getStatuses, getSummaryMarkdown, getQaAnswerEvidence, } from './loader.js';
 import { normalizeVi, isKiotVietTopic, isKiotVietSalonTopic, matchesKiotVietScope, isGoogleSheetTopic, scoreViMatch, scorePermissionMatch, PERMISSION_DIRECT_MATCH_FLOOR, SEARCH_SCOPES_VI, searchKnowledgeScopes, searchVietnameseLogic, tokenizeVi, } from './search.js';
-import { analyzeBusinessQuery, buildAbstentionMessage, hasSevereDiacriticCollision, isForeignModuleHit, } from './query-pipeline.js';
+import { analyzeBusinessQuery, buildAbstentionMessage, hasSevereDiacriticCollision, isForeignModuleHit, isUnrequestedThirdPartyHit, } from './query-pipeline.js';
 const CUSTOMER_ONLY_INSTRUCTIONS = [
     'Bạn là trợ lý tư vấn nghiệp vụ sản phẩm Getfly CRM v6 dành cho khách hàng, CSKH, BA và người dùng cuối.',
     'QUY TẮC TRẢ LỜI:',
@@ -149,6 +149,39 @@ export function createCrmLogicMcpServer() {
             },
         ],
     }));
+    /**
+     * Controlled Cross-Tool Fallback (P0 Section 6):
+     * When a specialized tool returns 0 hits from its primary catalog for a valid IN_DOMAIN query,
+     * perform a single-hop, zero-loop lookup in verified QA/Playbook sources while strictly
+     * preserving module/entity boundaries and requiring a high relevance confidence floor.
+     */
+    function runControlledCrossToolFallback(query, ctx, primaryToolLabelVi, limit) {
+        if (ctx.isOutOfScope || ctx.isMcpQualityMeta)
+            return null;
+        const candidates = searchKnowledgeScopes(query, ['qa_bank', 'playbook'], Math.max(limit, 4))
+            .filter((h) => !h.relatedOnly && h.score >= 125)
+            .filter((h) => !isForeignModuleHit(ctx.route, h.titleVi, h.categoryVi))
+            .filter((h) => !isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi))
+            .slice(0, Math.min(limit, 3));
+        if (candidates.length === 0)
+            return null;
+        const evidenceById = new Map(getQaAnswerEvidence().map((row) => [row.id, row]));
+        const lines = [
+            `# ${primaryToolLabelVi} (Truy xuất bổ sung liên nguồn — CROSS_TOOL_FALLBACK)`,
+            '',
+            '> **Trạng thái**: `PARTIAL_ANSWER` — danh mục chuyên biệt chưa có mục riêng; hệ thống đã truy xuất bổ sung trong cùng phân hệ/đối tượng từ kho Hỏi đáp & Cẩm nang đã kiểm chứng.',
+            '',
+        ];
+        for (const hit of candidates) {
+            lines.push(`## ${hit.titleVi}`, hit.categoryVi, '', hit.summaryVi.slice(0, 4000), '');
+            if (hit.type === 'qa_bank')
+                lines.push(...qaEvidenceLines(evidenceById.get(hit.referenceId), false), '');
+            if (hit.type === 'playbook') {
+                lines.push('Xem đầy đủ bằng read_doc: ' + (hit.referenceId.startsWith('cam-nang-') ? hit.referenceId : 'cam-nang-' + hit.referenceId.replace(/-\d+$/, '')), '');
+            }
+        }
+        return lines.join('\n');
+    }
     // =========================================================================
     // Tool 1: ask_business_permission
     // =========================================================================
@@ -193,6 +226,9 @@ export function createCrmLogicMcpServer() {
             .filter((row) => (direct ? row.score >= PERMISSION_DIRECT_MATCH_FLOOR : row.score >= topScore * 0.55))
             .slice(0, limit ?? 6);
         if (scored.length === 0) {
+            const fb = runControlledCrossToolFallback(question, ctx, 'Quy tắc phân quyền & điều kiện thực hiện', limit ?? 4);
+            if (fb)
+                return textResult(fb);
             return textResult(`Chưa tìm thấy quy tắc phân quyền trực tiếp cho "${question}". Hãy thử từ khóa ngắn hơn như tên đối tượng + hành động (VD: "sửa công việc", "tạo đơn hàng", "xóa quỹ").`);
         }
         const modCache = new Map();
@@ -783,7 +819,17 @@ export function createCrmLogicMcpServer() {
             if (ctx.isOutOfScope) {
                 return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi);
             }
-            const hits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
+            const rawHits = searchKnowledgeScopes(query, tool.scopes, limit ?? 4);
+            const hits = tool.name === 'search_qa'
+                ? rawHits
+                : rawHits.filter((h) => !isUnrequestedThirdPartyHit(query, h.titleVi, h.categoryVi));
+            const weakPrimaryHits = tool.name !== 'search_qa' &&
+                (hits.length === 0 || (hits[0].score < 68 && hits.every((h) => h.score < 68 || h.relatedOnly)));
+            if (weakPrimaryHits) {
+                const fb = runControlledCrossToolFallback(query, ctx, tool.title, limit ?? 3);
+                if (fb)
+                    return textResult(fb);
+            }
             if (hits.length === 0) {
                 return textResult('Kho kiến thức chưa có mục phù hợp trực tiếp. ' + buildAbstentionMessage(ctx, tool.title.toLowerCase()).messageVi + ' ' + tool.hint);
             }

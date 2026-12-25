@@ -96514,5 +96514,120 @@
       "hạng mục",
       "tổng mục gốc"
     ]
+  },
+  {
+    "id": "vi-10075",
+    "moduleNameVi": "Công việc và Dự án",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Người phụ trách và người thực hiện công việc khác nhau thế nào? Công việc có bắt buộc người phụ trách không?",
+    "alternativeQuestionsVi": [
+      "Công việc có bắt buộc người phụ trách không?",
+      "Phân biệt người giao việc, người thực hiện, người liên quan trên công việc với người phụ trách khách hàng, cơ hội, đơn hàng, quản lý dự án?"
+    ],
+    "answerVi": "Trên Getfly CRM v6, đối tượng Công việc KHÔNG có trường riêng tên là \"Người phụ trách\" (thuật ngữ \"Người phụ trách\" thuộc Khách hàng, Cơ hội, Báo giá, Hợp đồng, Đơn hàng; còn Dự án dùng \"Người quản lý dự án\"). Trên Công việc có 3 vai trò tách biệt: (1) Người giao việc / Người tạo việc: người lập công việc. (2) Người thực hiện / Người nhận việc: nhân sự trực tiếp xử lý công việc — nhiều khách hàng gọi quen là \"người phụ trách công việc\". (3) Người liên quan / Người theo dõi: nhóm nhân sự theo dõi và nhận thông báo công việc. Về điều kiện bắt buộc: trên màn hình tạo công việc thông thường và tạo nhanh ngăn kéo, Người thực hiện KHÔNG bắt buộc — mặc định điền sẵn người đang đăng nhập nhưng người dùng có thể chọn \"Chưa có người thực hiện\" để tạo công việc chưa giao (trạng thái Mới tạo). Ngược lại, hành động Tạo công việc trong Automation bắt buộc chọn người thực hiện; khi Áp dụng mẫu quy trình công việc, bỏ trống sẽ bị chặn lưu nhưng chủ động chọn \"Chưa có người thực hiện\" vẫn lưu được; còn nếu gọi API tạo công việc mà không truyền trường người thực hiện thì hệ thống tự gán người tạo làm người thực hiện.",
+    "tags": [
+      "công việc",
+      "người phụ trách công việc",
+      "người thực hiện công việc",
+      "người giao việc",
+      "người liên quan",
+      "bắt buộc người phụ trách"
+    ]
+  },
+  {
+    "id": "vi-10076",
+    "moduleNameVi": "Tích hợp & Đa kênh",
+    "questionType": "Phân biệt khái niệm",
+    "questionVi": "Google Sheets có đồng bộ hai chiều không và xử lý khách hàng trùng thế nào?",
+    "alternativeQuestionsVi": [
+      "Tích hợp Google Sheets v2 trên Getfly đồng bộ một chiều hay hai chiều?",
+      "Khi Google Sheets đọc dòng có số điện thoại hoặc email trùng khách hàng cũ trên Getfly thì hệ thống xử lý ra sao?"
+    ],
+    "answerVi": "Tách rõ 2 ý đã kiểm chứng trên phân hệ tích hợp Google Sheets v2 của Getfly CRM v6: (1) Chiều đồng bộ: Google Sheets v2 chỉ đồng bộ MỘT CHIỀU từ bảng tính Google Sheets về Getfly CRM (đọc các dòng mới theo từng lô tối đa 50 dòng qua Service Account để tạo khách hàng và/hoặc cơ hội trong chiến dịch), KHÔNG tự ghi ngược thay đổi từ Getfly ra bảng tính Google Sheets. (2) Xử lý khách hàng trùng: hệ thống kiểm tra trùng dựa trên cấu hình không cho phép trùng của trường Số điện thoại văn phòng và Email trên phân hệ Khách hàng. Nếu phát hiện khách hàng đã tồn tại và cấu hình tích hợp CÓ gắn chiến dịch tạo cơ hội, hệ thống lấy lại hồ sơ khách hàng cũ (ưu tiên khớp theo email rồi đến số điện thoại) để tạo Cơ hội mới vào chiến dịch và trả về thành công; ngược lại nếu KHÔNG cấu hình tạo cơ hội trong chiến dịch thì dòng khách hàng trùng sẽ không tạo mới khách hàng trùng lặp.",
+    "tags": [
+      "google sheets",
+      "đồng bộ hai chiều",
+      "đồng bộ một chiều",
+      "khách hàng trùng",
+      "chiến dịch",
+      "tích hợp"
+    ]
+  },
+  {
+    "id": "vi-10077",
+    "moduleNameVi": "Tích hợp & Đa kênh",
+    "questionType": "Cài đặt",
+    "questionVi": "Getfly tích hợp những hãng giao vận nào và hãng nào hỗ trợ tạo vận đơn hàng loạt?",
+    "alternativeQuestionsVi": [
+      "Danh sách các đơn vị vận chuyển, hãng giao vận đang được tích hợp trên Getfly CRM v6?",
+      "Trong các hãng giao vận tích hợp trên Getfly, hãng nào hiển thị trong hộp tạo vận đơn hàng loạt?"
+    ],
+    "answerVi": "Hệ thống Getfly CRM v6 hiện tích hợp các đơn vị giao vận gồm: Giao Hàng Nhanh (GHN), Giao Hàng Tiết Kiệm (GHTK), Viettel Post (v1 và v2), VNPost (v1 và v2), AhaMove, Lalamove, EMS, J&T Express, Nhất Tín, SPX Express và Ship60 (cùng khung đối tác vận chuyển mở rộng). Về thao tác tạo vận đơn hàng loạt trên danh sách đơn hàng bán: không phải mọi hãng tạo đơn lẻ đều có mặt — hộp Tạo vận đơn hàng loạt đã đối chiếu hiện chỉ hỗ trợ J&T Express; với các hãng vận chuyển còn lại, người dùng thực hiện tạo từng vận đơn trên chi tiết đơn hàng theo cấu hình kết nối của từng hãng.",
+    "tags": [
+      "hãng giao vận",
+      "đơn vị vận chuyển",
+      "tạo vận đơn hàng loạt",
+      "ghn",
+      "ghtk",
+      "viettel post",
+      "j&t express",
+      "lalamove",
+      "ahamove"
+    ]
+  },
+  {
+    "id": "vi-10078",
+    "moduleNameVi": "Kế toán & Ngân sách",
+    "questionType": "Công thức tính",
+    "questionVi": "Báo cáo tài chính lấy dữ liệu từ đâu và các chỉ tiêu báo cáo tài chính được tính thế nào?",
+    "alternativeQuestionsVi": [
+      "Nguồn dữ liệu và công thức tính chỉ tiêu của Báo cáo tài chính mặc định, Báo cáo tài chính tự thiết lập và Bảng cân đối tài khoản trên Getfly?",
+      "Báo cáo tài chính trên Getfly lọc trạng thái chứng từ hạch toán nào, xử lý mẫu số 0 và so sánh cùng kỳ năm trước ra sao?"
+    ],
+    "answerVi": "Quy tắc tính toán đầy đủ của Báo cáo tài chính trên Getfly CRM v6: (1) Nguồn dữ liệu & điều kiện lọc: lấy từ Sổ nhật ký chung chứng từ hạch toán kế toán (chỉ tính các chứng từ còn hiệu lực và đang hoạt động/đã ghi sổ, loại bỏ chứng từ đã xóa hoặc chưa kích hoạt) kết hợp Hệ thống tài khoản kế toán (bao gồm tự động gom toàn bộ tài khoản con của tài khoản được chọn). (2) Công thức chỉ tiêu báo cáo tài chính (mặc định và tự thiết lập): các chỉ tiêu được phân chia và tính tuần tự theo 6 cấp công thức (từ cấp 1 đến cấp 6) để chỉ tiêu tổng ở cấp sau tham chiếu lại kết quả chỉ tiêu đã tính ở cấp trước. Mỗi thành phần trong công thức hỗ trợ: phát sinh Nợ của tài khoản, phát sinh Có của tài khoản, phát sinh đối ứng giữa cặp tài khoản, hằng số cố định hoặc mã chỉ tiêu đã tính trước đó kèm toán tử cộng/trừ/nhân/chia. (3) Xử lý ngoại lệ & mẫu số 0: nếu công thức lỗi cú pháp, gặp phép chia cho 0, kết quả vô cực hoặc không phải số (NaN) thì giá trị chỉ tiêu trả về 0; dữ liệu rỗng trả về 0. (4) Kỳ so sánh năm trước: cột năm trước tự động lấy đúng cùng khoảng ngày (từ ngày đến ngày lùi đúng 1 năm). (5) Bảng cân đối tài khoản & ngày chốt số dư đầu kỳ: nếu ngày chốt số dư đầu kỳ tài chính nằm sau ngày kết thúc kỳ báo cáo thì bảng trả về rỗng; nếu nằm trong kỳ thì phần phát sinh đầu kỳ cộng thêm số dư Nợ/Có đầu kỳ đã chốt và tính lũy kế theo cây tài khoản cha-con. (6) Quyền truy cập: yêu cầu quyền xem Báo cáo tài chính.",
+    "tags": [
+      "báo cáo tài chính",
+      "chỉ tiêu báo cáo tài chính",
+      "nguồn dữ liệu báo cáo tài chính",
+      "bảng cân đối tài khoản",
+      "sổ nhật ký chung",
+      "chia cho 0"
+    ]
+  },
+  {
+    "id": "vi-10079",
+    "moduleNameVi": "Bảng lương nhân sự",
+    "questionType": "Công thức tính",
+    "questionVi": "Công thức tính lương khi nhân viên nghỉ không lương giữa tháng trên Getfly CRM là gì?",
+    "alternativeQuestionsVi": [
+      "Nhân viên nghỉ không lương giữa tháng thì số ngày công tính lương và lương theo ngày công thay đổi ra sao?",
+      "Ngày nghỉ không hưởng lương có được cộng vào tổng công tính lương không?"
+    ],
+    "answerVi": "Trên Getfly CRM v6, ngày nghỉ không hưởng lương KHÔNG được cộng vào tổng số ngày công hưởng lương của kỳ bảng lương. Cụ thể, tổng ngày công hưởng lương chỉ cộng các ngày công đi làm thực tế (chính thức và thử việc) và ngày nghỉ lễ/phép được hưởng lương; sau đó Lương theo ngày công được tính theo từng giai đoạn hợp đồng bằng tổng (công thực tế × lương tương ứng + ngày lễ/phép hưởng lương × lương tương ứng + công làm việc ngày nghỉ tuần/lễ nhân hệ số 2) chia cho Số ngày công chuẩn của tháng (khi công chuẩn > 0). Do ngày nghỉ không lương không nằm trong tử số công hưởng lương, lương theo ngày công tự động giảm tương ứng đúng theo số ngày nghỉ không lương đó (không trừ thêm một lần thứ hai). Lưu ý: trên màn duyệt đơn nghỉ không lương cũng không nhập số công hưởng lương cho loại nghỉ này.",
+    "tags": [
+      "nghỉ không lương",
+      "công thức tính lương",
+      "lương theo ngày công",
+      "tổng ngày công",
+      "bảng lương nhân sự"
+    ]
+  },
+  {
+    "id": "vi-10080",
+    "moduleNameVi": "Tích hợp & Đa kênh",
+    "questionType": "Cài đặt",
+    "questionVi": "Google Translate trên Getfly CRM hoạt động thế nào và chưa bật Sử dụng thì có dịch được không?",
+    "alternativeQuestionsVi": [
+      "Cấu hình tích hợp Google Translate trên Getfly yêu cầu những thông tin nào và cần quyền gì?",
+      "Tắt trạng thái Sử dụng trong cài đặt Google Translate nhưng vẫn giữ API key và ngôn ngữ đích thì có dịch được không?"
+    ],
+    "answerVi": "Tích hợp Google Translate trên Getfly CRM v6 hoạt động thông qua cấu hình kết nối gồm 3 trường bắt buộc: khóa API (API key), ngôn ngữ đích mặc định và công tắc trạng thái kích hoạt (Bật/Tắt sử dụng). Chỉ tài khoản có quyền truy cập cấu hình Google Translate mới được xem và cập nhật thiết lập này. Khi người dùng gọi thao tác dịch nội dung, hệ thống kiểm tra hai điều kiện bắt buộc ở máy chủ: (1) chuỗi nội dung cần dịch không được rỗng; và (2) công tắc kích hoạt (Sử dụng) phải đang ở trạng thái BẬT. Nếu chưa bật Sử dụng (dù đã điền khóa API và chọn ngôn ngữ đích), hệ thống sẽ chặn và báo lỗi tích hợp chưa được kích hoạt — KHÔNG thực hiện dịch.",
+    "tags": [
+      "google translate",
+      "bật sử dụng",
+      "dịch ngôn ngữ",
+      "cấu hình google translate",
+      "tích hợp"
+    ]
   }
 ]
