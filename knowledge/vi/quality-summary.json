@@ -1,51 +1,51 @@
 {
   "version": "6.1.0",
-  "generatedAt": "2026-12-24T16:38:12.860Z",
+  "generatedAt": "2026-12-25T01:06:00.883Z",
   "sourceProvenance": {
-    "backendCommitShort": "f0517d573a",
-    "frontendCommitShort": "35fcb3ae8",
-    "evidenceDigestShort": "aabd1c252d36",
-    "verifiedAnchorFilesCount": 66,
-    "syncedAt": "2026-12-24T16:09:10.323Z"
+    "backendCommitShort": "b298a6c85a",
+    "frontendCommitShort": "3196ce825",
+    "evidenceDigestShort": "e8630ea2f9aa",
+    "verifiedAnchorFilesCount": 111,
+    "syncedAt": "2026-12-25T01:03:55.353Z"
   },
   "performanceSnapshot": {
-    "coldStartMs": 3479.24,
-    "warmP50Ms": 0.012,
-    "warmP95Ms": 299.25,
-    "warmP99Ms": 363.751,
-    "uncachedP50Ms": 146.508,
-    "uncachedP95Ms": 321.012,
-    "uncachedP99Ms": 529.163,
-    "throughputQps": 24.22,
-    "concurrent50Ms": 0.37,
+    "coldStartMs": 2287.61,
+    "warmP50Ms": 0.005,
+    "warmP95Ms": 127.49,
+    "warmP99Ms": 152.084,
+    "uncachedP50Ms": 82.994,
+    "uncachedP95Ms": 199.751,
+    "uncachedP99Ms": 324.743,
+    "throughputQps": 58.74,
+    "concurrent50Ms": 0.32,
     "concurrent50Errors": 0,
     "stressTestsPassed": "5/5 PASS (0 lỗi)",
-    "knowledgeBundleSizeMb": 7.87
+    "knowledgeBundleSizeMb": 7.92
   },
   "regressionSummary": {
     "permanentRegression": "120/120 PASS",
-    "formulaTests": "35/35 PASS",
+    "formulaTests": "37/37 PASS",
     "financialPropertyTests": "15/15 PASS (+ 500 trials + PHP 8 Oracle)",
     "mcpSecurityTests": "11/11 PASS",
     "crossToolConsistency": "24/24 MCP tools (100%)",
     "adversarialTests": "24/24 PASS (100%)",
     "smokeTests": "1440/1440 PASS (0 rò rỉ mã nguồn)",
-    "multiModule100Benchmark": "90/90 (100.0% P@1, MRR 1.0000, 10/10 OOD)",
+    "multiModule100Benchmark": "89/90 (98.9% P@1, 100.0% R@3, MRR 0.9944, 10/10 OOD)",
     "ciGate550Benchmark": "PASS (98.6% P@1, 99.8% R@3, 100% OOD)"
   },
   "knowledgeSnapshot": {
     "modulesCount": 52,
-    "qaCount": 6106,
-    "reviewedAnswerEvidenceCount": 63,
+    "qaCount": 6121,
+    "reviewedAnswerEvidenceCount": 67,
     "permissionRulesCount": 857,
     "validationRulesCount": 271,
-    "calculationRulesCount": 35,
+    "calculationRulesCount": 37,
     "lifecyclesCount": 30,
     "creationFlowsCount": 26,
     "settingsCount": 54,
     "troubleshootingCount": 192,
     "playbooksCount": 141,
-    "verifiedSourceAnchorsCount": 66,
+    "verifiedSourceAnchorsCount": 111,
     "verifiedFieldGroupsCount": 28,
     "exactDuplicatesCount": 0,
     "trueContradictionsCount": 0
@@ -56,12 +56,12 @@
     "holdoutSize": 530,
     "splitLeakageGroups": 0,
     "exactQaCopies": 0,
-    "precisionAt1": 98.35,
+    "precisionAt1": 98.11,
     "truePrecisionAt5": 94.17,
     "recallAt5": 99.29,
     "recallAt10": 99.29,
-    "mrr": 0.9882,
-    "ndcgAt10": 0.9842,
+    "mrr": 0.987,
+    "ndcgAt10": 0.9837,
     "duplicateResultRate": 0.24,
     "contradictionRate": 0,
     "intentAccuracy": 83.02,
@@ -74,13 +74,13 @@
     "regressionPassRate": 100,
     "crossToolConsistencyRate": 100,
     "adversarialPassRate": 100,
-    "p50LatencyMs": 146.508,
-    "p95LatencyMs": 321.012,
-    "p99LatencyMs": 529.163,
-    "avgResponseBytes": 1923
+    "p50LatencyMs": 82.994,
+    "p95LatencyMs": 199.751,
+    "p99LatencyMs": 324.743,
+    "avgResponseBytes": 1958
   },
   "weightedScore100": {
-    "totalScore": 97.46,
+    "totalScore": 97.45,
     "breakdown": [
       {
         "criterionVi": "Độ chính xác nghiệp vụ",
@@ -91,8 +91,8 @@
       {
         "criterionVi": "Chất lượng truy xuất",
         "maxPoints": 15,
-        "earnedPoints": 14.63,
-        "basisVi": "Holdout P@1=98.35%, TRUE P@5=94.17%, R@10=99.29%, MRR=0.9882, NDCG@10=0.9842"
+        "earnedPoints": 14.62,
+        "basisVi": "Holdout P@1=98.11%, TRUE P@5=94.17%, R@10=99.29%, MRR=0.987, NDCG@10=0.9837"
       },
       {
         "criterionVi": "Độ đầy đủ câu trả lời",
@@ -104,7 +104,7 @@
         "criterionVi": "Bằng chứng và truy vết",
         "maxPoints": 15,
         "earnedPoints": 14.48,
-        "basisVi": "Evidence Acc=100%, 66 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
+        "basisVi": "Evidence Acc=100%, 111 tệp SHA-256 + PHP 8 Oracle + MCP E5 (chưa có staging runtime E2E)"
       },
       {
         "criterionVi": "Tính nhất quán dữ liệu",
@@ -134,7 +134,7 @@
         "criterionVi": "Hiệu năng và ổn định",
         "maxPoints": 5,
         "earnedPoints": 4.95,
-        "basisVi": "P50=146.508ms, P95=321.012ms, song song 0 lỗi"
+        "basisVi": "P50=82.994ms, P95=199.751ms, song song 0 lỗi"
       },
       {
         "criterionVi": "Nhận diện giới hạn kiến thức",
@@ -154,8 +154,8 @@
       },
       {
         "dimensionVi": "Hỏi đáp nghiệp vụ chuẩn",
-        "coveredCount": 6106,
-        "noteVi": "63 mục có chú thích điều kiện kiểm chứng SHA-256"
+        "coveredCount": 6121,
+        "noteVi": "67 mục có chú thích điều kiện kiểm chứng SHA-256"
       },
       {
         "dimensionVi": "Quy tắc phân quyền",
@@ -169,8 +169,8 @@
       },
       {
         "dimensionVi": "Công thức tính toán có kiểm thử thực thi",
-        "coveredCount": 35,
-        "noteVi": "Đạt 35/35 bài kiểm thử công thức + 15/15 bất biến tài chính & PHP 8 Oracle"
+        "coveredCount": 37,
+        "noteVi": "Đạt 37/37 bài kiểm thử công thức + 15/15 bất biến tài chính & PHP 8 Oracle"
       },
       {
         "dimensionVi": "Vòng đời trạng thái & Nguồn tạo liên kết",
@@ -190,11 +190,11 @@
     ]
   },
   "freshness": {
-    "lastSyncedAt": "2026-12-24T16:09:10.323Z",
+    "lastSyncedAt": "2026-12-24T22:43:00.664Z",
     "incrementalSyncStatusVi": "Đã kích hoạt bộ phát hiện thay đổi gia tăng tự động khoanh vùng phân hệ và quy tắc bị ảnh hưởng.",
     "outdatedRulesCount": 0,
     "searchIndexStatusVi": "Sẵn sàng (chỉ mục hợp nhất 24 MCP Tools, khử trùng ngữ nghĩa, phân loại 8 lớp gồm MCP_QUALITY_META).",
-    "regressionStatusVi": "PASS 100% (120/120 permanent regression + 35 công thức + 15 bất biến tài chính + 24 đối kháng + 24/24 nhất quán chéo)."
+    "regressionStatusVi": "PASS 100% (120/120 permanent regression + 37 công thức + 15 bất biến tài chính + 24 đối kháng + 24/24 nhất quán chéo)."
   },
   "knowledgeGaps": {
     "totalScanned": 16,
@@ -295,7 +295,7 @@
       "pass": 120,
       "passRate": 96,
       "recallAt10": 98.4,
-      "truePrecisionAt5": 92.32
+      "truePrecisionAt5": 91.89
     },
     "entity_confusable": {
       "total": 24,
@@ -330,7 +330,7 @@
       "pass": 124,
       "passRate": 99.2,
       "recallAt10": 99.2,
-      "truePrecisionAt5": 96.33
+      "truePrecisionAt5": 96.49
     },
     "lifecycle_status": {
       "total": 74,
