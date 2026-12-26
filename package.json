@@ -22,7 +22,15 @@
     "test:contracts": "node evaluation/contracts.mjs --gate",
     "test:knowledge": "node evaluation/coverage.mjs --check",
     "benchmark:5000": "bash evaluation/batch.sh",
-    "test:memory": "npm run build && MCP_TEST_MEMORY=1 bash evaluation/check.sh"
+    "test:memory": "npm run build && MCP_TEST_MEMORY=1 bash evaluation/check.sh",
+    "quality:compare": "bash tests/quality/replay.sh",
+    "quality:report": "node tests/quality/compare.mjs",
+    "quality:scenarios": "node tests/quality/scenarios.mjs --gate",
+    "quality:calculations": "node tests/quality/calculations.mjs",
+    "quality:audience": "bash tests/quality/batch.sh audience | node tests/quality/audience-gate.mjs",
+    "quality:full": "bash tests/quality/batch.sh",
+    "quality:performance": "node evaluation/performance.mjs",
+    "quality:inventory": "node tests/quality/inventory.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

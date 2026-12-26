@@ -15,7 +15,7 @@ const CHANNEL_PATTERNS = [
     { label: 'Excel', pattern: /\b(?:excel|xuất\s+excel|xuat\s+excel|file\s+excel|nhập\s+excel|nhap\s+excel|csv|xlsx)\b/i },
     { label: 'API', pattern: /\b(?:api|open\s*api|public\s*api|rest\s*api|webhook|endpoint|api\s+công\s+khai|api\s+cong\s+khai|api\s+nội\s+bộ|api\s+noi\s+bo)\b/i },
     { label: 'Mobile', pattern: /\b(?:mobile|app\s+mobile|ứng\s+dụng\s+di\s+động|ung\s+dung\s+di\s+dong|điện\s+thoại\s+app|ios|android)\b/i },
-    { label: 'Web', pattern: /\b(?:trên\s+web|giao\s+diện\s+web|màn\s+hình\s+web|tren\s+web|giao\s+dien\s+web|trình\s+duyệt)\b/i },
+    { label: 'Web', pattern: /\b(?:trên\s+web|giao\s+diện\s+web|màn\s+hình\s+web|tren\s+web|giao\s+dien\s+web|(?<!quy\s)trình\s+duyệt)\b/i },
     { label: 'Automation', pattern: /\b(?:automation|autofly|tự\s+động\s+hóa|tu\s+dong\s+hoa|kịch\s+bản\s+tự\s+động)\b/i },
     { label: 'Integration', pattern: /\b(?:google\s+sheets?|kiotviet|google\s+translate|misa|safebooks|ecount|shopee|haravan|pancake|nhanh\.?vn|tổng\s+đài|tong\s+dai|zalo\s+oa|zalo\s+zns|ghn|ghtk|viettel\s+post|vnpost|j&t|lalamove|ahamove|ship60)\b/i },
 ];

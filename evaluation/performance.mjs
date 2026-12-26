@@ -30,6 +30,7 @@ for (let i = 0; i < 4; i++)
       errors++;
     }
   }
+const sequentialMs = time.reduce((a, b) => a + b, 0);
 const concurrentStart = performance.now();
 const batch = await Promise.allSettled(questions.slice(0, 10).map(invoke));
 const concurrentMs = performance.now() - concurrentStart;
@@ -40,6 +41,9 @@ const pct = (a) => {
 console.log(
   JSON.stringify({
     cold,
+    peakRSSKiB: process.resourceUsage().maxRSS,
+    sequentialCalls: time.length,
+    callsPerSecond: (1000 * time.length) / sequentialMs,
     time: pct(time),
     bytes: pct(bytes),
     search: pct(search),

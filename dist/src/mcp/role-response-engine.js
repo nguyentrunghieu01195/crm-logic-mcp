@@ -1,3 +1,4 @@
+import { deliver } from './deliverable.js';
 import { excerpt } from './business-focus.js';
 import { getScreens } from './loader.js';
 import { normalizeVi } from './search.js';
@@ -369,7 +370,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
     else if (facts.status === 'KNOWLEDGE_GAP') {
         limitations.push('Kho kiến thức chưa có mục xác minh trực tiếp; không suy diễn.');
     }
-    const uiHints = facts.status === 'ANSWER_FOUND' ? findVerifiedUiHints(facts.query, facts.entities, 1) : [];
+    const uiHints = facts.status === 'ANSWER_FOUND' && facts.review?.target ? findVerifiedUiHints(facts.query, facts.entities, 1) : [];
     const stepsVi = uiHints.length > 0
         ? [`Mở phân hệ ${uiHints[0].moduleNameVi} → ${uiHints[0].screenNameVi}`, ...uiHints[0].actionsVi.slice(0, 3)]
         : [];
@@ -386,6 +387,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
         detailsVi: facts.detailsVi,
         exceptionsVi: facts.exceptionsVi,
         guidance: roleGuidance(userContext.audience, facts),
+        deliverable: deliver(userContext.audience, facts),
         review: facts.review,
         stepsVi: facts.review?.steps ?? stepsVi.slice(0, 1),
         evidence: facts.evidence,
@@ -396,7 +398,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
         verifiedAt: facts.verifiedAt,
     });
     const validation = validateStructuredOutput(payload);
-    if (!validation.valid) {
+    if (!validation.valid || RAW_LEAK_RE.test(JSON.stringify(payload))) {
         const fallback = buildStructuredOutput({ query: '', userContext, status: 'INTERNAL_ERROR', reasonCode: 'INVALID_OUTPUT',
             primaryIntent: 'unknown', domainScope: 'unknown', entities: [], conditions: [], relatedModules: [], evidence: [],
             summaryVi: 'Không thể xác nhận cấu trúc phản hồi.', detailsVi: [], stepsVi: [], exceptionsVi: [], limitations: [],
@@ -404,7 +406,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
         return { jsonText: JSON.stringify(fallback), payload: fallback, validation };
     }
     return {
-        jsonText: JSON.stringify(payload, null, 2),
+        jsonText: JSON.stringify(payload),
         payload,
         validation,
     };

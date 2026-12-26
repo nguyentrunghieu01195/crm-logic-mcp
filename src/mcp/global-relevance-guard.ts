@@ -349,7 +349,7 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
   }
   // Inspect primaryObject tokens when primaryAction + primaryObject exist and have zero-DF corpus bigrams!
   let ungroundedPrimaryObjectTokens: string[] = [];
-  if (hasMatchedModuleOrEntity && semantics.primaryAction && semantics.primaryObject) {
+  if (!vocab.exactQaSet.has(ctx.query.normalized) && hasMatchedModuleOrEntity && semantics.primaryAction && semantics.primaryObject) {
     const objSubj = extractSubjectTokens(`${semantics.primaryAction} ${semantics.primaryObject}`);
     const objWordDf = objSubj.hasDiacritics ? vocab.diaWordDf : vocab.wordDf;
     const objBigramDf = objSubj.hasDiacritics ? vocab.diaBigramDf : vocab.bigramDf;

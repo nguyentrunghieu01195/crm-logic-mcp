@@ -46,7 +46,9 @@ export function buildStructuredOutput(input) {
             ...(input.completeness?.missingRequirements.map((r) => r.labelVi) ?? []),
         ]),
     ];
-    if (!missing.length && input.status === 'PARTIAL_ANSWER' && input.completeness?.missingNoteVi)
+    if (!missing.length &&
+        ['INSUFFICIENT_EVIDENCE', 'PARTIAL_ANSWER'].includes(input.status) &&
+        input.completeness?.missingNoteVi)
         missing.push(input.completeness.missingNoteVi);
     if (!missing.length && ['AMBIGUOUS_QUERY', 'NEED_CLARIFICATION', 'KNOWLEDGE_GAP'].includes(input.status))
         missing.push(input.summaryVi);
@@ -55,6 +57,16 @@ export function buildStructuredOutput(input) {
     return {
         schema_version: '1.0',
         request_id: `req-${reqHash}`,
+        deliverable: input.deliverable,
+        conditions: input.conditions.length ? input.conditions : [...new Set(states)],
+        blocking_conditions: input.review?.blockers ?? [],
+        business_rules: claims
+            .filter((c) => input.evidence.some((e) => e.source_type === 'business_rule' && e.evidence_id === c.evidence_id))
+            .map((c) => ({ rule_id: c.evidence_id, description: c.statement_vi, evidence_id: c.evidence_id })),
+        assumptions: [],
+        warnings: input.limitations,
+        side_effects: [],
+        decision: null,
         status: input.status,
         reason_code: input.reasonCode,
         audience: input.userContext.audience,
@@ -64,6 +76,11 @@ export function buildStructuredOutput(input) {
         next_actions: [...missing, ...input.stepsVi],
         confidence: null,
         query_understanding: {
+            primary_entity: input.entities[0] ?? null,
+            secondary_intents: ctx?.intents.filter((v) => v !== input.primaryIntent) ?? [],
+            negations: ctx?.query.negations ?? [],
+            platform: q.match(/\b(?:web|mobile|ios|android|api|excel)\b/g) ?? [],
+            version: q.match(/\b(?:v\d+|phien ban \d+)\b/)?.[0] ?? null,
             module: input.evidence[0]?.module_vi ?? ctx?.route.primary ?? null,
             action: ctx?.actions ?? [],
             current_state: [...new Set([...(ctx?.statuses ?? []), ...states])],
@@ -121,6 +138,17 @@ const contract = z
     .object({
     schema_version: z.literal('1.0'),
     request_id: text,
+    deliverable: z
+        .object({ kind: text, title: text, columns: list, rows: z.array(list), source_id: text })
+        .strict()
+        .optional(),
+    conditions: list,
+    blocking_conditions: list,
+    business_rules: z.array(z.object({ rule_id: text, description: text, evidence_id: text }).strict()),
+    assumptions: list,
+    warnings: list,
+    side_effects: list,
+    decision: text.nullable(),
     reason_code: text,
     status: z.enum([
         'ANSWER_FOUND',
@@ -149,6 +177,11 @@ const contract = z
         conditions: list,
         domain_scope: text,
         module: text.nullable(),
+        primary_entity: text.nullable(),
+        platform: list,
+        version: text.nullable(),
+        negations: list,
+        secondary_intents: list,
         action: list,
         current_state: list,
         target_state: text.nullable(),
@@ -218,6 +251,19 @@ export function validateStructuredOutput(payload) {
     const errors = [];
     if (data.claims.some((c) => !data.evidence.some((e) => e.evidence_id === c.evidence_id)))
         errors.push('Missing claim evidence');
+    if (data.deliverable &&
+        (!data.evidence.some((e) => e.evidence_id === data.deliverable?.source_id) ||
+            data.deliverable.rows.some((row) => row.length !== data.deliverable?.columns.length)))
+        errors.push('Invalid deliverable');
+    if (data.business_rules.some((rule) => !data.evidence.some((e) => e.evidence_id === rule.evidence_id)))
+        errors.push('Unlinked rule');
+    if (['OUT_OF_DOMAIN', 'ACCESS_DENIED', 'INTERNAL_ERROR'].includes(data.status) &&
+        (data.evidence.length ||
+            data.claims.length ||
+            data.deliverable ||
+            data.answer.steps.length ||
+            data.business_rules.length))
+        errors.push('Unexpected material');
     if (data.status === 'ACCESS_DENIED' && (data.evidence.length || data.answer.steps.length || data.claims.length))
         errors.push('Access denied must be empty');
     if (data.status === 'ANSWER_FOUND' && !data.evidence.length && data.reason_code !== 'MCP_QUALITY_META')

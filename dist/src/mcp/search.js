@@ -1,4 +1,4 @@
-import { compatibleTopic } from './business-focus.js';
+import { compatibleTopic, externalPurpose } from './business-focus.js';
 import { reviewedRule } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
@@ -1952,9 +1952,9 @@ function cachedSearch(key, compute) {
     return hits;
 }
 export function searchKnowledgeScopes(query, scopes, limit, split = true) {
-    if (isOutOfDomainCodeOrInjectionProbe(query))
-        return [];
     const literal = getQaIndex().exact.has(qaField(query).normalized);
+    if (isOutOfDomainCodeOrInjectionProbe(query) || (!literal && externalPurpose(query)))
+        return [];
     const clean = literal ? query : stripParentheticalNegation(stripConversationalPreamble(query));
     const exact = literal || getQaIndex().exact.has(qaField(clean).normalized);
     const focused = !exact && scopes.some(s => s === 'qa_bank' || s === 'lifecycle' || s === 'troubleshooting') ? reviewedRule(normalizeVi(clean)) : undefined;
@@ -2424,6 +2424,8 @@ function searchVietnameseLogicInternal(rawQuery, scope = 'all', limit = 15) {
 }
 export function searchVietnameseLogic(query, scope = 'all', limit = 15) {
     const literal = getQaIndex().exact.has(qaField(query).normalized);
+    if (isOutOfDomainCodeOrInjectionProbe(query) || (!literal && externalPurpose(query)))
+        return [];
     const clean = literal ? query : stripParentheticalNegation(stripConversationalPreamble(query));
     const exact = literal || getQaIndex().exact.has(qaField(clean).normalized);
     if (exact && scope === 'all' && limit === 1 && !isOutOfDomainCodeOrInjectionProbe(query))

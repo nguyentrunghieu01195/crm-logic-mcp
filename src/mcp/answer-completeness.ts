@@ -36,8 +36,8 @@ export interface CompletenessValidationResult {
 const CHANNEL_EVIDENCE_PATTERNS: Readonly<Record<string, RegExp[]>> = {
   Excel: [/\b(?:excel|xuất\s+excel|xuat\s+excel|tệp\s+excel|file\s+excel|xuất\s+dữ\s+liệu|xuất\s+khách\s+hàng|xuất\s+báo\s+giá|csv|xlsx)\b/i],
   API: [/\b(?:api|open\s*api|public\s*api|rest\s*api|webhook|api\s+công\s+khai|api\s+nội\s+bộ|gọi\s+api|qua\s+api)\b/i],
-  Mobile: [/\b(?:mobile|ứng\s+dụng\s+di\s+động|app\s+di\s+động|trên\s+app|di\s+động|ios|android)\b/i],
-  Web: [/\b(?:web|giao\s+diện|màn\s+hình|trình\s+duyệt)\b/i],
+  Mobile: [/\b(?:mobile|điện\s+thoại|ứng\s+dụng\s+di\s+động|app\s+di\s+động|trên\s+app|di\s+động|ios|android)\b/i],
+  Web: [/\b(?:web|máy\s+tính|giao\s+diện|màn\s+hình|trình\s+duyệt)\b/i],
   Automation: [/\b(?:automation|autofly|tự\s+động\s+hóa|kịch\s+bản|sơ\s+đồ)\b/i],
   Integration: [/\b(?:google\s+sheets?|kiotviet|google\s+translate|misa|safebooks|ecount|shopee|haravan|pancake|nhanh\.?vn|tổng\s+đài|zalo|ghn|ghtk|viettel\s+post|vnpost|j&t|lalamove|ahamove|ship60|tích\s+hợp)\b/i],
 };

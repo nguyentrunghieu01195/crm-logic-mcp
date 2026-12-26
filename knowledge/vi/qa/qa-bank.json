@@ -93388,7 +93388,7 @@
       "Tại sao không bấm hủy thẳng đơn hàng bán đã xuất kho và đã thu tiền được?",
       "Các bước gỡ liên kết kho, quỹ và hạch toán trước khi hủy đơn hàng bán?"
     ],
-    "answerVi": "Để hủy đơn hàng bán đã phát sinh đầy đủ chứng từ liên kết, cần xử lý gỡ/hủy các chứng từ phát sinh phụ thuộc trước (như phiếu xuất kho đã tạo, khoản thu/phiếu thu thanh toán và chứng từ hạch toán liên quan theo quy định khóa sổ) rồi mới thực hiện hủy đơn hàng bán.",
+    "answerVi": "Trước khi hủy đơn bán, kiểm tra quyền, trạng thái đơn và từng dòng xuất kho, hoàn trả. Xuất một phần hoặc xuất hết nhưng chưa hoàn trả có thể chặn hủy. Đối chiếu riêng phiếu thu và chứng từ hạch toán với người phụ trách trước khi thao tác. Chưa có căn cứ để bắt buộc hủy mọi chứng từ liên kết theo một thứ tự chung hoặc mặc định hệ thống hoàn tiền.",
     "tags": [
       "hủy đơn hàng bán",
       "xuất kho",

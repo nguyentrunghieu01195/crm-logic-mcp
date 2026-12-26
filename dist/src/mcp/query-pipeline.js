@@ -1,4 +1,4 @@
-import { businessText } from './business-focus.js';
+import { businessText, externalPurpose } from './business-focus.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
  * @description Unified Query Understanding & Abstention Pipeline (Phase 2 & 3)
@@ -488,7 +488,7 @@ export function stripConversationalPreamble(raw) {
     if (vocab.exactQaSet.has(stripViDiacritics(repaired)))
         return repaired;
     const nfc = repairTransposition(businessText(repaired));
-    let stripped = nfc.replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
+    let stripped = nfc.replace(/^(?:em ơi |bạn ơi |anh ơi )?(?:cho (?:mình |tôi |em |anh )?hỏi|xin hỏi)\s+((?!về$).{10,})$/iu, '$1').replace(CONVERSATIONAL_PREAMBLE_RE, '').trim();
     if (stripped === nfc) {
         const colonStripped = nfc.replace(GENERIC_COLON_INQUIRY_PREAMBLE_RE, '').trim();
         if (colonStripped.length >= 10)
@@ -555,7 +555,7 @@ export function analyzeBusinessQuery(rawQuery) {
     // before external tech/life topics so queries like "Lỗi API Getfly trên Docker/Ubuntu" are NOT short-circuited.
     const domain = classifyDomainScope(query.nfc, query.normalized, query.expandedForSearch, route, entities);
     const isMcpQualityMeta = domain.scope === 'MCP_QUALITY_META';
-    const isOutOfScope = domain.scope === 'OUT_OF_DOMAIN' || domain.scope === 'UNSUPPORTED_VERSION';
+    const isOutOfScope = (externalPurpose(query.nfc) && !getCorpusVocabulary().exactQaSet.has(query.normalized)) || domain.scope === 'OUT_OF_DOMAIN' || domain.scope === 'UNSUPPORTED_VERSION';
     const outOfScopeReason = isOutOfScope ? domain.reasonVi : null;
     let questionForm = 'general';
     if (baseIntent.has('comparison')) {

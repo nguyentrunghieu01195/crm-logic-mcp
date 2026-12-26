@@ -55,23 +55,115 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
   )
     return;
   if (
+    /\bphieu chuyen kho\b/.test(q) &&
+    /\b(?:vong doi|trang thai|tu choi|duyet xuat|duyet nhap|cho nhap|cho xuat)\b/.test(q) &&
+    !/\b(?:quyen|cau hinh|sua|xoa|nhap tep|ke toan|tra hang|dong bo)\b/.test(q)
+  ) {
+    return hit(
+      'inventory.transfer.lifecycle',
+      'Trạng thái phiếu chuyển kho',
+      'Kho',
+      'Phiếu chuyển kho chờ duyệt xuất tại kho xuất. Sau khi xuất, phiếu chờ nhập tại kho nhận. Duyệt bước nhập cuối cùng mới hoàn thành. Không thể duyệt hoặc từ chối tiếp phiếu đã hoàn thành hay đã hủy.',
+      {
+        blockers: ['Phiếu đã hoàn thành hoặc đã hủy.'],
+        steps: ['Kiểm tra trạng thái và kho đang xử lý.', 'Kiểm tra quyền duyệt ở bước tương ứng.'],
+        scope: 'Duyệt và từ chối phiếu chuyển kho',
+      },
+    );
+  }
+  if (
+    /\bton quy (?:hien tai|bay gio)\b/.test(q) &&
+    /\b(?:tinh|cong thuc|cach cong tru)\b/.test(q) &&
+    !/\b(?:theo ky|cuoi ky|bao cao|kiem ke|sai lech|khong khop|quyen)\b/.test(q)
+  ) {
+    return hit(
+      'fund.current.balance',
+      'Cách tính lại tồn quỹ hiện tại',
+      'Quỹ tiền',
+      'Tồn quỹ hiện tại bằng số dư đầu kỳ cộng phiếu thu hoàn thành, trừ phiếu chi hoàn thành, cộng chuyển đến và trừ chuyển đi đã duyệt hợp lệ. Nếu chưa khai báo ngày chốt thì phần số dư đầu kỳ bằng 0. Khi có mốc chốt, chỉ tính chứng từ có ngày giờ lớn hơn mốc chốt. Khi cập nhật riêng từng phiếu, kiểm tra theo ngày lịch có thể khác với tính lại toàn bộ.',
+      {
+        steps: [
+          'Xác định quỹ, mốc chốt và số dư đầu kỳ.',
+          'Đối chiếu trạng thái, ngày giờ và chiều của từng chứng từ.',
+        ],
+        scope: 'Tính lại số tồn hiện tại của một quỹ',
+      },
+    );
+  }
+  if (
+    /\bkhach (?:hang )?(?:khong (?:lay|nhan)|tu choi nhan)\b/.test(q) &&
+    /\bxuat kho\b/.test(q) &&
+    !/\bhuy\b/.test(q)
+  ) {
+    return hit(
+      'order.delivery.refused',
+      'Khách từ chối nhận sau khi xuất kho',
+      'Đơn hàng',
+      'Đối chiếu lượng xuất kho và lượng hàng thực nhận lại. Không tự hủy đơn hoặc hoàn tiền chỉ vì khách từ chối nhận.',
+      {
+        status: 'NEED_CLARIFICATION',
+        missing: ['Bạn cần hủy đơn bán hay ghi nhận hàng trả lại?'],
+        related: ['Kho', 'Quỹ tiền'],
+      },
+    );
+  }
+  if (
+    /\bngay sinh\b/.test(q) &&
+    /\bkhach hang\b/.test(q) &&
+    /\b(?:luu|ghi nhan|nhap)\b/.test(q) &&
+    !/\b(?:dong bo|tich hop|lien he|truong tuy chinh|tu dong|chi tiet|dinh dang|quyen|chan|bao loi)\b/.test(q)
+  ) {
+    return hit(
+      'account.birthday',
+      'Ngày sinh khách hàng',
+      'Khách hàng',
+      'Có thể lưu ngày sinh trên hồ sơ khách hàng. Chỉ nhập khi được phép và kiểm tra quyền xem thông tin cá nhân. Chưa xác minh quyền của tài khoản hiện tại.',
+      { steps: ['Kiểm tra trường ngày sinh trên hồ sơ khách hàng và phạm vi được phép chỉnh sửa.'] },
+    );
+  }
+  if (
+    /\b(?:sua|cap nhat|chinh sua)\b/.test(q) &&
+    /\bdon (?:hang )?(?:mua|ban)\b/.test(q) &&
+    /\b(?:tat|vo hieu hoa) (?:phan he |module )?kho\b/.test(q)
+  ) {
+    const rule = hit(
+      'order.edit.disabled-warehouse',
+      'Sửa đơn khi tắt phân hệ kho',
+      'Đơn hàng',
+      'Ở phiên bản đã cập nhật, khi sửa đơn bán hoặc đơn mua, nếu phân hệ kho đang tắt thì giá trị kho gửi lại bị bỏ qua và kho cũ được giữ nguyên. Phiên bản trước có thể báo lỗi. Quy tắc này chỉ áp dụng cho sửa đơn.',
+      { status: 'PARTIAL_ANSWER', missing: ['Cần đối chiếu phiên bản đang chạy và trạng thái phân hệ kho.'] },
+    );
+    rule.review.verified = false;
+    return rule;
+  }
+  if (
     /\b(?:truong (?:tuy chinh|tu dinh nghia|mo rong)|custom fields?)\b/.test(q) &&
     /\b(?:luu|ghi nhan|ghi lai|nhap|them|quan ly|chua|khai bao)\b/.test(q) &&
     !/\b(?:lien he|ngay|gio|trung|bat buoc|dinh dang|tich hop|cai dat he thong|bieu mau|ket noi|cap nhat|an khi|xoa|ecount|autofly|trong file|phan quyen|loc|tim kiem|dong bo|san pham|don hang|hop dong|cong viec|bao gia|nha cung cap)\b/.test(
       q,
     )
   ) {
-    const account = /\b(?:khach hang|ho so khach|kh)\b/.test(q);
+    const account = /\b(?:khach hang|ho so khach|kh|khach muon|khach can|ho so cua khach)\b/.test(q);
+    const bounded =
+      /\b(?:chi (?:cho )?chon|lua chon co dinh|gioi han (?:cac )?gia tri|chon (?:mot|1) trong|danh sach co san)\b/.test(
+        q,
+      );
+    const choice = bounded && account && !/\b(?:nhom mau|benh|y te|ton giao|nhay cam|cccd|mat khau)\b/.test(q);
     return hit(
       'field.account.values',
       'Kiểu dữ liệu của trường tùy chỉnh khách hàng',
       'Khách hàng',
-      'Với hồ sơ khách hàng, có thể thiết lập trường tùy chỉnh dạng văn bản hoặc danh sách lựa chọn. Dùng danh sách nếu cần giới hạn các giá trị nhập. Khả năng cấu hình trường chưa xác nhận quyền lưu từng loại dữ liệu.',
+      (choice
+        ? 'Nên dùng danh sách lựa chọn. Khai báo từng giá trị cho phép trong danh sách, tránh nhập văn bản tự do. '
+        : '') +
+        'Với hồ sơ khách hàng, có thể thiết lập trường tùy chỉnh dạng văn bản hoặc danh sách lựa chọn. Dùng danh sách nếu cần giới hạn các giá trị nhập. Khả năng cấu hình trường chưa xác nhận quyền lưu từng loại dữ liệu.',
       {
-        status: account ? 'PARTIAL_ANSWER' : 'NEED_CLARIFICATION',
-        missing: account
-          ? ['Cần xác minh quyền và quy định lưu dữ liệu cụ thể.']
-          : ['Bạn muốn thêm trường trên hồ sơ khách hàng hay đối tượng nào khác?'],
+        status: choice ? 'ANSWER_FOUND' : account ? 'PARTIAL_ANSWER' : 'NEED_CLARIFICATION',
+        missing: choice
+          ? []
+          : account
+            ? ['Cần xác minh quyền và quy định lưu dữ liệu cụ thể.']
+            : ['Bạn muốn thêm trường trên hồ sơ khách hàng hay đối tượng nào khác?'],
         steps: [
           'Chọn đúng phân hệ trong cấu hình trường tùy chỉnh.',
           'Kiểm tra loại trường và quyền truy cập trước khi nhập dữ liệu.',
@@ -273,14 +365,27 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
       'Nếu chưa rõ nguyên nhân, đối chiếu từng điều kiện trên với lỗi thực tế. Không mặc định do thiếu tồn kho.',
     );
   }
-  if (purchase && /\b(?:nhap (?:kho )?(?:het|du|toan bo)|da nhap kho)\b/.test(q)) {
+  if (
+    purchase &&
+    /\b(?:nhap (?:kho )?(?:het|du|toan bo)|da nhap kho(?! (?:mot phan|mot nua|chua du)))\b/.test(q)
+  ) {
     status = 'CONFLICTING_EVIDENCE';
     missing.push(
       'Mô tả nhập đủ chưa trả và điều kiện kiểm tra từng dòng chưa thống nhất. Cần xác minh số lượng thực nhập và trả.',
     );
   }
   const scope = !sale && !purchase ? 'Đơn bán và đơn mua' : entity;
+  const saleState = !sale
+    ? ''
+    : /\b(?:chua xuat|chua co phieu xuat)\b/.test(q)
+      ? 'Chưa xuất kho thì chưa có điều kiện chặn do đã xuất. Vẫn phải kiểm tra quyền và trạng thái đơn.'
+      : /\b(?:hoan tra|tra lai|tra hang) (?:mot phan|het|toan bo)\b/.test(q)
+        ? 'Cần kiểm tra từng dòng xuất và hoàn trả. Không suy ra được quyền hủy chỉ từ tổng số hàng trả.'
+        : /\bxuat (?:kho )?(?:mot phan|mot nua)\b/.test(q)
+          ? 'Đơn đã xuất kho một phần bị chặn hủy.'
+          : '';
   const summary = [
+    saleState,
     !sale && !purchase
       ? 'Cần phân biệt đơn bán và đơn mua để kiểm tra kho.'
       : 'Kiểm tra điều kiện hủy ' + entity + ' trước khi xử lý chứng từ liên quan.',
@@ -294,7 +399,8 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
       ? 'Sau khi hủy thành công, hệ thống xử lý lại công nợ nếu có khách hàng, lấy được công nợ hợp lệ và trạng thái trước đó khác Chờ duyệt. Không mặc định phiếu thu đã được hoàn.'
       : '',
     /\b(?:thu|thanh toan)\b/.test(q)
-      ? 'Việc thu một phần chưa đủ kết luận. Đối chiếu phiếu thu, trạng thái đơn và số lượng hoàn trả.'
+      ? (/\b(?:thu|thanh toan) mot phan\b/.test(q) ? 'Việc thu một phần' : 'Thông tin thu tiền') +
+        ' chưa đủ kết luận. Đối chiếu phiếu thu, trạng thái đơn và số lượng hoàn trả.'
       : '',
   ]
     .filter(Boolean)
