@@ -6,3 +6,5 @@ dist/api/
 logs/
 *.log
 .DS_Store
+reports/
+docs/BUSINESS_RULE_MODEL.md
