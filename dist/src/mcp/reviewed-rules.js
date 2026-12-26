@@ -34,6 +34,41 @@ export function reviewedRule(q) {
             score: 950,
         };
     }
+    if (/\b(?:khach hang|ho so khach)\b/.test(q) &&
+        /\b(?:nut|cho nao|o dau|vi tri)\b/.test(q) &&
+        /\bsua\b/.test(q) &&
+        !/truong|nguon|xoa|mobile|lien he|api/.test(q)) {
+        return hit('account.edit.web', 'Sửa hồ sơ khách hàng trên web', 'Khách hàng', 'Ở trang chi tiết hoặc khung xem nhanh của khách hàng trên web, biểu tượng Sửa chỉ hiện khi tài khoản được phép chỉnh sửa hồ sơ đang mở.', {
+            scope: 'Hồ sơ khách hàng trên web',
+            permissions: ['Được sửa hồ sơ khách hàng đang mở.'],
+            steps: [
+                'Mở danh sách Khách hàng rồi chọn đúng hồ sơ.',
+                'Trong chi tiết hoặc xem nhanh, rê chuột lên biểu tượng để tìm nhãn Sửa.',
+                'Chọn Sửa để mở biểu mẫu. Nếu không thấy biểu tượng, kiểm tra quyền sửa trên chính hồ sơ này.',
+            ],
+        });
+    }
+    if (/\b(?:tao|them)(?: moi)? khach hang\b/.test(q) &&
+        !/\b(?:lien he|api|trung|tich hop|nhap|excel|quyen|don|dong bo|automation|mau|chien dich|google|sheets|nguon|quy trinh|tu dong|qua|cau hinh)\b/.test(q)) {
+        const validation = [
+            'Mã khách hàng được chỉ định đã tồn tại.',
+            'Giới tính nằm ngoài danh sách được hỗ trợ.',
+            'Loại người giới thiệu khác người dùng và khách hàng.',
+            'Có mã tham chiếu người giới thiệu nhưng thiếu loại người giới thiệu.',
+            'Có định danh người dùng mạng xã hội nhưng thiếu tên mạng xã hội.',
+        ];
+        return hit('account.create.validation', 'Kiểm tra khi tạo khách hàng', 'Khách hàng', 'Khi tạo khách hàng, hệ thống kiểm tra mã trùng và tính hợp lệ của thông tin được gửi. Các trường hợp bị từ chối gồm ' +
+            validation.join(' '), {
+            scope: 'Khách hàng',
+            operation: 'Tạo khách hàng',
+            blockers: validation,
+            validation,
+            steps: [
+                'Gửi thông tin tạo khách hàng trên môi trường thử.',
+                'Kiểm tra lỗi dữ liệu và xác nhận chưa phát sinh hồ sơ mới.',
+            ],
+        });
+    }
     if (/\b(?:api|webhook|sdk|excel|import|export|in an|in mau|dieu khien|du bao|tu vi|chan doan|v[1-57-9])\b/.test(q))
         return;
     if (/\bphieu chuyen kho\b/.test(q) &&
@@ -82,7 +117,7 @@ export function reviewedRule(q) {
         /\b(?:luu|ghi nhan|ghi lai|nhap|them|quan ly|chua|khai bao)\b/.test(q) &&
         !/\b(?:lien he|ngay|gio|trung|bat buoc|dinh dang|tich hop|cai dat he thong|bieu mau|ket noi|cap nhat|an khi|xoa|ecount|autofly|trong file|phan quyen|loc|tim kiem|dong bo|san pham|don hang|hop dong|cong viec|bao gia|nha cung cap)\b/.test(q)) {
         const account = /\b(?:khach hang|ho so khach|kh|khach muon|khach can|ho so cua khach)\b/.test(q);
-        const bounded = /\b(?:chi (?:cho )?chon|lua chon co dinh|gioi han (?:cac )?gia tri|chon (?:mot|1) trong|danh sach co san)\b/.test(q);
+        const bounded = /\b(?:chi (?:cho )?chon|lua chon co dinh|gioi han (?:cac )?gia tri|chon (?:mot|1) trong|danh sach co san|danh sach lua chon)\b/.test(q);
         const choice = bounded && account && !/\b(?:nhom mau|benh|y te|ton giao|nhay cam|cccd|mat khau)\b/.test(q);
         return hit('field.account.values', 'Kiểu dữ liệu của trường tùy chỉnh khách hàng', 'Khách hàng', (choice
             ? 'Nên dùng danh sách lựa chọn. Khai báo từng giá trị cho phép trong danh sách, tránh nhập văn bản tự do. '
@@ -190,6 +225,15 @@ export function reviewedRule(q) {
     // return, shipment or a payment. Keep these in their own catalogs.
     if (/\bhuy (?:duoc |bo )?(?:phieu|khoan|dot|ky|lich|lenh|yeu cau|giao dich|hoa don|van don|thanh toan)\b/.test(q))
         return;
+    if (/\bdon\b/.test(q) &&
+        /\b(?:thu coc|nhan coc|da thu tien)\b/.test(q) &&
+        /\b(?:khong lay|khong nhan|tu choi)\b/.test(q) &&
+        !/\bhuy\b/.test(q))
+        return hit('order.reconcile', 'Đối soát đơn và khoản đã thu', 'Đơn hàng', 'Đối chiếu khoản cọc đã thu với phiếu thu và trạng thái đơn. Chưa đủ dữ kiện để kết luận hủy đơn hay hoàn tiền.', {
+            status: 'NEED_CLARIFICATION',
+            missing: ['Đơn đã xuất kho chưa và khách muốn hủy hay trả hàng?'],
+            related: ['Quỹ tiền', 'Kho'],
+        });
     const order = /\b(?:don (?:hang|ban|mua)|huy don|(?:sales?|purchase) order)\b/.test(q);
     const cancel = /\b(?:huy (?:duoc |bo )?don|huy (?:duoc|khong|the nao|nhu the nao)|cancel|(?:co |bi |muon |duoc |khong |thi |de )huy(?: duoc| khong| lai|$))\b/.test(q);
     const unspecified = !cancel &&
@@ -243,6 +287,11 @@ export function reviewedRule(q) {
         missing.push('Mô tả nhập đủ chưa trả và điều kiện kiểm tra từng dòng chưa thống nhất. Cần xác minh số lượng thực nhập và trả.');
     }
     const scope = !sale && !purchase ? 'Đơn bán và đơn mua' : entity;
+    const unissued = sale && /(?:chua xuat|chua co phieu xuat)/.test(q);
+    if (unissued) {
+        blockers.pop();
+        steps.splice(1, 2, 'Kiểm tra đơn đang chọn còn hiệu lực và không ở trạng thái chặn hủy.', 'Sau khi thao tác, kiểm tra trạng thái Đã hủy. Nếu bị chặn, ghi nhận trạng thái và thông báo lỗi.');
+    }
     const saleState = !sale
         ? ''
         : /\b(?:chua xuat|chua co phieu xuat)\b/.test(q)
@@ -260,15 +309,17 @@ export function reviewedRule(q) {
         'Đơn phải còn hiệu lực, trong phạm vi xem và có quyền hủy. Đã hủy, đã hoàn thành hoặc đang giao hàng đều bị chặn hủy.',
         purchase
             ? 'Kiểm tra số lượng nhập và trả theo từng dòng. Nhập một phần là điều kiện chặn.'
-            : sale
-                ? 'Đã xuất kho một phần hoặc xuất hết nhưng chưa hoàn trả thì bị chặn hủy. Kiểm tra phiếu nhập hoàn trả và lượng thực tế từng dòng.'
-                : 'Đối chiếu xuất kho ở đơn bán và nhập kho ở đơn mua.',
+            : unissued
+                ? ''
+                : sale
+                    ? 'Đã xuất kho một phần hoặc xuất hết nhưng chưa hoàn trả thì bị chặn hủy. Kiểm tra phiếu nhập hoàn trả và lượng thực tế từng dòng.'
+                    : 'Đối chiếu xuất kho ở đơn bán và nhập kho ở đơn mua.',
         sale
             ? 'Sau khi hủy thành công, hệ thống xử lý lại công nợ nếu có khách hàng, lấy được công nợ hợp lệ và trạng thái trước đó khác Chờ duyệt. Không mặc định phiếu thu đã được hoàn.'
             : '',
         /\b(?:thu|thanh toan)\b/.test(q)
             ? (/\b(?:thu|thanh toan) mot phan\b/.test(q) ? 'Việc thu một phần' : 'Thông tin thu tiền') +
-                ' chưa đủ kết luận. Đối chiếu phiếu thu, trạng thái đơn và số lượng hoàn trả.'
+                ' chưa đủ kết luận. Đối chiếu phiếu thu, trạng thái đơn và chứng từ liên quan.'
             : '',
     ]
         .filter(Boolean)

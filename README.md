@@ -68,6 +68,8 @@ git push -u origin main
 
 ## 3. Kiểm thử local
 
+Xem [kiểm thử theo vai trò](docs/ADVANCED_QUALITY.md) và [kết quả so sánh trước và sau](reports/FINAL_SCORECARD.md).
+
 ```bash
 npm install
 npm run typecheck

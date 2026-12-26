@@ -1,5 +1,4 @@
 import { deliver } from './deliverable.js';
-import { excerpt } from './business-focus.js';
 import { getScreens } from './loader.js';
 import { normalizeVi } from './search.js';
 import { buildStructuredOutput, validateStructuredOutput, } from './structured-output.js';
@@ -255,7 +254,7 @@ export function renderRoleAdaptiveSection(userContext, facts) {
             break;
         }
         case 'CUSTOMER_SUPPORT': {
-            lines.push(`- **Phân loại nhóm sự cố cần khoanh vùng**: Lỗi sử dụng | Lỗi phân quyền | Lỗi cấu hình | Lỗi dữ liệu | Lỗi tích hợp | Giới hạn tính năng (chỉ kết luận lỗi hệ thống khi đã loại trừ 6 nhóm trên).`, `- **Cây quyết định kiểm tra theo thứ tự (Support Decision Tree)** cho **${targetEntity}**:`, '  1. Kiểm tra **Quyền tài khoản & phạm vi dữ liệu** (nhóm quyền, phụ trách/phòng ban, bảo mật trường nhạy cảm).', '  2. Kiểm tra **Trạng thái hiện tại & điều kiện chặn** (đã duyệt, đã xuất kho, đã khóa kỳ/dự án, đã chốt số dư).', '  3. Kiểm tra **Cấu hình phân hệ / Tích hợp** đang bật hay tắt trên hệ thống của khách hàng.', '  4. Kiểm tra **Dữ liệu đầu vào & chứng từ liên kết** (ngày chứng từ, mã tham chiếu, bản ghi trùng).', '- **Thông tin cần thu thập cho ticket trước khi chuyển kỹ thuật**: Tên màn hình, tài khoản thao tác, mã chứng từ/ID bản ghi, thời điểm thao tác, ảnh chụp thông báo lỗi và cấu hình liên quan.', `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${excerpt(facts.coreSummaryVi, 260)} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`);
+            lines.push(`- **Phân loại nhóm sự cố cần khoanh vùng**: Lỗi sử dụng | Lỗi phân quyền | Lỗi cấu hình | Lỗi dữ liệu | Lỗi tích hợp | Giới hạn tính năng (chỉ kết luận lỗi hệ thống khi đã loại trừ 6 nhóm trên).`, `- **Cây quyết định kiểm tra theo thứ tự (Support Decision Tree)** cho **${targetEntity}**:`, '  1. Kiểm tra **Quyền tài khoản & phạm vi dữ liệu** (nhóm quyền, phụ trách/phòng ban, bảo mật trường nhạy cảm).', '  2. Kiểm tra **Trạng thái hiện tại & điều kiện chặn** (đã duyệt, đã xuất kho, đã khóa kỳ/dự án, đã chốt số dư).', '  3. Kiểm tra **Cấu hình phân hệ / Tích hợp** đang bật hay tắt trên hệ thống của khách hàng.', '  4. Kiểm tra **Dữ liệu đầu vào & chứng từ liên kết** (ngày chứng từ, mã tham chiếu, bản ghi trùng).', '- **Thông tin cần thu thập cho ticket trước khi chuyển kỹ thuật**: Tên màn hình, tài khoản thao tác, mã chứng từ/ID bản ghi, thời điểm thao tác, ảnh chụp thông báo lỗi và cấu hình liên quan.', `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${facts.coreSummaryVi} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`);
             break;
         }
         case 'BUSINESS_ANALYST': {
@@ -305,7 +304,7 @@ export function renderRoleAdaptiveSection(userContext, facts) {
             break;
         }
         case 'EXECUTIVE': {
-            lines.push(`- **Tóm tắt quản trị (Decision-First)**: ${excerpt(facts.coreSummaryVi, 280)}`, `- **Rủi ro vận hành & kiểm soát**: ${facts.hasBlockingCondition || facts.isDestructiveAction
+            lines.push(`- **Tóm tắt quản trị (Decision-First)**: ${facts.coreSummaryVi}`, `- **Rủi ro vận hành & kiểm soát**: ${facts.hasBlockingCondition || facts.isDestructiveAction
                 ? 'Kiểm tra quyền, điều kiện chặn và đối chiếu chứng từ trước khi xác nhận tác động.'
                 : 'Cần chuẩn hóa phân quyền và cấu hình đồng nhất để số liệu báo cáo và vận hành nhất quán giữa các phòng ban.'}`, '- **Giới hạn số liệu**: MCP Logic cung cấp chuẩn nghiệp vụ và công thức định nghĩa; các chỉ số doanh thu, dòng tiền hay ROI thực tế phải được lấy từ hệ thống báo cáo dữ liệu chính thức của doanh nghiệp.');
             break;
@@ -376,6 +375,7 @@ export function renderStructuredJsonResponse(userContext, facts) {
         : [];
     const payload = buildStructuredOutput({
         query: facts.query,
+        business: facts.business, constraints: facts.constraints, gaps: facts.gaps,
         status: facts.status,
         reasonCode: facts.reasonCode,
         userContext,

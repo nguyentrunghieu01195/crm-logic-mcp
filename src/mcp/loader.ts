@@ -208,8 +208,15 @@ export function getBusinessRulesByModule(moduleId: string): BusinessRuleVi[] {
   return readJsonCached<BusinessRuleVi[]>(`rules/${sanitizeSlug(moduleId)}.json`, []);
 }
 
+let screenProjection:{rows:ScreenInfoVi[];value:ScreenInfoVi[]}|undefined;
 export function getScreens(): ScreenInfoVi[] {
-  return readJsonCached<ScreenInfoVi[]>('features/screens.json', []);
+  const rows=readJsonCached<ScreenInfoVi[]>('features/screens.json', [])
+  if(screenProjection?.rows!==rows){
+    // The parent navigation group is shared. Use the localized purchase detail label.
+    screenProjection={rows,value:rows.map(row=>row.screenNameVi==='bán hàng'&&row.requiredPermissionsVi.some(p=>p.includes('(Đơn hàng mua)'))?
+      {...row,screenNameVi:'Đơn nhập hàng (đơn hàng mua)'}:row)}
+  }
+  return screenProjection.value;
 }
 
 export function getDataFieldGroups(): DataFieldGroupVi[] {

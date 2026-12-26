@@ -185,8 +185,15 @@ export function getBusinessRulesIndex() {
 export function getBusinessRulesByModule(moduleId) {
     return readJsonCached(`rules/${sanitizeSlug(moduleId)}.json`, []);
 }
+let screenProjection;
 export function getScreens() {
-    return readJsonCached('features/screens.json', []);
+    const rows = readJsonCached('features/screens.json', []);
+    if (screenProjection?.rows !== rows) {
+        // The parent navigation group is shared. Use the localized purchase detail label.
+        screenProjection = { rows, value: rows.map(row => row.screenNameVi === 'bán hàng' && row.requiredPermissionsVi.some(p => p.includes('(Đơn hàng mua)')) ?
+                { ...row, screenNameVi: 'Đơn nhập hàng (đơn hàng mua)' } : row) };
+    }
+    return screenProjection.value;
 }
 export function getDataFieldGroups() {
     return readJsonCached('features/data-fields.json', []);

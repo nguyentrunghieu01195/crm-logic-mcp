@@ -1,3 +1,4 @@
+import { presentation } from './presentation.js';
 import { z } from 'zod';
 import { fold } from './business-focus.js';
 import { ALL_AUDIENCE_ROLES, type AudienceRole, type OutputFormat } from './user-context.js';
@@ -103,6 +104,7 @@ const presentations: Record<string, AudienceRole> = {
 };
 export function requestsPresentation(q: string) {
   return Boolean(
+    presentation(q).objective ||
     declaredRole(q) ||
     objectives.some(([p]) => p.test(fold(q))) ||
     /\b(?:json|ai agent|tung buoc|checklist)\b/.test(fold(q)),
@@ -154,10 +156,16 @@ export function planRequest(turn: string, opts: Options & { outputFormat?: Outpu
         : [];
   const raw = [...turns, turn].join(' ');
   const q = fold(turn);
+  const constraints = presentation(turn);
   const format = opts.response_format ?? 'auto';
   const objective =
-    presentations[format] ?? presentations[opts.intent ?? ''] ?? objectives.find(([re]) => re.test(q))?.[1];
-  const requested = opts.outputFormat ?? (format === 'auto' ? undefined : format === 'json' ? 'json' : 'markdown');
+    presentations[format] ??
+    presentations[opts.intent ?? ''] ??
+    constraints.objective ??
+    objectives.find(([re]) => re.test(q))?.[1];
+  const requested =
+    opts.outputFormat ??
+    (format === 'auto' ? (constraints.wantsJson ? 'json' : undefined) : format === 'json' ? 'json' : 'markdown');
   const audience =
     objective ??
     resolveAlias(opts.audience) ??
@@ -165,5 +173,18 @@ export function planRequest(turn: string, opts: Options & { outputFormat?: Outpu
     (typeof c === 'object' ? resolveAlias(c.audience) : undefined) ??
     turns.map(declaredRole).reverse().find(Boolean);
   const question = turns.reduce(mergeTurn, '');
-  return { raw, question: mergeTurn(question, turn), audience, format, requested };
+  const cleaned = constraints.business;
+  const onlyFormat =
+    !!question &&
+    /^(?:viet |cho |lap )?(?:toi )?(?:test case|bang quyet dinh|json|cua truong hop nay|truong hop nay|tinh huong nay)/.test(
+      fold(cleaned),
+    );
+  return {
+    raw,
+    question: onlyFormat ? question : mergeTurn(question, cleaned),
+    audience,
+    format,
+    requested,
+    constraints,
+  };
 }

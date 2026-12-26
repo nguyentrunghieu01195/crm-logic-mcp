@@ -30,6 +30,9 @@
     "quality:audience": "bash tests/quality/batch.sh audience | node tests/quality/audience-gate.mjs",
     "quality:full": "bash tests/quality/batch.sh",
     "quality:performance": "node evaluation/performance.mjs",
+    "advanced:gate": "bash tests/advanced/gate.sh",
+    "advanced:compare": "bash tests/advanced/compare.sh",
+    "advanced:report": "node tests/advanced/report.mjs",
     "quality:inventory": "node tests/quality/inventory.mjs"
   },
   "engines": {

@@ -246,7 +246,7 @@ export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
     const rule = candidates[0]?.review;
     if (rule) {
         const hit = candidates[0];
-        const completeness = validateAnswerCompleteness(semantics, [hit.summaryVi], rule.status);
+        const completeness = validateAnswerCompleteness(semantics, [hit.titleVi + ' ' + hit.categoryVi + ' ' + hit.summaryVi], rule.status);
         const status = rule.status === 'ANSWER_FOUND' ? completeness.recommendedStatus : rule.status;
         const reasonVi = [...rule.missing, completeness.missingNoteVi].filter(Boolean).join(' ');
         return { status, accepted: [hit], rejectedCount: candidates.length - 1, reasonVi, semantics,

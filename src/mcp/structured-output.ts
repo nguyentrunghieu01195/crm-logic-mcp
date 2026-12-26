@@ -1,3 +1,6 @@
+import { businessSchema, type BusinessFacts, uniq } from './semantic.js';
+import { testCaseSchema } from './test-case-generator.js';
+import type { Presentation } from './presentation.js';
 import type { Deliverable } from './deliverable.js';
 import { z } from 'zod';
 import { zodToJsonSchema } from 'zod-to-json-schema';
@@ -59,6 +62,16 @@ export interface StructuredRequirementItem {
 
 export interface UniversalStructuredResponse {
   schema_version: '1.0';
+  business_facts?: BusinessFacts;
+  allow_conditions: string[];
+  exceptions: string[];
+  state_transitions: string[];
+  missing_evidence: string[];
+  completion_status: 'COMPLETE' | 'INCOMPLETE' | 'NOT_APPLICABLE';
+  decision_detail: { value: 'UNKNOWN' | 'BLOCKED' | 'ALLOWED'; reason: string; evidence_ids: string[] };
+  requested_count: number | null;
+  required_fields: string[];
+
   deliverable?: Deliverable;
   conditions: string[];
   blocking_conditions: string[];
@@ -125,6 +138,9 @@ export interface UniversalStructuredResponse {
 }
 
 export interface BuildStructuredOutputInput {
+  business?: BusinessFacts;
+  constraints?: Presentation;
+  gaps?: string[];
   query: string;
   status: AnswerStatus;
   reasonCode: string;
@@ -192,6 +208,7 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
   const missing = [
     ...new Set([
       ...(input.review?.missing ?? []),
+      ...(input.gaps ?? []),
       ...(input.completeness?.missingRequirements.map((r) => r.labelVi) ?? []),
     ]),
   ];
@@ -203,6 +220,26 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     missing.push(input.completeness.missingNoteVi);
   if (!missing.length && ['AMBIGUOUS_QUERY', 'NEED_CLARIFICATION', 'KNOWLEDGE_GAP'].includes(input.status))
     missing.push(input.summaryVi);
+  const b = input.business;
+  if (
+    ['PARTIAL_ANSWER', 'INSUFFICIENT_EVIDENCE', 'CONFLICTING_EVIDENCE'].includes(input.status) &&
+    !missing.length
+  )
+    missing.push(
+      input.evidence.length
+        ? 'Cần xác nhận phạm vi áp dụng của nguồn “' +
+            input.evidence[0]!.title_vi +
+            '” cho tình huống đã nêu. Các tài liệu liên quan chưa đủ để kết luận.'
+        : 'Chưa có nguồn trực tiếp xác nhận thao tác và đối tượng đã nêu.',
+    );
+  for (const reason of missing)
+    if (!unanswered.some((x) => x.label_vi === reason))
+      unanswered.push({
+        kind: 'action',
+        label_vi: reason,
+        status: input.status === 'CONFLICTING_EVIDENCE' ? 'CONFLICTED' : 'NOT_FOUND',
+      });
+  const conditions = uniq([...(b?.conditions ?? []), ...input.conditions, ...states]);
   const returned = input.evidence.length;
   const limit = input.limit ?? Math.max(returned, 1);
 
@@ -210,8 +247,25 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     schema_version: '1.0',
     request_id: `req-${reqHash}`,
     deliverable: input.deliverable,
-    conditions: input.conditions.length ? input.conditions : [...new Set(states)],
-    blocking_conditions: input.review?.blockers ?? [],
+    conditions,
+    business_facts: b,
+    allow_conditions: b?.allow ?? [],
+    exceptions: b?.exceptions ?? input.exceptionsVi,
+    state_transitions: b?.transitions ?? [],
+    completion_status: missing.length
+      ? 'INCOMPLETE'
+      : input.status === 'ANSWER_FOUND'
+        ? 'COMPLETE'
+        : 'NOT_APPLICABLE',
+    missing_evidence: missing,
+    decision_detail: {
+      value: b?.conclusion ?? 'UNKNOWN',
+      reason: b?.reason ?? 'Chưa có quyết định trên bản ghi cụ thể.',
+      evidence_ids: b ? [b.evidence_id] : [],
+    },
+    requested_count: input.constraints?.requested ?? null,
+    required_fields: input.constraints?.required ?? [],
+    blocking_conditions: b?.blocking ?? input.review?.blockers ?? [],
     business_rules: claims
       .filter((c) =>
         input.evidence.some((e) => e.source_type === 'business_rule' && e.evidence_id === c.evidence_id),
@@ -250,13 +304,13 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
       ambiguity: ['NEED_CLARIFICATION', 'AMBIGUOUS_QUERY'].includes(input.status),
       primary_intent: input.primaryIntent,
       entities: input.entities,
-      conditions: input.conditions,
+      conditions,
       domain_scope: input.domainScope,
     },
     answer: {
       summary: input.summaryVi,
       details: input.detailsVi,
-      conditions: input.conditions,
+      conditions,
       exceptions: input.exceptionsVi,
       steps: input.stepsVi,
     },
@@ -296,9 +350,28 @@ const requirement = z
 const contract = z
   .object({
     schema_version: z.literal('1.0'),
+    business_facts: businessSchema.optional(),
+    allow_conditions: list,
+    exceptions: list,
+    state_transitions: list,
+    missing_evidence: list,
+    completion_status: z.enum(['COMPLETE', 'INCOMPLETE', 'NOT_APPLICABLE']),
+    decision_detail: z
+      .object({ value: z.enum(['UNKNOWN', 'BLOCKED', 'ALLOWED']), reason: text, evidence_ids: list })
+      .strict(),
+    requested_count: z.number().int().nonnegative().nullable(),
+    required_fields: list,
     request_id: text,
     deliverable: z
-      .object({ kind: text, title: text, columns: list, rows: z.array(list), source_id: text })
+      .object({
+        kind: text,
+        title: text,
+        columns: list,
+        rows: z.array(list),
+        source_id: text,
+        cases: z.array(testCaseSchema).optional(),
+        message: text.optional(),
+      })
       .strict()
       .optional(),
     conditions: list,
@@ -435,5 +508,39 @@ export function validateStructuredOutput(payload: unknown) {
     errors.push('Access denied must be empty');
   if (data.status === 'ANSWER_FOUND' && !data.evidence.length && data.reason_code !== 'MCP_QUALITY_META')
     errors.push('Missing evidence');
+  const ids = new Set(data.evidence.map((e) => e.evidence_id)),
+    b = data.business_facts,
+    d = data.deliverable;
+  if (b && !ids.has(b.evidence_id)) errors.push('Unlinked fact');
+  if (
+    data.decision_detail.evidence_ids.some((id) => !ids.has(id)) ||
+    data.decision_detail.value !== (b?.conclusion ?? 'UNKNOWN')
+  )
+    errors.push('Unlinked decision');
+  if (data.decision_detail.value === 'ALLOWED' && !data.allow_conditions.length)
+    errors.push('Missing permission evidence');
+  if (data.decision_detail.value === 'BLOCKED' && !data.blocking_conditions.length)
+    errors.push('Missing blocking evidence');
+  if (data.decision !== null || data.confidence !== null) errors.push('Unsupported decision or confidence');
+  if (b?.conditions.some((t) => !data.conditions.includes(t))) errors.push('Lost conditions');
+  if (
+    data.status === 'ANSWER_FOUND' &&
+    (data.unanswered_requirements.length ||
+      data.missing_information.length ||
+      data.completion_status !== 'COMPLETE' ||
+      data.conflicts.length)
+  )
+    errors.push('Incomplete result');
+  if (data.missing_information.length && !data.unanswered_requirements.length) errors.push('Missing requirements');
+  if (data.status === 'ANSWER_FOUND' && data.requested_count !== null && d?.rows.length !== data.requested_count)
+    errors.push('Wrong count');
+  if (
+    d?.cases?.some(
+      (c) => c.evidence.some((id) => !ids.has(id)) || !c.steps.length || !c.expected_results.length,
+    ) ||
+    (d?.cases && d.cases.length !== d.rows.length)
+  )
+    errors.push('Invalid cases');
+  if (d?.message && /vi-\d+|\.php|…/.test(d.message)) errors.push('Unsafe customer message');
   return { valid: !errors.length, errors };
 }

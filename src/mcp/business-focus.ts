@@ -99,14 +99,6 @@ export function compatibleTopic(query: string, title: string): boolean {
   return !requested.length || !actions.some((a) => a.test(title)) || requested.some((a) => a.test(title));
 }
 
-export function excerpt(text: string, limit: number): string {
-  if (text.length <= limit) return text;
-  const head = text.slice(0, limit - 2);
-  const boundary = [...head.matchAll(/(?:[.!?](?=\s)|\n)/gu)].at(-1)?.index;
-  if (boundary !== undefined && boundary > 0) return head.slice(0, boundary + 1).trimEnd() + ' …';
-  return head.replace(/\s*\S+$/u, '').trimEnd() + ' …';
-}
-
 // Identify the requested capability before evaluating the source of input data.
 // "đoán" and "đoạn" collide in an accent-free index, so use a verb boundary
 // and explicitly preserve business forecasts and storage questions.
@@ -147,7 +139,7 @@ export function externalPurpose(raw: string): boolean {
       return false;
     return true;
   }
-  return /\b(?:tinh (?:quy dao|ngay nhat thuc|so pi)|xac dinh (?:huyet thong|nhom mau)|chon mau hop menh)\b/.test(
+  return /\b(?:(?:tinh|xem|luan|boi) (?:van menh|van han|tu vi|so menh)|tinh (?:quy dao|ngay nhat thuc|so pi)|xac dinh (?:huyet thong|nhom mau)|chon mau hop menh)\b/.test(
     text,
   );
 }

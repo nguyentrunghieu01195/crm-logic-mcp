@@ -43,6 +43,9 @@ jobs:
       - name: Independent 550-Query Benchmark Gate
         run: npm run benchmark:500 -- --gate
 
+      - name: Verify business facts, structured answers and independent splits
+        run: npm run advanced:gate
+
       - name: Check knowledge, evidence, JSON and tool compatibility
         run: |
           npm run test:knowledge

@@ -1,5 +1,7 @@
+import type {BusinessFacts} from "./semantic.js";
+import type {Presentation} from "./presentation.js";
 import {deliver} from './deliverable.js';
-import { excerpt } from './business-focus.js';
+
 import type { RuleReview } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
@@ -26,6 +28,7 @@ import {
 import type { AudienceRole, UserContext } from './user-context.js';
 
 export interface RoleFactBundle {
+  gaps?:string[]; business?:BusinessFacts; constraints?:Presentation;
   review?: RuleReview;
   query: string;
   status: AnswerStatus;
@@ -344,7 +347,7 @@ export function renderRoleAdaptiveSection(
         '  3. Kiểm tra **Cấu hình phân hệ / Tích hợp** đang bật hay tắt trên hệ thống của khách hàng.',
         '  4. Kiểm tra **Dữ liệu đầu vào & chứng từ liên kết** (ngày chứng từ, mã tham chiếu, bản ghi trùng).',
         '- **Thông tin cần thu thập cho ticket trước khi chuyển kỹ thuật**: Tên màn hình, tài khoản thao tác, mã chứng từ/ID bản ghi, thời điểm thao tác, ảnh chụp thông báo lỗi và cấu hình liên quan.',
-        `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${excerpt(facts.coreSummaryVi, 260)} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`,
+        `- **Gợi ý phản hồi khách hàng (an toàn, không cam kết SLA ngoài chính sách)**: "Hệ thống Getfly CRM áp dụng quy tắc: ${facts.coreSummaryVi} Bạn vui lòng kiểm tra các điều kiện trên hoặc gửi mã chứng từ để bộ phận hỗ trợ kiểm tra chi tiết."`,
       );
       break;
     }
@@ -454,7 +457,7 @@ export function renderRoleAdaptiveSection(
 
     case 'EXECUTIVE': {
       lines.push(
-        `- **Tóm tắt quản trị (Decision-First)**: ${excerpt(facts.coreSummaryVi, 280)}`,
+        `- **Tóm tắt quản trị (Decision-First)**: ${facts.coreSummaryVi}`,
         `- **Rủi ro vận hành & kiểm soát**: ${
           facts.hasBlockingCondition || facts.isDestructiveAction
             ? 'Kiểm tra quyền, điều kiện chặn và đối chiếu chứng từ trước khi xác nhận tác động.'
@@ -534,6 +537,7 @@ export function renderStructuredJsonResponse(
 
   const payload = buildStructuredOutput({
     query: facts.query,
+    business:facts.business, constraints:facts.constraints, gaps:facts.gaps,
     status: facts.status,
     reasonCode: facts.reasonCode,
     userContext,
