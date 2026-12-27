@@ -48,6 +48,7 @@ export const contextInput = z.union([
         .strict(),
 ]);
 export const options = {
+    requested_count: z.number().int().min(1).max(100).nullable().optional(),
     audience: audienceInput.optional(),
     context: contextInput.optional(),
     response_format: outputInput.optional(),
@@ -103,7 +104,10 @@ export function requestsPresentation(q) {
     return Boolean(presentation(q).objective ||
         declaredRole(q) ||
         objectives.some(([p]) => p.test(fold(q))) ||
-        /\b(?:json|ai agent|tung buoc|checklist)\b/.test(fold(q)));
+        /\b(?:json|ai agent|tung buoc|checklist|lap bang so sanh)\b/.test(fold(q)) ||
+        (/\bgoogle sheets?\b/.test(fold(q)) &&
+            /\b(?:co hoi|chien dich|so dong)\b/.test(fold(q)) &&
+            /\b(?:v\d+|phien ban \d+|ban cu)\b/.test(fold(q))));
 }
 const family = (s) => fold(s)
     .match(/\b(?:don (?:hang )?ban|don (?:hang )?mua|bang luong|cham cong|hop dong|bao gia|cong viec|tich hop|google sheets?|kiotviet|autofly|truong tuy chinh|ton quy|phieu thu|phieu chi)\b/)?.[0]
@@ -114,13 +118,27 @@ function mergeTurn(previous, turn) {
     const q = fold(turn);
     if (/^(?:doi chu de|cau hoi moi|bo qua (?:ngu canh|chuyen cu))\b/.test(q))
         return turn;
+    // A later explicit version replaces the version of the same integration.
+    const version = q.match(/\b(?:v\s*|phien ban )(\d+)\b/);
+    if (version && !/so sanh|khac|doi chieu/.test(q) && /google sheets?|kiotviet/.test(fold(previous))) {
+        if (/google sheets?|kiotviet/.test(q) && family(turn) !== family(previous))
+            return turn;
+        previous = previous.replace(/\b(?:v\s*|phiên bản |phien ban )\d+\b|bản cũ/giu, '');
+    }
+    if (/^(?:con|the|vay|neu) /.test(q) &&
+        /\b(?:kanban|lich|form day du|ngan keo|api|web|mobile|automation)\b/.test(q) &&
+        !/so sanh|khac gi/.test(q))
+        previous = previous.replace(/(?:qua |trên |bằng |ở )?(?:API|web|mobile|Automation|Kanban|form đầy đủ|ngăn kéo|Lịch)(?![\p{L}])/giu, '');
     const current = family(turn);
     if (current &&
         current !== family(previous) &&
         !/^(?:(?:vay|the|neu|con|nhung|voi|thi|khi|ma|duoc|va|de|cho|o|phai|da|se) |.*(?:nay|do) (?:thi|co))/.test(q) &&
         !/\b(?:khac gi so|so sanh|doi chieu voi)$/.test(fold(previous)))
         return turn;
-    if (current && /^(?:con |the |vay )/.test(q) && /don (?:ban|mua)/.test(current) && current !== family(previous))
+    if (current &&
+        /^(?:con |the |vay )/.test(q) &&
+        /don (?:ban|mua)/.test(current) &&
+        current !== family(previous))
         return (/\bhuy\b/.test(fold(previous)) ? 'Hủy ' : '') + turn;
     // A newly supplied quantity replaces the earlier state, but retains the order type.
     if (/\b(?:moi|da|chua) xuat(?: kho)?(?: mot nua| mot phan| het| toan bo| thi|$)/.test(q)) {
@@ -128,7 +146,9 @@ function mergeTurn(previous, turn) {
         if (/\bxuat kho\b/.test(prior) && !/\bdon (?:hang )?ban\b/.test(prior))
             previous = previous.replace(/đơn hàng(?! (?:bán|mua))/iu, 'đơn hàng bán');
         previous = previous.replace(/(?:đã |chưa |mới )?xuất kho(?: một phần| một nửa| hết| toàn bộ)?/giu, '');
-        turn = turn.replace(/xuất(?! kho)(?= một| hết| thì| toàn)/giu, 'xuất kho').replace(/một nửa/giu, 'một phần');
+        turn = turn
+            .replace(/xuất(?! kho)(?= một| hết| thì| toàn)/giu, 'xuất kho')
+            .replace(/một nửa/giu, 'một phần');
     }
     if (/\b(?:da|chua) (?:thu tien|thanh toan)\b/.test(q))
         previous = previous.replace(/(?:đã|chưa) (?:thu tiền|thanh toán)(?: một phần)?/giu, '');
@@ -139,18 +159,36 @@ export function planRequest(turn, opts) {
     const turns = typeof c === 'string'
         ? [c]
         : c
-            ? [c.entity, c.action, ...(c.current_state ?? []), ...(c.conditions ?? []), ...(c.history ?? [])].filter((s) => !!s)
+            ? [
+                c.entity,
+                c.action,
+                ...(c.current_state ?? []),
+                ...(c.conditions ?? []),
+                ...(c.history ?? []),
+            ].filter((s) => !!s)
             : [];
     const raw = [...turns, turn].join(' ');
     const q = fold(turn);
     const constraints = presentation(turn);
+    if (opts.requested_count != null)
+        constraints.requested = opts.requested_count;
     const format = opts.response_format ?? 'auto';
+    if (format === 'step_by_step' && !constraints.required.includes('steps'))
+        constraints.required.push('steps');
     const objective = presentations[format] ??
         presentations[opts.intent ?? ''] ??
         constraints.objective ??
         objectives.find(([re]) => re.test(q))?.[1];
+    if (objective === 'QA_TESTER' || objective === 'IMPLEMENTATION_CONSULTANT')
+        constraints.objective = objective;
     const requested = opts.outputFormat ??
-        (format === 'auto' ? (constraints.wantsJson ? 'json' : undefined) : format === 'json' ? 'json' : 'markdown');
+        (format === 'auto'
+            ? constraints.wantsJson
+                ? 'json'
+                : undefined
+            : format === 'json'
+                ? 'json'
+                : 'markdown');
     const audience = objective ??
         resolveAlias(opts.audience) ??
         declaredRole(turn) ??

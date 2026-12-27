@@ -1,3 +1,7 @@
+import { caseCount } from './case-count.js';
+import { conditionFields, conditionsFor, type ConditionFields } from './conditions.js';
+import { goalSchema, participants, requestScope, metrics, type Goal } from './requirements.js';
+import { targets } from './comparison.js';
 import { businessSchema, type BusinessFacts, uniq } from './semantic.js';
 import { testCaseSchema } from './test-case-generator.js';
 import type { Presentation } from './presentation.js';
@@ -25,11 +29,7 @@ export interface StructuredClaim {
   statement_vi: string;
   evidence_id: string;
   verification_status:
-    | 'SOURCE_AND_TEST_VERIFIED'
-    | 'SOURCE_VERIFIED'
-    | 'DOCUMENT_VERIFIED'
-    | 'PARTIALLY_VERIFIED'
-    | 'UNVERIFIED';
+    'SOURCE_AND_TEST_VERIFIED' | 'SOURCE_VERIFIED' | 'DOCUMENT_VERIFIED' | 'PARTIALLY_VERIFIED' | 'UNVERIFIED';
 }
 
 export interface StructuredEvidenceRef {
@@ -60,7 +60,8 @@ export interface StructuredRequirementItem {
   status: 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'NOT_FOUND' | 'CONFLICTED' | 'NOT_APPLICABLE';
 }
 
-export interface UniversalStructuredResponse {
+export interface UniversalStructuredResponse extends ConditionFields {
+  subgoals: Goal[];
   schema_version: '1.0';
   business_facts?: BusinessFacts;
   allow_conditions: string[];
@@ -68,7 +69,11 @@ export interface UniversalStructuredResponse {
   state_transitions: string[];
   missing_evidence: string[];
   completion_status: 'COMPLETE' | 'INCOMPLETE' | 'NOT_APPLICABLE';
-  decision_detail: { value: 'UNKNOWN' | 'BLOCKED' | 'ALLOWED'; reason: string; evidence_ids: string[] };
+  decision_detail: {
+    value: 'UNKNOWN' | 'BLOCKED' | 'ALLOWED' | 'CONDITIONAL' | 'NOT_APPLICABLE';
+    reason: string;
+    evidence_ids: string[];
+  };
   requested_count: number | null;
   required_fields: string[];
 
@@ -92,6 +97,13 @@ export interface UniversalStructuredResponse {
   confidence: null;
   query_understanding: {
     primary_entity: string | null;
+    business_actor: string | null;
+    record_creator: string | null;
+    recipient: string | null;
+    versions: string[];
+    screens: string[];
+    comparison_targets: string[];
+    metrics: string[];
     platform: string[];
     version: string | null;
     negations: string[];
@@ -138,6 +150,7 @@ export interface UniversalStructuredResponse {
 }
 
 export interface BuildStructuredOutputInput {
+  subgoals?: Goal[];
   business?: BusinessFacts;
   constraints?: Presentation;
   gaps?: string[];
@@ -181,7 +194,7 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     .filter((r) => r.status === 'NOT_FOUND' || r.status === 'CONFLICTED')
     .map((r) => ({ kind: r.kind, label_vi: r.labelVi, status: r.status }));
 
-  const claims: StructuredClaim[] = input.evidence.slice(0, 5).flatMap((e, i) => {
+  const claims: StructuredClaim[] = input.evidence.flatMap((e, i) => {
     const statement = input.detailsVi[i];
     return statement
       ? [
@@ -245,6 +258,8 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
 
   return {
     schema_version: '1.0',
+    ...conditionsFor(b, q, missing, input.status === 'ACCESS_DENIED'),
+    subgoals: input.subgoals ?? [],
     request_id: `req-${reqHash}`,
     deliverable: input.deliverable,
     conditions,
@@ -273,7 +288,7 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
       .map((c) => ({ rule_id: c.evidence_id, description: c.statement_vi, evidence_id: c.evidence_id })),
     assumptions: [],
     warnings: input.limitations,
-    side_effects: [],
+    side_effects: b?.side_effects ?? [],
     decision: null,
     status: input.status,
     reason_code: input.reasonCode,
@@ -285,6 +300,11 @@ export function buildStructuredOutput(input: BuildStructuredOutputInput): Univer
     confidence: null,
     query_understanding: {
       primary_entity: input.entities[0] ?? null,
+      ...participants(ctx ? input.query : ''),
+      versions: requestScope(q).version,
+      screens: requestScope(q).screen,
+      metrics: metrics(q),
+      comparison_targets: input.constraints?.compare ? targets(q) : [],
       secondary_intents: ctx?.intents.filter((v) => v !== input.primaryIntent) ?? [],
       negations: ctx?.query.negations ?? [],
       platform: q.match(/\b(?:web|mobile|ios|android|api|excel)\b/g) ?? [],
@@ -350,6 +370,8 @@ const requirement = z
 const contract = z
   .object({
     schema_version: z.literal('1.0'),
+    ...conditionFields,
+    subgoals: z.array(goalSchema),
     business_facts: businessSchema.optional(),
     allow_conditions: list,
     exceptions: list,
@@ -357,7 +379,11 @@ const contract = z
     missing_evidence: list,
     completion_status: z.enum(['COMPLETE', 'INCOMPLETE', 'NOT_APPLICABLE']),
     decision_detail: z
-      .object({ value: z.enum(['UNKNOWN', 'BLOCKED', 'ALLOWED']), reason: text, evidence_ids: list })
+      .object({
+        value: z.enum(['UNKNOWN', 'BLOCKED', 'ALLOWED', 'CONDITIONAL', 'NOT_APPLICABLE']),
+        reason: text,
+        evidence_ids: list,
+      })
       .strict(),
     requested_count: z.number().int().nonnegative().nullable(),
     required_fields: list,
@@ -371,6 +397,14 @@ const contract = z
         source_id: text,
         cases: z.array(testCaseSchema).optional(),
         message: text.optional(),
+        column_sources: z.array(list).optional(),
+        acceptance: z
+          .array(
+            z
+              .object({ given: text, input: text, when: text, then: text, fail: text, evidence_id: text })
+              .strict(),
+          )
+          .optional(),
       })
       .strict()
       .optional(),
@@ -410,6 +444,13 @@ const contract = z
         domain_scope: text,
         module: text.nullable(),
         primary_entity: text.nullable(),
+        business_actor: text.nullable(),
+        record_creator: text.nullable(),
+        recipient: text.nullable(),
+        versions: list,
+        screens: list,
+        comparison_targets: list,
+        metrics: list,
         platform: list,
         version: text.nullable(),
         negations: list,
@@ -425,7 +466,9 @@ const contract = z
         ambiguity: z.boolean(),
       })
       .strict(),
-    answer: z.object({ summary: text, details: list, conditions: list, exceptions: list, steps: list }).strict(),
+    answer: z
+      .object({ summary: text, details: list, conditions: list, exceptions: list, steps: list })
+      .strict(),
     claims: z.array(
       z
         .object({
@@ -504,13 +547,90 @@ export function validateStructuredOutput(payload: unknown) {
       data.business_rules.length)
   )
     errors.push('Unexpected material');
-  if (data.status === 'ACCESS_DENIED' && (data.evidence.length || data.answer.steps.length || data.claims.length))
+  if (
+    data.status === 'ACCESS_DENIED' &&
+    (data.evidence.length || data.answer.steps.length || data.claims.length)
+  )
     errors.push('Access denied must be empty');
   if (data.status === 'ANSWER_FOUND' && !data.evidence.length && data.reason_code !== 'MCP_QUALITY_META')
     errors.push('Missing evidence');
   const ids = new Set(data.evidence.map((e) => e.evidence_id)),
     b = data.business_facts,
     d = data.deliverable;
+  const derived = conditionsFor(b, '', data.missing_information, data.status === 'ACCESS_DENIED');
+  for (const field of [
+    'required_conditions',
+    'sufficient_conditions',
+    'configuration_dependencies',
+    'unknown_conditions',
+    'condition_availability',
+  ] as const)
+    if (JSON.stringify(data[field]) !== JSON.stringify(derived[field])) errors.push('Invalid ' + field);
+  const structural = (rows: ConditionFields['condition_details']) =>
+    rows.map(({ evaluation, actual_value, ...rest }) => rest);
+  if (
+    JSON.stringify(structural(data.condition_details)) !== JSON.stringify(structural(derived.condition_details))
+  )
+    errors.push('Condition role drift');
+  if (
+    data.evidence.some(
+      (e) =>
+        e.rule_id &&
+        (!['business_rule', 'permission_rule'].includes(e.source_type) || e.evidence_id !== e.rule_id),
+    )
+  )
+    errors.push('Document mistaken for rule');
+  if (
+    data.subgoals.some(
+      (g) =>
+        g.evidence_ids.some((id) => !ids.has(id)) ||
+        (data.status === 'ANSWER_FOUND' && !['ANSWERED', 'NOT_APPLICABLE'].includes(g.status)),
+    )
+  )
+    errors.push('Invalid subgoal');
+  if (
+    data.condition_details.some(
+      (c) =>
+        c.evidence_ids.some((id) => !ids.has(id)) ||
+        (c.type !== 'UNKNOWN' && !c.evidence_ids.length) ||
+        c.evaluation !== (c.actual_value === null ? 'UNKNOWN' : c.actual_value ? 'TRUE' : 'FALSE'),
+    )
+  )
+    errors.push('Invalid condition');
+  if (b && (b.dependencies.some((l) => !ids.has(l.source)) || b.evidence_ids.some((id) => !ids.has(id))))
+    errors.push('Unlinked dependency');
+  if (
+    b &&
+    [
+      [b.required, data.required_conditions],
+      [b.allow, data.allow_conditions],
+      [b.blocking, data.blocking_conditions],
+      [b.permissions, data.permissions],
+    ].some(([a, v]) => JSON.stringify(a) !== JSON.stringify(v))
+  )
+    errors.push('Condition group drift');
+  // Inputs and expected results form pairs. A valid outcome for a different
+  // boundary, state or account is still an invalid test.
+  const matchesOutcome = (value: string, result: string) =>
+    !b?.inputs.length || b.inputs.some((input, i) => input === value && b.expected_results[i] === result);
+  if (b?.inputs.length && b.inputs.length !== b.expected_results.length) errors.push('Unpaired test data');
+  if (
+    d?.acceptance?.some(
+      (a) =>
+        !ids.has(a.evidence_id) ||
+        !matchesOutcome(a.input, a.then) ||
+        a.given === a.then ||
+        a.when === a.then ||
+        a.then === a.fail ||
+        b?.required.includes(a.then),
+    )
+  )
+    errors.push('Invalid pass criterion');
+  if (
+    d?.column_sources &&
+    (d.column_sources.length !== d.columns.length - 1 || d.column_sources.flat().some((id) => !ids.has(id)))
+  )
+    errors.push('Unlinked comparison');
   if (b && !ids.has(b.evidence_id)) errors.push('Unlinked fact');
   if (
     data.decision_detail.evidence_ids.some((id) => !ids.has(id)) ||
@@ -531,14 +651,24 @@ export function validateStructuredOutput(payload: unknown) {
       data.conflicts.length)
   )
     errors.push('Incomplete result');
-  if (data.missing_information.length && !data.unanswered_requirements.length) errors.push('Missing requirements');
-  if (data.status === 'ANSWER_FOUND' && data.requested_count !== null && d?.rows.length !== data.requested_count)
+  if (data.missing_information.length && !data.unanswered_requirements.length)
+    errors.push('Missing requirements');
+  if (data.status === 'ANSWER_FOUND' && data.requested_count !== null && caseCount(d) !== data.requested_count)
     errors.push('Wrong count');
   if (
     d?.cases?.some(
-      (c) => c.evidence.some((id) => !ids.has(id)) || !c.steps.length || !c.expected_results.length,
+      (c) =>
+        c.evidence.some((id) => !ids.has(id)) ||
+        !c.steps.length ||
+        !c.expected_results.length ||
+        !b ||
+        c.source_fact_id !== b.fact_id ||
+        !c.test_data.value ||
+        c.expected_results.some((t) => c.preconditions.includes(t) || !matchesOutcome(c.test_data.value!, t)) ||
+        c.business_rule_ids.some((id) => !data.evidence.some((e) => e.rule_id === id)),
     ) ||
-    (d?.cases && d.cases.length !== d.rows.length)
+    (d?.cases &&
+      (new Set(d.cases.map((c) => c.id)).size !== d.cases.length || d.cases.length !== d.rows.length))
   )
     errors.push('Invalid cases');
   if (d?.message && /vi-\d+|\.php|…/.test(d.message)) errors.push('Unsafe customer message');

@@ -77,3 +77,30 @@ npm run build
 npm run test:mcp
 npm start
 ```
+
+## 4. Kiểm chứng nghiệp vụ liên phân hệ
+
+Xem [luồng xử lý](docs/architecture/BUSINESS_INTELLIGENCE_PIPELINE.md), [hợp đồng đầu ra](docs/architecture/MCP_OUTPUT_CONTRACT.md), [điểm từng vai trò](reports/AUDIENCE_SCORECARD.md), [so sánh với vòng trước](reports/ITERATION_REPORT.md) và [phần chưa xác minh](reports/UNRESOLVED_ISSUES.md).
+
+Dùng Node 22 trở lên cho bộ đánh giá. Chạy sau khi đã cài các thư viện từ tệp khóa.
+
+~~~sh
+npm run typecheck && npm run build
+npm run test:intelligence
+npm run test:experiments
+npm run quality:qa-uat
+npm run test:knowledge
+npm run quality:footprint
+npm run quality:budget
+~~~
+
+Để so sánh toàn bộ với bản gốc, chạy `npm run benchmark:universal`. Lệnh tạo bản gốc tạm bằng Git, giữ nguyên thư mục làm việc hiện tại và ghi lại báo cáo. Chạy `npm run quality:universal -- /tmp/thu-muc-ket-qua` để tổng hợp lại kết quả đã đo. Không dùng kết quả của tập độc lập để điều chỉnh quy tắc rồi tiếp tục công bố tập đó là chưa từng sử dụng.
+
+Kiểm tra kho với hai bản mã đã được cấp quyền đọc thông qua GETFLY_BE và GETFLY_FE. Nếu bản mã khác mốc trong manifest, giữ cảnh báo và rà từng thay đổi trước khi phát hành. Cách đối chiếu và khôi phục nằm ở [hướng dẫn cập nhật](docs/architecture/BUSINESS_INTELLIGENCE_PIPELINE.md).
+
+
+### Kiểm tra QA và UAT trên 52 phân hệ
+
+[Báo cáo QA và UAT](reports/QA_UAT_ROUND_9.md) tách kết quả theo phân hệ, cách đặt câu hỏi và nguồn nghiệp vụ. Chạy `npm run test:experiments` để kiểm tra cách sinh ca và cách chấm. Chạy `npm run quality:qa-uat` để phát lại 2.828 yêu cầu sinh kịch bản và 624 câu đối chứng qua MCP, đối chiếu từng tiêu chí với [kết quả đã lưu](reports/qa-uat-round-nine.json.gz). Thay đổi câu hỏi hoặc nguồn cần được rà soát trước khi cập nhật mốc so sánh.
+
+Các ca được tạo từ dữ liệu giả lập. Trạng thái `GENERATED_NOT_EXECUTED` cho biết chưa chạy trên CRM. Người nghiệm thu cần nhập kết quả thực tế trước khi ký nhận.

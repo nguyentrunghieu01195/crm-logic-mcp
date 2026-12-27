@@ -31,7 +31,7 @@ const STRICT_ACCESS_CHANNELS = new Set([
 ]);
 const FIELD_EVIDENCE_PATTERNS = {
     'Số điện thoại': [/\b(?:số\s+điện\s+thoại|điện\s+thoại|sđt|dữ\s+liệu\s+nhạy\s+cảm|che\s+số|dấu\s+sao)\b/i],
-    Email: [/\b(?:email|thư\s+điện\s+tử|dữ\s+liệu\s+nhạy\s+cảm)\b/i],
+    Email: [/(?<![\p{L}\p{N}])(?:email|thư\s+điện\s+tử|dữ\s+liệu\s+nhạy\s+cảm)(?![\p{L}\p{N}])/iu],
     'Người thực hiện / Người phụ trách': [/\b(?:người\s+thực\s+hiện|người\s+phụ\s+trách|người\s+giao\s+việc|chưa\s+có\s+người\s+thực\s+hiện|chưa\s+giao)\b/i],
     'Số dư đầu kỳ / Ngày chốt': [/\b(?:số\s+dư\s+đầu\s+kỳ|ngày\s+chốt|mốc\s+chốt|tồn\s+quỹ)\b/i],
     'Giá vốn / Chiết khấu / Thuế': [/\b(?:giá\s+vốn|bình\s+quân|chiết\s+khấu|thuế|vat|tncn)\b/i],

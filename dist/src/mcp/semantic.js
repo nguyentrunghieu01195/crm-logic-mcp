@@ -1,3 +1,9 @@
+import { fieldTargets } from './experiment-rules.js';
+import { caseCount } from './case-count.js';
+import { documentProcedure } from './document-procedure.js';
+import { getPermissionRulesIndex, getBusinessRulesIndex, getModulesDirectory } from './loader.js';
+import { participants, metrics, requestScope, scopeSchema } from './requirements.js';
+import { targets } from './comparison.js';
 import { canon, qaById, catalogHit, documentHit, topicEvidence, facetMatch } from './fact-catalog.js';
 import { getCreationFlows, getQuestionAnswers, getPlaybookSections } from './loader.js';
 import { reviewedRule } from './reviewed-rules.js';
@@ -20,12 +26,59 @@ export const businessSchema = z
     allow: z.array(z.string()),
     exceptions: z.array(z.string()),
     logic: z.array(z.object({ operator: z.enum(['AND', 'OR', 'NOT']), terms: z.array(z.string()).min(1) })),
-    conclusion: z.enum(['UNKNOWN', 'BLOCKED', 'ALLOWED']),
+    conclusion: z.enum(['UNKNOWN', 'BLOCKED', 'ALLOWED', 'CONDITIONAL', 'NOT_APPLICABLE']),
+    fact_type: z.string(),
+    rule_id: z.string().nullable(),
+    module_id: z.string().nullable(),
+    feature_id: z.string().nullable(),
+    actor: z.string().nullable(),
+    scope_detail: scopeSchema,
+    evidence_ids: z.array(z.string()),
+    verification_status: z.string(),
+    permissions: z.array(z.string()),
+    configuration_dependencies: z.array(z.string()),
+    preconditions: z.array(z.string()),
+    inputs: z.array(z.string()),
+    outputs: z.array(z.string()),
+    expected_results: z.array(z.string()),
+    postconditions: z.array(z.string()),
+    formulas: z.array(z.string()),
+    side_effects: z.array(z.string()),
+    dependencies: z.array(z
+        .object({
+        relation: z.string(),
+        target: z.string(),
+        source: z.string(),
+        condition: z.string().optional(),
+        scope: scopeSchema,
+    })
+        .strict()),
     reason: z.string().min(1),
 })
     .strict();
 export const uniq = (a) => [...new Set(a.filter(Boolean))];
 const qaSets = new WeakMap();
+// Resolve a heading and a complete document title together. Never remove a module
+// qualifier or use a title from another module. Ambiguous headings fall through.
+const qualifiedIndex = new WeakMap();
+export function moduleDocument(text) {
+    const parts = text.match(/^([^:—•\n]{3,110})\s*(?:—|•|:)\s*(.{12,})$/u);
+    if (!parts || externalPurpose(text) || /…|\.\.\./.test(text))
+        return;
+    const key = (heading, title) => canon(heading) + '|' + canon(title).replace(/^(?:khi|neu|trong|voi|tren getfly crm v6) /, '');
+    const bank = getQuestionAnswers();
+    let index = qualifiedIndex.get(bank);
+    if (!index) {
+        index = new Map();
+        for (const row of bank) {
+            const entry = key(row.moduleNameVi, row.questionVi);
+            index.set(entry, index.has(entry) ? null : row.id);
+        }
+        qualifiedIndex.set(bank, index);
+    }
+    const id = index.get(key(parts[1], parts[2]));
+    return id ? documentHit(id) : undefined;
+}
 export function knownQuestion(q) {
     const bank = getQuestionAnswers();
     let set = qaSets.get(bank);
@@ -71,6 +124,8 @@ export function directEvidence(question) {
         /\bsua\b/.test(q) &&
         !/truong|nguon|xoa|mobile|lien he|api/.test(q))
         return reviewedRule(q);
+    if (/^(?:quan ly )?cong no (?:cua )?khach (?:hang )?ban le$/.test(q))
+        return reviewedRule('quan ly cong no');
     const explicit = catalogHit(question);
     if (explicit)
         return explicit;
@@ -191,32 +246,35 @@ export function fullSource(hit) {
         return hit.summaryVi;
     return getPlaybookSections().find((r) => r.id === hit.referenceId)?.contentVi ?? hit.summaryVi;
 }
-export function canonical(f) {
+export function canonical(f, forTesting = false) {
     const ref = f.evidence[0];
     if (!ref)
         return;
     const id = ref.evidence_id, r = f.review;
-    const required = [...(r?.required ?? [])], any_of = r?.choices ?? [], blocking = [...(r?.blockers ?? [])], allow = [], exceptions = [...f.exceptionsVi];
+    const required = [...(r?.required ?? [])], any_of = r?.choices ?? [], blocking = [...(r?.blockers ?? [])], allow = [], exceptions = [];
     const q = canon(f.query);
     let entity = r?.scope ?? ref.module_vi, action = r?.operation ?? ref.title_vi, conclusion = 'UNKNOWN', reason = 'Các điều kiện đã biết chưa đủ để quyết định trên bản ghi cụ thể.';
     if (id.startsWith('order.cancel.')) {
         action = 'Hủy ' + entity;
         required.push('Đơn còn hiệu lực.', 'Đơn thuộc phạm vi xem.', 'Có quyền hủy đúng loại đơn.');
         if (id !== 'order.cancel.shared' &&
-            !/\b(?:chua|khong) (?:hoan thanh|giao|xuat|nhap)|tra lai|hoan tra|tra hang/.test(q) &&
+            !/\b(?:chua|khong) (?:hoan thanh|giao|xuat|nhap (?!hoan tra))|tra lai|(?<!chua nhap )hoan tra|tra hang/.test(q) &&
             (/\b(?:dang giao hang|da hoan thanh|da huy)\b/.test(q) ||
                 /\b(?:xuat|nhap) (?:kho )?(?:mot phan|mot nua)\b/.test(q))) {
             conclusion = 'BLOCKED';
             reason = 'Trạng thái hoặc số lượng trên dòng của đơn thuộc trường hợp chặn hủy.';
         }
     }
-    if (id === 'vi-9515') {
+    if (!r?.profile &&
+        id === 'vi-9515' &&
+        !requestScope(f.query).screen.length &&
+        !requestScope(f.query).platform.length) {
         entity = 'Công việc';
         action = 'Tạo công việc';
         allow.push('Tạo thông thường hoặc tạo nhanh dạng ngăn kéo, chủ động chọn Chưa có người thực hiện.');
         exceptions.push('Tạo nhanh thu gọn trên Kanban và Lịch không có lựa chọn chưa giao.', 'API bỏ trường người thực hiện sẽ gán người tạo.', 'Automation yêu cầu người thực hiện.');
     }
-    if (id === 'vi-10076') {
+    if (!r?.profile && id === 'vi-10076' && requestScope(f.query).version.length !== 1) {
         entity = 'Google Sheets';
         action = 'Đồng bộ khách hàng';
         required.push('V1 tạo cơ hội cần cấu hình chiến dịch còn hiệu lực và chưa khóa.');
@@ -229,6 +287,29 @@ export function canonical(f) {
         required.push('Dự án còn hiệu lực và chưa khóa.', 'Công việc ở trạng thái mới.');
     if (id === 'fund.current.balance')
         required.push('Thời điểm chứng từ lớn hơn mốc chốt nếu đã khai báo mốc.', 'Phiếu thu và chi hoàn thành hoặc chuyển quỹ hợp lệ đã duyệt.');
+    const profile = r?.profile;
+    if (!profile && ref.source_type === 'qa_bank' && ['ANSWER_FOUND', 'PARTIAL_ANSWER'].includes(f.status)) {
+        const question = qaById(id);
+        const testRequest = forTesting ||
+            f.constraints?.objective === 'QA_TESTER' ||
+            f.constraints?.objective === 'IMPLEMENTATION_CONSULTANT';
+        const title = testRequest && question?.answerVi === f.coreSummaryVi ? question.questionVi : undefined;
+        f.procedure = documentProcedure(entity, f.coreSummaryVi, title, f.query);
+    }
+    const examples = profile?.examples ?? f.procedure?.examples;
+    required.push(...(profile?.required ?? []));
+    allow.push(...(profile?.allow ?? []));
+    exceptions.push(...(profile?.exceptions ?? []));
+    if (conclusion === 'UNKNOWN' &&
+        (required.length || any_of.length || blocking.length || r?.permissions.length)) {
+        conclusion = 'CONDITIONAL';
+        reason =
+            'Cần đối chiếu đủ điều kiện, quyền và trạng thái. Không suy ra được phép chỉ vì chưa thấy điều kiện chặn.';
+    }
+    if (profile?.kind === 'DATA_SOURCE') {
+        conclusion = 'NOT_APPLICABLE';
+        reason = 'Đây là đối chiếu chỉ số, không phải quyết định cho phép thao tác.';
+    }
     if (f.status !== 'ANSWER_FOUND') {
         conclusion = 'UNKNOWN';
         reason = 'Còn thiếu bằng chứng hoặc có điều kiện cần đối chiếu.';
@@ -240,7 +321,40 @@ export function canonical(f) {
         logic.push({ operator: 'OR', terms: any_of });
     for (const block of blocking)
         logic.push({ operator: 'NOT', terms: [block] });
+    const scope_detail = { ...requestScope(ref.title_vi), ...profile?.scope };
+    const record = ref.source_type === 'permission_rule'
+        ? getPermissionRulesIndex().find((x) => x.id === id)
+        : ref.source_type === 'business_rule'
+            ? getBusinessRulesIndex().find((x) => x.id === id)
+            : undefined;
     return {
+        fact_type: profile?.kind ??
+            (r?.validation?.length
+                ? 'VALIDATION'
+                : r?.permissions.length
+                    ? 'PERMISSION'
+                    : r?.transitions?.length
+                        ? 'STATE_TRANSITION'
+                        : ref.source_type === 'setting'
+                            ? 'CONFIGURATION'
+                            : 'DOCUMENT'),
+        rule_id: ref.rule_id ?? null,
+        module_id: record?.moduleId ?? getModulesDirectory().find((m) => m.nameVi === ref.module_vi)?.id ?? null,
+        feature_id: record?.id ?? null,
+        actor: participants(f.query).business_actor,
+        scope_detail,
+        verification_status: ref.verification_status,
+        evidence_ids: f.evidence.map((e) => e.evidence_id),
+        permissions: r?.permissions ?? [],
+        configuration_dependencies: profile?.settings ?? [],
+        preconditions: uniq(required),
+        inputs: examples?.map((e) => e.input) ?? [],
+        outputs: profile?.postconditions ?? [],
+        expected_results: examples?.map((e) => e.expected) ?? profile?.postconditions ?? [],
+        postconditions: profile?.postconditions ?? [],
+        formulas: profile?.formulas ?? [],
+        side_effects: profile?.effects ?? [],
+        dependencies: (profile?.links ?? []).map((l) => ({ ...l, scope: scope_detail })),
         fact_id: 'fact-' + id,
         evidence_id: id,
         entity,
@@ -291,9 +405,10 @@ export function clarify(query, c) {
         !/\b(?:nhan su|tai khoan|nhay cam|khach|don|phieu|kho|cong viec|du an|co hoi|tich hop|bao cao|hop dong|bao gia|san pham|tin nhan|nguoi dung|nhom|thu|quy trinh|quy|ban ghi cua)\b/.test(q) &&
         /ngoai pham vi|hang loat|khong co quyen sua|chua duoc sua|thay doi quyen du lieu/.test(q))
         return 'Bạn đang thao tác ở phân hệ nào, trên loại bản ghi nào và với phạm vi quyền nào?';
-    if (/(?:thay doi|dieu chinh).*(?:cong no)|phuong an.*tra hang|lua chon.*tra hang/.test(q))
+    if (/(?:thay doi|dieu chinh).*\bcong no\b|phuong an.*tra hang|lua chon.*tra hang/.test(q))
         return 'Cần xác nhận loại chứng từ, thay đổi dự kiến và mốc đối soát trước khi so sánh phương án.';
     if (/(?:dao tao|nhan vien kinh doanh moi|trien khai crm)/.test(q) &&
+        !(c.requested && /\b(?:(?:hoan thanh|ket thuc|da qua|da duoc) dao tao|(?:chon|mo|nhap|gan) (?:cum|nhom|lop|khoa|dot|lich|ma|don vi) dao tao|(?:phieu|hoa don|chung tu|tram|so|bang|danh sach) [a-z ]{1,36} dao tao)\b/.test(q)) &&
         !/don hang|quan ly cong viec|khach hang|tich hop/.test(q))
         return 'Bạn muốn đánh giá quy trình nào, cho nhóm nhân viên nào và theo mục tiêu nào?';
     return undefined;
@@ -306,13 +421,19 @@ export function assess(f, d) {
         return missing;
     const query = canon(f.query);
     const b = f.business;
-    if (c.requested !== undefined &&
-        (!d || !['comparison', 'test_cases'].includes(d.kind) || c.requested !== d.rows.length))
-        missing.push('Có căn cứ cho ' +
-            (d && ['comparison', 'test_cases'].includes(d.kind) ? d.rows.length : 0) +
-            '/' +
-            c.requested +
-            ' mục được yêu cầu.');
+    if (b?.validation.length && (d?.kind === 'test_cases' || d?.kind === 'uat')) {
+        const { unknown, targets } = fieldTargets(f.query, b.validation, b.action);
+        for (const name of unknown)
+            missing.push('Chưa có quy tắc cho trường “' + name + '”.');
+        const inputs = d.kind === 'test_cases' ? d.cases?.map((t) => t.test_data.value) : d.acceptance?.map((t) => t.input);
+        for (const rule of targets) {
+            const name = rule.split(':')[0];
+            if (!inputs?.some((v) => v?.includes(name)))
+                missing.push('Chưa có ca cho ' + name + '.');
+        }
+    }
+    if (c.requested !== undefined && c.requested !== caseCount(d))
+        missing.push('Có căn cứ cho ' + caseCount(d) + '/' + c.requested + ' mục được yêu cầu.');
     if (d?.kind === 'test_cases' && !d.cases?.length)
         missing.push('Chưa có ca kiểm thử thuộc loại yêu cầu với kết quả được xác minh.');
     if ((c.objective === 'QA_TESTER' || c.requested || c.type) &&
@@ -321,10 +442,31 @@ export function assess(f, d) {
         missing.push('Chỉ kiểm tra được tài liệu, chưa đủ dữ kiện để chạy tình huống trên sản phẩm.');
     if (c.compare && /\bv[12]\b/.test(query) && (!/v1/i.test(f.coreSummaryVi) || !/v2/i.test(f.coreSummaryVi)))
         missing.push('Chưa có đủ căn cứ riêng cho cả hai phiên bản.');
+    for (const goal of f.subgoals ?? [])
+        if (goal.status !== 'ANSWERED' && goal.status !== 'NOT_APPLICABLE')
+            missing.push('Chưa xác minh đầy đủ — ' + goal.label);
+    if (c.compare &&
+        targets(f.query).length >= 2 &&
+        d?.kind === 'comparison' &&
+        targets(f.query).some((t) => !d.columns.includes(t)))
+        missing.push('Thiếu đối tượng so sánh.');
+    if (d?.kind === 'uat' && c.objective === 'IMPLEMENTATION_CONSULTANT' && !d.acceptance?.length)
+        missing.push('Thiếu kết quả sau thao tác để nghiệm thu.');
+    if (metrics(query).length >= 2 &&
+        /doi soat|rui ro|thay cho|bang nhau|lam so|co phai/.test(query) &&
+        !f.review?.profile?.columns &&
+        !f.review?.profile?.controls) {
+        const backed = metrics(f.coreSummaryVi);
+        for (const metric of metrics(query))
+            if (!backed.includes(metric))
+                missing.push('Chưa có căn cứ đối soát chỉ số ' + metric + '.');
+    }
     if (c.objective === 'BUSINESS_ANALYST' && c.compare && d?.kind === 'decision_table')
         missing.push('Chưa đủ dữ liệu để lập bảng so sánh theo từng tiêu chí.');
     if (d?.kind === 'test_cases' &&
-        d.cases?.some((t) => !t.test_data.value || !t.evidence.includes(b?.evidence_id ?? '') || !t.expected_results.length))
+        d.cases?.some((t) => !t.test_data.value ||
+            !t.evidence.some((id) => f.evidence.some((ref) => ref.evidence_id === id)) ||
+            !t.expected_results.length))
         missing.push('Thiếu dữ liệu, nguồn hoặc kết quả mong đợi.');
     if (c.required.includes('conditions') && !b?.conditions.length && c.wantsJson)
         missing.push('Chưa xác minh điều kiện áp dụng.');

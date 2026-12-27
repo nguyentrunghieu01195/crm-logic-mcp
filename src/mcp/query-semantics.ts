@@ -149,7 +149,13 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
 
   const requestedChannels = CHANNEL_PATTERNS.filter((c) => c.pattern.test(nfc)).map((c) => c.label);
   const requestedImpactDomains = IMPACT_DOMAIN_PATTERNS.filter((d) => d.pattern.test(nfc)).map((d) => d.label);
-  const requestedFields = FIELD_PATTERNS.filter((f) => f.pattern.test(nfc)).map((f) => f.label);
+  // An actor performing a UI step is not itself a field to retrieve.
+  // Keep later mentions, including explicit edits to that same field.
+  const fieldText = nfc.replace(
+    /(^|[.!?;]\s+)(?:người phụ trách|người thực hiện|người giao việc)\s+(?=(?:mở|vào|truy cập|bấm|nhấn|chọn|nhập|quét)\s)/giu,
+    '$1',
+  );
+  const requestedFields = FIELD_PATTERNS.filter((f) => f.pattern.test(fieldText)).map((f) => f.label);
 
   const conditions: string[] = [];
   if (/\b(?:khi|nếu|trước|sau|đã|chưa|đang|bị|trùng|vượt|nhỏ\s+hơn|lớn\s+hơn|bằng|khi\s+nào|neu|truoc|sau|da|chua|trung)\b/i.test(nfc)) {

@@ -1,8 +1,10 @@
+import { projectionsCurrent } from './projection-ledger.js';
 import { getManifest, getPlaybookSections } from './loader.js';
 import type { SearchHitVi } from './search.js';
 import type { AnswerStatus } from './answer-status.js';
 
 export interface RuleReview {
+  profile?: import('./fact-profile.js').Profile;
   status: AnswerStatus;
   missing: string[];
   permissions: string[];
@@ -110,7 +112,9 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
     );
   }
   if (
-    /\b(?:api|webhook|sdk|excel|import|export|in an|in mau|dieu khien|du bao|tu vi|chan doan|v[1-57-9])\b/.test(q)
+    /\b(?:api|webhook|sdk|excel|import|export|in an|in mau|dieu khien|du bao|tu vi|chan doan|v[1-57-9])\b/.test(
+      q,
+    )
   )
     return;
   if (
@@ -237,7 +241,9 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
         q,
       );
     const ai =
-      /\bauto ?fly\b/.test(q) && /\b(?:dieu kien|kich hoat|khi nao chay)\b/.test(q) && q.split(' ').length <= 10;
+      /\bauto ?fly\b/.test(q) &&
+      /\b(?:dieu kien|kich hoat|khi nao chay)\b/.test(q) &&
+      q.split(' ').length <= 10;
     if (debt || ai) {
       const doc = getPlaybookSections().find(
         (s) => s.id === (debt ? 'bao-cao-cong-no-doanh-thu-theo-khach-2' : 'huong-dan-cham-soc-va-autofly-3'),
@@ -255,13 +261,30 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
                   'Bạn cần điều kiện chạy mẫu AutoFly trên hồ sơ hay sự kiện kích hoạt quy trình Marketing Automation?',
                 ],
               }
-            : {},
+            : {
+                operation: 'Đối chiếu công nợ theo khách',
+                profile: {
+                  kind: 'DATA_SOURCE',
+                  data: 'KH-01 có chứng từ tháng 6. Ngày cần đối chiếu 30/6.',
+                  steps: [
+                    'Mở Tài chính → Công nợ, chọn ngày 30/6 và tìm KH-01.',
+                    'Mở chi tiết công nợ của KH-01, đối chiếu từng chứng từ phát sinh trong tháng 6.',
+                  ],
+                  postconditions: [
+                    'Đối chiếu số dư lưu tại mốc ngày chọn với chi tiết phát sinh. Ngày tuổi công nợ không quay về 30/6.',
+                  ],
+                },
+              },
         );
         return { ...guide, type: 'playbook', review: { ...guide.review, verified: false } };
       }
     }
   }
-  if (/\bkiotviet\b/.test(q) && !/\bsalon\b/.test(q) && /\b(?:tra hang|hang tra|hoan hang|nhap tra)\b/.test(q)) {
+  if (
+    /\bkiotviet\b/.test(q) &&
+    !/\bsalon\b/.test(q) &&
+    /\b(?:tra hang|hang tra|hoan hang|nhap tra)\b/.test(q)
+  ) {
     return hit(
       'kiot.invoice.returns',
       'KiotViet bán lẻ – phân biệt trả hàng và hủy hóa đơn',
@@ -298,11 +321,18 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
   const voucher = q.match(/\bhuy (?:duoc |bo |mot )?phieu (thu|chi|nhap kho|xuat kho)\b/) ?? subject;
   if (
     voucher &&
-    !/\b(?:va|hoac) (?:huy )?phieu\b|\b(?:huy don|chuyen kho|kiotviet|tra hang|bao cao|ke toan|doi soat)\b/.test(q)
+    !/\b(?:va|hoac) (?:huy )?phieu\b|\b(?:huy don|chuyen kho|kiotviet|tra hang|bao cao|ke toan|doi soat)\b/.test(
+      q,
+    )
   ) {
     const cash = voucher[1] === 'thu' || voucher[1] === 'chi';
     const label = (
-      { thu: 'phiếu thu', chi: 'phiếu chi', 'xuat kho': 'phiếu xuất kho', 'nhap kho': 'phiếu nhập kho' } as const
+      {
+        thu: 'phiếu thu',
+        chi: 'phiếu chi',
+        'xuat kho': 'phiếu xuất kho',
+        'nhap kho': 'phiếu nhập kho',
+      } as const
     )[voucher[1] as 'thu' | 'chi' | 'nhap kho' | 'xuat kho'];
     const steps = ['Kiểm tra người lập, quyền thao tác và trạng thái của ' + label + '.'];
     if (cash) {
@@ -356,7 +386,9 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
   // A linked order is not the object when the verb governs a voucher,
   // return, shipment or a payment. Keep these in their own catalogs.
   if (
-    /\bhuy (?:duoc |bo )?(?:phieu|khoan|dot|ky|lich|lenh|yeu cau|giao dich|hoa don|van don|thanh toan)\b/.test(q)
+    /\bhuy (?:duoc |bo )?(?:phieu|khoan|dot|ky|lich|lenh|yeu cau|giao dich|hoa don|van don|thanh toan)\b/.test(
+      q,
+    )
   )
     return;
   if (
@@ -505,6 +537,39 @@ export function reviewedRule(q: string): SearchHitVi | undefined {
       permissions: [!sale && !purchase ? 'Kiểm tra quyền hủy đúng loại đơn.' : permission],
       blockers: !sale && !purchase ? blockers.slice(0, 1) : blockers,
       steps: !sale && !purchase ? steps.slice(1) : steps,
+      profile: {
+        kind: 'STATE_TRANSITION',
+        postconditions: ['Nếu hủy thành công, trạng thái sau thao tác là Đã hủy.'],
+        supporting:
+          sale && projectionsCurrent(['vi-10081'])
+            ? [
+                {
+                  id: 'vi-10081',
+                  statement:
+                    'Đơn bán Chờ duyệt hoặc Đã duyệt, chưa xuất kho, đủ quyền và thỏa các điều kiện khác có thể hủy.',
+                },
+              ]
+            : [],
+        effects: sale
+          ? ['Xử lý lại công nợ nếu có khách, lấy được công nợ hợp lệ và trạng thái trước hủy khác Chờ duyệt.']
+          : [],
+        risks: sale
+          ? ['Cần đối soát tồn kho, công nợ, phiếu thu và báo cáo. Xác minh việc hoàn tiền riêng.']
+          : undefined,
+        controls: sale
+          ? ['Đối soát khoản đã thu, phiếu thu, quyền phê duyệt và lịch sử thay đổi trước khi chốt báo cáo.']
+          : undefined,
+        links: sale
+          ? [
+              {
+                relation: 'AFFECTS',
+                target: 'Công nợ',
+                source: 'order.cancel.sale',
+                condition: 'Hủy thành công, có khách, công nợ hợp lệ, đơn trước đó khác Chờ duyệt.',
+              },
+            ]
+          : [],
+      },
       target: 'Đã hủy',
       related: sale ? ['Kho', 'Công nợ', 'Quỹ tiền'] : ['Kho'],
     },

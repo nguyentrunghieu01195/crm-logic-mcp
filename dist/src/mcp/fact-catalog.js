@@ -1,3 +1,4 @@
+import { formulaExperiments } from './formula-experiments.js';
 // Resolve structured records before using a prose preview. No question IDs or fixtures are consulted.
 import { getPermissionRulesIndex, getPermissionRulesByModule, getBusinessRulesIndex, getBusinessRulesByModule, getLifecycles, getQuestionAnswers, } from './loader.js';
 import { fold, externalPurpose } from './business-focus.js';
@@ -87,7 +88,10 @@ export function catalogHit(raw, onAmbiguity) {
         return;
     // State qualifiers outside the matched action require contextual retrieval.
     // Inside a label they can be part of the entity or an accented verb.
-    const qualifiers = q.replace(best.match, ' ');
+    const qualifiers = q
+        .replace(best.match, ' ')
+        .replace(/\bdinh dang truong\b/g, ' ')
+        .replace(/\bnhung (?=quyen|rang buoc|dieu kien)/g, '');
     if (/\b(?:da|chua|dang|ngoai|khong the|khong duoc|khi nao|nhung|trong khi|ngoai le|tung phan)\b/.test(qualifiers))
         return;
     let candidates = matches.filter((r) => r.match === best.match);
@@ -104,6 +108,18 @@ export function catalogHit(raw, onAmbiguity) {
             candidates = scoped.filter((r) => canon(r.entity).length === longest);
         }
     }
+    // When identical actions share the same permission policy, prefer the owning module to its global mirror.
+    if (candidates.length > 1 && new Set(candidates.map((r) => r.summary)).size === 1) {
+        const local = candidates.filter((r) => !r.module.includes('quyen truy cap thao tac theo phan he'));
+        if (local.length)
+            candidates = local;
+    }
+    // Empty inventory stubs provide no policy. Only discard a stub when the same
+    // module, entity and action also have an actual set of prerequisites.
+    if (!validation && candidates.length > 1) {
+        const populated = candidates.filter((c) => c.summary.trim());
+        candidates = candidates.filter((c) => c.summary.trim() || !populated.some((r) => r.moduleId === c.moduleId && r.entity === c.entity));
+    }
     const ambiguous = new Set(candidates.map((r) => r.entity + '|' + r.summary)).size > 1;
     if (ambiguous) {
         // Distinct permission policies for the same action cannot be collapsed
@@ -115,43 +131,14 @@ export function catalogHit(raw, onAmbiguity) {
     }
     for (const item of candidates) {
         if (validation) {
-            const r = getBusinessRulesByModule(item.moduleId).find((x) => x.id === item.id);
-            if (!r?.rulesVi.length)
-                continue;
-            return fromRecord('quy_tac_nghiep_vu', r.id, r.titleVi, r.moduleNameVi, [item.action + '.', ...r.rulesVi, ...r.blockedWhenVi, ...r.notesVi].join(' '), {
-                scope: r.entityVi,
-                operation: item.action,
-                validation: r.rulesVi,
-                blockers: r.blockedWhenVi,
-                steps: r.rulesVi.map((s) => 'Kiểm tra ' + s),
-            });
+            const hit = validationHit(item);
+            if (hit)
+                return hit;
+            continue;
         }
-        const r = getPermissionRulesByModule(item.moduleId).find((x) => x.id === item.id);
-        if (!r)
-            continue;
-        const required = [...r.mustSatisfyAllVi, ...r.stateConditionsVi];
-        const choices = r.satisfyAnyOfVi;
-        const permissions = r.requiredSystemPermissionsVi;
-        if (![...required, ...choices, ...permissions, ...r.blockedWhenVi].length)
-            continue;
-        const clauses = [
-            ...new Set([
-                ...required,
-                ...permissions.filter((p) => !required.some((t) => t.includes(p))),
-                ...(choices.length ? ['Cần một trong các điều kiện sau — ' + choices.join(' hoặc ')] : []),
-                ...r.blockedWhenVi.map((t) => 'Chặn khi ' + t),
-                ...r.notesVi,
-            ]),
-        ];
-        return fromRecord('phan_quyen', r.id, r.titleVi, r.moduleNameVi, 'Khi ' + r.actionVi + ', đối chiếu các điều kiện sau. ' + clauses.join('. '), {
-            scope: r.entityVi,
-            operation: r.actionVi,
-            permissions,
-            required,
-            choices,
-            blockers: r.blockedWhenVi,
-            steps: clauses.map((s) => 'Kiểm tra ' + s),
-        });
+        const hit = permissionHit(item);
+        if (hit)
+            return hit;
     }
     return undefined;
 }
@@ -305,4 +292,226 @@ export function facetMatch(query) {
             id = undefined;
     }
     return id;
+}
+// For explicit testing requests, translate action synonyms into the catalog
+// vocabulary. Resolve only a single policy. Do not remove state qualifiers.
+export function experimentCatalog(raw) {
+    const text = canon(raw.replace(/(?:trường|truong|cột|cot|field)\s*[“"‘'][^“”"‘’']{1,95}[”"’']/giu, 'trường')).replace(/\bdinh dang truong\b/g, 'truong');
+    if (externalPurpose(raw) ||
+        /\b(?:api|mobile|web|ios|android|v\d+|phien ban|hang loat|tich hop khac|ngoai tru|ngoai pham vi|khong phai|chua duyet|da huy|da xoa|da chot|nhung|ngoai le|cua nguoi khac|sau khi|truoc khi|roi|dong thoi)\b/.test(text))
+        return;
+    if (/\b(?:co quyen|da|chua|dang|duoc chua|chi co|khong co|thieu quyen|ngoai|nen|khi co|trang thai|bi khoa)\b/.test(text))
+        return;
+    const field = /\b(?:truong|cot|dinh dang|kiem tra du lieu|rang buoc|validation|du lieu dau vao)\b/.test(text);
+    const permission = /\b(?:quyen|phan quyen|cap phep)\b/.test(text);
+    if (!field && !permission)
+        return;
+    const validation = field && !permission;
+    const normalized = alias(tokens(raw)).replace(/\bcap nhat\b/g, 'sua');
+    const alternatives = new Map();
+    for (const record of entries(validation)) {
+        const key = record.match.replace(/\bcap nhat\b/g, 'sua');
+        if (!normalized.includes(key))
+            continue;
+        // Do not use a short verb plus a field in place of a business object.
+        if (key.trim().length < 6)
+            continue;
+        const scoped = normalized.includes(record.module);
+        if (!scoped && key.trim().split(' ').length < 3 && !normalized.includes(tokens(record.entity)))
+            continue;
+        const query = (validation ? 'kiểm tra dữ liệu ' : 'quyền ') +
+            record.action +
+            ' ' +
+            record.entity +
+            (scoped ? ' ' + record.module : '');
+        const hit = catalogHit(query);
+        if (hit?.referenceId === record.id)
+            alternatives.set(record.id, hit);
+    }
+    const entriesFound = [...alternatives.values()];
+    const named = entriesFound.filter((h) => normalized.includes(tokens(h.categoryVi)));
+    const choices = named.length ? named : entriesFound;
+    return choices.length === 1 ? choices[0] : undefined;
+}
+// Only compile the exact formula that the request identifies. Do not
+// substitute an arithmetic example for an eligibility or filtering question.
+export function formulaEvidence(raw) {
+    const q = tokens(raw);
+    if (externalPurpose(raw) ||
+        !/(?:cong thuc|tinh ty le|phep tinh|cach tinh|tinh ti le)/.test(q) ||
+        /\b(?:api|mobile|v\d+|neu|khi|tru khi|theo ngay|bang 0|bang khong|lam tron|so sanh|khong co|truoc|sau khi|ngoai tru|bao nhieu|bo qua|gia su|\d+)\b/.test(q))
+        return;
+    const found = [];
+    for (const entry of getBusinessRulesIndex()) {
+        if (entry.category !== 'calculation')
+            continue;
+        const record = getBusinessRulesByModule(entry.moduleId).find((r) => r.id === entry.id);
+        if (!record)
+            continue;
+        for (const expression of record.formulaVi) {
+            const name = expression.split(' = ')[0];
+            if (!q.includes(tokens(name)))
+                continue;
+            const qualifiers = [record.moduleNameVi, record.entityVi, record.titleVi.split(':')[0]];
+            if (!qualifiers.some((s) => canon(s).length >= 4 && q.includes(tokens(s))))
+                continue;
+            const examples = formulaExperiments(expression);
+            if (!examples.length)
+                continue;
+            found.push(fromRecord('quy_tac_nghiep_vu', record.id, record.titleVi, record.moduleNameVi, [expression, ...record.rulesVi, ...record.notesVi].join(' '), {
+                scope: record.entityVi,
+                operation: 'Đối soát ' + name,
+                profile: {
+                    kind: 'DATA_SOURCE',
+                    formulas: [expression],
+                    data: examples[0].input,
+                    examples,
+                    steps: [
+                        'Kiểm tra phạm vi và dữ liệu đầu vào của ' + name + '.',
+                        'Đối chiếu phép tính ' + expression,
+                    ],
+                },
+            }));
+        }
+    }
+    return found.length === 1 ? found[0] : undefined;
+}
+// Only promote an exact named operation inside the already scoped results.
+// Opening and deleting a record may refer to the same entity but require different rights.
+export function accessOperation(query, hits) {
+    const q = tokens(query)
+        .replace(/\bvao xem\b/g, 'mo')
+        .replace(/\bdang (?=(?:ra|kiem tra|doi chieu) (?:phan )?quyen\b)/g, '');
+    if (!q.includes(' quyen ') ||
+        /\b(?:chua|da|dang|tru khi|ngoai tru|khong the|tu choi|so sanh|roi|sau khi|truoc khi|nhung|neu|api|mobile)\b/.test(q))
+        return;
+    const matches = hits.filter((h) => {
+        if (h.type !== 'qa_bank')
+            return false;
+        const phrase = h.summaryVi.match(/^Để ((?:mở|xem|sửa|xóa|tạo|duyệt|khôi phục|cập nhật) [\p{L}\d /]{3,75}), kiểm tra quyền [“"]/u)?.[1];
+        if (!phrase || !q.includes(tokens(phrase)))
+            return false;
+        return !/\b(?:xoa|sua|cap nhat|mo|xem|duyet|them|tao|huy|khoi phuc|sao chep)\b/.test(q.replace(tokens(phrase), ' '));
+    });
+    return matches.length === 1 ? matches[0] : undefined;
+}
+function validationHit(item) {
+    const r = getBusinessRulesByModule(item.moduleId).find((x) => x.id === item.id);
+    if (!r?.rulesVi.length)
+        return;
+    return fromRecord('quy_tac_nghiep_vu', r.id, r.titleVi, r.moduleNameVi, [item.action + '.', ...r.rulesVi, ...r.blockedWhenVi, ...r.notesVi].join(' '), {
+        scope: r.entityVi,
+        operation: item.action,
+        validation: r.rulesVi,
+        blockers: r.blockedWhenVi,
+        steps: r.rulesVi.map((s) => 'Kiểm tra ' + s),
+    });
+}
+// Quoted field names can themselves contain an operation or the word "permission".
+// Match them against the field list only, never against the user's intended action.
+export function namedFieldEvidence(raw) {
+    const fields = [];
+    const body = raw.replace(/(?:trường|truong|cột|cot|ô|field)\s*[“"‘']([^“”"‘’']{1,95})[”"’']/giu, (_, name) => {
+        fields.push(canon(name));
+        return ' ';
+    });
+    if (!fields.length || externalPurpose(raw))
+        return;
+    const normalize = (text) => alias(text).replace(/\bcap nhat\b/g, 'sua');
+    // Only remove aspect markers attached to the tester's activity. State
+    // markers elsewhere, e.g. a pending approval, still require contextual evidence.
+    const q = normalize(tokens(body))
+        .replace(/\bdinh dang\b/g, ' ')
+        .replace(/\bchuyen vien\b/g, 'nhan vien')
+        .replace(/\bdang (?=(?:thu|kiem thu|kiem tra|doi chieu|ra soat)\b)/g, '');
+    if (/\b(?:web|mobile|api|ios|android|v\d+|phien ban|hang loat|so sanh|ngoai tru|khong phai|nhung|sau khi|truoc khi|cua nguoi khac|dong thoi|ngoai pham vi|neu|roi|bi khoa)\b/.test(q))
+        return;
+    const options = entries(true).filter((r) => {
+        const key = normalize(r.match);
+        if (!q.includes(key))
+            return false;
+        const entity = tokens(r.entity);
+        const rest = q.replace(key, ' ').replace(normalize(r.module), ' ');
+        if (!key.includes(entity) && !rest.includes(entity) && key.trim().split(' ').length < 3)
+            return false;
+        if (/\b(?:da|chua|dang|quyen|xoa|huy|khoi phuc|duyet|sua|tao moi|dong bo|hoac|chuyen|khong duoc)\b/.test(rest))
+            return false;
+        const rule = getBusinessRulesByModule(r.moduleId).find((x) => x.id === r.id);
+        return rule?.rulesVi.some((s) => fields.includes(canon(s.match(/^Trường "([^"]+)"/u)?.[1] ?? '')));
+    });
+    const scoped = options.filter((r) => q.includes(normalize(r.module)));
+    const available = scoped.length ? scoped : options;
+    return available.length === 1 ? validationHit(available[0]) : undefined;
+}
+function permissionHit(item) {
+    const r = getPermissionRulesByModule(item.moduleId).find((x) => x.id === item.id);
+    if (!r)
+        return;
+    const required = [...r.mustSatisfyAllVi, ...r.stateConditionsVi];
+    const choices = r.satisfyAnyOfVi;
+    const permissions = r.requiredSystemPermissionsVi;
+    if (![...required, ...choices, ...permissions, ...r.blockedWhenVi].length)
+        return;
+    const clauses = [
+        ...new Set([
+            ...required,
+            ...permissions.filter((p) => !required.some((t) => t.includes(p))),
+            ...(choices.length ? ['Cần một trong các điều kiện sau — ' + choices.join(' hoặc ')] : []),
+            ...r.blockedWhenVi.map((t) => 'Chặn khi ' + t),
+            ...r.notesVi,
+        ]),
+    ];
+    return fromRecord('phan_quyen', r.id, r.titleVi, r.moduleNameVi, 'Khi ' + r.actionVi + ', đối chiếu các điều kiện sau. ' + clauses.join('. '), {
+        scope: r.entityVi,
+        operation: r.actionVi,
+        permissions,
+        required,
+        choices,
+        blockers: r.blockedWhenVi,
+        steps: clauses.map((s) => 'Kiểm tra ' + s),
+    });
+}
+// A bare verb is not an entity. Only accept a complete module name and
+// exactly one action with no extra business conditions for this short form.
+export function modulePermission(raw) {
+    const q = alias(tokens(raw));
+    if (!q.includes(' quyen ') || externalPurpose(raw))
+        return;
+    const choices = getPermissionRulesIndex().filter((r) => {
+        const verb = alias(tokens(r.actionVi));
+        if (verb.trim().includes(' '))
+            return false;
+        const module = tokens(r.moduleNameVi);
+        if (!q.includes(module))
+            return false;
+        const rest = q.replace(module, ' ');
+        if (!rest.includes(verb))
+            return false;
+        return !rest
+            .replace(verb, ' ')
+            .replace(/\b(?:kiem tra|phan he|phan quyen|quyen|dieu kien|thao tac|trong|ve|de|cho|luc|khi|can|tai|o|voi)\b/g, '')
+            .trim();
+    });
+    return choices.length === 1 ? permissionHit(choices[0]) : undefined;
+}
+// Search access statements separately when surrounding context displaced the
+// exact operation from the top results. Retain ambiguity instead of guessing.
+const accessIndex = new WeakMap();
+export function explicitPermissionScope(query) {
+    const q = tokens(query);
+    return entries(false).some((r) => q.includes(r.module) && q.includes(r.match));
+}
+export function documentedAccess(query) {
+    const q = tokens(query);
+    if (!q.includes(' quyen ') ||
+        externalPurpose(query) ||
+        /\b(?:ngoai|khong co|mat quyen|khong duoc|tu dong|sau do|co du|chi can|khong phai|thay vi|hang loat|nhieu|tich hop|tren web|v\d+)\b/.test(q))
+        return;
+    const bank = getQuestionAnswers();
+    let hits = accessIndex.get(bank);
+    if (!hits) {
+        hits = bank.filter((r) => /^Để [^,]+, kiểm tra quyền [“"]/.test(r.answerVi)).map((r) => documentHit(r.id));
+        accessIndex.set(bank, hits);
+    }
+    return accessOperation(query, hits);
 }

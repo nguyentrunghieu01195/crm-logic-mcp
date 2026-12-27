@@ -1,4 +1,6 @@
-import { canon } from './fact-catalog.js';
+import { fieldExperiments, permissionExperiments } from './experiment-rules.js';
+import { boundaryExamples, validationExamples } from './outcomes.js';
+import { ruleExamples } from './rule-examples.js';
 import { z } from 'zod';
 const item = z.string().min(1);
 export const testCaseSchema = z
@@ -11,106 +13,113 @@ export const testCaseSchema = z
     test_data: z.record(item),
     steps: z.array(item).min(1),
     expected_results: z.array(item).min(1),
-    business_rule_ids: z.array(item).min(1),
+    business_rule_ids: z.array(item),
+    source_fact_id: item,
+    scope: item,
+    status: z.literal('GENERATED_NOT_EXECUTED'),
     evidence: z.array(item).min(1),
     execution_status: z.literal('NOT_EXECUTED'),
 })
     .strict();
-export function scenarios(f) {
+export function examplesFor(f) {
     const b = f.business;
     if (!b || !['ANSWER_FOUND', 'PARTIAL_ANSWER'].includes(f.status))
         return [];
-    const s = [];
-    const id = b.evidence_id;
-    function add(type, title, condition, data, action, expected) {
-        const idx = s.filter((v) => v.type === type).length + 1;
-        const code = type === 'positive' ? 'POS' : type === 'negative' ? 'NEG' : type.toUpperCase();
-        s.push({
-            id: 'TC-' + code + '-' + String(idx).padStart(2, '0'),
-            type,
-            title,
-            priority: type === 'negative' ? 'P0' : 'P1',
-            preconditions: [condition],
-            test_data: { source: 'Giả lập', value: data },
-            steps: [action],
-            expected_results: [expected],
-            business_rule_ids: [id],
-            evidence: [id],
-            execution_status: 'NOT_EXECUTED',
+    const profile = f.review?.profile;
+    if (profile?.examples?.length)
+        return profile.examples;
+    if (profile?.boundary)
+        return boundaryExamples(f);
+    const reviewed = ruleExamples(f);
+    if (reviewed.length)
+        return reviewed;
+    if (f.evidence[0]?.source_type === 'permission_rule')
+        return permissionExperiments(b);
+    if (b.validation.length && f.evidence[0]?.source_type === 'business_rule')
+        return fieldExperiments(b, f.query);
+    const examples = validationExamples(b.entity, b.action, b.validation);
+    for (const permission of f.review?.permissions ?? []) {
+        examples.push({
+            type: 'permission',
+            title: 'Thiếu quyền · ' + permission,
+            given: 'Bản ghi ' + b.entity + ' thuộc phạm vi xem. Các điều kiện khác đã thỏa.',
+            input: 'Tài khoản A thiếu quyền ' + permission,
+            action: 'Dùng tài khoản A yêu cầu ' + b.action + '.',
+            expected: 'Không đạt điều kiện quyền cho thao tác ' + b.action + '. ' + permission,
         });
     }
-    if (id === 'vi-9515') {
-        for (const screen of ['Tạo công việc đầy đủ', 'Tạo nhanh dạng ngăn kéo']) {
-            add('positive', screen + ' chưa giao', 'Có quyền tạo công việc, dự án còn hiệu lực và chưa khóa.', screen + ' · Tên việc “Gọi lại khách mẫu” · Người thực hiện = Chưa có người thực hiện', 'Mở ' + screen + ', nhập tên, chọn Chưa có người thực hiện, lưu rồi mở lại việc vừa tạo.', 'Công việc được lưu ở trạng thái Mới tạo, không gán người thực hiện và ngày nhận việc để trống.');
-        }
-        if (!/khong chon|khong co|chua giao/.test(canon(f.query)))
-            add('negative', 'Automation thiếu người thực hiện', 'Đang thiết lập hành động tạo công việc tự động.', 'Automation · Người thực hiện trống', 'Thử lưu hành động tạo công việc mà không chỉ định người thực hiện.', 'Không thỏa yêu cầu bắt buộc người thực hiện trong Automation.');
+    for (const block of b.blocking)
+        examples.push({
+            type: 'negative',
+            title: 'Kiểm tra chặn · ' + b.action,
+            given: 'Bản ghi thử ' + b.entity + ' trong phạm vi được phép kiểm tra.',
+            input: block,
+            action: 'Yêu cầu ' + b.action + ' và kiểm tra trạng thái sau thao tác.',
+            expected: 'Thao tác bị chặn theo điều kiện đã nêu. ' + block,
+        });
+    for (const transition of b.transitions) {
+        const parts = transition.split(/\s*(?:→|->)\s*/);
+        if (parts.length === 2 && parts.every(Boolean))
+            examples.push({
+                type: 'transition',
+                title: transition,
+                given: 'Trạng thái ban đầu ' + parts[0],
+                input: b.entity + ' mẫu A01',
+                action: 'Thực hiện bước chuyển ' + transition,
+                expected: 'Trạng thái ghi nhận sau thao tác là ' + parts[1],
+            });
     }
-    else if (id === 'account.create.validation') {
-        const inputs = [
-            'Mã KH-TEST-01 đã tồn tại, giữ nguyên mã này cho hồ sơ mới.',
-            'Giới tính = giá trị ngoài danh mục.',
-            'Loại người giới thiệu = đối tượng ngoài danh mục.',
-            'Mã người giới thiệu = GT-01, loại để trống.',
-            'Định danh mạng xã hội = MXH-01, thiếu tên mạng xã hội.',
-        ];
-        b.validation
-            .slice(0, inputs.length)
-            .forEach((v, i) => add('negative', v, 'Có quyền tạo khách hàng. Các trường bắt buộc khác đã hợp lệ.', inputs[i], 'Gửi yêu cầu tạo khách hàng với dữ liệu trên và tra lại danh sách.', 'Từ chối tạo, không phát sinh hồ sơ mới. ' + v));
-    }
-    else if (id.startsWith('order.cancel.') && id !== 'order.cancel.shared') {
-        const sale = id.endsWith('sale'), name = sale ? 'đơn bán' : 'đơn mua', dir = sale ? 'xuất' : 'nhập';
-        const pre = 'Đơn còn hiệu lực, thuộc phạm vi xem, có quyền hủy, không giao hàng và chưa hoàn thành.';
-        const action = 'Mở ' + name + ', yêu cầu hủy rồi kiểm tra trạng thái đơn.';
-        const q = canon(f.query);
-        if (!/\bchua (?:xuat|nhap)/.test(q)) {
-            add('negative', 'Chỉ ' + dir + ' một phần', pre, 'Đặt 10, ' + dir + ' 4, trả 0.', action, 'Chặn hủy vì đã ' + dir + ' kho một phần. Đơn không chuyển sang Đã hủy.');
-            if (sale) {
-                add('negative', 'Xuất hết chưa trả', pre, 'Đặt 10, xuất 10, trả 0.', action, 'Chặn hủy do toàn bộ lượng xuất chưa được hoàn trả.');
-                add('negative', 'Hai dòng có lượng xuất khác nhau', pre, 'Dòng A đặt 5, xuất 0. Dòng B đặt 5, xuất 2, trả 0.', action, 'Chặn hủy vì dòng B xuất kho một phần.');
-            }
-            if (!f.constraints?.requested && !f.constraints?.type)
-                add('positive', 'Nhận diện điều kiện chặn ở biên dưới', pre, 'Đặt 10, ' + dir + ' 1, trả 0.', 'Kiểm tra điều kiện số lượng khi yêu cầu hủy ' + name + '.', 'Điều kiện chặn hủy do ' + dir + ' một phần được kích hoạt.');
-        }
-        if (!/da (?:xuat|nhap)/.test(q))
-            add('permission', 'Thiếu quyền hủy', 'Được xem ' + name + ' nhưng không có quyền hủy.', name + ' đang có hiệu lực, chưa ' + dir + ' kho.', action, 'Không được hủy ' + name + ' vì thiếu quyền hủy.');
-    }
-    else if (id === 'vi-10076') {
-        for (const [v, cond, expect] of [
-            [
-                'V1',
-                'Chiến dịch đang mở, hiệu lực, không trùng cơ hội.',
-                'Dùng hồ sơ cũ để tạo cơ hội, không tạo thêm khách hàng trùng.',
-            ],
-            ['V2', 'Đã ánh xạ cột email, dùng dòng chưa đọc.', 'Bỏ qua khách trùng, không tạo cơ hội trực tiếp.'],
-        ]) {
-            const query = canon(f.query);
-            if (/\bv[12]\b/.test(query) && !query.includes(v.toLowerCase()))
-                continue;
-            add('integration', 'Google Sheets ' + v + ' gặp email trùng', cond + ' Không cho trùng email.', 'Đã có KH-01 với email kh01@example.invalid. Dòng mới cùng email.', 'Đồng bộ dòng mẫu qua ' + v + ', tra danh sách khách và cơ hội của KH-01.', expect);
-        }
-    }
-    else if (id === 'fund.current.balance') {
-        for (const [time, total] of [
-            ['09:00:00', '100'],
-            ['09:00:01', '130'],
-        ])
-            add('boundary', 'Phiếu thu lúc ' + time, 'Tính lại toàn bộ tồn quỹ, mốc 09:00:00 cùng ngày, đầu kỳ 100, không phát sinh khác.', 'Phiếu thu hoàn thành 30 lúc ' + time, 'Tính lại số tồn hiện tại rồi so số dư.', 'Tồn quỹ = ' + total + '. Chỉ tính chứng từ sau mốc chốt.');
-    }
-    else {
-        const op = b.action;
-        for (const p of f.review?.permissions ?? [])
-            add('permission', 'Kiểm tra quyền ' + p, 'Đã xác định phạm vi ' + b.entity + '.', 'Tài khoản A thiếu quyền ' + p + '.', 'Dùng tài khoản A yêu cầu ' + op + '.', 'Không đạt điều kiện quyền ' + p + ' cho thao tác ' + op + '.');
-        for (const v of b.validation)
-            if (/bắt buộc nhập/.test(v))
-                add('negative', 'Thiếu trường bắt buộc', b.entity, 'Để trống ' + v.split(':')[0], 'Gửi dữ liệu để ' + op + '.', 'Không đạt kiểm tra bắt buộc. ' + v);
-        for (const block of b.blocking)
-            add('negative', op, b.entity, block, 'Yêu cầu ' + op + '.', 'Không được thực hiện vì ' + block);
-        if (!s.length && !f.constraints?.requested) {
-            add('regression', 'Xác nhận nội dung ' + b.entity, 'Đọc đúng phạm vi ' + b.scope + '.', f.evidence[0].title_vi, 'Tra cứu ' + b.action + ' trong tài liệu nghiệp vụ.', 'Nội dung cần xác nhận trong tài liệu — ' + f.coreSummaryVi);
-        }
-    }
-    return s
-        .filter((t) => !f.constraints?.type || t.type === f.constraints.type)
-        .slice(0, f.constraints?.requested ?? 10);
+    if (!examples.length && f.procedure)
+        return [...f.procedure.examples];
+    return examples;
+}
+export function selectedExamples(f, limit) {
+    const kind = f.constraints?.type;
+    return examplesFor(f)
+        .filter((e) => !kind ||
+        e.type === kind ||
+        (kind === 'permission' && /quyền|phân quyền/.test(e.action + ' ' + e.title)))
+        .slice(0, f.constraints?.requested ?? limit);
+}
+export function scenarios(f) {
+    const b = f.business;
+    if (!b)
+        return [];
+    const examples = selectedExamples(f, 10);
+    if (!examples.length &&
+        !f.constraints?.requested &&
+        f.constraints?.objective !== 'QA_TESTER' &&
+        f.evidence.length &&
+        ['ANSWER_FOUND', 'PARTIAL_ANSWER'].includes(f.status))
+        examples.push({
+            type: 'regression',
+            title: 'Kiểm tra tài liệu, chưa xác minh kết quả chạy sản phẩm',
+            given: 'Chỉ đối chiếu nội dung công khai về ' + b.scope,
+            input: f.evidence[0].title_vi,
+            action: 'Đọc mục ' + b.evidence_id + ' và so với mô tả hiện hành.',
+            expected: 'Nội dung tài liệu cần đối chiếu — ' + f.coreSummaryVi,
+        });
+    const counts = new Map();
+    return examples.map((e) => {
+        const index = (counts.get(e.type) ?? 0) + 1;
+        counts.set(e.type, index);
+        const code = e.type === 'positive' ? 'POS' : e.type === 'negative' ? 'NEG' : e.type.toUpperCase();
+        const ref = f.evidence.find((r) => r.evidence_id === (e.source ?? b.evidence_id));
+        return {
+            id: 'TC-' + code + '-' + String(index).padStart(2, '0'),
+            title: e.title,
+            type: e.type,
+            priority: e.type === 'negative' ? 'P0' : 'P1',
+            preconditions: [e.given],
+            test_data: { source: 'Giả lập', value: e.input },
+            steps: e.sequence ?? [e.action],
+            expected_results: [e.expected],
+            scope: b.scope,
+            source_fact_id: b.fact_id,
+            business_rule_ids: ref.rule_id ? [ref.rule_id] : [],
+            evidence: [ref.evidence_id],
+            execution_status: 'NOT_EXECUTED',
+            status: 'GENERATED_NOT_EXECUTED',
+        };
+    });
 }

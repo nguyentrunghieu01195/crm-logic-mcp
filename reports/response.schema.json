@@ -1,0 +1,1301 @@
+{
+  "$ref": "#/definitions/UniversalResponse",
+  "definitions": {
+    "UniversalResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "required_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sufficient_conditions": {
+          "$ref": "#/definitions/UniversalResponse/properties/required_conditions"
+        },
+        "configuration_dependencies": {
+          "$ref": "#/definitions/UniversalResponse/properties/required_conditions"
+        },
+        "unknown_conditions": {
+          "$ref": "#/definitions/UniversalResponse/properties/required_conditions"
+        },
+        "condition_availability": {
+          "type": "object",
+          "properties": {
+            "required_conditions": {
+              "type": "string",
+              "enum": [
+                "PRESENT",
+                "EMPTY_CONFIRMED",
+                "UNKNOWN",
+                "NOT_APPLICABLE",
+                "ACCESS_RESTRICTED"
+              ]
+            },
+            "sufficient_conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "allow_conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "blocking_conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "permissions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "exceptions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "configuration_dependencies": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            },
+            "unknown_conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_availability/properties/required_conditions"
+            }
+          },
+          "required": [
+            "required_conditions",
+            "sufficient_conditions",
+            "allow_conditions",
+            "blocking_conditions",
+            "permissions",
+            "exceptions",
+            "configuration_dependencies",
+            "unknown_conditions"
+          ],
+          "additionalProperties": false
+        },
+        "condition_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "REQUIRED",
+                  "SUFFICIENT",
+                  "ALLOW",
+                  "BLOCKING",
+                  "PERMISSION",
+                  "EXCEPTION",
+                  "CONFIGURATION",
+                  "UNKNOWN"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "platform": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "screen": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "integration": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "configuration": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "version",
+                  "platform",
+                  "screen",
+                  "integration",
+                  "configuration"
+                ],
+                "additionalProperties": false
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "AND",
+                  "OR",
+                  "NOT",
+                  "MATCH"
+                ]
+              },
+              "expected_value": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "actual_value": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "evaluation": {
+                "type": "string",
+                "enum": [
+                  "TRUE",
+                  "FALSE",
+                  "UNKNOWN"
+                ]
+              },
+              "evidence_ids": {
+                "$ref": "#/definitions/UniversalResponse/properties/required_conditions"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "description",
+              "scope",
+              "operator",
+              "expected_value",
+              "actual_value",
+              "evaluation",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "subgoals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ANSWERED",
+                  "PARTIAL",
+                  "MISSING_EVIDENCE",
+                  "NEED_CLARIFICATION",
+                  "NOT_APPLICABLE",
+                  "ACCESS_RESTRICTED"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "status",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "business_facts": {
+          "type": "object",
+          "properties": {
+            "fact_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entity": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "any_of": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocking": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "validation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "scope": {
+              "type": "string"
+            },
+            "state": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allow": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "logic": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "operator": {
+                    "type": "string",
+                    "enum": [
+                      "AND",
+                      "OR",
+                      "NOT"
+                    ]
+                  },
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "operator",
+                  "terms"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "conclusion": {
+              "type": "string",
+              "enum": [
+                "UNKNOWN",
+                "BLOCKED",
+                "ALLOWED",
+                "CONDITIONAL",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "fact_type": {
+              "type": "string"
+            },
+            "rule_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "module_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "feature_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "actor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scope_detail": {
+              "$ref": "#/definitions/UniversalResponse/properties/condition_details/items/properties/scope"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "verification_status": {
+              "type": "string"
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "configuration_dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "preconditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "expected_results": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "postconditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formulas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "side_effects": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "relation": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "condition": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "$ref": "#/definitions/UniversalResponse/properties/condition_details/items/properties/scope"
+                  }
+                },
+                "required": [
+                  "relation",
+                  "target",
+                  "source",
+                  "scope"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "fact_id",
+            "evidence_id",
+            "entity",
+            "action",
+            "required",
+            "any_of",
+            "blocking",
+            "validation",
+            "transitions",
+            "scope",
+            "state",
+            "conditions",
+            "allow",
+            "exceptions",
+            "logic",
+            "conclusion",
+            "fact_type",
+            "rule_id",
+            "module_id",
+            "feature_id",
+            "actor",
+            "scope_detail",
+            "evidence_ids",
+            "verification_status",
+            "permissions",
+            "configuration_dependencies",
+            "preconditions",
+            "inputs",
+            "outputs",
+            "expected_results",
+            "postconditions",
+            "formulas",
+            "side_effects",
+            "dependencies",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "allow_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exceptions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "state_transitions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "missing_evidence": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "completion_status": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "decision_detail": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "UNKNOWN",
+                "BLOCKED",
+                "ALLOWED",
+                "CONDITIONAL",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "reason": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "evidence_ids": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            }
+          },
+          "required": [
+            "value",
+            "reason",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        "requested_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_fields": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "request_id": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+        },
+        "deliverable": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "title": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "columns": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+              }
+            },
+            "source_id": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "cases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "title": {
+                    "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "P0",
+                      "P1",
+                      "P2"
+                    ]
+                  },
+                  "type": {
+                    "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                  },
+                  "preconditions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    },
+                    "minItems": 1
+                  },
+                  "test_data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    }
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    },
+                    "minItems": 1
+                  },
+                  "expected_results": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    },
+                    "minItems": 1
+                  },
+                  "business_rule_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    }
+                  },
+                  "source_fact_id": {
+                    "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                  },
+                  "scope": {
+                    "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                  },
+                  "status": {
+                    "type": "string",
+                    "const": "GENERATED_NOT_EXECUTED"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniversalResponse/properties/deliverable/properties/cases/items/properties/id"
+                    },
+                    "minItems": 1
+                  },
+                  "execution_status": {
+                    "type": "string",
+                    "const": "NOT_EXECUTED"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "priority",
+                  "type",
+                  "preconditions",
+                  "test_data",
+                  "steps",
+                  "expected_results",
+                  "business_rule_ids",
+                  "source_fact_id",
+                  "scope",
+                  "status",
+                  "evidence",
+                  "execution_status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "message": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "column_sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+              }
+            },
+            "acceptance": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "given": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  "input": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  "when": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  "then": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  "fail": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  "evidence_id": {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  }
+                },
+                "required": [
+                  "given",
+                  "input",
+                  "when",
+                  "then",
+                  "fail",
+                  "evidence_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "title",
+            "columns",
+            "rows",
+            "source_id"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "blocking_conditions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "business_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "description": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "evidence_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              }
+            },
+            "required": [
+              "rule_id",
+              "description",
+              "evidence_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "assumptions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "warnings": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "side_effects": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ANSWER_FOUND",
+            "PARTIAL_ANSWER",
+            "NEED_CLARIFICATION",
+            "KNOWLEDGE_GAP",
+            "OUT_OF_DOMAIN",
+            "AMBIGUOUS_QUERY",
+            "CONFLICTING_EVIDENCE",
+            "INSUFFICIENT_EVIDENCE",
+            "ACCESS_DENIED",
+            "INVALID_QUERY",
+            "SYSTEM_ERROR",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "enum": [
+            "CUSTOMER",
+            "CUSTOMER_SUPPORT",
+            "BUSINESS_ANALYST",
+            "DEVELOPER",
+            "QA_TESTER",
+            "IMPLEMENTATION_CONSULTANT",
+            "TRAINER",
+            "SYSTEM_ADMIN",
+            "SALES",
+            "PRESALES",
+            "PRODUCT_OWNER",
+            "PRODUCT_MANAGER",
+            "EXECUTIVE",
+            "AI_AGENT",
+            "GENERAL_USER"
+          ]
+        },
+        "audience_guidance": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "permissions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "missing_information": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "next_actions": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "confidence": {
+          "type": "null"
+        },
+        "query_understanding": {
+          "type": "object",
+          "properties": {
+            "primary_intent": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "entities": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "domain_scope": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "module": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "primary_entity": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "business_actor": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "record_creator": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recipient": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "versions": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "screens": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "comparison_targets": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "metrics": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "platform": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "negations": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "secondary_intents": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "action": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "current_state": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "target_state": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_context": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "business_context": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "integration": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "requested_format": {
+              "type": "string",
+              "enum": [
+                "markdown",
+                "json"
+              ]
+            },
+            "detail_level": {
+              "type": "string",
+              "enum": [
+                "concise",
+                "standard",
+                "detailed",
+                "evidence",
+                "machine"
+              ]
+            },
+            "ambiguity": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "primary_intent",
+            "entities",
+            "conditions",
+            "domain_scope",
+            "module",
+            "primary_entity",
+            "business_actor",
+            "record_creator",
+            "recipient",
+            "versions",
+            "screens",
+            "comparison_targets",
+            "metrics",
+            "platform",
+            "version",
+            "negations",
+            "secondary_intents",
+            "action",
+            "current_state",
+            "target_state",
+            "time_context",
+            "business_context",
+            "integration",
+            "requested_format",
+            "detail_level",
+            "ambiguity"
+          ],
+          "additionalProperties": false
+        },
+        "answer": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "details": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "conditions": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "exceptions": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            },
+            "steps": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+            }
+          },
+          "required": [
+            "summary",
+            "details",
+            "conditions",
+            "exceptions",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "statement_vi": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "evidence_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "verification_status": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_AND_TEST_VERIFIED",
+                  "SOURCE_VERIFIED",
+                  "DOCUMENT_VERIFIED",
+                  "UNVERIFIED",
+                  "PARTIALLY_VERIFIED"
+                ]
+              }
+            },
+            "required": [
+              "claim_id",
+              "statement_vi",
+              "evidence_id",
+              "verification_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "qa_bank",
+                  "business_rule",
+                  "permission_rule",
+                  "lifecycle",
+                  "setting",
+                  "playbook",
+                  "screen",
+                  "troubleshooting",
+                  "creation_flow"
+                ]
+              },
+              "title_vi": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "module_vi": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "verification_status": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_AND_TEST_VERIFIED",
+                  "SOURCE_VERIFIED",
+                  "DOCUMENT_VERIFIED"
+                ]
+              },
+              "version_scope": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "scope": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "access_level": {
+                "type": "string",
+                "const": "public_business"
+              },
+              "last_verified": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rule_id": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "source_type",
+              "title_vi",
+              "module_vi",
+              "verification_status",
+              "version_scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "answered_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "channel",
+                  "impact_domain",
+                  "field",
+                  "action"
+                ]
+              },
+              "label_vi": {
+                "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "VERIFIED",
+                  "PARTIALLY_VERIFIED",
+                  "NOT_FOUND",
+                  "CONFLICTED",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "label_vi",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unanswered_requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UniversalResponse/properties/answered_requirements/items"
+          }
+        },
+        "related_modules": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "conflicts": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "limitations": {
+          "$ref": "#/definitions/UniversalResponse/properties/allow_conditions"
+        },
+        "pagination": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "returned": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "has_more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "limit",
+                "returned",
+                "has_more"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "product_version": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "knowledge_version": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            },
+            "verified_at": {
+              "$ref": "#/definitions/UniversalResponse/properties/allow_conditions/items"
+            }
+          },
+          "required": [
+            "product_version",
+            "knowledge_version",
+            "verified_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "required_conditions",
+        "sufficient_conditions",
+        "configuration_dependencies",
+        "unknown_conditions",
+        "condition_availability",
+        "condition_details",
+        "subgoals",
+        "allow_conditions",
+        "exceptions",
+        "state_transitions",
+        "missing_evidence",
+        "completion_status",
+        "decision_detail",
+        "requested_count",
+        "required_fields",
+        "request_id",
+        "conditions",
+        "blocking_conditions",
+        "business_rules",
+        "assumptions",
+        "warnings",
+        "side_effects",
+        "decision",
+        "reason_code",
+        "status",
+        "audience",
+        "audience_guidance",
+        "permissions",
+        "missing_information",
+        "next_actions",
+        "confidence",
+        "query_understanding",
+        "answer",
+        "claims",
+        "evidence",
+        "answered_requirements",
+        "unanswered_requirements",
+        "related_modules",
+        "conflicts",
+        "limitations",
+        "pagination",
+        "metadata"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

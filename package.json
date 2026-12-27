@@ -33,7 +33,14 @@
     "advanced:gate": "bash tests/advanced/gate.sh",
     "advanced:compare": "bash tests/advanced/compare.sh",
     "advanced:report": "node tests/advanced/report.mjs",
-    "quality:inventory": "node tests/quality/inventory.mjs"
+    "quality:inventory": "node tests/quality/inventory.mjs",
+    "test:experiments": "node tests/intelligence/experiments.mjs && node tests/qa-uat/score.test.mjs && node tests/qa-uat/workflow.test.mjs && node tests/qa-uat/procedure-facts.test.mjs && node tests/qa-uat/dependencies.test.mjs && node tests/qa-uat/negation.test.mjs && node tests/qa-uat/positive-branch.test.mjs && node tests/qa-uat/grouped-grants.test.mjs",
+    "quality:qa-uat": "node tests/qa-uat/gate.mjs",
+    "test:intelligence": "node tests/intelligence/regression.mjs --gate > /dev/null && node tests/intelligence/semantics.mjs && node --import tsx tests/integrations/kiotviet.test.mjs && node evaluation/inventory-universal.test.mjs && node tests/universal-eval/scoring.test.mjs && node --input-type=module -e \"import {audit} from './tests/universal-eval/isolation.mjs'; audit()\"",
+    "benchmark:universal": "bash tests/intelligence/replay.sh",
+    "quality:universal": "node tests/intelligence/report.mjs",
+    "quality:footprint": "node tests/intelligence/footprint.mjs",
+    "quality:budget": "node evaluation/performance.mjs | node tests/intelligence/ci.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -45,6 +52,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
+    "@vercel/nft": "1.10.0",
     "@vercel/node": "^5.1.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3"

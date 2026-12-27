@@ -28,6 +28,8 @@ import {
 import type { AudienceRole, UserContext } from './user-context.js';
 
 export interface RoleFactBundle {
+  procedure?: ReturnType<typeof import('./document-procedure.js').documentProcedure>;
+  subgoals?:import('./requirements.js').Goal[];
   gaps?:string[]; business?:BusinessFacts; constraints?:Presentation;
   review?: RuleReview;
   query: string;
@@ -493,7 +495,7 @@ function roleGuidance(role: AudienceRole, facts: RoleFactBundle): string[] {
     case 'QA_TESTER':
       return ['GENERATED_NOT_EXECUTED','Tái hiện trên dữ liệu thử. '+check, boundary?'Ca kiểm tra điều kiện chặn: '+boundary:'Kiểm tra biên và phân quyền. Xác minh kết quả chưa có trong tài liệu.'];
     case 'DEVELOPER':
-      return ['Đối chiếu quy tắc '+source.evidence_id+' với kiểm tra quyền và trạng thái ở máy chủ.','Kiểm tra tác động sau khi ghi thành công. Chưa xác minh hợp đồng API hoặc ánh xạ nội bộ.'];
+      return [(source.rule_id?'Đối chiếu quy tắc ':'Đối chiếu tài liệu ')+source.evidence_id+' với kiểm tra quyền và trạng thái ở máy chủ.','Kiểm tra tác động sau khi ghi thành công. Chưa xác minh hợp đồng API hoặc ánh xạ nội bộ.'];
     case 'PRODUCT_MANAGER': case 'PRODUCT_OWNER':
       return ['Tách yêu cầu thay đổi khỏi quy tắc hiện tại về '+subject,'Tiêu chí nghiệm thu đề xuất: tái hiện được kết quả trong phạm vi bằng chứng.'];
     case 'SYSTEM_ADMIN':
@@ -537,7 +539,7 @@ export function renderStructuredJsonResponse(
 
   const payload = buildStructuredOutput({
     query: facts.query,
-    business:facts.business, constraints:facts.constraints, gaps:facts.gaps,
+    business:facts.business, constraints:facts.constraints, gaps:facts.gaps,subgoals:facts.subgoals,
     status: facts.status,
     reasonCode: facts.reasonCode,
     userContext,

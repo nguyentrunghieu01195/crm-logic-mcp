@@ -1,0 +1,37 @@
+import type { Scope } from './requirements.js';
+export type Example = {
+  type: string;
+  title: string;
+  given: string;
+  input: string;
+  action: string;
+  sequence?: string[];
+  expected: string;
+  fail?: string;
+  source?: string;
+};
+export type Column = { label: string; values: Record<string, string>; sources: string[] };
+export type Profile = {
+  kind: string;
+  scope?: Partial<Scope>;
+  supporting?: { id: string; statement: string }[];
+  required?: string[];
+  allow?: string[];
+  exceptions?: string[];
+  settings?: string[];
+  formulas?: string[];
+  postconditions?: string[];
+  effects?: string[];
+  data?: string;
+  steps?: string[];
+  message?: string;
+  risks?: string[];
+  examples?: Example[];
+  columns?: Column[];
+  goals?: { label: string; supported: boolean; ids?: string[] }[];
+  links?: { relation: string; target: string; source: string; condition?: string }[];
+  actors?: string[];
+  controls?: string[];
+  limits?: string[];
+  boundary?: { subject: string; direction: 1 | -1; unit: 'date' | 'datetime' };
+};

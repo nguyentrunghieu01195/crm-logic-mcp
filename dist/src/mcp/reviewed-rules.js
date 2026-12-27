@@ -1,3 +1,4 @@
+import { projectionsCurrent } from './projection-ledger.js';
 import { getManifest, getPlaybookSections } from './loader.js';
 export const revision = {
     be: 'b298a6c85a4b3e0056becd1843c88a906c1381dd',
@@ -138,7 +139,9 @@ export function reviewedRule(q) {
     }
     if (!/\b(?:tich hop|dong bo|api|excel|kpi|phan quyen)\b/.test(q)) {
         const debt = /^(?:(?:huong dan|tinh nang|cach|demo|tong quan|quan ly) )*(?:cong no)(?: khach hang| phai thu| phai tra)?$/.test(q);
-        const ai = /\bauto ?fly\b/.test(q) && /\b(?:dieu kien|kich hoat|khi nao chay)\b/.test(q) && q.split(' ').length <= 10;
+        const ai = /\bauto ?fly\b/.test(q) &&
+            /\b(?:dieu kien|kich hoat|khi nao chay)\b/.test(q) &&
+            q.split(' ').length <= 10;
         if (debt || ai) {
             const doc = getPlaybookSections().find((s) => s.id === (debt ? 'bao-cao-cong-no-doanh-thu-theo-khach-2' : 'huong-dan-cham-soc-va-autofly-3'));
             if (doc) {
@@ -149,12 +152,27 @@ export function reviewedRule(q) {
                             'Bạn cần điều kiện chạy mẫu AutoFly trên hồ sơ hay sự kiện kích hoạt quy trình Marketing Automation?',
                         ],
                     }
-                    : {});
+                    : {
+                        operation: 'Đối chiếu công nợ theo khách',
+                        profile: {
+                            kind: 'DATA_SOURCE',
+                            data: 'KH-01 có chứng từ tháng 6. Ngày cần đối chiếu 30/6.',
+                            steps: [
+                                'Mở Tài chính → Công nợ, chọn ngày 30/6 và tìm KH-01.',
+                                'Mở chi tiết công nợ của KH-01, đối chiếu từng chứng từ phát sinh trong tháng 6.',
+                            ],
+                            postconditions: [
+                                'Đối chiếu số dư lưu tại mốc ngày chọn với chi tiết phát sinh. Ngày tuổi công nợ không quay về 30/6.',
+                            ],
+                        },
+                    });
                 return { ...guide, type: 'playbook', review: { ...guide.review, verified: false } };
             }
         }
     }
-    if (/\bkiotviet\b/.test(q) && !/\bsalon\b/.test(q) && /\b(?:tra hang|hang tra|hoan hang|nhap tra)\b/.test(q)) {
+    if (/\bkiotviet\b/.test(q) &&
+        !/\bsalon\b/.test(q) &&
+        /\b(?:tra hang|hang tra|hoan hang|nhap tra)\b/.test(q)) {
         return hit('kiot.invoice.returns', 'KiotViet bán lẻ – phân biệt trả hàng và hủy hóa đơn', 'Tích hợp KiotViet', 'Trong luồng nhận hóa đơn KiotViet bán lẻ, hóa đơn hủy dẫn tới tìm đơn theo mã và thử hủy đơn nếu đủ điều kiện. Chưa thấy bước tự tạo phiếu nhập trả trong luồng này. Với hàng thực nhận lại, đối chiếu số lượng, mã đơn và phiếu nhập trả riêng.', {
             status: 'PARTIAL_ANSWER',
             missing: ['Cần xác minh luồng nhận chứng từ trả hàng riêng và phiên bản kết nối.'],
@@ -181,7 +199,12 @@ export function reviewedRule(q) {
     if (voucher &&
         !/\b(?:va|hoac) (?:huy )?phieu\b|\b(?:huy don|chuyen kho|kiotviet|tra hang|bao cao|ke toan|doi soat)\b/.test(q)) {
         const cash = voucher[1] === 'thu' || voucher[1] === 'chi';
-        const label = { thu: 'phiếu thu', chi: 'phiếu chi', 'xuat kho': 'phiếu xuất kho', 'nhap kho': 'phiếu nhập kho' }[voucher[1]];
+        const label = {
+            thu: 'phiếu thu',
+            chi: 'phiếu chi',
+            'xuat kho': 'phiếu xuất kho',
+            'nhap kho': 'phiếu nhập kho',
+        }[voucher[1]];
         const steps = ['Kiểm tra người lập, quyền thao tác và trạng thái của ' + label + '.'];
         if (cash) {
             const receipt = voucher[1] === 'thu';
@@ -331,6 +354,37 @@ export function reviewedRule(q) {
         permissions: [!sale && !purchase ? 'Kiểm tra quyền hủy đúng loại đơn.' : permission],
         blockers: !sale && !purchase ? blockers.slice(0, 1) : blockers,
         steps: !sale && !purchase ? steps.slice(1) : steps,
+        profile: {
+            kind: 'STATE_TRANSITION',
+            postconditions: ['Nếu hủy thành công, trạng thái sau thao tác là Đã hủy.'],
+            supporting: sale && projectionsCurrent(['vi-10081'])
+                ? [
+                    {
+                        id: 'vi-10081',
+                        statement: 'Đơn bán Chờ duyệt hoặc Đã duyệt, chưa xuất kho, đủ quyền và thỏa các điều kiện khác có thể hủy.',
+                    },
+                ]
+                : [],
+            effects: sale
+                ? ['Xử lý lại công nợ nếu có khách, lấy được công nợ hợp lệ và trạng thái trước hủy khác Chờ duyệt.']
+                : [],
+            risks: sale
+                ? ['Cần đối soát tồn kho, công nợ, phiếu thu và báo cáo. Xác minh việc hoàn tiền riêng.']
+                : undefined,
+            controls: sale
+                ? ['Đối soát khoản đã thu, phiếu thu, quyền phê duyệt và lịch sử thay đổi trước khi chốt báo cáo.']
+                : undefined,
+            links: sale
+                ? [
+                    {
+                        relation: 'AFFECTS',
+                        target: 'Công nợ',
+                        source: 'order.cancel.sale',
+                        condition: 'Hủy thành công, có khách, công nợ hợp lệ, đơn trước đó khác Chờ duyệt.',
+                    },
+                ]
+                : [],
+        },
         target: 'Đã hủy',
         related: sale ? ['Kho', 'Công nợ', 'Quỹ tiền'] : ['Kho'],
     });

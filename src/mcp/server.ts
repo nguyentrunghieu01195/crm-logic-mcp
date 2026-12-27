@@ -1,4 +1,12 @@
-import {directEvidence,canonical,fullSource,assess,clarify,knownQuestion,fileOperationScope,standaloneQuestion} from './semantic.js'
+import {settingExperiment,sequenceEvidence} from './sequence-evidence.js';
+import {focusedProcedure} from './workflow-ranking.js';
+import {examplesFor} from './test-case-generator.js';
+import {operationalEvidence, operationalReview} from './operational-models.js';
+import {scopedEvidence, integrationEvidence, scopedDocument} from './scoped-knowledge.js';
+import {comparisonEvidence} from './comparison.js';
+import {requestScope,subgoals} from './requirements.js';
+import {qaById,experimentCatalog,formulaEvidence,accessOperation,namedFieldEvidence,modulePermission,documentedAccess,explicitPermissionScope} from './fact-catalog.js';
+import {directEvidence,canonical,fullSource,assess,clarify,knownQuestion,fileOperationScope,standaloneQuestion,moduleDocument} from './semantic.js'
 import {contentPage} from './content-page.js';
 import {getCorpusVocabulary} from './domain-classifier.js';
 import {options as presentationOptions, planRequest, requestsPresentation} from './request-plan.js';
@@ -1935,7 +1943,8 @@ export function createCrmLogicMcpServer(): McpServer {
   // =========================================================================
   const universalInput={
     ...presentationOptions,
-    question:z.string().trim().min(2).max(800).describe('Câu hỏi nghiệp vụ Getfly CRM v6'),
+    question:z.string().trim().min(2).max(800).describe('Câu hỏi nghiệp vụ Getfly CRM v6').optional(),
+    query:z.string().trim().min(2).max(800).describe('Tên thay thế cho question').optional(),
     outputFormat:OUTPUT_FORMAT_ENUM.optional(),detailLevel:DETAIL_LEVEL_ENUM.optional(),limit:z.number().int().min(1).max(10).optional()
   }
 
@@ -1943,8 +1952,11 @@ export function createCrmLogicMcpServer(): McpServer {
     title:'Trả lời nghiệp vụ Getfly CRM v6 theo vai trò',
     description:'Dùng cho câu hỏi tổng hợp, nhiều lượt, theo vai trò hoặc yêu cầu JSON. Context do client gửi. Audience không cấp quyền. JSON có structuredContent và text tương ứng.',
     inputSchema:universalInput
-  }, universal)
-  async function universal(input:z.infer<z.ZodObject<typeof universalInput>>){
+  }, async({query,question,...args})=>{
+    if(!question&&!query||question&&query&&question!==query)return {...textResult('Cần cung cấp một câu hỏi duy nhất bằng question hoặc query.'),isError:true}
+    return universal({...args,question:question??query!})
+  })
+  async function universal(input:z.infer<z.ZodObject<typeof universalInput>>&{question:string}){
       const {question:turn,limit,include_related_modules}=input
       const plan=planRequest(turn,input)
       const detailLevel=input.detailLevel??input.detail_level
@@ -1953,7 +1965,8 @@ export function createCrmLogicMcpServer(): McpServer {
       const denied=evaluateAccessDeniedResponse(auth.allowed?plan.question:plan.raw,{audience:userCtx.audience, detailLevel, outputFormat:userCtx.requestedOutputFormat})
       if(denied)return denied
       const question=knownQuestion(turn)?turn:input.context?plan.question:standaloneQuestion(plan.question)
-      const clarifyNote=!knownQuestion(question)?clarify(question,plan.constraints):undefined
+      const qualified=moduleDocument(question)
+      const clarifyNote=!qualified&&!knownQuestion(question)?clarify(question,plan.constraints):undefined
       const manifest = getManifest();
       const knowledgeVersion = manifest?.generatedAt ?? 'v10.0';
       const verifiedAt = 'unknown';
@@ -1986,9 +1999,36 @@ export function createCrmLogicMcpServer(): McpServer {
 
       // A role can shorten presentation, but must not change the JSON evidence or its claims.
       const maxHits = limit ?? 4;
-      const direct=clarifyNote?undefined:directEvidence(question)
+      const scope=requestScope(question);
+      const exact=!!qualified||knownQuestion(question);
+      const planned=clarifyNote||ctx.isOutOfScope||exact&&!plan.constraints.objective?undefined:
+        operationalEvidence(question)??scopedEvidence(question)??integrationEvidence(question)??comparisonEvidence(question,plan.constraints.compare);
+      const testRequest=['QA_TESTER','IMPLEMENTATION_CONSULTANT','TRAINER'].includes(userCtx.audience);
+      const experiment=testRequest&&!exact&&!ctx.isOutOfScope&&!clarifyNote;
+      const specificRule=experiment?namedFieldEvidence(question)??modulePermission(question):undefined;
+      // An account comparison asks about the exact operation. Keep the
+      // narrower access document ahead of general entity-level guidance.
+      const accountCheck=experiment&&plan.constraints.requested&&/\b(?:hai|2|cap) (?:tai khoan|nguoi dung)\b/.test(normalizeVi(question))
+        &&!explicitPermissionScope(question)?documentedAccess(question):undefined;
+      const sequence=experiment&&!specificRule&&!accountCheck&&plan.constraints.requested===1&&plan.constraints.objective
+        ?settingExperiment(question)??sequenceEvidence(question):undefined;
+      const direct=clarifyNote?undefined:specificRule??accountCheck??sequence??planned??qualified??
+        (experiment?formulaEvidence(question):undefined)??directEvidence(question)??
+        (experiment?experimentCatalog(question)??(plan.constraints.requested?documentedAccess(question):undefined):undefined);
       const rawHits = clarifyNote?[]:direct?[direct]:ctx.isOutOfScope ? [] : searchKnowledgeScopes(question, ['qa_bank', 'playbook', 'lifecycle', 'setting', 'troubleshooting', 'creation_flow'], maxHits);
-      const guard = applyGlobalRelevanceGuard(question, ctx, rawHits);
+      const scoped=scope.version.length||scope.integration.length?rawHits.flatMap(h=>{
+        const candidate=scopedDocument(question,h,exact);
+        return candidate?[candidate]:[];
+      }):rawHits;
+      const operationHit=testRequest&&!direct&&!exact?accessOperation(question,scoped):undefined;
+      const ranked=operationHit?[operationHit,...scoped.filter(h=>h!==operationHit)]:scoped;
+      const focused=experiment&&!direct&&!operationHit&&plan.constraints.objective
+        ?focusedProcedure(question,ranked):undefined;
+      const guard = applyGlobalRelevanceGuard(question, ctx, focused?[focused]:ranked);
+      if(!scoped.length&&rawHits.length&&!ctx.isOutOfScope){
+        guard.status='INSUFFICIENT_EVIDENCE';
+        guard.reasonVi=guard.completeness.missingNoteVi='Chưa có bằng chứng đúng phiên bản hoặc nhà cung cấp được yêu cầu.';
+      }
       if(clarifyNote){
         guard.status='NEED_CLARIFICATION'
         guard.reasonVi=clarifyNote
@@ -2007,9 +2047,10 @@ export function createCrmLogicMcpServer(): McpServer {
         guard.completeness.recommendedStatus='PARTIAL_ANSWER'
         guard.reasonVi=guard.completeness.missingNoteVi=fileScope
       }
-      const review=incomplete?undefined:guard.accepted[0]?.review;
+      const review=incomplete?undefined:operationalReview(guard.accepted[0]);
       const ambiguousLeave=/\bluong\b/.test(ctx.query.normalized) && /\bnghi (?:giua|trong|cuoi|dau) (?:ky|thang)\b/.test(ctx.query.normalized);
-      const riskRequest=/\brui ro\b/.test(normalizeVi(turn)) && !/\brui ro\b/.test(ctx.query.normalized);
+      const hypotheticalChange=plan.constraints.objective==='PRODUCT_OWNER' && /\bneu (?:thay doi|bo|doi|bat buoc)\b/.test(normalizeVi(turn)) && !/thiet hai|so lieu thuc te|bao nhieu tien/.test(normalizeVi(turn));
+      const riskRequest=!hypotheticalChange && /\brui ro\b/.test(normalizeVi(turn)) && !/\brui ro\b/.test(ctx.query.normalized);
       if (ambiguousLeave || (riskRequest && guard.status==='ANSWER_FOUND')) {
         guard.completeness.missingNoteVi=ambiguousLeave
           ? 'Bạn đang hỏi nghỉ việc, nghỉ không lương hay nghỉ có hưởng lương?'
@@ -2030,10 +2071,10 @@ export function createCrmLogicMcpServer(): McpServer {
           h.type==='qa_bank'||h.type==='playbook'||h.type==='lifecycle'||h.type==='setting'||h.type==='creation_flow'||h.type==='troubleshooting'?h.type:'business_rule',
         title_vi:h.titleVi, module_vi:h.categoryVi,
         verification_status:h.review?.verified?'SOURCE_VERIFIED':'DOCUMENT_VERIFIED',
-        version_scope:'Getfly CRM v6',
+        version_scope:['Getfly CRM v6',...(h.review?.profile?.scope?.version??[])].join(' · '),
         access_level:'public_business',
         scope:h.review?.scope??h.categoryVi,
-        rule_id:h.review?h.referenceId:undefined,
+        rule_id:h.type==='quy_tac_nghiep_vu'||h.type==='phan_quyen'?h.referenceId:undefined,
         last_verified:h.review?.verified?revision.date:null,
       }));
 
@@ -2048,6 +2089,13 @@ export function createCrmLogicMcpServer(): McpServer {
               (conditionalLc ? `${conditionalLc.profile.entityNameVi}: ${conditionalLc.profile.versionScopeVi}` : guard.reasonVi));
 
       const detailsVi=guard.accepted.map(hit=>hit.titleVi+': '+fullSource(hit));
+      for(const item of review?.profile?.supporting??[]){
+        const doc=qaById(item.id);
+        if(!doc||evidenceRefs.some(e=>e.evidence_id===item.id))continue;
+        evidenceRefs.push({evidence_id:item.id,source_type:'qa_bank',title_vi:doc.questionVi,module_vi:doc.moduleNameVi,
+          verification_status:'DOCUMENT_VERIFIED',version_scope:'Getfly CRM v6',access_level:'public_business'});
+        detailsVi.push(item.statement);
+      }
       const exceptionsVi=[...(input.include_exceptions===false?[]:review?.blockers??[]),...(guard.completeness.missingNoteVi?[guard.completeness.missingNoteVi]:[])];
 
       const qNorm = normalizeVi(question);
@@ -2085,11 +2133,20 @@ export function createCrmLogicMcpServer(): McpServer {
       };
 
       facts.constraints=plan.constraints
-      facts.business=canonical(facts)
-      const gaps=assess(facts,deliver(userCtx.audience,facts))
+      facts.business=canonical(facts,testRequest)
+      if(facts.business && ['permission_rule','business_rule'].includes(facts.evidence[0]?.source_type??'') && !facts.business.inputs.length && ['QA_TESTER','IMPLEMENTATION_CONSULTANT','TRAINER'].includes(userCtx.audience)){
+        const samples=examplesFor(facts)
+        if(samples.length){
+          facts.business.inputs=samples.map(e=>e.input)
+          facts.business.expected_results=samples.map(e=>e.expected)
+        }
+      }
+      const draft=deliver(userCtx.audience,facts)
+      facts.subgoals=subgoals(facts,draft)
+      const gaps=assess(facts,draft)
       if(gaps.length){
         finalStatus=facts.status='PARTIAL_ANSWER'
-        facts.reasonCode='INCOMPLETE_REQUIREMENTS'
+        facts.reasonCode=draft?.kind==='test_cases'&&!draft.cases?.length?'NO_VERIFIED_TEST_OUTCOME':'INCOMPLETE_REQUIREMENTS'
         facts.gaps=gaps
         if(facts.business){facts.business.conclusion='UNKNOWN';facts.business.reason=gaps.join(' ')}
       }
@@ -2121,20 +2178,20 @@ export function createCrmLogicMcpServer(): McpServer {
       const view=deliver(userCtx.audience,facts)
       if(view && (requestsPresentation(turn)||!['auto','markdown'].includes(plan.format)||userCtx.audience!=='GENERAL_USER')){
         const status=plan.format==='plain_text'?finalStatus:formatAnswerStatusLine(finalStatus)
-        if(view.message&&plan.constraints.message&&!/nội bộ|cây kiểm tra/i.test(turn))return textResult(view.message)
-        const lines=[status,printDeliverable(view,plan.format),...gaps]
+        if(view.message&&(plan.constraints.message||plan.format==='support_message')&&!/nội bộ|cây kiểm tra/i.test(turn))return textResult(view.message)
+        const lines=[status,printDeliverable(view,plan.format,facts.evidence.map(e=>e.evidence_id)),...gaps]
         if(userCtx.audience==='CUSTOMER' && review?.target) {
           const hint=findVerifiedUiHints(facts.query,facts.entities,1)[0]
           if(hint)lines.push(hint.menuPathVi.split(' | ')[review.scope.includes('mua')?1:0]??hint.screenNameVi)
         }
-        if(userCtx.audience==='BUSINESS_ANALYST' && plan.format==='auto' && review?.blockers.length)
+        if(userCtx.audience==='BUSINESS_ANALYST' && view.kind==='decision_table' && plan.format==='auto' && review?.blockers.length)
           lines.push(['```mermaid','flowchart TD',' A[Kiểm tra điều kiện] --> B{Có điều kiện chặn?}',' B -->|Có| C[Dừng thao tác]',' B -->|Không| D[Đối chiếu quyền và phạm vi]','```'].join('\n'))
         if(facts.review?.missing.length)lines.push(...facts.review.missing.filter(s=>!lines[1]?.includes(s)))
-        if(input.include_evidence===false||userCtx.audience==='CUSTOMER')lines[1]=lines[1]!.replace(/\n\nNguồn đối chiếu [^\n]+$/,'')
+        if(input.include_evidence===false||(userCtx.audience==='CUSTOMER'&&input.include_evidence!==true&&input.outputFormat!=='markdown'))lines[1]=lines[1]!.replace(/\n\nNguồn đối chiếu [^\n]+$/,'')
         return textResult(lines.join('\n\n'))
       }
       if(userCtx.audience==='GENERAL_USER' && review) {
-        return textResult([formatAnswerStatusLine(finalStatus),coreSummaryVi,...review.missing,...review.steps.map((s,i)=>(i+1)+'. '+s),'Nguồn '+evidenceRefs[0]!.evidence_id].join('\n\n'))
+        return textResult([formatAnswerStatusLine(finalStatus),coreSummaryVi,...review.missing,...gaps,...review.steps.map((s,i)=>(i+1)+'. '+s),'Nguồn '+evidenceRefs[0]!.evidence_id].join('\n\n'))
       }
       const lines: string[] = [
         '# Getfly CRM Universal Intelligence Engine v6',

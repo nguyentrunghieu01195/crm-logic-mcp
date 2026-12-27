@@ -46,6 +46,11 @@ jobs:
       - name: Verify business facts, structured answers and independent splits
         run: npm run advanced:gate
 
+      - name: Check QA and UAT sample outcomes across modules
+        run: |
+          npm run test:experiments
+          npm run quality:qa-uat
+
       - name: Check knowledge, evidence, JSON and tool compatibility
         run: |
           npm run test:knowledge
@@ -59,3 +64,15 @@ jobs:
           node tests/quality/scenarios.mjs --gate > "$RUNNER_TEMP/scenarios.json"
           node tests/quality/calculations.mjs > "$RUNNER_TEMP/calculations.json"
           npm run quality:audience
+
+      - name: Check scope, evidence, requested results and UAT
+        run: |
+          npm run test:intelligence
+          npm run quality:footprint
+          npm run quality:budget
+          node evaluation/inventory-universal.mjs --check
+          node tests/universal-eval/run.mjs development "$RUNNER_TEMP/intelligence.json"
+          node tests/intelligence/gate.mjs "$RUNNER_TEMP/intelligence.json"
+          node tests/universal-eval/regression.mjs "$RUNNER_TEMP/retired.json"
+          node tests/intelligence/gate.mjs "$RUNNER_TEMP/retired.json"
+          node tests/intelligence/iteration.mjs "$RUNNER_TEMP/intelligence.json" "$RUNNER_TEMP/retired.json"
