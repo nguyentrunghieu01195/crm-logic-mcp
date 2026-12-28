@@ -288,12 +288,33 @@ const AMBIGUOUS_SINGLE_CONCEPTS: Readonly<Record<string, string>> = {
     'Câu hỏi "bảng lương" cần nêu rõ hạng mục cần tra (lương P1/P2/P3, phụ cấp, OT, thuế TNCN, bảo hiểm, tạm ứng hoàn ứng, chốt bảng lương...).',
 };
 
+// A catalog value can be an everyday topic in its own right. Ignore it
+// only inside an explicit test of the same screen, selection and command.
+// Any additional external request still goes through the usual scope gate.
+function documentedTestSelection(query: string, testDesign: boolean): boolean {
+  if (!testDesign || !/\bchon\b/.test(query)) return false;
+  const padded = ' ' + query + ' ';
+  for (const row of getQuestionAnswers()) {
+    if (row.questionType !== 'Quy trình') continue;
+    const flow = row.answerVi.match(
+      /(?:^|[.!?] )(?:Mở|Vào|Truy cập) ([^.,;!?]{3,100})[.,] (?:(?:Sau đó|Tiếp theo),? )?(Chọn [^.,;!?]{3,100})\. (?:Nhấn|Bấm) ([^.,;!?]{3,100})[.!]/iu,
+    );
+    if (!flow) continue;
+    const [screen, selection, action] = flow.slice(1).map(stripForVocab);
+    if (!screen || !selection || !action || !EXTERNAL_TECH_OR_LIFE_RE.test(selection)) continue;
+    if ([screen, selection, action].some(s => s.split(' ').length < 3 || !padded.includes(' ' + s + ' '))) continue;
+    if (!EXTERNAL_TECH_OR_LIFE_RE.test(padded.replace(' ' + selection + ' ', ' '))) return true;
+  }
+  return false;
+}
+
 export function classifyDomainScope(
   rawQuery: string,
   normalizedQuery: string,
   expandedQuery: string,
   route: ModuleRouteResult,
   entities: readonly string[],
+  testDesign = false,
 ): DomainClassificationResult {
   const vocab = getCorpusVocabulary();
   const hasCrmProductAnchor = CRM_PRODUCT_ANCHOR_RE.test(normalizedQuery) || CRM_PRODUCT_ANCHOR_RE.test(expandedQuery);
@@ -386,7 +407,7 @@ export function classifyDomainScope(
   //    - If anchored explicitly to Getfly CRM (e.g., "Lỗi API Getfly CRM khi triển khai trên Ubuntu"),
   //      classify as RELATED_DOMAIN (NOT blindly OUT_OF_DOMAIN!).
   //    - Otherwise classify as OUT_OF_DOMAIN.
-  const hasExternalTopic = EXTERNAL_TECH_OR_LIFE_RE.test(normalizedQuery);
+  const hasExternalTopic = EXTERNAL_TECH_OR_LIFE_RE.test(normalizedQuery) && !documentedTestSelection(normalizedQuery, testDesign);
   if (hasExternalTopic) {
     if (hasCrmProductAnchor && (route.matched.length > 0 || entities.length > 0 || /\b(?:api|webhook|tich hop|ket noi|getfly)\b/.test(normalizedQuery))) {
       return {

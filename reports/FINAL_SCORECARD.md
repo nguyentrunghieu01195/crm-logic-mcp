@@ -1,6 +1,6 @@
 # Getfly CRM v6 · Kết quả kiểm chứng
 
-> Đây là kết quả của vòng trước. Xem [kết quả QA và UAT mới nhất trên 52 phân hệ](QA_UAT_ROUND_9.md). Bộ 88 câu độc lập của vòng này đã chuyển thành bộ hồi quy.
+> Đây là kết quả của vòng trước. Xem [kết quả QA và UAT mới nhất trên 52 phân hệ](QA_UAT_ROUND_10.md). Bộ 88 câu độc lập của vòng này đã chuyển thành bộ hồi quy.
 
 **Chưa đạt 100/100.** Cùng thang đo nghiệp vụ, điểm tăng từ 13.89 lên 42.24/100. Tập độc lập đạt 19.82/100. Có 27/27 ca tái hiện và biến thể đạt. Điểm từng vai trò và các ca còn thiếu ở bên dưới.
 

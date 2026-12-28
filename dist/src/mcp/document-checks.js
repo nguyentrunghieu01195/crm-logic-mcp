@@ -1,5 +1,6 @@
 // Test a fact at the scope actually documented: field presence is not a
 // non-empty guarantee, and a rule about one input never implies a successful save.
+import { workflowObservation } from './workflow-observation.js';
 import { canon } from './fact-catalog.js';
 import { scenario } from './procedure-chain.js';
 const numbers = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'];
@@ -33,6 +34,96 @@ function numericConstraint(s, query, q) {
         ? 'Trường bị báo lỗi dù thỏa điều kiện này'
         : 'Giá trị không thỏa ràng buộc nhưng vượt qua kiểm tra trường', pass ? 'positive' : 'negative');
 }
+// Require agreement between the requested role/operation and the affirmative
+// part of a rule. A title on its own never supplies an expected result.
+export function articleTerms(q) {
+    if (/\bkhao sat\b/.test(q) && /\bbai\b/.test(q))
+        return q
+            .replace(/\b(?:chinh lai|chinh sua|cap nhat) bai\b/g, 'sua bai')
+            .replace(/\bphieu bau\b/g, 'binh chon');
+    return q.replace(/\bchi co quyen xem\b/, 'chi duoc xem');
+}
+export function articleCheck(title, answer, query, q) {
+    if (/\b(?:ngoai le|co the|chua chac|tuy thuoc|chua du can cu|gia su)\b/.test(canon(answer)) ||
+        /\b(?:hoac|tru khi|thay vi|so sanh|hang loat|ngoai pham vi|bo qua|khong can|khong phai|khong duoc|da xoa|da huy|khong chi|khong sua|khong doi|khong duyet|khong chon|khong tra|khong mo|chua mo|khong bam|chua bam|khong xem|chua xem)\b/.test(q))
+        return;
+    // Reuse the workflow parser only after matching the requested operation
+    // and its object. Named fields alone do not determine which screen to use.
+    const source = canon(title + ' ' + answer);
+    const poll = /\bsua bai\b/.test(q) &&
+        /\bkhao sat\b/.test(q) &&
+        /\b(?:da|tung|vua|sau khi) (?:co |ghi nhan |nhan |phat sinh |gui )?(?:luot )?binh chon\b/.test(q) &&
+        !/\b(?:chua (?!khao sat)|khong|truoc khi|huy|xoa|doi phieu|sua phieu)\b/.test(q) &&
+        /\bkhao sat da ghi nhan binh chon\b/.test(source) &&
+        /\bsua bai\b/.test(source);
+    const gate = answer.match(/^Khi ([^,;]{3,65}), (?:hệ thống|phần mềm) (?:vẫn )?kiểm tra người [\p{L} ]{2,30} có quyền [^.;]{2,70}\. Quyền xem ([\p{L} ]{2,25}) hoặc .+ không thay quyền này\.$/u);
+    const viewOnly = gate &&
+        has(q, gate[1]) &&
+        (q.match(/\b(?:don mua|don ban|hoa don|phieu thu|phieu chi)\b/g) ?? []).every((v) => has(source, v)) &&
+        has(q, 'chỉ được xem ' + gate[2]) &&
+        !/\b(?:khong chi|ngoai ra|duoc cap them|khong chay|chua chay)\b/.test(q);
+    const screen = answer.match(/^(?:Có\. )?((?:Tab|Khung|Màn hình|Trang|Bảng|Biểu đồ|Biểu mẫu|Thông tin) ([^,:;]{2,60})) hiển thị ([^.]{4,155})\./u);
+    const display = screen &&
+        (has(q, screen[1]) || (screen[1].startsWith('Thông tin ') && has(q, 'chi tiết ' + screen[2]))) &&
+        screen[3].split(/, | và /u).some((f) => has(q, f.split(' ').slice(0, 3).join(' '))) &&
+        !/\b(?:an cot|xoa|thay doi|chinh sua|khong mo|chua mo|khong hien thi|thieu quyen)\b/.test(q);
+    const reset = title.match(/^(?:Bấm|Nhấn) ((?:Khôi phục|Đặt lại) [\p{L} ]{2,45}) trong ([\p{L} ]{3,60}) có .+\?$/u);
+    const defaults = reset &&
+        has(q, reset[1]) &&
+        has(q, reset[2]) &&
+        answer.includes(reset[1] + ' xóa ') &&
+        !/\b(?:khong|chua|truoc khi|bo qua)\b/.test(q);
+    if (poll || viewOnly || display || defaults) {
+        const row = workflowObservation(title, answer, query);
+        if (row &&
+            ((poll && /chặn thao tác/u.test(row.expected)) ||
+                (viewOnly && row.expected.includes(gate[0].split('. ')[0])) ||
+                (display && row.expected.startsWith(screen[1] + ' hiển thị ')) ||
+                (defaults && row.expected.startsWith(reset[1] + ' xóa '))))
+            return row;
+    }
+    const limited = title.match(/^(Người [\p{L} ]{2,35}) nhưng không phải (người [\p{L} ]{2,30}) hay (người [\p{L} ]{2,30}) có .+\?$/u);
+    const role = answer.match(/^Không\. Thao tác ((?:sửa|đổi|cập nhật) (.{2,45}) trực tiếp) dành cho (người [\p{L} ]{2,35}) hoặc ([\p{L} ]{2,35}), và cần qua kiểm tra ([^.;]+)\.$/u);
+    if (limited &&
+        role &&
+        has(q, limited[1]) &&
+        has(q, role[2]) &&
+        has(q, 'trực tiếp') &&
+        /\b(?:sua|doi|cap nhat)\b/.test(q) &&
+        /\bchi (?:duoc|la|co)\b/.test(q) &&
+        [role[3], 'người ' + role[4]].every((r) => limited.slice(2).includes(r) && !has(q, r))) {
+        return scenario('Kiểm tra vai trò khi ' + role[1], 'Dùng bản ghi A01 thỏa các điều kiện về ' + role[5], 'Tài khoản A chỉ là ' + limited[1].toLowerCase() + ', không phải ' + limited[2] + ' hay ' + limited[3], [
+            'Ghi nhận giá trị ban đầu của ' + role[2],
+            'Dùng A thử ' + role[1] + ' trên A01 và kiểm tra lại giá trị',
+        ], answer.slice('Không. '.length), 'A vẫn thay đổi được ' + role[2] + ' trực tiếp', 'negative');
+    }
+    const creator = answer.match(/^Người quản lý ([\p{L} ]{2,45}) được xét để (duyệt|phê duyệt|xác nhận), và \1 phải ở trạng thái ([^.;]+)\. Chỉ tạo \1 không đủ\.$/u);
+    if (creator &&
+        has(q, creator[2] + ' ' + creator[1]) &&
+        (has(q, 'tạo ' + creator[1]) || has(q, 'lập ' + creator[1])) &&
+        /\b(?:nguoi khac quan ly|khong quan ly|khong la nguoi quan ly)\b/.test(q) &&
+        !/\b(?:da duyet|da phe duyet|tu choi|dong quan ly)\b/.test(q)) {
+        return scenario('Tách người tạo và người quản lý', 'Chuẩn bị ' + creator[1] + ' A01 ở trạng thái ' + creator[3], 'A là người tạo ' + creator[1] + ', B là người quản lý duy nhất', ['Đăng nhập bằng A', 'Thử ' + creator[2] + ' A01 và kiểm tra riêng điều kiện vai trò'], answer, 'A được xét duyệt chỉ vì là người tạo', 'negative');
+    }
+    const lookup = answer.match(/^Khi đã cấu hình (cặp [\p{L} ]{3,55} và [\p{L} ]{2,45}), hệ thống dùng cặp đó để trả các ([\p{L} ]{3,65}) tương ứng, (?:bỏ|loại) kết quả trùng\.$/u);
+    if (lookup &&
+        has(q, lookup[2]) &&
+        lookup[1].split(' và ').every((s) => has(q, s.replace(/^cặp (?:tài khoản )?/u, ''))) &&
+        /\btrung\b/.test(q) &&
+        !/\b(?:khong trung|chua cau hinh|khong cau hinh)\b/.test(q)) {
+        return scenario('Kiểm tra kết quả tra cứu', 'Dùng cấu hình thử đã có dữ liệu, chỉ kiểm tra danh sách trả về', 'Hai dòng cùng ' + lookup[1], ['Tra ' + lookup[2] + ' cho cặp đã cấu hình', 'Đối chiếu số lần xuất hiện của từng kết quả'], answer, 'Cùng một kết quả xuất hiện nhiều lần', 'edge');
+    }
+    const dependent = answer.match(/^Chọn ([\p{L} ]{2,35}) trước\. Danh sách ([\p{L} ]{3,50}) được tải riêng theo \1 và loại (phiếu [\p{L} ]{2,25}) hoặc [\p{L} ]{2,25} đang xem\./u);
+    if (dependent &&
+        has(q, dependent[2]) &&
+        has(q, dependent[3]) &&
+        has(canon(title), dependent[3]) &&
+        (has(q, 'chọn ' + dependent[1]) || has(q, 'từ ' + dependent[1])) &&
+        !/\b(?:chua chon|khong chon|bo chon|bi khoa)\b/.test(q)) {
+        return scenario('Đối chiếu danh sách phụ thuộc', 'Dùng hai ' + dependent[1] + ' có danh sách ' + dependent[2] + ' khác nhau', 'Mở bộ lọc ' + dependent[3] + ' với ' + dependent[1] + ' A rồi chuyển sang ' + dependent[1] + ' B', ['Chọn lần lượt A và B', 'Đối chiếu danh sách ' + dependent[2] + ' với cấu hình của từng bên'], answer.split('. ').slice(0, 2).join('. '), 'Danh sách của B vẫn hiển thị dữ liệu chỉ thuộc A');
+    }
+    return;
+}
 export function documentCheck(title, answer, query) {
     const q = canon(query);
     if (!title ||
@@ -40,6 +131,9 @@ export function documentCheck(title, answer, query) {
         /[|…]|\.\.\./.test(answer) ||
         /\b(?:chua xac minh|khong du can cu|chua ro|tru khi|ngoai tru|ngoai le|gia su|du kien)\b/.test(canon(answer)))
         return;
+    const article = articleCheck(title, answer, query, articleTerms(q));
+    if (article)
+        return article;
     const sentences = answer.split(/(?<=[.?!])\s+/u);
     for (const [i, s] of sentences.entries()) {
         if (!s.endsWith('.') || s.length > 420)
@@ -83,7 +177,9 @@ export function documentCheck(title, answer, query) {
         const denial = s.match(/^Khi (.+?) (?:đã vào|ở|đang ở) trạng thái (.+?), (?:hệ thống|phần mềm) (?:chặn|không cho phép) ([^;]+?)(?: để |;|\.)/u);
         if (denial) {
             const states = denial[2].split(' hoặc ').filter((t) => has(q, t)), ops = denial[3].split(' hoặc ').filter((t) => has(q, t));
-            if (states.length !== 1 || ops.length !== 1 || /\b(?:neu|tru|ngoai|co the|khi)\b/.test(canon(denial[3])))
+            if (states.length !== 1 ||
+                ops.length !== 1 ||
+                /\b(?:neu|tru|ngoai|co the|khi)\b/.test(canon(denial[3])))
                 continue;
             return scenario('Kiểm tra chặn theo trạng thái', 'Tài khoản thử có quyền thao tác. Giữ nguyên trạng thái đã chọn', denial[1] + ' A01 ở trạng thái ' + states[0], ['Ghi nhận nội dung gốc của A01', 'Thử ' + ops[0] + ' và đọc phản hồi, sau đó mở lại bản ghi'], 'Hệ thống chặn ' + ops[0] + ' khi ' + denial[1] + ' ở trạng thái ' + states[0], 'Thao tác bị cấm vẫn làm thay đổi A01', 'negative');
         }

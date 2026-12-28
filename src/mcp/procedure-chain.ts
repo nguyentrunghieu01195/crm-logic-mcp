@@ -1,6 +1,6 @@
 // A sequence is compiled inside one document. Conditions are kept in source
 // order, and a branch is usable only with its own observation, never a sibling's.
-import { observationType, permittedEffect } from './observation.js';
+import { observationType, permittedEffect, ruleWords } from './observation.js';
 import { conditionTruth, conditionContext, establishedFacts } from './condition-truth.js';
 import { canon } from './fact-catalog.js';
 import type { Example } from './fact-profile.js';
@@ -65,9 +65,46 @@ export function scenario(
     type,
   };
 }
+// Only ask about a decision if both the named screen and the command
+// identify the process. A generic button is never sufficient on its own.
+function requestDecision(
+  steps: string[],
+  conditions: string[],
+  query: string,
+  notify: (question: string) => void,
+) {
+  const q = canon(query);
+  const first = steps[0]?.replace(/^(?:Mở|Vào|Truy cập) /u, '');
+  const last = steps.at(-1)?.replace(/^(?:Nhấn|Bấm) /u, '');
+  if (
+    !first ||
+    !last ||
+    first === last ||
+    conditions.length < 2 ||
+    [first, last].some((s) => canon(s).split(' ').length < 3 || !includes(q, canon(s)))
+  )
+    return;
+  // The decision has already failed. Extract labels only to phrase a
+  // clarification, never to recompute the sign of the parent expression.
+  const pieces = conditions
+    .flatMap((c) => c.split(/[()]| hoặc | và /iu))
+    .map((s) => s.trim().replace(/^(?:không phải(?: là| rằng)?|không đúng là)(?: |$)/iu, ''))
+    .filter((s) => s.length >= 4 && s.length <= 100 && !/[?…|]/.test(s));
+  const issue =
+    pieces.find((s) => conditionTruth(s, query) === 'conflict') ??
+    pieces.find((s) => conditionTruth(s, query) === 'unknown');
+  if (issue)
+    notify(
+      'Trước khi “' + last + '”, vui lòng xác nhận điều kiện “' + issue + '” đúng hay sai trên bản ghi thử.',
+    );
+}
 // Undefined means this document is not a sequence. [] means a sequence
 // exists but its branch cannot be safely inferred.
-export function compileChain(sentences: string[], query: string): Example[] | undefined {
+export function compileChain(
+  sentences: string[],
+  query: string,
+  onMissing?: (note: string) => void,
+): Example[] | undefined {
   if (!query || sentences.length < 2 || sentences.length > 18) return;
   const q = canon(query);
   const requirements: string[] = [],
@@ -212,9 +249,18 @@ export function compileChain(sentences: string[], query: string): Example[] | un
   }
   if (choices.length) {
     const decisions = choices.map((c) => conditionTruth(c.ifText, query));
-    if (decisions.includes('conflict')) return [];
     const selected = choices.filter((_, i) => decisions[i] === 'true');
-    if (selected.length !== 1 || outcomes.length) return [];
+    if (outcomes.length) return [];
+    if (decisions.includes('conflict') || selected.length !== 1) {
+      if (onMissing && (decisions.includes('conflict') || (!selected.length && decisions.includes('unknown'))))
+        requestDecision(
+          steps,
+          choices.map((c) => c.ifText),
+          query,
+          onMissing,
+        );
+      return [];
+    }
     const choice = selected[0]!;
     if (!observableResult(choice.then)) return [];
     requirements.push(choice.ifText);
@@ -233,14 +279,9 @@ export function compileChain(sentences: string[], query: string): Example[] | un
     [...steps, ...outcomes].some((s) => /\bhoac\b/.test(canon(s))) ||
     [...outcomes, ...steps, ...requirements].some(
       (s) =>
-        unsafe.test(
-          canon(s.replace(/có thẻ(?= |$)/giu, 'có thecard')).replace(
-            /\b(?:khoan|so tien|chi phi|gia tri) du kien (?=duoc |bi )/g,
-            ' ',
-          ),
-        ) ||
+        unsafe.test(ruleWords(s).replace(/\b(?:khoan|so tien|chi phi|gia tri) du kien (?=duoc |bi )/g, ' ')) ||
         /[?…|]/.test(s) ||
-        /\b(?:neu|khi|nhung|neu khong|nguoc lai)\b/.test(canon(s)),
+        /\b(?:neu|khi|nhung|neu khong|nguoc lai)\b/.test(ruleWords(s)),
     )
   )
     return [];

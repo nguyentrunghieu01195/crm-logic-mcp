@@ -1,5 +1,17 @@
 import assert from 'node:assert/strict';
 
+// Keep the staging, polarity checks and QA/UAT pairing on the same panels.
+export const signedPanels = new Set([
+  'allowed',
+  'grants',
+  'grouped',
+  'clearance',
+  'eligibility',
+  'lexical',
+  'handoff',
+]);
+export const pairedPanels = new Set(['nested', 'polarity', ...signedPanels]);
+
 // Share the same checks between publication of a measurement and CI replay.
 export function checkPanel(panel, { panelHash, rows }, reference, total) {
   assert.equal(panelHash, reference.panelHash, 'Changed questions or references need review');
@@ -23,15 +35,7 @@ export function checkPanel(panel, { panelHash, rows }, reference, total) {
     }
   }
 
-  if (
-    panel === 'nested' ||
-    panel === 'polarity' ||
-    panel === 'allowed' ||
-    panel === 'grants' ||
-    panel === 'grouped' ||
-    panel === 'clearance' ||
-    panel === 'eligibility'
-  ) {
+  if (pairedPanels.has(panel)) {
     const groups = Map.groupBy(rows, (r) => r.source);
     assert.equal(groups.size, 52);
     for (const group of groups.values()) {
@@ -56,6 +60,13 @@ export function checkControls(rows, reference) {
   for (const [i, row] of rows.entries()) {
     const old = reference[i];
     for (const key of ['id', 'module', 'role', 'key', 'question']) assert.equal(row[key], old[key], row.id);
+    if (old.requiredFact) {
+      assert.equal(row.status, 'NEED_CLARIFICATION', row.id);
+      assert(
+        row.clarification.some((note) => note.toLowerCase().includes(old.requiredFact)),
+        row.id,
+      );
+    }
     if (old.withheld) assert(row.withheld, row.id);
     if (old.roleMatches) assert(row.roleMatches, row.id);
     if (old.status !== 'ANSWER_FOUND' && !old.observations.length) {

@@ -701,7 +701,7 @@ const OPERATION_FACET_PATTERNS: ReadonlyArray<{ facet: OperationFacet; re: RegEx
   { facet: 'field_constraint', re: /\b(?:bat buoc|bo trong|de trong|khong chon|khong co nguoi|chua co nguoi|chua giao|chua phan cong|gia tri mac dinh|tuy chon|lua chon)\b/ },
 ];
 
-export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext {
+export function analyzeBusinessQuery(rawQuery: string, options?: { testDesign: boolean }): ExtractedBusinessContext {
   const query = normalizeBusinessQuery(rawQuery);
   const baseIntent = detectQueryIntent(query.expandedForSearch);
   const route = detectTargetModules(query.expandedForSearch);
@@ -714,7 +714,7 @@ export function analyzeBusinessQuery(rawQuery: string): ExtractedBusinessContext
 
   // Unified OOD classification: classifyDomainScope evaluates product anchors (RELATED_DOMAIN)
   // before external tech/life topics so queries like "Lỗi API Getfly trên Docker/Ubuntu" are NOT short-circuited.
-  const domain = classifyDomainScope(query.nfc, query.normalized, query.expandedForSearch, route, entities);
+  const domain = classifyDomainScope(query.nfc, query.normalized, query.expandedForSearch, route, entities, options?.testDesign);
 
   const isMcpQualityMeta = domain.scope === 'MCP_QUALITY_META';
   const isOutOfScope = (externalPurpose(query.nfc) && !getCorpusVocabulary().exactQaSet.has(query.normalized)) || domain.scope === 'OUT_OF_DOMAIN' || domain.scope === 'UNSUPPORTED_VERSION';

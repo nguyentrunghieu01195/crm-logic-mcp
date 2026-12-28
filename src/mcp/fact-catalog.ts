@@ -131,6 +131,21 @@ export function catalogHit(raw: string, onAmbiguity?: (label: string) => void): 
   let candidates = matches.filter((r) => r.match === best.match);
   const named = candidates.filter((r) => q.includes(r.module));
   if (named.length) candidates = named;
+  // An explicitly named entity takes precedence over text embedded in the
+  // operation or module. Never infer an unlisted object from a shared verb.
+  const objects = [...raw.matchAll(/(?:đối tượng|doi tuong)\s*[“"‘']([^“”"‘’']{1,100})[”"’']/giu)];
+  if (!validation && objects.length) {
+    const explicit = candidates.filter((r) => objects.every((m) => canon(m[1]!) === canon(r.entity)));
+    if (!explicit.length) {
+      onAmbiguity?.(
+        'Chưa xác định được quy tắc cho đối tượng đã nêu. Bạn muốn kiểm tra đối tượng nào của thao tác “' +
+          best.action +
+          '”?',
+      );
+      return;
+    }
+    candidates = explicit;
+  }
   const specific = candidates.filter((r) => qualifiers.includes(tokens(r.entity)));
   if (specific.length) candidates = specific;
   if (candidates.length > 1) {
@@ -157,6 +172,34 @@ export function catalogHit(raw: string, onAmbiguity?: (label: string) => void): 
   if (ambiguous) {
     // Distinct permission policies for the same action cannot be collapsed
     // into one set of prerequisites without a platform or subject.
+    const first = candidates[0]!;
+    if (
+      !validation &&
+      q.includes(first.module) &&
+      candidates.every((r) => r.moduleId === first.moduleId && r.entity === first.entity)
+    ) {
+      const records = getPermissionRulesByModule(first.moduleId);
+      const policies = candidates.map((c) => records.find((r) => r.id === c.id));
+      const labels = policies.map((r) => r?.requiredSystemPermissionsVi ?? []);
+      // Only a full, unique permission label outside the module and action
+      // can select a policy. A channel mentioned in the module is not a choice.
+      if (labels.every((group) => group.length === 1) && new Set(labels.flat()).size === policies.length) {
+        const rest = qualifiers.replace(first.module, ' ');
+        const requested = policies.filter((r) =>
+          r?.requiredSystemPermissionsVi.some((s) => rest.includes(alias(tokens(s)))),
+        );
+        if (requested.length === 1 && !/\b(?:khong|thieu|tru|thay vi|neu|chi co|hoac)\b/.test(rest))
+          return permissionHit(requested[0]!);
+        const alternatives = labels
+          .flat()
+          .map((label) => '“' + label + '”')
+          .join(' hay ');
+        onAmbiguity?.(
+          'Có nhiều quy tắc cho thao tác “' + first.action + '”. Bạn muốn kiểm tra quyền ' + alternatives + '?',
+        );
+        return;
+      }
+    }
     onAmbiguity?.(
       'Có nhiều quy tắc cho thao tác “' +
         best.action +
@@ -496,22 +539,38 @@ export function namedFieldEvidence(raw: string) {
     )
   )
     return;
-  const options = entries(true).filter((r) => {
+  const operations = entries(true).filter((r) => {
     const key = normalize(r.match);
     if (!q.includes(key)) return false;
     const entity = tokens(r.entity);
     const rest = q.replace(key, ' ').replace(normalize(r.module), ' ');
     if (!key.includes(entity) && !rest.includes(entity) && key.trim().split(' ').length < 3) return false;
-    if (
-      /\b(?:da|chua|dang|quyen|xoa|huy|khoi phuc|duyet|sua|tao moi|dong bo|hoac|chuyen|khong duoc)\b/.test(rest)
-    )
-      return false;
-    const rule = getBusinessRulesByModule(r.moduleId).find((x) => x.id === r.id);
-    return rule?.rulesVi.some((s) => fields.includes(canon(s.match(/^Trường "([^"]+)"/u)?.[1] ?? '')));
+    return !/\b(?:da|chua|dang|quyen|xoa|huy|khoi phuc|duyet|sua|tao moi|dong bo|hoac|chuyen|khong duoc)\b/.test(
+      rest,
+    );
   });
-  const scoped = options.filter((r) => q.includes(normalize(r.module)));
-  const available = scoped.length ? scoped : options;
-  return available.length === 1 ? validationHit(available[0]!) : undefined;
+  const scoped = operations.filter((r) => q.includes(normalize(r.module)));
+  const available = scoped.length ? scoped : operations;
+  // Resolve the complete operation before inspecting the field. A shared
+  // column cannot make an operation on a shorter entity name a valid fallback.
+  const specific = available.filter((r) => {
+    const key = normalize(r.match);
+    return !available.some((other) => {
+      const longer = normalize(other.match);
+      return other.moduleId === r.moduleId && longer !== key && longer.includes(key);
+    });
+  });
+  const unique = new Map<string, RecordRef>();
+  for (const item of specific) {
+    const rule = getBusinessRulesByModule(item.moduleId).find((x) => x.id === item.id);
+    if (!rule?.rulesVi.some((s) => fields.includes(canon(s.match(/^Trường "([^"]+)"/u)?.[1] ?? '')))) continue;
+    // Keep the original citation for exact duplicate records, including all
+    // conditions and notes in the comparison. Similar summaries are insufficient.
+    const { id, ...policy } = rule;
+    const key = JSON.stringify(policy);
+    if (!unique.has(key)) unique.set(key, item);
+  }
+  return unique.size === 1 ? validationHit(unique.values().next().value!) : undefined;
 }
 
 function permissionHit(item: { moduleId: string; id: string }) {
@@ -562,8 +621,12 @@ export function modulePermission(raw: string) {
     if (!rest.includes(verb)) return false;
     return !rest
       .replace(verb, ' ')
+      // Only neutral test actors and instructions are incidental. Preserve
+      // any unrecognized words, including state, ownership and a second verb.
+      .replace(/\b(?:nhom kiem thu|tu van trien khai|xac nhan|doi chieu|tach rieng|kiem soat|kiem thu)\b/g, ' ')
+      .replace(/\b(?:(?:mot|hai|ba|cac|\d+) )?(?:nhan vien|nguoi dung|tai khoan)(?: thu)?\b/g, ' ')
       .replace(
-        /\b(?:kiem tra|phan he|phan quyen|quyen|dieu kien|thao tac|trong|ve|de|cho|luc|khi|can|tai|o|voi)\b/g,
+        /\b(?:kiem tra|phan he|phan quyen|quyen|dieu kien|thao tac|trong|ve|de|cho|luc|khi|can|tai|o|voi|cua|giua|rieng|buoc|viec|thu)\b/g,
         '',
       )
       .trim();

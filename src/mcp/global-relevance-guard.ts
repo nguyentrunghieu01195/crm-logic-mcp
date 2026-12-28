@@ -1,3 +1,4 @@
+import { withoutModuleLabel } from './business-focus.js';
 import type { RuleReview } from './reviewed-rules.js';
 /**
  * @author Nguyễn Trung Hiếu <nguyentrunghieu@getflycrm.com>
@@ -298,7 +299,10 @@ export function applyGlobalRelevanceGuard<T extends GuardCandidate>(
   candidates: readonly T[],
 ): GlobalGuardResult<T> {
   const cleanQuery = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
-  const semantics = analyzeQuerySemantics(cleanQuery);
+  const top = candidates[0];
+  const requirements = top?.review && (top.review.permissions.length || top.review.validation?.length)
+    ? withoutModuleLabel(cleanQuery, top.categoryVi) : cleanQuery;
+  const semantics = analyzeQuerySemantics(requirements);
 
   if (!rawQuery || rawQuery.trim().length < 2) {
     return {

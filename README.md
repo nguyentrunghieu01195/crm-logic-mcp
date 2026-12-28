@@ -101,6 +101,6 @@ Kiểm tra kho với hai bản mã đã được cấp quyền đọc thông qua
 
 ### Kiểm tra QA và UAT trên 52 phân hệ
 
-[Báo cáo QA và UAT](reports/QA_UAT_ROUND_9.md) tách kết quả theo phân hệ, cách đặt câu hỏi và nguồn nghiệp vụ. Chạy `npm run test:experiments` để kiểm tra cách sinh ca và cách chấm. Chạy `npm run quality:qa-uat` để phát lại 2.828 yêu cầu sinh kịch bản và 624 câu đối chứng qua MCP, đối chiếu từng tiêu chí với [kết quả đã lưu](reports/qa-uat-round-nine.json.gz). Thay đổi câu hỏi hoặc nguồn cần được rà soát trước khi cập nhật mốc so sánh.
+[Báo cáo QA và UAT](reports/QA_UAT_ROUND_10.md) tách kết quả theo phân hệ, cách đặt câu hỏi và nguồn nghiệp vụ. Chạy `npm run test:experiments` để kiểm tra cách sinh ca và cách chấm. Chạy `npm run quality:qa-uat` để phát lại 3.244 yêu cầu sinh kịch bản và 1.040 câu đối chứng qua MCP, đối chiếu từng tiêu chí với [kết quả đã lưu](reports/qa-uat-round-ten.json.gz). Thay đổi câu hỏi hoặc nguồn cần được rà soát trước khi cập nhật mốc so sánh.
 
 Các ca được tạo từ dữ liệu giả lập. Trạng thái `GENERATED_NOT_EXECUTED` cho biết chưa chạy trên CRM. Người nghiệm thu cần nhập kết quả thực tế trước khi ký nhận.

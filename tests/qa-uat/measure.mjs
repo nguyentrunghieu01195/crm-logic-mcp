@@ -4,11 +4,14 @@ import { writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { matrix } from './panel.mjs';
 import { preservesDependencies } from './dependencies.mjs';
+import { signedPanels, pairedPanels } from './check-panel.mjs';
 import { score } from './score.mjs';
 import assert from 'node:assert/strict';
 const [out, mode = 'matrix'] = process.argv.slice(2);
 const panels = {
   matrix,
+  handoff: async () => (await import('./handoff.mjs')).handoff(),
+  lexical: async () => (await import('./lexical.mjs')).lexical(),
   eligibility: async () => (await import('./eligibility.mjs')).eligibility(),
   clearance: async () => (await import('./clearance.mjs')).clearance(),
   grouped: async () => (await import('./grouped.mjs')).grouped(),
@@ -41,24 +44,11 @@ const server = hash(
     .map((f) => f + hash(readFileSync('dist/src/mcp/' + f)))
     .join(''),
 );
-const clean = [
-  'controlled',
-  'chains',
-  'transfer',
-  'nested',
-  'polarity',
-  'allowed',
-  'grants',
-  'grouped',
-  'clearance',
-  'eligibility',
-].includes(mode)
-  ? (await import('./controlled.mjs')).stage(
-      ['nested', 'polarity', 'allowed', 'grants', 'grouped', 'clearance', 'eligibility'].includes(mode)
-        ? panel.filter((r) => r.variant === 0)
-        : panel,
-    )
-  : undefined;
+const paired = pairedPanels.has(mode);
+const clean =
+  paired || ['controlled', 'chains', 'transfer'].includes(mode)
+    ? (await import('./controlled.mjs')).stage(paired ? panel.filter((r) => r.variant === 0) : panel)
+    : undefined;
 if (clean) process.once('exit', clean);
 const { validateStructuredOutput } = await import(
   pathToFileURL(process.cwd() + '/dist/src/mcp/structured-output.js')
@@ -79,7 +69,7 @@ try {
         validateStructuredOutput(p).valid && JSON.stringify(p) === JSON.stringify(answer.structuredContent),
       );
       if (
-        ['allowed', 'grants', 'grouped', 'clearance', 'eligibility'].includes(mode) &&
+        signedPanels.has(mode) &&
         c.role === 'QA' &&
         payload.rows.some((r) => r.type !== (c.variant ? 'negative' : 'positive'))
       ) {

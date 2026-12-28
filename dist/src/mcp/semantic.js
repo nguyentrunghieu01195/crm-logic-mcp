@@ -7,7 +7,7 @@ import { targets } from './comparison.js';
 import { canon, qaById, catalogHit, documentHit, topicEvidence, facetMatch } from './fact-catalog.js';
 import { getCreationFlows, getQuestionAnswers, getPlaybookSections } from './loader.js';
 import { reviewedRule } from './reviewed-rules.js';
-import { externalPurpose } from './business-focus.js';
+import { externalPurpose, withoutModuleLabel } from './business-focus.js';
 import { z } from 'zod';
 export const businessSchema = z
     .object({
@@ -452,12 +452,14 @@ export function assess(f, d) {
         missing.push('Thiếu đối tượng so sánh.');
     if (d?.kind === 'uat' && c.objective === 'IMPLEMENTATION_CONSULTANT' && !d.acceptance?.length)
         missing.push('Thiếu kết quả sau thao tác để nghiệm thu.');
-    if (metrics(query).length >= 2 &&
+    const requestedMetrics = metrics(f.evidence[0]?.source_type === 'business_rule'
+        ? withoutModuleLabel(f.query, f.evidence[0].module_vi) : query);
+    if (requestedMetrics.length >= 2 &&
         /doi soat|rui ro|thay cho|bang nhau|lam so|co phai/.test(query) &&
         !f.review?.profile?.columns &&
         !f.review?.profile?.controls) {
         const backed = metrics(f.coreSummaryVi);
-        for (const metric of metrics(query))
+        for (const metric of requestedMetrics)
             if (!backed.includes(metric))
                 missing.push('Chưa có căn cứ đối soát chỉ số ' + metric + '.');
     }

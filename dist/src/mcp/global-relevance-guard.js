@@ -1,3 +1,4 @@
+import { withoutModuleLabel } from './business-focus.js';
 import { validateAnswerCompleteness } from './answer-completeness.js';
 import { getCorpusVocabulary, GENERIC_NON_DOMAIN_WORDS } from './domain-classifier.js';
 import { stripConversationalPreamble, stripParentheticalNegation, } from './query-pipeline.js';
@@ -207,7 +208,10 @@ const EMPTY_COMPLETENESS = {
  */
 export function applyGlobalRelevanceGuard(rawQuery, ctx, candidates) {
     const cleanQuery = stripParentheticalNegation(stripConversationalPreamble(rawQuery));
-    const semantics = analyzeQuerySemantics(cleanQuery);
+    const top = candidates[0];
+    const requirements = top?.review && (top.review.permissions.length || top.review.validation?.length)
+        ? withoutModuleLabel(cleanQuery, top.categoryVi) : cleanQuery;
+    const semantics = analyzeQuerySemantics(requirements);
     if (!rawQuery || rawQuery.trim().length < 2) {
         return {
             status: 'INVALID_QUERY',

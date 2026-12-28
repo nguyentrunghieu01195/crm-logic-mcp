@@ -188,7 +188,30 @@ const AMBIGUOUS_SINGLE_CONCEPTS = {
     'don hang': 'Câu hỏi "đơn hàng" cần làm rõ Đơn hàng bán hay Đơn hàng mua và thao tác/chỉ tiêu cần tra (tạo/sửa/hủy, chiết khấu, VAT, thanh toán, xuất kho, tích điểm...).',
     'bang luong': 'Câu hỏi "bảng lương" cần nêu rõ hạng mục cần tra (lương P1/P2/P3, phụ cấp, OT, thuế TNCN, bảo hiểm, tạm ứng hoàn ứng, chốt bảng lương...).',
 };
-export function classifyDomainScope(rawQuery, normalizedQuery, expandedQuery, route, entities) {
+// A catalog value can be an everyday topic in its own right. Ignore it
+// only inside an explicit test of the same screen, selection and command.
+// Any additional external request still goes through the usual scope gate.
+function documentedTestSelection(query, testDesign) {
+    if (!testDesign || !/\bchon\b/.test(query))
+        return false;
+    const padded = ' ' + query + ' ';
+    for (const row of getQuestionAnswers()) {
+        if (row.questionType !== 'Quy trình')
+            continue;
+        const flow = row.answerVi.match(/(?:^|[.!?] )(?:Mở|Vào|Truy cập) ([^.,;!?]{3,100})[.,] (?:(?:Sau đó|Tiếp theo),? )?(Chọn [^.,;!?]{3,100})\. (?:Nhấn|Bấm) ([^.,;!?]{3,100})[.!]/iu);
+        if (!flow)
+            continue;
+        const [screen, selection, action] = flow.slice(1).map(stripForVocab);
+        if (!screen || !selection || !action || !EXTERNAL_TECH_OR_LIFE_RE.test(selection))
+            continue;
+        if ([screen, selection, action].some(s => s.split(' ').length < 3 || !padded.includes(' ' + s + ' ')))
+            continue;
+        if (!EXTERNAL_TECH_OR_LIFE_RE.test(padded.replace(' ' + selection + ' ', ' ')))
+            return true;
+    }
+    return false;
+}
+export function classifyDomainScope(rawQuery, normalizedQuery, expandedQuery, route, entities, testDesign = false) {
     const vocab = getCorpusVocabulary();
     const hasCrmProductAnchor = CRM_PRODUCT_ANCHOR_RE.test(normalizedQuery) || CRM_PRODUCT_ANCHOR_RE.test(expandedQuery);
     const evalQuery = expandedQuery || normalizedQuery;
@@ -272,7 +295,7 @@ export function classifyDomainScope(rawQuery, normalizedQuery, expandedQuery, ro
     //    - If anchored explicitly to Getfly CRM (e.g., "Lỗi API Getfly CRM khi triển khai trên Ubuntu"),
     //      classify as RELATED_DOMAIN (NOT blindly OUT_OF_DOMAIN!).
     //    - Otherwise classify as OUT_OF_DOMAIN.
-    const hasExternalTopic = EXTERNAL_TECH_OR_LIFE_RE.test(normalizedQuery);
+    const hasExternalTopic = EXTERNAL_TECH_OR_LIFE_RE.test(normalizedQuery) && !documentedTestSelection(normalizedQuery, testDesign);
     if (hasExternalTopic) {
         if (hasCrmProductAnchor && (route.matched.length > 0 || entities.length > 0 || /\b(?:api|webhook|tich hop|ket noi|getfly)\b/.test(normalizedQuery))) {
             return {

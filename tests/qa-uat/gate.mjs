@@ -5,7 +5,7 @@ import { sizes } from './comparison.mjs';
 import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { checkPanel, checkControls } from './check-panel.mjs';
-const baseline = JSON.parse(gunzipSync(readFileSync('reports/qa-uat-round-nine.json.gz')));
+const baseline = JSON.parse(gunzipSync(readFileSync('reports/qa-uat-round-ten.json.gz')));
 const temp = mkdtempSync(join(tmpdir(), 'crm-qa-uat-'));
 try {
   for (const [panel, total] of Object.entries(sizes)) {

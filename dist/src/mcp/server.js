@@ -1,3 +1,5 @@
+import { articleEvidence } from './article-evidence.js';
+import { workflowObservation as narratedWorkflow } from './workflow-observations.js';
 import { settingExperiment, sequenceEvidence } from './sequence-evidence.js';
 import { focusedProcedure } from './workflow-ranking.js';
 import { examplesFor } from './test-case-generator.js';
@@ -1608,12 +1610,14 @@ export function createCrmLogicMcpServer() {
             return denied;
         const question = knownQuestion(turn) ? turn : input.context ? plan.question : standaloneQuestion(plan.question);
         const qualified = moduleDocument(question);
-        const clarifyNote = !qualified && !knownQuestion(question) ? clarify(question, plan.constraints) : undefined;
+        let clarifyNote = !qualified && !knownQuestion(question) ? clarify(question, plan.constraints) : undefined;
         const manifest = getManifest();
         const knowledgeVersion = manifest?.generatedAt ?? 'v10.0';
         const verifiedAt = 'unknown';
         // Layer 4: Unified Query Understanding
-        const ctx = analyzeBusinessQuery(question);
+        const ctx = analyzeBusinessQuery(question, {
+            testDesign: plan.constraints.requested === 1 && (plan.constraints.objective === 'QA_TESTER' || plan.constraints.objective === 'IMPLEMENTATION_CONSULTANT'),
+        });
         if (ctx.isMcpQualityMeta) {
             const metaMd = renderMcpQualityMetaRouting(question);
             if (userCtx.requestedOutputFormat === 'json') {
@@ -1651,7 +1655,7 @@ export function createCrmLogicMcpServer() {
         const accountCheck = experiment && plan.constraints.requested && /\b(?:hai|2|cap) (?:tai khoan|nguoi dung)\b/.test(normalizeVi(question))
             && !explicitPermissionScope(question) ? documentedAccess(question) : undefined;
         const sequence = experiment && !specificRule && !accountCheck && plan.constraints.requested === 1 && plan.constraints.objective
-            ? settingExperiment(question) ?? sequenceEvidence(question) : undefined;
+            ? settingExperiment(question) ?? articleEvidence(question) ?? sequenceEvidence(question, note => { clarifyNote = note; }) ?? (clarifyNote ? undefined : narratedWorkflow(question)) : undefined;
         const direct = clarifyNote ? undefined : specificRule ?? accountCheck ?? sequence ?? planned ?? qualified ??
             (experiment ? formulaEvidence(question) : undefined) ?? directEvidence(question) ??
             (experiment ? experimentCatalog(question) ?? (plan.constraints.requested ? documentedAccess(question) : undefined) : undefined);

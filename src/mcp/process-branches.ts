@@ -1,6 +1,6 @@
 // Parse complete trigger -> observation pairs. Negation belongs to the clause
 // it modifies. An unmatched condition must not activate another branch.
-import { observationType, permittedEffect } from './observation.js';
+import { observationType, permittedEffect, ruleWords } from './observation.js';
 import { conditionTruth, conditionContext, establishedFacts } from './condition-truth.js';
 import { canon } from './fact-catalog.js';
 import type { Example } from './fact-profile.js';
@@ -18,18 +18,18 @@ function branch(s: string) {
   if (!trigger || !effect) return;
   // Group connectors belong to the trigger. Keep modal and exception
   // checks on every other word and on the effect itself.
-  const check = canon(trigger).replace(/\b(?:khong phai(?: la| rang)?|hoac)\b/g, ' ');
+  const check = ruleWords(trigger).replace(/\b(?:khong phai(?: la| rang)?|hoac)\b/g, ' ');
   if (unsupported.test(check)) return;
-  if (permittedEffect(effect) && !unsupported.test(canon(effect).replace(/\bduoc phep\b/g, ''))) {
+  if (permittedEffect(effect) && !unsupported.test(ruleWords(effect).replace(/\bduoc phep\b/g, ''))) {
     const subject = effect.split(/ (?:không )?(?:được phép|được quyền|cho phép) /iu)[0]!;
     return { trigger, effect, subject };
   }
-  if (unsupported.test(canon(effect))) return;
+  if (unsupported.test(ruleWords(effect))) return;
   if (/\b(?:con lai|nhu tren|truong hop nay|ca hai|ca ba|tat ca cac muc tren)\b/.test(canon(trigger))) return;
   if (/^(?:kiem tra|doi chieu|hay|nen|can|vui long|thu lai) | truoc$/.test(canon(effect))) return;
   const change = effect.match(predicate);
   if (!change) return;
-  const subject = canon(change[1]!);
+  const subject = ruleWords(change[1]!);
   const qualified = /^(?:được|bị) /iu.test(change[2]!) && !/^(?:khong|chua) /.test(subject);
   if (
     /\b(?:can|hay|muon|de|se|co the)\b/.test(subject) ||
@@ -70,8 +70,27 @@ export function selectBranch(
     if (pos < 0) {
       // The object can be stated first, e.g. a selected batch followed by "bấm tạm dừng".
       const split = term.trim().match(/^(tam dung|huy|khoi phuc|het han|dong|ket thuc) (.{7,})$/);
-      if (split && q.includes(' ' + split[2] + ' ') && !/\b(?:chua|khong|khong can|bo qua|truoc khi)\b/.test(q))
-        pos = q.indexOf(' ' + split[1] + ' ');
+      if (split) {
+        // Match the object and its button in a single clause. A later
+        // observation may itself refer to a negative state of another item.
+        const object = split[2]!;
+        const verb = split[1]!;
+        const event = new RegExp(
+          '(?:^| )' +
+            object +
+            ' (?:dang [a-z0-9 ]{1,35} )?(?:thi )?(?:toi |minh )?(?:bam|nhan|chon) ' +
+            verb +
+            '$',
+        );
+        const clauses = query.split(/[.!?;]/u).map(canon);
+        if (
+          clauses.some(
+            (s) => event.test(s) && !/\b(?:khong|chua|bo qua|thay vi|truoc khi|neu|hoac)\b/.test(s),
+          ) &&
+          clauses.filter((s) => (' ' + s + ' ').includes(' ' + verb + ' ')).length === 1
+        )
+          pos = q.indexOf(' ' + verb + ' ');
+      }
     }
     if (pos < 0) return false;
     if (/\b(?:chua|khong|cam|khong the|khong duoc|chua tung|thay vi|bo qua)$/.test(q.slice(0, pos))) {
@@ -99,7 +118,11 @@ export function selectBranch(
     examples: [
       {
         title: 'Kiểm tra ' + subject + ' khi ' + trigger,
-        type: observationType(effect),
+        // In “các kiện chưa giao được giữ lại”, “chưa giao” qualifies
+        // the items. The polarity comes from the predicate after them.
+        type: observationType(
+          /^(?:được|bị) /iu.test(effect.slice(subject.length).trim()) ? effect.slice(subject.length) : effect,
+        ),
         given:
           'Tạo hai bản ghi thử A01 và B02 cùng phạm vi, quyền và trạng thái ban đầu. Giữ B02 làm đối chứng.' +
           detail,

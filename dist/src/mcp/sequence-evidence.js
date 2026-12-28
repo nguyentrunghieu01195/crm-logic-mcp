@@ -113,7 +113,7 @@ function index() {
     byBank.set(bank, postings);
     return postings;
 }
-export function sequenceEvidence(query) {
+export function sequenceEvidence(query, onMissing) {
     if (!permitted(query))
         return;
     const q = canon(query);
@@ -144,6 +144,7 @@ export function sequenceEvidence(query) {
         options.push({ row, weight });
     }
     const matches = [];
+    const questions = [];
     for (const { row, weight } of options.sort((a, b) => b.weight - a.weight).slice(0, 30)) {
         const body = row.answerVi;
         if (/[|…]|\.\.\./u.test(body) ||
@@ -154,7 +155,9 @@ export function sequenceEvidence(query) {
             continue;
         const sentences = body.split(/(?<=[.!?])\s+/u);
         const explicit = documentCheck(row.questionVi, body, query);
-        const chain = explicit ? undefined : compileChain(sentences, query);
+        const chain = explicit
+            ? undefined
+            : compileChain(sentences, query, onMissing ? (note) => questions.push({ weight, note }) : undefined);
         const item = explicit ?? (chain ?? selectBranch(sentences, query)?.examples)?.[0];
         if (item && /\bduoc phep\b/.test(q) && !/(?:cho phep|duoc phep|bi chan|tu choi)/.test(canon(item.expected)))
             continue;
@@ -172,6 +175,15 @@ export function sequenceEvidence(query) {
         matches.push({ row, weight, item });
     }
     const best = matches[0];
+    const ask = questions[0];
+    // Do not replace a specific but unresolved procedure with a weaker
+    // result just because the latter can produce an example.
+    if (ask &&
+        (!best || ask.weight >= 1.25 * best.weight) &&
+        (!questions[1] || ask.weight >= 1.25 * questions[1].weight)) {
+        onMissing?.(ask.note);
+        return;
+    }
     if (!best || (matches[1] && best.weight < 1.25 * matches[1].weight))
         return;
     const { row, item } = best;

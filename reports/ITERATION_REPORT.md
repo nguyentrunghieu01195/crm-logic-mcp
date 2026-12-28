@@ -1,6 +1,6 @@
 # Cải thiện kiểm thử và nghiệm thu
 
-> Đây là kết quả của vòng trước. Xem [kết quả QA và UAT mới nhất trên 52 phân hệ](QA_UAT_ROUND_9.md). Bộ 88 câu độc lập của vòng này đã chuyển thành bộ hồi quy.
+> Đây là kết quả của vòng trước. Xem [kết quả QA và UAT mới nhất trên 52 phân hệ](QA_UAT_ROUND_10.md). Bộ 88 câu độc lập của vòng này đã chuyển thành bộ hồi quy.
 
 So với bản đã đo ngay trước vòng này, 254 trong 1.280 ca tăng điểm, từ 38.5 lên 42.24/100. Bộ 88 ca đã xem ở vòng trước tăng từ 24.65 lên 66.07/100, với 79 ca tăng điểm. Không ca nào giảm điểm hoặc mất kiểm tra bắt buộc trên hai tập này. Không so sánh trực tiếp điểm hai bộ 88 ca vì câu hỏi khác nhau.
 

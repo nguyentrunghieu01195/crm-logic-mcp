@@ -27,6 +27,8 @@ export const sizes = {
   grouped: 208,
   clearance: 208,
   eligibility: 208,
+  lexical: 208,
+  handoff: 208,
 };
 export function compare(dir, baseline, added) {
   assert(dir, 'Pass a results directory');

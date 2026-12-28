@@ -89,7 +89,9 @@ export function externalPurpose(raw) {
         if (verb[0] === 'choi co' && /\btu $/.test(prefix))
             return false;
         if (verb[0] === 'du doan' &&
-            /\b(?:no|cong no|hop dong|doanh thu|doanh so|co hoi|chot don|ton kho)\b/.test(text.slice(verb.index + verb[0].length, verb.index + 36).split(/\b(?:bang|tu|dua tren|dua vao)\b/)[0]))
+            /\b(?:no|cong no|hop dong|doanh thu|doanh so|co hoi|chot don|ton kho)\b/.test(text
+                .slice(verb.index + verb[0].length, verb.index + 36)
+                .split(/\b(?:bang|tu|dua tren|dua vao)\b/)[0]))
             return false;
         if (verb[0] === 'suy ra' &&
             /\b(?:don|khach hang|phieu|quyen|trang thai) (?:da|chua|co|duoc|bi)\b/.test(text.slice(verb.index)))
@@ -105,4 +107,16 @@ export function externalPurpose(raw) {
         return true;
     }
     return /\b(?:(?:tinh|xem|luan|boi) (?:van menh|van han|tu vi|so menh)|tinh (?:quy dao|ngay nhat thuc|so pi)|xac dinh (?:huyet thong|nhom mau)|chon mau hop menh)\b/.test(text);
+}
+// Remove only a locative reference to the module that supplied the rule.
+// Keep explicit fields, channels and additional goals elsewhere in the question.
+export function withoutModuleLabel(text, label) {
+    const words = fold(label).match(/[a-z0-9]+/g);
+    if (!words || words.length < 2)
+        return text;
+    const name = words.join('[^a-z0-9]+');
+    const marker = new RegExp('(?:^| )(?:(?:trong|o|tai|thuoc) (?:phan he |module )?|phan he |module )' + name + '(?=$|[^a-z0-9])');
+    const input = text.normalize('NFC');
+    const loc = marker.exec(fold(input));
+    return loc ? (input.slice(0, loc.index) + input.slice(loc.index + loc[0].length)).trim() : text;
 }

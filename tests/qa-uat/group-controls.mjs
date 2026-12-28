@@ -7,14 +7,15 @@ import { pathToFileURL } from 'node:url';
 import { grouped } from './grouped.mjs';
 import { clearance } from './clearance.mjs';
 import { eligibility } from './eligibility.mjs';
+import { lexical } from './lexical.mjs';
+import { handoff } from './handoff.mjs';
 import { stage } from './controlled.mjs';
 import { connect } from '../../evaluation/client.mjs';
 const out = resolve(process.argv[2]);
 const target = process.argv[3] ?? 'grouped';
-assert(['grouped', 'clearance', 'eligibility'].includes(target));
-const panel = (
-  target === 'eligibility' ? eligibility() : target === 'clearance' ? clearance() : grouped()
-).filter((c) => c.variant === 0);
+const panels = { grouped, clearance, eligibility, lexical, handoff };
+assert(Object.hasOwn(panels, target));
+const panel = panels[target]().filter((c) => c.variant === 0);
 const clean = stage(panel);
 process.once('exit', clean);
 const { validateStructuredOutput } = await import(
@@ -51,6 +52,8 @@ try {
         roleMatches,
         withheld,
         observations,
+        clarification: p.missing_information,
+        ...(c.subject ? { subject: c.subject } : {}),
       });
     }
   }

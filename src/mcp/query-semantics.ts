@@ -152,7 +152,7 @@ export function analyzeQuerySemantics(rawQuery: string): StructuredQuerySemantic
   // An actor performing a UI step is not itself a field to retrieve.
   // Keep later mentions, including explicit edits to that same field.
   const fieldText = nfc.replace(
-    /(^|[.!?;]\s+)(?:người phụ trách|người thực hiện|người giao việc)\s+(?=(?:mở|vào|truy cập|bấm|nhấn|chọn|nhập|quét)\s)/giu,
+    /(^|[.!?;,]\s+)(?:người phụ trách|người thực hiện|người giao việc)\s+(?=(?:(?:vừa|đã|đang|muốn|cần)\s+)?(?:kiểm tra|đối chiếu|mở|vào|truy cập|bấm|nhấn|chọn|nhập|quét|đặt lại|khôi phục|tạo|xóa|hủy|gửi|lưu|duyệt)\s)/giu,
     '$1',
   );
   const requestedFields = FIELD_PATTERNS.filter((f) => f.pattern.test(fieldText)).map((f) => f.label);
